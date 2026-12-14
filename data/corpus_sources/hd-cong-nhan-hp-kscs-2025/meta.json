@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_KSCS/02_%20H%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn%20c%C3%B4ng%20nh%E1%BA%ADn%20h%E1%BB%8Dc%20ph%E1%BA%A7n%20v%C3%A0o%20CT%C4%90T%20KSCS.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/huong-dan-cong-nhan-hoc-phan-vao-chuong-trinh-dao-tao-kscs-44490-post-KZRXoJ7XBVi9ln0wbX8V",
+  "retrieved_on": "2026-11-14",
+  "sha256": "dd360ff27db23036dda8e360b786e5465f181c1114d195095a140ed541b74aba",
+  "bytes": 235102,
+  "content_type": "application/pdf",
+  "pages": 4,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_KSCS/02_%20H%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn%20c%C3%B4ng%20nh%E1%BA%ADn%20h%E1%BB%8Dc%20ph%E1%BA%A7n%20v%C3%A0o%20CT%C4%90T%20KSCS.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=44490",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Hướng dẫn công nhận học phần vào Chương trình đào tạo KSCS» trên e.hust.edu.vn"
+  }
+}

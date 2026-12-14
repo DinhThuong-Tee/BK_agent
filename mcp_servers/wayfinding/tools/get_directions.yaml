@@ -1,0 +1,13 @@
+description: Chỉ đường đi bộ trong khu Bách khoa tới một tòa, phòng hay mốc, bằng chữ, kèm link Google Maps
+  và địa chỉ ảnh tuyến đường khi vẽ được. Thiếu điểm đi thì text hỏi lại.
+method: POST
+endpoint: /v1/tools/wayfinding/get_directions
+params:
+- name: destination
+  type: string
+  required: true
+  description: 'Nơi đến: tòa, phòng, mốc hay "lớp tiếp theo"'
+- name: origin
+  type: string
+  required: false
+  description: 'Điểm đi: cổng, tòa, mốc hay số nhà; rỗng thì text hỏi lại'

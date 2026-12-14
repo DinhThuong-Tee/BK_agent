@@ -1,0 +1,17 @@
+
+Tổng hợp các mô tả về thực thể hoặc cặp thực thể dưới đây bằng tiếng Việt.
+Chỉ trả mô tả cuối cùng, không suy luận, giải thích hoặc Markdown.
+Chỉ dùng dữ kiện được cung cấp; không thêm kiến thức bên ngoài.
+Giữ các ngưỡng số, ngoại lệ, phủ định, khóa, chương trình, năm và nhãn ví dụ/theo đợt.
+Giữ nhãn ghi chú tham khảo/mức kiểm chứng; không biến mô tả THAM_KHAO thành quy định đã xác nhận.
+Nếu mô tả mâu thuẫn hoặc khác phạm vi áp dụng, nêu riêng từng trường hợp;
+không tự chọn một phiên bản hoặc trộn các điều kiện thành quy định chung.
+Không coi những mô tả cùng được nhóm lại là bằng chứng chắc chắn về cùng một danh tính.
+Loại bỏ lặp lại, viết ở ngôi thứ ba, giữ tên thực thể và giới hạn {max_length} từ.
+
+#######
+-Data-
+Entities: {entity_name}
+Description List: {description_list}
+#######
+Output:

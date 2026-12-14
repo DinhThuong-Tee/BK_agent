@@ -1,0 +1,36 @@
+{
+  "url": "https://fami.hust.edu.vn/dao-tao/dao-tao-dai-hoc/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "text/html+application/pdf",
+  "pages": {
+    "dao-tao-dai-hoc.html": {
+      "programme": null,
+      "url": "https://fami.hust.edu.vn/dao-tao/dao-tao-dai-hoc/",
+      "sha256": "3a75b44b7d9a50bede488321ddecaf211632f6d03c2a9e28af89b78b8b43bea4"
+    },
+    "mi1_k70.html": {
+      "programme": "MI1",
+      "url": "https://fami.hust.edu.vn/co-van-hoc-tap/danh-muc-hoc-phan/ctdt-cu-nhan-toan-tin-cho-cac-khoa-tu-k70/",
+      "sha256": "9a992309e2a86ac0b6f842d9a9f70447ee9d0fff56877e0270b7098a671d450e"
+    },
+    "mi2_k70.html": {
+      "programme": "MI2",
+      "url": "https://fami.hust.edu.vn/co-van-hoc-tap/danh-muc-hoc-phan/ctdt-cu-nhan-he-thong-thong-tin-quan-ly-cho-cac-khoa-tu-k70/",
+      "sha256": "b4e064bbd5f31ae999a2ac32054e2498a5e531accdc316f81be0ca4bf4f3daae"
+    },
+    "mi-e22_k71.html": {
+      "programme": "MI-E22",
+      "url": "https://fami.hust.edu.vn/co-van-hoc-tap/danh-muc-hoc-phan/ctdt-cu-nhan-khoa-hoc-tinh-toan-cho-cac-he-thong-thong-minh-tu-k71/",
+      "sha256": "34fa76398521465dd2075eecc048398ae7528e06690aa6bc7f14fa2dc2a65ef6"
+    }
+  },
+  "files": {
+    "troy-it_2023-2024.pdf": {
+      "programme": "TROY-IT",
+      "url": "https://fami.hust.edu.vn/wp-content/uploads/BSCS-Curriculum-2023-2024-updated.pdf",
+      "sha256": "738d79eab2ca22a2e2e1dbf5137f74d60bdc9cca7409ada489a24ab315d480c9",
+      "pages": 2
+    }
+  }
+}

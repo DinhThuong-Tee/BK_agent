@@ -1,0 +1,27 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/huong-dan-kiem-tra-dieu-kien-tot-nghiep-3179-post-qoXbMK9zolHDvK2NzvRz",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "d2ffd1516f59459a142e971e976e9773ca6ba814971c06d74d4b5204b1765503",
+  "bytes": 17816,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "http://ctt-daotao.hust.edu.vn",
+      "href": "http://ctt-daotao.hust.edu.vn/"
+    },
+    {
+      "text": "http://ctt-daotao.hust.edu.vn",
+      "href": "http://ctt-daotao.hust.edu.vn/"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=3179",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 3179 trên e.hust.edu.vn («Hướng dẫn kiểm tra điều kiện tốt nghiệp»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.99"
+  }
+}

@@ -1,0 +1,48 @@
+/* Skills page (web/src/skills/): the two lists and the folder view of a built-in skill. Colours only through the
+   v2 variables (web/CLAUDE.md), so the dark theme follows. */
+.skill-section-title { margin:26px 0 2px; color:var(--muted); font-size:12px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; }
+.skill-section-note { margin:0 0 4px; color:var(--muted); font-size:12px; }
+.skill-row-open { cursor:pointer; }
+.skill-row-open:hover .connection-details h2 { text-decoration:underline; }
+.skill-open-hint { display:inline-flex; align-items:center; gap:4px; flex:none; padding:6px 10px; border-radius:8px; color:var(--muted); font:500 13px/1 var(--sans); white-space:nowrap; transition:color .12s, background .12s; }
+.skill-open-chevron { font-size:16px; line-height:1; transition:transform .12s; }
+.skill-row-open:hover .skill-open-hint, .skill-row-open:focus-visible .skill-open-hint { color:var(--ink); background:var(--hover); }
+.skill-row-open:hover .skill-open-chevron { transform:translateX(2px); }
+.skill-row-open:focus-visible { outline:2px solid var(--focus-line); outline-offset:2px; border-radius:8px; }
+.skill-folder-tag { color:var(--muted); font-family:ui-monospace,Consolas,monospace; font-size:11px; }
+
+.skill-folder { margin-top:8px; }
+.skill-folder-back { border:0; background:none; padding:0; cursor:pointer; font:inherit; color:var(--muted); }
+.skill-folder-back:hover { color:var(--ink); }
+.skill-folder-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.skill-folder-heading h2 { margin:14px 0 4px; font-size:22px; color:var(--ink); }
+.skill-download { flex:none; text-decoration:none; }
+.skill-folder-heading p { margin:2px 0; color:var(--ink-2); font-size:13px; }
+.skill-folder-heading .skill-folder-meta { color:var(--muted); font-size:12px; }
+.skill-folder-body { display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); gap:16px; margin-top:16px; align-items:start; }
+
+.skill-tree { position:sticky; top:12px; max-height:calc(100dvh - 140px); overflow:auto; padding:10px 8px; border:1px solid var(--line); border-radius:12px; background:var(--side); }
+.skill-tree-root { margin:0 6px 6px; color:var(--muted); font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+.skill-tree-level { list-style:none; margin:0; padding:0; }
+.skill-tree-level .skill-tree-level { padding-left:14px; }
+.skill-tree-item { display:flex; align-items:center; gap:6px; width:100%; padding:4px 6px; border:0; border-radius:6px; background:none; color:var(--ink-2);
+  font:inherit; font-size:13px; text-align:left; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.skill-tree-item span { width:12px; flex:none; color:var(--muted); text-align:center; }
+.skill-tree-item:hover { background:var(--hover); }
+.skill-tree-item[aria-current="true"] { background:var(--active); color:var(--ink); font-weight:600; }
+
+.skill-viewer { min-width:0; padding:14px 18px 18px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+.skill-viewer-path { display:flex; justify-content:space-between; gap:12px; margin-bottom:10px; color:var(--muted); font-size:12px; }
+.skill-viewer-path code { color:var(--ink); }
+.skill-viewer-mode { display:inline-flex; gap:2px; margin-bottom:12px; padding:2px; border:1px solid var(--line); border-radius:8px; }
+.skill-viewer-mode button { padding:3px 10px; border:0; border-radius:6px; background:none; color:var(--muted); font:inherit; font-size:12px; cursor:pointer; }
+.skill-viewer-mode button[aria-pressed="true"] { background:var(--active); color:var(--ink); }
+.skill-front-title { margin:0 0 6px; color:var(--muted); font-size:12px; font-weight:600; }
+.skill-code { margin:0 0 14px; padding:12px; overflow:auto; max-height:70vh; border:1px solid var(--line); border-radius:8px; background:var(--side);
+  color:var(--ink); font-family:ui-monospace,Consolas,monospace; font-size:12px; line-height:1.5; white-space:pre; tab-size:4; }
+.skill-markdown { color:var(--ink); font-size:14px; line-height:1.6; }
+
+@media(max-width:720px) {
+  .skill-folder-body { grid-template-columns:1fr; }
+  .skill-tree { position:static; max-height:none; }
+}

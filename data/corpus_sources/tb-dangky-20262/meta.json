@@ -1,0 +1,15 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/dang-ky-ke-hoach-hoc-tap-cho-hoc-ky-2-nam-hoc-2026-2027-(20262)-kh-30244-post-ARjnaJ5ZjbiYbM7zWNjn",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "3da052bd0daf54623681810364e1791466d2ab2b8de6f603f7524f9e69b1d1ba",
+  "bytes": 28253,
+  "content_type": "text/html",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayKehoach?kehoach=30244",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 30244 trên e.hust.edu.vn («ĐĂNG KÝ KẾ HOẠCH HỌC TẬP CHO HỌC KỲ 2 NĂM HỌC 2026-2027 (20262)»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.88"
+  }
+}

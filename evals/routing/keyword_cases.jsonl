@@ -1,0 +1,148 @@
+{"id": "pj01", "text": "Tạo dự án học tập cho môn Giải tích 3", "expect": "projects"}
+{"id": "pj02", "text": "Quản lý dự án của tôi", "expect": "projects"}
+{"id": "pj03", "text": "Liệt kê các dự án học tập", "expect": "projects"}
+{"id": "pj04", "text": "Mở dự án Giải tích", "expect": "projects"}
+{"id": "pj05", "text": "tao du an moi", "expect": "projects"}
+{"id": "pj06", "text": "Quản lý dự án học tập", "expect": "projects", "note": "composer menu prompt"}
+{"id": "pj07", "text": "Hãy tạo một dự án mới tên Vật lý 2", "expect": "projects"}
+{"id": "pj08", "text": "Sinh viên tham gia dự án nghiên cứu của Ban Đào tạo được cộng điểm", "expect": "advisory", "note": "'đào tạo' contains 'tao'"}
+{"id": "pj09", "text": "Tạo dự án nghiên cứu khoa học cần điều kiện gì", "expect": "advisory"}
+{"id": "pj10", "text": "Danh sách dự án nghiên cứu được nhà trường tài trợ năm 2026", "expect": "advisory"}
+{"id": "pj11", "text": "Điều kiện tham gia dự án nghiên cứu khoa học sinh viên", "expect": "advisory"}
+{"id": "pj12", "text": "Đồ án tốt nghiệp do Ban Đào tạo quản lý như thế nào", "expect": "advisory"}
+{"id": "sk01", "text": "Quản lý skill", "expect": "skills"}
+{"id": "sk02", "text": "Liệt kê các skill đang bật", "expect": "skills"}
+{"id": "sk03", "text": "Tải lên skill mới", "expect": "skills"}
+{"id": "sk04", "text": "Quản lý Skills", "expect": "skills", "note": "composer menu prompt"}
+{"id": "sk05", "text": "Danh sách kỹ năng của tôi", "expect": "skills"}
+{"id": "sk06", "text": "Danh sách các khóa học kỹ năng mềm của trường", "expect": "advisory"}
+{"id": "sk07", "text": "Quản lý kỹ năng thời gian cho sinh viên năm nhất", "expect": "advisory"}
+{"id": "cn01", "text": "Kiểm tra kết nối Google Calendar", "expect": "connections"}
+{"id": "cn02", "text": "Ngắt kết nối Telegram", "expect": "connections"}
+{"id": "cn03", "text": "Trạng thái kết nối", "expect": "connections"}
+{"id": "cn04", "text": "Telegram đã kết nối chưa", "expect": "connections", "note": "app status question"}
+{"id": "cn05", "text": "Kiểm tra trạng thái kết nối", "expect": "connections", "note": "composer menu prompt"}
+{"id": "cn06", "text": "Google Calendar đã kết nối chưa?", "expect": "connections"}
+{"id": "cn07", "text": "Kiểm tra kết nối wifi ở thư viện Tạ Quang Bửu", "expect": "advisory"}
+{"id": "cn08", "text": "Ký túc xá có kết nối internet không", "expect": "advisory"}
+{"id": "cn09", "text": "Kiểm tra trạng thái hồ sơ kết nối doanh nghiệp", "expect": "advisory"}
+{"id": "fm01", "text": "Soạn đơn xin phúc tra điểm", "expect": "form:grade_review"}
+{"id": "fm02", "text": "Viết email xin bảo lưu", "expect": "form:leave"}
+{"id": "fm03", "text": "Tạo đơn xin miễn giảm học phí", "expect": "form:tuition"}
+{"id": "fm04", "text": "Điền mẫu đơn rút học phần", "expect": "form:course_withdrawal"}
+{"id": "fm05", "text": "Soạn email gửi thầy chủ nhiệm", "expect": "form:"}
+{"id": "fm06", "text": "Mẫu đơn xin thôi học", "expect": "form:dropout"}
+{"id": "fm07", "text": "Viết thư cảm ơn thầy hướng dẫn", "expect": "form:"}
+{"id": "fm08", "text": "Soạn đơn/email: ", "expect": "form:", "note": "composer menu prompt"}
+{"id": "fm09", "text": "Tôi cần đơn xin bảo lưu", "expect": "form:leave"}
+{"id": "fm10", "text": "Soạn giúp tôi email xin phúc khảo môn Giải tích", "expect": "form:grade_review"}
+{"id": "fm11", "text": "Tạo lịch học thứ 2 lúc 7h phòng D9-201", "expect": "task", "note": "'thứ' folds to 'thu' (letter)"}
+{"id": "fm12", "text": "Tạo lịch nhắc nộp đơn bảo lưu thứ 6", "expect": "task"}
+{"id": "fm13", "text": "Tôi cần email của Ban Đào tạo", "expect": "advisory"}
+{"id": "fm14", "text": "Xin email liên hệ phòng Công tác sinh viên", "expect": "advisory"}
+{"id": "fm15", "text": "Đơn xin bảo lưu nộp ở đâu", "expect": "advisory"}
+{"id": "fm16", "text": "Thủ tục xin thôi học gồm những gì", "expect": "advisory"}
+{"id": "fm17", "text": "Số điện thoại để hỏi về email sinh viên", "expect": "advisory", "note": "'điện' folds to 'dien' (fill in)"}
+{"id": "fm18", "text": "Sinh viên cần nộp đơn gì khi muốn chuyển ngành", "expect": "advisory"}
+{"id": "fm19", "text": "Hướng dẫn soạn đơn xin bảo lưu", "expect": "advisory"}
+{"id": "fm20", "text": "Khi nào hạn nộp đơn phúc khảo", "expect": "advisory"}
+{"id": "fm21", "text": "Tạo lịch thi thứ 5 tuần sau lúc 9h", "expect": "task"}
+{"id": "tk01", "text": "Nhắc tôi đi học lúc 6h30 ngày mai", "expect": "task"}
+{"id": "tk02", "text": "Đăng ký học phần IT3080 kỳ 20261", "expect": "task"}
+{"id": "tk03", "text": "Đọc lịch cá nhân của tôi tuần này", "expect": "task"}
+{"id": "tk04", "text": "Xóa lịch họp chiều nay", "expect": "task"}
+{"id": "tk05", "text": "Ghi nhận IT1110 3 tín chỉ, đã đạt", "expect": "task"}
+{"id": "tk06", "text": "Tạo lịch cá nhân: họp nhóm 20h tối nay", "expect": "task"}
+{"id": "tk07", "text": "Đổi lịch họp sang 9h", "expect": "task"}
+{"id": "tk08", "text": "Hủy đăng ký lớp 123456", "expect": "task"}
+{"id": "tk09", "text": "Đặt lịch họp nhóm 9h sáng mai được không", "expect": "task", "note": "polite request, not a question"}
+{"id": "tk10", "text": "Nhắc mình nộp học phí trước thứ 6 nhé", "expect": "task"}
+{"id": "ad01", "text": "Điều kiện xét tốt nghiệp là gì", "expect": "advisory"}
+{"id": "ad02", "text": "Học phí một tín chỉ năm 2026 bao nhiêu", "expect": "advisory"}
+{"id": "ad03", "text": "Xem điểm rèn luyện ở đâu", "expect": "advisory"}
+{"id": "ad04", "text": "Đăng ký học phần như thế nào", "expect": "advisory"}
+{"id": "ad05", "text": "Lịch thi học kỳ 20261 khi nào công bố", "expect": "advisory"}
+{"id": "ad06", "text": "Rút môn có bị tính học phí không", "expect": "advisory"}
+{"id": "ad07", "text": "Bảo lưu kết quả học tập tối đa bao lâu", "expect": "advisory"}
+{"id": "ad08", "text": "Có được đăng ký quá 24 tín chỉ không", "expect": "advisory"}
+{"id": "ad09", "text": "Tại sao tôi không đăng ký được lớp", "expect": "advisory"}
+{"id": "ad10", "text": "Đổi chuyên ngành cần những thủ tục gì", "expect": "advisory"}
+{"id": "ad11", "text": "Chuẩn đầu ra tiếng Anh của chương trình kỹ sư", "expect": "advisory"}
+{"id": "ad12", "text": "Xem lịch học ở đâu", "expect": "advisory"}
+{"id": "fm22", "text": "Soạn đơn xin chuyển ngành sang Khoa học máy tính", "expect": "form:change_major", "why": "data-driven template: [Chuyển ngành]"}
+{"id": "fm23", "text": "Viết email xin hoãn thi cuối kỳ môn Giải tích 2", "expect": "form:exam_deferral", "why": "hoãn thi is submitted in person; card says so"}
+{"id": "fm24", "text": "Soạn email rút học phần MI1111", "expect": "form:course_withdrawal", "why": "[Rút học phần], not general registration"}
+{"id": "fm25", "text": "Soạn đơn xin tiếp nhận trở lại học", "expect": "form:return_to_study", "why": "[Tiếp nhận học]"}
+{"id": "fm26", "text": "Soạn email hỏi thầy về các môn chuyên ngành", "expect": "form:", "why": "chuyên ngành (major, noun) folds like chuyển ngành"}
+{"id": "fm27", "text": "Viết đơn xin học bổng khuyến khích", "expect": "form:scholarship", "why": "học bổng: guide-only card pointing to Ban CTSV (procedures table row 05)"}
+{"id": "fm28", "text": "Soạn email hỏi sao chưa nhận được tiền học bổng", "expect": "form:scholarship", "why": "học bổng, not [Học phí]"}
+{"id": "fm29", "text": "Soạn đơn đăng ký học bổng", "expect": "form:scholarship", "why": "'đăng ký học' inside 'đăng ký học bổng' must not route to registration"}
+{"id": "fm30", "text": "Học bổng khuyến khích xét thế nào", "expect": "advisory", "why": "a question about scholarships stays with regulation Q&A"}
+{"id": "dn01", "text": "Mình cần đón em gái lúc 5h chiều", "expect": "advisory", "why": "đón (pick up) folds to don like đơn; a statement, must not open the form card"}
+{"id": "dn02", "text": "Tôi cần dọn phòng trước thứ 7", "expect": "advisory", "why": "dọn (tidy) folds to don; not a form"}
+{"id": "dn03", "text": "minh can don em gai luc 5h", "expect": "advisory", "why": "unaccented đón followed by a person; not a form"}
+{"id": "dn04", "text": "Nhắc mình đón con lúc 4h chiều", "expect": "task", "why": "reminder with đón"}
+{"id": "dn05", "text": "Đơn vị học trình khác tín chỉ thế nào", "expect": "advisory", "why": "đơn vị (unit) is not a form"}
+{"id": "dn06", "text": "minh can don xin bao luu", "expect": "form:leave", "why": "unaccented đơn xin still asks for the form"}
+{"id": "rt01", "text": "đk giúp mk lớp IT3011 nhóm sáng nhé", "expect": "task", "why": "đk = đăng ký before giúp (from holdout v2-020)"}
+{"id": "rt02", "text": "đk tốt nghiệp là gì", "expect": "advisory", "why": "trap: đk = điều kiện"}
+{"id": "rt03", "text": "ok chốt", "expect": "task", "why": "confirms a draft (from v2-021)"}
+{"id": "rt04", "text": "chốt điểm rèn luyện khi nào", "expect": "advisory", "why": "trap: chốt inside a question"}
+{"id": "rt05", "text": "soan don xin nghi hoc 1 ky de di nghia vu quan su giup em", "expect": "form:leave", "why": "nghỉ học 1 kỳ = leave (from v2-028)"}
+{"id": "rt06", "text": "soạn giúp em email gửi phòng CTSV hỏi vì sao em ko có tên trong ds học bổng KKHT ạ", "expect": "form:scholarship", "why": "question words are what the email asks (from v2-031)"}
+{"id": "rt07", "text": "làm đơn rút bớt học phần giúp mình, lỡ đăng ký quá số tc", "expect": "form:course_withdrawal", "why": "rút bớt học phần (from v2-032)"}
+{"id": "rt08", "text": "giúp mình viết thư cho phòng đào tạo hỏi vì sao ko đăng ký được học phần trên hệ thống", "expect": "form:registration", "why": "email about failed registration (from v2-034)"}
+{"id": "rt09", "text": "mẫu đơn xin nghỉ học 1 kỳ tải ở đâu", "expect": "advisory", "why": "trap: asks where the form is"}
+{"id": "rt10", "text": "upload file slide chương 3 vào project Mạng máy tính giúp mk", "expect": "projects", "why": "document into a project (from v2-037)"}
+{"id": "rt11", "text": "ket noi tai khoan google calendar vao app cho minh voi", "expect": "connections", "why": "link Google on the connections card (from v2-044)"}
+{"id": "rt12", "text": "làm sao kết nối google calendar với điện thoại", "expect": "advisory", "why": "trap: how-to question"}
+
+{"id": "wf01", "text": "Chỉ đường cho mình đến D9 từ cổng Parabol với", "expect": "wayfinding"}
+{"id": "wf02", "text": "chi duong den D3-5 301 tu cong parabol", "expect": "wayfinding"}
+{"id": "wf03", "text": "làm sao để đi tới thư viện Tạ Quang Bửu", "expect": "wayfinding"}
+{"id": "wf04", "text": "từ C1 đi sang D3-5 thế nào ạ", "expect": "wayfinding"}
+{"id": "wf05", "text": "đường đi từ ký túc xá B5 đến thư viện", "expect": "wayfinding"}
+{"id": "wf06", "text": "đi bộ từ cổng Parabol tới C7 mất bao lâu", "expect": "wayfinding"}
+{"id": "wf07", "text": "tôi đang ở số 12 Tạ Quang Bửu, đi tới D9 như nào", "expect": "wayfinding"}
+{"id": "wf08", "text": "đi đến phòng 301 D3-5 như thế nào", "expect": "wayfinding"}
+{"id": "wf09", "text": "đường đến TC-208 từ B1", "expect": "wayfinding"}
+{"id": "wf10", "text": "chỉ đường tới nhà thi đấu", "expect": "wayfinding"}
+{"id": "wf11", "text": "em đang đứng ở cổng Parabol, chỉ đường tới D3-5-301", "expect": "wayfinding"}
+{"id": "wf12", "text": "cách đi đến tòa C7", "expect": "wayfinding"}
+{"id": "wfn01", "text": "D9 ở đâu", "expect": "advisory", "why": "decision 5: 'X ở đâu' stays with Q&A"}
+{"id": "wfn02", "text": "Ban Đào tạo ở đâu vậy", "expect": "advisory", "why": "decision 5: where is a unit, not asking the way"}
+{"id": "wfn03", "text": "chỉ đường dẫn tới trang đăng ký học phần", "expect": "task", "why": "trap: 'đường dẫn' is a link"}
+{"id": "wfn04", "text": "làm sao để đạt C1 tiếng Anh", "expect": "advisory", "why": "trap: C1 is a language level, no movement word"}
+{"id": "wfn05", "text": "Chuyển từ ngành CNTT sang ngành KHMT thế nào", "expect": "advisory", "why": "trap: từ … sang … is a change of major"}
+{"id": "wfn06", "text": "đi học từ thứ 2 đến thứ 6 à", "expect": "advisory", "why": "trap: từ … đến … are weekdays"}
+{"id": "wfn07", "text": "Đi đến buổi hướng dẫn tân sinh viên thế nào", "expect": "advisory", "why": "trap: đi đến an event, not a place"}
+{"id": "wfn08", "text": "Phòng D9-105 có máy chiếu không", "expect": "advisory", "why": "trap: names a room but does not ask the way"}
+{"id": "wfn09", "text": "đi tới A1 thế nào", "expect": "advisory", "why": "trap: A1 is a residential block outside the school, not a campus place"}
+{"id": "wf13", "text": "duong den truong dien dien tu tu thu vien di the nao", "expect": "wayfinding", "why": "nhom B: tu (tử) trong ten don vi khong phai tu (từ)"}
+{"id": "wf14", "text": "lam sao de toi truong dien dien tu", "expect": "wayfinding", "why": "nhom B: tu trong ten don vi"}
+{"id": "wf15", "text": "toi muon hoc nganh dien tu thi sao", "expect": "advisory", "why": "nhom B: khong phai chi duong"}
+{"id": "tt01", "text": "hôm nay học gì", "expect": "timetable", "why": "lịch học đã lưu theo ngày (/homnay)"}
+{"id": "tt02", "text": "mai minh hoc gi nhi", "expect": "timetable", "why": "không dấu, ngày mai"}
+{"id": "tt03", "text": "tuần 12 học những môn gì", "expect": "timetable", "why": "tuần năm học"}
+{"id": "tt04", "text": "lịch học tuần này", "expect": "timetable", "why": "lịch học theo tuần"}
+{"id": "tt05", "text": "tkb tuan sau cua em the nao", "expect": "timetable", "why": "tkb tuần sau, không dấu"}
+{"id": "tt06", "text": "hôm nay có tiết không", "expect": "timetable", "why": "có tiết hôm nay"}
+{"id": "tt07", "text": "ngày mai học ở phòng nào", "expect": "timetable", "why": "phòng của buổi học ngày mai"}
+{"id": "tt08", "text": "thời khóa biểu hôm nay", "expect": "timetable", "why": "tkb hôm nay"}
+{"id": "tt09", "text": "xuất lịch học ra file ics", "expect": "timetable", "why": "xuất .ics (/tkb xuất)"}
+{"id": "tt10", "text": "tai lich hoc ve dien thoai", "expect": "timetable", "why": "tải lịch học về điện thoại, không dấu"}
+{"id": "ttn01", "text": "lịch thi cuối kỳ khi nào", "expect": "advisory", "why": "bẫy: mốc chung của Trường, không phải lịch học đã lưu"}
+{"id": "ttn02", "text": "tạo lịch học tiếng anh tối thứ 3 hàng tuần", "expect": "task", "why": "bẫy: tạo lịch cá nhân"}
+{"id": "ttn03", "text": "xoa lich hoc nhom hom nay", "expect": "task", "why": "bẫy: xóa lịch, có «hom nay»"}
+{"id": "ttn04", "text": "kỳ này nên học môn gì", "expect": "advisory", "why": "bẫy: tư vấn học tập, không phải ngày hay tuần"}
+{"id": "ttn05", "text": "nhắc mình 7h sáng mai đi học", "expect": "task", "why": "bẫy: tạo lời nhắc"}
+{"id": "ttn06", "text": "đưa lịch học tuần này vào google calendar", "expect": "task", "why": "bẫy: ghi lịch lên Google là tác vụ"}
+{"id": "tt11", "text": "đối chiếu lịch học với file tkb mới", "expect": "timetable", "why": "đối chiếu (/tkb đối chiếu)"}
+{"id": "tt12", "text": "lich hoc cua minh co bi doi phong khong", "expect": "timetable", "why": "đổi phòng lớp đã lưu, không dấu"}
+{"id": "tt13", "text": "kiểm tra tkb mới xem lớp nào bị đổi", "expect": "timetable", "why": "kiểm tra thay đổi TKB"}
+{"id": "tt14", "text": "so sánh thời khóa biểu đã lưu với file của trường", "expect": "timetable", "why": "so sánh với file"}
+{"id": "tt15", "text": "lớp nào của mình bị hủy trong tkb mới", "expect": "timetable", "why": "lớp bị hủy trong file mới"}
+{"id": "ttn07", "text": "đổi phòng lịch học IT1110 thành D9-105", "expect": "task", "why": "bẫy: sửa lịch (thao tác), không phải đối chiếu"}
+{"id": "ttn08", "text": "muốn đổi lớp thì làm thủ tục gì", "expect": "advisory", "why": "bẫy: thủ tục đổi lớp"}
+{"id": "ttn09", "text": "hủy lớp 742001", "expect": "task", "why": "bẫy: hủy đăng ký lớp"}
+{"id": "ttn10", "text": "lớp bị hủy thì có được hoàn học phí không", "expect": "advisory", "why": "bẫy: quy định khi lớp bị hủy"}

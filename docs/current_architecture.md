@@ -1,0 +1,81 @@
+# Kiến trúc BK-Copilot đang chạy
+
+Tài liệu này mô tả mã hiện tại sau bước F4. Các đề xuất dài hạn nằm ở
+[bản thiết kế](student_ai_agent_architecture.md); chúng chưa phải tính năng đã triển khai.
+
+## Thành phần
+
+| Phần | Hiện trạng |
+|---|---|
+| Giao diện và API | FastAPI tại `app/main.py`, giao diện React + Vite + TypeScript trong `web/` (build vào `app/web/dist`). Có 59 route theo kiểm thử kiến trúc. |
+| Chat và tác vụ | `app/core/chat/api.py` giữ thứ tự ưu tiên của các nhánh; `app/core/tasks/task_agent.py` xử lý tác vụ và xác nhận. `request_id` dùng fingerprint và receipt để phát lại an toàn. |
+| Tra cứu quy chế | Mode luôn là `auto`. Phần truy xuất văn bản là BM25 cộng vector E5 cục bộ (ONNX, gộp RRF, `EMBEDDING_HYBRID_ENABLED` mặc định bật); khi vector chưa sẵn sàng thì dùng BM25. `QuestionRouter` chọn thêm GraphRAG (`graph`/`hybrid`) theo từ khóa. Câu trả lời cần ít nhất một đoạn BM25 có nguồn: không có thì từ chối (404) và không gọi GraphRAG; bản tổng hợp GraphRAG chỉ bổ sung, không bao giờ là căn cứ duy nhất. Trích dẫn là đúng các đoạn đã đưa cho model. |
+| Dữ liệu | Chat hỗ trợ SQLite và PostgreSQL; lịch, skill và đồ thị cá nhân còn các kho riêng. Chưa hợp nhất schema. |
+| Skill do ứng dụng sở hữu | Mỗi skill khai báo trong `skills/<skill>/skill.py` (route keyword, action của TaskAgent, hook) và được gom ở `skills/registry.py`. Lớp manifest tin cậy và `handler.py` đã gỡ ở commit 35f5be5. |
+| Skill người dùng | ZIP khai báo được kiểm tra khi upload và không được chạy mã Python/JavaScript. ID built-in và registry tin cậy được dành riêng. |
+| Định tuyến | Không còn cờ `SKILL_ROUTER_ENABLED`. Route keyword của các skill chạy trước TaskAgent; `app/core/tasks/gate.py` cho câu hỏi thuần đi thẳng tới hỏi đáp mà không gọi model intent. |
+
+## Luồng tin nhắn hiện tại
+
+```mermaid
+flowchart TD
+    U[Người dùng] --> API[POST /v1/chat]
+    API --> R[Kiểm tra request_id và fingerprint]
+    R -->|receipt cũ hợp lệ| REPLAY[Phát lại phản hồi đã lưu]
+    R -->|yêu cầu mới| LEGACY[Kiểm tra ưu tiên trong chat_api]
+    LEGACY --> TASK[Tác vụ và pending]
+    LEGACY --> PROJECT[Hỏi đáp dự án]
+    LEGACY --> FORM[Soạn mẫu đơn]
+    LEGACY --> USER[Skill người dùng / DeepAgents]
+    LEGACY --> QA[Hỏi đáp quy chế]
+    TASK & PROJECT & FORM & USER & QA --> SAVE[Lưu state và receipt]
+    SAVE --> RESPONSE[Trả phản hồi]
+```
+
+Mỗi skill tự khai báo route keyword và action trong `skills/<skill>/skill.py`; không còn shadow router,
+handler tin cậy hay cờ `*_ENABLED`. Thứ tự ưu tiên, vị trí claim và lưu receipt thuộc `app/core/chat/api.py`.
+
+## Luồng xác nhận
+
+```mermaid
+flowchart LR
+    ASK[Yêu cầu có tác dụng phụ] --> DRAFT[Tạo bản nháp / xem trước]
+    DRAFT --> PENDING[Chờ người dùng chốt]
+    PENDING -->|chốt| VALIDATE[Kiểm tra lại trạng thái]
+    VALIDATE --> EXECUTE[Thực hiện bằng đường cũ]
+    EXECUTE --> RECEIPT[Lưu kết quả / receipt]
+    PENDING -->|hủy hoặc chưa rõ| HOLD[Không thực hiện]
+```
+
+Sơ đồ diễn tả ranh giới chat hiện có, không khẳng định mọi API phụ đều đã đi qua
+approval gate. API `/v1/planner/*` cũ (không có xác nhận) đã được gỡ ngày 2026-11-16.
+
+## Link trong câu trả lời
+
+Câu trả lời do model viết chỉ được có link bấm được tới địa chỉ có trong nguồn đã dùng để viết nó
+(review F026, lộ trình Q12). Một link lạ (chép từ tệp đính kèm, từ một trang bị cài link, hoặc model tự
+bịa) vẫn hiện nguyên địa chỉ nhưng chỉ là chữ, không phải thẻ `<a>`.
+
+- Server gửi danh sách `links` trong `ChatResponse` (`app/core/links.py: source_links`):
+  - hỏi đáp quy chế và DeepAgents: địa chỉ trong các đoạn nguồn đưa cho model cộng `url` của trích dẫn
+    (`service.answer_links`); bản tổng hợp GraphRAG và tệp đính kèm không được tính;
+  - hỏi đáp dự án: địa chỉ trong các đoạn tài liệu của dự án;
+  - bản xem trước và danh sách có chữ do model viết hoặc lấy từ dịch vụ khác (tiêu đề, ghi chú lịch, tiêu đề
+    sự kiện Google, ghi chú bảng lớp, thông báo của cổng QLĐT): `[]`;
+  - skill người dùng: địa chỉ trong hướng dẫn và ngữ cảnh của skill;
+  - câu hỏi lại do model viết (`ask` của agent, `clarification` của intent): `[]`.
+- `links = null`: phản hồi do app tự soạn (trả lời tác vụ, danh sách mẫu đơn lấy từ bảng thủ tục đã kiểm),
+  mọi link vẫn bấm được. Đường nào mới cho model viết chữ trả lời phải tự đặt `links`.
+- Trình duyệt (`web/src/chat/Markdown.tsx: linkPolicy`) so địa chỉ sau khi chuẩn hóa: scheme và host chữ
+  thường, bỏ `#…`, bỏ `/` cuối. Lịch sử lưu trước khi có `links` mà có trích dẫn: chỉ `url` của trích dẫn bấm
+  được. Phần đang stream: chưa có link ngoài nào bấm được.
+- Link trang của app (`[Kết nối](/connections)`) luôn bấm được, mở trong cùng tab; `//host`, `/\host` và
+  `/v1/…` (API) không thành link. Link `mailto:` của thẻ soạn đơn nằm trong thẻ, không qua Markdown.
+
+## Ranh giới đang giữ
+
+`app/` còn các façade để bảo toàn import và điểm monkeypatch cũ. Kiểm thử kiến trúc
+(`tests/structure/test_architecture_imports.py`) còn **2 ngoại lệ import**: `skill_bridge → registry` (có chủ ý) và
+`custom_skills.skills → registry`. Skill người dùng nằm ở `user_skills/`; hướng dẫn của orchestrator ở
+`skills/student_qa/scripts/deepagents/prompt.md`. Xem [cách thêm skill](local_skills.md) và
+[việc còn lại](remaining_work.md).

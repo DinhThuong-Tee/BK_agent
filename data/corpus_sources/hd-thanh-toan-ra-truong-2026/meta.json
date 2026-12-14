@@ -1,0 +1,23 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/73/huong-dan-lam-thu-tuc-thanh-toan-ra-truong",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "fb2ef78428dd1ab141e4bdd9eeca46a1546c648c37f00aae56d77ea77bf47bea",
+  "bytes": 4615,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 73,
+  "title": "Hướng dẫn làm thủ tục thanh toán ra Trường",
+  "time_create": "2026-07-29 17:09:21",
+  "links": [
+    {
+      "text": "tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen%20Viet%20Tien/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc"
+    },
+    {
+      "text": "tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen%20Viet%20Tien/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc"
+    }
+  ],
+  "embedded_images": 0
+}

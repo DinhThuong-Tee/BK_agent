@@ -1,0 +1,42 @@
+{
+  "url": "https://smse.hust.edu.vn/vi/dao-tao/dao-tao-dai-hoc/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "text/html+application/pdf",
+  "page": {
+    "url": "https://smse.hust.edu.vn/vi/dao-tao/dao-tao-dai-hoc/",
+    "sha256": "03e560a5b72c18575789846b052e572b651570054c903e49a27536724a3c25a5"
+  },
+  "files": {
+    "ms1_khung_k65.pdf": {
+      "programme": "MS1",
+      "url": "https://smse.hust.edu.vn/uploads/smse/dao-tao/2023_07/mse-k65-khung-ct-cu-nhan-2023-10-19-upload-web.pdf",
+      "sha256": "9abfd5ece6d1e63f1296e73963b7d95b1ed816a07e1412cfb2976edeea986716",
+      "pages": 8
+    },
+    "ms2_khung.pdf": {
+      "programme": "MS2",
+      "url": "https://drive.google.com/file/d/1iX4oCXHYmRlFdYl-iN20SCfYAKgDbe4T/view",
+      "sha256": "95aa50be7f6138e1fd136a8cf1dbe910fbd3270af894bcb4cd9d514f745c6564",
+      "pages": 4
+    },
+    "ms3_khung.pdf": {
+      "programme": "MS3",
+      "url": "https://drive.google.com/file/d/1xw0Yuah69a2qSOnn624DUIVnowpSEWhf/view",
+      "sha256": "25a917b2f5412ec831ca65f77a38440cc87cc16c4cee125bef6630e74dfa1278",
+      "pages": 5
+    },
+    "ms-e3_program.pdf": {
+      "programme": "MS-E3",
+      "url": "https://drive.google.com/file/d/1-iJ-Sx6ooYzIk5tMsNY9tJNF5zyhWyaM/view",
+      "sha256": "5131e297b9ab90e8bd351f921237e16e437054cc5a49cfc1c8058401ae940f8d",
+      "pages": 15
+    },
+    "tx1_khung_k67.pdf": {
+      "programme": "TX1",
+      "url": "https://bktextile.hust.edu.vn/documents/71926/0/Khung+CT%C4%90T/74967b23-496a-4b62-8de4-85e3e0f10801",
+      "sha256": "cb43c60367a19dfdbea951846dce56f59e6820f409b82ce27cabb460f3683c89",
+      "pages": 10
+    }
+  }
+}

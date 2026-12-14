@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "corpus_version": "hust-source-isolated-v4-2026-11-14",
+  "reason": "Prompt B: stable source IDs, source-isolated chunks and section context",
+  "aggregate_algorithm": "sha256(sorted(filename_utf8 + NUL + raw_file_sha256_digest))",
+  "aggregate_sha256": "e7aabcfbfb3155f1396b763a284f61c3e42648950be4f29b4e9608b0b78420ae",
+  "files": [
+    {
+      "name": "kb_01_quy_che__qd5445-2025_01.md",
+      "sha256": "39b38c43ee5b0d66b87ed64d44fb4737bb8f8e52ef47e6f8f49574a310d00bda"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_02.md",
+      "sha256": "dd38f19c1a86a0cf008bb2cd6d4108473618aa3791ce3c043b7d4b75944678bc"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_03.md",
+      "sha256": "d43b1c58713ec2e0e4a88e80a6815b5da8203d28bbebfda609d033dd46b70888"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_04.md",
+      "sha256": "1dafceba0831f63b23eeddaba72c996fffb8c1a1e193d916742329137966e321"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_05.md",
+      "sha256": "cfd16dbbdc982426174fdf8a80e5358aa937c89bdb853cb163a7ae017ed962b0"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_06.md",
+      "sha256": "da0a0154e20cb795123e9a4be1589805c57bf68c06e57b26613a72d7f3bdf563"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_07.md",
+      "sha256": "20466cc2d1feda79dddaf1aca954686ac483d24e0f9b8b5aa90ab5bbb70275b9"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_08.md",
+      "sha256": "42faf643bd85fd54856e4954d275c739b6577a33dea50e6c8ed5232279b95991"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_09.md",
+      "sha256": "d9c53cdc4bf858bb06e4b91526ea544a673276eea99ca6d5fdfd05be3bed1310"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_10.md",
+      "sha256": "7dd822da0602779ab177eec6ffcabfa94576ffb3147d8aa36fab434bf87b74ad"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_11.md",
+      "sha256": "f33e89d5fe5e4b701a685f2251ab52eb8d128038ce2e62480bad43f55d6d9e39"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_12.md",
+      "sha256": "aa05f845f139c1a103f07c377636b14103e1a68d556fa5ff8a605cf28d217560"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_13.md",
+      "sha256": "d85903c9af5a2c620e87a44a84d96fde64dbc9826d71b3c3f074b3645e4aa949"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_14.md",
+      "sha256": "0b769dfc4e5d7db17f7924b3818e6f7788582c9c02dfa6416808e1670ec81dba"
+    },
+    {
+      "name": "kb_01_quy_che__qd5445-2025_15.md",
+      "sha256": "5968a0f0f806cbfff478a8cecd64ee3efbb730a19b6456d269a9086a86c9b4b4"
+    },
+    {
+      "name": "kb_01_quy_che__thamkhao_01.md",
+      "sha256": "f5dca182dc88466ea5b961e26157a6a8744d3c5d4d0fa768ec05aa53bdc9c748"
+    },
+    {
+      "name": "kb_01_quy_che__thamkhao_02.md",
+      "sha256": "233252ba6df36c676ae9f1502d1ac62f83f8c05907c37fd74260044ad32defaa"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__qd5445-2025_01.md",
+      "sha256": "07fe2acc70c70fc9c8ac9a16899e63061b737dc068b46326dc9718cdf4908278"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__qd5445-2025_02.md",
+      "sha256": "c98b2770a8476d5584f5a83bced06794f486a9412fa189f07e83bcaa64cc4ef0"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__tb-dangky-20262_01.md",
+      "sha256": "8f87b1ee81132049409ef8dfddebf0f38ec45ff90709583b4bb54bb6916ccac9"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__thamkhao_01.md",
+      "sha256": "90a406c6c2ce2aeaa7f09d5dae23bd6e71e68d432f962991e6b6e06b8c126f7d"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__thamkhao_02.md",
+      "sha256": "e8f5412c1ce4764f4b1a6b40a45b24d0fdf356ee62c857b71b803b665415db0a"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__thamkhao_03.md",
+      "sha256": "72b0e0ed6a91d7997ee54e150b2dd5867d26794f86cdcfcb17487225960f59a8"
+    },
+    {
+      "name": "kb_02_dang_ky_hoc__thamkhao_04.md",
+      "sha256": "2c7959fb89b97ceb88e53823215ed2fe5164dc0b6cc045c33c53a2d3d5040dca"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_01.md",
+      "sha256": "7d1e9ce163a9689c62873e4e00d3a97e076391b5a232be06e6f2b87b600ccc57"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_02.md",
+      "sha256": "0da5087895f179a5791885a53c01c848fcb9e4a043afcecf335fb4f660372bcb"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_03.md",
+      "sha256": "9439d04b6dccbccc68ada879ab91a7122b0fd15eb51f9d8913905c25d2b47bd9"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_04.md",
+      "sha256": "0667de7fb54d38ad2373e5c3f5fb7e216891851ab6defeb480dc1c075aae2906"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_05.md",
+      "sha256": "3b08d95cecd04cd989a8f33a71d88ec329acdd21eeea18f0889ed202475fcf7a"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__qd5445-2025_06.md",
+      "sha256": "3219716274aca6e5d44dbd33da9dd67275da5629cab0361ad0aa780273067e43"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__thamkhao_01.md",
+      "sha256": "d64a52db4f1f378961ca4c6f622716601f32f4d899f3427fd1b30d0cea52f6a6"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__thamkhao_02.md",
+      "sha256": "c6924fa165bb37143445e4932a3ff36ba4fdc27aeba4281013b2bc9809b2a2a2"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__thamkhao_03.md",
+      "sha256": "4e525502a2dd8769d52ed3e633f3642d07e06e766f5cea2588de7edc18fcadd4"
+    },
+    {
+      "name": "kb_03_diem_va_danh_gia__thamkhao_04.md",
+      "sha256": "8fbedd164907e21250004ba4ac60d3e420577cc072197dc28415e98c4433b86b"
+    },
+    {
+      "name": "kb_04_phuc_khao__qd5445-2025_01.md",
+      "sha256": "2b0e7eb921bdff42b9c91ae9067c7dca7e1c20beda135159be97e54ea6767c00"
+    },
+    {
+      "name": "kb_04_phuc_khao__thamkhao_01.md",
+      "sha256": "f8e98f2a691d81b98c04585ac3c62cfe29100d9558c39699f95683b8bd97263e"
+    },
+    {
+      "name": "kb_04_phuc_khao__thamkhao_02.md",
+      "sha256": "0b2ae15e873d2c6702f0f1582c6ef981d9c634516736c69f54ca2fab1538985a"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__qd5445-2025_01.md",
+      "sha256": "1bedb1616569e0cf2780eb387dee016e81bac571cb5c133a22ac40a1d7dc8feb"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__qd5445-2025_02.md",
+      "sha256": "ea412a4a374511e8fddc71ba61c2720e4fbada4cc1a7e3c4a8a31adb840f553f"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__qd5445-2025_03.md",
+      "sha256": "9684bc4891d50dd644701674567bc7a349f05251c43c12bf2fe2426473e529ba"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__qd5445-2025_04.md",
+      "sha256": "27f1a4258b0479da10b0453be39983891c0f7fb4fba065d88b1e81494eecc327"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__thamkhao_01.md",
+      "sha256": "875741876741aba4c7df150876de6eb37016a622c2d56414f2e1ed4c4dcbf02f"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__thamkhao_02.md",
+      "sha256": "171cdc47c737224a567d1397cce6ec39eb207ccde807a9362df89df97920b5f9"
+    },
+    {
+      "name": "kb_05_bao_luu_thoi_hoc__thamkhao_03.md",
+      "sha256": "e81ed0e24bec4d85abec1f344d43af3d0a9edbc7916b1acd427cfdc8062a34f3"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__hd-datn-soict-2025_01.md",
+      "sha256": "0ea0a1627580cb4d68902483359345aa5ea3161684e88ee227ff6c15f3a0891f"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_01.md",
+      "sha256": "fd3feaf93f30ffe26d5ed97d70f1abcbbe7bfdeb48ef5aee2dfd284dc7424986"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_02.md",
+      "sha256": "4b9eccf7c339c14f91487431dae74699b9cc33d0740b782f051ea4671012eb12"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_03.md",
+      "sha256": "4d347e1a4c0d76c78fb0fcef2c0ca0c4519a0dc8bb7a5c7a6fc408a2b3e249c1"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_04.md",
+      "sha256": "edd4c5ed0dc6a7bceb0115f567db7de451287e0297d314448ae112e63a9bb6e3"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_05.md",
+      "sha256": "a96f6894a13346dafc71e24eb7fbc1eff9b8fd669f9cc91bf1f8a8e31f55c195"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__qd5445-2025_06.md",
+      "sha256": "b66474bb18e0a5e2f8b283d2d6e3a09f64a46512230e1f9af4325e209a2c08bd"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_01.md",
+      "sha256": "ffa0f5a1722ed683615a6f9fee273ce3224a69b3b469a126f2ccb2dfc1e83274"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_02.md",
+      "sha256": "fd25969a2e7812f07dda524b7750ad164307a20980b16cd6ef39b093bb442cb6"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_03.md",
+      "sha256": "43a326a8afeff54a06f1984511af698fbb4555b9577f1654e1cc5cf04d06c881"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_04.md",
+      "sha256": "30229aea440aee0828a8e59badf1c0550b03c13e0cb4d6c1e38cbc4a1211aed7"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_05.md",
+      "sha256": "91ad982f429708440d70a12fa8ea6f7619e307c4239451c9cf27f9c11c3dea49"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_06.md",
+      "sha256": "041510c8dee5027513f546dc18c6b48b43ecff422aafc0e0271da73d3df335fb"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_07.md",
+      "sha256": "f4f632a01e1cd1bb5b4f34a97a6cd43b830bb3493af0644f00685f2d3914da53"
+    },
+    {
+      "name": "kb_06_datn_tot_nghiep__thamkhao_08.md",
+      "sha256": "5f676554a8e4bd2bfc3c208dce60c627dcb7567f0771f8028cfb2685e02a926a"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd5445-2025_01.md",
+      "sha256": "57a99b089fde2f88689fa8ba227bf0b58b04c973b3b9dd5247d7f2f757a5bc9c"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd5445-2025_02.md",
+      "sha256": "5af90f9afbc692ce14e7b815db0fc9333d23eaabf01c977811fd6437954826a7"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd5445-2025_03.md",
+      "sha256": "2c65e359edde6509bd7cf97e6dd9bc2b212daf0dfbce8f9c1d4c6b55d33da2a9"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_01.md",
+      "sha256": "ea208166954aeef998d6499ac38f29d42b4ff29d1f5e3cede53cff18eeb6cae9"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_02.md",
+      "sha256": "11ca1f66f5050d0d95afa5f28d8b7f3368d4310373e40bba0a50f4138c1b340f"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_03.md",
+      "sha256": "3b590f0c56ef436731b25eecb462dcf11e8123efbbc405f6a218b4d4ff8c3520"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_04.md",
+      "sha256": "fa62910028f91e11abf699126337d59b15b89340212e78ec54d40a59f5b61602"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_05.md",
+      "sha256": "eb1e97b5dcf587236e0fe64cd6332b018564d2cc21e48fd960ae59840c4d3b10"
+    },
+    {
+      "name": "kb_07_chuong_trinh__qd7737-2024_06.md",
+      "sha256": "cef40792edf18308bca6662827018684ea5737296b118d20786a596672c2b04f"
+    },
+    {
+      "name": "kb_07_chuong_trinh__thamkhao_01.md",
+      "sha256": "85fb7a40e12944d6b495b9296e8754e40fdd28ef844bb6df1ce4eec5e994aee2"
+    },
+    {
+      "name": "kb_07_chuong_trinh__thamkhao_02.md",
+      "sha256": "e29721dfed0c6da0ad2205480e0b390f660ee2a05f99341ee041b4d68df2b6e4"
+    },
+    {
+      "name": "kb_07_chuong_trinh__thamkhao_03.md",
+      "sha256": "31f724720d92d0f1dac7f7ffd864dbdb1280a2d270be4d90d548ab2d8fb36145"
+    },
+    {
+      "name": "kb_08_tai_nang_k71__thamkhao_01.md",
+      "sha256": "4fcaf41930388b1cad781a085d5144f18fad5f9b8e1be3bc1b692802260f90cc"
+    },
+    {
+      "name": "kb_08_tai_nang_k71__thamkhao_02.md",
+      "sha256": "e35c8558e27120472490109658f9fbadab5ecb9715a37a617a7520b3e6703f69"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__hd-ngoaingu-2026_01.md",
+      "sha256": "9755fd9601391b2df2c50bad88cf57c9c431a7c9f6368a6927e8b377cfb04fce"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_01.md",
+      "sha256": "02b936e804acec4437b93bed22f48da01fa3e6b45ec709cb2be5fcde1eda26ff"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_02.md",
+      "sha256": "b6112d8183210c428a019c593624bc7fa84e6c579351434415f31f79eb4a15cb"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_03.md",
+      "sha256": "5503cdf1f60dc9c2e13973ab3ba223384832bb76af4fb5e0445d406eb1b392e6"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_04.md",
+      "sha256": "7051673e445aa1a065a1b4c7b87df2bc89a0f1a4fdac23cffc5c9d62bae15838"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_05.md",
+      "sha256": "9102c99893a55a94d4d8e393cfe333b408fd02662a5c7d0b774439ca2c88ecd2"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_06.md",
+      "sha256": "92fb4f1ec8d1a9ec39e00d833a097dbb065ec3c18b66ac5421d32e6fbcf83f93"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_07.md",
+      "sha256": "66b68426c9c54ae963b73f90186b82b90769ad01adb34f7ff8634e786d0d10a9"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_08.md",
+      "sha256": "022d4f28008bf250990f5dfa4e6e3932939d26c8da3992c1b930a1fb5f53caad"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_09.md",
+      "sha256": "25a54cae518de8965b62874964e054d5f0ad2815770f0ffff0df8b16f0079e70"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_10.md",
+      "sha256": "aca3b953eaf69053752ed0ed97b9c98ea66b2433927620f25549d266deaba61e"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__qd10728-2025_11.md",
+      "sha256": "b5d37463d8b7926bb7ddfb299445e74a1a3600e94b2472b3d20e1bcc8aacbff5"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__thamkhao_01.md",
+      "sha256": "0109eaea1d6ce56e80e7c265f5e0cafae4d1c45cc11a6825a3cd77b080ec71d5"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__thamkhao_02.md",
+      "sha256": "2dcf12df33a615b93325455e062fdbc02617cd2dd047594f0c9d093e2ee29cdf"
+    },
+    {
+      "name": "kb_09_ngoai_ngu__thamkhao_03.md",
+      "sha256": "ead6546819d9ae5afa4d5042bb411727a92d9b27246696c2ffb0a34b51561306"
+    },
+    {
+      "name": "kb_10_tan_sinh_vien__thamkhao_01.md",
+      "sha256": "4a074f3b758cf06d4d7b041efc60a8084da264831a844007922de30156184ef2"
+    },
+    {
+      "name": "kb_10_tan_sinh_vien__thamkhao_02.md",
+      "sha256": "b35dbae15dab9b495d2754e61a9d20357e20dfcd31dbf5ca5daa867abc796423"
+    },
+    {
+      "name": "kb_10_tan_sinh_vien__thamkhao_03.md",
+      "sha256": "11a2e7a51023c9ab8654d5c30bb056bb13227e5f0b9b3bc673212ebb1103c5f5"
+    },
+    {
+      "name": "kb_10_tan_sinh_vien__thamkhao_04.md",
+      "sha256": "38312f3de1071d72faf0ec015a522680a14def1a23664725d70caf6125e65d7b"
+    },
+    {
+      "name": "kb_11_hoc_phi__qd12006-2026_01.md",
+      "sha256": "db7855f7c46472a62178761273ae45b0cad78fd11f64ae54dfb7c5aaea68a6a0"
+    },
+    {
+      "name": "kb_11_hoc_phi__qd5445-2025_01.md",
+      "sha256": "61e03dc8d1405a4f7eb81dbccfc8428888d92e061574cecabc149c52db09c87b"
+    },
+    {
+      "name": "kb_11_hoc_phi__tb-hocphi-20261_01.md",
+      "sha256": "7056f349f8ddddcf12b7cd17ec72dc846944236ddc0a4a1b621eb1fd926b4207"
+    },
+    {
+      "name": "kb_11_hoc_phi__thamkhao_01.md",
+      "sha256": "c37afc30b0b39c91f5408a798b24d7baa21080b2edc2f52682f2fe7c574bb5c3"
+    },
+    {
+      "name": "kb_11_hoc_phi__thamkhao_02.md",
+      "sha256": "baccbba70350c12e1a3a4860c456f0b361c547bda2ed1618c5385368ae713bc5"
+    },
+    {
+      "name": "kb_12_hoc_bong__thamkhao_01.md",
+      "sha256": "d7ce5bffbad72427ac75d5b77a1dae3ba8c3edcb58043f2d482ea41fec09438c"
+    },
+    {
+      "name": "kb_12_hoc_bong__thamkhao_02.md",
+      "sha256": "5919feeae75f91ba28f509244245f41bae4e600c86feb35f865001a1c8e4e1f4"
+    },
+    {
+      "name": "kb_13_ren_luyen__thamkhao_01.md",
+      "sha256": "8df6d4e685ef5c566cbe9844699053523a3e304e26a08a3c1269d632054c12e4"
+    },
+    {
+      "name": "kb_13_ren_luyen__thamkhao_02.md",
+      "sha256": "61d955c45e9d8c407659df969f0e5bd09086b9f6198ee0f305b1613da4f92f93"
+    },
+    {
+      "name": "kb_13_ren_luyen__thamkhao_03.md",
+      "sha256": "d46ff5f07c17a78c36a88223ec746a42d46ccb2d7b07727b84da914637afdd32"
+    },
+    {
+      "name": "kb_13_ren_luyen__thamkhao_04.md",
+      "sha256": "6985f48d06965a87e7b6c15848c0729b75be8d4051c949fe0f8956cde5520bc4"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_01.md",
+      "sha256": "edeb44cc9690992ef65bb6b257cb0aa4faefc17c8812c63aa0cba6297f9a61c7"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_02.md",
+      "sha256": "ef95dcf10f0798648f3a93d153d6c7af2f7b769c5bc3040d9bbcde993e07cc5c"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_03.md",
+      "sha256": "3b6054146fdb43af2ff56bcdea9f9fdd4cc6f301a7e4bd086a098092a30aac6c"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_04.md",
+      "sha256": "c11f9c2f508d01d1ff596b89bf84494f21920f0c459e5d98eb4aa1a686a891c5"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_05.md",
+      "sha256": "f8003e2bbca4066472c8347f318ebfa81faa469639f149592e8bca20e4f0282e"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_06.md",
+      "sha256": "0d412b25c2dc8a64d9b2b9bc10dc85094b3559f0fbb6b23f51cd3627a3a1ffb7"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_07.md",
+      "sha256": "e0d7addddd563e7cdee3b5fb09c5737c632fe564982462b17456fb9353ee9244"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_08.md",
+      "sha256": "81f59d98d3b7193b1e500f7ff5b28fd912af8148c51ec2420c8cee54594b578b"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_09.md",
+      "sha256": "00ed1fe29043dbec3374da5dd39d834269822b770c931ae26420f76d783ec50d"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_10.md",
+      "sha256": "76fa0262c1a313a9653e0967c9851b33ca1287c9aea292a2cc1fb654790b1026"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_11.md",
+      "sha256": "0eaa852ef6c4c4e9d387d31fff86f295471b9a5af186c838e73e6dd80b3e0013"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_12.md",
+      "sha256": "a4db483c6b0ead9b190f7227c0d5bafae3c97857a6649fde9c495657b9a49c0a"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_13.md",
+      "sha256": "5a1d27f30bf88b9dd3b5fb6d3c418e31d09be53027d5768847106423003f879a"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_14.md",
+      "sha256": "7f77b34306c9ce9cf04e61a897e9337be512d97473f00145564b3ff164f04a65"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_15.md",
+      "sha256": "26b12fed997edf540d7c7d6f436f56525dcef18f8881358e73f7e09dda389377"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_16.md",
+      "sha256": "9628f4ba0c911126ebc1ed95b964b718c552ddd86ec159b5b29ed0aff281fbfa"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_17.md",
+      "sha256": "3a3080036342130d79789ef95f3d3dc6b4a4d3ad518f37f0019107b54f69b69d"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_18.md",
+      "sha256": "6fcda62ec9292467a9f9177a991728c97a2b4a107ddf5999a0a54d24b2942c8d"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_19.md",
+      "sha256": "f6b3236c471b887a7f1bcadc4a2de2fb0af1f2c1506016a756ef3e7363de1788"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_20.md",
+      "sha256": "4e4a81e12c4a62fb23eb031e2594ecd1f5fae6fb58e4c927d6c2b99bed94ac13"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_21.md",
+      "sha256": "066a5eaf001a02aa7d5ab9e7e42585af151f5c82da2ee17a0107e38e8e3c1daf"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_22.md",
+      "sha256": "79b997675b2c31742693bad85102e59a7257a17fa74c4deee6379887fc652b34"
+    },
+    {
+      "name": "kb_14_ky_luat__qd12333-2025_23.md",
+      "sha256": "f8259abc6a6f4842d94d024663cfed2baa1372ff2278e7103c969423c6b42e2f"
+    },
+    {
+      "name": "kb_14_ky_luat__qd5445-2025_01.md",
+      "sha256": "8f3df37fb7e6145d071a3cac11f70218e535ba91b9553053e63ec9a2cdede8dd"
+    },
+    {
+      "name": "kb_14_ky_luat__thamkhao_01.md",
+      "sha256": "3597cc3ffef16c1153c64274df64719a90d3afddb73b20302ef09f5c84d8a59e"
+    },
+    {
+      "name": "kb_14_ky_luat__thamkhao_02.md",
+      "sha256": "6e74a9715905804fc6da0af63d50a1f4222efa344822f96cc9643aac48b8b301"
+    },
+    {
+      "name": "kb_14_ky_luat__thamkhao_03.md",
+      "sha256": "92764f2ab37dc542c9201b5849cbcc5c896a226dd3c3d1bf01345d0ebdc6ba9c"
+    },
+    {
+      "name": "kb_15_ke_hoach__thamkhao_01.md",
+      "sha256": "5708b512d1bed07c52c35dffef97b6c206b408493b278bd18c412d7a18906f4a"
+    },
+    {
+      "name": "kb_16_ho_so_giay_to__thamkhao_01.md",
+      "sha256": "4dc53fd1bbc813613ef492dd62a087d9ab8b20b77ca20be9a689c76b19cd05ed"
+    },
+    {
+      "name": "kb_16_ho_so_giay_to__thamkhao_02.md",
+      "sha256": "3be77237e6506fa6a1063fb67c7f731837a6628bfaafc42820c661c9580e5e5b"
+    },
+    {
+      "name": "kb_16_ho_so_giay_to__thamkhao_03.md",
+      "sha256": "411b921e6aecd6b757627efab76e61e893a801036acc4e7f00bad06e41406ede"
+    },
+    {
+      "name": "kb_17_don_vi_lien_he__thamkhao_01.md",
+      "sha256": "85508fe918ba9bfeb37165030a557637dc4e955c5f32a0612dddb55d1b471d59"
+    },
+    {
+      "name": "kb_17_don_vi_lien_he__thamkhao_02.md",
+      "sha256": "3f4a9bc6a8afa3a4de016a27ee9b3b5e6ede63e76225b3cb22dd8b941684acbd"
+    },
+    {
+      "name": "kb_17_don_vi_lien_he__thamkhao_03.md",
+      "sha256": "87e1e4d3d614c701626b724052a1f200ec15e7f11a3eb5d33d8660b1e07efb91"
+    },
+    {
+      "name": "kb_17_don_vi_lien_he__thamkhao_04.md",
+      "sha256": "899a06aa2a735cfe06d8e27a89099c557ff8a5bd51a2d7f0d05c61ef9c42b816"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_01.md",
+      "sha256": "bffa263bfd60f754fa926938d96a1f36a78596d3efeddc5965aa4f58bffd5512"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_02.md",
+      "sha256": "63a89a3e8491a54b89ce2fba673ff97d78b3857aff4de403eb498a142d217104"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_03.md",
+      "sha256": "86d4ae79add7edebc15afe8e5c79596358d8ce4a30003b8cd49ff6b552831ac9"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_04.md",
+      "sha256": "b0c5b2ef234c0cef517c08e011b97f0e0d67b047169a22c311eb644129908b1c"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_05.md",
+      "sha256": "ebe5178d4bfdba5bdc2758244bd11f531d7470a8e08c089f29b9673c7a0b8d36"
+    },
+    {
+      "name": "kb_18_he_thong_so__thamkhao_06.md",
+      "sha256": "0f3a946db51e3286309a2a382b3365991f57e91c63a6803cf0160331b725df5a"
+    },
+    {
+      "name": "kb_19_nha_o__thamkhao_01.md",
+      "sha256": "41f00239caa47eb363ef7e2e3a864cc1f83256cc8ff9adaee114439c41a43876"
+    },
+    {
+      "name": "kb_20_bhyt__thamkhao_01.md",
+      "sha256": "b9c09b754d71cbf6a9b188b43c6544bb3c624464ce88f393fdd3994d44b84c28"
+    },
+    {
+      "name": "kb_20_bhyt__thamkhao_02.md",
+      "sha256": "83ea122d36c6eb190a36692aa1a26365f5f91586f56f19e04cf46432a6c5e279"
+    },
+    {
+      "name": "kb_20_bhyt__thamkhao_03.md",
+      "sha256": "1642c5e98a0106c554d9c8bb3d6f5eafe4eed2d6ffa16fb152cfd0f06bbc6758"
+    },
+    {
+      "name": "kb_20_bhyt__thamkhao_04.md",
+      "sha256": "8beff3ac5df532c28af4b673fd7966cb15e37f8f2b08c515923506bd1a903b45"
+    },
+    {
+      "name": "kb_21_tu_van_tam_ly__thamkhao_01.md",
+      "sha256": "640debc3b3fb183763378ff51c8592573841b86ff805eac8e79ab0f016b2e8de"
+    },
+    {
+      "name": "kb_22_di_chuyen__thamkhao_01.md",
+      "sha256": "21f732e006fae5bb1373a59fd315215a5851590d08ae626371e32473b015f790"
+    },
+    {
+      "name": "kb_22_di_chuyen__thamkhao_02.md",
+      "sha256": "0d170ecd149411d8340601d000977930e9da21492a6d7880b3f069a4610a4ae7"
+    },
+    {
+      "name": "kb_23_thu_vien__hd-thuvien-2026_01.md",
+      "sha256": "fa1399989815ccb27aab8db54d3121e8ce08cbc2f6643a45df6c5112a5b9fe32"
+    },
+    {
+      "name": "kb_24_thuc_tap__thamkhao_01.md",
+      "sha256": "e9f12a5a28f96ddd48b3b3e8badb8842d49e801184a5a8b68eeab768db83e202"
+    },
+    {
+      "name": "kb_24_thuc_tap__thamkhao_02.md",
+      "sha256": "1b46ec636fc8d539d146d525b4884500b9eab0775b464f8c99282790fc2b9f55"
+    },
+    {
+      "name": "kb_24_thuc_tap__thamkhao_03.md",
+      "sha256": "3739a7208ac26fa1696048027cdb69712ef73822f38603cbb9bf86bb7c7a8b6c"
+    },
+    {
+      "name": "kb_24_thuc_tap__thamkhao_04.md",
+      "sha256": "40bb31e6be82d47977c100c502ec86c0cdd8a323097ab66b1886786ead10ec2c"
+    },
+    {
+      "name": "kb_25_viec_lam__thamkhao_01.md",
+      "sha256": "63cc1e57512ee7ab6f4686d88a40abbf817ccac854f2fb92bb9d10722f23043f"
+    },
+    {
+      "name": "kb_25_viec_lam__thamkhao_02.md",
+      "sha256": "33d0cf868d40382fa78c3a63ceadec656db6c0c91ac390ad19d746dffe9eab0b"
+    },
+    {
+      "name": "kb_26_trao_doi_quoc_te__thamkhao_01.md",
+      "sha256": "dd53b3768c1fa652d5110f75d9099401410db88906c1439882b94558bc649067"
+    },
+    {
+      "name": "kb_26_trao_doi_quoc_te__thamkhao_02.md",
+      "sha256": "de4323fada8d1b5ca365db375016b67c29d205f029e41314bff3b9dd603478b6"
+    },
+    {
+      "name": "kb_27_nghien_cuu__thamkhao_01.md",
+      "sha256": "589d6991d57673b539c03de0d9bbdf181b19589044d11d809310fca80e5b4746"
+    },
+    {
+      "name": "kb_27_nghien_cuu__thamkhao_02.md",
+      "sha256": "af4689baf5d45e7b639a91c203f69f326106e14f4802c47993b746ef834e6136"
+    },
+    {
+      "name": "kb_27_nghien_cuu__thamkhao_03.md",
+      "sha256": "8f934c9b26ed913d13ea9a5890eba56a1300b0b307be0e7596a2232a35647f25"
+    },
+    {
+      "name": "kb_27_nghien_cuu__thamkhao_04.md",
+      "sha256": "97901bfaa8807f7a0db7a7b0ebd2d3f4a4059538387acda6d580598e0eb43c0e"
+    },
+    {
+      "name": "kb_28_hoat_dong__thamkhao_01.md",
+      "sha256": "370e3435d2bf2de7e868b6acb8c5c6920cb5a2d701212b61726642471ff98898"
+    },
+    {
+      "name": "kb_29_ky_nang_hoc__thamkhao_01.md",
+      "sha256": "f05a3a19ebbb1d3eb4898dacc05363d2337d6f9a5e92163d4d6233a1e9a699ca"
+    },
+    {
+      "name": "kb_29_ky_nang_hoc__thamkhao_02.md",
+      "sha256": "6ed64c5b2bc9dae8473176fb0f0aa4d67769e86f021ea7fb43aaab9caa19b20c"
+    },
+    {
+      "name": "kb_29_ky_nang_hoc__thamkhao_03.md",
+      "sha256": "ccc590dfadd7d19fb53af0dd611c0406f2508a1d174a219f31712ed7e7c7092d"
+    },
+    {
+      "name": "kb_29_ky_nang_hoc__thamkhao_04.md",
+      "sha256": "4fc6eb71db45c979d58a96aca0bd48b7bed1d2a48c4e9f0f277a3dbd18bc497f"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_01.md",
+      "sha256": "e3b16f9880efc772794352676b0052ecd14d735d8288eaa38c79abfa764ade9c"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_02.md",
+      "sha256": "c5e80dea5286d5f597ea11beb48319d9ba090bece56150e7bda3689d51aea319"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_03.md",
+      "sha256": "c860b5ee959d3c50882642ffe319bdca46d10fb547b5174302ab5fbe38a2bc06"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_04.md",
+      "sha256": "48f4d052ab4533a5d6b293d458255b0982be880e1e44a9377144f25ad95ef551"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_05.md",
+      "sha256": "fe11747183240dd89668c50edf53a05b558b05f748c8cc4588fed60b72958bc4"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_06.md",
+      "sha256": "1ca6dd76eeaa7059cec55d710f7c0f1e43ed3a6fbf00281d52786f76ccb0311e"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_07.md",
+      "sha256": "191972528a04a8bafc3804e890cff265397b6a467e378e6e5b180c5baa46847f"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_08.md",
+      "sha256": "7577478f4f7fba7c862543975b2ccaa56b607ef02394f6e4d80136ba526ceb01"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_09.md",
+      "sha256": "1ec6e474a225a057d12ccb5f78e7e0766b5bf4385b0dd7f6715a8ba53abaddc2"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_10.md",
+      "sha256": "9e227aeffcf72b7edc26f37cd32d878659d6dbf2d7ca198a971674a6e202a1b6"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_11.md",
+      "sha256": "6ad488b055cbff563ab7a18699151959ac540a903d992dc3cb99572a23bcd868"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_12.md",
+      "sha256": "f0429a38d0ef1b7ffb57f1313f6715efa436f785d78e97d62f3bc81e5dac90b5"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_13.md",
+      "sha256": "87e5cb1beb5041ef9b82217a1259b6e98bc2adc19b52eeaa23033e5b3ca4d49e"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_14.md",
+      "sha256": "42159ad5948aba154ccb89172abd745934868214e282041b48b2a4bb6ab1fcc2"
+    },
+    {
+      "name": "kb_30_hoc_phan_soict__thamkhao_15.md",
+      "sha256": "07c3fc973ef1f6504e728e0f2dcb7354243fc862c494038845c3b34ac3be63ea"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_01.md",
+      "sha256": "f6dd5812f93d82e0be985032a23da6b5ebba1dfd86907fbf896cd4f4f77388e6"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_02.md",
+      "sha256": "0ecd52204de71456b0269f213f3a31cc6c336686d86605822cdffd988e9cefd5"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_03.md",
+      "sha256": "e597c88162ddee97370640be615a0293f2d97b25cc2c49e139b8e797c400d9fe"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_04.md",
+      "sha256": "959ac79b08fdefb7e1edb13bbdd8cdf590df385daf69d301301a47fd21881461"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_05.md",
+      "sha256": "ac78449cc01220426c633612e277125ab76337f8ccbcf91bce012ae08c28d20e"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_06.md",
+      "sha256": "fcc47912e05b58d6781ebccfbf363d676adcbf818cc5914d5ee350b0f0f74245"
+    },
+    {
+      "name": "kb_31_hoc_phan_fami__thamkhao_07.md",
+      "sha256": "c4f5144559a46d2513e3f2a847be330c7a6db898c6973584769312238320788a"
+    },
+    {
+      "name": "kb_32_gdqp_gdtc__thamkhao_01.md",
+      "sha256": "0e2bf15a50a997de5edf77ad7fc4f343ac2745d80d9ec2d3219c7244468d432f"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_01.md",
+      "sha256": "facf2cd66b1aa660e33c85ee24881dc9af5863db7f5663986149ce0fa09bc113"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_02.md",
+      "sha256": "dc1f35e6ff91d756e3b1c3e69a2d88891b10f5216f1141eab71a964a0fda43a3"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_03.md",
+      "sha256": "cf6f00e01d9754600ef4107a7441855fcbef2c4eb2c91fa3e19340089c174a8f"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_04.md",
+      "sha256": "df5459877db0bb40baa0f683d155a7169c0be12d71036a9c9a8291b48451d1fe"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_05.md",
+      "sha256": "0295c826f5df3ce6e73333edbaba194a2ec4d56b36acf65f30bee4b704e39c23"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_06.md",
+      "sha256": "cd7ca5d82a487a16037cd23512bfab32212e41cee9fd7e498588e0aa6c8dcabb"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_07.md",
+      "sha256": "186b92f9d5fe7509093c8482739156360621326e8e7c86fa6237a7c5a096a3c6"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_08.md",
+      "sha256": "00667d11cd086b69bef0fa80dea21a0216a655a8bae808131f668c8b1d24529c"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_09.md",
+      "sha256": "ec60d3d77d63760752f9d70f85279b0c06e79762727357908bb0ad94159b4111"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_10.md",
+      "sha256": "0af27e0ef7bfa1c9e5c49cb6204bd25e6d6125764ebfac2c703c0425106743c9"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_11.md",
+      "sha256": "a74d61eb823f8dadf12cae4b5201c8172b774717e11b0af63be85845a938cb76"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_12.md",
+      "sha256": "48fbe062e64f4bc89acf9ca36995d7959a5415c9b1905308bda7f05ce2cc8eab"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_13.md",
+      "sha256": "2adca5b0d4c68ddc4fa1225906f1f5a1310680b513a65f00648155394c6ef0a9"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_14.md",
+      "sha256": "1310d915bed4585eb6159d17c0c9de6772da273989785dcf0172079b75f4f702"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_15.md",
+      "sha256": "7f7f8dbc46538968d60846f56abfa5e08d42633b42e3659e2a34ce0439f7eb2d"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_16.md",
+      "sha256": "b9be4094a705e115b7dd9bc6732e48631fbcfa9bf1aa533a1dcb7ef756637301"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_17.md",
+      "sha256": "fe111c61ebc960e8815a9439761712a9e18f8f9b27393231a5356477c35bf2cb"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_18.md",
+      "sha256": "942fe9571fac18993feacecb8949497431efb9f21455c88a7172fed31572ec68"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_19.md",
+      "sha256": "3e041fef02b7e4673f8f4d18e839dfbc61433078758300cdbc3caf7aa77fd54e"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_20.md",
+      "sha256": "c4ce2b8f01aaea2deb8a4abc1cbfc2e95be0da03c72f743fa0d4b313ab42d604"
+    },
+    {
+      "name": "kb_33_sau_dai_hoc__qd5445-2025_21.md",
+      "sha256": "4de7d7b221da8d702282654131b5a56134921d698c5de70ca0e70f3df3014d9e"
+    }
+  ]
+}

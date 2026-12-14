@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+import threading
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from skills.student_qa.scripts.runtime_service import service
+from app.core.settings import settings
+from skills.connections.scripts.google_calendar import router as google_calendar_router
+from skills.student_requests.scripts.student_requests import router as student_requests_router
+from app.core.chat.routes import router as chat_routes
+from skills.custom_skills.scripts.skills import router as skills_router
+from skills.custom_skills.scripts.script_runs import router as script_runs_router
+from skills.custom_skills.scripts.skill_router import select_skills
+from skills.personal_calendar.scripts import ics_export, telegram_calendar, telegram_routes
+from skills.academic_registration.scripts.task_registration import close_portal
+from skills.study_projects.scripts import project_routes
+from app.core.tasks.task_agent import agent
+from app.core.chat.api import chat, router as chat_api_router
+from app.web_routes import (
+    health,
+    router as web_router,
+    web_client,
+    web_project_home,
+)
+from starlette.concurrency import run_in_threadpool
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from app.core.http_guard import TRUSTED_HOSTS
+from app.core import tracing
+from app.core.models import routes as model_routes
+from app.core.oauth import handoff as oauth_handoff
+from app.core.models import ollama as ollama_setup
+from app.core.memory import routes as memory_routes
+from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, skill_api
+from app.core.persona import personalization_routes
+from skills.student_qa.scripts.retrieval import api as retrieval_api
+from skills.student_qa.scripts.retrieval import sources as source_routes
+from skills.wayfinding.scripts import routes as wayfinding_routes
+
+
+@asynccontextmanager
+async def lifespan(app):
+    telegram_calendar.start_worker()
+    # The vector index (rebuilt if input/ changed) and model load in the background, so the
+    # server answers at once and the first question does not pay for loading them.
+    threading.Thread(target=service.warm, name="student-qa-warm", daemon=True).start()
+    # Ollama starts with the app when it is in data/ollama; it is only ever downloaded from Cài đặt model.
+    threading.Thread(target=ollama_setup.on_startup, name="ollama-start", daemon=True).start()
+    try:
+        yield
+    finally:
+        await run_in_threadpool(telegram_calendar.stop_worker)
+        await run_in_threadpool(close_portal)
+        await run_in_threadpool(ollama_setup.stop)  # Ollama runs only with the app (data/ollama)
+        await run_in_threadpool(tracing.flush)  # the last turns' traces, before the process ends
+
+
+app = FastAPI(title="BK-Copilot API", version="0.2.0", lifespan=lifespan)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(TRUSTED_HOSTS))  # blocks DNS rebinding (F002)
+app.include_router(google_calendar_router)
+app.include_router(oauth_handoff.router)
+app.include_router(model_routes.router)
+app.include_router(personalization_routes.router)
+app.include_router(memory_routes.router)
+app.include_router(retrieval_api.router)
+app.include_router(source_routes.router)
+app.include_router(student_requests_router)
+app.include_router(chat_routes)
+app.include_router(project_routes.router)
+app.include_router(script_runs_router)
+app.include_router(skills_router)
+app.include_router(telegram_routes.router)
+app.include_router(ics_export.router)
+app.include_router(wayfinding_routes.router)
+app.include_router(mcp_routes.router)
+app.include_router(skill_api.router)
+app.include_router(mcp_drafts.router)
+mcp_client.attach(mcp_routes.forwarder(app))  # the agent loop calls MCP-only tools in process (docs/mcp_plan.md M4)
+app.include_router(web_router)
+app.include_router(chat_api_router)

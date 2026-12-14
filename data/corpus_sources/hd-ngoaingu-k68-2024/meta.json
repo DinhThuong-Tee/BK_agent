@@ -1,0 +1,24 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD_ngoai_ngu_tu_K68_CQ_final.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-ve-ngoai-ngu-tu-k68-tro-di-43411-post-E4DGZJZ8K9H82b6woARq",
+  "retrieved_on": "2026-11-14",
+  "sha256": "baa132856d7ab0ee859948e0f1418bbae93e62fb497149b1e77c5ce0cb0d424f",
+  "bytes": 1468692,
+  "content_type": "application/pdf",
+  "pages": 24,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [
+    "D:20240308134916+07'00'",
+    "D:20240308151605+07'00'",
+    "D:20240308160047+07'00'",
+    "D:20240308160053+07'00'",
+    "D:20240308160054+07'00'"
+  ],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD_ngoai_ngu_tu_K68_CQ_final.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43411",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định về ngoại ngữ từ K68 trở đi» trên e.hust.edu.vn"
+  }
+}

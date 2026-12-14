@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { parseInline, parseMarkdown, safeUrl, shortUrl } from "./parse";
+
+describe("parseInline", () => {
+  it("keeps only http(s) links and shows bare addresses short", () => {
+    expect(parseInline("[bấm](javascript:alert(1))")).toEqual([{ kind: "text", text: "[bấm](javascript:alert(1))" }]);
+    expect(parseInline("Xem https://ctt.hust.edu.vn/a/b/mau-don.doc.")).toEqual([
+      { kind: "text", text: "Xem " },
+      { kind: "link", href: "https://ctt.hust.edu.vn/a/b/mau-don.doc", label: "ctt.hust.edu.vn/…/mau-don.doc" },
+      { kind: "text", text: "." },
+    ]);
+    expect(parseInline("**Điều 6** và `QĐ`")).toEqual([
+      { kind: "strong", text: "Điều 6" }, { kind: "text", text: " và " }, { kind: "code", text: "QĐ" }]);
+  });
+
+  it("keeps balanced parentheses in a named link's address", () => {
+    const href = "https://ctt.hust.edu.vn/files/Bieu%20mau%20(kem%20Quy%20che).pdf";
+    expect(parseInline(`Tải [tại đây](${href}).`)).toEqual([
+      { kind: "text", text: "Tải " },
+      expect.objectContaining({ kind: "link", href, label: "tại đây" }),
+      { kind: "text", text: "." },
+    ]);
+  });
+
+  it("never treats markup as HTML", () => {
+    expect(parseInline("<img src=x onerror=alert(1)>")).toEqual([{ kind: "text", text: "<img src=x onerror=alert(1)>" }]);
+  });
+});
+
+describe("parseMarkdown", () => {
+  it("reads tables, headings, rules and code fences", () => {
+    const blocks = parseMarkdown("## Lịch\n| Thứ | Giờ |\n| --- | --- |\n| 2 | 7:00 |\n---\n```\nx < y\n```");
+    expect(blocks.map(block => block.kind)).toEqual(["heading", "table", "rule", "code"]);
+    expect(blocks[0]).toMatchObject({ level: 4 });
+    expect(blocks[1]).toMatchObject({ rows: [[[{ kind: "text", text: "2" }], [{ kind: "text", text: "7:00" }]]] });
+    expect(blocks[3]).toEqual({ kind: "code", text: "x < y" });
+  });
+
+  it("reads numbered lists with a start, one nested level and wrapped lines", () => {
+    const [list] = parseMarkdown("3. Nộp đơn\n  - bản giấy\n    có chữ ký\n4. Chờ duyệt");
+    expect(list).toMatchObject({ kind: "list", ordered: true, start: 3 });
+    if (list.kind !== "list") throw new Error("not a list");
+    expect(list.items).toHaveLength(2);
+    expect(list.items[0].children?.items[0]).toEqual([{ kind: "text", text: "bản giấy" }, { kind: "text", text: " có chữ ký" }]);
+  });
+
+  it("joins prose lines into one paragraph", () => {
+    expect(parseMarkdown("Dòng một\nDòng hai\n\nĐoạn mới")).toEqual([
+      { kind: "paragraph", content: [{ kind: "text", text: "Dòng một\nDòng hai" }] },
+      { kind: "paragraph", content: [{ kind: "text", text: "Đoạn mới" }] },
+    ]);
+  });
+});
+
+describe("urls", () => {
+  it("accepts only http and https", () => {
+    expect(safeUrl("data:text/html,x")).toBeNull();
+    expect(safeUrl("https://hust.edu.vn")?.hostname).toBe("hust.edu.vn");
+    expect(shortUrl("https://www.hust.edu.vn/")).toBe("hust.edu.vn");
+  });
+});

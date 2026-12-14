@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/99/huong-dan-tim-nha-tro",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "ac42fd72eefd0b6f4665963457feb7b2d5d3e0c41786845a56cf40280c536e9a",
+  "bytes": 3363,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 99,
+  "title": "Hướng dẫn tìm nhà trọ",
+  "time_create": "2026-07-30 09:19:38",
+  "links": [
+    {
+      "text": "http://ktx.hust.edu.vn/",
+      "href": "http://ktx.hust.edu.vn/"
+    },
+    {
+      "text": "https://www.facebook.com/groups/616951003253188",
+      "href": "https://www.facebook.com/groups/616951003253188"
+    },
+    {
+      "text": "https://www.facebook.com/hotrosinhvienbk",
+      "href": "https://www.facebook.com/hotrosinhvienbk"
+    },
+    {
+      "text": "https://phunuvietnam.vn/truong-dh-bach-khoa-ha-noi-thiet-ke-ung-dung-tim-nha-tro-cho-sinh-vien-20220924022458837.htm",
+      "href": "https://phunuvietnam.vn/truong-dh-bach-khoa-ha-noi-thiet-ke-ung-dung-tim-nha-tro-cho-sinh-vien-20220924022458837.htm"
+    }
+  ],
+  "embedded_images": 1
+}

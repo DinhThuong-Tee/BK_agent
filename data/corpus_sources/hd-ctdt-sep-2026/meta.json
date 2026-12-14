@@ -1,0 +1,45 @@
+{
+  "url": "https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-vat-ly-ky-thuat-ma-tuyen-sinh-ph1.html",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "text/html",
+  "pages": {
+    "ph1.html": {
+      "programme": "PH1",
+      "kind": "programme",
+      "url": "https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-vat-ly-ky-thuat-ma-tuyen-sinh-ph1.html",
+      "sha256": "49ebbe24868a7f9ab35e776870ca7830d9f76e411b035b72877d278b19f28c55"
+    },
+    "ph2.html": {
+      "programme": "PH2",
+      "kind": "programme",
+      "url": "https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-dao-tao-ky-thuat-hat-nhan-ph2.html",
+      "sha256": "f16d0196bd7be9ecb124281bd49f1cb5b8fb4ddfb74f32ee23b7ca7a3b861cef"
+    },
+    "ph3.html": {
+      "programme": "PH3",
+      "kind": "programme",
+      "url": "https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-dao-tao-dai-hoc-vat-ly-y-khoa-ph3.html",
+      "sha256": "3eddd064e8b3bff8336b493392bba25802ddcf7bdf3f690bd0a7a06eb7e5566c"
+    },
+    "khung_ph1.html": {
+      "programme": "PH1",
+      "kind": "curriculum",
+      "url": "https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-vat-ly-ky-thuat.html",
+      "sha256": "0702cad5eeddf74d2fd623093db559a42db6b408d07c42074901ad06a96c68fe"
+    },
+    "khung_ph2.html": {
+      "programme": "PH2",
+      "kind": "curriculum",
+      "url": "https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-ky-thuat-hat-nhan.html",
+      "sha256": "078075ae9b1ae063ed0fed281448823f40bb307cc943ead25893c7ce04126e74"
+    },
+    "khung_ph3.html": {
+      "programme": "PH3",
+      "kind": "curriculum",
+      "url": "https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-vat-ly-y-khoa.html",
+      "sha256": "a8d668d9832c38e66df811735a4c4d791e7700855d2ae0cfe5e5308175f68139"
+    }
+  },
+  "files": {}
+}

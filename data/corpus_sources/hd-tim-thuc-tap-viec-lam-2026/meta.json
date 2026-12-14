@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/138/huong-dan-tim-kiem-thong-tin-thuc-tap-va-viec-lam-tren-he-thong",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "8c96250bb577bceb21c10d07ee8a0a7e952f898a53204ce6b6a46a5bab271a15",
+  "bytes": 12973,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 138,
+  "title": "Hướng dẫn tìm kiếm thông tin thực tập và việc làm trên hệ thống",
+  "time_create": "2026-07-30 10:48:40",
+  "links": [
+    {
+      "text": "https://work.hust.edu.vn/#/",
+      "href": "https://work.hust.edu.vn/#/"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/danh-sach-tuyen-dung",
+      "href": "https://ctsv.hust.edu.vn/#/danh-sach-tuyen-dung"
+    },
+    {
+      "text": "https://work.hust.edu.vn/#/",
+      "href": "https://work.hust.edu.vn/#/"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/portfolio",
+      "href": "https://ctsv.hust.edu.vn/#/portfolio"
+    }
+  ],
+  "embedded_images": 0
+}

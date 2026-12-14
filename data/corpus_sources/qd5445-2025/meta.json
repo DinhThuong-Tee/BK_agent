@@ -1,0 +1,15 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf",
+  "retrieved_on": "2026-11-13",
+  "sha256": "5aa6141fe77d928d7b8828ee18111d5cfeab9d5db0fa0ebefa23847a62beb77b",
+  "bytes": 1604879,
+  "content_type": "application/pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-che-dao-tao-nam-2025-(academic-regulations)-44533-post-1KXLnYOKqqIE82YNO5lZ",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy chế đào tạo năm 2025 (Academic Regulations)» trên e.hust.edu.vn"
+  }
+}

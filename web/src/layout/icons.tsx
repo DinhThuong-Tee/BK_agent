@@ -1,0 +1,25 @@
+// Line icons of the sidebar (same drawings as the old app/web/layout.js).
+import type { ReactElement } from "react";
+
+const icon = (body: ReactElement) => (
+  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5"
+       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{body}</svg>
+);
+
+export const Icons = {
+  panel: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" /><path d="M7.5 3.8v12.4" /></>),
+  plus: icon(<path d="M10 4v12M4 10h12" />),
+  search: icon(<><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.8 3.8" /></>),
+  chat: icon(<path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5Z" />),
+  projects: icon(<path d="M2.5 6.5v8A1.5 1.5 0 0 0 4 16h12a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 16 6.5H10L8.5 4.5H4A1.5 1.5 0 0 0 2.5 6v.5" />),
+  connections: icon(<><path d="M8 12a3 3 0 0 0 4.2.3l2.6-2.6a3 3 0 0 0-4.2-4.2l-.9.9" /><path d="M12 8a3 3 0 0 0-4.2-.3L5.2 10.3a3 3 0 0 0 4.2 4.2l.9-.9" /></>),
+  model: icon(<><rect x="5" y="5" width="10" height="10" rx="2" /><path d="M8 2.5v2.5M12 2.5v2.5M8 15v2.5M12 15v2.5M2.5 8h2.5M2.5 12h2.5M15 8h2.5M15 12h2.5" /></>),
+  skills: icon(<path d="M10 2.8 11.7 8l5.3 2-5.3 2L10 17.2 8.3 12 3 10l5.3-2Z" />),
+  mcp: icon(<><rect x="3" y="3.5" width="14" height="5" rx="1.5" /><rect x="3" y="11.5" width="14" height="5" rx="1.5" /><path d="M6 6h.01M6 14h.01M9.5 6h4.5M9.5 14h4.5" /></>),
+  sun: icon(<><circle cx="10" cy="10" r="3.2" /><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3" /></>),
+  moon: icon(<path d="M16.5 12.2A6.5 6.5 0 0 1 7.8 3.5a6.5 6.5 0 1 0 8.7 8.7Z" />),
+  auto: icon(<><rect x="2.5" y="3.5" width="15" height="10" rx="1.5" /><path d="M7 16.5h6M10 13.5v3" /></>),
+  person: icon(<><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></>),
+  chevron: icon(<path d="m6 8 4 4 4-4" />),
+  trash: icon(<path d="M3.5 5.5h13M8 5.5V4h4v1.5M5.5 5.5l.8 10.2a1.5 1.5 0 0 0 1.5 1.3h4.4a1.5 1.5 0 0 0 1.5-1.3l.8-10.2M8.5 8.5v5.5M11.5 8.5v5.5" />),
+};

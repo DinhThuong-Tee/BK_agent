@@ -1,0 +1,304 @@
+"""The agent loop as the chat's main path (AGENT_MAIN_PATH; app/core/chat/main_path.py; plan 5e).
+
+With the flag on, a message past the shortcuts goes to the agent loop: no keyword route, no intent model, no
+user-skill selector. The one fixed command (/hoi), a typed "chốt"/"hủy" for a waiting draft and "tiếp tục" are still code.
+"""
+from __future__ import annotations
+
+import dataclasses
+from unittest.mock import patch
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import chat_store
+from app.core.agent import runtime as agent_runtime
+from app.core.agent import tools as agent_tools
+from app.core.chat import api as chat_api
+from app.core.chat import main_path
+from app.core.tasks import intents as task_intents
+from app.core.tasks.helpers import reply
+from app.main import app
+from skills.custom_skills.scripts import agent_tools as user_skill_tools
+from skills.student_qa.scripts import service as service_module
+from skills.student_qa.scripts.retrieval import api as retrieval_api
+from skills.student_qa.scripts.runtime_service import service
+from tests.student_qa.test_retrieval_api import searched
+
+
+class Decisions:
+    """The agent model's decisions, in order; records the context of each step."""
+
+    def __init__(self, *steps):
+        self.steps, self.contexts = list(steps), []
+
+    def __call__(self, context, timeout):
+        self.contexts.append(context)
+        tool, arguments, *extra = self.steps.pop(0)
+        return agent_runtime.Decision(tool=tool, arguments=arguments, **(extra[0] if extra else {}))
+
+
+@pytest.fixture
+def client():
+    with TestClient(app) as http, \
+         patch.object(task_intents, "extract", side_effect=AssertionError("the main path never asks the intent model")), \
+         patch.object(chat_api, "select_skills", side_effect=AssertionError("the main path never picks a user skill")):
+        yield http
+
+
+@pytest.fixture
+def flag(monkeypatch):
+    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
+    retrieval_api._recent.clear()
+
+
+def ask(client, text, session, **extra):
+    response = client.post("/v1/chat", json={"question": text, "session_id": session, "request_id": str(uuid4()), **extra})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def regulations(monkeypatch):
+    monkeypatch.setattr(service, "search", lambda query, mode=None: searched())
+    monkeypatch.setattr(service_module.StudentAdvisoryService, "_generate",
+                        lambda self, question, context, *args, **kwargs: ("Học lại theo Điều 10.", "deepseek"))
+
+
+def test_a_regulations_question_is_the_agents(client, flag, monkeypatch):
+    regulations(monkeypatch)
+    decide = Decisions(("search_regulations", {"query": "học lại"}), ("finish", {}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
+    assert result["answer"] == "Học lại theo Điều 10." and result["citations"]
+    assert {"type": "builtin_skill", "skill_id": "student-qa"} in result["actions"]
+    assert decide.contexts[0]["goal"] == "Quy định học lại thế nào?"
+
+
+def test_a_keyword_message_goes_to_the_agent_not_the_route(client, flag, monkeypatch):
+    decide = Decisions(("open_request_form", {"template_id": "leave"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Soạn giúp mình đơn xin bảo lưu", str(uuid4()))
+    assert {"type": "student_request_form", "template_id": "leave"} in result["actions"]
+    assert decide.contexts  # the model chose the form; the keyword route did not
+
+
+def test_flag_off_keeps_the_old_chain(client, monkeypatch):
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())  # any call fails: no steps
+    result = ask(client, "Soạn giúp mình đơn xin bảo lưu", str(uuid4()))
+    assert any(action["type"] == "student_request_form" for action in result["actions"])
+
+
+def test_without_a_session_the_old_chain_answers(client, flag, monkeypatch):
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())
+    response = client.post("/v1/chat", json={"question": "Soạn giúp mình đơn xin bảo lưu"})
+    assert any(action["type"] == "student_request_form" for action in response.json()["actions"])
+
+
+def drafted(client, session, monkeypatch):
+    """A calendar draft made by the agent loop (/lich is gone, owner 2026-12-11), waiting for Xác nhận."""
+    event = {"title": "Họp nhóm", "day": "2099-12-09", "start": "14:30", "end": "15:30"}
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("draft_calendar_change", {"operation": "add", "events": [event]})))
+    result = ask(client, "Thêm lịch họp nhóm ngày 9/12/2099 lúc 14h30", session)
+    assert result["task_status"] == "awaiting_confirmation"
+    return chat_store.get_state(session)["pending"]
+
+
+def test_a_question_in_between_keeps_the_waiting_draft(client, flag, monkeypatch):
+    session = str(uuid4())
+    pending = drafted(client, session, monkeypatch)
+    regulations(monkeypatch)
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("search_regulations", {"query": "học lại"}), ("finish", {})))
+    result = ask(client, "Quy định học lại thế nào?", session)
+    assert result["answer"].startswith("Học lại theo Điều 10.") and result["answer"].endswith(main_path.PENDING_REMINDER)
+    assert {"type": "pending_draft", "draft_id": pending["id"], "expires_at": pending["expires_at"]} in result["actions"]
+    assert chat_store.get_state(session)["pending"]["id"] == pending["id"]  # not held away, not dropped
+
+
+def test_a_typed_cancel_is_code(client, flag, monkeypatch):
+    session = str(uuid4())
+    pending = drafted(client, session, monkeypatch)
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())
+    result = ask(client, "hủy", session, draft_id=pending["id"])
+    assert result["answer"].startswith("Đã hủy bản nháp") and chat_store.get_state(session)["pending"] is None
+
+
+def test_the_answer_to_the_agents_question_continues_its_run(client, flag, monkeypatch):
+    session = str(uuid4())
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("ask", {"question": "Bạn muốn học vào buổi nào?"})))
+    asked = ask(client, "Tìm giúp mình giờ trống để ôn thi", session)
+    assert asked["task_status"] == "needs_information"
+    run_id = chat_store.get_state(session)["agent_run"]["id"]
+    decide = Decisions(("ask", {"question": "Ngày nào?"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    ask(client, "Buổi tối", session)
+    run = chat_store.get_state(session)["agent_run"]
+    assert run["id"] == run_id and run["followup"] == "Buổi tối"
+    assert decide.contexts[0]["goal"] == "Tìm giúp mình giờ trống để ôn thi"
+
+
+def test_turn_intent_rules():
+    waiting = {"pending": {"id": "d1"}, "agent_run": {"status": "drafted", "pending_id": "d1"}}
+    assert main_path.turn_intent("tiếp tục", {}).action == "resume"
+    assert main_path.turn_intent("chốt", waiting).action == "confirm"
+    assert main_path.turn_intent("chốt", {}).action == "agent_run"  # nothing waits: the model reads it
+    assert main_path.turn_intent("thêm 1 buổi nữa", waiting).continuation is True
+    assert main_path.turn_intent("ok", {"agent_run": {"status": "needs_information"}}).continuation is True
+    assert main_path.turn_intent("Quy định học lại?", {"agent_run": {"status": "completed"}}).continuation is None
+
+
+def test_a_waiting_telegram_id_keeps_the_old_chain(flag):
+    request = type("Request", (), {"session_id": "s", "request_id": "r"})()
+    assert main_path.takes(request, {}) and not main_path.takes(request, {"awaiting_telegram_id": True})
+
+
+def test_a_user_skill_runs_through_execute_skills(client, flag, monkeypatch):
+    monkeypatch.setattr(user_skill_tools, "enabled_skill_metadata",
+                        lambda: [{"id": "study-plan", "name": "Lập kế hoạch", "description": "Lập kế hoạch học"}])
+    ran = []
+    monkeypatch.setattr(user_skill_tools, "execute_skills",
+                        lambda ids, text, method, reason: ran.append((ids, text)) or reply("Kế hoạch 4 tuần.", "done", links=[]))
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("list_user_skills", {}), ("use_user_skill", {"skill_id": "study-plan"})))
+    result = ask(client, "Lập kế hoạch ôn thi 4 tuần", str(uuid4()))
+    assert result["answer"] == "Kế hoạch 4 tuần." and ran == [(["study-plan"], "Lập kế hoạch ôn thi 4 tuần")]
+
+
+def test_a_regulations_read_marked_last_is_answered_without_a_second_decision(client, flag, monkeypatch):
+    regulations(monkeypatch)
+    decide = Decisions(("search_regulations", {"query": "học lại"}, {"last": True}))  # no "finish" step follows
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
+    assert result["answer"] == "Học lại theo Điều 10." and result["citations"] and len(decide.contexts) == 1
+
+
+def test_each_steps_note_reaches_the_next_steps(client, flag, monkeypatch):
+    # The ReAct "thought": the model's note on why it took a step stays with that step's observation.
+    regulations(monkeypatch)
+    decide = Decisions(("skill_view", {"skill": "student-qa"}, {"note": "Đọc cách tra quy chế trước"}),
+                       ("search_regulations", {"query": "học lại"}, {"note": "Đã đọc skill; tra quy định học lại"}),
+                       ("finish", {}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
+    assert result["answer"] == "Học lại theo Điều 10."
+    assert [item.get("note") for item in decide.contexts[2]["observations"]] == [
+        "Đọc cách tra quy chế trước", "Đã đọc skill; tra quy định học lại"]
+    assert "Đọc cách tra quy chế" not in result["answer"]
+
+
+def test_the_connections_and_projects_cards_are_the_agents(client, flag, monkeypatch):
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("open_connections", {})))
+    result = ask(client, "Google Calendar của mình đã kết nối chưa", str(uuid4()))
+    assert {"type": "builtin_manager", "manager": "connections"} in result["actions"]
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("open_projects", {})))
+    result = ask(client, "Tạo dự án mới tên Đồ án tốt nghiệp", str(uuid4()))
+    assert {"type": "builtin_manager", "manager": "projects"} in result["actions"]
+
+
+def test_directions_run_the_command_code(client, flag, monkeypatch):
+    from skills.wayfinding.scripts import directions
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("show_directions", {"destination": "D9", "origin": "cổng Parabol"})))
+    result = ask(client, "Chỉ đường cho mình đến D9 từ cổng Parabol với", str(uuid4()))
+    assert result["answer"] == directions.answer("D9 từ cổng Parabol")[0]
+
+
+def test_a_calendar_request_with_its_own_time_is_drafted_for_confirmation(client, flag, monkeypatch):
+    session = str(uuid4())
+    event = {"title": "Họp nhóm đồ án", "day": "2099-12-09", "start": "14:00", "end": "15:00"}
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("draft_calendar_change", {"operation": "add", "events": [event]})))
+    result = ask(client, "Thêm lịch họp nhóm đồ án ngày 9/12/2099 lúc 14h", session)
+    assert result["task_status"] == "awaiting_confirmation"
+    pending = chat_store.get_state(session)["pending"]
+    assert pending["intent"]["action"] == "calendar_add" and pending["intent"]["events"][0]["start"].startswith("14:00")
+
+
+def test_a_sentence_about_the_waiting_draft_shows_its_card_again(client, flag, monkeypatch):
+    session = str(uuid4())
+    pending = drafted(client, session, monkeypatch)
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("show_waiting_draft", {})))
+    result = ask(client, "ừ đúng rồi đó, cứ tiếp tục đi bạn", session)
+    assert result["task_status"] == "awaiting_confirmation"
+    waiting = chat_store.get_state(session)["pending"]
+    assert waiting["id"] == pending["id"] and not waiting.get("confirmed")  # shown again, never confirmed by the run
+
+
+def test_show_waiting_draft_with_nothing_waiting_goes_back_to_the_model(client, flag, monkeypatch):
+    decide = Decisions(("show_waiting_draft", {}), ("ask", {"question": "Bạn muốn hủy việc nào?"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "thôi hủy cái vừa rồi nha", str(uuid4()))
+    assert result["task_status"] == "needs_information"
+    assert decide.contexts[1]["observations"][-1]["error"] == "Không có bản nháp nào đang chờ."
+
+
+def test_the_skills_card_is_the_agents(client, flag, monkeypatch):
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("open_skills", {})))
+    result = ask(client, "Upload giúp mình file skill cv_review.zip này vào app", str(uuid4()))
+    assert {"type": "builtin_manager", "manager": "skills"} in result["actions"]
+
+
+def test_directions_only_to_a_place_of_the_school(client, flag, monkeypatch):
+    decide = Decisions(("show_directions", {"destination": "A1"}), ("ask", {"question": "A1 là khu nào?"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    ask(client, "đi tới A1 thế nào", str(uuid4()))
+    assert "không phải một tòa" in decide.contexts[1]["observations"][-1]["error"]
+
+
+class CostlyDecisions(Decisions):
+    """Decisions that each cost ``tokens`` (as runtime.decide counts them from the endpoint's usage)."""
+
+    def __init__(self, tokens, *steps):
+        super().__init__(*steps)
+        self.tokens = tokens
+
+    def __call__(self, context, timeout):
+        decision = super().__call__(context, timeout)
+        decision._tokens = self.tokens
+        return decision
+
+
+def test_the_turn_stops_at_its_token_cap(client, flag, monkeypatch):
+    """Plan D5: the decisions of one turn may use AGENT_MAX_TOKENS; past it no further decision is asked for."""
+    regulations(monkeypatch)
+    monkeypatch.setattr(agent_runtime, "settings", dataclasses.replace(agent_runtime.settings, agent_max_tokens=10_000))
+    decide = CostlyDecisions(6_000, ("search_regulations", {"query": "học lại"}),
+                             ("search_regulations", {"query": "học cải thiện"}), ("finish", {}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    session = str(uuid4())
+    result = ask(client, "Quy định học lại và học cải thiện thế nào?", session)
+    assert result["answer"].startswith("Đã dừng vì lượt này đã dùng hết giới hạn 10.000 token")
+    assert result["task_status"] == "waiting" and len(decide.contexts) == 2
+    run = chat_store.get_state(session)["agent_run"]
+    assert run["status"] == "paused_limit" and run["tokens"] == 12_000
+
+
+def test_a_turn_under_its_token_cap_answers(client, flag, monkeypatch):
+    regulations(monkeypatch)
+    monkeypatch.setattr(agent_runtime, "settings", dataclasses.replace(agent_runtime.settings, agent_max_tokens=10_000))
+    monkeypatch.setattr(agent_runtime, "decide", CostlyDecisions(4_000, ("search_regulations", {"query": "học lại"}),
+                                                                 ("finish", {})))
+    session = str(uuid4())
+    assert ask(client, "Quy định học lại thế nào?", session)["answer"] == "Học lại theo Điều 10."
+    assert chat_store.get_state(session)["agent_run"]["tokens"] == 8_000
+
+
+def test_a_decision_counts_the_tokens_its_call_used():
+    from types import SimpleNamespace
+
+    def response(usage, content='{"tool":"finish","arguments":{}}'):
+        return SimpleNamespace(usage=usage, choices=[SimpleNamespace(finish_reason="stop",
+                                                                     message=SimpleNamespace(content=content))])
+
+    assert agent_runtime.used_tokens(response(SimpleNamespace(total_tokens=9_100)), "p", "u") == 9_100
+    assert agent_runtime.used_tokens(response(SimpleNamespace(total_tokens=None, prompt_tokens=900,
+                                                              completion_tokens=100)), "p", "u") == 1_000
+    # No usage from the endpoint: an estimate from the characters sent and received, never 0.
+    assert agent_runtime.used_tokens(response(None), "x" * 3000, "y" * 3000) > 2_000
+    with patch.object(task_intents, "OpenAI") as factory:
+        factory.return_value.chat.completions.create.return_value = response(SimpleNamespace(total_tokens=7_777))
+        assert agent_runtime.decide({}, 5)._tokens == 7_777
+
+
+def test_the_token_cap_is_a_bounded_setting():
+    """AGENT_MAX_TOKENS (default 100.000) is read once at import, held between 10.000 and 1.000.000."""
+    from app.core.settings import settings
+
+    assert 10_000 <= settings.agent_max_tokens <= 1_000_000

@@ -1,0 +1,30 @@
+fastapi>=0.150,<1
+uvicorn[standard]>=0.54,<1
+pydantic>=2.13,<3
+PyYAML>=6,<7
+python-dotenv>=1.2,<2
+psycopg[binary]>=3.2,<4
+httpx>=0.28,<1
+# Imported directly by the mail and Google Calendar code (F131); they also came in through google-auth.
+requests>=2.32,<3
+urllib3>=2,<3
+openai>=2.20,<3
+pdfplumber>=0.11,<1
+google-genai>=1,<4
+google-auth-oauthlib>=1.2,<2
+playwright>=1.50,<2
+# Runs uploaded skills' scripts in WebAssembly (skills/custom_skills/scripts/sandbox.py).
+wasmtime>=51,<52
+# GraphRAG 3.x supports Python 3.13. It is optional at runtime: the API
+# continues serving LinearRAG results until the graph index is available.
+graphrag>=3.0.1,<4
+deepagents>=0.7.22,<1
+langgraph>=1,<2
+langchain-openai>=1,<2
+# Telemetry (LANGFUSE_* in .env). Re-run pip install -r requirements.txt after pulling: an old .venv
+# without it turns telemetry off without a message (F146).
+langfuse>=4,<6
+# BK-Agent desktop window (bk_agent.py): WebView2 through pywebview; it brings pythonnet on Windows.
+pywebview>=5.3,<7
+# BK-Agent tray icon (desktop/tray.py): Mở, Tạm dừng nhắc lịch, Chạy cùng Windows, Thoát hẳn.
+pystray>=0.19,<1

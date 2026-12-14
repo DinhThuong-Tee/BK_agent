@@ -1,0 +1,1935 @@
+===== MS1 ms1_khung_k65.pdf =====
+KHUNG CT cử nhân - Kỹ thuật vật liệu (MS1)
+Áp dụng từ khóa k65
+1. Nội dung chương trình (Program Content)
+Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+51
+(General Education)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+Lý luận chính trị
+Pháp luật đại cương 13
+(Law and politics)
+Theo quy định của Bộ GD&ĐT
+GDTC/GD QP-AN
+(in accordance with regulations of Vietnam Ministry of
+(Physical Education/ Military Education and Training)
+Education) -
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Gồm 2 học phần Tiếng Anh cơ bản
+6
+(English) (02 basic English courses)
+Giáo dục chuyên nghiệp
+81
+(Professional Education)
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+48
+(consist of at least 1÷3 projects)
+Cơ sở và cốt lõi ngành
+(Basic and Core of Engineering) 34 Cơ sở và cốt lõi ngành chung
+14 Cơ sở và cốt lõi ngành theo định hướng
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ năng
+Kiến thức bổ trợ khác (6TC);
+(Soft skills) 9 - Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+- Social/Start-up/other skill (6 credits);
+- Technical Writing and Presentation (3 credits).
+Tự chọn theo môđun Khối kiến thức Tự chọn theo môđun tạo điều kiện cho
+16
+(Elective Module) sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Elective module provides specialized knowledge oriented
+towards different concentrations.
+Thực tập kỹ thuật Thực hiện từ trình độ năm thứ ba
+2
+(Engineering Practicum) (scheduled for third year or above)
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và phù
+hợp với nội dung thực tập tốt nghiệp.
+(Topic must be relevant to major and knowledge gained during
+Đồ án tốt nghiệp cử nhân
+6 engineering practicum).
+(Bachelor Thesis)
+- Nếu sinh viên học chương trình tích hợp cử nhân-
+thạc sỹ thì đăng ký Đồ án nghiên cứu 8TC thay cho
+TTKT và ĐATN.
+Tổng cộng chương trình
+132 tín chỉ (132 credits)
+cử nhân (Total)
+Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+BẬC CỬ NHÂN
+Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+Triết học Mác – Lênin
+1 SSH1111 (Philosophy of Marxism and 3(2-1-0-6) 3
+Leninism)
+Kinh tế chính trị Mác - Lênin
+2 SSH1121 (Political Economics of Marxism and 2(2-0-0-6) 2
+Leninism)
+Tư tưởng Hồ Chí Minh
+3 SSH1151 2(2-0-0-4) 2
+(Ho Chi Minh Ideology)
+Chủ nghĩa xã hội khoa học
+4 SSH1131 2(2-0-0-4) 2
+(Scientific Socialism)
+Lịch sử Đảng cộng sản Việt Nam
+SSH1141 (History of Vietnamese 2(2-0-0-4) 2
+Communist Party)
+Pháp luật đại cương
+5 EM1170 (Introduction to the Legal 2(2-0-0-4) 2
+Environment)
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao
+6 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+7 PE1024 1(0-0-2-0)
+(Swimming)
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Tự chọn thể dục 1
+8 Tự chọn 1(0-0-2-0)
+(Elective course 1)
+trong danh
+Tự chọn thể dục 2
+9 mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+10 courses) 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quân sự của Đảng
+11 MIL1110 (Vietnam Communist Party’s 0(3-0-0-6)
+Direction on the National Defense)
+Công tác quốc phòng, an ninh
+12 MIL1120 (Introduction to the National 0(3-0-0-6)
+Defense)
+QS chung và chiến thuật, kỹ thuật
+13 MIL1130 bắn súng tiểu liên AK (CKC) 0(3-2-0-8)
+(General Military Education)
+Tiếng Anh (English) 6
+14 FL1100 Tiếng Anh I (English I) 3(0-6-0-6) 3
+15 FL1101 Tiếng Anh II (English II) 3(0-6-0-6) 3
+Khối kiến thức Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+16 MI1111 Giải tích I (Calculus I) 4(3-2-0-8) 4
+17 MI1121 Giải tích II (Calculus II) 3(2-2-0-6) 3
+18 MI1131 Giải tích III (Calculus III) 3(2-2-0-6) 3
+19 MI1141 Đại số (Algebra) 4(3-2-0-8) 4
+21 PH1110 Vật lý đại cương I (Physics I) 3(2-1-1-6) 3
+22 PH1120 Vật lý đại cương II (Physics II) 3(2-1-1-6) 3
+Tin học đại cương
+23 IT1140 4(3-1-1-8) 4
+(Introduction to Computer Science)
+Hóa học
+24 CH1012 2(2-1-0-4) 2
+(Chemistry I)
+Hoá học II
+25 CH1015 3(2-1-1-6) 3
+(Chemistry II)
+Đồ họa kỹ thuật I
+26 ME2011 3(3-1-0-6) 3
+(Engineering Graphics I)
+Cơ sở và cốt lõi ngành (Basic and Core of
+48
+Engineering)
+Cơ sở và cốt lõi ngành chung (Basic and General
+38
+Core of Engineering)
+Nhập môn KH&KT vật liệu
+27 MSE1010 (Introduction to materials science 2(2-0-0-4) 2
+and engineering)
+28 MSE2012 Kỹ thuật điện 3(2-1-1-6) 3
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+(EE2010) (Introduction to Electrical
+Engineering)
+Khoa học vật liệu đại cương
+29 MSE2013 (Fundametal of Materials 2(2-1-0-4) 2
+Science)
+Sự hình thành tổ chức tế vi vật
+liệu
+30 MSE2023 3(3-0-1-6) 3
+(Microstructural evolution in
+Materials)
+Nhiệt động học vật liệu
+31 MSE2020 3(2-2-0-6) 3
+(Thermodynamics of Materials)
+Hóa học chất rắn
+32 MSE2040 3(3-0-1-6) 3
+(Solid State Chemistry)
+Phương pháp tính toán vật liệu
+(Computational Methods for
+33 MSE2025 2(2-1-0-4) 2
+Materials Scientists and
+Engineers)
+Các phương pháp kiểm tra và
+đánh giá vật liệu
+34 MSE3030 3(3-0-1-6) 3
+(Materials characterization and
+testing)
+Tính chất quang, điện, từ của vật
+liệu
+35 MSE3025 3(3-0-1-6) 3
+(Electronic, optical and magnetic
+properties of Materials)
+Các quá trình trong kỹ thuật vật
+liệu
+36 MSE3031 3(2-2-0-6) 3
+(Materials Processing in
+materials)
+Hành vi cơ nhiệt của vật liệu
+37 MSE3401 (ThermoMechanical Behaviour of 3(2-2-0-6) 3
+Materials)
+Đồ án: Lựa chọn vật liệu
+38 MSE3113 2(0-4-0-4) 2
+(Materials Selection Project)
+Mô hình hóa và mô phỏng vật
+liệu
+39 MSE3141 2(2-1-0-4) 2
+(Introduction to Modeling and
+Simulation)
+Thí nghiệm I
+40 MSE2060 2(0-0-4-4) 2
+(Lab 1)
+Thí nghiệm II
+41 MSE3019 2(0-0-4-4) 2
+(Lab 2)
+Cơ sở và cốt lõi ngành theo định hướng (Basic and
+10
+modul Core of Engineering)
+Modul 1: Cốt lõi theo định hướng Công nghệ vật liệu
+10
+(Modul 1: Core of Materials Technology)
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Kỹ thuật môi trường trong công
+nghiệp
+42 MSE3061 2(2-0-0-4) 2
+(Environmental Engineering in
+Industry)
+Vật liệu kỹ thuật
+43 MSE3071 2(2-1-0-4) 2
+(Engineering Materials)
+Thiết kế chi tiết máy
+44 MSE3082 2(2-1-0-4) 2
+(Machine Element Design)
+Công nghệ tạo hình vật liệu
+45 MSE3027 (Forming processing in 2(2-1-0-4) 2
+materials)
+Luyện kim vật lý
+46 MSE3028 2(2-1-0-4) 2
+(Physical metallurgy)
+Modul 2: Cốt lõi theo định hướng Vật liệu tiên tiến
+và Cấu trúc nano (Modul 2: Core of Advanced 10
+Materials and nanostructured)
+Vật liệu nano
+47 MSE3122 3(2-2-0-6) 3
+(Nanostructured materials)
+Công nghệ vật liệu cấu trúc nano
+48 MSE3131 (Nanostructured materials 3(2-1-1-6) 3
+processing technology)
+Công nghệ vật liệu tiên tiến
+49 MSE3151 2(2-0-0-4) 2
+(Advanced Materials Processing)
+Tính năng vật liệu trong các môi
+trường đặc biệt
+50 MSE3161 2(2-0-0-4) 2
+(Materials for extreme
+conditions)
+Kiến thức bổ trợ (Soft skills) 9
+Quản trị học đại cương
+51 EM1010 2(2-1-0-4) 2
+(Introduction to Management)
+Văn hóa kinh doanh và tinh thần
+khởi nghiệp
+52 EM1180 2(2-1-0-4) 2
+(Business Culture and
+Entrepreneurship)
+Tâm lý học ứng dụng
+53 ED3280 2(1-2-0-4)
+(Applied Psychology)
+54 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+Tư duy công nghệ và thiết kế kỹ
+55 ET3262 thuật (Technology and Technical 2(1-2-0-4)
+Design Thinking)
+Thiết kế mỹ thuật công nghiệp
+56 TEX3123 2(1-2-0-4)
+(Industrial Design)
+Technical Writing and
+57 MSE2024 3(2-2-0-6)
+Presentation
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Tự chọn theo định hướng ứng dụng (chọn theo mô
+đun) (Elective Module)
+Mô đun 1.1: Kỹ thuật gang thép
+16
+(Module 1.1: Iron and Steel Making)
+Luyện thép
+58 MSE4101 3(3-0-0-6) 3
+(Steelmaking)
+Luyện gang lò cao
+59 MSE4111 3(2-1-1-6) 3
+(Blast furnace ironmaking)
+Tinh luyện và đúc phôi thép
+60 MSE4122 3(2-1-1-6) 3
+(Refining and steel casting)
+Luyện kim phi cốc
+61 MSE4132 3(2-1-1-6) 3
+(Alternative Ironmaking Routes)
+Xử lý & tái chế chất thải trong
+luyện kim
+62 MSE4141 2(2-0-0-4) 2
+(Waste Treatment and Utilization
+in Metallurgy)
+Đồ án CN&TB luyện gang thép
+63 MSE4152 (Academic project on Iron and 2(0-4-0-4) 2
+steelmaking)
+Mô đun 1.2: Cơ học vật liệu và công nghệ tạo hình
+16
+(Module 1.2: Materials mechanics and metal forming)
+Lý thuyết biến dạng tạo hình
+64 MSE4199 3(2-1-1-4) 3
+(Metal forming Therory)
+Thiết bị gia công tạo hình vật liệu
+65 MSE4219 3(3-0-0-6) 3
+(Metal forming Equipment)
+Đồ án CN&TB
+66 MSE4229 2(0-4-0-4) 2
+(Project)
+Tự động hóa quá trình sản xuất
+67 MSE4239 (Manufactured process 2(2-0-0-4) 2
+Automation)
+Công nghệ tạo hình tấm
+68 MSE4259 3(2-1-0-6) 3
+(Sheet metal forming technology)
+Công nghệ tạo hình khối
+69 MSE4269 3(2-1-1-6) 3
+(Bulk metal forming technology)
+Mô đun 1.3: Vật liệu và Công nghệ đúc
+16
+(Module 1.3: Materials and Foundry Technology)
+Đồ án thiết kế đúc
+70 MSE4302 2(0-2-2-4) 2
+(Casting design Project)
+Hợp kim và công nghệ nấu luyện
+71 MSE4312 3(2-1-1-6) 3
+(Alloys and melting technology)
+Các phương pháp làm khuôn
+72 MSE4322 2(2-0-1-4) 2
+(Moulding methods)
+Cơ sở kỹ thuật đúc
+73 MSE4332 (Fundamentals of foundry 3(3-0-1-6) 3
+engineering)
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Sự hình thành tổ chức hợp kim
+74 MSE4342 2(2-0-1-4) 2
+(Structure formation of alloys)
+Xử lý số liệu và quy hoạch thực
+nghiệm
+75 MSE4362 2(2-1-0-4) 2
+(Design and analysis of
+experiments)
+Kỹ thuật mô phỏng số đúc
+76 MSE4372 2(2-1-0-4) 2
+(Casting simulation technique)
+Mô đun 1.4: Vật liệu màu và Compozit
+(Module 1.4: Non-Ferrous Metal Materials & 16
+Composite)
+Cơ sở lý thuyết luyện kim màu
+77 MSE4401 (Introduction of Non-ferrous 3(3-0-1-6) 3
+metallurgy)
+Luyện kim màu nặng
+78 MSE4412 (Extractive of Heavy non-ferrous 2(2-0-1-6) 2
+metals)
+Luyện kim màu nhẹ
+(Extractive metallurgy of light
+79 MSE4423 2(2-0-1-6) 2
+metals)
+Luyện kim bột
+80 MSE4431 3(3-0-1-6) 3
+(Powder metallurgy)
+Đồ án môn học
+81 MSE4442 (Design project) 2(0-2-2-4) 2
+Chuẩn bị liệu cho luyện kim
+82 MSE4452 (Raw Materials Preparation for 2(2-1-0-4) 2
+Extractive Metallurgy)
+Vật liệu compozit
+83 MSE4453 2(2-0-1-6) 2
+(Composite materials)
+Mô đun 1.5: Vật liệu học, xử lý nhiệt và bề mặt
+(Module 1.5: Materials Science, Heat and Surface 16
+Treatment)
+Công nghệ và thiết bị nhiệt luyện
+84 MSE4502 (Heat treatment technology and 3(2-1-1-6) 3
+equipments)
+Công nghệ xử lý bề mặt
+85 MSE4512 3(2-1-1-6) 3
+(Surface Treatment Technology)
+Ăn mòn và bảo vệ kim loại
+86 MSE4522 (Corrosion and materials 3(2-1-1-6) 3
+protection)
+Hợp kim hệ sắt
+87 MSE4532 3(3-0-0-6) 3
+(Ferrous alloy)
+88 MSE4542 Hợp kim phi sắt 2(2-1-0-4) 2
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+(Non-ferrous alloys)
+Đồ án thiết kế xưởng nhiệt luyện
+89 MSE4552 (Course Project on Designing 2(0-4-0-4) 2
+Heat Treatment Workshop)
+Mô đun 2.1: Vật liệu tiên tiến và cấu trúc nano
+16
+(Module 2.1: Advanced materials and nanostructured)
+KH & KT vật liệu y sinh
+90 MSE4601 (Biomaterials Science and 3(2-2-0-6) 3
+Engineering)
+Vật liệu năng lượng sạch
+91 MSE4611 2(2-0-0-4) 2
+(Clean energy materials)
+Vật liệu compozit
+92 MSE4621 3(2-2-0-6) 3
+(Composite Materials)
+Vật liệu nano trong hàng không và
+vận tải
+93 MSE4631 3(2-2-0-6) 3
+(Nano materials for aerospace &
+automobiles)
+Công nghệ bề mặt và màng mỏng
+94 MSE4641 3(2-2-0-6) 3
+(Surface and thin film technology)
+Vật liệu vô định hình
+95 MSE4651 2(2-1-0-4) 2
+(Amorphous Materials)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân
+8
+(Engineering Practicum and Bachelor Thesis)
+Thực tập kỹ thuật
+96 MSE4990 2(0-0-4-4) 2
+(Engineering Practicum)
+Đồ án tốt nghiệp cử nhân
+97 MSE4999 6(0-0-12-12) 6
+(Bachelor Thesis)
+Đồ án nghiên cứu (nếu học tích hơp) 8
+98 MSE4989 Đồ án nghiên cứu 8(0-0-16-16) 8
+===== MS2 ms2_khung.pdf =====
+KHUNG CHƯƠNG TRÌNH ĐÀO TẠO
+Chương trình đào tạo cử nhân Kỹ thuật vi điện tử và Công nghệ Nano
+KHỐI
+MÃ SỐ TÊN HỌC PHẦN
+TT LƯỢNG
+HP (Course name)
+TÍN CHỈ
+Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+1 SSH1111 Triết học Mác-Lênin (Marxism-Leninism Philosophy) 3(2-1-0-6)
+2 SSH1121 Kinh tế chính trị Mác-Lênin Marxism-Leninism Political Economy) 2(2-0-0-4)
+3 SSH1151 Tư tưởng Hồ Chí Minh (Ho-Chi-Minh’s Thought) 2(2-0-0-4)
+4 SSH1131 Chủ nghĩa xã hội khoa học (Scientific socialism) 2(2-0-0-4)
+5 SSH1141 Lịch sử Đảng (Party History) 2(2-0-0-4)
+6 EM1170 Pháp luật đại cương (Introduction to Law) 2(2-0-0-4)
+Giáo dục thể chất (Physical Education) 5
+7 PE1014 Lý luận thể dục thể thao (Theory in Sport) 1(0-0-2-0)
+8 Tự chọn thể dục 1 (Elective course 1) 1(0-0-2-0)
+Tự chọn
+9 Tự chọn thể dục 2 (Elective course 2) 1(0-0-2-0)
+trong
+10 danh mục Tự chọn thể dục 3 (Elective course 3) 1(0-0-2-0)
+(Elective
+11 courses) Tự chọn thể dục 4 (Elective course 4) 1(0-0-2-0)
+Giáo dục Quốc phòng - An ninh
+12 MIL1210 Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam 0(3-0-0-6)
+13 MIL1220 Công tác quốc phòng an ninh 0(2-0-0-4)
+14 MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Tiếng Anh 8
+15 FL1131 Tiếng Anh cơ sở I (General English I) 4(2-4-0-8)
+16 FL1132 Tiếng Anh cơ sở II (General English II) 4(2-4-0-8)
+Khối kiến thức Toán và Khoa học cơ bản 32
+17 MI1111 Giải tích I (Calculus I) 4(3-2-0-8)
+18 MI1121 Giải tích II (Calculus II) 3(2-2-0-6)
+19 MI1131 Giải tích III (Calculus III) 3(2-2-0-6)
+
+KHỐI
+MÃ SỐ TÊN HỌC PHẦN
+TT LƯỢNG
+HP (Course name)
+TÍN CHỈ
+20 MI1141 Đại số (Algebra) 4(3-2-0-8)
+21 MI2021 Xác suất thống kê (Probability and Statistics) 2(2-0-0-4)
+22 PH1110 Vật lý đại cương I (Physics I) 3(2-1-1-6)
+23 PH1120 Vật lý đại cương II (Physics II) 3(2-1-1-6)
+24 PH1130 Vật lý đại cương III (Physics III) 3(2-1-1-6)
+25 IT1110 Tin học đại cương (Introduction to Computer Science 4(3-1-1-8)
+26 CH1017 Hoá học (Chemistry) 3(2-1-1-6)
+Cơ sở và cốt lõi ngành 49
+Nhập môn Kỹ thuật Vi điện tử và Công nghệ Nano (Introduction of
+27 MS1200 3(3-0-0-6)
+Microelectronic Engineering and Nanotechnology)
+28 MS2220 Vật liệu điện tử (Electronic Materials) 3(3-0-0-6)
+29 MS2221 Vật lý bán dẫn và linh kiện (Semiconductor Physics and Devices) 3(2-1-1-6)
+Vật liệu nano và công nghệ nano (Introduction of nanomaterials
+30 MS1220 3(3-0-1-6)
+and nanotechnology)
+31 MS2222 Mạch vi điện tử (Microelectronic Circuits) 2(2-1-0-4)
+Thiết kế lập trình cho kỹ thuật vi điện tử (Programming design for
+32 MS3220 2(2-1-0-4)
+microelectronics engineering)
+Linh kiện vi điện tử mạch tích hợp (Integrated Microelectronic
+33 MS3210 3(3-0-0-6)
+Devices)
+34 MS2210 Điện tử số và tương tự (Digital and Analog Electronics) 3(2-1-1-6)
+IoT trong kỹ thuật vi điện tử (Introduction to IoT for
+35 MS3221 2(2-1-0-4)
+microelectronics)
+Công nghệ chế tạo bán dẫn (Semiconductor Manufacturing
+36 MS3211 3(3-0-1-6)
+Technology)
+37 MS2223 Trường điện từ trong vi điện tử (EM field for microelectronics) 3(3-0-0-6)
+Công nghệ nano trong kỹ thuật vi điện tử (Nanotechnology for
+38 MS3222 2(2-0-0-4)
+Microelectronics)
+Phân tích và thiết kế mạch tích hợp số-tương tự (Analysis and
+39 MS3212 3(3-0-0-6)
+Design of Digital-Analog Integrated Circuits)
+40 MS3223 Công nghệ phòng sạch (Clean Room Technology) 2(2-0-1-4)
+41 MS3224 Quy hoạch thực nghiệm trong kỹ thuật (Statistics and Design of 2(2-1-0-4)
+
+KHỐI
+MÃ SỐ TÊN HỌC PHẦN
+TT LƯỢNG
+HP (Course name)
+TÍN CHỈ
+Experiments)
+Cơ sở đóng gói linh kiện vi điện tử (Fundamental of
+42 MS3225 2(2-0-1-4)
+Microelectronic packaging)
+Công nghệ mạch tích hợp mật độ cao (Technology for very large-
+43 MS3213 2(2-0-0-4)
+scale integration)
+44 MS3214 Đồ án I (Project I) 3(0-0-6-6)
+45 MS3226 Đồ án II (Project II) 3(0-0-6-6)
+Kiến thức bổ trợ (soft skill) 9
+56 EM1010 Quản trị học đại cương (Introduction to Management) 2(2-1-0-4)
+Văn hóa kinh doanh và tinh thần khởi nghiệp (Business Culture and
+47 EM1180 2(2-1-0-4)
+Entrepreneurship)
+48 ED3280 Tâm lý học ứng dụng (Applied Psychology) 2(1-2-0-4)
+49 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+Tư duy công nghệ và thiết kế kỹ thuật (Technology and Technical
+50 ET3262 2(1-2-0-4)
+Design Thinking)
+51 ME3123 Thiết kế mỹ thuật công nghiệp (Industrial Design) 2(1-2-0-4)
+52 ME3124 Thiết kế quảng bá sản phẩm (Product Promotion Design) 2(1-2-0-4)
+CH2021 Đổi mới sáng tạo và khởi nghiệp (Innovation and 2(2-1-0-4)
+53
+Entrepreneurship)
+54 MS3227 Technical Writing and Presentation 3(2-2-0-6)
+Tự chọn theo định hướng ứng dụng (chọn theo mô đun) (Elective Module)
+Mô đun 1: Kỹ thuật vi điện tử (Microelectronic Engineering) 16
+55 MS4210 Linh kiện MEMS (MEMS devices) 2(2-0-1-4)
+Điều khiển và Ghép nối thiết bị ngoại vi (Programing and
+56 MS4211 2(2-0-1-4)
+Interfacing for external equipment)
+Mô phỏng và tính toán trong linh kiện vi điện tử (Simulation of
+57 MS4212 2(2-1-0-4)
+microelectronic devices)
+58 MS4213 Cảm biến và Thiết bị đo lường (Sensors and Instrumentations) 2(2-0-1-4)
+Sản xuất linh kiện bán dẫn và kiểm soát quy trình (Semiconductor
+59 MS4214 2(2-0-0-4)
+manufacturing and process control)
+60 MS4215 Quang điện tử bán dẫn (Semiconductor Optoelectronics) 2(2-0-1-4)
+
+KHỐI
+MÃ SỐ TÊN HỌC PHẦN
+TT LƯỢNG
+HP (Course name)
+TÍN CHỈ
+61 MS4216 Công nghệ hiển thị hình ảnh (Display technology) 2(2-0-1-4)
+62 MS4217 Thiết bị logic khả trình (Programme Logic Devices- PLD) 2(2-0-0-4)
+Mô đun 2: Công nghệ nano (Nanotechnology) 16
+63 MS4218 Công nghệ màng mỏng (Thin Films Technology) 2(2-0-1-4)
+Điều khiển và Ghép nối thiết bị ngoại vi (Programing and
+64 MS4211 2(2-0-1-4)
+Interfacing for external equipment)
+65 MS4213 Cảm biến và Thiết bị đo lường (Sensors and Instrumentations) 2(2-0-1-4)
+66 MS4216 Công nghệ hiển thị hình ảnh (Display technology) 2(2-0-1-4)
+Công nghệ nano trong chuyển đổi năng lượng (Nanotechnology for
+67 MS4219 2(2-0-1-4)
+energy conversion)
+68 MS4220 Công nghệ tích trữ năng lượng (Energy storage) 2(2-0-1-4)
+Linh kiện nano từ và spintronic (Nanomagnetic and spintronic
+69 MS4221 2(2-0-1-4)
+devices)
+70 MS4215 Quang điện tử bán dẫn (Semiconductor Optoelectronics) 2(2-0-1-4)
+Đồ án thiết kế, thực tập tốt nghiệp và đồ án tốt nghiệp Cử nhân 8
+71 MS4290 Thực tập kỹ thuật (Engineering practices) 2(0-0-6-12)
+72 MS4291 Đồ án tốt nghiệp (bachelor’s thesis) 6(0-0-12-18)
+Đồ án nghiên cứu (Research-based Bachelor Thesis)
+73 MS4292 8(0-0-16-24)
+Chỉ dành cho SV học tích hợp Cử nhân – Thạc sĩ.
+Tổng cộng chương trình cử nhân (Total) 135
+===== MS3 ms3_khung.pdf =====
+KHUNG CHƯƠNG TRÌNH ĐÀO TẠO
+"CÔNG NGHỆ VẬT LIỆU POLYME VÀ COMPOZIT"
+TT
+TÊN HỌC PHẦN (CourseName)
+(No.)
+BẬC CỬ NHÂN (Bachelor)
+Kiến thức đại cương (Professional component)
+Lý luận chính trị + Pháp luật đại cương (Laws and politics)
+1 Những NLCB của CN Mác-Lênin I (Fundamental Principles of Marxism- Leninism I)
+2 Những NLCB của CN Mác-Lênin II (Fundamental Principles of Marxism- Leninism II)
+3 Tư tưởng Hồ Chí Minh (Ho-Chi-Minh's Thought)
+4 Đường lối Cách mạng của Đảng CSVN (Revolution Policy of Vietnamese Communist Party)
+5 Pháp luật đại cương (Introduction to the legal environment)
+Giáo dục thể chất (5TC) (Physical Education)
+6 Giáo dục thể chất A
+7 Giáo dục thể chất B
+8 Tự chọn thể dục 1
+9 Tự chọn thể dục 2
+10 Tự chọn thể dục 3
+Giáo dục Quốc phòng - An ninh (165 tiết) (Military Education)
+11 Đường lối quân sự của Đảng
+12 Công tác quốc phòng, an ninh
+13 QS chung và chiến thuật, kỹ thuật bắn súng tiểu liên AK (CKC) (General Military Education)
+Tiếng Anh (English)
+14 Tiếng Anh I (English I)
+15 Tiếng Anh II (English II)
+Khối kiến thức Toán và Khoa học cơ bản (Mathematics and basic sciences)
+16 Giải tích I (Calculus I)
+17 Giải tích II (Calculus I)
+18 Giải tích III (Calculus III)
+19 Đại số (Algebra)
+20 Xác suất thống kê (Statistical probaility)
+21 Vật lý đại cương I (Physics I)
+
+22 Vật lý đại cương II (Physics II)
+23 Tin học đại cương (IT)
+24 Vật lý đại cương III (Physics III)
+25 Hóa học (Chemistry)
+26 Kỹ thuật điện và điều khiển quá trình (Electrical Engineering and Process Control)
+27 Đồ họa kỹ thuật I (Engineering Graphics I)
+Giáo dục chuyên nghiệp (Professional education)
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering)
+28 Cơ học kỹ thuật (Engineering mechanics)
+29 Sinh thái học vật liệu polyme (Environment aspect of Polymer Materials)
+30 Nhập môn công nghệ polyme và compozit (Introduction to polymer and composite technology)
+Quá trình và Thiết bị công nghệ hóa học II (Các quá trình nhiệt) (Chemical Engineering II: Heat
+31
+Transfer)
+Quá trình và thiết bị công nghệ hóa học III (Các quá trình chuyển khối) (Chemical Engineering III: Mass
+32
+Transfer)
+33 Đồ án hoá công sản xuất vật liệu polyme (Polymer materials project)
+An toàn lao động trong sản xuất vật liệu polyme và compozit (Safety in polymer and composite materials
+34
+production)
+35 Hóa hữu cơ (Organic chemistry)
+36 Thí nghiệm Hóa hữu cơ (Organic chemistry Lab)
+37 Hóa lý I (Physical chemistry I)
+38 Thí nghiệm Hóa lý I (Physical chemistry Lab I)
+39 Hóa lý II (Physical chemistry II)
+40 Hoá học polyme (Fundermentals of polymer chemistry)
+41 Thí nghiệm Hoá học polyme (Polymer chemistry experiments)
+42 Hoá lý polyme (Polymer physic)
+43 Tuần hoàn tài nguyên không tái tạo (Non renewable resource circulation)
+44 Hoá học chất tạo màng và sơn (Chemistry of binder and paint)
+45 Thí nghiệm chất tạo màng và sơn (Experiment on chemistry of binder and paint)
+46 Công nghệ sản xuất chất dẻo (Plastic manufacture technology)
+47 Công nghệ keo dán (Adhesives technology)
+48 Thí nghiệm keo dán (Adhesives experiments)
+49 Công nghệ vật liệu cao su (Rubber technology)
+50 Thí nghiệm vật liệu cao su (Rubber experiments)
+51 Cấu trúc và tính chất polyme (Structure and properties of polymer)
+
+Kiến thức bổ trợ (chọn 9/11 TC) (Soft skills)
+52 Technical Writing and Presentation
+53 Quản trị học đại cương (Introduction to management)
+54 Thiết kế mỹ thuật công nghiệp (Industrial design)
+55 Tâm lý học ứng dụng (Applied psychology)
+56 Tư duy công nghệ và thiết kế kỹ thuật (Technology and technical design thinking)
+Tự chọn theo định hướng cử nhân (Bachelor Elective Module)
+Mô đun 1: Kỹ thuật vật liệu polyme (Modun 1: Polymer material engineering)
+57 Phương pháp phân tích tính chất polyme (Analytical methods of polymer)
+58 Phương pháp luận trong nghiên cứu khoa học (Methodology in scientific research)
+59 Polyme thân thiện môi trường (Environmentally friendly polymer)
+60 Công nghệ hoá học polyme blend (Polymer blend)
+61 Thực hành chế tạo vật liệu polyme (Polymer materials production practicum)
+62 Phân tích đặc trưng polyme (Polymer characterization)
+63 Đồ án chuyên ngành polyme I (Specialized polymer project I)
+64 Công nghệ vật liệu polyme compozit (Polymer composite technology)
+65 Thí nghiệm vật liệu polyme compozit (Polymer composite practicing)
+Mô đun 2: Kỹ thuật vật liệu compozit (Modun 2: Composite material engineering)
+66 Công nghệ vật liệu polyme compozit (Polymer composite technology)
+67 Thí nghiệm vật liệu polyme compozit (Polymer composite practicing)
+68 Đồ án chuyên ngành vật liệu compozit I (Specialized composite materials project I)
+69 Phương pháp phân tích tính chất polyme (Analytical methods of polymer)
+70 Phương pháp luận trong nghiên cứu khoa học (Methodology in scientific research)
+71 Công nghệ hoá học polyme blend (Polymer blend)
+72 Kiểm soát chất lượng sản phẩm polyme (Product quality control)
+73 Thực hành chế tạo vật liệu compozit (Polymer composite materials production practicum)
+74 Vật liệu biocompozit (Biopolymer composite materials)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân (Engineering Practicum and Bachelor Thesis)
+75 Thực tập kỹ thuật (Engineering practicum)
+
+76 Đồ án tốt nghiệp cử nhân (Batchelor thesis in polymer engineering)
+BẬC KỸ SƯ (Engineer)
+Kiến thức chuyên ngành cốt lõi (Core of Engineering)
+Quản trị dự án sản xuất vật liệu polyme và compozit (Project governance in polymer and composite
+77
+materials production)
+78 Cơ chế phá huỷ vật liệu polyme compozit (Failure mechanism of polymer composite materials)
+79 Cơ sở bám dính vật liệu polyme (Fundermentals of polymers adhesion)
+80 Kỹ thuật vật liệu sơn (Techniques in Paint materials)
+81 Lưu biến vật liệu polyme (Polymer rheology)
+82 Kỹ thuật vật liệu cao su (Rubber materials engineering)
+83 Nguyên lý thiết kế vật liệu polyme và khuôn mẫu (Materials selection and mold design)
+84 Kỹ thuật phân tích thống kê trong sản xuất polyme (Statistical analyzing technique in polymer materials)
+85 Các phuơng pháp tổng hợp polyme tiên tiến (Advanced polymer synthesis)
+86 Công nghệ gia công chất dẻo (Plastics processing technology)
+Tự chọn kỹ sư (chọn 6/8 tín chỉ) (Engineering Elective Module)
+Tự chọn chung: sinh viên chọn đủ 6 tín chỉ trong danh mục các học phần sau
+87 Vật liệu polyme nano compozit (Nano polymer composite materials)
+88 Polyme y sinh (Biomedical polymer)
+89 Chuyên đề I (Polymer project I)
+90 Kỹ thuật và vật liệu in 3D (Materials and 3D printing)
+Tự chọn Mô đun (Elective Module)
+Mô đun 1: Kỹ thuật vật liệu polyme (Modun 1: Polymer material engineering)
+91 Bao bì chất dẻo (Plastics packaging)
+92 Vật liệu polyme chức năng (Functional polymer materials)
+93 Đồ án chuyên ngành Polyme II (Polymer project II)
+Mô đun 2: Kỹ thuật vật liệu compozit (Modun 2: Composite material Engineering)
+94 Vật liệu polyme compozit hiệu năng cao (Advanced polymer composite materials)
+95 Vật liệu cao su nanocompozit (Rubber nanocomposites)
+96 Đồ án chuyên ngành vật liệu compozit II (Polymer composite materials project II)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Kỹ sư (Engineering Practicum and Engineer Thesis)
+97 Thực tập kỹ sư (Engineer internship in polymer engineering)
+
+98 Đồ án tốt nghiệp Kỹ sư (Engineer thesis in polymer engineering)
+===== MS-E3 ms-e3_program.pdf =====
+3. PROGRAM CONTENT
+3.1 GENERAL PROGRAM STRUCTURE
+Professional component Credit Note
+General Education 51
+Mathematics and basic
+32 Major oriented
+sciences
+Law and politics 13
+(Physical Education/
+in accordance with regulations of Vietnam Ministry of
+Military Education)
+Education and Training
+-
+Military Education is for
+Vietnamese student only.
+English 6 02 basic English courses
+Professional Education 81
+Basic and Core of
+48
+Engineering
+Include of 02 compulsory modules:
+Soft skills
+9 Social/Start-up/other skill (6 credits);
+- Technical Writing and Presentation (3 credits).
+Elective module provides specialized knowledge
+Elective Module 16
+oriented towards different concentrations.
+Engineering Practicum 2 scheduled for third year and beyond
+- Students register to carry out the Bachelor's
+thesis if they want to graduate from the bachelor's
+Degree.
+Bachelor Thesis
+(conform to approved bachelor's degree program)
+6
+(or Design Project)
+- If students study integrated bachelor-master
+program, they will register for Research Thesis
+(MSE4989E) 8 credits instead of Engineering
+Practicum and Bachelor Thesis.
+Research Thesis 8 Integrated Bachelor-Master program
+Total 132 credits
+
+3.2 COURSE LIST & STANDARD SCHEDULE
+Semester
+No. Course ID Course Name Credits
+1 2 3 4 5 6 7 8
+BACHELOR’S DEGREE 132
+Laws and politics 13
+Introduction of the Marxist-
+1 SSH1111 3(2-1-0-6) 3
+Leninist Philosophy
+Introduction of the Marxist-
+2 SSH1121 2(2-0-0-4) 2
+Leninist political economy
+3 SSH1131 Scientific Socialism 2(2-0-0-4) 2
+Introduction of the Vietnam
+4 SSH1141 2(2-0-0-4) 2
+Communist Party History
+The ideology of Ho Chi
+5 SSH1151 2(2-0-0-4) 2
+Minh
+6 SSH1170 General Law 2(2-0-0-4) 2
+Physical Education
+7 Physical Education A 1(0-0-2-0) x
+8 Physical Education B 1(0-0-2-0) x
+9 Physical Education C 1(0-0-2-0) x
+10 Physical Education D 1(0-0-2-0) x
+11 Physical Education E 1(0-0-2-0) x
+Military Education
+Vietnam Communist Party’s
+12 MIL1110 Direction on the National 3(3-0-0-6) 3
+Defense
+Introduction to the National
+13 MIL1120 3(3-0-0-6) 3
+Defense
+14 MIL1130 General Military Education 4(3-0-2-8) 4
+English 6
+15 FL1114 Grammar for writing 1(1-1-0-4) x
+English communication
+16 FL1115 1(1-1-0-4) x
+skills 1
+17 FL1116 Skills integration 1 4(3-3-0-8) x
+Foundation writing for
+18 FL1117 1(1-1-0-4) x
+IELTS
+English communication
+19 FL1118 2(2-1-0-4) x
+skills 2
+20 FL1119 Skills integration 2 4(3-2-0-8) x
+21 FL1120 IELTS listening 1 2(2-1-0-4) x
+22 FL1121 IELTS speaking 1 1(1-1-0-4) x
+23 FL1122 IELTS reading 1 1(1-1-0-4) x
+24 FL1123 IELTS writing 1 2(2-1-0-4) x
+25 FL1124 IELTS listening 2 2(2-1-0-4) x
+26 FL1125 IELTS speaking 2 1(1-1-0-4) x
+27 FL1126 IELTS reading 2 1(1-1-0-4) x
+
+Semester
+No. Course ID Course Name Credits
+1 2 3 4 5 6 7 8
+28 FL1127 IELTS writing 2 2(2-1-0-4) x
+29 FL2016 Writing Skills III 2(2-0-0-4) x
+Mathematics and basic sciences 32
+30 MI1016 Calculus I 4(3-2-0-8) 4
+31 MI1026 Calculus II 4(3-2-0-8) 4
+MI1046 Differential equation and
+32 3(2-2-0-6) 3
+series
+33 MI1036 Algebra 4(3-2-0-8) 4
+34 PH1016 Physics I 4(2-2-1-8) 4
+35 PH1026 Physics II 4(3-2-1-8) 4
+Introduction to Computer
+36 IT1016 3(2-1-2-6) 3
+Science
+CH1016
+37 General Chemistry 4(3-2-1-8) 4
+ME2016
+38 Technical Drawing I 2(1-1-0-4) 2
+Basic Core of Engineering 48
+39 MSE1012 Introduction to engineering 2(2-1-0-4) 2
+40 MSE3206 Phases and phase relations
+3(3-1-0-6)
+3
+41 MSE3207 Materials Processing 3(3-0-0-6) 3
+Thermodynamics of
+42 MSE3407 3(3-0-0-6) 3
+Materials
+Kinetic Processes in
+43 MSE3416 3(3-0-0-6) 3
+Materials
+44 MSE3417 Material chemistry 2(2-0-0-4) 2
+45 MSE3456 Analysis of Data 3(3-0-0-6) 3
+46 MSE3126 Mechanics for materials 3(3-0-0-6) 3
+Microstructure
+47 MSE3436 3(2-1-1-6) 3
+Determination
+48 MSE3427 Synthesis of Materials 2(2-0-0-4) 2
+49 MSE3317 Materials Laboratory 1 2(0-0-4-4) 2
+50 MSE4175 Solidification Processing 2(2-0-0-4) 2
+Thermal-mechanical
+51 MSE3446 3(2-1-1-6) 3
+behavior of materials
+Electronic, optical and
+52 MSE3447 magnetic properties of 3(2-2-0-6) 3
+Materials
+MSE4156
+53 3(2-1-1-6) 3
+Corrosion of Metals
+54 MSE3326 Materials Laboratory 2 2(0-0-4-4) 2
+55 MSE4405 Materials Design 2(2-0-0-4) 2
+56 MSE4407 Smart Materials 2(2-0-0-4) 2
+57 MSE4408 Nanostructured materials 2(2-0-0-4) 2
+Soft skills 9 x x x x
+
+Semester
+No. Course ID Course Name Credits
+1 2 3 4 5 6 7 8
+Business Culture and
+58 EM1180E 2(2-1-0-4)
+Entrepreneurship
+59 ED3280E Applied Psychology 2(1-2-0-4)
+60 ED3220E Soft Skills 2(1-2-0-4)
+Technology and Technical
+61 ET3262E 2(1-2-0-4)
+Design Thinking
+Technical Writing and
+62 MSE2024E 3(2-2-0-6)
+Presentation
+Elective courses 16 x x x x
+62 MSE4015 Metal Processing 2(2-0-0-4)
+Design of Engineering
+63 MSE4117 2(2-0-0-4)
+Alloys
+MSE4118
+64 Composite Materials 2(2-0-0-4)
+65 MSE4119 Clean energy materials 2(2-0-0-4)
+67 MSE4651E Amorphous Materials 2(2-1-0-4)
+66 MSE4652 Functional Materials 2(2-0-0-4)
+68 MSE4653 Atomic scale Simulation 2(2-0-0-4)
+Solid State Electronic
+69 MSE4654 2(2-0-0-4)
+Devices
+Materials for extreme
+70 MSE3161E 2(2-0-0-4)
+conditions
+71 MSE4655 Advanced ceramics 2(2-0-0-4)
+Surface and thin film
+72 MSE4656 2(2-0-0-4)
+technology
+Nanobiomateials
+73 MSE4657 2(2-0-0-4)
+Technology
+74 MSE4658 Nanosensor and devices 2(2-0-0-4)
+75 MSE4659 Carbon nanotechnology 2(2-0-0-4)
+Advanced Materials
+76 MSE3151E 2(2-0-0-4)
+Processing
+Bachelor Practicum and Thesis 8 x x x
+77 MSE4095E Bachelor Practicum 2(0-0-4-4) 2
+78 MSE4999E Bachelor Thesis 6(0-0-12-12) 6
+Research Thesis (For
+79 MSE4989E 8(0-0-16-16) 8
+Integrated program)
+
+3. BACHELOR COURSE OUTLINES
+MSE1012 Introduction to Engineering
+- Credits: 2(2-1-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Introduce general knowledge of materials science and engineering; relationship between
+materials and social development; basic concepts, classification and application of materials: metals,
+ceramics, polymers, electronic materials, biomedical ... Advanced and nanostructured materials.
+Materials fabrication and processing methods; technological processes and applied products.
+MSE3206 Phase and Phase Relations
+- Course Units: 3(3-1- 0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course provides the basis for the understanding of microstructure. It treats in
+quantitative terms and in some depth the concept of phases (crystalline and non-crystalline structures)
+and the relationships between phases (phase diagrams). Commercial practices for producing desired
+macroscopic phase configurations and macroscopic shapes are described (processing).
+MSE3207 Materials Processing
+- Course Units: 3(3-0-0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Discussion of melt, mechanical, thermal, powder and surface processing of metals.
+Discussion of extraction of metals from their ores. The relationships between the processing of metals,
+the microstructures are produced and the behavior of metals components are emphasized.
+MSE3407 Thermodynamics of Materials
+- Credits: 3(3-0-0-6)
+- Prerequisite:
+- Pre-courses: None
+- Corequisite Courses: None
+Description: The subject provides in general of the thermodynamics such as three laws of
+thermodynamics and their applications to equilibrium and the properties of materials. Auxiliary
+
+functions, phase rule, fundamental principle to construct phase diagram, chemical equilibrium
+changing ratio and equilibrium in multicomponent, reaction systems.
+MSE 3416 Kinetic Processes in Materials
+- Course Units: 3 (3-0-0-6)
+- Prerequisite:
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Studies kinetics of chemical reactions; rate equations, reaction mechanisms; transport
+processes; diffusion equations, atomic and molecular diffusion. Phase transformations; nucleation,
+crystallization, displacive, spinodal decomposition. Examines surface and interface phenomena;
+sintering, grain growth, recovery and recrystallization.
+MSE3417 Material Chemistry
+- Credits: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Basic theoretical and experimental areas of Solid-State Chemistry. Several basic and
+general principles about the atomic level growth of solid material (crystalline and amorphous), as well
+as surfaces. Basic structural chemistry, solid solution, microstructures and phase transformation.
+Structure and bonding of molecular coordination compounds. Important synthesis methods in solid
+state and of transition metal complexes, ligand substitutions Examples and applications will be taken
+from, e.g., the energy area.
+MSE3456 Analysis of Data
+- Credits: 3(3-0-0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Descriptive statistics including data summary and presentation; Random variables and
+probability distributions; Distributions of sampling statistics. Hypothesis testing and decision making
+for single and multiple samples; Regression/building empirical models; Analysis of Variance
+(ANOVA). Introduction to uncertainty and error analysis of experimental data causes and types of
+experimental errors. More about ANOVA: Multiple comparisons, residuals and model adequacy
+checking, checking model assumptions, the Box-Cox method. Choice of sample size in designed
+experiments. Factorial Designs: Introduction to factorial designs, 2k factorial designs, Residual
+analysis and model checking, blocking and confounding in two level factorial designs, case studies.
+
+Two-Level Fractional Factorial Designs: Introduction, The One-Half Fraction of the 2k design, case
+studies.
+-
+MSE3126 Mechanics for Materials
+- Course Units: 3(3-0-0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Topics from statics, mechanics of materials, and fluid mechanics pertinent to the fields of
+metallurgical engineering, ceramic engineering, and materials science and engineering: force
+resultants, stresses and strains produced in elastic bodies, microscopic effects of different loading
+states (tension, compression, torsion and bending) on deformable bodies, beam stresses and
+deflections, introduction to three-dimensional stresses and strains, stress and strain-rate relationships
+for Newtonian and non-Newtonian fluids, conservation equations (control volume analysis) for fluid
+flow, Reynolds number, and slow inertial and turbulent flows. This course is tailored for students with
+interests in materials science and engineering
+MSE 3436 Microstructural Determination
+- Course Units: 3(2-1-1-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Studies of the fundamentals and applications of various forms of microscopy (image
+formation) and diffraction for characterization of physical microstructure and of various forms of
+spectroscopy for characterization of chemical microstructure of materials.
+MSE3427 Synthesis of Materials
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Studies fundamentals of the synthesis of materials. Examines principles of synthesis;
+processes, approaches, synthetic methodology and probes; methodologies in materials synthesis;
+polymerization, sol-gel processes, liquid and vapor phase synthesis, materials coupling reactions, and
+precursor-derived, radiation-induced and asymmetric synthesis.
+MSE3317 Materials Laboratory I
+- Course Units: 2(0-0-4-4)
+
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Students have to experiment by themselves with the instructions of lecturer and apply
+theirs knowledges to explain that.
+MSE4175 Solidification Processing
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Principles of control of structure, properties, and shape in processes involving liquid-
+solid transformations; stresses, heat flow, mass transport, solute redistribution, and nucleation and
+growth kinetics; relationship between process variables and structures and properties in the resultant
+material; examples are drawn from existing commercial and new developing processes.
+MSE3446 Thermal-Mechanical Behavior of Materials
+- Course Units: 3(2-1-1-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Studies fundamentals of elastic, viscoelastic and plastic deformation of materials,
+elementary theory of statics and dynamics of dislocations; examines strengthening mechanisms and
+behavior of composites; fracture and fatigue behavior; fundamentals of thermal behavior: heat
+capacity, thermal expansion and conductivity; effects of thermal stress
+MSE3447 Electronic, optical and magnetic properties of Materials
+- Credits: 3(2-2-0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course offers a description of how the electronic, optical and magnetic properties of
+materials originate from their electronic and molecular structure and how these properties can be
+designed for particular applications, for instance in optical fibers, magnetic data storage, solar cells,
+transistors and other devices. It also offers experimental exploration of the electronic, optical and
+magnetic properties of materials, including hands-on experimentation using spectroscopy, resistivity,
+impedance and magnetometry measurements.
+
+MSE4156 Corrosion of Metals
+- Course Units: 3(3-0-0-6)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Electrochemistry, thermodynamics and kinetics of corrosion; behavior of ferrous and
+non-ferrous metals; corrosion rates; corrosion control; cathodic and anodic protection; high
+temperature corrosion; corrosion testing.
+MSE3326 Materials Laboratory II
+- Course Units: 2(0-0-4-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Students have to experiment by themselves with the instructions of lecturer and apply
+their knowledges to explain that.
+MSE 4405 Materials Design
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Design of various engineering devices, objects, or systems. Projects directed toward the
+development of materials-based solutions to problems originating from student, faculty, and industrial
+suggestions will be team-based and faculty guided. Solutions are to be based on the knowledge, skills,
+and design experience acquired in earlier course work and incorporate engineering standards and
+realistic constraints including most of such factors as economic, environmental, sustainability,
+manufacturability, ethical, health and safety, social, and political concerns.
+MSE4407 Smart Materials
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Introduction of smart materials based on alloys, polymers, ceramics and composites.
+Principles, mechanisms, synthesis and properties of shape-memory materials, piezoelectric materials,
+thermoelectric materials, materials with special thermal, electrical, optical and magnetic properties,
+
+smart gels, self-healing materials, MEMs,.. The effect of composition, heat treatment and other factors
+on structure and properties of smart materials. Applied in biomedical and engineering: dental,
+orthopedic, surgical, aerospace, automotive, robotic, sensors, energy, etc.
+MSE4408 Nanostructured Materials
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course introduces students to the field of nanostructured materials. Nanostructured
+materials have chemical and physical properties that are significantly different from those of bulk
+materials. The course will cover the structure and properties of a variety of nanoscale materials. In
+addition, it will cover the synthesis and assemble of nanoscale materials based on top-down and
+bottom-up approaches. The major potential applications of nanostructured materials will also be
+discussed.
+MSE2024E Technical Writing and Presentation
+- Credits: 2(1-2-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Learning outcomes identify the critical performances, and the knowledge, skills and
+attitudes that successful students will have reliably demonstrated through the learning experiences and
+evaluation in the course. To achieve the critical performance, students will have demonstrated the
+ability to:
+1. Define report scope and content
+2. Set writing objectives and define goals for proper messaging and delivery of information to a
+variety of audiences.
+3. Develop project roles, responsibilities and relationships
+4. Research, analyze, design, develop and deliver an effective written or oral presentation
+5. Write in clear and concise manner (business/technical writing technique)
+6. Define, write and review report content
+7. Develop and communicate project specifications
+8. Communicate and analyze research findings
+9. Build a business case that address project needs
+10. Present project concepts and ideas to user groups and stakeholders.
+MSE4015 Metals Processing
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Discussion of melt, mechanical, thermal, powder and surface processing of metals.
+Discussion of extraction of metals from their ores. The relationships between the processing of metals,
+the microstructure is produced, and the behavior of metals components are emphasized.
+MSE4117 Design of Engineering Alloys
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Examines the application of science and engineering principles to the design, selection
+and performance of engineering alloys. Studies alloy classes, design, effect of alloying elements,
+relation to processing variables and structure-property relationships; design project.
+MSE4118 Composite Materials
+- Credits: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Introduction to metal and ceramic matrix composites with an emphasis on understanding
+the interrelationships between processing, microstructure and properties. The basic for selecting these
+systems for different engineering applications are considered.
+MSE4119 Clean Energy Materials
+- Credits: 2(2-0-0-4)
+- Prerequisite: MSE3025; MSE2023
+- Pre-courses: None
+- Corequisite Courses: None
+Description: The course gives a briefing on the applications of materials in clean energy. Materials
+principles, limitations, and challenges of clean energy technologies, including solar, fuel cells,
+rechargeable Li-ion batteries, thermos-electrics, and energy storage will be studied. In addition, the
+course also evaluates correlations between the limitations and challenges based on key figures of merit
+and the basic structural, transport, and physical principles. Finally, fabricating devices technologies
+which exhibiting optimum operating efficiencies and extended life at reasonable cost are introduced.
+MSE4651E Amorphous Materials
+- Credits: 2(2-1-0-4)
+
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course discusses the fundamental material science behind amorphous solids, or non-
+crystalline materials. Amorphous and non-crystalline structures are examined along with the kinetics
+necessary to produce such structures. The influence of these structures on the mechanical, electrical,
+dielectric, magnetic, thermal and optical properties of the materials is also examined. Characterization
+methods and technical applications are also discussed.
+MSE4652 Functional Materials
+- Credits: 2(2-0-0-4)
+- Prerequisite:
+- Pre-courses:
+- Corequisite Courses: None
+Description: The key to the development and improvement of functional materials with the feature
+properties is a detailed understanding of their physical and chemical working principles, their synthesis
+and preparation and their characterization. The course focuses on the design of material properties for
+model device technologies as well as emerging and potential engineering applications. The content
+shows the processing, analyzing of material structure and knowledge the way of fabrication of
+functional materials with designed properties such as: optical, electric, magnetic, thermal, biomimetic,
+energy or environmentally. After that, understanding materials research and development in academia
+and industry, with aptitude to grasp the economic and environmental effects of new materials.
+MSE4653 Atomic Scale Simulation
+- Credits: 2(2-0-0-4)
+- Prerequisite:
+- Pre-courses:
+- Corequisite Courses: None
+Description: This class covers computer simulations on atomistic length and time scales for (structural
+or thermodynamic) properties of materials, numerical algorithms, and systematic and statistical error
+estimations. Concepts of statistical mechanics such as phase space and averages are critically
+important for this class.
+MSE4654 Solid State Electronic Devices
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: To learn crystal structures of elements used for fabrication of semiconductor devices. To
+study energy band structure of semiconductor devices. To understand fermi levels, movement of
+charge carriers, Diffusion current and Drift current. To study behavior of semiconductor junction under
+
+different biasing conditions. Fabrication of different semiconductor devices, Varactor diode, Zener
+diode, Schottky diode, BJT, MOSFET, etc. To study the VI Characteristics of devices and their
+limitations in factors like current, power frequency. To learn photoelectric effect and fabrication of
+opto-electronic devices.
+MSE3161E Materials for extreme conditions
+- Credits: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: The subject introduces the behavior of materials in harsh working environments such as
+high temperature and high pressure environments, intense corrosive environments, high electric and
+magnetic fields, environmental abrasive high pressure surface. Provides the knowledge of the
+interactions of the harsh working environment with the surface of the material, the variation of the
+microstructure and the properties required. Based on that, it provides the basic theories that enable
+students to access, select and use materials as well as apply the technology in a rational way.
+MSE4655 Advanced Ceramics
+- Credits: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Ceramic materials definition, classification, characteristic, chemical components and
+structural; Mechanical, physical, thermal and electrical properties of ceramic materials; Principles of
+technology for manufacturing Ceramic materials; The technical ceramics applies in the industry:
+Ceramics and Refractories, Technical Ceramics for mechanical, electronic and biomedical application.
+MSE4656 Surface and thin film technology
+- Credits: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Basic concepts and methods of surface treatment and thin film fabrication: mechanical,
+thermal, chemical, and physical surface treatments, thin film fabrication by PVD, CVD, epitaxial.
+Methods of structural evaluation and measurement of the basic properties of thin films: electrical
+properties, magnetic properties, mechanical properties. General introduction about main applications
+of thin films.
+MSE4657 Nanobiomaterials Technology
+- Credits: 2(2-0-0-4)
+
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course will introduce knowledge of nanomaterials use in biology system.
+Knowledge of biology related to implant materials such as protein, cell, tissue, responses of host body
+to implant materials (immunity responses, inflammation and wound healing, hypersensitivity, blood-
+materials reaction) and some important techniques in biomaterials science field also provided.
+MSE4658 Nanosensor and devices
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course will introduce knowledge of the fundamental concepts of nanosensors and
+devises. To understand the working and circuitry of nanosensors and devices
+MSE4659 Carbon Nanotechnology
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: This course will introduce knowledge of the fundamental and application of carbon
+nanotechnology. To study the synthesis, properties, characterization, manipulation and application of
+carbon nanostructured materials and devices.
+MSE 3151E Advanced Materials Processing
+- Course Units: 2(2-0-0-4)
+- Prerequisite: None
+- Pre-courses: None
+- Corequisite Courses: None
+Description: Fundamentals of materials processing. Building engineering structures from the atomic-
+and nano-scales to macroscopic levels (bottom-up processing). Case studies illustrating application of
+processing science to creation of modern metallic, ceramic and polymeric components and devices
+MSE4095E Engineering Practicum
+Course Units: 2(0-0-4-4)
+
+Description: This module aims to help students synthesize and apply gained knowledge and practice
+at internship enterprises according to management aspects, identify problems of
+enterprises/manufacturing/factory/industry, factors affecting business results and effectiveness, and
+create firm basic to carry out graduation thesis. After completing this module, students will be able to:
+know the key contents need to collect data and analyze in their internship fields at enterprise; know
+how to plan and conduct the actual data collection on production and business as required by the
+subject; know how to assess the level of business performance and the functional aspects of business
+management based on evaluation criteria (sales and marketing, human resources, materials and fixed
+assets management, cost management, and financial performance); Identify key issues facing the
+business; determine the topic for graduation thesis.
+MSE4999E Bachelor Thesis
+Course Units: 6(0-0-12-12)
+Description: The graduation thesis is a student's initial research on a practical or theoretical problem
+with the purpose of supplementing, completing, enriching the knowledge and skills that have been
+provided in the first step is to solve practical problems with the creativity of the students under the
+guidance of the instructor.
+The aim of the course is to help students:
+- Synthesize, systematize all the knowledge and skills that they use to solve a specific task in the
+field of industrial metallurgy, materials science and engineering in organizations/businesses and/or
+manufacturing/factories.
+- Practice thinking, analytical skills, problem solving and problem-solving skills, writing and
+presentation skills.
+- Training skills independently and promote capacity as well as creative ability.
+- A basis for the university to allow the thesis defense, assessment, recognition and award of
+graduation degrees for students.
+===== TX1 tx1_khung_k67.pdf =====
+KHUNG CTĐT CỬ NHÂN - KỸ SƯ CÔNG NGHỆ DỆT MAY
+TỪ K67
+TT MÃ SỐ TÊN HỌC PHẦN KHỐI LƯỢNG
+(No.) (Course ID) (Course Name) (Tín chỉ)
+(Credit)
+BẬC CỬ NHÂN
+Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+Triết học Mác- Lênin
+1 SSH1111 3(3-0-0-6)
+(Philosophy of Marxism and Leninism)
+Kinh tế- chính trị Mác- Lênin
+2 SSH1121 (Political Economics of Marxism and 2(2-0-0-4)
+Leninism)
+Chủ nghĩa xã hội khoa học
+3 SSH1131 2(2-0-0-4)
+(Scientific Socialism)
+4 SSH1141 Lịch sử Đảng CSVN 2(2-0-0-4)
+Tư tưởng Hồ Chí Minh (Ho-Chi-Minh
+5 SSH1151 2(2-0-0-4)
+Thought)
+6 EM1170 Pháp luật đại cương (General Law) 2(2-0-0-4)
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+8 PE1024 1(0-0-2-0)
+(Swimming)
+Tự chọn trong
+Tự chọn thể dục 1
+9 danh mục 1(0-0-2-0)
+(Elective (Elective course 1)
+courses) Tự chọn thể dục 2
+10 1(0-0-2-0)
+(Elective course 2)
+Tự chọn thể dục 3
+11 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quân sự của Đảng
+12 MIL1210 (Vietnam Communist Party’s Direction on the 0(3-0-0-6)
+National Defense)
+Công tác quốc phòng, an ninh
+13 MIL1220 0(3-0-0-6)
+(Introduction to the National Defense)
+QS chung
+14 MIL1230 0(3-2-0-8)
+(General Military Education)
+15 MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Tiếng Anh (English) 8
+16 FL1131 Tiếng Anh cơ sở 1 (General English 1) 4(2-4-0-8)
+17 FL1132 Tiếng Anh cơ sở 2 (General English 2) 4(2-4-0-8)
+
+Khối kiến thức Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+18 MI1112 Giải tích I (Analysis I) 3(2-2-0-6)
+19 MI1122 Giải tích II (Analysis II) 3(2-2-0-6)
+20 MI1132 Giải tích III (Analysis III) 3(2-2-0-6)
+21 MI1142 Đại số (Algebra) 3(2-2-0-6)
+Xác suất thống kê
+22 MI2021 2(2-0-0-4)
+(Probability and Statistics)
+Phương pháp tính
+23 MI2010 2(2-0-0-4)
+(Numerical Methods)
+24 PH1111 Vật lý đại cương I (Physics I) 2(2-0-1-4)
+25 PH1121 Vật lý đại cương II (Physics II) 2(2-0-1-4)
+26 PH1131 Vật lý đại cương III (Physics III) 2(2-0-1-4)
+Tin học đại cương
+27 IT1140 4(3-1-1-8)
+(Introduction to Computer Science)
+28 CH1017 Hóa học (Chemistry) 3(2-1-1-6)
+29 CH3223 Hóa hữu cơ (Organic Chemistry) 3(2-1-1-6)
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 47
+30 EE2012 Kỹ thuật điện 2(2-1-0-4)
+31 ME2015 Đồ họa kỹ thuật cơ bản 3(3-1-0-6)
+32 HE2012 Kỹ thuật nhiệt 2(2-1-0-4)
+33 ME3211 Nguyên lý máy 2(2-1-0-4)
+Nhập môn kỹ thuật dệt may
+34 TEX2001 (Introduction to textile and clothing 2(2-0-1-4)
+technology)
+Cơ sở mỹ thuật sản phẩm dệt may
+35 TEX3090 (Basic aesthetic principles for textile and 2(2-1-0-4)
+garment product)
+Cấu trúc sợi vải
+36 TEX3180 3(3-1-0-6)
+(Structure of yarn and fabric)
+Tiếng Anh chuyên ngành dệt may (Technical
+37 TEX3140 2(2-1-0-4)
+English for textile and clothing)
+Vật liệu dệt may
+38 TEX3150 3(3-1-0-6)
+(Textile and garment materials)
+Thực hành kiểm tra và phân tích vật liệu dệt
+39 TEX3060 may 2(0-0-4-4)
+(Physical testing of textile)
+Đồ án thiết kế
+40 TEX3101 3(0-0-6-6)
+(Design project)
+Marketing dệt may
+41 TEX3030 2(2-0-0-4)
+(Textile marketing)
+42 TEX3161 Thực hành sợi, vải (Yarn and fabric practice) 1(0-0-2-2)
+Cơ sở xử lý hoá học sản phẩm dệt may
+43 TEX3143 2(2-0-0-4)
+(Introduction of textile chemical processing)
+Quản lý sản xuất dệt may
+44 TEX3010 (Product management in textile and garment 2(2-1-0-4)
+industry)
+Quản lý chất lượng dệt may
+45 TEX3131 (Quality management in textile and garment 2(2-1-0-4)
+industry)
+
+46 Cơ sở khối dệt 12
+Công nghệ kéo sợi xơ ngắn (Short staple
+47 TEX4581 2(2-0-1-4)
+spinning technology)
+Công nghệ dệt kim cơ bản
+48 TEX4591 2(2-0-1-4)
+(Fundamentals in knitting technology)
+Công nghệ dệt thoi 1
+49 TEX4601 2(2-0-1-4)
+(Weaving technology 1)
+Khoa học màu sắc
+50 TEX4503 2(2-0-1-4)
+(Science of colour)
+An toàn lao động và môi trường dệt may
+51 TEX3070 2(2-0-0-4)
+(Labor safety and environment protection in
+textile and garment industry)
+Hệ thống công nghệ quá trình may
+52 TEX4432 2(2-1-0-4)
+(Technological systems of sewing process)
+Cơ sở khối may
+53 TEX4352 Thực hành may cơ bản (Basic sewing practice) 3(0-0-6-6)
+Thực hành may nâng cao (Advanced sewing
+54 TEX4372 2(0-0-4-4)
+practice)
+Công nghệ gia công sản phẩm may
+55 TEX4502 3(2-2-0-6)
+(Technology of clothing fabrication)
+56 TEX4382 Thiết kế trang phục (Clothing design) 2(2-1-0-4)
+Thực hành thiết kế trang phục (Clothing
+57 TEX4462 2(0-0-4-4)
+design practice)
+Kiến thức bổ trợ (Soft skills) Chọn tối thiểu 8 TC
+Thiết kế mỹ thuật công nghiệp (Industrial
+58 ME3123 2(1-2-0-4)
+design)
+Quản trị học đại cương
+59 EM1010 2(2-1-0-4)
+(Introduction to Management)
+Văn hóa kinh doanh và tinh thần khởi nghiệp
+60 EM1180 2(2-1-0-4)
+(Business Culture and Entrepreneurship)
+Tâm lý học ứng dụng
+61 ED3280 2(1-2-0-4)
+(Applied Psychology)
+Kỹ năng mềm
+62 ED3220 2(1-2-0-4)
+(Soft Skills)
+Tư duy công nghệ và thiết kế kỹ thuật
+63 ET3262 2(1-2-0-4)
+(Technology and technical design thinking)
+64 TEX2020 Technical Writing and Presentation 3(2-2-0-6)
+Tự chọn theo định hướng ứng dụng (chọn theo mô đun) (Elective
+Module)
+Mô đun 1: Công nghệ sản xuất sản phẩm dệt
+18
+(Module 1: Textile production technology)
+Công nghệ không dệt
+65 TEX4471 2(2-0-0-4)
+(Nonwoven Technology)
+Công nghệ dệt thoi 2
+66 TEX4611 2(2-1-0-4)
+(Weaving technology 2)
+Kỹ thuật dệt kim hoa
+67 TEX4451 2(2-1-0-4)
+(Pattern knitting techniques)
+
+Công nghệ kéo sợi xơ dài
+68 TEX4621 2(2-1-0-4)
+(Long staple spinning technology)
+Thiết kế dây chuyền sợi dệt
+69 TEX4631 2(2-1-0-4)
+(Design of textile technological line)
+70 TEX4551 Thực hành dệt 1 (Textile practice 1) 2(0-0-4-4)
+71 TEX4641 Cấu trúc sợi (Yarn structure) 2(2-1-0-4)
+Cấu trúc vải dệt thoi
+72 TEX3081 2(2-1-0-4)
+(Woven fabric structure)
+Cấu trúc vải dệt kim
+73 TEX3091 2(2-1-0-4)
+(Knitted fabric structure)
+Thực tập kỹ thuật
+74 TEX4900 2(0-0-4-8)
+(Bachelor Internship)
+Đồ án tốt nghiệp cử nhân
+75 TEX4910 6(0-0-12-24)
+(Bachelor Thesis)
+Mô đun 2: Công nghệ may
+18
+(Modul 2: Clothing technology)
+Thiết bị may công nghiệp
+76 TEX4332 3(3-1-0-6)
+(Industrial garment equipments)
+Công nghệ sản xuất sản phẩm may
+77 TEX4442 3(2-2-0-6)
+(Technology of clothing manufacturing)
+Thiết kế dây chuyền may
+78 TEX4422 3(2-2-0-6)
+(Design of sewing line)
+Thiết kế công nghệ quá trình sản xuất may
+79 TEX4002 2(1-2-0-4)
+(Technology design of garment production)
+Thiết kế mẫu sản xuất
+80 TEX4282 2(0-0-4-4)
+(Production pattern making)
+Thiết kế sản phẩm may theo đơn hàng
+81 TEX4272 2(0-0-4-4)
+(Applied product design in garment industry)
+Ứng dụng công nghệ thông tin trong công
+82 TEX4512 nghiệp may 3(0-0-6-6)
+(Informatics applying in garment industry)
+Thực tập kỹ thuật
+83 TEX4900 2(0-0-4-8)
+(Bachelor Internship)
+Đồ án tốt nghiệp cử nhân
+84 TEX4910 6(0-0-12-24)
+(Bachelor Thesis)
+Mô đun 3: Vật liệu và Công nghệ hoàn tất sản phẩm dệt may
+(Modul 3: Textile material and finishing)
+Hóa lý
+85 CH3071 2(2-1-0-4)
+(Physical chemistry)
+Hóa học thuốc nhuộm
+86 TEX4023 3(2-0-2-6)
+(Chemistry of dyestuff)
+Công nghệ và thiết bị tiền xử lý sản phẩm dệt
+87 TEX4463 (Pretreatment process of textile materials: 2(2-0-1-4)
+technologies and equipments)
+Phân tích thành phần hoá học vật liệu dệt may
+88 TEX4523 2(2-0-1-4)
+(Chemical testing of textile)
+
+Công nghệ và thiết bị nhuộm – in hoa sản
+phẩm dệt
+89 TEX4473 3(3-1-0-6)
+(Technology of dyeing and printing in textile)
+Công nghệ và thiết bị hoàn tất sản phẩm dệt
+90 TEX4513 may 2(2-0-0-4)
+(Textile finishing technology)
+Thực hành công nghệ nhuộm – in hoa - hoàn
+tất sản phẩm dệt may
+91 TEX4453 2(0-0-4-4)
+(Practice of dyeing – printing and finishing
+technology)
+Kiểm soát chất lượng sản phẩm nhuộm và
+hoàn tất
+92 TEX5253 2(2-1-0-4)
+(Quality control in dyeing and finishing
+products)
+Thực tập kỹ thuật
+93 TEX4900 2(0-0-4-8)
+(Bachelor Internship)
+Đồ án tốt nghiệp cử nhân
+94 TEX4910 6(0-0-12-24)
+(Bachelor Thesis)
+Mô đun 4: Thiết kế thời trang và da giầy
+(Modul 4: Fashion design and footwear)
+Hình họa thời trang
+95 TEX4455 2(1-2-0-4)
+(Fashion sketching)
+Thiết kế mỹ thuật trang phục
+96 TEX4465 2(1-2-0-4)
+(Fashion design principles)
+Tin học ứng dụng trong thiết kế mỹ thuật trang
+97 TEX4475 2(1-2-0-4)
+phục (Applied informatics in fashion design)
+Tạo mẫu thời trang trên ma-nơ-canh (Fashion
+98 TEX4125 2(0-0-4-4)
+draping)
+Phát triển ý tưởng thời trang
+99 TEX4445 2(1-2-0-4)
+(Fashion concept development)
+Thiết kế bộ sưu tập thời trang
+100 TEX4485 3(2-2-0-6)
+(Fashion collection design)
+Thiết kế và công nghệ sản xuất giầy
+101 TEX4495 3(3-1-0-6)
+(Footwear design and technology)
+Thiết kế và công nghệ sản phẩm da (Design
+102 TEX4505 2(2-1-0-4)
+and technology of leather goods)
+Thực tập kỹ thuật
+103 TEX4900 2(0-0-4-8)
+(Bachelor internship)
+Đồ án tốt nghiệp cử nhân
+104 TEX4910 6(0-0-12-24)
+(Bachelor thesis)
+Mô đun 5: Thiết kế vải dệt may
+18
+(Modul 5: Textile fabric design)
+Thiết kế sản phẩm sợi
+105 TEX4016 2(2-1-0-4)
+(Yarn product design)
+Thiết kế vải dệt thoi đơn giản (Simple woven
+106 TEX4026 2(2-1-0-4)
+fabric design)
+Thiết kế sản phẩm vải dệt kim
+107 TEX4116 2(2-1-0-4)
+(Knitted fabric design)
+
+Thực hành phân tích và thiết kế vải 1
+108 TEX4106 2(0-0-4-4)
+(Practice fabric analysis and design 1)
+Nguyên lý tạo màu sản phẩm dệt may
+109 TEX4066 2(2-0-0-4)
+(Principles of textile coloration)
+110 TEX4382 Thiết kế trang phục (Clothing design) 2(2-1-0-4)
+Phát triển ý tưởng hoa văn
+111 TEX4076 2(1-2-0-4)
+(Fabric pattern concept development)
+Thực hành tạo màu sản phẩm dệt may
+112 TEX4086 2(0-0-4-4)
+(Practice of textile coloration)
+Tin học ứng dụng trong thiết kế vải
+113 TEX4096 2(1-2-0-4)
+(Applied informatics in fabrics design)
+Thực tập kỹ thuật
+114 TEX4900 2(0-0-4-8)
+(Bachelor internship)
+115 TEX4910 Đồ án tốt nghiệp cử nhân (Bachelor thesis) 6(0-0-12-24)
+BẬC KỸ SƯ
+Mô đun 1: Công nghệ sản xuất sản phẩm dệt
+19
+(Module 1: Textile production technology)
+Quản trị dự án dệt may
+116 TEX5016 2(2-1-0-4)
+(Textile project management)
+Đồ án công nghệ dệt
+117 TEX5061 3(0-0-6-6)
+(Project of textile manufacturing process)
+Ứng dụng công nghệ thông tin trong công
+118 TEX5381 nghiệp sợi dệt (Informatics applying in textile 2(1-2-0-4)
+industry)
+Thiết kế vải dệt thoi
+119 TEX5241 2(2-1-0-4)
+(Woven fabric design)
+Kỹ thuật dệt kim định hình
+120 TEX5251 2(2-1-0-4)
+(Shape knitting techniques)
+Thực hành dệt 2
+121 TEX5261 2(0-0-4-4)
+(Textile practice 2)
+Cấu trúc vải dệt kim phức tạp
+122 TEX5321 2(2-1-0-4)
+(Structure of complex knitted fabrics)
+Sợi kiểu và ứng dụng
+123 TEX5171 2(2-0-0-4)
+(Fancy yarns and applications)
+Công nghệ dệt vải kỹ thuật
+124 TEX5391 (Weaving and knitting technology of technical 2(2-1-0-4)
+fabrics)
+Tự chọn theo Modul 1 8
+Đồ án thiết kế dây chuyền kéo sợi (Project of
+125 TEX4971 3(0-0-6-6)
+design spinning line)
+Kiểm soát chất lượng trong nhà máy sợi dệt
+126 TEX5401 3(3-1-0-6)
+(Quality control in the textile mills)
+Đo lường dệt
+127 TEX5141 2(2-1-0-4)
+(Textile metrology)
+
+Mô dun 2: Công nghệ may
+(Modul 2: Clothing technology)
+Tổ chức lao động khoa học trong công nghiệp
+may
+128 TEX5182 2(2-1-0-4)
+(Scientific organization of labor in garment
+industry)
+Thiết kế nhà máy may
+129 TEX5042 3(2-2-0-6)
+(Garment factory design)
+Công nghệ sản phẩm may từ vật liệu đặc biệt
+130 TEX5332 (Technology of garment products from special 2(2-1-0-4)
+materials)
+Nhân trắc học may mặc
+131 TEX5062 2(2-1-0-4)
+(Anthropometry in garment industry)
+Thiết kế trang phục nâng cao
+132 TEX5342 3(2-2-0-6)
+(Advanced clothing design)
+Thiết kế và phát triển sản phẩm may
+133 TEX5352 3(2-2-0-6)
+(Garment product design and development)
+Đồ án chuyên ngành 1
+134 TEX5362 2(0-0-4-4)
+(Specialized project 1)
+Quản trị dự án dệt may
+135 TEX5016 (Project management in textile and garment 2(2-1-0-4)
+industry)
+Tự chọn theo Modul 2 8
+Đo lường may
+136 TEX5032 2(2-1-0-4)
+(Garment metrology)
+Merchandising trong sản xuất công nghiệp may
+137 TEX5232 2(2-1-0-4)
+(Merchandising in garment industry)
+Thiết kế trang phục chuyên dụng (Protective
+138 TEX5072 2(2-1-0-4)
+clothing design)
+Đồ án chuyên ngành 2
+139 TEX5372 2(0-0-4-4)
+(Specialized project 2)
+Mô đun 3: Vật liệu và công nghệ hoàn tất sản phẩm dệt may
+(Modul 3: Textile material and finishing)
+Động học nhuộm
+140 TEX5023 2(2-0-0-4)
+(Dyeing kinetics)
+Ứng dụng công nghệ thông tin và tự động hóa
+trong in nhuộm
+141 TEX5343 2(2-1-0-4)
+(Application of information technology and
+automation in textile dyeing and finishing)
+Thiết kế nhà máy nhuộm – In hoa – Hoàn tất
+sản phẩm dệt
+142 TEX5333 2(2-1-0-4)
+(Design of textile dyeing-printing-finishing
+factory)
+Quản trị dự án dệt may
+143 TEX5016 (Project management in textile and garment 2(2-1-0-4)
+industry)
+Quá trình và thiết bị công nghệ hóa dệt
+144 TEX5153 (Transport phenomena in textile chemical 2(2-1-0-4)
+processing)
+
+Phân tích sinh thái vật liệu dệt may
+145 TEX4483 2(2-0-1-4)
+(Ecologycal testing of textile material)
+Lý thuyết và kỹ thuật đo màu
+146 TEX4093 (Theory and techniques of color measurement 2(2-0-1-4)
+for textile material)
+Quá trình sản xuất xơ sợi nhân tạo
+147 TEX5163 2(2-0-1-4)
+(Manufacturing process of man-made fibers)
+Đồ án thiết kế nhà máy nhuộm in hoa và hoàn
+tất sản phẩm dệt
+148 TEX5303 3(0-0-6-6)
+(Project of designing dyeing and finishing
+factory)
+Tự chọn theo Modul 3 8
+Chất trợ hóa học ngành dệt
+149 TEX5233 2(2-0-0-4)
+(Textile chemical auxiliaries)
+Công nghệ xử lý hoàn tất sản phẩm may
+150 TEX5313 2(2-0-1-4)
+(Apparel products finishing)
+Vật liệu dệt chức năng
+151 TEX5323 2(2-0-0-4)
+(Functional textiles)
+Đồ án thiết kế Trung tâm thử nghiệm sản phẩm
+dệt may
+152 TEX5283 2(0-0-4-4)
+(Project of designing textile product testing
+center)
+Mô đun 4: Thiết kế thời trang và da giầy
+19
+(Modul 4: Fashion design and footwear)
+Phong cách thời trang
+153 TEX5095 2(1-2-0-4)
+(Fashion styling)
+Phát triển sản phẩm thời trang
+154 TEX5085 2(1-2-0-4)
+(Fashion product development)
+Tin học ứng dụng trong thiết kế kỹ thuật trang
+155 TEX5155 2(1-2-0-4)
+phục (Applied informatics in pattern design)
+Đồ họa quảng cáo thời trang (Fashion
+156 TEX5005 2(1-2-0-4)
+advertisting graphics)
+Thiết kế bộ sưu tập thời trang công nghiệp
+157 TEX5165 3(2-2-0-6)
+(Ready-to-wear collection design)
+Thiết kế sản phẩm da giầy nâng cao
+158 TEX5175 (Advanced pattern design of footwear and 2(1-2-0-4)
+leather goods)
+Tin học ứng dụng trong thiết kế sản phẩm da
+giầy
+159 TEX5245 2(0-0-4-4)
+(Applied informatics in footwear and leather
+goods design)
+Đồ án phát triển sản phẩm thời trang (Project
+160 TEX5205 2(0-0-4-4)
+of fashion product development)
+Quản trị dự án dệt may
+161 TEX5016 (Project management in textile and garment 2(2-1-0-4)
+industry)
+Tự chọn theo Modul 4 8
+Hành vi khách hàng thời trang (Fashion
+162 TEX5105 2(2-1-0-4)
+customer behavior)
+
+Thực hành thiết kế trang phục nâng cao
+163 TEX5262 2(0-0-4-4)
+(Practice in advanced pattern design)
+Thực hành thiết kế sản phẩm da giầy (Practice
+164 TEX5225 in pattern design of footwear and leather 2(0-0-4-4)
+goods)
+Đồ án thiết kế bộ sưu tập thời trang công
+165 TEX5235 nghiệp 2(0-0-4-4)
+(Ready-to-wear collection project)
+Mô đun 5: Thiết kế vải dệt may
+19
+(Modul 5: Textile fabric design)
+Quản trị dự án dệt may
+166 TEX5016 (Project management in textile and garment 2(2-1-0-4)
+industry)
+Đồ án thiết kế sản phẩm dệt may (Project of
+167 TEX5106 3(0-0-6-6)
+product textile design)
+Thiết kế sợi phức hợp
+168 TEX5116 2(1-2-0-4)
+(Complex yarn design)
+Thiết kế vải dệt thoi phức tạp
+169 TEX5126 2(1-2-0-4)
+(Complex woven fabric design)
+Thiết kế sản phẩm dệt kim định hình
+170 TEX5136 2(1-2-0-4)
+(Fashion knitwear design)
+Thực hành phân tích và thiết kế vải 2
+171 TEX5146 2(0-0-4-4)
+(Practice fabric analysis and design 2)
+Thiết kế hoàn tất sản phẩm dệt may
+172 TEX5156 2(2-0-0-4)
+(Textile finishing design)
+Thiết kế mỹ thuật hoa văn (Aesthetic design
+173 TEX5166 2(1-2-0-4)
+for fabric pattern)
+Tin học ứng dụng trong thiết kế mỹ thuật hoa
+văn
+174 TEX5176 2(1-2-0-4)
+(Applied informatics in Aesthetic design for
+fabric pattern)
+Tự chọn theo Modul 5 8
+Đồ án thiết kế sản phẩm sợi vải
+175 TEX5186 3(0-0-6-6)
+(Project of yarn/ fabric product design)
+Vật liệu dệt chức năng
+176 TEX5323 2(2-0-0-4)
+(Functional textiles)
+Nghiên cứu marketing dệt may
+177 TEX5196 3(2-2-0-6)
+(Marketing research of textile products)
+Tự chọn chung (cho tất cả các định hướng)
+6
+(Elective courses)
+Phát triển bền vững trong lĩnh vực dệt may
+178 TEX5516 (Sustainability in the textile and apparel 2(2-0-0-4)
+industries)
+Merchandising trong công nghiệp dệt may
+179 TEX5056 (Merchandising in textile and garment 2(2-0-0-4)
+industry)
+Định mức lao động dệt may (Labour norms in
+180 TEX5076 2(2-0-0-4)
+textile field)
+181 TEX5852 Trang phục thông minh (Smart clothes) 2(2-0-0-4)
+
+Quản lý chuỗi cung ứng dệt may
+182 TEX5206 2(2-0-0-4)
+(Textile supply chain management)
+Phân tích kinh doanh dệt may
+183 TEX5096 2(2-0-0-4)
+(Business Performance Analysisin textile)
+Phương pháp nghiên cứu khoa học và xử lý số
+liệu thực nghiệm ngành dệt may
+184 TEX5322 2(2-0-0-4)
+(Scientific research methods and experimental
+data processing in textile engineering)
+Thực tập tốt nghiệp 6
+Thực tập tốt nghiệp
+185 TEX5900 6(0-0-12-24)
+(Engineering Internship)
+Đồ án tốt nghiệp kỹ sư 9
+Đồ án tốt nghiệp kỹ sư
+186 TEX5910 9(0-0-18-36)
+(Engineering Thesis)

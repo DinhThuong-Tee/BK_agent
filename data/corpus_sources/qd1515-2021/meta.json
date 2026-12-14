@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20to%20chuc%20day%20hoc%20tren%20nen%20tang%20CN%20ket%20noi%20-%20truc%20tuyen.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-to-chuc-day---hoc-tren-nen-tang-cong-nghe-ket-noi-va-truc-tuyen-38103-post-6qGz36ZqpAUMxOr68qr4",
+  "retrieved_on": "2026-11-14",
+  "sha256": "a0f6c420c033ffbc6e3cab7ece2f1cfd8334a90cf17e76f300ab6f8cfa8186e8",
+  "bytes": 2070634,
+  "content_type": "application/pdf",
+  "pages": 7,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20to%20chuc%20day%20hoc%20tren%20nen%20tang%20CN%20ket%20noi%20-%20truc%20tuyen.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=38103",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định tổ chức dạy - học trên nền tảng công nghệ kết nối và trực tuyến» trên e.hust.edu.vn"
+  }
+}

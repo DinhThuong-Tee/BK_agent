@@ -1,0 +1,15 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/thong-bao-dieu-chinh-cach-danh-gia-ket-qua-hoc-tap-cac-hoc-phan-thuoc-khoi-kien-thuc-giao-duc-quoc-phong-va-an-ninh-41370-post-RGEKvXK9XpS96wxMao5a",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "6b66a696b698e32be369238e67b417668cd7839ac63798054882929c9428e7cf",
+  "bytes": 14838,
+  "content_type": "text/html",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=41370",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 41370 trên e.hust.edu.vn («Thông báo điều chỉnh cách đánh giá kết quả học tập các học phần thuộc khối kiến thức Giáo dục quốc phòng và an ninh»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.98"
+  }
+}

@@ -1,0 +1,564 @@
+===== ED2 ed2_khung_k70.pdf =====
+KHUNG CHƯƠNG TRÌNH ĐÀO TẠO NGÀNH CÔNG NGHỆ GIÁO DỤC (TỪ K70)
+MÃ SỐ Khối lượng
+TT (No.) (Course TÊN HỌC PHẦN (Course Name) (Tín chỉ) KỲ HỌC(Semester)
+ID) (Credit)
+1 2 3 4 5 6 7 8 Mã HP học trước
+Lý luận chính trị + Pháp luật đại cương (Laws and politics) 13
+Triết học Mác – Lênin (Philosophy of
+1 SSH1111 3(3-0-0-6) 3
+Marxism and Leninism)
+Kinh tế chính trị Mác – Lênin (Political
+2 SSH1121 2(2-0-0-4) 2
+Economics of Marxism and Leninism)
+3 EM1170 Pháp luật đại cương (General Law) 2(2-0-0-4) 2
+Chủ nghĩa xã hội khoa học (Scientific
+4 SSH1131 2(2-0-0-4) 2
+Socialism)
+Lịch sử Đảng Cộng sản Việt Nam
+5 SSH1141 (History of Vietnamese Communist 2(2-0-0-4) 2
+Party)
+Tư tưởng Hồ Chí Minh (Ho Chi Minh
+6 SSH1151 2(2-0-0-4) 2
+Ideology)
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao (Theory in
+7 PE1014 1(0-0-2-0) x
+Sport)
+8 PE1024 Tự chọn thể dục 1 (Elective course 1) 1(0-0-2-0) x
+
+9 Tự chọn thể dục 1 (Elective course 2) 1(0-0-2-0) x
+Tự chọn
+10 trong Tự chọn thể dục 1 (Elective course 3) 1(0-0-2-0) x
+danh mục
+11 Tự chọn thể dục 1 (Elective course 4) 1(0-0-2-0) x
+Giáo dục Quốc phòng - An ninh (165 tiết) (Military Education)
+Đường lối quốc phòng và an ninh của
+Đảng Cộng sản Việt Nam (Vietnam
+12 MIL1210 0(3-0-0-6) x
+Communist Party’s direction on defense
+and secutity)
+Công tác quốc phòng, an ninh
+13 MIL1220 0(2-0-0-4) x
+(Introduction to the National Defense)
+Quân sự chung (General Military
+14 MIL1230 0(1-0-1-4) x
+Education)
+Kỹ thuật chiến đấu bộ binh và chiến
+15 MIL1240 thuật (Infantry Combat Techniques and 0(0-0-4-8) x
+Tactics)
+Khối kiến thức Toán và Khoa học cơ bản (Mathematics and basic3 s2ciences)
+16 MI1113 Giải tích I (Calculus I) 4(3-2-0-8) 4
+17 MI1133 Giải tích III (Calculus III) 3(2-2-0-6) 3
+18 MI1143 Đại số (Algebra) 4(3-2-0-8) 4
+
+Xác suất thống kê (Probability and
+19 MI2020 3(2-2-0-6) 3
+Statistics)
+20 PH1111 Vật lý đại cương I (Physics I) 2(2-0-1-4) 2
+21 PH1121 Vật lý đại cương II (Physics II) 2(2-0-1-4) 2
+Tin học đại cương (Introduction to
+22 IT1110 4(3-1-1-8) 4
+Informatics)
+Tâm lý học giáo dục (Educational
+23 ED1010 3(2-2-0-6) 3
+Psychology)
+24 ED3130 Lí luận dạy học (Didactics) 3(2-2-0-6) 3 ED1010
+Kỹ thuật lập trình (Programming
+25 AC2010 2(2-1-0-4) 2
+Techniques )
+26 ED2020 Mỹ thuật căn bản (Basic Fine Arts) 2(2-0-1-4) 2
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 48
+Nhập môn ngành CNGD
+27 ED2000 2(2-0-0-4) 2
+(Introduction to Educational Technology)
+Cơ sở dữ liệu
+28 AC2040 2(2-1-0-4) 2
+(Database)
+Thiết kế UI/UX
+29 ED2120 3(2-1-1-6) 3
+UIUX Design
+Cấu trúc dữ liệu và giải thuật (Data
+30 AC2050 2(2-1-0-4) 2 AC2040
+Structure and Algorithm)
+Phân tích và thiết kế hệ thống (System
+31 AC3010 2(2-1-0-4) 2
+Analysis and Design)
+Thiết kế và lập trình web (Web Design
+32 AC2070 3(3-1-0-6) 3 AC2010
+and Progamming)
+
+Thiết kế học tập với Công nghệ
+33 ED2130 3(3-1-0-6) 3 ED3130
+(Learning Design with Technology)
+Hệ thống thông tin quản lý trong giáo
+dục
+34 ED3510 2(2-1-0-4) 2
+(Educational Management Information
+System)
+Trí tuệ nhân tạo trong giáo dục
+35 ED3501 2(2-1-0-4) 2 AC2010
+(Artificial Intelligence in Education)
+Trò chơi số và tương tác
+36 AC3021 3(2-2-0-6) 3 AC2010
+(Digital Games and Interaction)
+Đồ họa hình động 2D, 3D (Computer
+37 AC2020 3(3-1-0-6) 3
+Graphic in 2D and 3D images)
+38 ED3340 E-learning (Elearning) 3(2-1-1-6) 3
+Nhiếp ảnh và Thiết kế đồ hoạ
+39 ED3550 3(2-0-2-6) 3 ED2020
+(Graphic Design)
+Phương pháp luận NCKH
+40 ED3170 2(2-1-0-4) 2
+(Methodology of Science Research)
+AC2010
+Phân tích dữ liệu học tập (Learning
+41 ED3570 3(2-1-1-6) 3
+Analytic) AC2040
+Những vấn đề cơ bản về đo lường và
+42 ED3470 2(2-1-0-4) 2
+đánh giá trong giáo dục
+
+Quản trị dự án (Practical Project
+43 ED3320 3(2-2-0-6) 3
+Management)
+Tiếng Anh chuyên ngành Công nghệ
+44 ED3350 giáo dục (English for Educational 2(2-0-0-4) 2
+Technology)
+Đồ án về Chiến lược dạy học trong kỉ
+ED3340
+45 ED3580 nguyên số (Project on Strategies for 3(0-0-6-6) 3
+ED3170
+Learning and Teaching in Digital Ages)
+Kiến thức bổ trợ (Soft skills) 9
+Quản trị học đại cương (Introduction to
+46 EM1010 2(2-1-0-4)
+Management)
+Văn hóa kinh doanh và tinh thần khởi
+47 EM1180 nghiệp (Business Culture and 2(2-1-0-4)
+Entrepreneurship)
+Tâm lý học ứng dụng (Applied
+48 ED3280 2(1-2-0-4) 2
+Psychology)
+49 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4) 2
+Tư duy công nghệ và thiết kế kỹ thuật
+50 ET3262 (Technology and Technical Design 2(1-2-0-4) 2
+Thinking)
+Thiết kế mỹ thuật công nghiệp (Industrial
+51 TEX3123 2(1-2-0-4)
+Design)
+
+Thiết kế quảng bá sản phẩm (Product
+52 ME3124 2(1-2-0-4)
+Promotion Design)
+Đổi mới sáng tạo và khởi nghiệp
+53 CH2021 2(2-1-0-4)
+(Innovation and Entrepreneurship)
+54 ED4090 Technical Writing and Presentation 3(2-2-0-6) 3
+Tự chọn theo định hướng ứng dụng (Elective Module) 22
+Mô đun 1: Công nghệ và Đào tạo
+22
+(Module 1: Technology and Training)
+Video số trong giáo dục
+55 ED3560 3(3-0-1-6) 3
+(Digital Video for Learning)
+Quản lý chất lượng giáo dục trực tuyến
+56 ED4220 2(1-2-0-4) 2
+(Quality Assurance in E-Learning)
+Giáo dục người lớn (Principles of Adult
+57 ED3330 2(2-0-0-4) 2
+Learning)
+AC3010
+58 ED4340 Phân tích nghiệp vụ (Business Analyst) 4
+4(2-2-0-8) ED2120
+Mô phỏng trong giáo dục (Simulations
+59 ED4330 3(3-0-1-6) 3
+for Learning)
+60 ED4120 Giáo dục STEAM (STEAM Education) 2(2-0-1-4) 2
+
+Phát triển chương trình đào tạo trong
+ED2130
+61 ED4390 doanh nghiệp (Developing the Training 3
+3(3-1-0-6) ED3170
+Programs for Enterprises)
+Đồ án về Môi trường học tập giàu công
+62 ED4360 nghệ (Project on Technology-rich 3(0-0-6-6) 3 ED3580
+Learning Environments)
+Mô đun 2: Multimedia trong giáo dục và truyền thông 22
+Khai thác thông tin đa phương tiện
+63 AC2031 3(2-2-0-6) 3
+(Multimedia Information Processing)
+AC2010
+Phát triển ứng dụng (Application
+64 3(2-2-0-6) 3 AC3010
+AC3031 Development)
+AC2040
+AC3010
+65 ED4340 Phân tích nghiệp vụ (Business Analyst) 4
+4(4-0-0-8) ED2120
+AC2010
+Lập trình di động 3(2-2-0-6)
+66 3 AC3010
+AC3041 (Mobile Programming)
+AC2040
+Thực tại ảo và tăng cường (Virtual
+67 AC4021 3(2-2-0-6) 3 AC2020
+Reality and Augmented Reality)
+AC2010
+Xây dựng giải pháp số với các nền tảng
+Low-Code AC2040
+68 ED4370 3(2-1-1-6) 3
+Digital Solution Development with Low- AC2050
+Code Platforms
+Đồ án về Công nghệ giáo dục tiên tiến
+69 ED4380 (Project on Advanced Educational 3(0-0-6-6) 3 ED3580
+Technology)
+
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân 8
+ED4360
+70 ED4170 Thực tập kỹ thuật (Internship) 2(0-0-4-4) 2
+hoặc ED4380
+ED4360
+71 ED4180 Đồ án tốt nghiệp cử nhân (Thesis) 6(0-0-12-12) 6
+hoặc ED4380
+Tổng theo định hướng mô-đun 1 14 18 20 16 21 21 14 8 132
+Tổng theo định hướng mô-đun 2 14 18 20 16 21 20 15 8 132
+===== ED3 ed3_khung_k70.pdf =====
+KHUNG CHƯƠNG TRÌNH ĐÀO TẠO CỬ NHÂN QUẢN LÝ GIÁO DỤC K70
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+Lý luận chính trị + Pháp luật đại cương (Laws and politics) 13
+Triết học Mác – Lênin (Philosophy of Marxism and
+1 SSH1111 3(3-0-0-6) 3
+Leninism)
+Kinh tế chính trị Mác – Lênin (Political Economics of
+2 SSH1121 2(2-0-0-4) 2
+Marxism and Leninism)
+3 EM1170 Pháp luật đại cương (General Law) 2(2-0-0-4) 2
+4 SSH1131 Chủ nghĩa xã hội khoa học (Scientific Socialism) 2(2-0-0-4) 2
+Lịch sử Đảng Cộng sản Việt Nam (History of
+5 SSH1141 2(2-0-0-4) 2
+Vietnamese Communist Party)
+6 SSH1151 Tư tưởng Hồ Chí Minh (Ho Chi Minh Ideology) 2(2-0-0-4) 2
+Giáo dục thể chất (Physical Education)
+7 PE1014 Lý luận thể dục thể thao (Theory in Sport) 1(0-0-2-0) x
+8 Tự chọn Tự chọn thể dục 1 (Elective course 1) 1(0-0-2-0) x
+trong danh
+9 Tự chọn thể dục 2 (Elective course 2) 1(0-0-2-0) x
+mục
+10 Tự chọn thể dục 3 (Elective course 3) 1(0-0-2-0) x
+(Elective
+11 courses) Tự chọn thể dục 4 (Elective course 4) 1(0-0-2-0) x
+Giáo dục Quốc phòng – An ninh (165 tiết) (Military Education)
+Đường lối quốc phòng và an ninh của Đảng Cộng sản
+12 MIL1210 0(3-0-0-6) x
+Việt Nam
+13 MIL1220 Công tác quốc phòng an ninh 0(2-0-0-4) x
+14 MIL1230 Quân sự chung 0(1-0-1-4) x
+15 MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8) x
+Khối kiến thức Toán và Khoa học cơ bản (Mathematics and basic sciences) 32
+18 MI1113 Giải tích I (Calculus I) 4(3-2-0-8) 4
+19 MI1143 Đại số (Algebra) 4(3-2-0-8) 4
+
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+20 MI2020 Xác suất thống kê (Probability and Statistics) 3(2-2-0-6) 3
+Kỹ thuật lập trình ứng dụng Python (Python
+21 ED2040 2(2-1-0-4) 2
+programming)
+22 ED2050 Xã hội học giáo dục (Educational Sociology) 3(3-1-0-6) 3
+23 IT1110 Tin học đại cương (Introduction to Informatics) 4(3-1-1-8) 4
+Khoa học dữ liệu căn bản trong giáo dục
+24 ED1030 2(2-1-0-4) 2
+(Fundamentals of Data Science in Education)
+25 ED1010 Tâm lý học giáo dục (Educational Psychology) 3(2-2-0-6) 3
+Lý luận dạy học (Didactics) ED1010 ED1010
+26 ED3130 3(2-2-0-6) 3
+Cơ sở chung về khoa học giáo dục (Foundations of 2
+27 ED2060 2(2-1-0-4)
+Education Science)
+Nhập môn quản lý giáo dục (Introduction to Education
+28 ED1040 2(2-1-0-4) 2
+Management)
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 48
+Giáo dục vì sự phát triển bền vững (Education for ED1040 ED1040
+29 ED2070 2(2-0-0-4) 2
+Sustainable Development)
+Thiết kế học tập với công nghệ (Learning Design with ED3130
+30 ED2130 3(3-1-0-6) 3
+Technology)
+Hội nhập và thích ứng nghề nghiệp (Onboarding and ED1040 ED1040
+31 ED3430 3(2-2-0-6) 3
+Career Adaptation)
+Quản lý nhà nước về giáo dục (State Management of ED1040 ED1040
+32 ED3440 3(3-1-0-6) 3
+Education)
+33 ED3450 Kinh tế học giáo dục (Educational Economics) 3(3-1-0-6) 3
+Những vấn đề cơ bản về quản lý chất lượng giáo dục ED1040 ED1040
+34 ED3460 2(2-1-0-4) 2
+(Fundamentals of Educational Quality Management)
+Quản lý hoạt động dạy và học (Managing Teaching ED1010, ED1010
+35 ED2080 and Learning Activities) 3(2-2-0-6) 3 ED3130=
+
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+Những vấn đề cơ bản về đo lường và đánh giá trong ED2080 ED2080
+36 ED3470 giáo dục (Fundamentals of Measurement and 2(2-1-0-4) 2
+Assessment in Education)
+37 Kế toán trong giáo dục (Accounting in Education) ED1020 ED1020
+ED3480 2(2-1-0-4) 2
+38 Giáo dục người lớn (Principles of Adult Learning) ED1010, ED1010,
+ED3330 2(2-0-0-4) 2 ED3130 ED3130
+39 Hệ thống quản lý học tập thế hệ tương lai (Next ED3340-
+ED3390 2(1-2-0-4) 2
+Generation Learning Management Systems)
+40 Tiếng Anh chuyên ngành quản lý giáo dục (English for ED1040 ED1040
+ED2100 2(2-0-0-4) 2
+Educational Management)
+41 Phát triển chương trình đào tạo (Curriculum ED3130, ED3130
+ED2110 Development) 2(2-1-0-4) 2 ED2030=
+42 Phương pháp luận nghiên cứu khoa học (Methodology
+ED3170 2(2-1-0-4) 2
+of Science Research)
+43 Quản lý tài chính trong cơ sở giáo dục (Financial ED3480 ED3480
+ED3490 2(2-1-0-4) 2
+Management in Educational Institution)
+44 ED3320 Quản trị dự án (Practical Project Management) 3(2-2-0-6) 3
+45 Trí tuệ nhân tạo trong giáo dục (Artificial Intelligence
+ED3500 2(2-1-0-4) 2
+in Education)
+46 Hệ thống thông tin quản lý trong giáo dục (Information ED3440 ED3440
+ED3510 2(2-1-0-4) 2
+System Management in Education)
+47 ED3520 Hành vi tổ chức (Organizational Behavior) 2(2-1-0-4) 2
+48 Đạo đức nghề nghiệp và phát triển văn hoá nhà trường
+ED3530 2(2-1-0-4) 2
+(Ethics and Organizational Culture in Education)
+49 Đồ án về Những xu hướng quản lý giáo dục hiện đại ED1030, ED2070, ED2070, ED3440,
+ED3540 (Project on Contemporary trends in Education 2(0-0-4-4) 2 ED3440, ED3460 ED3460
+Management)
+Kiến thức bổ trợ (Soft skills) 9
+
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+50 EM1010 Quản trị học đại cương (Introduction to Management) 2(2-1-0-4)
+Văn hóa kinh doanh và tinh thần khởi nghiệp (Business
+51 EM1180 2(2-1-0-4)
+Culture and Entrepreneurship)
+52 ED3280 Tâm lý học ứng dụng (Applied Psychology) 2(1-2-0-4)
+53 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+54 Tư duy công nghệ và thiết kế kỹ thuật (Technology
+ET3262 2(1-2-0-4)
+and Technical Design Thinking)
+55 TEX3123 Thiết kế mỹ thuật công nghiệp (Industrial Design) 2(1-2-0-4)
+56 Thiết kế quảng bá sản phẩm (Product Promotion 2(1-2-0-4)
+ME3124
+Design)
+57 Đổi mới sáng tạo và khởi nghiệp (Innovation and 2(2-1-0-4)
+CH2021
+Entrepreneurship)
+58 ED4090 Technical Writing and Presentation 3(2-2-0-6) 3
+Tự chọn theo định hướng ứng dụng (chọn theo mô đun)
+(Elective Module)
+Mô đun: Quản lý giáo dục số
+22
+(Module: Digital Educational Management)
+Quản lý nguồn nhân lực trong giáo dục (Human ED3440, ED3530, ED3440, ED3530,
+59 ED4191 Resource Management in Education) 3(3-1-0-6) 3 ED3520 ED3520
+Quản lý cơ sở vật chất và trang thiết bị nhà trường ED3440, ED2080, ED3440, ED2080,
+60 ED4200 (School Facilities Management) 2(1-2-0-4) 2 ED3490 ED3490
+Marketing và truyền thông trong giáo dục số (Strategic ED3530 ED3530
+61 ED4211 3(3-1-0-6) 3
+Marketing in Digital Education)
+Quản lý chất lượng giáo dục trực tuyến (Quality ED3460, ED2090, ED3460, ED3510
+62 ED4220 Assurance in E-Learning) 2(1-2-0-4) 2 ED3510
+Phát triển chương trình đào tạo trong doanh nghiệp ED2130, ED3170
+63 ED4390 (Developing the Training Programs for Enterprises) 3(3-1-0-6) 3
+
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+Quản lý chiến lược giáo dục trong kỷ nguyên số ED3440, ED2090 ED3440
+64 ED4230 2(2-1-0-4) 2
+(Strategic Management in Education in Digital Era)
+Chuyển đổi số trong quản lý giáo dục (Digital ED3440, ED2090 ED3440
+65 ED4240 2(2-1-0-4) 2
+Transformation in Education Management)
+Các công nghệ giáo dục tiên tiến (Emerging ED2090
+66 ED4250 2(2-0-0-4) 2
+Technologies in Education)
+Đồ án về Chuyển đổi số trong giáo dục (Project on ED3540, ED3540, ED4240=,
+67 ED4261
+Digital Transformation in Education)
+3(0-0-6-6) 3
+ED4240=,
+ED4250=
+ED4250=
+Mô đun: Quản lý chất lượng giáo dục
+22
+(Module: Educational Quality Management)
+Quản lý nguồn nhân lực trong giáo dục (Human ED3440, ED3530, ED3440, ED3530,
+59 ED4191 Resource Management in Education) 3(3-1-0-6) 3 ED3520 ED3520
+Quản lý cơ sở vật chất và trang thiết bị nhà trường ED3440, ED2080, ED3440, ED2080,
+60 ED4200 (School Facilities Management) 2(1-2-0-4) 2 ED3490 ED3490
+Marketing và truyền thông trong giáo dục số (Strategic ED3530 ED3530
+61 ED4211 3(3-1-0-6) 3
+Marketing in Digital Education)
+Quản lý chất lượng giáo dục trực tuyến (Quality ED3460, ED2090, ED3460, ED3510
+62 ED4220 Assurance in E-Learning) 2(2-1-0-4) 2 ED3510
+Phát triển chương trình đào tạo trong doanh nghiệp ED2130, ED3170
+63 ED4390 3(3-1-0-6) 3
+(Developing the Training Programs for Enterprises)
+Kiểm định chất lượng giáo dục (Quality Accreditation ED3440, ED3460, ED3440, ED3460,
+64 ED4270 in Education) 2(2-1-0-4) 2 ED3490 ED3490
+Xếp hạng cơ sở giáo dục đại học (Higher Education
+65 ED4280 2(2-1-0-4) 2
+Rankings)
+Đo lường và đánh giá trong giáo dục (Measurement ED3470 ED3470
+66 ED4290 2(2-1-0-4) 2
+and Assessment in Education)
+
+KHỐI KỲ HỌC ĐK K69 ĐK K70
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) HP học trước HP song HP tiên
+1 2 3 4 5 6 7 8
+(Credit) hành quyết
+Đồ án về Quản lý chất lượng giáo dục (Project on ED3540, ED3540 ED4270=,
+Educational Quality Management) ED4270=, ED4290=
+67 ED4301 3(0-0-6-6) 3
+ED4290=
+Thực tập và đồ án tốt nghiệp 8
+ED4260/ED4300 ED4260/ED4300
+68 ED4310 Thực tập tốt nghiệp (Graduation Internship) 2(0-0-4-4) 2
+Đồ án tốt nghiệp cử nhân (Bachelor Graduation ED4260/ED4300 ED4260/ED4300
+69 ED4320 6(0-0-12-12) 6
+Thesis)
+===== ED5 ed5_k71.pdf =====
+DANH MỤC HỌC PHẦN VÀ KẾ HOẠCH HỌC TẬP
+CHƯƠNG TRÌNH ĐÀO TẠO TÂM LÝ HỌC CÔNG NGHIỆP VÀ TỔ CHỨC
+KHỐI LƯỢNG
+TT MÃ SỐ TÊN HỌC PHẦN KỲ HỌC
+(Tín chỉ)
+Giáo dục thể chất 0
+1 PE1014 Lý luận thể dục thể thao 1 0(0-0-2-0)
+2 Tự chọn thể dục 1 0(0-0-2-0)
+Tự chọn
+3 Tự chọn thể dục 2 0(0-0-2-0)
+trong danh
+4 Tự chọn thể dục 3 0(0-0-2-0)
+mục
+5 Tự chọn thể dục 4 0(0-0-2-0)
+Giáo dục Quốc phòng – An ninh (165 tiết) 0
+Đường lối quốc phòng và an ninh của Đảng Cộng sản
+1 MIL1210 0(3-0-0-6)
+Việt Nam
+2 MIL1220 Công tác quốc phòng an ninh 0(2-0-0-4)
+Quân sự chung
+3 MIL1230 0(1-0-1-4)
+4 MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Ngoại ngữ Tiếng Anh 0
+Thực hiện theo Quy định ngoại ngữ của Đại học Bách khoa Hà Nội
+Lý luận chính trị & Pháp luật đại cương 13
+1 EM1170 Pháp luật đại cương 2 2(2-0-0-4)
+2 SSH1111 Triết học Mác Lê nin 1 3(2-1-0-6)
+3 SSH1121 Kinh tế chính trị Mác – Lênin 2 2(2-0-0-4)
+4 SSH1141 Lịch sử Đảng cộng sản Việt Nam 3 2(2-0-0-4)
+5 SSH1131 Chủ nghĩa xã hội khoa học 3 2(2-0-0-4)
+6 SSH1151 Tư tưởng Hồ Chí Minh 4 2(2-0-0-4)
+Toán và khoa học cơ bản 32
+7 MI1113 Giải tích I 1 4(3-2-0-8)
+8 MI1143 Đại số 1 4(3-2-0-8)
+9 ED1050 Thống kê trong khoa học xã hội 2 3(2-2-0-6)
+10 IT1110 Tin học đại cương 2 4(3-1-1-8)
+11 ED2040 Kỹ thuật lập trình ứng dụng Python 2 2(2-1-0-4)
+12 ED2140 Nhập môn trí tuệ nhân tạo và khoa học hành vi 3 3(2-2-0-6)
+13 ED1060 Tâm lý học đại cương 1 3(2-2-0-6)
+14 ED1070 Sinh lý học hoạt động thần kinh cấp cao 2 2(2-0-0-6)
+Nhập môn ngành Tâm lý học Công nghiệp và Tổ 1 2(1-2-0-6)
+15 ED1080
+chức
+16 ED2150 Đạo đức nghề Tâm lý 4 3(2-1-1-6)
+17 ED2160 Quản trị học 2 2(2-1-0-4)
+Cơ sở và cốt lõi ngành
+48
+(Fundamental and core courses)
+18 ED1090 Tâm lý học xã hội 2 3(3-0-0-6)
+19 ED2170 Luật kinh doanh và lao động 4 2(2-1-0-4)
+20 ED2180 Tâm lý học xuyên văn hóa 3 3(3-0-0-6)
+21 ED3590 Kỹ năng tuyển chọn và bố trí nhân sự 5 3(2-1-1-6)
+22 ED2190 Tâm lý học cá nhân và nhận thức 3 3(3-0-0-6)
+23 ED1010 Tâm lý học giáo dục 4 3(2-2-0-6)
+
+KHỐI LƯỢNG
+TT MÃ SỐ TÊN HỌC PHẦN KỲ HỌC
+(Tín chỉ)
+24 ED3600 Tâm lý học về động cơ làm việc 5 2(2-1-0-4)
+25 ED2200 Tâm lý học lao động 4 3(3-0-0-6)
+26 ED3610 Tâm lý học sức khỏe và nghề nghiệp 5 3(2-2-0-6)
+27 ED3620 Kỹ năng hỗ trợ tâm lý nơi làm việc 6 3(2-2-0-6)
+28 ED2210 Phương pháp nghiên cứu cho khoa học hành vi 3 3(2-2-0-6)
+29 ED2220 Đo lường trong khoa học tâm lý 4 3(2-2-0-6)
+30 ED3630 Kỹ thuật đánh giá và trắc nghiệm nhân sự 6 2(2-1-0-4)
+31 ED3640 Phân tích dữ liệu nhân sự 5 3(2-2-0-6)
+32 ED2230 Tâm lý học nhân cách 3 2(2-1-0-4)
+33 ED3520 Hành vi tổ chức 5 2(2-1-0-4)
+34 ED2240 Tâm lý học yếu tố con người 4 2(2-1-0-4)
+35 ED3650 Tâm lý học ứng dụng trong Quản lý nguồn nhân lực 6 3(0-0-6-6)
+Kiến thức bổ trợ 09
+36 ED4090 Technical Writing and Presentation (bắt buộc) 3 3(2-2-0-6)
+37 ED3220 Kỹ năng mềm (tự chọn) - 2(1-2-0-4)
+38 ED3280 Tâm lý học ứng dụng (tự chọn) - 2(1-2-0-4)
+Văn hóa kinh doanh và tinh thần khởi nghiệp (tự - 2(2-1-0-4)
+39 EM1180
+chọn)
+40 ET3262 Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) - 2(1-2-0-4)
+41 ME3123 Thiết kế mỹ thuật công nghiệp (tự chọn) - 2(1-2-0-4)
+42 ME3124 Thiết kế quảng bá sản phẩm - 2(1-2-0-4)
+43 CH2021 Đổi mới sáng tạo và khởi nghiệp - 2(2-1-0-4)
+Tự chọn theo định hướng ứng dụng (chọn 1 trong 2 mô đun)
+Module 1: Quản trị tâm lý & phát triển nhân sự trong tổ chức 22
+44 ED3660 Đào tạo và phát triển nguồn nhân lực trong tổ chức 7 3(2-1-1-6)
+45 ED3670 Quản lý và phát triển nghề nghiệp 6 3(2-1-1-6)
+46 ED4390 Phát triển chương trình đào tạo trong doanh nghiệp 6 3(3-1-0-6)
+47 ED4400 Đánh giá và quản lý hiệu suất 7 3(2-2-0-6)
+48 ED4410 Thiết kế và quản lý hệ thống thù lao 7 3(2-2-0-6)
+49 ED4420 Tâm lý học tích cực trong công việc 7 2(2-1-0-4)
+50 ED3680 Tâm lý học về giải quyết xung đột 6 2(2-1-0-4)
+Đồ án về Quản trị tâm lý & phát triển nhân sự trong 7 3(0-0-6-6)
+51 ED4430
+tổ chức
+Module 2: Phân tích dữ liệu hành vi & nghiên cứu ứng dụng trong
+22
+tổ chức
+52 ED3690 Đánh giá tâm lý dựa trên công nghệ 6 3(2-1-1-6)
+53 ED4440 Bộ công cụ lựa chọn và đánh giá nhân sự 7 3(2-1-1-6)
+54 ED4450 Đánh giá tâm lý nơi làm việc 7 3(2-1-1-6)
+55 ED3700 Thực hành phương pháp nghiên cứu tâm lý học 6 3(0-0-6-6)
+56 ED4460 Tổ chức và quản lý dựa trên dữ liệu 7 3(2-1-1-6)
+57 ED4470 Hành vi người tiêu dùng 7 2(2-1-0-4)
+58 ED3680 Tâm lý học về giải quyết xung đột 6 2(2-1-0-4)
+Đồ án về Phân tích dữ liệu hành vi & nghiên cứu ứng 7 3(0-0-6-6)
+59 ED4480
+dụng trong tổ chức
+Thực tập và Đồ án tốt nghiệp 08
+60 ED4490 Thực tập tốt nghiệp 8 2(0-0-4-4)
+
+KHỐI LƯỢNG
+TT MÃ SỐ TÊN HỌC PHẦN KỲ HỌC
+(Tín chỉ)
+61 ED4500 Đồ án tốt nghiệp 8 6(0-0-12-12)

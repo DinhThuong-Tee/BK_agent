@@ -1,0 +1,9 @@
+description: Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày
+  nghỉ trong tuần đó, theo kế hoạch năm học chính thức.
+method: POST
+endpoint: /v1/tools/core/school_week
+params:
+- name: day
+  type: string
+  required: false
+  description: Ngày cần tra; bỏ trống = hôm nay; định dạng YYYY-MM-DD

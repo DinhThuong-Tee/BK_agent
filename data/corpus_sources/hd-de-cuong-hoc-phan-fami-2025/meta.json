@@ -1,0 +1,563 @@
+{
+  "url": "https://fami.hust.edu.vn/de-cuong-mon-hoc/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "693aa1b50acf77d7c6a4399a12816b35e089c6c9553ff9df1674e8ba92014f1d",
+  "bytes": 70143,
+  "content_type": "text/html",
+  "files": [
+    {
+      "n": 1,
+      "link_text": "MI2020_Xacsuatthongke_DHCQ",
+      "link": "https://drive.google.com/drive/folders/1CeCgtTz-VjCglsk_h5OpxmlMb323D9Nu?usp=drive_link",
+      "file_name": "MI2020 XSTK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1EtI3KQ2rUaF2KJbBXniPWgqAerjavA2f",
+      "pages": 9,
+      "sha256": "285ea3208bb6c49dc302093e7a2f8bf3314a27e42411a663a2f287226bb5af19"
+    },
+    {
+      "n": 2,
+      "link_text": "MI2020_Xacsuatthongke_KSTN",
+      "link": "https://drive.google.com/file/d/1eXfBH0-pZqtQLbMVlO8k_a_RZ0UUiYM5/view?usp=drive_link",
+      "drive_id": "1eXfBH0-pZqtQLbMVlO8k_a_RZ0UUiYM5",
+      "error": "not a PDF (HTTP 404, 1652 bytes)"
+    },
+    {
+      "n": 3,
+      "link_text": "MI2020E_Probability and Statistics_CTTT",
+      "link": "https://drive.google.com/drive/folders/1BJQy_a0-LGIA2jHfTZA3KQ21KuNpdosT?usp=drive_link",
+      "file_name": "MI2020E XTSK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1xm2sEp2h_7c81oPW9Se1k_r19diTemHb",
+      "pages": 6,
+      "sha256": "10c8cd4ea2c715b29fa211b0f5d185ddcdf3081768b587f5107356a901761387"
+    },
+    {
+      "n": 4,
+      "link_text": "MI2020Q_Probability and Statistics_SIE",
+      "link": "https://drive.google.com/drive/folders/12qfqlwnLK2iy-WoPycXNYLUnWi_O-Mnk?usp=drive_link",
+      "file_name": "MI2020Q XSTK năm học 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1emreZudL5EJpyx1sffw1l3g7H0NmQ_66",
+      "pages": 9,
+      "sha256": "8b227fc9ae5489840ab691dbc03305aa5ae650b1ec357d260809bab163c67e32"
+    },
+    {
+      "n": 5,
+      "link_text": "MI2021_Xacsuatthongke_DHCQ",
+      "link": "https://drive.google.com/drive/folders/1-85uRZHdCb8AijY1VDYLWjQqD4XV9yyA?usp=drive_link",
+      "file_name": "MI2021 XSTK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1iZqGz2HvaCloymrn-5UkSMh9sWcEAAOf",
+      "pages": 8,
+      "sha256": "be7c6d5bde183e5997feffafb0ed3682a5e449a448e41d3cb6e43e3318a2792e"
+    },
+    {
+      "n": 6,
+      "link_text": "MI2022_Probability and Statistics",
+      "link": "https://fami.hust.edu.vn/wp-content/uploads/2024_MI2022_Probability-and-Statistics_ICT_Final.pdf",
+      "file_url": "https://fami.hust.edu.vn/wp-content/uploads/2024_MI2022_Probability-and-Statistics_ICT_Final.pdf",
+      "pages": 7,
+      "sha256": "6959d167a082800ce690f9b62b838a2d0dd155c64ae77a28ae13f077a5959b87"
+    },
+    {
+      "n": 7,
+      "link_text": "MI2023E_Probability and Statistics_CTTT_KTQL",
+      "link": "https://drive.google.com/drive/folders/1CJODS3tsdmyQmOBgX5ZfYvnXbnioPLeP?usp=drive_link",
+      "file_name": "MI2023E XSTK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1OMxlqEaDuG53Gg6sx9sVZcRq_LVbfFtJ",
+      "pages": 6,
+      "sha256": "130bcd47aaa7b7513d5fd8e7194d5eb49c839768e89e3659a17c4363f3a3cff5"
+    },
+    {
+      "n": 8,
+      "link_text": "MI2026_Probability and Statistics_CTTT",
+      "link": "https://drive.google.com/drive/folders/1aicT7BZut131T0weP5oGE9X6JgOEfxS8?usp=drive_link",
+      "file_name": "MI2026 XSTK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1WnxiBk-CsSlL0_SVr8lRKffxCfKtv1WV",
+      "pages": 7,
+      "sha256": "ec74bdff3d81aa7d02400895cedb089848d3f884af7bb5ebaf5ef7fbb1d098a0"
+    },
+    {
+      "n": 9,
+      "link_text": "MI2027_Lythuyetxacsuat_VN",
+      "link": "https://fami.hust.edu.vn/wp-content/uploads/2024_MI2027_Lythuyetxacsuat_VN_Final.pdf",
+      "file_url": "https://fami.hust.edu.vn/wp-content/uploads/2024_MI2027_Lythuyetxacsuat_VN_Final.pdf",
+      "pages": 6,
+      "sha256": "83a836cd55a88e0c5569d620ea9985ef34edadcc1db8f801504d250d6defdcf9"
+    },
+    {
+      "n": 10,
+      "link_text": "MI2034_Xacsuatthongke_CLC",
+      "link": "https://drive.google.com/drive/folders/1S0DXe9zTz7gIomhY9JXf9EHS3TlRgjoY?usp=drive_link",
+      "file_name": "MI2034_Xacsuatthongke_CLC_Final_2024.2.pdf",
+      "drive_modified": "8/24/24",
+      "drive_id": "1m3xns5Q97df21Hs81Gi2ooQRQ2IK0Gfj",
+      "pages": 7,
+      "sha256": "0c8b6b27ea21edd838b5e3dd7b99ca67feb81576f9e6e784514ca83b81dde767"
+    },
+    {
+      "n": 11,
+      "link_text": "MI2036_ProbabilityStatisticsRandomSignalProcess_CTTT",
+      "link": "https://drive.google.com/drive/folders/1iH3v8oImRuKnkcbRtXErz6N5bDaQUJsK?usp=drive_link",
+      "file_name": "MI2036 XSTK nam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "179qFivegpsbreyzMCzYOJb_pC-IuAxpQ",
+      "pages": 5,
+      "sha256": "168c05d5c18e0820609140b7ca8a669907456fe8c25dc6e9f0ffebed8959c322"
+    },
+    {
+      "n": 12,
+      "link_text": "MI3180_XSTK&QHTN_DHCQ",
+      "link": "https://drive.google.com/drive/folders/122O1j-N9WlZ-pas12UXlKJ1Uey3s78SQ?usp=drive_link",
+      "file_name": "MI3180 XSTKnam hoc 2025 - 2026.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1Rcimgrhv7ZFA_4efp9_U66yS49C45tbV",
+      "pages": 7,
+      "sha256": "d2694d31868a4bb6bcb9d71d62d2b7d7fea31ab4ebc2a7c06814eeab9c29004d"
+    },
+    {
+      "n": 13,
+      "link_text": "MI1016. Calculus 1 – CTTT",
+      "link": "https://drive.google.com/drive/folders/1g6cBKYjUOPbFIXrrH6s0tOAnEexs--wo?usp=drive_link",
+      "file_name": "MI1016 Giải tích 1.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "10PAA8SmOk0lwBURFnchvMZxJ2w9WAos5",
+      "pages": 6,
+      "sha256": "e02284c5a585db8d46c4c93a173897b60a63943fc1b6b85fc48d1ecf0e55dfa5"
+    },
+    {
+      "n": 14,
+      "link_text": "MI1110Q-Calculus1-Syllabus-SIE",
+      "link": "https://drive.google.com/drive/folders/12RGb8A3aiM4AFf778P50u4fpikC05G3Q?usp=drive_link",
+      "file_name": "MI1110Q Giải tích 1.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1cLz8PYcluLReYY1xD5FBT1HvXIM1unjO",
+      "pages": 5,
+      "sha256": "d2f8e36f85cea32aef53772b998288be200557436c417e8a09febc41a82e96f9"
+    },
+    {
+      "n": 15,
+      "link_text": "MI1111-Decuong-Giaitich1-Tainang",
+      "link": "https://drive.google.com/drive/folders/1bVfoyfA9dJEbQZrpNfMjSqpP_CUfdLe9?usp=drive_link",
+      "file_name": "MI1111 Giải tích 1(KSTN).pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1AW9X82m7vafHcHOEQfG86gwwUutDCJhx",
+      "pages": 8,
+      "sha256": "36baff72ff2704c3d0f2875d12cb1cf4cef3968fbd8a1842285fbea3bdf067df"
+    },
+    {
+      "n": 16,
+      "link_text": "MI1111. Giải tích 1 – Nhóm 1",
+      "link": "https://drive.google.com/drive/folders/1FzSeEaYJGpaqbF6pn2PUPir98EukzN9E?usp=drive_link",
+      "file_name": "MI1111 Giải tích 1.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1dE6txrptb05QJ9tBWa109rYzyvwBpHiK",
+      "pages": 5,
+      "sha256": "3c54168930139623732872c9fb202dddcdadd98c090f4d4db779db09a138d09d"
+    },
+    {
+      "n": 17,
+      "link_text": "MI1111E-Calculus1-Syllabus",
+      "link": "https://drive.google.com/drive/folders/1FwxWLOtAIOIEfgutF0rG5wNVKiuWfdnC?usp=drive_link",
+      "file_name": "MI1111E Giải tích 1.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "12krF4wNlHr4rwuhUWxokFXfykJjkeukJ",
+      "pages": 5,
+      "sha256": "01ad4a6b09b1ef866155797e874819fa5a8608438eaafd2315eeadb63e8ef200"
+    },
+    {
+      "n": 18,
+      "link_text": "MI1112. Giải tích 1 – Nhóm 2",
+      "link": "https://drive.google.com/drive/folders/1G_HQSHAsuEKjjjHp95svu8j537NwX0A8?usp=drive_link",
+      "file_name": "MI1112 Giải tích 1.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1bz_3YEf9xAabWZy5jime6LH5JTCTgJh3",
+      "pages": 5,
+      "sha256": "ce7b3bfe7bb102dc4d6c18c09fd84f33f08d7d024bfb92e6d70b651418f4ca9a"
+    },
+    {
+      "n": 19,
+      "link_text": "MI1113. Giải tích 1 – Nhóm 3",
+      "link": "https://drive.google.com/drive/folders/1BbeEYULzX-Z9YXFnDAecgfBoC3iaGNeY?usp=drive_link",
+      "file_name": "MI1113 Giải tích 1.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1GWR1-hqRD-KnSBb62OIFcVRe994FFrJQ",
+      "pages": 6,
+      "sha256": "9cfe84ff8f88c77cb91149e39042962580808919f756faf7c57da4ba2bf15900"
+    },
+    {
+      "n": 20,
+      "link_text": "MI1113E_Calculus1_KTQL",
+      "link": "https://drive.google.com/drive/folders/1bfV9hIsvp6lFN1AgJ6tWDoKTQgCzoGze?usp=drive_link",
+      "file_name": "MI1113E Giải tích 1.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1_FQWY61z4_Kfar-SXJK6w2z0VKVhCcqU",
+      "pages": 6,
+      "sha256": "a1145d8933ded7ff48fb0f8768ad38b3c82781e48677b1463c1d6b149162fabd"
+    },
+    {
+      "n": 21,
+      "link_text": "MI1114-Decuong-Giaitich1-VN",
+      "link": "https://drive.google.com/drive/folders/10c2YDFm7B2YErO9o-og5C-O8nkAe7LoM?usp=drive_link",
+      "file_name": "MI1114 Giải tích 1.pdf",
+      "drive_modified": "Jul 18",
+      "drive_id": "1nHx6A8M8Cufo5Y-OvGcUamU_Z6G466h-",
+      "pages": 5,
+      "sha256": "ff9a3a8bcacf9e4319eeca87da78e10d141c307887644d661655708a922672ff"
+    },
+    {
+      "n": 22,
+      "link_text": "MI1114E-Calculus1-Syllabus-ICT",
+      "link": "https://drive.google.com/drive/folders/1wwf_EnmQyGfoKbHwXd400d8W_jhm3hgm?usp=drive_link",
+      "file_name": "MI1114E Giải tích 1.pdf",
+      "drive_modified": "Jul 18",
+      "drive_id": "1ceEyHYxu8vIXX8HIGfZRmKH8Ub_J58A_",
+      "pages": 5,
+      "sha256": "ebad0329a6bde0374b63961a0f6ba56d932fb8a5ea3f34d61911ce26ee277075"
+    },
+    {
+      "n": 23,
+      "link_text": "MI1120Q_GT2_SIE",
+      "link": "https://drive.google.com/drive/folders/13a5iIzau33c-0CSrOsD2Q8gR3oETJA7F?usp=drive_link",
+      "file_name": "2025.1_MI1120Q_GiaitichII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1vmK9o6vYABQvanKiy24oYcQVTIiIu9b6",
+      "pages": 6,
+      "sha256": "386d9ccc33f15dea1d9577b3413eb9a3800ae80792b11cc4fbb32dc12524fdd3"
+    },
+    {
+      "n": 24,
+      "link_text": "MI1121-Giải tích 2- Nhóm 1- DHCQ",
+      "link": "https://drive.google.com/drive/folders/1tYtQe8jgSmX6RUmqiiTRBW4PLf4vLsUp?usp=drive_link",
+      "file_name": "20251.MI1121_Giaitich2.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1KRvDgmZUEb4viZiYlUe_v7NroQWKxefo",
+      "pages": 6,
+      "sha256": "e326183f31eaaedb6df666817883a9cced25701b1941326f638ce871440a2b3f"
+    },
+    {
+      "n": 25,
+      "link_text": "MI1121_Giải tích 2_ KSTN",
+      "link": "https://drive.google.com/drive/folders/1YAZu_tNZ1jW6LYY8N5EncTynrnIz7g_I?usp=drive_link",
+      "file_name": "2025.1_MI1121_GiaitichII_CTTN.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1A5Mh7nc3QXsezurAsiDufEIbpLpTm7-w",
+      "pages": 6,
+      "sha256": "a8b0dd6d28b4198f1c50352a2e2068afa9d1ad7a552319098d6442c57aa9dc4e"
+    },
+    {
+      "n": 26,
+      "link_text": "MI1121E_Giải tích 2_CTTT",
+      "link": "https://drive.google.com/drive/folders/1lmbEDDvRyQ0PbmiC6heZ0vvz8PAiNwAT?usp=drive_link",
+      "file_name": "2025.1_MI1121E_GiaitichII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1Ozh85OsKce40as_VmrUbRkL8QcTbjRyN",
+      "pages": 6,
+      "sha256": "74f4ee74fc813694f28ed1b2f3f2c8d33b34e0764c1e85c71f4a5c989301d831"
+    },
+    {
+      "n": 27,
+      "link_text": "MI1122-Giải tích 2- Nhóm 2- DHCQ",
+      "link": "https://drive.google.com/drive/folders/16iJUjhd4OeUAeeKC0nwUMJ0bjon4ledR?usp=drive_link",
+      "file_name": "2025.1_MI1122_GiaitichII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1PV6jYVLDI2SDvkAt_9_uBKnDbSITUIGm",
+      "pages": 6,
+      "sha256": "65c02bbeea236725b7a85eb149be79d460181c23f346d15483ef86384fcd4e41"
+    },
+    {
+      "n": 28,
+      "link_text": "MI1026-Calculus 2_CTTT",
+      "link": "https://drive.google.com/drive/folders/1MMlwSkU8JgVLppapkhyImdW46HKNql0d?usp=drive_link",
+      "file_name": "2025.1_MI1026_CalculusII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1BRgGwEtJYD2JhpeUXzDById6oJ7hcIo8",
+      "pages": 6,
+      "sha256": "480127be8fa10c8c68564aa9e36e5b43e90bb2e32faf3bd08e96640b29817642"
+    },
+    {
+      "n": 29,
+      "link_text": "MI1124_GT2_VN",
+      "link": "https://drive.google.com/drive/folders/1lZ8iAlyUHeSCvpGGhAtuFv8yh_T4jcAL?usp=drive_link",
+      "file_name": "2025.1_MI1124_GiaitichII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1Wm1RrYisoiW8er0JG-CvsH2AI0dhkwKa",
+      "pages": 6,
+      "sha256": "09ea6be8b9ace6cb34d47726e5047a3c45ae72e4c40cf87a40a5d1cf58e43e71"
+    },
+    {
+      "n": 30,
+      "link_text": "MI1124E_Calculus2_ICT",
+      "link": "https://drive.google.com/drive/folders/1k3PcAqVW8a_lQ2Qbv-5_ABM4oGXA2B2h?usp=drive_link",
+      "file_name": "2025.1_MI1124E_GiaitichII.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1mlkw4aB_FLqeOLV9WJSQoakpp3F8xWg8",
+      "pages": 6,
+      "sha256": "7c458d9985994a1141e6d637e86a00e34b4ad4b71e29612e2efc845f3471cce6"
+    },
+    {
+      "n": 31,
+      "link_text": "MI1130Q-Calculus 3-SIE",
+      "link": "https://drive.google.com/drive/folders/18X1pCMHl_gnlMoe39d98i1nTREDEZP83?usp=drive_link",
+      "file_name": "2025.1_MI1130Q_Giải tích 3.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1o2rDO94qnSOCivEe0Xaqepw0FlAjBY7t",
+      "pages": 6,
+      "sha256": "1f5d8ce0fc215dc228fbc813fc2918723debfb1afda267151e0c2fe85946b7fc"
+    },
+    {
+      "n": 32,
+      "link_text": "MI1131. Giải tích 3 – Nhóm 1",
+      "link": "https://drive.google.com/drive/folders/1iAim0jnCMV1Z6EMmK5UJAdT20ld0obQd?usp=drive_link",
+      "file_name": "20251.MI1131_Giải tích 3.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1wKAC0CtaT6OnCImzq_kTK62_59R5NZ3K",
+      "pages": 6,
+      "sha256": "49bd04ff673aad95f162c159774eb6ad9fbddc90e8d890c2dd84689b24691324"
+    },
+    {
+      "n": 33,
+      "link_text": "MI1131. Giải tích 3 – CTTN",
+      "link": "https://drive.google.com/drive/folders/1sbtF1L3yqxI_-DhuwUuP3Blp4ZR9_vCV?usp=drive_link",
+      "file_name": "2024.De cuong GT3-KSTN.pdf",
+      "drive_modified": "8/24/24",
+      "drive_id": "1ke61JpDdpbbO9I4DNEF08hYKjCP5X0xb",
+      "pages": 7,
+      "sha256": "b8b7920c1b634e1c596c161fdf9c8661a7e5ecf88718ed62d9bc2c2474d2b9ff"
+    },
+    {
+      "n": 34,
+      "link_text": "MI1131E-Giải tích 3-CTTT",
+      "link": "https://drive.google.com/drive/folders/1V2NwBzaoscJYFuLPOkrW89prKOiCtUgb?usp=drive_link",
+      "file_name": "2025.1_MI1131E_Calculus 3.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1hsPqwpB-tFYpHD2fj_dOk2fBE0CFoRd8",
+      "pages": 6,
+      "sha256": "572ba6ea3efd29e0c62d4580aa70776d4cf0b10aa76cb3cfbe5fe2935cd99918"
+    },
+    {
+      "n": 35,
+      "link_text": "MI1132 – Giải tích 3 – Nhóm 2",
+      "link": "https://drive.google.com/drive/folders/1v7FV6AGxCq0ONa6WwOsaOmK6c1PdHSe6?usp=drive_link",
+      "file_name": "2025.1_MI1132_Giải tích 3.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1nVGI0xOVuB8HZoeUwBmxYxvbyMhYf6sA",
+      "pages": 6,
+      "sha256": "873dc27cce849fb5812bb81520e3caad2e3e5c5f04050e231efecfc4d3109fdc"
+    },
+    {
+      "n": 36,
+      "link_text": "MI1133 – Giải tích 3 – Nhóm 3",
+      "link": "https://drive.google.com/drive/folders/13xQhL24ZrDRVf-GW7ZPBHWFN1r6f2QXL?usp=drive_link",
+      "file_name": "2025.1_MI1133_Giải tích 3.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1IgH9w-m0dDgtSW_hAPaLVUok9DdaHTK6",
+      "pages": 6,
+      "sha256": "e8f5d8ebbda1e1e0f0d6fb0e6a031355187f4f6c725473442340dff64699e219"
+    },
+    {
+      "n": 37,
+      "link_text": "MI1133E_Giải tích 3_KTQL",
+      "link": "https://drive.google.com/drive/folders/1n1XxvW9Oe1DxdwRNIGpwQG1lCVR4HvkG?usp=drive_link",
+      "file_name": "2025.1_MI1133E_Giải tích 3.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1gmFSAzeQ5EA1a8jnDBVs-BozvCDmbhBh",
+      "pages": 6,
+      "sha256": "921d429d8b919d591eb64a3a7a67406aacd429163652dce8544ac259ff345c50"
+    },
+    {
+      "n": 38,
+      "link_text": "MI1134-Giải tích 3-VN",
+      "link": "https://drive.google.com/drive/folders/1OcCVaJwzFGS0-2aA5xpbjONqa1R65rXT?usp=drive_link",
+      "file_name": "2025.1_MI1134_PTVPvaChuoi.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1vv5zg9UIp4FEv6aAdPVVs0XNzD-peCCg",
+      "pages": 6,
+      "sha256": "b346bb2a59803f269f7e63d8f8c48b50b862bf69896146f5522dece49c13b8d1"
+    },
+    {
+      "n": 39,
+      "link_text": "MI1134E_DifferentialEquations-Series-ICT",
+      "link": "https://drive.google.com/drive/folders/1tLPo5wGxTGOzJMBgqhIdoiXrMcT2mbeR?usp=drive_link",
+      "file_name": "2025.1_MI1134E_DifferentialEquationsandSeries.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "12hqr8EAjVGTJKNBk_q8jgARrv7JJ87Tc",
+      "pages": 6,
+      "sha256": "442f268b2e7d7085c7e42f60b29162b8e6a29d6f68c212ef2c9c8281c7b5e416"
+    },
+    {
+      "n": 40,
+      "link_text": "MI1046-DifferentialEquations-Series-CTTT",
+      "link": "https://drive.google.com/drive/folders/1D1k3zx3NRyXLmW4ylCAgWumBbVG5q1mX?usp=drive_link",
+      "file_name": "2025.1.MI1046_DifferentialEquationsandSeries.pdf",
+      "drive_modified": "10/13/25",
+      "drive_id": "1E1xw4mBZxyMdT3kFNsGtrUUAc4zcyMDm",
+      "pages": 4,
+      "sha256": "4c5cdc3a5f2bbede6bbbca361766548a2ce200752348dd8493164e96cfd0b8a3"
+    },
+    {
+      "n": 41,
+      "link_text": "MI1140Q-Algebra-Syllabus-SIE",
+      "link": "https://drive.google.com/drive/folders/1JXTt3n-_qmCj4N3KK3ggPbwhNOibFNWr?usp=drive_link",
+      "file_name": "20251.MI1140Q_CDHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1Yx-pgD0xiXOZnTXJSXTTMgGgiLexf7rn",
+      "pages": 6,
+      "sha256": "a8f4c7486ca60a93af7d03db7464182fcb6e68ac35e566e70c0bed3f5055bb00"
+    },
+    {
+      "n": 42,
+      "link_text": "MI1141-Decuong-Daiso-Tainang",
+      "link": "https://drive.google.com/drive/folders/1zLQZdj44SQhLFVapxy7MRmT7WB8JahwP?usp=drive_link",
+      "file_name": "20251.MI1141_DaisoCTTN.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1rrhXsIQhIG7ub-I1Dh7a5b3fxJhkrg9T",
+      "pages": 6,
+      "sha256": "62fe1be4d1084a480f6dd1bc58f06f5df9757d3420c6961737ce0cfe8ac98808"
+    },
+    {
+      "n": 43,
+      "link_text": "MI1141-Đại số – Nhóm 1",
+      "link": "https://drive.google.com/drive/folders/1IGZLYR6ofBfUnWrQR5TFL0AA2KGVypE0?usp=drive_link",
+      "file_name": "20251.MI1141_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1TYjZvUVNErm33UzXnrWms2Vd4eSgG9Gw",
+      "pages": 6,
+      "sha256": "a65c910f08003fd86bfe8ece0829ba0e125bb570a76c199c25ba1c18861a0304"
+    },
+    {
+      "n": 44,
+      "link_text": "MI1141E-Algebra-Syllabus",
+      "link": "https://drive.google.com/drive/folders/1gxFiGbteyJwnW8kwssrIU5BquFDB1Q_V?usp=drive_link",
+      "file_name": "20251.MI1141E_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1ST0PbmKsg4X7UJJ1XibECOM1kauOqC17",
+      "pages": 6,
+      "sha256": "3f0dc5c502f08e6eaa60d62e930105166a1dcb6e09be9b5e4a1d3f1e1458b837"
+    },
+    {
+      "n": 45,
+      "link_text": "MI1142. Đại số – Nhóm 2",
+      "link": "https://drive.google.com/drive/folders/1275v2kGRjJbOfzeKtwbq_2GQyTvld5UY?usp=drive_link",
+      "file_name": "20251.MI1142_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1enxW8Nqc3V8bUvXOmta79rf_3aN9XLH9",
+      "pages": 6,
+      "sha256": "fef1b42a6eb57e4a977461811dbd24a84b13cd807f2ac61f12d0105ce01839c7"
+    },
+    {
+      "n": 46,
+      "link_text": "MI1143. Đại số – Nhóm 3",
+      "link": "https://drive.google.com/drive/folders/1ZCkP27O28iTw83rGiHJDHcm40IGUXHr2?usp=drive_link",
+      "file_name": "20251.MI1143_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1FrE-2q8iwUiGgMDtptHILMc2d2W7bmR4",
+      "pages": 6,
+      "sha256": "10553f300288f6dee0ce30eaafa4ae0d2b115b712c2ec6ebc7ca9c85eedf56d3"
+    },
+    {
+      "n": 47,
+      "link_text": "MI1143E_Algebra_KTQL",
+      "link": "https://drive.google.com/drive/folders/1A-ENHJ19MfOA7y4zRNXvyGOmMoHd5Peh?usp=drive_link",
+      "file_name": "20251.MI1143E_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1qfGs2JTyAWzskJ2ySqTEB853Tx8t8L1U",
+      "pages": 6,
+      "sha256": "588591e9a45a0cf3f97cbca10c94408e14f9342ba5a430d91ed5c3939359d597"
+    },
+    {
+      "n": 48,
+      "link_text": "MI1144-Decuong-Daiso-VN",
+      "link": "https://drive.google.com/drive/folders/1wmsP7TZfldhhWYIDycfzvskFxuM1vdhs?usp=drive_link",
+      "file_name": "20251.MI1144_DCHP.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1sA5lU0NuaqCJEii3wG8gYiQHIqHQR-Ia",
+      "pages": 6,
+      "sha256": "d5ebe535fcf131ae90ad988ac119f82a7a22cd488201128d81a0bb02db0f4f8b"
+    },
+    {
+      "n": 49,
+      "link_text": "MI1144E-Algebra-Syllabus-ICT",
+      "link": "https://drive.google.com/drive/folders/1r8AvGapNIv8SQtBVdrpVUJOBdKf-fKNH?usp=drive_link",
+      "file_name": "20251.MI1144E_DCHP.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1A1zp3DQSXFyU8BtSn5qcSwcBt6UF2CmP",
+      "pages": 6,
+      "sha256": "e5dd3950099e635d24d083ce26b8e972be67a1d111fd5baeecf11457cd960ae0"
+    },
+    {
+      "n": 50,
+      "link_text": "MI1036_Algebra_CTTT",
+      "link": "https://drive.google.com/drive/folders/1pnS6bQYq9i1r4NOgsEZf7zpEk9lbBLBM?usp=drive_link",
+      "file_name": "20251.MI1036_DCHP.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1CnBpxf8oHrynbFPufb4jzARQEcV3XvFJ",
+      "pages": 7,
+      "sha256": "3bf96414294afb9b9c9ee435f818fccf135385725d23cdbb760864eb0623e955"
+    },
+    {
+      "n": 51,
+      "link_text": "MI2010_Phươngphaptinh_ĐHCQ",
+      "link": "https://drive.google.com/drive/folders/1dIa0zNv9xfm6TNyMjHiDYToUAwscGV2E?usp=drive_link",
+      "file_name": "MI2010_Phương pháp tính.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1pP5UYPjbgC2mYwPUx7YKXjNpIYmdl_qK",
+      "pages": 8,
+      "sha256": "8bf0166f3f75a68a86955513b0d54a8958e7c547440122a3992a280dac986ef6"
+    },
+    {
+      "n": 52,
+      "link_text": "MI2010Q_Phươngphaptinh_SIE",
+      "link": "https://drive.google.com/drive/folders/1x6PyRXqz3pFNahwYtWZeX3atUbNeHg28?usp=drive_link",
+      "file_name": "MI2010Q_Phương pháp tính.pdf",
+      "drive_modified": "Jul 8",
+      "drive_id": "1JzsiZBcRBpzwJG_SvwQWvl1gJj1jXIVJ",
+      "pages": 8,
+      "sha256": "43e498df7a2f6ccb0b750082ec8e4e6a8dfb38d65003d8636dbaac1d4f961fe3"
+    },
+    {
+      "n": 53,
+      "link_text": "MI2044_Phươngphaptinh_CLC",
+      "link": "https://drive.google.com/drive/folders/1rtDqeZyIdgF4iPvpmP4zm0whts4_ODn6?usp=drive_link",
+      "file_name": "MI2044_PhuongPhapTinh_20251.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1oqnSG6vI4UeWMlOk4PYu6iVcCoDav5fX",
+      "pages": 8,
+      "sha256": "fac69d1a8cfea2a2b67b15ead9683c057f1525ce739e54d509b6ad3e845ac9eb"
+    },
+    {
+      "n": 54,
+      "link_text": "MI2110_PPTvaMatlab_CN",
+      "link": "https://drive.google.com/drive/folders/18sbJyaY6k-XUDkXa3UU0rOpwwmBWPw35?usp=drive_link",
+      "file_name": "MI2110_Phương pháp tính và MATLAB.pdf",
+      "drive_modified": "9/28/25",
+      "drive_id": "1zXoOLB9BR29jHdQHDdekaJsNBnOS7kp0",
+      "pages": 7,
+      "sha256": "79ff304e5dc7e015a6fa3c9d2f421db7ad0749673132e099d1ec03004a5a5a77"
+    },
+    {
+      "n": 55,
+      "link_text": "MI2110_PPTvaMatlab_KSTN",
+      "link": "https://drive.google.com/drive/folders/1EZb6rZb1Wzh8VCpelq3HVfRjHh1S4n3f?usp=drive_link",
+      "file_name": "MI2110_PPTvaMatlab_KSTN.2024.2.pdf",
+      "drive_modified": "9/5/24",
+      "drive_id": "1HuEh-DErBUDLOxX7BBkEcz6EOI51QK2k",
+      "pages": 9,
+      "sha256": "e1f961d6c0e6843270546b0a276d035c206e5c255fa24298dabb98fef2789e93"
+    },
+    {
+      "n": 56,
+      "link_text": "MI2110Q_PPTvaMatlab_SIE",
+      "link": "https://drive.google.com/drive/folders/1WGFMVPHQ8reRZm1mFzuzXU8Wl10Fo2q2?usp=drive_link",
+      "file_name": "MI2110Q_Phương pháp tính_Matlab20251.pdf",
+      "drive_modified": "9/10/25",
+      "drive_id": "1wS3KLvLW_drA5IxRUzVoak4PNoSSN_Iy",
+      "pages": 10,
+      "sha256": "6041b6dc22ab9f0609b79a3d5a224ed0109ad828f26071b070ccca074d0131bd"
+    }
+  ]
+}

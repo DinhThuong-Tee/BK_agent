@@ -1,0 +1,348 @@
+"""The answer of a main-path agent run (app/core/agent/answer.py; docs/agent_main_path_plan.md 5d)."""
+from __future__ import annotations
+
+import dataclasses
+import json
+from datetime import datetime
+from types import SimpleNamespace
+
+import pytest
+
+from app.core.agent import answer as agent_answer
+from app.core.agent import runtime as agent_runtime
+from app.core.agent import tools as agent_tools
+from app.core.clock import LOCAL_TZ
+from app.core.tasks import intents as task_intents
+from app.core.tasks.helpers import reply
+from app.core.tasks.intent_schema import Intent
+from skills.student_qa.scripts import service as service_module
+from skills.student_qa.scripts.retrieval import api as retrieval_api
+from skills.student_qa.scripts.runtime_service import service
+from skills.timetable_lookup.scripts import agent_tools as timetable_tools
+from tests.student_qa.test_retrieval_api import searched
+
+NOW = datetime(2026, 12, 3, 9, 30, tzinfo=LOCAL_TZ)
+
+
+@pytest.fixture
+def main_path(monkeypatch):
+    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
+    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
+    retrieval_api._recent.clear()
+
+
+def run(monkeypatch, *decisions, goal='Quy định đầu ra tiếng anh?'):
+    steps = iter([agent_runtime.Decision(tool=name, arguments=arguments) for name, arguments in decisions])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(steps))
+    state = {'pending': None, 'history': []}
+    result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, goal)
+    return result, state
+
+
+class Writer:
+    """The agent model that writes the answer: records what it was sent, answers ``text``."""
+
+    def __init__(self, monkeypatch, text='Lớp IT3080 học thứ 3, xem [TKB](https://ctt.hust.edu.vn/tkb).'):
+        self.sent = []
+        writer = self
+
+        class Completions:
+            def create(self, **kwargs):
+                writer.sent.append(kwargs)
+                message = SimpleNamespace(content=text)
+                return SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop', message=message)])
+
+        monkeypatch.setattr(task_intents, 'OpenAI', lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(
+            completions=Completions())))
+
+
+def test_regulations_answer_reuses_the_search_and_its_sources(main_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: calls.append(query) or searched())
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda self, question, context, *args, **kwargs: (f'Trả lời: {question}', 'deepseek'))
+    result, state = run(monkeypatch, ('search_regulations', {'query': 'đầu ra tiếng anh'}), ('finish', {}))
+    assert calls == ['đầu ra tiếng anh']  # searched once: the answer step reused it
+    assert result.answer == 'Trả lời: Quy định đầu ra tiếng anh?'  # the student's own words
+    assert result.citations and result.citations[0].url == 'https://ctt.hust.edu.vn/a'
+    assert 'https://ctt.hust.edu.vn/a' in result.links
+    assert {'type': 'builtin_skill', 'skill_id': 'student-qa'} in result.actions
+    assert state['agent_run']['status'] == 'completed'
+
+
+def test_no_cited_passage_is_refused_without_a_model(main_path, monkeypatch):
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched(linear=False))
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda *args, **kwargs: pytest.fail('no answer model without a cited passage'))
+    result, _ = run(monkeypatch, ('search_regulations', {'query': 'giá bitcoin'}), ('finish', {}))
+    assert result.answer.startswith('Mình chưa tìm thấy căn cứ') and result.task_status == 'needs_information'
+
+
+def test_other_tools_are_answered_by_the_agent_model_from_their_results(main_path, monkeypatch):
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: ('| IT3080 | Thứ 3 | https://ctt.hust.edu.vn/tkb |', 'done'))
+    writer = Writer(monkeypatch)
+    result, _ = run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}), goal='Lớp IT3080 học khi nào?')
+    assert result.answer.startswith('Lớp IT3080 học thứ 3') and result.task_status == 'done'
+    assert result.links == ['https://ctt.hust.edu.vn/tkb']  # only addresses from the tool's results
+    sent = writer.sent[0]['messages']
+    assert agent_answer.WRITE_TASK in sent[0]['content'] and sent[0]['content'].startswith('# Danh tính')
+    payload = json.loads(sent[1]['content'])
+    assert payload['goal'] == 'Lớp IT3080 học khi nào?' and 'IT3080' in payload['results'][0]
+
+
+def test_finish_without_results_sends_no_results(main_path, monkeypatch):
+    writer = Writer(monkeypatch, text='App chưa làm được việc này.')
+    result, _ = run(monkeypatch, ('finish', {}), goal='Viết giúp mình một bài thơ')
+    assert json.loads(writer.sent[0]['messages'][1]['content'])['results'] == []
+    assert result.answer == 'App chưa làm được việc này.' and result.links == []
+
+
+def test_the_attached_image_reaches_the_answer_model(main_path, monkeypatch):
+    # "đọc ảnh" with an image: the step model saw the OCR text and finished, but the answer model did not get it
+    # and asked the student to attach the image (2026-12-04).
+    writer = Writer(monkeypatch, text='Ảnh ghi: Lịch thi IT3080 ngày 20/12.')
+    steps = iter([agent_runtime.Decision(tool='finish', step='Đọc nội dung ảnh đã gửi')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(steps))
+    state = {'pending': None, 'history': []}
+    result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'đọc ảnh',
+                               'Lịch thi IT3080 ngày 20/12')
+    payload = json.loads(writer.sent[0]['messages'][1]['content'])
+    assert payload['goal'] == 'đọc ảnh' and 'IT3080' in payload['attachment']
+    assert result.answer.startswith('Ảnh ghi') and result.task_status == 'done'
+
+
+def run_with_file(monkeypatch, *decisions, goal, attachment):
+    steps = iter([agent_runtime.Decision(tool=name, arguments=arguments) for name, arguments in decisions])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(steps))
+    state = {'pending': None, 'history': []}
+    return agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, goal, attachment)
+
+
+def test_the_regulations_answer_reads_the_attached_file(main_path, monkeypatch):
+    calls, seen = [], []
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: calls.append(query) or searched())
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda self, question, context, previous=None, attachment=None, **kwargs:
+                        seen.append(attachment) or ('Theo tệp bạn gửi, hạn nộp là 20/12.', 'deepseek'))
+    result = run_with_file(monkeypatch, ('search_regulations', {'query': 'hạn nộp học bổng'}), ('finish', {}),
+                           goal='Hạn nộp trong ảnh này đúng quy định không?', attachment='Hạn nộp hồ sơ: 20/12')
+    assert calls == ['hạn nộp học bổng']  # the file is not searched
+    assert seen == ['Hạn nộp hồ sơ: 20/12']
+    assert result.citations and {'type': 'builtin_skill', 'skill_id': 'document-reader'} in result.actions
+
+
+def test_a_question_about_the_file_is_answered_without_a_cited_passage(main_path, monkeypatch):
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched(linear=False))
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda *args, **kwargs: ('Theo tệp bạn gửi, đây là thông báo thi.', 'deepseek'))
+    result = run_with_file(monkeypatch, ('search_regulations', {'query': 'tóm tắt'}), ('finish', {}),
+                           goal='Tóm tắt giúp mình', attachment='Thông báo lịch thi cuối kỳ')
+    assert result.answer.startswith('Theo tệp bạn gửi')
+    assert {'type': 'builtin_skill', 'skill_id': 'document-reader'} in result.actions
+
+
+def test_no_cited_passage_and_an_unread_file_is_still_refused(main_path, monkeypatch):
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched(linear=False))
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda *args, **kwargs: ('trích đoạn', 'grounded-fallback'))
+    result = run_with_file(monkeypatch, ('search_regulations', {'query': 'tóm tắt'}), ('finish', {}),
+                           goal='Tóm tắt giúp mình', attachment='Thông báo lịch thi cuối kỳ')
+    assert result.answer.startswith('Mình chưa tìm thấy căn cứ') and result.task_status == 'needs_information'
+
+
+def test_no_attachment_sends_none(main_path, monkeypatch):
+    writer = Writer(monkeypatch, text='Chào bạn.')
+    run(monkeypatch, ('finish', {}), goal='Xin chào')
+    assert 'attachment' not in json.loads(writer.sent[0]['messages'][1]['content'])
+
+
+def test_an_empty_answer_stops_the_run_without_pretending(main_path, monkeypatch):
+    Writer(monkeypatch, text='  ')
+    result, state = run(monkeypatch, ('finish', {}), goal='Xin chào bạn ơi giúp mình')
+    assert result.task_status == 'unavailable' and 'Chưa soạn được câu trả lời' in result.answer
+    assert state['agent_run']['status'] == 'interrupted'
+
+
+def test_flag_off_finish_still_shows_the_results(monkeypatch):
+    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
+    monkeypatch.setattr(agent_answer, 'compose', lambda *args: pytest.fail('the calendar loop has no answer step'))
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched())
+    result, _ = run(monkeypatch, ('search_regulations', {'query': 'đầu ra tiếng anh'}), ('finish', {}))
+    assert result.answer.startswith('Trích từ quy chế:')
+
+
+def test_main_path_limits_come_from_the_settings(main_path, monkeypatch):
+    monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_steps=2,
+                                                                         agent_max_seconds=60))
+    assert agent_runtime.limits() == (2, 60)
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: (query, 'done'))
+    result, state = run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('read_timetable', {'query': 'IT3081'}),
+                        ('finish', {}))
+    assert result.task_status == 'waiting' and 'giới hạn 2 bước hoặc 60 giây' in result.answer
+    assert state['agent_run']['status'] == 'paused_limit'
+
+
+def test_flag_off_keeps_the_calendar_loop_limits():
+    assert agent_runtime.limits() == (agent_runtime.MAX_STEPS, agent_runtime.MAX_SECONDS) == (6, 90)
+
+
+class StreamingWriter:
+    """The agent model streaming its answer in pieces when asked to (stream=True), whole otherwise."""
+
+    def __init__(self, monkeypatch, pieces):
+        self.sent = []
+        writer = self
+
+        class Completions:
+            def create(self, **kwargs):
+                writer.sent.append(kwargs)
+                if not kwargs.get('stream'):
+                    message = SimpleNamespace(content=''.join(pieces))
+                    return SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop', message=message)])
+                return iter([SimpleNamespace(choices=[SimpleNamespace(finish_reason=None,
+                                                                      delta=SimpleNamespace(content=piece))])
+                             for piece in pieces])
+
+        monkeypatch.setattr(task_intents, 'OpenAI', lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(
+            completions=Completions())))
+
+
+def listened(work):
+    """Run ``work`` inside a streamed turn; returns (its result, the sink's events, the turn's steps)."""
+    from app.core import progress
+    events, turn = [], progress.Turn()
+    with progress.reporting_to(lambda kind, payload: events.append((kind, payload)), turn):
+        result = work()
+    return result, events, turn.steps
+
+
+def timetable(monkeypatch):
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: ('| IT3080 | Thứ 3 |', 'done'))
+
+
+def test_the_agent_answer_streams_while_the_chat_listens(main_path, monkeypatch):
+    timetable(monkeypatch)
+    words = ['Lớp IT3080 ', 'học vào thứ 3, ', 'tiết 1 đến tiết 3, ', 'ở phòng D9-301. ', 'Bạn nhớ mang theo ',
+             'thẻ sinh viên khi vào lớp nhé, ', 'và xem lại TKB trước buổi học.']
+    writer = StreamingWriter(monkeypatch, words)
+    (result, _), events, _ = listened(lambda: run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}),
+                                                   goal='TKB lớp IT3080'))
+    assert writer.sent[-1]['stream'] is True
+    shown = [payload for kind, payload in events if kind == 'answer']
+    assert shown[0] == '' and len(shown) > 1  # starts empty, then grows
+    assert all(''.join(words).startswith(text) for text in shown)
+    assert len(shown[-1]) <= len(''.join(words)) - agent_answer.STREAM_HOLD  # the last words wait for the final text
+    assert result.answer == ''.join(words).strip()
+
+
+def test_shown_holds_back_the_unfinished_end():
+    assert agent_answer.shown('ngắn') == ''
+    text = 'một hai ba ' * 20
+    part = agent_answer.shown(text)
+    assert text.startswith(part) and part.endswith(' ') and len(part) <= len(text) - agent_answer.STREAM_HOLD
+
+
+def test_a_mixed_turn_answers_the_regulations_first_then_the_rest(main_path, monkeypatch):
+    timetable(monkeypatch)
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched())
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda self, question, context, *args, **kwargs: ('Trả lời quy chế học lại.', 'deepseek'))
+    writer = Writer(monkeypatch, text='Lớp IT3080 học thứ 3, xem [TKB](https://ctt.hust.edu.vn/tkb).')
+    result, _ = run(monkeypatch, ('search_regulations', {'query': 'học lại'}), ('read_timetable', {'query': 'IT3080'}),
+                    ('finish', {}), goal='Quy định học lại thế nào, và lớp IT3080 học hôm nào?')
+    assert result.answer.startswith('Trả lời quy chế học lại.') and result.answer.endswith('xem [TKB](https://ctt.hust.edu.vn/tkb).')
+    sent = json.loads(writer.sent[-1]['messages'][1]['content'])
+    assert sent['answered_above'] == 'Trả lời quy chế học lại.' and sent['results'] == ['| IT3080 | Thứ 3 |']
+    assert result.citations and result.citations[0].url == 'https://ctt.hust.edu.vn/a'  # the grounded part's sources
+    assert 'https://ctt.hust.edu.vn/a' in result.links
+    assert 'https://ctt.hust.edu.vn/tkb' not in result.links  # not in any tool result: shown as plain text
+
+
+def test_the_plan_is_one_step_of_its_own(main_path, monkeypatch):
+    timetable(monkeypatch)
+    Writer(monkeypatch)
+    decisions = iter([agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'},
+                                             plan=['Đọc TKB IT3080', 'Trả lời']),
+                      agent_runtime.Decision(tool='finish', plan=['Kế hoạch khác'])])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    state = {'pending': None, 'history': []}
+    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TKB'))
+    assert steps[0] == {'id': 1, 'kind': 'plan', 'title': 'Kế hoạch: Đọc TKB IT3080 → Trả lời', 'state': 'done'}
+    assert [step['kind'] for step in steps].count('plan') == 1  # once per run
+    assert state['agent_run']['plan'] == ['Đọc TKB IT3080', 'Trả lời']
+
+
+def test_the_model_writes_the_step_lines_itself(main_path, monkeypatch):
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched())
+    monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
+                        lambda self, question, context, *args, **kwargs: ('Trả lời.', 'deepseek'))
+    decisions = iter([
+        agent_runtime.Decision(tool='search_regulations', arguments={'query': 'điều kiện tốt nghiệp'},
+                               step='  Tra cứu điều kiện   tốt nghiệp trong quy chế…'),
+        agent_runtime.Decision(tool='finish', step='Giải thích điều kiện xét tốt nghiệp')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    state = {'pending': None, 'history': []}
+    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TN?'))
+    # No fixed "Tổng hợp kết quả" / "Soạn câu trả lời": the finish line names the answer step.
+    assert [step['title'] for step in steps] == ['Tra cứu điều kiện tốt nghiệp trong quy chế',
+                                                 'Giải thích điều kiện xét tốt nghiệp']
+
+
+def test_without_a_step_line_the_code_names_the_step(main_path, monkeypatch):
+    timetable(monkeypatch)
+    Writer(monkeypatch)
+    decisions = iter([agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'}),
+                      agent_runtime.Decision(tool='finish')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    state = {'pending': None, 'history': []}
+    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TKB'))
+    assert steps[-1]['title'] == 'Soạn câu trả lời' and 'Tổng hợp kết quả' not in [s['title'] for s in steps]
+
+
+def test_a_step_line_is_cut_not_refused():
+    decision = agent_runtime.Decision(tool='finish', step='chữ ' * 60)
+    assert 0 < len(decision.step) <= agent_runtime.STEP_LIMIT
+
+
+def test_a_reworded_step_is_still_a_repeat(main_path, monkeypatch):
+    timetable(monkeypatch)
+    decisions = iter([agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'}, step='Đọc TKB'),
+                      agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'}, step='Đọc lại TKB')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    composed = []
+    monkeypatch.setattr(agent_runtime.agent_answer, 'compose',
+                        lambda goal, trace, attachment='': composed.append(trace) or reply('Lịch IT3080', 'done'))
+    state = {'pending': None, 'history': []}
+    result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TKB')
+    # Still a repeat (the step's words are not in the signature), and the read already has its result: the answer
+    # follows from it instead of "đã dừng để tránh lặp" (2026-12-04).
+    assert result.task_status == 'done' and len(composed) == 1
+    assert [item['tool'] for item in composed[0]] == ['read_timetable']
+
+
+def test_an_unknown_tool_still_stops(main_path, monkeypatch):
+    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
+    decisions = iter([agent_runtime.Decision(tool='nonexistent_tool')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    result = agent_runtime.run(object(), Intent(action='agent_run'), {'pending': None, 'history': []}, 'session', NOW, 'x')
+    assert result.task_status == 'needs_information'
+
+
+def test_the_calendar_loop_keeps_the_code_titles(monkeypatch):
+    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
+    decisions = iter([agent_runtime.Decision(tool='ask', arguments={'question': 'Ngày nào?'}, step='Hỏi ngày')])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    state = {'pending': None, 'history': []}
+    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'x'))
+    assert [step['title'] for step in steps] == ['Hỏi lại bạn']
+
+
+def test_the_calendar_loop_shows_no_plan(monkeypatch):
+    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
+    decisions = iter([agent_runtime.Decision(tool='ask', arguments={'question': 'Ngày nào?'}, plan=['Đọc lịch'])])
+    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
+    state = {'pending': None, 'history': []}
+    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'x'))
+    assert all(step['kind'] != 'plan' for step in steps) and 'plan' not in state['agent_run']
+    with pytest.raises(ValueError):
+        agent_runtime.Decision(tool='finish', plan=['x' * 81])

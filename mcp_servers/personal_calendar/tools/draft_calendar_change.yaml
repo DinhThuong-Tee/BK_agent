@@ -1,0 +1,162 @@
+description: 'Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Telegram, và Google Calendar
+  nếu đã kết nối), theo đúng ngày giờ sinh viên đã nói. Lời gọi lập bản nháp rồi CHỜ sinh viên bấm «Cho phép một lần» trên
+  trang MCP của BK-Agent (tối đa 3 phút); app kiểm tra trùng lịch, kiểm lại khi duyệt và trả biên nhận. Từ chối hay hết hạn
+  thì không lưu gì.
+
+  add: events (title, day YYYY-MM-DD, start/end HH:MM hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays
+  0=thứ Hai…6=Chủ nhật + repeat_until). update/delete: query = tên lịch, kèm from_day/to_day nếu biết; update kèm events chỉ
+  gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì gọi find_free_slots
+  trước. Thiếu thông tin thì kết quả là câu hỏi lại, không có gì chờ duyệt.'
+method: POST
+endpoint: /v1/drafts/personal-calendar/draft_calendar_change
+params:
+- name: operation
+  type: string
+  required: true
+  description: ''
+  enum:
+  - add
+  - update
+  - delete
+- name: events
+  type: array
+  required: false
+  description: ''
+  items: object
+  item_schema:
+    properties:
+      title:
+        anyOf:
+        - maxLength: 200
+          type: string
+        - type: 'null'
+        default: null
+      day:
+        anyOf:
+        - format: date
+          type: string
+        - type: 'null'
+        default: null
+      start:
+        anyOf:
+        - format: time
+          type: string
+        - type: 'null'
+        default: null
+      end:
+        anyOf:
+        - format: time
+          type: string
+        - type: 'null'
+        default: null
+      duration_minutes:
+        anyOf:
+        - maximum: 1440
+          minimum: 1
+          type: integer
+        - type: 'null'
+        default: null
+      room:
+        default: ''
+        maxLength: 200
+        type: string
+      reminder_minutes:
+        default: 15
+        maximum: 1440
+        minimum: 0
+        type: integer
+      reminder_methods:
+        items:
+          enum:
+          - popup
+          - email
+          type: string
+        maxItems: 2
+        minItems: 1
+        type: array
+      notes:
+        default: ''
+        maxLength: 2000
+        type: string
+      category:
+        default: personal
+        enum:
+        - study
+        - work
+        - personal
+        - registration
+        type: string
+      status:
+        default: tentative
+        enum:
+        - tentative
+        - confirmed
+        type: string
+      weekdays:
+        description: 0=Monday, 6=Sunday; only when user explicitly requests weekly recurrence
+        items:
+          type: integer
+        maxItems: 7
+        type: array
+      repeat_until:
+        anyOf:
+        - format: date
+          type: string
+        - type: 'null'
+        default: null
+      course_code:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+      class_code:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+      periods:
+        anyOf:
+        - type: string
+        - type: 'null'
+        default: null
+        description: 'Exact block: 1-3, 4-6, 7-9 or 10-12'
+      event_kind:
+        default: appointment
+        enum:
+        - appointment
+        - class
+        - extra_study
+        - deadline
+        type: string
+    type: object
+- name: query
+  type: string
+  required: false
+  description: ''
+- name: from_day
+  type: string
+  required: false
+  description: định dạng YYYY-MM-DD
+- name: to_day
+  type: string
+  required: false
+  description: định dạng YYYY-MM-DD
+- name: target_index
+  type: integer
+  required: false
+  description: ''
+- name: all_matches
+  type: boolean
+  required: false
+  description: mặc định False
+- name: delete_series
+  type: boolean
+  required: false
+  description: mặc định False
+- name: calendar_provider
+  type: string
+  required: false
+  description: ''
+  enum:
+  - telegram
+  - google

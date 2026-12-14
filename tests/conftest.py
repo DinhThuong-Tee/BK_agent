@@ -1,0 +1,132 @@
+"""Keep the pytest suite off the owner's real data and paid models.
+
+pytest imports this file before any test module, so the variable below is set before app.core.settings
+loads .env (load_dotenv never overrides a variable that is already set). Without it, a .env that points
+CHAT_DATABASE_URL at the real PostgreSQL chat store makes tests write there, or fail when it is down.
+
+Every test also gets its own SQLite files for the chat store, the private graph, the Telegram calendar
+and the skill registry, and its own student-mail duplicate-guard file. The user-skill folder is an empty
+temporary folder too, so the real `user_skills/study-plan` is never listed and the user-skill selector
+returns before calling the intent model: no test pays for a model call by accident. Token, client and
+recipient files of Google Calendar, Telegram and student mail point into the test's own folder, and
+TELEGRAM_BOT_TOKEN is unset, so a test can neither read nor delete the owner's real sessions.
+Tests that patch these paths themselves still win: their patch is applied on top of this one.
+
+Sockets may only connect to loopback (asyncio on Windows needs a loopback socket pair): any other
+connection raises, so a test that forgets a mock fails instead of calling a paid or real service.
+"""
+import os
+import socket
+
+os.environ["CHAT_DATABASE_URL"] = ""
+# The local Langfuse listens on loopback, which the socket guard below allows: tests never send it traces
+# (tests/core/test_tracing.py turns tracing on with its own in-memory exporter).
+os.environ["LANGFUSE_ENABLED"] = "false"
+# The agent main path is on by default (plan 5g); tests start with it off and turn it on themselves (they patch
+# app.core.agent.tools.settings), so the flag-off tests keep checking the old chain while it exists.
+os.environ["AGENT_MAIN_PATH"] = "false"
+# The memory's background work (compaction, review: docs/memory.md) calls a model after a turn; tests run it
+# themselves, synchronously, with a fake model.
+os.environ["MEMORY_BACKGROUND"] = "false"
+
+import pytest
+
+_real_connect = socket.socket.connect
+_real_connect_ex = socket.socket.connect_ex
+
+
+def _check_address(sock, address):
+    if sock.family not in (socket.AF_INET, socket.AF_INET6):
+        return
+    host = str(address[0]) if isinstance(address, tuple) else str(address)
+    if host == "localhost" or host == "::1" or host.startswith("127."):
+        return
+    raise RuntimeError(f"tests must not open network connections (tried {host}); mock the client instead")
+
+
+def _guarded_connect(self, address):
+    _check_address(self, address)
+    return _real_connect(self, address)
+
+
+def _guarded_connect_ex(self, address):
+    _check_address(self, address)
+    return _real_connect_ex(self, address)
+
+
+socket.socket.connect = _guarded_connect
+socket.socket.connect_ex = _guarded_connect_ex
+
+
+@pytest.fixture(scope="session")
+def _session_dir(tmp_path_factory):
+    return tmp_path_factory.mktemp("isolated")
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "real_paths: check the default data paths, so do not redirect them")
+
+
+@pytest.fixture(autouse=True)
+def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
+    if request.node.get_closest_marker("real_paths"):
+        return  # the test only reads the default paths; it opens nothing
+    from app import chat_store
+    from skills.connections.scripts import google_calendar
+    from skills.custom_skills.scripts import skills
+    from skills.personal_calendar.scripts import telegram_calendar
+    from skills.student_requests.scripts import mail_providers, mail_send
+    from skills.study_profile.scripts import private_graph
+
+    # A subfolder, so tests that build their own tmp_path / "data" do not collide with it.
+    base = tmp_path / "isolated-root"
+    data = base / "data"
+    data.mkdir(parents=True)
+    skill_root = base / "user_skills"
+    skill_root.mkdir()
+    monkeypatch.setattr(skills, "SKILL_ROOT", skill_root)
+    # The script sandbox's runtime: never fetched in tests (tests/skill_system/test_skill_scripts.py uses the installed one).
+    from skills.custom_skills.scripts import sandbox
+    monkeypatch.setattr(sandbox, "RUNTIME_ROOT", data / "python-wasi")
+    monkeypatch.setattr(mail_providers, "ROOT", base)  # token and client files live in ROOT / "data"
+    from app.core.models import router as model_router
+    # The owner's model settings and keys stay out of tests: the router is off until a test turns it on.
+    for name in ("SETTINGS_FILE", "KEYS_FILE"):
+        monkeypatch.setattr(model_router, name, data / getattr(model_router, name).name)
+    from app.core.models import client as routed_client
+    monkeypatch.setattr(routed_client, "_clients", {})
+    from app.core.persona import personalization
+    monkeypatch.setattr(personalization, "SETTINGS_FILE", data / "personalization.json")
+    from app.core.agent import prompt_builder
+    monkeypatch.setattr(prompt_builder, "SOUL_FILE", data / "SOUL.md")  # the owner's own «Danh tính» stays out
+    from app.core.memory import store as memory_store
+    monkeypatch.setattr(memory_store, "MEMORY_DIR", data / "memories")
+    # refresh_snapshot sets the turn's snapshot; outside chat_api.one_turn nothing resets it, so it would reach the
+    # next test's prompt (a golden prompt included).
+    memory_store.prompt_snapshot.set(None)
+    from app.core.mcp import approvals as mcp_approvals, catalog as mcp_catalog
+    monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
+    mcp_approvals.clear()  # the owner's USER.md / MEMORY.md stay out
+    # Tests run as MODEL_SOURCE=env (the developer's .env endpoints, patched per test): the router is off unless a
+    # test turns it on. Ollama answers "ready" without touching the real one on 127.0.0.1:11434.
+    monkeypatch.setattr(model_router, "dev_env_mode", lambda: True)
+    monkeypatch.setattr(model_router, "ollama_state",
+                        lambda refresh=False: {"state": "ready", "models": ["qwen2.5:7b"], "suggested_model": "qwen2.5:7b",
+                                               "has_suggested_model": True})
+    monkeypatch.setattr(google_calendar, "CLIENT_FILE", data / "google-calendar-client.json")
+    monkeypatch.setattr(google_calendar, "TOKEN_FILE", data / "google-calendar-token.bin")
+    monkeypatch.setattr(telegram_calendar, "TOKEN_FILE", data / "telegram-token.bin")
+    monkeypatch.setattr(telegram_calendar, "RECIPIENT_FILE", data / "telegram-recipient.json")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setattr(chat_store, "DB_PATH", tmp_path / "chat.sqlite3")
+    monkeypatch.setattr(mail_send, "SENT_FILE", tmp_path / "student-mail-sent.json")
+    monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
+    # The owner's data/tkb files and the mark of the last one compared (timetable_lookup/task_compare.py) stay out.
+    from skills.academic_registration.scripts import timetable
+    from skills.timetable_lookup.scripts import task_compare
+    monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
+    monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
+    monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    monkeypatch.setattr(skills, "DB_PATH", tmp_path / "skills.sqlite3")
+    # The audit log handler stays open for the whole run, so it lives in a directory that outlives each test.
+    monkeypatch.setattr(skills, "LOG_PATH", _session_dir / "skills.log")

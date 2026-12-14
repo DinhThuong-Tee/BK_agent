@@ -1,0 +1,19 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/QuyDinh_XetTuyen_TaiNang_K71_15082026_SV.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/thong-bao-ve-viec-xet-tuyen-sinh-vien-vao-ct-tai-nang-tich-hop-cu-nhan---thac-si-k71-51627-post-LBLw2G6vbMi9GxRZe2zV",
+  "retrieved_on": "2026-11-14",
+  "sha256": "f779fb6974d0799cfe973404ee5bdb3e5bde3af23dc5be19b7f2cf1854a4ca23",
+  "bytes": 246603,
+  "content_type": "application/pdf",
+  "pages": 5,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [],
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_Kehoach/2026-2027/QuyDinh_XetTuyen_TaiNang_K71_15082026_SV.pdf",
+    "linked_from_before": "https://ctsv.hust.edu.vn/so-tay-sv/139/thong-bao-ve-xet-tuyen-chuong-trinh-dao-tao-tai-nang",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Thông báo về việc xét tuyển sinh viên vào CT Tài năng tích hợp Cử nhân - Thạc sĩ K71» trên e.hust.edu.vn"
+  }
+}

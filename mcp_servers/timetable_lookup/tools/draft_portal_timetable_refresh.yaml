@@ -1,0 +1,7 @@
+description: 'Sửa lịch học đã lưu theo thời khóa biểu QLĐT: phòng, giờ, tuần học của các lớp đã
+  có trong lịch, và bỏ nhắc các buổi QLĐT ghi nghỉ. Chỉ gọi khi sinh viên yêu cầu, ngay sau mcp__timetable_lookup__read_portal_timetable.
+  Lời gọi lập bản nháp rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent; không có gì cần sửa thì kết quả
+  nói vậy và không có gì chờ duyệt.'
+method: POST
+endpoint: /v1/drafts/timetable-lookup/draft_portal_timetable_refresh
+params: []

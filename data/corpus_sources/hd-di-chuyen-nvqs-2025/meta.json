@@ -1,0 +1,23 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/47/huong-dan-thu-tuc-di-chuyen-nghia-vu-quan-su-nvqs",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "51be39d0158d113c4a4d96990c367abfd476e741639fc87c154abbc9be986c79",
+  "bytes": 3735,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 47,
+  "title": "Hướng dẫn thủ tục di chuyển nghĩa vụ quân sự (NVQS)",
+  "time_create": "2025-08-25 14:22:52",
+  "links": [
+    {
+      "text": "https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/xin-giay-di-chuyen-nghia-vu-quan-su-o-dau-thu-tuc-xin-nhu-the-nao-giay-di-chuyen-nghia-vu-quan-su-d-605444-111373.html",
+      "href": "https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/xin-giay-di-chuyen-nghia-vu-quan-su-o-dau-thu-tuc-xin-nhu-the-nao-giay-di-chuyen-nghia-vu-quan-su-d-605444-111373.html"
+    },
+    {
+      "text": "Thông tin tham khảo chi tiết xem tại đây.",
+      "href": "https://drive.google.com/drive/folders/1N33ANnWQEHiHUGbPXI6lbgbd1X7NLHa2?usp=sharing"
+    }
+  ],
+  "embedded_images": 0
+}

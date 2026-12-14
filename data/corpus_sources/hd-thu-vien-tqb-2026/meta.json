@@ -1,0 +1,19 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/64/huong-dan-su-dung-thu-vien-ta-quang-buu",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "0e4168e3d73604d4ef4041761eadae31e476eea808a81fb070cec0794dba4902",
+  "bytes": 10124,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 64,
+  "title": "Hướng dẫn sử dụng Thư viện Tạ Quang Bửu",
+  "time_create": "2026-07-30 09:11:15",
+  "links": [
+    {
+      "text": "TẠI ĐÂY",
+      "href": "https://husteduvn-my.sharepoint.com/:p:/g/personal/khai_tranquang_hust_edu_vn1/EVKhCX2VfdFNg5HYOLL3qFkBV_slGgVW5w5JzN3i8LlEeA?e=VWUOlr"
+    }
+  ],
+  "embedded_images": 0
+}

@@ -1,0 +1,62 @@
+{
+  "url": "https://soict.hust.edu.vn/chuong-trinh-khoa-hoc-may-tinh-ma-tuyen-sinh-it1.html",
+  "linked_from": null,
+  "retrieved_on": "2026-11-25",
+  "content_type": "application/pdf",
+  "files": {
+    "it1_k70.pdf": {
+      "programme": "IT1",
+      "url": "https://soict.hust.edu.vn/wp-content/uploads/CTDT-CN.KHMT-K70-V2025.03.28.pdf",
+      "linked_from": "https://soict.hust.edu.vn/chuong-trinh-khoa-hoc-may-tinh-ma-tuyen-sinh-it1.html",
+      "title": "Chương trình cử nhân Khoa học máy tính K70, phiên bản 2025.03.28",
+      "sha256": "ac3155d0287281dda5019b6d3181a9623902e052897da21c19de5b8658b94069",
+      "pages": 66,
+      "use_pages": [
+        [
+          9,
+          13
+        ],
+        [
+          56,
+          61
+        ]
+      ]
+    },
+    "it-e7_v4.4.pdf": {
+      "programme": "IT-E7",
+      "url": "https://soict.hust.edu.vn/wp-content/uploads/Quyen_CTDT_CNTT_Global-ICT_v4.4_07Oct2026.pdf",
+      "linked_from": "https://soict.hust.edu.vn/chuong-trinh-ky-su-cong-nghe-thong-tin-toan-cau-global-ict.html",
+      "title": "Chương trình CNTT Global ICT, phiên bản 4.4 ngày 07/10/2026",
+      "sha256": "baa3fc4cdf533d1384d8acc9ada740a647b4acb42f6935b2ccb083a02f82c08b",
+      "pages": 59,
+      "use_pages": [
+        [
+          10,
+          16
+        ],
+        [
+          56,
+          59
+        ]
+      ]
+    },
+    "it-e15_v11112025.pdf": {
+      "programme": "IT-E15",
+      "url": "https://soict.hust.edu.vn/wp-content/uploads/07.-CNTT-Chuong-trinh-dao-tao-An-toan-Khong-gian-so-Cyber-Security_v11112025_Cu_Nhan.pdf",
+      "linked_from": "https://soict.hust.edu.vn/chuong-trinh-elitech-an-toan-khong-gian-so-cyber-security-it-e15.html",
+      "title": "Chương trình cử nhân An toàn không gian số, phiên bản 11/11/2025",
+      "sha256": "6f3f7aaeb68f9ae87e1c53c88e3d446a340edd0290b93b68515e64b864ece74a",
+      "pages": 52,
+      "use_pages": [
+        [
+          6,
+          11
+        ],
+        [
+          48,
+          52
+        ]
+      ]
+    }
+  }
+}

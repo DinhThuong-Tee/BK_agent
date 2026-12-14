@@ -1,0 +1,160 @@
+# Mẫu đơn/email sinh viên (skill "Soạn đơn và email", skills/student_requests/scripts/).
+#
+# Người nhận, nhãn tiêu đề "[Hạng mục viết tắt]", nơi nộp và link mẫu đơn KHÔNG ghi ở đây: chúng được
+# đọc từ bảng thủ tục của Ban Đào tạo (nguồn đã đối chiếu, xem `procedures.py::PROCEDURES_FILE`).
+# File này chỉ chọn dòng của bảng và nêu các trường sinh viên cần điền. Thêm một thủ tục = thêm một khối.
+#
+# Khoá của một mẫu:
+#   procedure    cách tìm dòng trong bảng: {tag: "<Hạng mục viết tắt>"} hoặc {name: "<đầu tên hạng mục>"}
+#   submission   email (gửi email tới địa chỉ trong bảng) | in_person (nộp đơn trực tiếp; bảng phải ghi "trực tiếp")
+#                | form (chỉ có mẫu đơn chính thức, nơi nộp do khoa/viện quyết định)
+#                | guide (không soạn đơn/email; chỉ hiện link và nơi liên hệ của dòng, không có fields)
+#   tag          nhãn dùng trong tiêu đề; bắt buộc có trong ô "Hạng mục viết tắt" của dòng
+#   recipient    chỉ khi dòng có nhiều email: chọn một, và địa chỉ phải có trong dòng
+#   fields       tên trường trong `fields:` bên dưới; `optional`/`required` đổi mặc định; `labels` đổi nhãn
+#   keywords     biểu thức chính quy trên văn bản đã gập dấu (app/core/routing_text.py::rule_text);
+#                thứ tự các mẫu trong file là thứ tự ưu tiên khi định tuyến
+#   see_also     dòng khác của bảng cần nhắc trong phần lưu ý (chỉ lấy tên và link từ bảng)
+# Không ghi mã nội bộ (S0xx, kb_*, source_id) vào bất kỳ chuỗi nào: chúng hiện cho sinh viên.
+
+fields:
+  full_name: {label: Họ và tên, required: true}
+  student_id: {label: Mã số sinh viên, required: true}
+  program: {label: Chương trình / khóa}
+  course_code: {label: Mã / tên học phần}
+  class_code: {label: Mã lớp học phần}
+  semester: {label: Học kỳ}
+  exam_type: {label: Hình thức thi (không áp dụng vấn đáp / đánh giá trước hội đồng)}
+  exam_date: {label: Ngày thi}
+  current_program: {label: Ngành / chương trình đang học}
+  target_program: {label: Ngành / chương trình muốn chuyển sang}
+  details: {label: Nội dung cần hỗ trợ, required: true, multiline: true}
+
+templates:
+  - id: grade_review
+    title: Đơn xin phúc tra điểm
+    description: Chuẩn bị nội dung đơn phúc tra; dùng mẫu đơn chính thức của trường để nộp cho khoa/viện.
+    procedure: {name: Phúc tra điểm}
+    submission: form
+    recipient_name: Khoa / Viện / Trường phụ trách giảng dạy học phần
+    heading: ĐƠN XIN PHÚC TRA ĐIỂM
+    fields: [full_name, student_id, course_code, class_code, semester, exam_type, details]
+    required: [course_code, class_code, semester, exam_type]
+    labels: {details: Lý do / nội dung đề nghị phúc tra}
+    notice: >-
+      Trao đổi với giảng viên trước; nếu vẫn còn thắc mắc thì nộp đơn cho khoa/viện phụ trách giảng dạy
+      học phần. Ban Đào tạo không tiếp nhận đơn phúc tra. Theo Quy chế đào tạo 2025 (Điều 6), đề nghị phúc
+      tra trong 7 ngày kể từ khi điểm học phần được cập nhật vào tài khoản học tập; không áp dụng với thi
+      vấn đáp hoặc đánh giá trước hội đồng.
+    keywords: ['phuc tra', 'phuc khao', 'xem lai (?:diem|bai)']
+
+  - id: dropout
+    title: Đơn xin thôi học, rút hồ sơ
+    description: Chuẩn bị nội dung đơn thôi học; đơn này phải nộp trực tiếp tại Ban Đào tạo.
+    procedure: {name: Xin thôi học}
+    submission: in_person
+    heading: ĐƠN XIN THÔI HỌC VÀ RÚT HỒ SƠ
+    fields: [full_name, student_id, program, details]
+    labels: {details: Lý do xin thôi học}
+    notice: >-
+      Thôi học là quyết định lớn: nên trao đổi với cố vấn học tập hoặc Ban Công tác sinh viên trước.
+      Không gửi giấy tờ nhạy cảm qua chatbot.
+    keywords: ['thoi hoc', 'rut ho so']
+
+  - id: return_to_study
+    title: Đơn xin tiếp nhận trở lại học
+    description: Soạn email gửi đơn xin trở lại học sau thời gian nghỉ dài hạn.
+    procedure: {tag: Tiếp nhận học}
+    submission: email
+    fields: [full_name, student_id, program, semester, details]
+    labels: {semester: Học kỳ muốn trở lại, details: Nội dung đề nghị}
+    purpose: Em xin gửi đơn đề nghị được tiếp nhận trở lại học sau thời gian nghỉ học dài hạn.
+    attachments: [Ảnh chụp đơn đã điền đầy đủ và ký, Ảnh chụp thẻ sinh viên]
+    keywords: ['tro lai hoc', 'tiep nhan (?:tro )?lai', 'nhap hoc tro lai', 'di hoc lai']
+
+  - id: leave
+    title: Đơn xin nghỉ học dài hạn (bảo lưu)
+    description: Soạn email gửi đơn xin nghỉ học dài hạn (bảo lưu) tới Ban Đào tạo.
+    procedure: {tag: Nghỉ học}
+    submission: email
+    fields: [full_name, student_id, program, semester, details]
+    labels: {semester: Học kỳ xin nghỉ, details: Lý do xin nghỉ}
+    purpose: Em xin gửi đơn đề nghị được nghỉ học dài hạn (bảo lưu).
+    attachments: [Ảnh chụp đơn đã điền đầy đủ và ký, Ảnh chụp thẻ sinh viên]
+    notice: Không gửi hồ sơ y tế hay giấy tờ nhạy cảm qua chatbot; chỉ đính kèm khi gửi từ email trường.
+    keywords: ['bao luu', 'nghi hoc dai han', 'nghi hoc tam thoi', 'nghi hoc (?:\d+|mot|hai|ba) (?:ky|hoc ky|nam)']
+
+  - id: course_withdrawal
+    title: Đơn rút / hủy đăng ký học phần
+    description: Soạn email gửi đơn rút hoặc hủy đăng ký học phần tới Ban Đào tạo.
+    procedure: {tag: Rút học phần}
+    submission: email
+    fields: [full_name, student_id, course_code, class_code, semester, details]
+    required: [course_code, semester]
+    labels: {details: Lý do rút học phần}
+    purpose: Em xin gửi đơn đề nghị rút/hủy đăng ký học phần.
+    attachments: [Ảnh chụp đơn đã điền đầy đủ và ký, Ảnh chụp thẻ sinh viên]
+    keywords: ['rut (?:bot |bo )?(?:dang ky )?(?:hoc phan|mon|lop)', 'huy (?:dang ky )?(?:hoc phan|mon|lop)']
+
+  - id: change_major
+    title: Đơn xin chuyển ngành / chương trình đào tạo
+    description: Soạn email gửi đơn xin chuyển ngành hoặc chương trình đào tạo.
+    procedure: {tag: Chuyển ngành}
+    submission: email
+    fields: [full_name, student_id, current_program, target_program, details]
+    required: [current_program, target_program]
+    labels: {details: Lý do xin chuyển}
+    purpose: Em xin gửi đơn đề nghị được chuyển ngành / chương trình đào tạo.
+    attachments: [Ảnh chụp đơn đã điền đầy đủ và ký, Ảnh chụp thẻ sinh viên]
+    # "chuyên ngành" (môn chuyên ngành) gập dấu giống "chuyển ngành": cần động từ xin/đơn/sang đi kèm.
+    keywords: ['(?:xin|don|de nghi|muon) chuyen (?:nganh|chuong trinh)', 'chuyen (?:sang|qua) (?:nganh|chuong trinh)', 'chuyen nganh daotao']
+
+  - id: exam_deferral
+    title: Đơn xin hoãn thi cuối kỳ
+    description: Chuẩn bị nội dung đơn hoãn thi; đơn nộp trực tiếp kèm minh chứng tại Ban Đào tạo.
+    procedure: {name: Hoãn thi cuối kỳ}
+    submission: in_person
+    heading: ĐƠN XIN HOÃN THI CUỐI KỲ
+    fields: [full_name, student_id, course_code, class_code, semester, exam_date, details]
+    required: [course_code, class_code, semester]
+    labels: {details: Lý do xin hoãn thi (kèm minh chứng)}
+    notice: Học phần GDTC và GDQP-AN xử lý hoãn thi riêng; xem ghi chú của bảng thủ tục bên dưới.
+    see_also: [{name: Đăng ký thi bù do hoãn thi}]
+    keywords: ['hoan thi']
+
+  - id: tuition
+    title: Hỏi về học phí
+    description: Soạn email hỏi về học phí, học phần tính trong/ngoài chương trình.
+    procedure: {tag: Học phí}
+    submission: email
+    fields: [full_name, student_id, semester, details]
+    required: [semester]
+    labels: {semester: Học kỳ / đợt thu}
+    purpose: Em xin phép được hỏi về học phí như sau.
+    notice: >-
+      Không ghi số tài khoản ngân hàng, mật khẩu, OTP hoặc thông tin thẻ vào email. Với số dư/công nợ,
+      đối chiếu trên Cổng thông tin sinh viên trước. Miễn giảm học phí do Ban Công tác sinh viên giải đáp.
+    see_also: [{name: Thắc mắc về miễn giảm học phí}]
+    keywords: ['hoc phi', 'cong no', 'mien giam']
+
+  # Học bổng do Ban Công tác sinh viên giải đáp qua trang hỏi đáp (dòng 05): không soạn email, chỉ hướng dẫn.
+  # Đứng trước registration để "đăng ký học bổng" không rơi vào mẫu đăng ký học tập.
+  - id: scholarship
+    title: Hỏi về học bổng khuyến khích học tập
+    description: Học bổng không gửi email cho Ban Đào tạo; xem nơi hỏi đáp theo bảng thủ tục.
+    procedure: {name: Học bổng khuyến khích học tập}
+    submission: guide
+    notice: >-
+      Theo bảng thủ tục của Ban Đào tạo, thắc mắc về học bổng khuyến khích học tập được gửi qua trang hỏi đáp
+      ghi trong bảng (nút phía trên), không gửi email cho Ban Đào tạo. BK-Copilot không soạn email cho mục này.
+    keywords: ['hoc bong']
+
+  - id: registration
+    title: Hỏi về đăng ký học tập
+    description: Soạn email hỏi Ban Đào tạo về lịch và thắc mắc đăng ký học tập.
+    procedure: {tag: Đăng ký học tập}
+    submission: email
+    fields: [full_name, student_id, course_code, class_code, semester, details]
+    purpose: Em xin phép được hỏi về đăng ký học tập như sau.
+    notice: Nếu vấn đề là phúc tra điểm, đơn nộp cho khoa/viện phụ trách học phần; Ban Đào tạo không tiếp nhận đơn phúc tra.
+    keywords: ['dang ky (?:them )?(?:hoc|lop)', 'khong dang ky duoc']

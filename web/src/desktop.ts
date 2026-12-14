@@ -1,0 +1,98 @@
+/**
+ * BK-Agent desktop window (pywebview, desktop/bridge.py). In an ordinary browser nothing here changes behaviour.
+ *
+ * - Links to other sites and mailto: go to the system browser / mail app, never inside the app window; same-site
+ *   links that ask for a new tab open in the window itself.
+ * - <a download> (the form draft, a skill's folder as .zip) is saved through the app's own Save dialog.
+ * - OAuth: Google refuses sign-in in embedded windows, so the provider page opens in the system browser through the
+ *   one-time handoff link from /connect (app/core/oauth/handoff.py); the window waits for the result.
+ */
+import { api } from "./api/client";
+
+export type DesktopApi = {
+  open_external(url: string): Promise<boolean>;
+  save_text(name: string, text: string): Promise<string>;
+  /** A .zip file as base64 (the Skills page's «Tải về»); "" when cancelled or refused. */
+  save_zip?(name: string, data: string): Promise<string>;
+};
+
+declare global {
+  interface Window { pywebview?: { api?: Partial<DesktopApi> } }
+}
+
+export function desktopApi(): DesktopApi | null {
+  const bridge = window.pywebview?.api;
+  return bridge?.open_external && bridge.save_text ? bridge as DesktopApi : null;
+}
+
+export type LinkRoute = "default" | "window" | "external" | "save";
+
+/** What the desktop window does with a click on a link (pure, for tests). */
+export function routeLink(href: string, target: string, download: boolean, origin: string): LinkRoute {
+  if (download) return "save";
+  let url: URL;
+  try { url = new URL(href, origin); } catch { return "default"; }
+  if (url.protocol === "mailto:") return "external";
+  if (url.protocol !== "http:" && url.protocol !== "https:") return "default";
+  if (url.origin !== origin) return "external";
+  return target === "_blank" ? "window" : "default";
+}
+
+function base64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let start = 0; start < bytes.length; start += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function saveLink(bridge: DesktopApi, anchor: HTMLAnchorElement): Promise<void> {
+  const response = await fetch(anchor.href);
+  if (!response.ok) throw new Error(String(response.status));
+  const name = anchor.getAttribute("download") || "";
+  if (name.toLowerCase().endsWith(".zip") || response.headers.get("Content-Type")?.startsWith("application/zip")) {
+    if (!bridge.save_zip) throw new Error("save_zip");
+    await bridge.save_zip(name || "skill.zip", base64(new Uint8Array(await response.arrayBuffer())));
+    return;
+  }
+  await bridge.save_text(name || "ban-nhap.txt", await response.text());
+}
+
+/** Installed once at start-up; a capturing listener so it runs before React's handlers and the default action. */
+export function installDesktopLinks(doc: Document = document): void {
+  doc.addEventListener("click", event => {
+    const bridge = desktopApi();
+    if (!bridge || event.defaultPrevented || event.button !== 0) return;
+    const anchor = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!anchor) return;
+    const route = routeLink(anchor.href, anchor.target, anchor.hasAttribute("download"), window.location.origin);
+    if (route === "default") return;
+    event.preventDefault();
+    if (route === "save") void saveLink(bridge, anchor).catch(() => window.alert("Không lưu được tệp."));
+    else if (route === "window") window.location.assign(anchor.href);
+    else void bridge.open_external(anchor.href);
+  }, true);
+}
+
+export type ConnectResult = { url: string; handoff?: string };
+const POLL_MS = 2000;
+const WAIT_MS = 10 * 60 * 1000;
+const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+/**
+ * Continue an OAuth flow that /connect started. In a browser: go to the provider as before. In the desktop window:
+ * open the handoff link in the system browser, then wait for the callback and open the page it names.
+ */
+export async function startOAuth(result: ConnectResult, wait = { poll: POLL_MS, limit: WAIT_MS }): Promise<void> {
+  const bridge = desktopApi();
+  if (!bridge || !result.handoff) { window.location.assign(result.url); return; }
+  if (!await bridge.open_external(new URL(result.handoff, window.location.origin).href)) {
+    throw new Error("Không mở được trình duyệt để đăng nhập.");
+  }
+  for (let waited = 0; waited < wait.limit; waited += wait.poll) {
+    await pause(wait.poll);
+    const state = await api<{ done: boolean; next?: string }>(`${result.handoff}/result`);
+    if (state.done && state.next) { window.location.assign(state.next); return; }
+  }
+  throw new Error("Hết thời gian chờ đăng nhập trong trình duyệt. Hãy kết nối lại.");
+}

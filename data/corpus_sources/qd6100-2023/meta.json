@@ -1,0 +1,20 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD6100DT2023.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/huong-dan-trien-khai-thu-tuc-hanh-chinh-ve-xac-nhan-van-bang-chung-chi-ket-qua-hoc-tap-43400-post-ARjnaJnBONsYbM7zW3pO",
+  "retrieved_on": "2026-11-14",
+  "sha256": "dddc054c071d8423ba817fa47cfef4c2badced3c6ef63cf6a862152257aa2934",
+  "bytes": 2243536,
+  "content_type": "application/pdf",
+  "pages": 4,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [
+    "D:20231211164942+07'00'"
+  ],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD6100DT2023.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43400",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Hướng dẫn triển khai thủ tục hành chính về xác nhận Văn bằng, chứng chỉ, kết quả học tập.» trên e.hust.edu.vn"
+  }
+}

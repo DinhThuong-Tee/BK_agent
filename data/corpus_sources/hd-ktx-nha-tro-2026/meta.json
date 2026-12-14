@@ -1,0 +1,39 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/48/dang-ky-o-ky-tuc-xa-va-tim-nha-tro",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "4f0b5ce116f301e21183a170369d0b525ec6783aaf6f800b8a4d780c8eb8fc0f",
+  "bytes": 5305,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 48,
+  "title": "Đăng ký ở ký túc xá và tìm nhà trọ",
+  "time_create": "2026-08-09 09:42:04",
+  "links": [
+    {
+      "text": "http://ktx.hust.edu.vn",
+      "href": "http://ktx.hust.edu.vn"
+    },
+    {
+      "text": "https://ktx.hust.edu.vn/huong-dan-dang-ky-phong",
+      "href": "https://ktx.hust.edu.vn/huong-dan-dang-ky-phong"
+    },
+    {
+      "text": "https://www.facebook.com/groups/616951003253188",
+      "href": "https://www.facebook.com/groups/616951003253188"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/viet-giay/19_don_thue_ktx_phap_van",
+      "href": "https://ctsv.hust.edu.vn/#/viet-giay/19_don_thue_ktx_phap_van"
+    },
+    {
+      "text": "https://www.facebook.com/groups/774199205937037",
+      "href": "https://www.facebook.com/groups/774199205937037"
+    },
+    {
+      "text": "https://phunuvietnam.vn/truong-dh-bach-khoa-ha-noi-thiet-ke-ung-dung-tim-nha-tro-cho-sinh-vien-20220924022458837.htm",
+      "href": "https://phunuvietnam.vn/truong-dh-bach-khoa-ha-noi-thiet-ke-ung-dung-tim-nha-tro-cho-sinh-vien-20220924022458837.htm"
+    }
+  ],
+  "embedded_images": 1
+}

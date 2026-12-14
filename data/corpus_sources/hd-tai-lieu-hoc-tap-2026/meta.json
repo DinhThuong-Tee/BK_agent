@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/67/tai-lieu-hoc-tap",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "7eaec9388ee9c106483e08de22c2f4584123e749b33d75c4f42420d2067b7f90",
+  "bytes": 2084,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 67,
+  "title": "Tài liệu học tập",
+  "time_create": "2026-08-09 09:44:53",
+  "links": [
+    {
+      "text": "https://library.hust.edu.vn/vi/page-t-m-ki-m",
+      "href": "https://library.hust.edu.vn/vi/page-t-m-ki-m"
+    },
+    {
+      "text": "https://library.hust.edu.vn/vi/sanpham_dichvu",
+      "href": "https://library.hust.edu.vn/vi/sanpham_dichvu"
+    },
+    {
+      "text": "https://tiki.vn/cua-hang/sach-nha-xuat-ban-bach-khoa-ha-noi",
+      "href": "https://tiki.vn/cua-hang/sach-nha-xuat-ban-bach-khoa-ha-noi"
+    },
+    {
+      "text": "https://book365.vn/san-sach-in/",
+      "href": "https://book365.vn/san-sach-in/"
+    }
+  ],
+  "embedded_images": 0
+}

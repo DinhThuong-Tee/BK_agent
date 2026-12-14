@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20chuyen%20doi%20hoc%20phan%20tuong%20duong.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-cong-nhan-tin-chi-va-chuyen-doi-ket-qua-hoc-phan-tuong-duong-38101-post-MVWXbZNVn9ipb6RjA7RX",
+  "retrieved_on": "2026-11-14",
+  "sha256": "4c7bf81d2b2390f976fe5cc27d8cc51cb8e1d6d79d379b30dbe07e32b4a4b1d7",
+  "bytes": 1373438,
+  "content_type": "application/pdf",
+  "pages": 7,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20chuyen%20doi%20hoc%20phan%20tuong%20duong.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=38101",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định công nhận tín chỉ và chuyển đổi kết quả học phần tương đương» trên e.hust.edu.vn"
+  }
+}

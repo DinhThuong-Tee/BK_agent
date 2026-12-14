@@ -1,0 +1,21 @@
+# Đối chiếu hd-ctdt-hoc-phan-soict-2026 — Học phần SoICT trong các quyển CTĐT cử nhân
+
+- Nguồn: trang https://soict.hust.edu.vn/category/dao-tao/he-dai-hoc → 8 trang chương trình, mỗi trang có link "tại đây" tới quyển CTĐT (PDF trên soict.hust.edu.vn); tải bằng `scripts/fetch_soict_ctdt.py` ngày 2026-11-14.
+- Các quyển (chi tiết trong `meta.json`):
+  - `it1` Cử nhân Khoa học máy tính (IT1): CTDT-CN.KHMT-K70-V2025.03.28.pdf, 66 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017", trang chương trình sửa 2026-11-13, SHA-256 `ac3155d0287281dd…`
+  - `it2` Cử nhân Kỹ thuật máy tính (IT2): Bachelor-Computer-Engineering-program.pdf, 58 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017", trang chương trình sửa 2026-11-13, SHA-256 `96d4c52b466e1287…`
+  - `e10` Cử nhân Khoa học dữ liệu và Trí tuệ nhân tạo (IT-E10): Thông-tin-chương-trình-DS-AI_2025_vn.pdf, 1 trang, bìa "—", trang chương trình sửa 2026-11-11, SHA-256 `12f501ea42bc8ce4…`
+  - `e15` Cử nhân An toàn không gian số – Cyber Security (IT-E15): 07.-CNTT-Chuong-trinh-dao-tao-An-toan-Khong-gian-so-Cyber-Security_v11112025_Cu_Nhan.pdf, 52 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC", trang chương trình sửa 2026-11-13, SHA-256 `6f3f7aaeb68f9ae8…`
+  - `tn` Cử nhân Tài năng Khoa học máy tính (ELITECH): CTDT-CNKT-TaiNang-2025.03.30.pdf, 51 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017", trang chương trình sửa 2025-03-31, SHA-256 `af6357178cedc528…`
+  - `vp` Cử nhân Công nghệ thông tin Việt-Pháp (ELITECH): Quyen_CTDT_CNTT_VietPhap-v9-20251230_UPDATE-LOG_k70.pdf, 75 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020", trang chương trình sửa 2026-11-13, SHA-256 `229ef6c1508bd196…`
+  - `gict` Công nghệ thông tin Global ICT: Bachelor-Global-ICT-program.pdf, 54 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020", trang chương trình sửa 2026-11-13, SHA-256 `536213e7718cf402…`
+  - `hedspi` Công nghệ thông tin Việt Nam - Nhật Bản (HEDSPI): Bachelor-Hedspi-program.pdf, 66 trang, bìa "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020", trang chương trình sửa 2026-11-13, SHA-256 `bc0540aca6e05da7…`
+  - Trang Việt-Pháp có thêm bản tiếng Pháp (`…_k70-1.pdf`) — không nhập (trùng nội dung bản tiếng Việt).
+- Không có ngày ban hành; bìa ghi năm 2017/2020 trong khi tên file ghi K70/2025 → `validity: chua_xac_nhan_hieu_luc` (quyết định 24b).
+- Đã so:
+  - Danh mục học phần (chỉ mã IT): khối lượng và kỳ học đọc theo tọa độ chữ (cột kỳ gần nhất, nhận số tín chỉ hoặc "x"; khối lượng xuống dòng "3(0-0-6-"/"12)" được ghép). Xem ảnh và so từng dòng: trang 13 quyển Việt-Pháp (13 dòng, gồm mô-đun đánh "x") và trang 11 quyển KHMT (14 dòng) — khớp. Các dòng "—" (IT2030, IT3170 ở KTMT; IT2030 ở An toàn KGS, Tài năng) đã xem ảnh: bảng không ghi kỳ.
+  - Tên trong danh mục lấy từ phần mô tả của cùng quyển; mã chỉ có trong danh mục lấy chữ ô bảng, 11 tên bị dính dòng bên cạnh đã chép tay từ ảnh (NAME_FIXES trong importer).
+  - Mô tả tóm tắt (chỉ mã IT): dòng tên, các gạch đầu dòng (khối lượng, tiên quyết, học trước, song hành; HEDSPI có thêm tỷ lệ đánh giá), "Mục tiêu", "Nội dung" tiếng Việt nguyên văn (nối dòng PDF, bỏ dòng số trang); bỏ đoạn tiếng Anh. Mô tả giống hệt nhau giữa các quyển ghi một lần kèm tên các chương trình.
+  - Mọi con số trong mỗi mục có trong lớp chữ của quyển tương ứng (assert).
+- DS-AI (IT-E10): link là PDF 1 trang "Thông tin tổng quan" (khối kiến thức, số tín chỉ) — nhập nguyên văn; không có danh mục/mô tả học phần.
+- Lưu ý nội dung: quyển KHMT phần mô tả các môn chính trị còn mã cũ (SSH1110/SSH1120) khác danh mục (SSH1111…) — không ảnh hưởng vì chỉ nhập mã IT; tên tiếng Anh của IT2022 trong danh mục KHMT ghi nhầm "Introduction to Information Technology and Communication" (không dùng, tên lấy từ phần mô tả).

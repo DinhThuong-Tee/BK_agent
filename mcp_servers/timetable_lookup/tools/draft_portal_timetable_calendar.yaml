@@ -1,0 +1,12 @@
+description: Đưa các lớp trong thời khóa biểu QLĐT của sinh viên vào lịch cá nhân, mỗi lớp một lịch nhắc hằng tuần theo tuần
+  học (codes = mã lớp 6 số hoặc mã học phần; rỗng = mọi lớp). Chỉ gọi khi sinh viên yêu cầu rõ, và sau mcp__timetable_lookup__read_portal_timetable
+  trong 30 phút qua. Lớp đã có trong lịch được bỏ qua. Lời gọi lập bản nháp rồi CHỜ sinh viên bấm «Cho phép một lần» trên
+  trang MCP của BK-Agent; từ chối hay hết giờ thì không lưu gì.
+method: POST
+endpoint: /v1/drafts/timetable-lookup/draft_portal_timetable_calendar
+params:
+- name: codes
+  type: array
+  required: false
+  description: Mã lớp 6 số hoặc mã học phần sinh viên nêu; rỗng = mọi lớp vừa đọc.
+  items: string

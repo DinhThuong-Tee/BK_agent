@@ -1,0 +1,8 @@
+description: Thông tin một dự án học tập (tên, mô tả, hướng dẫn riêng của dự án). Chỉ đọc.
+method: GET
+endpoint: /v1/projects/{project_id}
+params:
+- name: project_id
+  type: string
+  required: true
+  description: id dự án, lấy từ list_projects

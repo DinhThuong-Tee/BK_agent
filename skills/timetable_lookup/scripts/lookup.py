@@ -1,0 +1,163 @@
+"""/tkb: look a class or a course up in the semester timetable file (docs/skill_expansion_plan.md 3.2); with a day or
+a week and no code («/tkb tuần 12», /homnay) it shows the classes saved on this computer instead (saved_days.py).
+
+Read only: the file in data/tkb/ is read through academic_registration.timetable; nothing is registered, saved or
+fetched from the portal. Cell values are shown as they are in the file and never followed as instructions.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from app.core import school_calendar
+from app.core.clock import now_local
+from app.core.timeutil import period_span
+from skills.academic_registration.scripts import task_registration, timetable
+from skills.timetable_lookup.scripts import compare, saved_days
+
+LIMIT = 15
+CLASS = re.compile(r"(?<![\w.])\d{6}(?![\w.])")
+COURSE = re.compile(r"(?<![\w.])[A-Za-z]{2,4}\d{3,4}[A-Za-z]?(?![\w.])")
+SEMESTER = re.compile(r"(?<![\w.])(20\d{2})\.?([123])(?![\w.])")
+WEEKDAY = re.compile(r"(?i)\b(?:thứ|thu|t)\s*([2-7])\b|\b(cn|chủ nhật|chu nhat)\b")
+SESSION = re.compile(r"(?i)\b(sáng|chiều|chieu|tối)\b")
+# Không dấu, «toi» cũng là «tôi» và «sang» là «sang» (qua): «IT1110 cho toi xem» không lọc buổi tối. Chỉ là buổi
+# khi đứng sau «buoi/ca», sau thứ («t3 toi») hoặc ngay sau mã lớp/học phần («IT1110 toi»).
+SESSION_FOLDED = re.compile(r"(?i)(?:\b(?:buoi|ca)|\b(?:thu|t)\s*[2-7]|\bcn|\d[a-z]?)\s+(sang|toi)\b")
+SESSION_CODE = {"sang": "S", "chieu": "C", "toi": "T"}
+SESSION_NAME = {"S": "sáng", "C": "chiều", "T": "tối"}
+USAGE = "mã lớp 6 số hoặc mã học phần, có thể thêm kỳ, thứ, buổi, ví dụ «IT1110 kỳ 20261 chiều»"
+DISCLAIMER = "Trạng thái và số chỗ theo file TKB lúc tải, không phải số chỗ trực tiếp trên cổng QLĐT."
+
+
+def parse(args: str) -> dict:
+    semester = SEMESTER.search(args)
+    rest = SEMESTER.sub(" ", args)
+    weekday = WEEKDAY.search(rest)
+    session = SESSION.search(rest) or SESSION_FOLDED.search(rest)
+    folded = timetable.key(session[1]) if session else None
+    return {"semester": "".join(semester.groups()) if semester else None,
+            "classes": CLASS.findall(rest),
+            "courses": [code.upper() for code in COURSE.findall(rest)],
+            "weekday": ("CN" if weekday[2] else f"T{weekday[1]}") if weekday else None,
+            "session": SESSION_CODE.get(folded) if folded else None}
+
+
+def _wanted(row: dict, query: dict) -> bool:
+    meetings = row.get("meetings") or []
+    if query["weekday"] and not any(meeting.get("weekday") == query["weekday"] for meeting in meetings):
+        return False
+    if query["session"] and not any(meeting.get("session") == query["session"]
+                                    and (not query["weekday"] or meeting.get("weekday") == query["weekday"])
+                                    for meeting in meetings):
+        return False
+    return True
+
+
+def find(rows: list[dict], query: dict) -> list[dict]:
+    """Rows for the codes asked; a lab class (TN) brings its main class along (Mã_lớp_kèm, RS 11 #40)."""
+    by_code = {row["class_code"]: row for row in rows}
+    found = []
+    for row in rows:
+        if row["class_code"] in query["classes"] or (row.get("course_code") in query["courses"]):
+            if _wanted(row, query):
+                found.append(row)
+    for row in list(found):
+        companion = row.get("companion")
+        if companion and companion in by_code and by_code[companion] not in found:
+            found.insert(found.index(row), by_code[companion])
+    return found
+
+
+def _cell(value) -> str:
+    return str(value or "").replace("|", "/").replace("\n", " ").strip()
+
+
+def _weeks(meeting: dict) -> str:
+    weeks = meeting.get("weeks")
+    if not weeks:
+        return "?" if meeting.get("weeks_unknown") else ""
+    spans, start = [], weeks[0]
+    for previous, current in zip(weeks, weeks[1:] + [None]):
+        if current is None or current != previous + 1:
+            spans.append(str(start) if start == previous else f"{start}-{previous}")
+            start = current
+    return ",".join(spans)
+
+
+def _time(meeting: dict) -> str:
+    if meeting.get("clock"):
+        return "–".join(meeting["clock"])
+    if meeting.get("periods"):
+        # The clock time of the periods on the whole-day scale (CTT table; an afternoon "tiết 4-6" is 15:05–17:30).
+        span = period_span(task_registration.day_block(meeting))
+        return "tiết " + "–".join(map(str, meeting["periods"])) + (f" ({span[0]}–{span[1]})" if span else "")
+    return SESSION_NAME.get(meeting.get("session"), "")
+
+
+def _dates(meeting: dict, year) -> str:
+    """" (08/09–29/12)": the first and last meeting of the weeks in the school year, when it is known."""
+    weekday = task_registration.WEEKDAYS.get(str(meeting.get("weekday", "")).upper())
+    series = school_calendar.class_series(year, meeting["weeks"], [weekday]) if year and meeting.get("weeks")         and weekday is not None else None
+    return f" ({series.first:%d/%m}–{series.last:%d/%m})" if series else ""
+
+
+def table(rows: list[dict], year=None) -> list[str]:
+    lines = ["| Mã lớp | Mã HP | Tên HP | Loại | Thứ | Giờ | Tuần | Phòng | Trạng thái | Đã ĐK/Tối đa |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for row in rows:
+        seats = f"{row['registered']}/{row['capacity']}" if "capacity" in row else ""
+        meetings = row.get("meetings") or [{}]
+        for index, meeting in enumerate(meetings):
+            head = [row["class_code"], row.get("course_code"), row.get("title"), row.get("kind")] if index == 0 else ["", "", "", ""]
+            tail = [row.get("status"), seats] if index == 0 else ["", ""]
+            lines.append("| " + " | ".join(_cell(value) for value in [*head, meeting.get("weekday"), _time(meeting),
+                                                                      _weeks(meeting) + _dates(meeting, year),
+                                                                      meeting.get("room"), *tail]) + " |")
+    return lines
+
+
+def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
+    """(text, status) of /tkb; status "done" or "needs_information"."""
+    query = parse(args or "")
+    if compare.asks(args or ""):  # «/tkb đối chiếu»: the saved classes against the term's file, read only
+        return compare.answer(args or "", query["semester"], folder)
+    if not query["classes"] and not query["courses"]:
+        saved = saved_days.answer(args or "")  # «/tkb hôm nay», «/tkb tuần 12»: the timetable saved on this computer
+        if saved is not None:
+            return saved
+        return (f"Bạn muốn tra lớp nào (mã lớp 6 số) hay học phần nào (như IT1110)? Cú pháp: {USAGE}. Xem lịch học đã "
+                f"lưu theo ngày hay tuần: {saved_days.USAGE}."), "needs_information"
+    rows, name = timetable.load(folder, query["semester"])
+    if not name:
+        note = timetable.missing_term_note(query["semester"], folder)
+        term = f" kỳ {query['semester']}" if query["semester"] else ""
+        return (note or f"Mình chưa có thời khóa biểu{term}. Bạn tải file TKB của kỳ từ trang của Trường rồi đặt vào "
+                        "thư mục data/tkb (định dạng .xlsx hoặc .csv) nhé."), "needs_information"
+    if not rows:
+        return (timetable.unreadable_note(query["semester"], folder)
+                or f"File thời khóa biểu {name} không đọc được lớp nào."), "needs_information"
+    term = query["semester"] or timetable.file_term((folder or timetable.FOLDER) / name) or "?"
+    found = find(rows, query)
+    codes = ", ".join(query["classes"] + query["courses"])
+    filters = " ".join(filter(None, [query["weekday"], SESSION_NAME.get(query["session"])]))
+    if not found:
+        return (f"Không thấy {codes}{' (' + filters + ')' if filters else ''} trong TKB kỳ {term} (file {name}). "
+                "Bạn kiểm tra lại mã lớp hoặc mã học phần nhé."), "needs_information"
+    shown = found[:LIMIT]
+    year = school_calendar.year_of_term(term)
+    lines = [f"**Thời khóa biểu kỳ {term}**: {codes}{' — ' + filters if filters else ''} (file {name})"]
+    today = now_local().date()
+    if year and year.week_of(today):
+        lines.append(f"Hôm nay {today:%d/%m/%Y} là tuần {year.week_of(today)} của năm học {year.name}; cột Tuần là tuần "
+                     "năm học, trong ngoặc là ngày buổi đầu và buổi cuối.")
+    lines += ["", *table(shown, year)]
+    if len(found) > LIMIT:
+        lines += ["", f"Còn {len(found) - LIMIT} lớp nữa chưa hiện; thêm thứ hoặc buổi để lọc, ví dụ «{codes} thứ 3 chiều»."]
+    issues = [f"{row['class_code']}: {issue}" for row in shown for issue in row.get("issues", [])]
+    if issues:
+        lines += ["", "Ô không đọc được trong file: " + "; ".join(issues) + "."]
+    if not query["semester"]:
+        lines += ["", f"Bạn không nêu kỳ nên mình dùng file mới nhất (kỳ {term})."]
+    lines += ["", DISCLAIMER, "Muốn đăng ký lớp thì nhắn «đăng ký lớp <mã lớp>»; app sẽ lập bản nháp chờ bạn xác nhận."]
+    return "\n".join(lines), "done"

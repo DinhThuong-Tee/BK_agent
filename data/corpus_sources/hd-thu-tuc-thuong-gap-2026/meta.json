@@ -1,0 +1,47 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/72/huong-dan-quy-trinh-thuc-hien-mot-so-thu-tuc-thuong-gap",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "1e24061ebaccab17310f737b925425f2f55c633a384b10444d5ee2f7c0da8a6d",
+  "bytes": 3206,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 72,
+  "title": "Hướng dẫn quy trình thực hiện một số thủ tục thường gặp",
+  "time_create": "2026-09-21 08:50:35",
+  "links": [
+    {
+      "text": "Xem tại đây.",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=6129"
+    },
+    {
+      "text": "Xem tại đây.",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=34476"
+    },
+    {
+      "text": "Xem tại đây.",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35798"
+    },
+    {
+      "text": "Xem tại đây",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=3179"
+    },
+    {
+      "text": "Xem tại đây.",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35518"
+    },
+    {
+      "text": "Xem tại đây.",
+      "href": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43"
+    },
+    {
+      "text": "Xem tại đây.",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv"
+    },
+    {
+      "text": "TẠI ĐÂY",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/huong-dan-gui-cau-hoi-toi-phong-dao-tao-cac-van-de-ve-hoc-tap-hoc-phi"
+    }
+  ],
+  "embedded_images": 0
+}

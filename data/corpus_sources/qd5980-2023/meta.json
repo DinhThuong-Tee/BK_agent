@@ -1,0 +1,20 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD5980DT2023.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/huong-dan-trien-khai-cong-tac-thuc-tap-tai-cac-co-so-ngoai-dai-hoc-43399-post-kGVv5nvzMAfWpKqGRx6D",
+  "retrieved_on": "2026-11-14",
+  "sha256": "94141fc87c22fc12d881a7a394a4d40e006a8c8f49cbc350b3112890e9c872f6",
+  "bytes": 3025955,
+  "content_type": "application/pdf",
+  "pages": 4,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [
+    "D:20231211164845+07'00'"
+  ],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD5980DT2023.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43399",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Hướng dẫn triển khai công tác thực tập tại các cơ sở ngoài Đại học» trên e.hust.edu.vn"
+  }
+}

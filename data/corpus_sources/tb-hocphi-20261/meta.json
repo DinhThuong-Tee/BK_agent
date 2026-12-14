@@ -1,0 +1,15 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/thong-bao-ve-hoc-phi-ky-i-nam-hoc-2026-2027-%E2%80%93-dot-1-kh-30245-post-mk1vMYjV15hjzoelZ0r9",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "318b1f2d9c1eb1d5a17d9dbf686696fab0d096df7054c49c7f6a85ef64290570",
+  "bytes": 19107,
+  "content_type": "text/html",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayKehoach?kehoach=30245",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 30245 trên e.hust.edu.vn («THÔNG BÁO VỀ HỌC PHÍ KỲ I NĂM HỌC 2026-2027 – ĐỢT 1»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.86"
+  }
+}

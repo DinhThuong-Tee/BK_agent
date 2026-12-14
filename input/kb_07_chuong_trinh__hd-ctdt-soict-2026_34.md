@@ -1,0 +1,11 @@
+# HUST — Loại chương trình và chuyển đổi chương trình
+
+## IT-E7 Công nghệ Thông tin Global ICT: văn bản chương trình đào tạo (Chương trình CNTT Global ICT, phiên bản 4.4 ngày 07/10/2026), phần chữ — Chương trình đào tạo Trường Công nghệ Thông tin và Truyền thông (soict.hust.edu.vn) (tiếp — khoản 1)
+
+> Văn bản: Chương trình đào tạo Trường Công nghệ Thông tin và Truyền thông (soict.hust.edu.vn); hiện hành.
+> Áp dụng: đại học; khóa: không nêu riêng; chương trình: không nêu riêng.
+> Nguồn: hd-ctdt-soict-2026; DA_DOI_CHIEU (toàn văn PDF, đối chiếu 2026-11-25).
+
+- Học phần song hành (Corequisite Courses): Không (None) Mục tiêu: Trang bị cho sinh viên những lý thuyết chung về khái niệm cơ bản của khoa học pháp lý về Nhà nước và Pháp luật, những nội dung cơ bản của các ngành luật gốc như Hiến pháp, Hành chính, Dân sự, Hình sự trong hệ thống Pháp luật Việt Nam. Đồng thời trang bị cho sinh viên kiến thức Pháp luật chuyên ngành giúp sinh viên biết áp dụng Pháp luật trong cuộc sống và công việc. Objectives: This course equips students with general knowledge about concept of legal science of State and Law, basic content of fundamental laws, such as the Constitution, Administration, Civil and Criminal Law in Vietnamese legal system. This module also equips students with specialized legal knowledge to help students apply the law in their life and work. Nội dung: Khái quát về nguồn gốc ra đời nhà nước và pháp luật; bản chất, chức năng và các kiểu nhà nước, pháp luật; về bộ máy Nhà nước CHXHCN Việt Nam; về hệ thống văn bản quy phạm pháp luật; thực hiện pháp luật, vi phạm pháp luật và trách nhiệm pháp lý. Giới thiệu những nội dung cơ bản nhất của những ngành luật chủ yếu ở nước ta hiện nay. Contents: Overview of origin of State and Law; Nature, function and types of State and Law; The state apparatus of the Socialist Republic of Vietnam; The system of legal documents; Law enforcement, legal violations and liability. Introduction of the most basic content of the major law branches in Vietnam. 11 LẦN CẬP NHẬT: 12 Số Quyết định/Tờ trình/Công văn: Ký ngày: 10/2025 Phòng Đào tạo nhận ngày: Áp dụng từ khóa: K70 Áp dụng từ kỳ: 2025-1 Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+
+1. Điều chỉnh về danh mục học phần: các điều chỉnh được áp dụng từ K70 51

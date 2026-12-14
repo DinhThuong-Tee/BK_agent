@@ -1,0 +1,88 @@
+{
+  "url": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "application/pdf",
+  "files": {
+    "qd_ctdt_ky_thuat_hoa_hoc_k71_ct_chuan.pdf": {
+      "programme": "CH1",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-hoa-hoc/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/qd-ctdt-ky-thuat-hoa-hoc-k71-ct-chuan.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=qd_ctdt_ky_thuat_hoa_hoc_k71_ct_chuan.pdf",
+      "sha256": "05ed2e7da7c6f3331a6bf4d5610e7b75ebcdf1f1a0c19ab3798afd3cee79ffcd",
+      "pages": 6
+    },
+    "2026_scls_ch2_cu_nhan_hoa_hoc_k70.pdf": {
+      "programme": "CH2",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/hoa-hoc/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2026-scls-ch2-cu-nhan-hoa-hoc-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2026_scls_ch2_cu_nhan_hoa_hoc_k70.pdf",
+      "sha256": "5fd4c76e7d3638329d2e285415a51287d0a384548f0f83f2c059168fb4168f56",
+      "pages": 5
+    },
+    "qd_cap_nhat_cttt_hoa_duoc_k70.pdf": {
+      "programme": "CH-E11",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-hoa-duoc-elitech/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/qd-cap-nhat-cttt-hoa-duoc-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=qd_cap_nhat_cttt_hoa_duoc_k70.pdf",
+      "sha256": "272671719571b4a9bc5468b0e54e85055ad2dd26e317573f8ffdad21a6f4283a",
+      "pages": 6
+    },
+    "2026_scls_che20_hoa_hoc_my_pham_khung_ctdt.pdf": {
+      "programme": "CH-E20",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/hoa-hoc-my-pham/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2026-scls-che20-hoa-hoc-my-pham-khung-ctdt.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2026_scls_che20_hoa_hoc_my_pham_khung_ctdt.pdf",
+      "sha256": "fec6d3aa16ffa0c2bee47d3c40209e3991bfe38acb05afc68ca728c9d3de1612",
+      "pages": 5
+    },
+    "ctdt_ky_thuat_sinh_hoc_k70_ctdt_chuan.pdf": {
+      "programme": "BF1",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-sinh-hoc/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/ctdt-ky-thuat-sinh-hoc-k70-ctdt-chuan.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=ctdt_ky_thuat_sinh_hoc_k70_ctdt_chuan.pdf",
+      "sha256": "b54b54476009d78be55166ad25352dd2527f87ec6b605395db6161546edfe43c",
+      "pages": 7
+    },
+    "2025_scls_bf2_cu_nhan_kttp_k70.pdf": {
+      "programme": "BF2",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-thuc-pham/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2025-scls-bf2-cu-nhan-kttp-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2025_scls_bf2_cu_nhan_kttp_k70.pdf",
+      "sha256": "35a3bc6cfea306f11987456cb59fde603f3850a4e79ec64d056868fa00cf721a",
+      "pages": 15
+    },
+    "2025_scls_bf_e12_cttt_kttp_khung_k70.pdf": {
+      "programme": "BF-E12",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-thuc-pham-elitech/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2025-scls-bf-e12-cttt-kttp-khung-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2025_scls_bf_e12_cttt_kttp_khung_k70.pdf",
+      "sha256": "b6496def57fe2f3cb47a59d4346466261d47e4c897493ebd85a5e19c1a1885c4",
+      "pages": 10
+    },
+    "2025_scls_bf_e19_cttt_ktsh_khung_k70.pdf": {
+      "programme": "BF-E19",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-sinh-hoc-elitech/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2025-scls-bf-e19-cttt-ktsh-khung-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2025_scls_bf_e19_cttt_ktsh_khung_k70.pdf",
+      "sha256": "0bb28f1a6da61f3cda10489359a2e3f947c395d47302e4e6baa961a3aa8c39ca",
+      "pages": 5
+    },
+    "2025_scls_ev1_ktmt_khung_k70.pdf": {
+      "programme": "EV1",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/ky-thuat-moi-truong/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/2025-scls-ev1-ktmt-khung-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=2025_scls_ev1_ktmt_khung_k70.pdf",
+      "sha256": "a796033b9c7ce5afa43b2efc55b51681e7f5a1413597954344c7f7772c33c06a",
+      "pages": 7
+    },
+    "ctdt_quan_ly_tai_nguyen_va_moi_truong_k70.pdf": {
+      "programme": "EV2",
+      "programme_page": "https://scls.hust.edu.vn/vi/dao-tao/quan-ly-tai-nguyen-va-moi-truong/",
+      "detail": "https://scls.hust.edu.vn/vi/download/Chuong-trinh-dao-tao/ctdt-quan-ly-tai-nguyen-va-moi-truong-k70.html",
+      "url": "https://scls.hust.edu.vn/index.php?language=vi&nv=download&op=down&filename=ctdt_quan_ly_tai_nguyen_va_moi_truong_k70.pdf",
+      "sha256": "42ce2717e171a9932893d2d6e5cd945cb704ec72c231bd9d03e96a21370690b9",
+      "pages": 6
+    }
+  }
+}

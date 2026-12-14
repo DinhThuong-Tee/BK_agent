@@ -1,0 +1,8 @@
+description: Danh sách tài liệu đã tải lên một dự án học tập (tên tệp, kích thước, trạng thái đọc). Chỉ đọc.
+method: GET
+endpoint: /v1/projects/{project_id}/documents
+params:
+- name: project_id
+  type: string
+  required: true
+  description: id dự án, lấy từ list_projects

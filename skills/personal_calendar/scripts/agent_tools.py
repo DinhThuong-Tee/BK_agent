@@ -1,0 +1,339 @@
+"""The calendar's agent tools (Skill.agent_tools; docs/agent_main_path_plan.md 5d): read the saved calendars, compute
+free slots from real data, and draft events on chosen slots.
+
+Moved here from the engine (app/core/agent/tools.py), unchanged in what the model sees. ``find_free_slots`` keeps
+the slots it computed in the run's scratch (ToolContext), and ``draft_calendar`` accepts only those: the model cannot
+invent a time. The draft re-reads the same calendars before it is shown, and goes through the TaskAgent's
+«Cho phép một lần» card like a typed request; nothing here saves an event or sends a reminder.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime, time, timedelta
+from typing import Literal
+from uuid import uuid4
+
+from pydantic import Field, model_validator
+
+from app.core.clock import LOCAL_TZ
+from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
+from app.core.tasks.intent_schema import EventDraft, Intent
+from skills.connections.scripts import google_calendar
+from skills.personal_calendar.scripts import agent_data, telegram_calendar
+from skills.study_profile.scripts import schedule_times
+
+MAX_SLOTS = 24
+MAX_EVENTS = 100
+GOOGLE_UNREADABLE = ('Không đọc được lịch Google (chưa kết nối hoặc hết hạn). Nếu người dùng không yêu cầu Google thì '
+                     'đọc lại với scope=local và nói rõ chỉ đối chiếu lịch trên máy; nếu họ cần Google thì ask để họ '
+                     'kết nối lại. Không coi Google là rảnh.')
+SLOT_REFUSED = ('slot_id không có trong kết quả giờ trống hiện tại, đã qua, hoặc các khung chọn chồng nhau; chọn lại '
+                'từ kết quả mới nhất.')
+SLOT_CHANGED = 'Chưa xác minh lại được khoảng trống hoặc lịch vừa thay đổi. Chưa lưu lịch; hãy tìm lại giờ trống.'
+
+
+class DateRange(ToolArguments):
+    from_day: date
+    to_day: date
+    scope: Literal['local', 'all'] = 'local'
+
+    @model_validator(mode='after')
+    def bounded(self):
+        if not 0 <= (self.to_day - self.from_day).days <= 30:
+            raise ValueError('Khoảng tìm lịch phải từ 1 đến 31 ngày.')
+        return self
+
+
+class FreeSlots(DateRange):
+    duration_minutes: int = Field(ge=1, le=720)
+    window_start: time = time(8)
+    window_end: time = time(22)
+    weekdays: list[int] = Field(default_factory=list, max_length=7)
+
+    @model_validator(mode='after')
+    def validate_window(self):
+        if self.window_start >= self.window_end:
+            raise ValueError('Khung tìm giờ trống phải kết thúc trong cùng ngày.')
+        if any(t.tzinfo or t.second or t.microsecond for t in (self.window_start, self.window_end)):
+            raise ValueError('Giờ phải là HH:MM theo giờ Việt Nam.')
+        if any(day not in range(7) for day in self.weekdays):
+            raise ValueError('Thứ phải từ 0 đến 6.')
+        return self
+
+
+class CalendarDraft(ToolArguments):
+    # One slot, or several for "3 buổi ôn thi" (skill_specs 7.6 agent_run step 7): one draft for the whole set.
+    slot_id: str | None = Field(default=None, min_length=1, max_length=60)
+    slot_ids: list[str] = Field(default_factory=list, max_length=8)
+    title: str = Field(min_length=1, max_length=200)
+    reminder_minutes: int = Field(default=15, ge=0, le=1440)
+    room: str = Field(default='', max_length=200)
+    calendar_provider: Literal['telegram', 'google'] = 'telegram'
+
+    @model_validator(mode='after')
+    def one_or_more_slots(self):
+        if not self.chosen():
+            raise ValueError('Cần slot_id hoặc slot_ids.')
+        return self
+
+    def chosen(self):
+        """The slot ids in order, each once."""
+        return list(dict.fromkeys(([self.slot_id] if self.slot_id else []) + self.slot_ids))
+
+
+def coverage(scope: str) -> str:
+    return 'Chỉ đối chiếu lịch trường/cá nhân đã lưu trên máy' + (
+        ' và lịch Google đã kết nối.' if scope == 'all' else '; chưa bao gồm lịch chưa nhập hoặc chưa đồng bộ.')
+
+
+def busy(args):
+    """Busy intervals in the range; with scope=all a Google read that fails is a ToolRetry (T-WF-10, T-X-07): the
+    model sees why and may read this computer only, or ask when the student wanted Google."""
+    try:
+        return agent_data.schedule_snapshot(args)
+    except Exception as exc:
+        if args.scope == 'all':
+            raise ToolRetry(GOOGLE_UNREADABLE) from exc
+        raise
+
+
+def free_slots(args, busy_intervals, now):
+    """Free slots spread over every day of the range: back-to-back slots first, then the 30-minute offsets, taken
+    in rounds (each day's first, then each day's second…, at most MAX_SLOTS // days rounds, and at least 2). A round
+    that does not fit takes evenly spaced days, so a month's search reaches its last week too. Before, the first
+    day filled all 12 places (T-WF-08), and later a 31-day range stopped after 12 days (skills review 2026-12-08)."""
+    duration = timedelta(minutes=args.duration_minutes)
+    intervals = [(datetime.fromisoformat(item['start']), datetime.fromisoformat(item['end'])) for item in busy_intervals]
+    days = [args.from_day + timedelta(days=offset) for offset in range((args.to_day - args.from_day).days + 1)]
+    days = [day for day in days if not args.weekdays or day.weekday() in args.weekdays]
+    share = max(2, MAX_SLOTS // max(1, len(days)))
+    per_day = []
+    for current in days:
+        candidates = []
+        candidate = datetime.combine(current, args.window_start, LOCAL_TZ)
+        limit = datetime.combine(current, args.window_end, LOCAL_TZ)
+        while candidate + duration <= limit:
+            if candidate > now and not any(candidate < right and candidate + duration > left for left, right in intervals):
+                candidates.append(candidate)
+            candidate += timedelta(minutes=30)
+        separate, last_end = [], None
+        for start in candidates:
+            if last_end is None or start >= last_end:
+                separate.append(start)
+                last_end = start + duration
+        per_day.append(separate + [start for start in candidates if start not in separate])
+    chosen = []
+    for round_index in range(share):
+        offered = [starts[round_index] for starts in per_day if len(starts) > round_index]
+        room = MAX_SLOTS - len(chosen)
+        if len(offered) > room:
+            offered = [offered[int(k * len(offered) / room)] for k in range(room)]
+        chosen += offered
+        if len(chosen) >= MAX_SLOTS:
+            break
+    return [{'slot_id': str(uuid4()), 'day': start.date().isoformat(), 'start': start.strftime('%H:%M'),
+             'end': (start + duration).strftime('%H:%M')} for start in sorted(chosen)]
+
+
+def read_schedule(args: DateRange, context: ToolContext) -> dict:
+    events = busy(args)
+    return {'events': events[:MAX_EVENTS], 'truncated': len(events) > MAX_EVENTS, 'coverage': coverage(args.scope)}
+
+
+def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
+    slots = free_slots(args, busy(args), context.now)
+    context.scratch['slots'] = {item['slot_id']: item for item in slots}
+    context.scratch['slot_scope'] = args.scope
+    context.scratch['slot_range'] = {'from_day': str(args.from_day), 'to_day': str(args.to_day)}
+    return {'slots': slots, 'coverage': coverage(args.scope)}
+
+
+def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
+    """The chosen slots as one calendar_add draft, after checking they came from the latest search, are still ahead,
+    do not overlap each other, and are still free in the same calendars."""
+    zone = context.now.tzinfo
+    span = lambda item: (datetime.fromisoformat(item['day'] + 'T' + item['start']).replace(tzinfo=zone),
+                         datetime.fromisoformat(item['day'] + 'T' + item['end']).replace(tzinfo=zone))
+    slots = [context.scratch.get('slots', {}).get(slot_id) for slot_id in args.chosen()]
+    found_slots = [slot for slot in slots if slot]
+    # Candidate slots step every 30 minutes, so two chosen ones may overlap ("08:00–10:00", "08:30–10:30").
+    overlapping = any(span(a)[0] < span(b)[1] and span(b)[0] < span(a)[1]
+                      for index, a in enumerate(found_slots) for b in found_slots[index + 1:])
+    if any(not slot or span(slot)[0] <= context.now for slot in slots) or overlapping:
+        raise ToolRetry(SLOT_REFUSED)
+    try:  # re-read the same coverage before presenting the draft, including Google
+        for slot in slots:
+            interval = DateRange(from_day=slot['day'], to_day=slot['day'], scope=context.scratch['slot_scope'])
+            left, right = span(slot)
+            if any(left < datetime.fromisoformat(item['end']) and right > datetime.fromisoformat(item['start'])
+                   for item in agent_data.schedule_snapshot(interval)):
+                raise ValueError('Khoảng trống vừa thay đổi; cần tìm lại trước khi lập bảng.')
+    except Exception as exc:
+        raise ToolStop(SLOT_CHANGED) from exc
+    intent = Intent(action='calendar_add', continuation=False, calendar_provider=args.calendar_provider,
+                    events=[{'title': args.title, 'day': slot['day'], 'start': slot['start'], 'end': slot['end'],
+                             'room': args.room, 'reminder_minutes': args.reminder_minutes} for slot in slots])
+    return Draft(intent, {'slots': slots})
+
+
+class CalendarChange(ToolArguments):
+    """A calendar request with the times the student gave: the fields the intent model fills for the same request."""
+    operation: Literal['add', 'update', 'delete']
+    events: list[EventDraft] = Field(default_factory=list, max_length=MAX_EVENTS)
+    query: str = Field(default='', max_length=200)
+    from_day: date | None = None
+    to_day: date | None = None
+    target_index: int | None = Field(default=None, ge=1, le=2000)
+    all_matches: bool = False
+    delete_series: bool = False
+    calendar_provider: Literal['telegram', 'google'] | None = None
+
+    @model_validator(mode='after')
+    def enough(self):
+        if self.operation == 'add' and not self.events:
+            raise ValueError('operation=add cần ít nhất một mục trong events.')
+        if self.operation != 'add' and not (self.query or self.target_index or self.from_day or self.events):
+            raise ValueError('Sửa/xóa cần query (tên lịch), target_index hoặc khoảng ngày để tìm đúng lịch.')
+        return self
+
+
+def draft_calendar_change(args: CalendarChange) -> Draft:
+    """The request as an intent for the TaskAgent: it finds the events, checks them and shows «Cho phép một lần»."""
+    intent = Intent(action=f'calendar_{args.operation}', continuation=False, **args.model_dump(exclude={'operation'}))
+    return Draft(intent, {'operation': args.operation, 'events': len(args.events)})
+
+
+class NoArguments(ToolArguments):
+    pass
+
+
+def reminder_channels(args: NoArguments, context: ToolContext) -> dict:
+    """Whether Google Calendar and Telegram are connected now, and which upcoming reminders saved on this computer are
+    also on Google: a reminder saved while Google was not signed in is on Telegram only."""
+    now, upcoming = context.now, []
+    for event in telegram_calendar.all_events():
+        found = next(iter(schedule_times.readable_occurrences(event, now, now + timedelta(days=30))), None)
+        if found:
+            upcoming.append({'title': event['title'], 'next_start': found[0].isoformat(timespec='minutes'),
+                             'on_google': bool(event.get('google_copy'))})
+    upcoming.sort(key=lambda item: item['next_start'])
+    return {'google_calendar_connected': google_calendar.has_session(),
+            'telegram_connected': telegram_calendar.is_connected(),
+            'upcoming_reminders': upcoming[:20], 'truncated': len(upcoming) > 20}
+
+
+def render_channels(result: dict) -> str:
+    lines = [f"Google Calendar: {'đã kết nối' if result['google_calendar_connected'] else 'chưa kết nối'}; "
+             f"Telegram: {'đã kết nối' if result['telegram_connected'] else 'chưa kết nối'}."]
+    lines += [f"- {_clean(item['title'])} ({item['next_start']}): "
+              + ('Telegram và Google' if item['on_google'] else 'chỉ Telegram') for item in result['upcoming_reminders']]
+    return '\n'.join(lines)
+
+
+class GoogleCopy(ToolArguments):
+    query: str = Field(default='', max_length=200)
+
+
+def draft_google_copy(args: GoogleCopy) -> Draft:
+    """Saved reminders that are on Telegram only, as a draft to put them on Google (TaskAgent.calendar_mirror)."""
+    return Draft(Intent(action='calendar_mirror', continuation=False, query=args.query.strip()), {'query': bool(args.query)})
+
+
+def _change_title(arguments: dict) -> str:
+    words = {'add': 'Lập bản nháp lịch', 'update': 'Lập bản nháp sửa lịch', 'delete': 'Lập bản nháp xóa lịch'}
+    title = words.get(arguments.get('operation'), 'Lập bản nháp lịch')
+    name = arguments.get('query') or next((event.get('title') for event in arguments.get('events') or []
+                                           if isinstance(event, dict) and event.get('title')), '')
+    return title + (f': {name}' if name else '')
+
+
+def _day(value) -> str:
+    try:
+        return datetime.fromisoformat(str(value)[:10]).strftime('%d/%m')
+    except ValueError:
+        return ''
+
+
+def _range_title(title: str, arguments: dict) -> str:
+    """"Đọc lịch 01/12–07/12 (máy và Google)", "Tìm giờ trống 01/12–07/12, buổi 90 phút (trên máy)"."""
+    days = '–'.join(filter(None, (_day(arguments.get('from_day')), _day(arguments.get('to_day')))))
+    if days:
+        title += f' {days}'
+    if arguments.get('duration_minutes'):
+        title += f", buổi {arguments['duration_minutes']} phút"
+    return title + (' (máy và Google)' if arguments.get('scope') == 'all' else ' (trên máy)')
+
+
+def _draft_title(arguments: dict) -> str:
+    count = len(arguments.get('slot_ids') or []) or (1 if arguments.get('slot_id') else 0)
+    return 'Lập bản nháp lịch' + (f': {count} buổi' if count else '')
+
+
+def _clean(value) -> str:
+    return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def render_schedule(result: dict) -> str:
+    lines = ['| Nội dung | Bắt đầu | Kết thúc |', '|---|---|---|']
+    lines += ['| ' + ' | '.join(_clean(item[key]) for key in ('title', 'start', 'end')) + ' |'
+              for item in result.get('events', [])]
+    return (('Lịch đã đọc:\n' + '\n'.join(lines) if result.get('events') else 'Không có lịch đã lưu trong khoảng này.')
+            + '\n' + result['coverage'] + ('\nChỉ hiển thị 100 mục đầu.' if result.get('truncated') else ''))
+
+
+def render_slots(result: dict) -> str:
+    lines = ['| Ngày | Bắt đầu | Kết thúc |', '|---|---|---|']
+    lines += [f"| {slot['day']} | {slot['start']} | {slot['end']} |" for slot in result.get('slots', [])]
+    return (('Các khoảng trống dự kiến:\n' + '\n'.join(lines) if result.get('slots')
+             else 'Không tìm thấy khoảng trống phù hợp.') + '\n' + result['coverage'])
+
+
+READ_SCHEDULE = AgentTool(
+    name='read_schedule',
+    description='Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.',
+    arguments=DateRange, run=read_schedule, uses_context=True,
+    title=lambda arguments: _range_title('Đọc lịch', arguments),
+    found=lambda result: f"{len(result.get('events', []))} lịch" + (' (chỉ xem 100 mục đầu)' if result.get('truncated') else ''),
+    render=render_schedule,
+)
+FIND_FREE_SLOTS = AgentTool(
+    name='find_free_slots',
+    description='Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống.',
+    arguments=FreeSlots, run=find_free_slots, uses_context=True,
+    title=lambda arguments: _range_title('Tìm giờ trống', arguments),
+    found=lambda result: f"{len(result.get('slots', []))} khoảng trống",
+    render=render_slots,
+)
+DRAFT_CALENDAR = AgentTool(
+    name='draft_calendar',
+    description='Lập bảng chờ người dùng chốt từ slot_id vừa tính; KHÔNG lưu lịch hay gửi thông báo.',
+    arguments=CalendarDraft, run=draft_calendar, uses_context=True, drafts=True,
+    title=_draft_title,
+)
+REMINDER_CHANNELS = AgentTool(
+    name='reminder_channels',
+    description=('Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ '
+                 'nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc '
+                 'qua đâu, đã kết nối chưa, vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.'),
+    arguments=NoArguments, run=reminder_channels, uses_context=True, main_path_only=True,
+    title=lambda arguments: 'Xem kết nối và kênh nhắc lịch',
+    found=lambda result: f"{len(result.get('upcoming_reminders', []))} lịch nhắc sắp tới",
+    render=render_channels,
+)
+DRAFT_GOOGLE_COPY = AgentTool(
+    name='draft_google_copy',
+    description=('Lập bản nháp đưa lịch nhắc đã lưu trên máy (chỉ nhắc qua Telegram) lên Google Calendar; query = tên '
+                 'lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. App hiện bảng và thẻ «Cho phép một lần», '
+                 'KHÔNG tự gửi; Google chưa kết nối thì thẻ mời đăng nhập.'),
+    arguments=GoogleCopy, run=draft_google_copy, drafts=True, main_path_only=True,
+    title=lambda arguments: 'Lập bản nháp đưa lịch lên Google' + (f": {arguments['query']}" if arguments.get('query') else ''),
+)
+DRAFT_CALENDAR_CHANGE = AgentTool(
+    name='draft_calendar_change',
+    description=('Lập bản nháp thêm (add), sửa (update) hoặc xóa (delete) lịch theo đúng ngày giờ sinh viên đã nói; '
+                 'app tìm lịch, kiểm tra trùng và hiện thẻ «Cho phép một lần», KHÔNG tự lưu. add: events (title, day, '
+                 'start, end hoặc duration_minutes, room, reminder_minutes, weekdays + repeat_until khi lặp). '
+                 'update/delete: query = tên lịch, hoặc target_index trong danh sách vừa đọc, from_day/to_day nếu '
+                 'có; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. '
+                 'Không tự chọn giờ: cần tìm giờ trống thì find_free_slots rồi draft_calendar. Thiếu ngày/giờ thì ask.'),
+    arguments=CalendarChange, run=draft_calendar_change, drafts=True, main_path_only=True, title=_change_title,
+)

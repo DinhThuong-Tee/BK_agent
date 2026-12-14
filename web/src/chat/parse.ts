@@ -1,0 +1,137 @@
+// The small markdown subset of assistant answers, parsed into data that Markdown.tsx renders as React elements.
+// Port of renderText/appendInline in the old app/web/chat.js: model output never becomes HTML. Supported:
+// paragraphs, headings, bullet/numbered lists (one nested level), code fences, rules, pipe tables, **bold**,
+// `code`, [label](https://…), [label](/app-page) and bare https://… addresses (shown short, the full address on
+// hover). Which addresses are clickable is decided in Markdown.tsx (link policy, review F026).
+
+export type Inline =
+  | { kind: "text"; text: string }
+  | { kind: "strong"; text: string }
+  | { kind: "code"; text: string }
+  | { kind: "link"; href: string; label: string };
+export type ListItem = { content: Inline[]; children?: { ordered: boolean; items: Inline[][] } };
+export type Block =
+  | { kind: "paragraph"; content: Inline[] }
+  | { kind: "heading"; level: 3 | 4 | 5; content: Inline[] }
+  | { kind: "code"; text: string }
+  | { kind: "rule" }
+  | { kind: "table"; header: Inline[][]; rows: Inline[][][] }
+  | { kind: "list"; ordered: boolean; start: number; items: ListItem[] };
+
+/** An http(s) address, or null: other schemes (javascript:, data:, …) never become links. */
+export function safeUrl(value: string | null | undefined): URL | null {
+  try {
+    const url = new URL(String(value));
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "hust.edu.vn/…/mau-don.doc" for a long address; the host alone for a home page. */
+export function shortUrl(href: string): string {
+  const url = safeUrl(href);
+  if (!url) return href;
+  const host = url.hostname.replace(/^www\./, "");
+  const parts = url.pathname.split("/").filter(Boolean);
+  let file = parts.length ? parts[parts.length - 1] : "";
+  try { file = decodeURIComponent(file); } catch { /* keep it encoded */ }
+  if (!file || (parts.length <= 1 && !url.search && !url.hash)) return host + url.pathname.replace(/\/$/, "");
+  return parts.length > 1 || url.search || url.hash ? `${host}/…/${file}` : `${host}/${file}`;
+}
+
+// A named link goes to an http(s) address or to a page of this app ("/connections"; never "//host" or "/\host",
+// which browsers read as another site).
+const INLINE = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/(?![/\\])[^\s)\\]*)\)|(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]])/g;
+
+/** A page of this app ("/connections", "/planner?tab=x"); API addresses (/v1/…) are not pages to open. */
+export function appPath(href: string): boolean {
+  return /^\/(?![/\\])[^\s\\]*$/.test(href) && !/^\/v1(?:[/?#]|$)/i.test(href);
+}
+
+function link(href: string, label: string): Inline {
+  if (href.startsWith("/")) return appPath(href) ? { kind: "link", href, label } : { kind: "text", text: label };
+  const url = safeUrl(href);
+  return url ? { kind: "link", href: url.href, label } : { kind: "text", text: label };
+}
+
+export function parseInline(text: string): Inline[] {
+  const out: Inline[] = [];
+  let start = 0;
+  for (const match of text.matchAll(INLINE)) {
+    const index = match.index ?? 0;
+    if (index > start) out.push({ kind: "text", text: text.slice(start, index) });
+    if (match[1] !== undefined) out.push({ kind: "strong", text: match[1] });
+    else if (match[2] !== undefined) out.push({ kind: "code", text: match[2] });
+    else if (match[5] !== undefined) out.push(link(match[5], shortUrl(match[5])));
+    else out.push(link(match[4], match[3]));
+    start = index + match[0].length;
+  }
+  if (start < text.length) out.push({ kind: "text", text: text.slice(start) });
+  return out;
+}
+
+const cells = (line: string) =>
+  line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, "|"));
+const LIST_ITEM = /^(\s*)([-*•]|\d+[.)])\s+(.*)$/;
+const FENCE = /^\s*```/;
+
+export function parseMarkdown(text: string): Block[] {
+  const lines = text.split("\n");
+  const blocks: Block[] = [];
+  let prose: string[] = [];
+  const flush = () => {
+    while (prose.length && !prose[prose.length - 1].trim()) prose.pop();
+    if (prose.length) blocks.push({ kind: "paragraph", content: parseInline(prose.join("\n")) });
+    prose = [];
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (FENCE.test(line)) {
+      flush();
+      const body: string[] = [];
+      for (i++; i < lines.length && !FENCE.test(lines[i]); i++) body.push(lines[i]);
+      blocks.push({ kind: "code", text: body.join("\n") });
+    } else if (line.trim().startsWith("|") && i + 1 < lines.length && cells(lines[i + 1]).every(cell => /^:?-{3,}:?$/.test(cell))) {
+      flush();
+      const header = cells(line).map(parseInline);
+      const rows: Inline[][][] = [];
+      for (i += 2; i < lines.length && lines[i].trim().startsWith("|"); i++) rows.push(cells(lines[i]).map(parseInline));
+      i--;
+      blocks.push({ kind: "table", header, rows });
+    } else if (/^#{1,4}\s+\S/.test(line)) {
+      flush();
+      const level = Math.min(line.match(/^#+/)![0].length + 2, 5) as 3 | 4 | 5;
+      blocks.push({ kind: "heading", level, content: parseInline(line.replace(/^#+\s+/, "").replace(/\s+#+\s*$/, "")) });
+    } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) {
+      flush();
+      blocks.push({ kind: "rule" });
+    } else if (LIST_ITEM.test(line)) {
+      flush();
+      const ordered = /^\s*\d/.test(line);
+      const list: Extract<Block, { kind: "list" }> = { kind: "list", ordered, start: ordered ? parseInt(line.trim(), 10) : 1, items: [] };
+      let item: ListItem | null = null;
+      for (; i < lines.length; i++) {
+        const match = lines[i].match(LIST_ITEM);
+        if (match && match[1].length >= 2 && item) {
+          item.children ??= { ordered: /\d/.test(match[2]), items: [] };
+          item.children.items.push(parseInline(match[3]));
+        } else if (match && /\d/.test(match[2]) === ordered) {
+          item = { content: parseInline(match[3]) };
+          list.items.push(item);
+        } else if (!match && lines[i].trim() && /^\s{2,}/.test(lines[i]) && item) {
+          const target = item.children?.items.at(-1) ?? item.content;   // a wrapped line continues the last item
+          target.push({ kind: "text", text: " " + lines[i].trim() });
+        } else if (!lines[i].trim() && i + 1 < lines.length && LIST_ITEM.test(lines[i + 1])) {
+          continue;
+        } else break;
+      }
+      i--;
+      blocks.push(list);
+    } else if (!line.trim()) {
+      flush();
+    } else prose.push(line);
+  }
+  flush();
+  return blocks;
+}

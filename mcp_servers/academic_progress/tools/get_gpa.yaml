@@ -1,0 +1,5 @@
+description: Lấy bảng điểm tổng hợp từng học kỳ của chính sinh viên trên cổng QLĐT (GPA, CPA, tín chỉ, mức cảnh báo). Chỉ đọc; chưa đăng nhập thì app chờ sinh viên đăng nhập trong cửa sổ Chrome của app. Đọc cổng không được thì text
+  nói lý do rồi đưa phần tính từ điểm đã lưu trong hồ sơ. Không có arguments.
+method: POST
+endpoint: /v1/tools/academic-progress/get_gpa
+params: []

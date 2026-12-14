@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "evaluation": "retrieval_only",
+  "backend": "local_bm25",
+  "graph_enabled": false,
+  "top_k": 6,
+  "cases_sha256": "9252de871999b926c42195c6b93ae6b8afe4ebc450a3c508ba90bba8390f8bc2",
+  "retrieval_code_sha256": "6e2e3d0d3e16665df952b6152f8dfb9f49d55b1b872f8dbce88ee6773d06e8d7",
+  "case_count": 3,
+  "mean_source_recall_at_k": 1.0,
+  "mean_section_recall_at_k": 1.0,
+  "citation_provenance_rate": 1.0,
+  "total_tool_calls": 3,
+  "total_model_calls": 0,
+  "total_model_tokens": 0,
+  "total_model_cost_usd": 0,
+  "answer_accuracy": null,
+  "cases": [
+    {
+      "id": "sample-phuc-tra",
+      "category": "procedure",
+      "selected_mode": "linear",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_01_quy_che_02.md",
+        "kb_04_phuc_khao_01.md",
+        "kb_04_phuc_khao_02.md",
+        "kb_06_datn_tot_nghiep_02.md",
+        "kb_13_ren_luyen_02.md"
+      ],
+      "latency_ms": 4.98,
+      "tool_calls": 1,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "model_cost_usd": 0,
+      "answer_accuracy": null
+    },
+    {
+      "id": "sample-hoc-phi",
+      "category": "contact",
+      "selected_mode": "linear",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_11_hoc_phi_01.md",
+        "kb_11_hoc_phi_02.md"
+      ],
+      "latency_ms": 5.57,
+      "tool_calls": 1,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "model_cost_usd": 0,
+      "answer_accuracy": null
+    },
+    {
+      "id": "sample-bao-luu",
+      "category": "procedure",
+      "selected_mode": "hybrid",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_05_bao_luu_thoi_hoc_02.md",
+        "kb_05_bao_luu_thoi_hoc_03.md",
+        "kb_06_datn_tot_nghiep_04.md",
+        "kb_06_datn_tot_nghiep_08.md",
+        "kb_16_ho_so_giay_to_02.md"
+      ],
+      "latency_ms": 4.86,
+      "tool_calls": 1,
+      "model_calls": 0,
+      "model_tokens": 0,
+      "model_cost_usd": 0,
+      "answer_accuracy": null
+    }
+  ]
+}

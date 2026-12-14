@@ -1,0 +1,30 @@
+{
+  "url": "https://fed.hust.edu.vn/vi/dao-tao/dai-hoc/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "text/html+application/pdf",
+  "page": {
+    "url": "https://fed.hust.edu.vn/vi/dao-tao/dai-hoc/",
+    "sha256": "6af750b06ccc886dfc033953c2fa4d9ab56355637d7149263fb9d3c8368b1eb9"
+  },
+  "files": {
+    "ed2_khung_k70.pdf": {
+      "programme": "ED2",
+      "url": "https://drive.google.com/file/d/19FG0zde9pKMYPOV4P_2YOgjxlhIaF9F8/view",
+      "sha256": "40a956d718a2c113941fdd07acc70944969266e70256bcfcc9976abe501a2d0f",
+      "pages": 8
+    },
+    "ed3_khung_k70.pdf": {
+      "programme": "ED3",
+      "url": "https://fed.hust.edu.vn/uploads/feed/dao-tao/20251116_khung-ctdt-k70_qlgd.pdf",
+      "sha256": "5d9b76993d14c7bccf91053c9e85d3eed23fa40d6b8c728e62c92892d63a73df",
+      "pages": 6
+    },
+    "ed5_k71.pdf": {
+      "programme": "ED5",
+      "url": "https://drive.google.com/file/d/1u8imc8r0_XkqPDiuxdVS_MQpUGtm0sBg/view",
+      "sha256": "48ba98fd0f485578bb2fbecbcad461aebf645e8fc5645d947c16ca7324463852",
+      "pages": 3
+    }
+  }
+}

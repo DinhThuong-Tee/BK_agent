@@ -1,0 +1,11 @@
+"""Declaration of the built-in skill `document-reader` (see app/core/skills/api.py)."""
+from app.core.skills.api import Skill
+from skills.document_reader.scripts.api_tools import OCR_IMAGE
+
+SKILL = Skill(
+    id='document-reader',
+    handler='attachment-pipeline',
+    version='1.0.0',
+    requires=('study-projects',),
+    api_tools=(OCR_IMAGE,),  # mcp_servers/document_reader/
+)

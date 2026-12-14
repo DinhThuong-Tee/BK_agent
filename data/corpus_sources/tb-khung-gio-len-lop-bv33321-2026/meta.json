@@ -1,0 +1,18 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/thong-bao-ve-viec-dieu-chinh-khung-gio-len-lop-33321-post-xvGkemRvn3iWbRL0nmAx",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "16dff032b51e45689e7f62baed0f623fe5e5e23d4231ab315760d8b2825a6960",
+  "bytes": 70561,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=33321",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 33321 trên e.hust.edu.vn («THÔNG BÁO VỀ VIỆC ĐIỀU CHỈNH KHUNG GIỜ LÊN LỚP»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.99"
+  }
+}

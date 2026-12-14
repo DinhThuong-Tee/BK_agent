@@ -1,0 +1,70 @@
+from uuid import UUID
+
+from fastapi import APIRouter, HTTPException, Query, Request
+
+from app import chat_store
+from app.db.repositories import project_store
+from app.core.http_guard import require_loopback_origin
+from app.core.session_guard import session_guard
+from skills.document_reader.scripts.attachments import read_attachment
+
+router = APIRouter(prefix="/v1/chat", tags=["chat-tasks"])
+
+PAGE_SIZE = 50
+MAX_PAGE_SIZE = 200
+NOT_HERE = "Không tìm thấy cuộc trò chuyện trong không gian này."
+
+
+@router.get("/sessions")
+def conversation_list(request: Request, project_id: UUID | None = None,
+                      limit: int = Query(PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE), offset: int = Query(0, ge=0)):
+    """One page of conversations, most recently active first; ``next_offset`` asks for the next page (F126)."""
+    require_loopback_origin(request)
+    if project_id:
+        project_store.require_project(str(project_id))
+    # One row more than asked tells whether another page exists.
+    rows = chat_store.conversations(limit=limit + 1, offset=offset,
+                                    project_id=str(project_id) if project_id else None, standalone=not project_id)
+    has_more = len(rows) > limit
+    return {"sessions": rows[:limit], "has_more": has_more, "next_offset": offset + limit if has_more else None}
+
+
+@router.get("/sessions/{session_id}/messages")
+def conversation_messages(session_id: UUID, request: Request, project_id: UUID | None = None):
+    require_loopback_origin(request)
+    if project_store.project_for_session(str(session_id)) != (str(project_id) if project_id else None):
+        raise HTTPException(404, NOT_HERE)
+    # ``pending`` names the one draft that can still be confirmed, so the web client replays older Xác nhận/Hủy
+    # cards as static history instead of offering buttons for drafts that are already done or replaced.
+    pending = chat_store.get_state(str(session_id)).get("pending") or {}
+    current = {"draft_id": pending["id"], "expires_at": pending.get("expires_at")} if pending.get("id") else None
+    return {"session_id": str(session_id), "messages": chat_store.transcript(str(session_id)), "pending": current}
+
+
+@router.delete("/sessions/{session_id}")
+def delete_conversation(session_id: UUID, request: Request, project_id: UUID | None = None):
+    """Delete one conversation: messages, task state, receipts and attachment text (F126).
+
+    A project chat loses only its link to the project; the project and its documents stay. A conversation that is
+    answering a request right now is refused (409), so the answer cannot write it back after the delete.
+    """
+    require_loopback_origin(request)
+    session = str(session_id)
+    project = str(project_id) if project_id else None
+    if project_store.project_for_session(session) != project:
+        raise HTTPException(404, NOT_HERE)
+    with session_guard(session) as acquired:
+        if not acquired:
+            raise HTTPException(409, "Cuộc trò chuyện đang xử lý một yêu cầu. Hãy xóa sau khi có câu trả lời.")
+        removed = chat_store.delete_conversation(session)
+        if project:
+            project_store.forget_session(session)
+    if not removed and not project:
+        raise HTTPException(404, NOT_HERE)
+    return {"deleted": True, "session_id": session}
+
+
+@router.post("/attachments")
+async def upload_image(request: Request, session_id: UUID, project_id: UUID | None = None):
+    require_loopback_origin(request)
+    return await read_attachment(request, session_id, project_id)

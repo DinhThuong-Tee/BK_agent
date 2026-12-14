@@ -1,0 +1,6 @@
+title: Đơn và email sinh viên
+description: Mẫu đơn, thủ tục gửi phòng ban (người nhận, nơi nộp, link biểu mẫu chính thức). Chỉ đọc; soạn và gửi thư chỉ
+  qua thẻ «Xác nhận gửi» trong chat, không qua MCP.
+external: true
+skill: student-requests
+builtin: true

@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20to%20chuc%20thi%20Truc%20tuyen.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-to-chuc-thi-theo-phuong-thuc-truc-tuyen-38102-post-8AGn3q9AN2HA5Nvb0VvV",
+  "retrieved_on": "2026-11-14",
+  "sha256": "299da4918d9f8c5dd9023ebd3502a91e78407b1159936c1e44cda94e6e8fe91d",
+  "bytes": 1715674,
+  "content_type": "application/pdf",
+  "pages": 8,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD%20ban%20hanh%20QD%20to%20chuc%20thi%20Truc%20tuyen.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=38102",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định tổ chức thi theo phương thức trực tuyến» trên e.hust.edu.vn"
+  }
+}

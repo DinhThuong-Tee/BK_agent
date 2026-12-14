@@ -1,0 +1,19 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/ThongBao_TaiNang_K71_15082026.pdf",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/139/thong-bao-ve-xet-tuyen-chuong-trinh-dao-tao-tai-nang",
+  "retrieved_on": "2026-11-14",
+  "sha256": "1a75227c58257747bbbcdd42bde7c344b548528e5fefbe5ac9b74fbe01dc278e",
+  "bytes": 207995,
+  "content_type": "application/pdf",
+  "pages": 4,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [],
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_Kehoach/2026-2027/ThongBao_TaiNang_K71_15082026.pdf",
+    "linked_from_before": "https://ctsv.hust.edu.vn/so-tay-sv/139/thong-bao-ve-xet-tuyen-chuong-trinh-dao-tao-tai-nang",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; chưa thấy trang e.hust.edu.vn dẫn tới file, giữ trang dẫn cũ"
+  }
+}

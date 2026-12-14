@@ -1,0 +1,19 @@
+{
+  "url": "https://drive.google.com/file/d/1WerKESynsFT2xEDXaMv4XvXI1EdylzAi/view",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/96/huong-dan-to-chuc-danh-gia-ket-qua-ren-luyen",
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "retrieved_on": "2026-11-14",
+  "sha256": "2fe2f784ac153b7fa5f4c2a53d7902e4b79aa49bca4bacdead8d9377530355fb",
+  "bytes": 865362,
+  "pages": 10,
+  "pdf_kind": "text",
+  "decision_number_note": "Trang đầu PDF công bố để trống số QĐ; source_id không dùng số suy ra từ văn bản khác.",
+  "signature_m_page_1": [
+    "D:20260908013908Z",
+    "D:20260908085231+07'00'",
+    "D:20260908093250+07'00'",
+    "D:20260908093251+07'00'",
+    "D:20260908093254+07'00'",
+    "D:20260908093256+07'00'"
+  ]
+}

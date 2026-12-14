@@ -1,0 +1,19 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/146/thong-bao-kham-suc-khoe-dau-khoa",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "5a29c6c95246b43243751669ec9fe5e81f293e1affab4c38a23f0ec50356d056",
+  "bytes": 3755,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 146,
+  "title": "Thông báo khám sức khỏe đầu khóa",
+  "time_create": "2026-11-22 20:26:08",
+  "links": [
+    {
+      "text": "https://ctsv.hust.edu.vn/kham-suc-khoe",
+      "href": "https://ctsv.hust.edu.vn/kham-suc-khoe"
+    }
+  ],
+  "embedded_images": 0
+}

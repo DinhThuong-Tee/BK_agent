@@ -1,0 +1,15 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/03_%20Quy%20%C4%91%E1%BB%8Bnh%20%C4%91%C3%A0o%20t%E1%BA%A1o%20KS%20180%20TC_signed.pdf",
+  "retrieved_on": "2026-11-14",
+  "sha256": "68d9853a6576d0ddc255783e1811a702c988e1e41e3f83501e27b0afb166dfb4",
+  "bytes": 986689,
+  "content_type": "application/pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-ve-dao-tao-ky-su-chuyen-sau-180-tc-43448-post-6qGz3BwWmGuMxOr68EvJ",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/03_%20Quy%20%C4%91%E1%BB%8Bnh%20%C4%91%C3%A0o%20t%E1%BA%A1o%20KS%20180%20TC_signed.pdf",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định về đào tạo Kỹ sư chuyên sâu 180 TC » trên e.hust.edu.vn"
+  }
+}

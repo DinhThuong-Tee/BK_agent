@@ -1,0 +1,48 @@
+"""Requests the local app accepts: only from its own page, opened as 127.0.0.1 or localhost on this port.
+
+There is no login (single local user), so these checks are what keeps another website open in the same browser
+from driving the API: no CORS headers are sent, the Origin must be the app's own, and Fetch Metadata must not
+say cross-site. Used by every state-changing route.
+"""
+from __future__ import annotations
+
+from fastapi import HTTPException, Request
+
+REFUSED = "Chỉ thao tác từ ứng dụng BK-Copilot trên máy này."
+# Host names the server answers to (TrustedHostMiddleware in app/main.py). The Origin checks below only guard
+# writes; without a Host check a DNS-rebinding page (evil.example re-resolved to 127.0.0.1) could read every GET
+# (chat history, Telegram ID, mailbox address). "testserver" is Starlette TestClient's default host: a web page
+# cannot make the browser send it unless the machine's own DNS resolves that name.
+TRUSTED_HOSTS = ("127.0.0.1", "localhost", "testserver")
+
+
+def require_loopback_origin(request: Request) -> None:
+    """The app's own page (127.0.0.1 or localhost on the request's port); no other site."""
+    port = request.url.port or 8000
+    origin = request.headers.get("origin")
+    if origin and origin not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"):
+        raise HTTPException(403, REFUSED)
+    if request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none"):
+        raise HTTPException(403, REFUSED)
+
+
+def require_local_json(request: Request) -> None:
+    """``require_loopback_origin`` plus a JSON body (a plain HTML form cannot send one cross-site)."""
+    require_loopback_origin(request)
+    if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
+        raise HTTPException(415, "Cần yêu cầu JSON từ ứng dụng.")
+
+
+def require_page_click(request: Request) -> None:
+    """``require_local_json`` and an Origin that is there: the app's page clicked it. A program on this machine (an
+    MCP client, a script) sends no Origin; used where the student's own click is the point (MCP approvals)."""
+    require_local_json(request)
+    if not request.headers.get("origin"):
+        raise HTTPException(403, "Chỉ duyệt được bằng nút trên trang BK-Agent.")
+
+
+def require_oauth_host(request: Request) -> None:
+    """OAuth returns to the fixed redirect URI on 127.0.0.1; a flow started on localhost would lose its state cookie."""
+    if request.url.hostname != "127.0.0.1":
+        raise HTTPException(409, f"Hãy mở ứng dụng tại http://127.0.0.1:{request.url.port or 8000} rồi kết nối lại; "
+                                 "Google/Microsoft chỉ trả về địa chỉ này.")

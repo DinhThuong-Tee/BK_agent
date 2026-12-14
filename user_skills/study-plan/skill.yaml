@@ -1,0 +1,19 @@
+id: study-plan
+version: 1.0.0
+name: Lập kế hoạch học tập
+description: Lập kế hoạch học theo mục tiêu, thời hạn và thời gian rảnh.
+capabilities: [advisory]
+tools: []
+data_scopes: []
+requires_confirmation: false
+publisher: local
+activation:
+  - Lập kế hoạch học tập hoặc ôn thi theo mục tiêu và thời hạn.
+  - Chia nội dung học thành các phiên học theo thời gian rảnh.
+references:
+  - path: requirements/plan-rules.md
+    when: [kế hoạch, lịch học, ôn thi]
+  - path: context/hust-study.md
+    when: [bách khoa, HUST, học phần]
+  - path: examples/two-week-plan.md
+    when: [2 tuần, hai tuần, ôn thi]

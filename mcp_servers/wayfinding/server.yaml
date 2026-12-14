@@ -1,0 +1,7 @@
+title: Chỉ đường
+description: Chỉ đường đi bộ tới một tòa hay phòng trong phường Bách Khoa (khuôn viên Bách khoa và các phố quanh trường),
+  kèm tầng của phòng. Điểm đi là cổng, tòa, mốc, số nhà hoặc điểm bấm trên bản đồ. Dữ liệu bản đồ OpenStreetMap có sẵn trên
+  máy; chỉ đọc. Chạy khi bạn nhờ chỉ đường («chỉ đường đến D9 từ cổng Parabol»).
+external: false
+skill: wayfinding
+builtin: true

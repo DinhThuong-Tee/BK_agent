@@ -1,0 +1,3245 @@
+{
+  "schema_version": 1,
+  "evaluation": "retrieval_and_model",
+  "backend": "local_bm25",
+  "graph_enabled": false,
+  "top_k": 6,
+  "cases_sha256": "95f73e50568d04213266c3839f08b5973741f87922ba5b70b6d5fe2621518bd0",
+  "retrieval_code_hash_version": "regulations-tools-v2",
+  "retrieval_code_files": [
+    "app/skillset/student_qa/regulations/__init__.py",
+    "app/skillset/student_qa/regulations/retrieval.py",
+    "app/skillset/student_qa/regulations/routing.py",
+    "app/skillset/student_qa/regulations/search.py",
+    "app/skillset/student_qa/regulations/hybrid_retrieval.py",
+    "app/skillset/student_qa/regulations/embedding_model.py",
+    "app/skillset/student_qa/regulations/embedding_index.py"
+  ],
+  "retrieval_code_sha256": "dc50c4f3813fdcf3dc46061ffd37ca7fb9d4f14903032d3fc316a7c2e787118b",
+  "answer_code_sha256": "e933c904d98728e7eed33b88a5ea8aa7426e5b12e4d0cbaeb02642f64952b66a",
+  "eval_code_sha256": "36567d23e7b02ad697be8828b5441f044483cd866ba69a2de2624a2ef6d6990b",
+  "case_count": 27,
+  "mean_source_recall_at_k": 0.5679,
+  "mean_section_recall_at_k": 0.5432,
+  "source_hit_at_k": 0.6296,
+  "section_hit_at_k": 0.5926,
+  "hit_definition": "1 if at least one acceptable source/expected section appears in top k; mean excludes empty labels",
+  "recall_definition": "fraction of listed acceptable sources/expected sections appearing in top k; mean excludes empty labels",
+  "by_category": {
+    "chuong_trinh": {
+      "count": 1,
+      "source_hit_at_k": 0.0,
+      "section_hit_at_k": 0.0,
+      "rule_pass_rate": 0.0
+    },
+    "diem": {
+      "count": 2,
+      "source_hit_at_k": 1.0,
+      "section_hit_at_k": 1.0,
+      "rule_pass_rate": 1.0
+    },
+    "hoc_vu": {
+      "count": 6,
+      "source_hit_at_k": 0.8333,
+      "section_hit_at_k": 0.6667,
+      "rule_pass_rate": 0.5
+    },
+    "ngoai_ngu": {
+      "count": 8,
+      "source_hit_at_k": 0.625,
+      "section_hit_at_k": 0.625,
+      "rule_pass_rate": 0.75
+    },
+    "ngoai_ngu_clarify": {
+      "count": 4,
+      "source_hit_at_k": 0.0,
+      "section_hit_at_k": 0.0,
+      "rule_pass_rate": 0.75
+    },
+    "ngoai_ngu_control": {
+      "count": 4,
+      "source_hit_at_k": 0.75,
+      "section_hit_at_k": 0.75,
+      "rule_pass_rate": 1.0
+    },
+    "tot_nghiep": {
+      "count": 2,
+      "source_hit_at_k": 1.0,
+      "section_hit_at_k": 1.0,
+      "rule_pass_rate": 1.0
+    }
+  },
+  "citation_provenance_rate": 1.0,
+  "total_tool_calls": 27,
+  "total_model_calls": 27,
+  "total_model_elapsed_ms": 82703.3,
+  "model_success_count": 27,
+  "model_usage_count": 27,
+  "total_model_input_tokens": 164343,
+  "total_model_output_tokens": 7761,
+  "total_model_tokens": 172104,
+  "total_model_cost_usd": null,
+  "answer_accuracy": null,
+  "clarification_cases": 9,
+  "clarification_correct": 8,
+  "clarification_rate": 0.8889,
+  "clarification_positive_rate": 0.8,
+  "unnecessary_clarification_rate": 0.0,
+  "unanswerable_refusal_rate": null,
+  "empty_model_response_count": 0,
+  "fallback_count": 0,
+  "outside_evidence_definition": "rough lexical flags: answer sentence contains number, legal reference or adjacent content words absent from retrieved context; not a factual verdict",
+  "review_case_ids": [
+    "hv001",
+    "hv002",
+    "hv004",
+    "ct002",
+    "ng004",
+    "ng007",
+    "ng_clarify_02"
+  ],
+  "typical_errors": [
+    {
+      "id": "hv001",
+      "category": "hoc_vu",
+      "answer": "Sinh viên đại học không thuộc diện bị cảnh báo học tập được đăng ký **tối đa 24 TC** và **tối thiểu 12 TC** trong học kỳ chính; học kỳ hè tối đa **8 TC** (Điều 10 khoản 2 QĐ 5445/QĐ-ĐHBK). Ngưỡng tối thiểu 12 TC không áp dụng với sinh viên trình độ năm cuối.\n\nCác trường hợp khác:\n- Sinh viên đang bị cảnh báo học tập bị giới hạn khối lượng đăng ký theo khoản 2 Điều 19 Quy chế; tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) nêu mức 3 là tối đa 14 TC.\n- Sinh viên K65–K67 không đạt chuẩn ngoại ngữ theo tín chỉ tích lũy chỉ được đăng ký tối đa 14 TC và tối thiểu 8 TC mỗi học kỳ chính (Điều 5 QĐ 119/2021, khóa cũ).",
+      "missing_points": [],
+      "missing_numbers": [
+        "18"
+      ]
+    },
+    {
+      "id": "hv002",
+      "category": "hoc_vu",
+      "answer": "Rút học phần trong **7 tuần đầu của học kỳ** thì chỉ phải đóng **50% học phí** học phần đó (tức được giảm nửa); rút sau 7 tuần thì không được hoàn/giảm học phí.\n\nCăn cứ Điều 9 khoản 3 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK), áp dụng cho chương trình cử nhân, kỹ sư:\n- Có đơn đề nghị rút học phần trong 7 tuần đầu học kỳ, nếu được giải quyết theo nguyện vọng: đóng 50% học phí học phần.\n- Ngoại lệ: rút trong **tuần đầu tiên của học kỳ thứ 2** mà được giải quyết: không phải đóng học phí học phần đó.\n- Quy định này **không áp dụng cho học phần học ở học kỳ hè**.\n\nLưu ý: việc rút chỉ được giải quyết theo nguyện vọng và phải làm theo mẫu, kênh email do Ban Đào tạo quy định; điều kiện và hạn rút cụ thể xem thông báo của học kỳ đang diễn ra.",
+      "missing_points": [],
+      "missing_numbers": [
+        "10"
+      ]
+    },
+    {
+      "id": "hv004",
+      "category": "hoc_vu",
+      "answer": "Ngữ cảnh hiện có **chưa nêu quy định cụ thể về cách tính CPA khi sinh viên học lại một học phần**. Điều 2 QĐ 1933/2021 chỉ nói về học phần được công nhận tín chỉ/chuyển đổi tương đương (tính vào CPA, trừ trường hợp điểm R thì không tính CPA), không đề cập trường hợp học lại.\n\nBạn nên xem quy chế đào tạo hiện hành (QĐ 5445/QĐ-ĐHBK) hoặc liên hệ Ban Đào tạo để được hướng dẫn chính xác.",
+      "missing_points": [
+        "CPA là trung bình điểm tích lũy toàn khóa và lấy điểm cao nhất khi học lại",
+        "GPA là trung bình điểm học kỳ hệ 4.0"
+      ],
+      "missing_numbers": [
+        "4.0"
+      ]
+    },
+    {
+      "id": "ct002",
+      "category": "chuong_trinh",
+      "answer": "Không, tiếp nhận tạm thời và công nhận chính thức là hai trạng thái khác nhau. Hướng dẫn công nhận học phần vào CTĐT Kỹ sư chuyên sâu (Mục I) nêu rõ phạm vi áp dụng gồm cả học viên **đã được cấp mã số học viên tạm thời** và học viên **đã được công nhận chính thức** — tức là hai nhóm riêng, không đồng nhất.\n\nLưu ý: văn bản này chưa ghi hiệu lực trên văn bản (metadata PDF 23/01/2025) và chưa xác nhận hiệu lực; nếu cần xác nhận điều kiện chuyển từ tạm thời sang chính thức, bạn nên liên hệ đơn vị phụ trách chương trình Kỹ sư chuyên sâu.",
+      "missing_points": [
+        "chế độ học viên KSCS chỉ chính thức khi đã tốt nghiệp cử nhân tương ứng"
+      ],
+      "missing_numbers": []
+    },
+    {
+      "id": "ng004",
+      "category": "ngoai_ngu",
+      "answer": "Em chưa cho biết em thuộc **khóa nào** và **chương trình đào tạo nào** (chuẩn, Elitech, IPE, Tiếng Trung KH&CN…), nên mình chưa xác định được mức chuẩn ngoại ngữ đầu ra cụ thể.\n\nLý do: quy định nêu rõ yêu cầu chuẩn ngoại ngữ đầu ra được quy định riêng cho **từng chương trình đào tạo tại các phụ lục** kèm theo quy định, và mỗi khóa áp dụng một văn bản khác nhau:\n- K68–K69: Quy định ngoại ngữ từ K68 (2024), Điều 4.\n- K70: QĐ 10728/QĐ-ĐHBK (2025), Điều 5.\n- K71 trở đi: Quy định ngoại ngữ K71 (2026), Điều 5.\n\nEm cho mình biết **khóa** và **chương trình đào tạo** để mình tra đúng phụ lục nhé.",
+      "missing_points": [
+        "Không trả lời một con số cố định"
+      ],
+      "missing_numbers": []
+    },
+    {
+      "id": "ng007",
+      "category": "ngoai_ngu",
+      "answer": "Quy định ngoại ngữ năm 2026 áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học hình thức chính quy thuộc **khóa 71 trở đi** (các khóa tuyển sinh tiếp theo).\n\nLưu ý:\n- Bảng quy đổi tương đương chứng chỉ ngoại ngữ áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ cấp từ ngày quy định có hiệu lực (khoản 1 Điều 7).\n- Sinh viên **khóa 70 trở về trước** tiếp tục áp dụng quy định của khóa tương ứng; riêng quy đổi chứng chỉ thì nếu mức theo quy định mới cao hơn thì được áp mức cao hơn (khoản 1, 2 Điều 7).",
+      "missing_points": [
+        "bản 2025 áp dụng từ K70",
+        "bản 2024 áp dụng từ K68 trở về sau"
+      ],
+      "missing_numbers": [
+        "2024",
+        "2025"
+      ]
+    },
+    {
+      "id": "ng_clarify_02",
+      "category": "ngoai_ngu_clarify",
+      "answer": "Để đủ điều kiện xét nhận đồ án/khóa luận tốt nghiệp, sinh viên chương trình Elitech và chương trình hợp tác quốc tế (tiếng Anh) cần **IELTS 5.5 hoặc chứng chỉ tiếng Anh tương đương 4 kỹ năng**.\n\nLưu ý:\n- Mức trên áp dụng cho khóa K68–K69; K70, K71 có quy định riêng.\n- Bảng của chương trình hợp tác quốc tế không áp dụng cho chương trình hợp tác với Đại học TROY (Hoa Kỳ).\n- Với chương trình chuẩn hoặc chương trình khác, ngữ cảnh hiện chưa có mức cụ thể; bạn nên kiểm tra trong khung kế hoạch năm học và quy định ngoại ngữ của đúng chương trình, khóa mình đang học, hoặc hỏi đơn vị phụ trách đào tạo của Trường/Khoa.",
+      "missing_points": [],
+      "missing_numbers": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "hv001",
+      "category": "hoc_vu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.3333,
+      "section_recall_at_k": 0.5,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_01_quy_che__qd5445-2025_06.md",
+        "kb_02_dang_ky_hoc__qd5445-2025_01.md",
+        "kb_02_dang_ky_hoc__qd5445-2025_02.md",
+        "kb_06_datn_tot_nghiep__thamkhao_05.md",
+        "kb_09_ngoai_ngu__qd119-2021_07.md",
+        "kb_23_thu_vien__hd-thu-vien-muon-ve-nha-2026_01.md"
+      ],
+      "latency_ms": 2851.59,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 7382,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Sinh viên đại học không thuộc diện bị cảnh báo học tập được đăng ký **tối đa 24 TC** và **tối thiểu 12 TC** trong học kỳ chính; học kỳ hè tối đa **8 TC** (Điều 10 khoản 2 QĐ 5445/QĐ-ĐHBK). Ngưỡng tối thiểu 12 TC không áp dụng với sinh viên trình độ năm cuối.\n\nCác trường hợp khác:\n- Sinh viên đang bị cảnh báo học tập bị giới hạn khối lượng đăng ký theo khoản 2 Điều 19 Quy chế; tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) nêu mức 3 là tối đa 14 TC.\n- Sinh viên K65–K67 không đạt chuẩn ngoại ngữ theo tín chỉ tích lũy chỉ được đăng ký tối đa 14 TC và tối thiểu 8 TC mỗi học kỳ chính (Điều 5 QĐ 119/2021, khóa cũ).",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 7093,
+      "model_output_tokens": 289,
+      "model_elapsed_ms": 3945.01,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 626,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Sinh viên đại học không thuộc diện bị cảnh báo học tập được đăng ký **tối đa 24 TC** và **tối thiểu 12 TC** trong học kỳ chính; học kỳ hè tối đa **8 TC** (Điều 10 khoản 2 QĐ 5445/QĐ-ĐHBK).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "viên đại",
+            "học không",
+            "chính học"
+          ]
+        },
+        {
+          "sentence": "Ngưỡng tối thiểu 12 TC không áp dụng với sinh viên trình độ năm cuối.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Ngưỡng tối"
+          ]
+        },
+        {
+          "sentence": "Các trường hợp khác:",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "hợp khác"
+          ]
+        },
+        {
+          "sentence": "- Sinh viên đang bị cảnh báo học tập bị giới hạn khối lượng đăng ký theo khoản 2 Điều 19 Quy chế; tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) nêu mức 3 là tối đa 14 TC.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "chiếu văn",
+            "gốc nêu"
+          ]
+        },
+        {
+          "sentence": "- Sinh viên K65–K67 không đạt chuẩn ngoại ngữ theo tín chỉ tích lũy chỉ được đăng ký tối đa 14 TC và tối thiểu 8 TC mỗi học kỳ chính (Điều 5 QĐ 119/2021, khóa cũ).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "viên K65",
+            "K65 K67",
+            "K67 không"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Điều 10: học kỳ chính tối đa 24 TC, tối thiểu 12 TC khi không bị cảnh báo",
+        "không áp dụng ngưỡng tối thiểu cho năm cuối",
+        "học kỳ hè tối đa 8 TC. Điều 19: khi bị hạn chế, CTĐT chuẩn 8–14 TC, ELITECH/hợp tác quốc tế 8–18 TC."
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "10",
+        "12",
+        "14",
+        "18",
+        "19",
+        "24",
+        "8"
+      ],
+      "missing_numbers": [
+        "18"
+      ],
+      "needs_human_review": true
+    },
+    {
+      "id": "hv002",
+      "category": "hoc_vu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_01_quy_che__thamkhao_02.md",
+        "kb_02_dang_ky_hoc__qd5445-2025_02.md",
+        "kb_02_dang_ky_hoc__thamkhao_02.md",
+        "kb_02_dang_ky_hoc__thamkhao_03.md",
+        "kb_11_hoc_phi__qd5445-2025_01.md",
+        "kb_11_hoc_phi__thamkhao_01.md"
+      ],
+      "latency_ms": 123.99,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5343,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Rút học phần trong **7 tuần đầu của học kỳ** thì chỉ phải đóng **50% học phí** học phần đó (tức được giảm nửa); rút sau 7 tuần thì không được hoàn/giảm học phí.\n\nCăn cứ Điều 9 khoản 3 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK), áp dụng cho chương trình cử nhân, kỹ sư:\n- Có đơn đề nghị rút học phần trong 7 tuần đầu học kỳ, nếu được giải quyết theo nguyện vọng: đóng 50% học phí học phần.\n- Ngoại lệ: rút trong **tuần đầu tiên của học kỳ thứ 2** mà được giải quyết: không phải đóng học phí học phần đó.\n- Quy định này **không áp dụng cho học phần học ở học kỳ hè**.\n\nLưu ý: việc rút chỉ được giải quyết theo nguyện vọng và phải làm theo mẫu, kênh email do Ban Đào tạo quy định; điều kiện và hạn rút cụ thể xem thông báo của học kỳ đang diễn ra.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5029,
+      "model_output_tokens": 314,
+      "model_elapsed_ms": 3021.49,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 740,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Rút học phần trong **7 tuần đầu của học kỳ** thì chỉ phải đóng **50% học phí** học phần đó (tức được giảm nửa); rút sau 7 tuần thì không được hoàn/giảm học phí.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "phí học",
+            "giảm nửa",
+            "nửa rút"
+          ]
+        },
+        {
+          "sentence": "- Có đơn đề nghị rút học phần trong 7 tuần đầu học kỳ, nếu được giải quyết theo nguyện vọng: đóng 50% học phí học phần.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "vọng đóng",
+            "phí học"
+          ]
+        },
+        {
+          "sentence": "- Ngoại lệ: rút trong **tuần đầu tiên của học kỳ thứ 2** mà được giải quyết: không phải đóng học phí học phần đó.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "quyết không",
+            "phí học"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: việc rút chỉ được giải quyết theo nguyện vọng và phải làm theo mẫu, kênh email do Ban Đào tạo quy định; điều kiện và hạn rút cụ thể xem thông báo của học kỳ đang diễn ra.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "việc rút",
+            "rút chỉ",
+            "mẫu kênh"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Điều 9 khoản 3: người học CTĐT cử nhân/kỹ sư rút học phần trong 7 tuần đầu và được giải quyết thì đóng 50% học phí",
+        "rút trong tuần đầu học kỳ 2 thì không phải đóng",
+        "không áp dụng học kỳ hè. Điều 10 khoản 3 cho phép đề nghị rút sau điều chỉnh đăng ký."
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "10",
+        "3",
+        "50",
+        "7",
+        "9"
+      ],
+      "missing_numbers": [
+        "10"
+      ],
+      "needs_human_review": true
+    },
+    {
+      "id": "hv003",
+      "category": "hoc_vu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_03_diem_va_danh_gia__qd5445-2025_02.md",
+        "kb_03_diem_va_danh_gia__qd5445-2025_04.md",
+        "kb_03_diem_va_danh_gia__qd5445-2025_06.md",
+        "kb_03_diem_va_danh_gia__thamkhao_02.md",
+        "kb_07_chuong_trinh__qd1933-2021_03.md",
+        "kb_07_chuong_trinh__qd1933-2021_08.md"
+      ],
+      "latency_ms": 132.01,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6889,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK), điểm học phần thang 10 được quy đổi sang điểm chữ và điểm số thang 4 như sau (Điều 5 khoản 6):\n\n| Điểm thang 10 (đã làm tròn) | Điểm chữ | Điểm số (thang 4) |\n|---|---|---|\n| 0,0 – 3,9 | F | 0 |\n| 4,0 – 4,9 | D | 1 |\n| 5,0 – 5,4 | D+ | 1,5 |\n| 5,5 – 6,4 | C | 2,0 |\n| 6,5 – 6,9 | C+ | 2,5 |\n| 7,0 – 7,9 | B | 3,0 |\n| 8,0 – 8,4 | B+ | 3,5 |\n| 8,5 – 9,4 | A | 4,0 |\n| 9,5 – 10 | A+ | 4,0 |\n\nLưu ý: nếu có một điểm thành phần là điểm liệt thì điểm học phần là F. Điểm số thang 4 này dùng để tính GPA/CPA (Điều 7).\n\nNgoài ra, Phụ lục I QĐ 1933/2021 có bảng quy đổi dùng cho việc công nhận tín chỉ, chuyển đổi kết quả học phần tương đương (áp dụng cho người học tham gia chương trình trao đổi, hợp tác), với các mức tương ứng A+/A = 4,0; B+ = 3,5; B = 3,0; C+ = 2,5; C = 2,0; D+ = 1,5; D = 1,0.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6447,
+      "model_output_tokens": 442,
+      "model_elapsed_ms": 3612.04,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 834,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK), điểm học phần thang 10 được quy đổi sang điểm chữ và điểm số thang 4 như sau (Điều 5 khoản 6):",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "ĐHBK điểm",
+            "đổi sang",
+            "sang điểm"
+          ]
+        },
+        {
+          "sentence": "| Điểm thang 10 (đã làm tròn) | Điểm chữ | Điểm số (thang 4) |",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "tròn Điểm",
+            "chữ Điểm"
+          ]
+        },
+        {
+          "sentence": "Điểm số thang 4 này dùng để tính GPA/CPA (Điều 7).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "tính GPA",
+            "GPA CPA",
+            "CPA Điều"
+          ]
+        },
+        {
+          "sentence": "Ngoài ra, Phụ lục I QĐ 1933/2021 có bảng quy đổi dùng cho việc công nhận tín chỉ, chuyển đổi kết quả học phần tương đương (áp dụng cho người học tham gia chương trình trao đổi, hợp tác), với các mức tương ứng A+/A = 4,0; B+ = 3,5; B = 3,0; C+ = 2,5; C = 2,0; D+ = 1,5; D = 1,0.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "1933 2021",
+            "đổi dùng",
+            "việc công"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "A+ và A = 4.0",
+        "B+ = 3.5",
+        "B = 3.0",
+        "C+ = 2.5",
+        "C = 2.0",
+        "D+ = 1.5",
+        "D = 1.0",
+        "F = 0.0 (điểm hệ 10 dưới 4.0)"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "0.0",
+        "1.0",
+        "1.5",
+        "10",
+        "2.0",
+        "2.5",
+        "3.0",
+        "3.5",
+        "4.0"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "hv004",
+      "category": "hoc_vu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_03_diem_va_danh_gia__thamkhao_02.md",
+        "kb_07_chuong_trinh__qd1933-2021_04.md",
+        "kb_07_chuong_trinh__qd5445-2025_01.md",
+        "kb_07_chuong_trinh__qd5445-2025_03.md",
+        "kb_10_tan_sinh_vien__hd-tuan-dinh-huong-k71-2026_06.md"
+      ],
+      "latency_ms": 281.66,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6186,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Ngữ cảnh hiện có **chưa nêu quy định cụ thể về cách tính CPA khi sinh viên học lại một học phần**. Điều 2 QĐ 1933/2021 chỉ nói về học phần được công nhận tín chỉ/chuyển đổi tương đương (tính vào CPA, trừ trường hợp điểm R thì không tính CPA), không đề cập trường hợp học lại.\n\nBạn nên xem quy chế đào tạo hiện hành (QĐ 5445/QĐ-ĐHBK) hoặc liên hệ Ban Đào tạo để được hướng dẫn chính xác.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6036,
+      "model_output_tokens": 150,
+      "model_elapsed_ms": 2714.66,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 386,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Ngữ cảnh hiện có **chưa nêu quy định cụ thể về cách tính CPA khi sinh viên học lại một học phần**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Ngữ cảnh",
+            "cảnh hiện",
+            "chưa nêu"
+          ]
+        },
+        {
+          "sentence": "Điều 2 QĐ 1933/2021 chỉ nói về học phần được công nhận tín chỉ/chuyển đổi tương đương (tính vào CPA, trừ trường hợp điểm R thì không tính CPA), không đề cập trường hợp học lại.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "1933 2021",
+            "2021 chỉ",
+            "chỉ nói"
+          ]
+        },
+        {
+          "sentence": "Bạn nên xem quy chế đào tạo hiện hành (QĐ 5445/QĐ-ĐHBK) hoặc liên hệ Ban Đào tạo để được hướng dẫn chính xác.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn nên",
+            "nên xem",
+            "xem quy"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "CPA là trung bình điểm tích lũy toàn khóa và lấy điểm cao nhất khi học lại",
+        "GPA là trung bình điểm học kỳ hệ 4.0"
+      ],
+      "missing_points": [
+        "CPA là trung bình điểm tích lũy toàn khóa và lấy điểm cao nhất khi học lại",
+        "GPA là trung bình điểm học kỳ hệ 4.0"
+      ],
+      "expected_numbers": [
+        "4.0"
+      ],
+      "missing_numbers": [
+        "4.0"
+      ],
+      "needs_human_review": true
+    },
+    {
+      "id": "hv005",
+      "category": "diem",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_03_diem_va_danh_gia__qd1791-2021_03.md",
+        "kb_03_diem_va_danh_gia__qd5445-2025_01.md",
+        "kb_03_diem_va_danh_gia__thamkhao_01.md",
+        "kb_04_phuc_khao__qd5445-2025_01.md",
+        "kb_31_hoc_phan_fami__thamkhao_01.md",
+        "kb_32_gdqp_gdtc__hd-ttlt18-gdqp-an-2015_08.md"
+      ],
+      "latency_ms": 152.72,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5965,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Điểm liệt và việc vắng thi không lý do được quy định tại Điều 5, QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025):\n\n- **Điểm liệt**: điểm số dưới 3 đối với học phần thông thường; dưới 5 đối với đồ án tốt nghiệp/khóa luận tốt nghiệp cử nhân, đồ án tốt nghiệp kỹ sư (điểm quá trình và điểm cuối kỳ đều tính theo thang 10).\n- **Vắng thi không lý do chính đáng**: nếu không dự thi đúng lịch đã ấn định và không có lý do chính đáng thì điểm thi là 0.\n\nLưu ý: nếu vắng thi cuối kỳ do ốm, tai nạn hoặc lý do chính đáng thì được hoãn thi và dự thi trong thời hạn 2 học kỳ chính tiếp theo; nếu không sẽ bị điểm F (Điều 6). Bạn nên xem thêm đề cương chi tiết học phần để biết trọng số điểm quá trình/cuối kỳ.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5664,
+      "model_output_tokens": 301,
+      "model_elapsed_ms": 3262.07,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 688,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Điểm liệt và việc vắng thi không lý do được quy định tại Điều 5, QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025):",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "việc vắng",
+            "ĐHBK Quy"
+          ]
+        },
+        {
+          "sentence": "- **Điểm liệt**: điểm số dưới 3 đối với học phần thông thường; dưới 5 đối với đồ án tốt nghiệp/khóa luận tốt nghiệp cử nhân, đồ án tốt nghiệp kỹ sư (điểm quá trình và điểm cuối kỳ đều tính theo thang 10).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "liệt điểm",
+            "thường dưới",
+            "nghiệp khóa"
+          ]
+        },
+        {
+          "sentence": "- **Vắng thi không lý do chính đáng**: nếu không dự thi đúng lịch đã ấn định và không có lý do chính đáng thì điểm thi là 0.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đáng nếu"
+          ]
+        },
+        {
+          "sentence": "Bạn nên xem thêm đề cương chi tiết học phần để biết trọng số điểm quá trình/cuối kỳ.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn nên",
+            "nên xem",
+            "xem thêm"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Học phần thông thường: điểm thành phần dưới 3 là điểm liệt",
+        "đồ án/khóa luận tốt nghiệp: dưới 5",
+        "vắng thi theo lịch không có lý do chính đáng thì điểm thi là 0"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "0",
+        "3",
+        "5"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "hv006",
+      "category": "diem",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_03_diem_va_danh_gia__qd5445-2025_01.md",
+        "kb_03_diem_va_danh_gia__qd5445-2025_04.md",
+        "kb_03_diem_va_danh_gia__thamkhao_01.md",
+        "kb_06_datn_tot_nghiep__qd5445-2025_01.md",
+        "kb_31_hoc_phan_fami__hd-de-cuong-hoc-phan-fami-2025_19.md"
+      ],
+      "latency_ms": 179.63,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6340,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Điểm cuối kỳ chiếm trọng số **từ 0,5 đến 0,8** trong điểm học phần, theo Điều 5 khoản 1 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK). Trọng số chính xác do **đề cương chi tiết của từng học phần** quy định, nên bạn cần xem đề cương học phần cụ thể để biết con số áp dụng.\n\nLưu ý: với học phần dưới 2 tín chỉ, có thể đánh giá kết hợp quá trình và cuối kỳ, hoặc chỉ dùng điểm cuối kỳ. Riêng đồ án/khóa luận tốt nghiệp đại học thì điểm quá trình và điểm cuối kỳ mỗi loại trọng số 0,5 (Điều 13).",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6122,
+      "model_output_tokens": 218,
+      "model_elapsed_ms": 2926.93,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 484,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Điểm cuối kỳ chiếm trọng số **từ 0,5 đến 0,8** trong điểm học phần, theo Điều 5 khoản 1 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "khoản 1"
+          ],
+          "keyword_phrases_not_in_source": []
+        },
+        {
+          "sentence": "Trọng số chính xác do **đề cương chi tiết của từng học phần** quy định, nên bạn cần xem đề cương học phần cụ thể để biết con số áp dụng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "từng học",
+            "phần quy",
+            "định nên"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: với học phần dưới 2 tín chỉ, có thể đánh giá kết hợp quá trình và cuối kỳ, hoặc chỉ dùng điểm cuối kỳ.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "hợp quá",
+            "chỉ dùng",
+            "dùng điểm"
+          ]
+        },
+        {
+          "sentence": "Riêng đồ án/khóa luận tốt nghiệp đại học thì điểm quá trình và điểm cuối kỳ mỗi loại trọng số 0,5 (Điều 13).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "mỗi loại"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Trọng số điểm cuối kỳ từ 0,5 đến 0,8",
+        "tỷ trọng chính xác do đề cương chi tiết quy định",
+        "học phần từ 2 TC trở lên có ít nhất điểm quá trình và cuối kỳ"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "0.5",
+        "0.8",
+        "2"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "hv007",
+      "category": "hoc_vu",
+      "selected_mode": "hybrid",
+      "graph_used": false,
+      "graph_message": "GraphRAG đang tắt; câu trả lời dựa trên các văn bản tìm được.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_01_quy_che__qd5445-2025_09.md",
+        "kb_02_dang_ky_hoc__thamkhao_02.md",
+        "kb_06_datn_tot_nghiep__hd-datn-soict-2025_01.md",
+        "kb_06_datn_tot_nghiep__thamkhao_02.md",
+        "kb_13_ren_luyen__thamkhao_02.md",
+        "kb_30_hoc_phan_soict__thamkhao_12.md"
+      ],
+      "latency_ms": 139.61,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5041,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Ba loại điều kiện này khác nhau ở mức độ yêu cầu với học phần trước:\n\n- **Học phần tiên quyết**: phải **hoàn thành và đạt** học phần A trước khi được dự lớp học phần B.\n- **Học phần học trước**: phải **đăng ký và học xong** học phần A trước khi dự lớp B, nhưng **có thể chưa đạt**.\n- **Học phần song hành**: được phép **học trước hoặc học đồng thời** với học phần B.\n\nCăn cứ chính thức: Điều 6, khoản 6 (điểm a, b, c) Quy chế đào tạo 2025, QĐ 5445/QĐ-ĐHBK ngày 28/5/2025, hiệu lực từ HK1 2025-2026. Điều kiện cụ thể của từng học phần được ghi trong đề cương chi tiết học phần (khoản 7 cùng Điều), nên bạn cần đọc đề cương của đúng học phần mình định đăng ký.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 4770,
+      "model_output_tokens": 271,
+      "model_elapsed_ms": 2747.46,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 658,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Ba loại điều kiện này khác nhau ở mức độ yêu cầu với học phần trước:",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khác nhau"
+          ]
+        },
+        {
+          "sentence": "- **Học phần tiên quyết**: phải **hoàn thành và đạt** học phần A trước khi được dự lớp học phần B.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đạt học"
+          ]
+        },
+        {
+          "sentence": "- **Học phần học trước**: phải **đăng ký và học xong** học phần A trước khi dự lớp B, nhưng **có thể chưa đạt**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "xong học"
+          ]
+        },
+        {
+          "sentence": "Căn cứ chính thức: Điều 6, khoản 6 (điểm a, b, c) Quy chế đào tạo 2025, QĐ 5445/QĐ-ĐHBK ngày 28/5/2025, hiệu lực từ HK1 2025-2026.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Điều 6"
+          ],
+          "keyword_phrases_not_in_source": [
+            "thức Điều",
+            "2025 hiệu",
+            "2025 2026"
+          ]
+        },
+        {
+          "sentence": "Điều kiện cụ thể của từng học phần được ghi trong đề cương chi tiết học phần (khoản 7 cùng Điều), nên bạn cần đọc đề cương của đúng học phần mình định đăng ký.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "khoản 7"
+          ],
+          "keyword_phrases_not_in_source": [
+            "từng học",
+            "tiết học",
+            "phần khoản"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Tiên quyết: phải hoàn thành với điểm đạt trước khi học học phần tiếp theo",
+        "học trước: phải đăng ký và học xong trước, có thể chưa đạt",
+        "song hành: học trước hoặc học đồng thời"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "hv008",
+      "category": "tot_nghiep",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.5,
+      "section_recall_at_k": 0.6667,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__hd-datn-soict-2025_01.md",
+        "kb_06_datn_tot_nghiep__qd5445-2025_02.md",
+        "kb_06_datn_tot_nghiep__thamkhao_03.md",
+        "kb_06_datn_tot_nghiep__thamkhao_06.md"
+      ],
+      "latency_ms": 173.13,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5242,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Điều kiện để được giao đề tài đồ án tốt nghiệp từ kỳ 2025.2 gồm: **hoàn thành các học phần điều kiện của ĐATN** và **đạt chuẩn tiếng Anh theo quy định**. Danh sách học phần điều kiện theo từng chương trình cần tra trên Cổng thông tin đào tạo (CTT-SIS), mục “Chương trình đào tạo” hoặc “Đồ án – Tốt nghiệp”, trước khi đăng ký.\n\nLưu ý: không áp dụng quy tắc cũ “còn nợ không quá 8 tín chỉ” cho điều kiện hiện hành, vì quy chế mới đã chuyển sang kiểm tra theo các học phần điều kiện.\n\nThông tin trên lấy từ thông báo của SoICT về điều kiện đăng ký ĐATN từ kỳ 2025.2 (nguồn tổng hợp, chưa đối chiếu văn bản gốc và chưa xác nhận hiệu lực), nên bạn nên xác nhận lại với đơn vị phụ trách (SoICT) hoặc kiểm tra trực tiếp trên CTT-SIS.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 4931,
+      "model_output_tokens": 311,
+      "model_elapsed_ms": 2990.02,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 726,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Điều kiện để được giao đề tài đồ án tốt nghiệp từ kỳ 2025.2 gồm: **hoàn thành các học phần điều kiện của ĐATN** và **đạt chuẩn tiếng Anh theo quy định**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "gồm hoàn"
+          ]
+        },
+        {
+          "sentence": "Danh sách học phần điều kiện theo từng chương trình cần tra trên Cổng thông tin đào tạo (CTT-SIS), mục “Chương trình đào tạo” hoặc “Đồ án – Tốt nghiệp”, trước khi đăng ký.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "sách học",
+            "từng chương",
+            "trình cần"
+          ]
+        },
+        {
+          "sentence": "Thông tin trên lấy từ thông báo của SoICT về điều kiện đăng ký ĐATN từ kỳ 2025.2 (nguồn tổng hợp, chưa đối chiếu văn bản gốc và chưa xác nhận hiệu lực), nên bạn nên xác nhận lại với đơn vị phụ trách (SoICT) hoặc kiểm tra trực tiếp trên CTT-SIS.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "nguồn tổng",
+            "hợp chưa",
+            "chiếu văn"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Đáp ứng các học phần điều kiện của ĐATN và đạt chuẩn tiếng Anh theo quy định",
+        "không dùng quy tắc cũ còn nợ không quá 8 TC",
+        "kiểm tra danh sách điều kiện trên Cổng thông tin đào tạo",
+        "mã học phần phụ thuộc chương trình"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "8"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "hv009",
+      "category": "hoc_vu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_02_dang_ky_hoc__tb-dangky-20262_01.md",
+        "kb_15_ke_hoach__hd-khung-ke-hoach-nam-hoc-2026_06.md",
+        "kb_15_ke_hoach__hd-khung-ke-hoach-nam-hoc-2026_11.md",
+        "kb_15_ke_hoach__hd-khung-ke-hoach-nam-hoc-2026_12.md",
+        "kb_15_ke_hoach__hd-khung-ke-hoach-nam-hoc-2026_14.md",
+        "kb_15_ke_hoach__hd-khung-ke-hoach-nam-hoc-2026_15.md"
+      ],
+      "latency_ms": 162.0,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6290,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "K71 **không cần đăng ký mã học phần** trong đợt đăng ký kế hoạch học tập kỳ 20262 (học kỳ 2 năm học 2026-2027) vì trường mở học phần theo chương trình chuẩn; đợt này chỉ yêu cầu K70 trở về trước đăng ký.\n\nLưu ý: đợt đăng ký mã học phần nêu trên đã hết hạn (mốc cuối 21/10/2026), và ngữ cảnh hiện chưa có thông báo về đợt tiếp theo. Thời gian đăng ký mã lớp sẽ có thông báo riêng — bạn theo dõi trên trang đăng ký kế hoạch của Trường.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6095,
+      "model_output_tokens": 195,
+      "model_elapsed_ms": 2814.44,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 433,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "K71 **không cần đăng ký mã học phần** trong đợt đăng ký kế hoạch học tập kỳ 20262 (học kỳ 2 năm học 2026-2027) vì trường mở học phần theo chương trình chuẩn; đợt này chỉ yêu cầu K70 trở về trước đăng ký.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đợt đăng",
+            "20262 học",
+            "2026 2027"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: đợt đăng ký mã học phần nêu trên đã hết hạn (mốc cuối 21/10/2026), và ngữ cảnh hiện chưa có thông báo về đợt tiếp theo.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đợt đăng",
+            "phần nêu",
+            "hạn mốc"
+          ]
+        },
+        {
+          "sentence": "Thời gian đăng ký mã lớp sẽ có thông báo riêng — bạn theo dõi trên trang đăng ký kế hoạch của Trường.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "riêng bạn",
+            "trang đăng"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không",
+        "K71 không cần đăng ký học phần trong đợt này vì trường mở theo chương trình chuẩn",
+        "K70 trở về trước đăng ký mã học phần dự định học từ 09:00 ngày 01/10/2026 đến hết 21/10/2026 (mốc đã qua tại ngày rà soát 22/10/2026)"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "tn001",
+      "category": "tot_nghiep",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__qd5445-2025_02.md",
+        "kb_06_datn_tot_nghiep__thamkhao_02.md",
+        "kb_06_datn_tot_nghiep__thamkhao_06.md",
+        "kb_08_tai_nang_k71__hd-xet-tuyen-tai-nang-k71-2026_11.md"
+      ],
+      "latency_ms": 134.08,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5541,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Một năm có **03 đợt xét tốt nghiệp**, vào cuối mỗi học kỳ chính và cuối học kỳ hè, theo Điều 14 khoản 1 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK). Sinh viên phải đăng ký theo các mốc trong Khung kế hoạch năm học.\n\nVề đợt bổ sung: Quy chế không nêu đợt bổ sung. Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường) ghi từ 2025 chỉ còn 3 đợt/năm và **không có đợt bổ sung** sau khi khóa đăng ký — bạn nên xác nhận lại với Ban Đào tạo.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5328,
+      "model_output_tokens": 213,
+      "model_elapsed_ms": 2722.78,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 444,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Một năm có **03 đợt xét tốt nghiệp**, vào cuối mỗi học kỳ chính và cuối học kỳ hè, theo Điều 14 khoản 1 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "khoản 1"
+          ],
+          "keyword_phrases_not_in_source": [
+            "nghiệp vào",
+            "vào cuối"
+          ]
+        },
+        {
+          "sentence": "Về đợt bổ sung: Quy chế không nêu đợt bổ sung.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "sung Quy",
+            "chế không",
+            "nêu đợt"
+          ]
+        },
+        {
+          "sentence": "Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường) ghi từ 2025 chỉ còn 3 đợt/năm và **không có đợt bổ sung** sau khi khóa đăng ký — bạn nên xác nhận lại với Ban Đào tạo.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "chiếu văn",
+            "Trường ghi"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Từ 2025 chỉ còn 3 đợt xét tốt nghiệp mỗi năm",
+        "đăng ký trên tài khoản CTT cá nhân",
+        "không có đợt bổ sung sau khi khóa đăng ký"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "2025",
+        "3"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ct002",
+      "category": "chuong_trinh",
+      "selected_mode": "hybrid",
+      "graph_used": false,
+      "graph_message": "GraphRAG đang tắt; câu trả lời dựa trên các văn bản tìm được.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_07_chuong_trinh__hd-cong-nhan-hp-kscs-2025_01.md",
+        "kb_07_chuong_trinh__hd-cong-nhan-hp-kscs-2025_03.md",
+        "kb_07_chuong_trinh__hd-cong-nhan-hp-kscs-2025_04.md",
+        "kb_07_chuong_trinh__hd-cong-nhan-hp-kscs-2025_05.md",
+        "kb_07_chuong_trinh__qd7737-2024_01.md",
+        "kb_07_chuong_trinh__thamkhao_01.md"
+      ],
+      "latency_ms": 236.15,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6588,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Không, tiếp nhận tạm thời và công nhận chính thức là hai trạng thái khác nhau. Hướng dẫn công nhận học phần vào CTĐT Kỹ sư chuyên sâu (Mục I) nêu rõ phạm vi áp dụng gồm cả học viên **đã được cấp mã số học viên tạm thời** và học viên **đã được công nhận chính thức** — tức là hai nhóm riêng, không đồng nhất.\n\nLưu ý: văn bản này chưa ghi hiệu lực trên văn bản (metadata PDF 23/01/2025) và chưa xác nhận hiệu lực; nếu cần xác nhận điều kiện chuyển từ tạm thời sang chính thức, bạn nên liên hệ đơn vị phụ trách chương trình Kỹ sư chuyên sâu.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6360,
+      "model_output_tokens": 228,
+      "model_elapsed_ms": 2663.42,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 538,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Không, tiếp nhận tạm thời và công nhận chính thức là hai trạng thái khác nhau.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Không tiếp",
+            "hai trạng",
+            "trạng thái"
+          ]
+        },
+        {
+          "sentence": "Hướng dẫn công nhận học phần vào CTĐT Kỹ sư chuyên sâu (Mục I) nêu rõ phạm vi áp dụng gồm cả học viên **đã được cấp mã số học viên tạm thời** và học viên **đã được công nhận chính thức** — tức là hai nhóm riêng, không đồng nhất.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "sâu Mục",
+            "dụng gồm",
+            "thức tức"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: văn bản này chưa ghi hiệu lực trên văn bản (metadata PDF 23/01/2025) và chưa xác nhận hiệu lực; nếu cần xác nhận điều kiện chuyển từ tạm thời sang chính thức, bạn nên liên hệ đơn vị phụ trách chương trình Kỹ sư chuyên sâu.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "chưa ghi",
+            "ghi hiệu",
+            "bản metadata"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không",
+        "tiếp nhận tạm thời khác công nhận chính thức",
+        "chế độ học viên KSCS chỉ chính thức khi đã tốt nghiệp cử nhân tương ứng"
+      ],
+      "missing_points": [
+        "chế độ học viên KSCS chỉ chính thức khi đã tốt nghiệp cử nhân tương ứng"
+      ],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": true
+    },
+    {
+      "id": "ng001",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-2026_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_05.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_17.md",
+        "kb_09_ngoai_ngu__qd119-2021_05.md",
+        "kb_09_ngoai_ngu__thamkhao_01.md",
+        "kb_09_ngoai_ngu__thamkhao_02.md"
+      ],
+      "latency_ms": 142.76,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5847,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Chứng chỉ ngoại ngữ phải còn hiệu lực trong vòng **2 năm** tính đến thời điểm xét tốt nghiệp.\n\nLưu ý: mức này nằm trong tài liệu tổng hợp tham khảo (chưa đối chiếu với văn bản gốc của Trường), phạm vi không mặc định cho mọi khóa. Các quy định chính thức hiện có trong ngữ cảnh chỉ nêu yêu cầu chứng chỉ \"còn hạn theo quy định tính tới thời điểm nộp đơn xét miễn học phần\" (Điều 3, Quy định ngoại ngữ từ K68 và từ K65), chưa nêu con số cụ thể cho việc xét tốt nghiệp. Bạn nên xác nhận lại với Ban Đào tạo và tra phụ lục quy định ngoại ngữ áp dụng cho khóa của mình.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5611,
+      "model_output_tokens": 236,
+      "model_elapsed_ms": 3237.84,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 564,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Lưu ý: mức này nằm trong tài liệu tổng hợp tham khảo (chưa đối chiếu với văn bản gốc của Trường), phạm vi không mặc định cho mọi khóa.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "Trường phạm"
+          ]
+        },
+        {
+          "sentence": "Các quy định chính thức hiện có trong ngữ cảnh chỉ nêu yêu cầu chứng chỉ \"còn hạn theo quy định tính tới thời điểm nộp đơn xét miễn học phần\" (Điều 3, Quy định ngoại ngữ từ K68 và từ K65), chưa nêu con số cụ thể cho việc xét tốt nghiệp.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "định chính",
+            "chính thức",
+            "ngữ cảnh"
+          ]
+        },
+        {
+          "sentence": "Bạn nên xác nhận lại với Ban Đào tạo và tra phụ lục quy định ngoại ngữ áp dụng cho khóa của mình.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn nên",
+            "nên xác",
+            "xác nhận"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Phải còn hiệu lực trong vòng 2 năm tính đến thời điểm xét tốt nghiệp"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "2"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng002",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__hd-kiem-tra-dieu-kien-tn-bv3179-2026_01.md",
+        "kb_06_datn_tot_nghiep__hd-luu-y-dang-ky-datn-bv38038-2026_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_12.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_17.md",
+        "kb_09_ngoai_ngu__qd10728-2025_10.md",
+        "kb_09_ngoai_ngu__thamkhao_01.md"
+      ],
+      "latency_ms": 145.8,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 7066,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Không dùng để xét tốt nghiệp được. Theo quy định ngoại ngữ từ K68 (Phụ lục 2 Bảng 1, khoản 2), chứng chỉ TOEIC 2 kỹ năng chỉ được công nhận để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy; **không được công nhận để xét nhận Đồ án/Khóa luận tốt nghiệp và không được công nhận để xét tốt nghiệp**.\n\nLưu ý: quy định này áp dụng cho đại học chính quy K68–K69 (trừ ngành Ngôn ngữ Anh); K70 và K71 có quy định riêng. Nếu bạn thuộc khóa khác, nên xác nhận lại với Ban Đào tạo.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6863,
+      "model_output_tokens": 203,
+      "model_elapsed_ms": 2785.39,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 479,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Theo quy định ngoại ngữ từ K68 (Phụ lục 2 Bảng 1, khoản 2), chứng chỉ TOEIC 2 kỹ năng chỉ được công nhận để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy; **không được công nhận để xét nhận Đồ án/Khóa luận tốt nghiệp và không được công nhận để xét tốt nghiệp**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K68 Phụ",
+            "năng chỉ",
+            "lũy không"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: quy định này áp dụng cho đại học chính quy K68–K69 (trừ ngành Ngôn ngữ Anh); K70 và K71 có quy định riêng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "quy K68",
+            "K68 K69",
+            "K69 trừ"
+          ]
+        },
+        {
+          "sentence": "Nếu bạn thuộc khóa khác, nên xác nhận lại với Ban Đào tạo.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Nếu bạn",
+            "bạn thuộc",
+            "thuộc khóa"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không",
+        "chỉ dùng để xét tiến độ, không dùng để xét nhận ĐATN và xét tốt nghiệp"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng003",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__thamkhao_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-2026_01.md",
+        "kb_09_ngoai_ngu__thamkhao_01.md",
+        "kb_09_ngoai_ngu__thamkhao_03.md",
+        "kb_17_don_vi_lien_he__hd-thu-tuc-ban-dao-tao-2026_11.md",
+        "kb_32_gdqp_gdtc__thamkhao_01.md"
+      ],
+      "latency_ms": 146.63,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5170,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Không. Theo tài liệu tổng hợp tham khảo (chưa đối chiếu với văn bản gốc của Trường), thi TOEIC/VSTEP **tại CLC của HUST** được **miễn hậu kiểm**; chỉ chứng chỉ thi ngoài HUST mới cần hậu kiểm tại Trung tâm CLC (thường 2–5 tuần hoặc lâu hơn).\n\nBạn nên xác nhận lại với Trung tâm CLC (lịch thi xem tại clc.hust.edu.vn) vì đây là nguồn tham khảo.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5015,
+      "model_output_tokens": 155,
+      "model_elapsed_ms": 2530.27,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 343,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Theo tài liệu tổng hợp tham khảo (chưa đối chiếu với văn bản gốc của Trường), thi TOEIC/VSTEP **tại CLC của HUST** được **miễn hậu kiểm**; chỉ chứng chỉ thi ngoài HUST mới cần hậu kiểm tại Trung tâm CLC (thường 2–5 tuần hoặc lâu hơn).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "TOEIC VSTEP",
+            "kiểm chỉ"
+          ]
+        },
+        {
+          "sentence": "Bạn nên xác nhận lại với Trung tâm CLC (lịch thi xem tại clc.hust.edu.vn) vì đây là nguồn tham khảo.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn nên",
+            "nên xác",
+            "xác nhận"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không",
+        "thi TOEIC/VSTEP tại CLC HUST được miễn hậu kiểm"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng004",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_06.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_09.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_42.md",
+        "kb_09_ngoai_ngu__qd10728-2025_05.md",
+        "kb_09_ngoai_ngu__qd119-2021_06.md"
+      ],
+      "latency_ms": 131.59,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6366,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": true,
+      "clarification_requested": true,
+      "clarification_correct": true,
+      "answer": "Em chưa cho biết em thuộc **khóa nào** và **chương trình đào tạo nào** (chuẩn, Elitech, IPE, Tiếng Trung KH&CN…), nên mình chưa xác định được mức chuẩn ngoại ngữ đầu ra cụ thể.\n\nLý do: quy định nêu rõ yêu cầu chuẩn ngoại ngữ đầu ra được quy định riêng cho **từng chương trình đào tạo tại các phụ lục** kèm theo quy định, và mỗi khóa áp dụng một văn bản khác nhau:\n- K68–K69: Quy định ngoại ngữ từ K68 (2024), Điều 4.\n- K70: QĐ 10728/QĐ-ĐHBK (2025), Điều 5.\n- K71 trở đi: Quy định ngoại ngữ K71 (2026), Điều 5.\n\nEm cho mình biết **khóa** và **chương trình đào tạo** để mình tra đúng phụ lục nhé.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6099,
+      "model_output_tokens": 267,
+      "model_elapsed_ms": 2695.08,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 594,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Em chưa cho biết em thuộc **khóa nào** và **chương trình đào tạo nào** (chuẩn, Elitech, IPE, Tiếng Trung KH&CN…), nên mình chưa xác định được mức chuẩn ngoại ngữ đầu ra cụ thể.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "thuộc khóa",
+            "khóa nào",
+            "tạo nào"
+          ]
+        },
+        {
+          "sentence": "Lý do: quy định nêu rõ yêu cầu chuẩn ngoại ngữ đầu ra được quy định riêng cho **từng chương trình đào tạo tại các phụ lục** kèm theo quy định, và mỗi khóa áp dụng một văn bản khác nhau:",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "định nêu",
+            "cầu chuẩn",
+            "lục kèm"
+          ]
+        },
+        {
+          "sentence": "- K68–K69: Quy định ngoại ngữ từ K68 (2024), Điều 4.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Điều 4."
+          ],
+          "keyword_phrases_not_in_source": [
+            "K68 K69",
+            "K69 Quy",
+            "K68 2024"
+          ]
+        },
+        {
+          "sentence": "- K70: QĐ 10728/QĐ-ĐHBK (2025), Điều 5.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Điều 5."
+          ],
+          "keyword_phrases_not_in_source": [
+            "ĐHBK 2025",
+            "2025 Điều"
+          ]
+        },
+        {
+          "sentence": "- K71 trở đi: Quy định ngoại ngữ K71 (2026), Điều 5.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Điều 5."
+          ],
+          "keyword_phrases_not_in_source": [
+            "K71 2026",
+            "2026 Điều"
+          ]
+        },
+        {
+          "sentence": "Em cho mình biết **khóa** và **chương trình đào tạo** để mình tra đúng phụ lục nhé.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "mình biết",
+            "biết khóa",
+            "mình tra"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không trả lời một con số cố định",
+        "phải hỏi khóa và chương trình đào tạo trước, vì chuẩn phụ thuộc khóa (K71 theo quy định 2026, K70 theo bản 2025...) và bảng quy đổi trong phụ lục"
+      ],
+      "missing_points": [
+        "Không trả lời một con số cố định"
+      ],
+      "expected_numbers": [
+        "2025",
+        "2026"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": true,
+      "clarification_complete": true,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng005",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-2026_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_05.md",
+        "kb_09_ngoai_ngu__thamkhao_01.md",
+        "kb_09_ngoai_ngu__thamkhao_02.md",
+        "kb_09_ngoai_ngu__thamkhao_03.md",
+        "kb_17_don_vi_lien_he__hd-thu-tuc-ban-dao-tao-2026_11.md"
+      ],
+      "latency_ms": 133.72,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 5763,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Thời gian xác thực (hậu kiểm) chứng chỉ ngoại ngữ quốc tế thường **2–5 tuần**, có thể lâu hơn tùy tổ chức khảo thí. Nơi đăng ký là **Trung tâm Khảo thí Ngoại ngữ và Trao đổi Văn hóa (CLC)**; nếu bạn thi TOEIC/VSTEP ngay tại CLC của Trường thì được **miễn hậu kiểm**.\n\nLưu ý:\n- Chứng chỉ quốc tế cần gửi qua Trung tâm CLC để hậu kiểm, **không nộp trực tiếp cho Ban Đào tạo** (Ban Đào tạo không có chức năng xác thực chứng chỉ).\n- Có chứng chỉ chưa đồng nghĩa chứng chỉ đã được công nhận; cần đối chiếu loại chứng chỉ, ngày cấp/hiệu lực và bảng quy đổi đang áp dụng.\n- Thông tin trên là từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), nên bạn xác nhận lại với Trung tâm CLC; lịch thi xem tại clc.hust.edu.vn.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5441,
+      "model_output_tokens": 322,
+      "model_elapsed_ms": 2841.26,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 730,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Thời gian xác thực (hậu kiểm) chứng chỉ ngoại ngữ quốc tế thường **2–5 tuần**, có thể lâu hơn tùy tổ chức khảo thí.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "thực hậu"
+          ]
+        },
+        {
+          "sentence": "Nơi đăng ký là **Trung tâm Khảo thí Ngoại ngữ và Trao đổi Văn hóa (CLC)**; nếu bạn thi TOEIC/VSTEP ngay tại CLC của Trường thì được **miễn hậu kiểm**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "hóa CLC",
+            "CLC nếu",
+            "nếu bạn"
+          ]
+        },
+        {
+          "sentence": "- Chứng chỉ quốc tế cần gửi qua Trung tâm CLC để hậu kiểm, **không nộp trực tiếp cho Ban Đào tạo** (Ban Đào tạo không có chức năng xác thực chứng chỉ).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "kiểm không",
+            "tạo Ban"
+          ]
+        },
+        {
+          "sentence": "- Có chứng chỉ chưa đồng nghĩa chứng chỉ đã được công nhận; cần đối chiếu loại chứng chỉ, ngày cấp/hiệu lực và bảng quy đổi đang áp dụng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "chỉ chưa",
+            "chưa đồng",
+            "nghĩa chứng"
+          ]
+        },
+        {
+          "sentence": "- Thông tin trên là từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), nên bạn xác nhận lại với Trung tâm CLC; lịch thi xem tại clc.hust.edu.vn.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Thông tin",
+            "khảo chưa",
+            "chiếu văn"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Thường 2-5 tuần, có thể lâu hơn",
+        "đăng ký tại Trung tâm Khảo thí Ngoại ngữ và Trao đổi Văn hóa (CLC)"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "2",
+        "5"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng006",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.5,
+      "section_recall_at_k": 0.5,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_05.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_24.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_28.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_07.md",
+        "kb_09_ngoai_ngu__qd119-2021_05.md",
+        "kb_09_ngoai_ngu__thamkhao_02.md"
+      ],
+      "latency_ms": 168.34,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 7468,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Không, có chứng chỉ tiếng Anh **không tự động** được miễn học phần ngoại ngữ. Sinh viên phải làm thủ tục xét miễn và chứng chỉ phải đáp ứng quy định.\n\nCụ thể:\n- **Điều 3 khoản 2** (Quy định ngoại ngữ từ K68, áp dụng K68–K69): nếu đạt chứng chỉ theo quy định thì **được xét** miễn các học phần ngoại ngữ tương ứng với trình độ đạt được; học phần được miễn ghi điểm **R** trong bảng điểm.\n- **Khoản 3**: chứng chỉ phải **còn hạn** tính tới thời điểm nộp đơn xét miễn; danh mục chứng chỉ và học phần được miễn nằm trong **phụ lục** kèm quy định.\n- **Khoản 4**: chứng chỉ quốc gia/quốc tế phải được **thẩm định nguồn gốc và cập nhật điểm lên hệ thống** quản lý đào tạo trước khi nộp đơn.\n- **Khoản 5**: đơn xét miễn nộp muộn nhất **2 tuần trước khi học kỳ bắt đầu**.\n\nVới **K71 trở đi** (Điều 3 Quy định ngoại ngữ K71/2026), cơ chế tương tự: được xét miễn học phần ngoại ngữ cơ bản (NNCB) tương ứng trình độ, ghi \"R\", chứng chỉ phải còn hạn và được xác thực trước khi nộp đơn.\n\nLưu ý: tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) cũng nêu rõ: có chứng chỉ **không đồng nghĩa** tự động được miễn tất cả học phần hoặc tự động công nhận chuẩn đầu ra; cần đối chiếu loại chứng chỉ, ngày cấp/hiệu lực, bảng quy đổi và CTĐT. Bạn nên tra **phụ lục** của quy định áp dụng cho khóa mình để biết chứng chỉ cụ thể được miễn học phần nào, và xác nhận với đơn vị phụ trách (Ban Đào tạo) khi nộp hồ sơ.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6867,
+      "model_output_tokens": 601,
+      "model_elapsed_ms": 3492.04,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 1396,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Không, có chứng chỉ tiếng Anh **không tự động** được miễn học phần ngoại ngữ.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Anh không"
+          ]
+        },
+        {
+          "sentence": "Sinh viên phải làm thủ tục xét miễn và chứng chỉ phải đáp ứng quy định.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "làm thủ",
+            "tục xét",
+            "đáp ứng"
+          ]
+        },
+        {
+          "sentence": "- **Điều 3 khoản 2** (Quy định ngoại ngữ từ K68, áp dụng K68–K69): nếu đạt chứng chỉ theo quy định thì **được xét** miễn các học phần ngoại ngữ tương ứng với trình độ đạt được; học phần được miễn ghi điểm **R** trong bảng điểm.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "khoản 2"
+          ],
+          "keyword_phrases_not_in_source": [
+            "dụng K68",
+            "K68 K69",
+            "K69 nếu"
+          ]
+        },
+        {
+          "sentence": "- **Khoản 3**: chứng chỉ phải **còn hạn** tính tới thời điểm nộp đơn xét miễn; danh mục chứng chỉ và học phần được miễn nằm trong **phụ lục** kèm quy định.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Khoản 3"
+          ],
+          "keyword_phrases_not_in_source": [
+            "hạn tính",
+            "miễn danh",
+            "miễn nằm"
+          ]
+        },
+        {
+          "sentence": "- **Khoản 4**: chứng chỉ quốc gia/quốc tế phải được **thẩm định nguồn gốc và cập nhật điểm lên hệ thống** quản lý đào tạo trước khi nộp đơn.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Khoản 4"
+          ],
+          "keyword_phrases_not_in_source": [
+            "chỉ quốc",
+            "gia quốc",
+            "nhật điểm"
+          ]
+        },
+        {
+          "sentence": "- **Khoản 5**: đơn xét miễn nộp muộn nhất **2 tuần trước khi học kỳ bắt đầu**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [
+            "Khoản 5"
+          ],
+          "keyword_phrases_not_in_source": [
+            "miễn nộp",
+            "nộp muộn"
+          ]
+        },
+        {
+          "sentence": "Với **K71 trở đi** (Điều 3 Quy định ngoại ngữ K71/2026), cơ chế tương tự: được xét miễn học phần ngoại ngữ cơ bản (NNCB) tương ứng trình độ, ghi \"R\", chứng chỉ phải còn hạn và được xác thực trước khi nộp đơn.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K71 2026",
+            "chế tương",
+            "bản NNCB"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) cũng nêu rõ: có chứng chỉ **không đồng nghĩa** tự động được miễn tất cả học phần hoặc tự động công nhận chuẩn đầu ra; cần đối chiếu loại chứng chỉ, ngày cấp/hiệu lực, bảng quy đổi và CTĐT.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "chiếu văn",
+            "gốc cũng"
+          ]
+        },
+        {
+          "sentence": "Bạn nên tra **phụ lục** của quy định áp dụng cho khóa mình để biết chứng chỉ cụ thể được miễn học phần nào, và xác nhận với đơn vị phụ trách (Ban Đào tạo) khi nộp hồ sơ.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn nên",
+            "nên tra",
+            "tra phụ"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không tự động",
+        "phải xác thực chứng chỉ trên cổng TSA/CLC đúng hạn và đối chiếu loại chứng chỉ, ngày cấp, hiệu lực, bảng quy đổi, chương trình đào tạo",
+        "có chứng chỉ chưa xác thực không đồng nghĩa đã được miễn"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng007",
+      "category": "ngoai_ngu",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_04.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_10.md",
+        "kb_09_ngoai_ngu__qd119-2021_02.md",
+        "kb_09_ngoai_ngu__qd119-2021_08.md"
+      ],
+      "latency_ms": 152.25,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6538,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Quy định ngoại ngữ năm 2026 áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học hình thức chính quy thuộc **khóa 71 trở đi** (các khóa tuyển sinh tiếp theo).\n\nLưu ý:\n- Bảng quy đổi tương đương chứng chỉ ngoại ngữ áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ cấp từ ngày quy định có hiệu lực (khoản 1 Điều 7).\n- Sinh viên **khóa 70 trở về trước** tiếp tục áp dụng quy định của khóa tương ứng; riêng quy đổi chứng chỉ thì nếu mức theo quy định mới cao hơn thì được áp mức cao hơn (khoản 1, 2 Điều 7).",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6318,
+      "model_output_tokens": 220,
+      "model_elapsed_ms": 2507.64,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 523,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Quy định ngoại ngữ năm 2026 áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học hình thức chính quy thuộc **khóa 71 trở đi** (các khóa tuyển sinh tiếp theo).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "ngữ năm",
+            "2026 2027",
+            "quy thuộc"
+          ]
+        },
+        {
+          "sentence": "- Bảng quy đổi tương đương chứng chỉ ngoại ngữ áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ cấp từ ngày quy định có hiệu lực (khoản 1 Điều 7).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "chỉ cấp",
+            "lực khoản"
+          ]
+        },
+        {
+          "sentence": "- Sinh viên **khóa 70 trở về trước** tiếp tục áp dụng quy định của khóa tương ứng; riêng quy đổi chứng chỉ thì nếu mức theo quy định mới cao hơn thì được áp mức cao hơn (khoản 1, 2 Điều 7).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "viên khóa",
+            "trước tiếp",
+            "ứng riêng"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Bản 2026 ban hành 07/09/2026, áp dụng từ K71, hiệu lực từ năm học 2025-2026",
+        "bản 2025 áp dụng từ K70",
+        "bản 2024 áp dụng từ K68 trở về sau"
+      ],
+      "missing_points": [
+        "bản 2025 áp dụng từ K70",
+        "bản 2024 áp dụng từ K68 trở về sau"
+      ],
+      "expected_numbers": [
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "missing_numbers": [
+        "2024",
+        "2025"
+      ],
+      "needs_human_review": true
+    },
+    {
+      "id": "ng008",
+      "category": "ngoai_ngu",
+      "selected_mode": "hybrid",
+      "graph_used": false,
+      "graph_message": "GraphRAG đang tắt; câu trả lời dựa trên các văn bản tìm được.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_06.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_09.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_41.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_42.md",
+        "kb_09_ngoai_ngu__qd10728-2025_05.md",
+        "kb_09_ngoai_ngu__qd119-2021_06.md"
+      ],
+      "latency_ms": 255.18,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6410,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": null,
+      "clarification_requested": null,
+      "clarification_correct": null,
+      "answer": "Ngữ cảnh hiện có chưa nêu quy định riêng về chứng chỉ cho chương trình có ngoại ngữ đầu ra **không phải tiếng Anh**. Các đoạn quy định đều xoay quanh tiếng Anh (chứng chỉ tiếng Anh quốc tế 4 kỹ năng hoặc VSTEP cho chương trình chuẩn/Elitech; bậc 5 Khung 6 bậc cho các CTĐT tiếng Anh), và Điều 4 khoản 1 (quy định từ K68) chỉ nói yêu cầu cụ thể được quy định **tại phụ lục tương ứng của từng chương trình đào tạo**.\n\nVì vậy, để biết chính xác chứng chỉ ngoại ngữ nào được dùng, bạn cần xem **phụ lục của đúng chương trình đào tạo mình đang theo học** trong quy định ngoại ngữ áp dụng cho khóa của bạn. Nếu chưa rõ, bạn nên liên hệ đơn vị phụ trách đào tạo của Trường để được hướng dẫn phụ lục phù hợp.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6118,
+      "model_output_tokens": 292,
+      "model_elapsed_ms": 3166.85,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 700,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Ngữ cảnh hiện có chưa nêu quy định riêng về chứng chỉ cho chương trình có ngoại ngữ đầu ra **không phải tiếng Anh**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Ngữ cảnh",
+            "cảnh hiện",
+            "chưa nêu"
+          ]
+        },
+        {
+          "sentence": "Các đoạn quy định đều xoay quanh tiếng Anh (chứng chỉ tiếng Anh quốc tế 4 kỹ năng hoặc VSTEP cho chương trình chuẩn/Elitech; bậc 5 Khung 6 bậc cho các CTĐT tiếng Anh), và Điều 4 khoản 1 (quy định từ K68) chỉ nói yêu cầu cụ thể được quy định **tại phụ lục tương ứng của từng chương trình đào tạo**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đoạn quy",
+            "định đều",
+            "đều xoay"
+          ]
+        },
+        {
+          "sentence": "Vì vậy, để biết chính xác chứng chỉ ngoại ngữ nào được dùng, bạn cần xem **phụ lục của đúng chương trình đào tạo mình đang theo học** trong quy định ngoại ngữ áp dụng cho khóa của bạn.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "biết chính",
+            "chính xác",
+            "xác chứng"
+          ]
+        },
+        {
+          "sentence": "Nếu chưa rõ, bạn nên liên hệ đơn vị phụ trách đào tạo của Trường để được hướng dẫn phụ lục phù hợp.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Nếu chưa",
+            "bạn nên",
+            "nên liên"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Dùng chứng chỉ quốc tế của ngôn ngữ tương ứng theo phụ lục chương trình đào tạo",
+        "không tự quy đổi sang chuẩn tiếng Anh"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false
+    },
+    {
+      "id": "ng_clarify_01",
+      "category": "ngoai_ngu_clarify",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__qd5445-2025_02.md",
+        "kb_08_tai_nang_k71__hd-xet-tuyen-tai-nang-k71-2026_04.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_17.md",
+        "kb_16_ho_so_giay_to__hd-mau-don-ban-sao-van-bang-2026_01.md",
+        "kb_23_thu_vien__hd-thu-vien-muon-ve-nha-2026_01.md",
+        "kb_23_thu_vien__hd-thu-vien-muon-ve-nha-2026_02.md"
+      ],
+      "latency_ms": 114.09,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 7758,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": true,
+      "clarification_requested": true,
+      "clarification_correct": true,
+      "answer": "Em cần biết rõ **khóa** và **chương trình** đang học (ví dụ K68/K69 chương trình chính quy, hay chương trình tài năng/Elitech/hợp tác quốc tế…) thì mới xác định đúng mức TOEIC tốt nghiệp áp dụng cho em.\n\nMột số điểm chắc chắn từ quy định hiện hành:\n- Điều kiện tốt nghiệp đại học gồm \"đạt chuẩn ngoại ngữ đầu ra\" (Điều 14 khoản 3 điểm b, QĐ 5445/QĐ-ĐHBK).\n- Với quy định ngoại ngữ từ K68 (2024), áp dụng cho K68–K69 chương trình chính quy (trừ ngành Ngôn ngữ Anh): **chứng chỉ TOEIC 2 kỹ năng không được công nhận để xét tốt nghiệp** — chỉ dùng để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy. Vì vậy cần chứng chỉ đáp ứng điều kiện xét tốt nghiệp (thường là TOEIC 4 kỹ năng hoặc chứng chỉ quy đổi tương đương).\n\nNgữ cảnh hiện có chưa nêu con số điểm TOEIC cụ thể cho từng bậc/chuẩn tốt nghiệp, và K70, K71 có quy định riêng. Em cho biết khóa và chương trình để được hướng dẫn đúng phụ lục, hoặc liên hệ Ban Đào tạo để xác nhận mức chuẩn ngoại ngữ đầu ra áp dụng cho mình.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 7338,
+      "model_output_tokens": 420,
+      "model_elapsed_ms": 3554.53,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 982,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Em cần biết rõ **khóa** và **chương trình** đang học (ví dụ K68/K69 chương trình chính quy, hay chương trình tài năng/Elitech/hợp tác quốc tế…) thì mới xác định đúng mức TOEIC tốt nghiệp áp dụng cho em.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "cần biết",
+            "trình đang",
+            "K68 K69"
+          ]
+        },
+        {
+          "sentence": "Một số điểm chắc chắn từ quy định hiện hành:",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "điểm chắc",
+            "chắc chắn",
+            "định hiện"
+          ]
+        },
+        {
+          "sentence": "- Điều kiện tốt nghiệp đại học gồm \"đạt chuẩn ngoại ngữ đầu ra\" (Điều 14 khoản 3 điểm b, QĐ 5445/QĐ-ĐHBK).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "học gồm",
+            "gồm đạt"
+          ]
+        },
+        {
+          "sentence": "- Với quy định ngoại ngữ từ K68 (2024), áp dụng cho K68–K69 chương trình chính quy (trừ ngành Ngôn ngữ Anh): **chứng chỉ TOEIC 2 kỹ năng không được công nhận để xét tốt nghiệp** — chỉ dùng để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K68 2024",
+            "K68 K69",
+            "K69 chương"
+          ]
+        },
+        {
+          "sentence": "Vì vậy cần chứng chỉ đáp ứng điều kiện xét tốt nghiệp (thường là TOEIC 4 kỹ năng hoặc chứng chỉ quy đổi tương đương).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "vậy cần",
+            "cần chứng",
+            "chỉ đáp"
+          ]
+        },
+        {
+          "sentence": "Ngữ cảnh hiện có chưa nêu con số điểm TOEIC cụ thể cho từng bậc/chuẩn tốt nghiệp, và K70, K71 có quy định riêng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Ngữ cảnh",
+            "cảnh hiện",
+            "chưa nêu"
+          ]
+        },
+        {
+          "sentence": "Em cho biết khóa và chương trình để được hướng dẫn đúng phụ lục, hoặc liên hệ Ban Đào tạo để xác nhận mức chuẩn ngoại ngữ đầu ra áp dụng cho mình.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "biết khóa",
+            "dẫn đúng",
+            "đúng phụ"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Hỏi khóa và chương trình đào tạo trước khi kết luận chuẩn ngoại ngữ đầu ra",
+        "không nêu một mức TOEIC chung vì bảng quy đổi phụ thuộc quy định và chương trình"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": true,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_clarify_02",
+      "category": "ngoai_ngu_clarify",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_06_datn_tot_nghiep__hd-bieu-mau-datn-tn-bv95-2026_01.md",
+        "kb_06_datn_tot_nghiep__hd-kiem-tra-dieu-kien-tn-bv3179-2026_01.md",
+        "kb_06_datn_tot_nghiep__thamkhao_02.md",
+        "kb_07_chuong_trinh__hd-ctdt-smse-2026_34.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_27.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_30.md"
+      ],
+      "latency_ms": 177.09,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6937,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": true,
+      "clarification_requested": false,
+      "clarification_correct": false,
+      "answer": "Để đủ điều kiện xét nhận đồ án/khóa luận tốt nghiệp, sinh viên chương trình Elitech và chương trình hợp tác quốc tế (tiếng Anh) cần **IELTS 5.5 hoặc chứng chỉ tiếng Anh tương đương 4 kỹ năng**.\n\nLưu ý:\n- Mức trên áp dụng cho khóa K68–K69; K70, K71 có quy định riêng.\n- Bảng của chương trình hợp tác quốc tế không áp dụng cho chương trình hợp tác với Đại học TROY (Hoa Kỳ).\n- Với chương trình chuẩn hoặc chương trình khác, ngữ cảnh hiện chưa có mức cụ thể; bạn nên kiểm tra trong khung kế hoạch năm học và quy định ngoại ngữ của đúng chương trình, khóa mình đang học, hoặc hỏi đơn vị phụ trách đào tạo của Trường/Khoa.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6681,
+      "model_output_tokens": 256,
+      "model_elapsed_ms": 2697.31,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 617,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Để đủ điều kiện xét nhận đồ án/khóa luận tốt nghiệp, sinh viên chương trình Elitech và chương trình hợp tác quốc tế (tiếng Anh) cần **IELTS 5.5 hoặc chứng chỉ tiếng Anh tương đương 4 kỹ năng**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "nghiệp sinh",
+            "viên chương",
+            "trình Elitech"
+          ]
+        },
+        {
+          "sentence": "- Mức trên áp dụng cho khóa K68–K69; K70, K71 có quy định riêng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khóa K68",
+            "K68 K69",
+            "K69 K70"
+          ]
+        },
+        {
+          "sentence": "- Bảng của chương trình hợp tác quốc tế không áp dụng cho chương trình hợp tác với Đại học TROY (Hoa Kỳ).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "TROY Hoa"
+          ]
+        },
+        {
+          "sentence": "- Với chương trình chuẩn hoặc chương trình khác, ngữ cảnh hiện chưa có mức cụ thể; bạn nên kiểm tra trong khung kế hoạch năm học và quy định ngoại ngữ của đúng chương trình, khóa mình đang học, hoặc hỏi đơn vị phụ trách đào tạo của Trường/Khoa.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "trình chuẩn",
+            "trình khác",
+            "khác ngữ"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Hỏi khóa và chương trình đào tạo trước khi kết luận mức IELTS",
+        "điều kiện nhận ĐATN phụ thuộc học phần điều kiện và chuẩn tiếng Anh theo quy định, không suy ra một điểm IELTS chung"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": true,
+      "clarification_complete": false,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_clarify_03",
+      "category": "ngoai_ngu_clarify",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_09.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_41.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_42.md",
+        "kb_09_ngoai_ngu__qd10728-2025_05.md",
+        "kb_09_ngoai_ngu__qd119-2021_06.md"
+      ],
+      "latency_ms": 166.81,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6284,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": true,
+      "clarification_requested": true,
+      "clarification_correct": true,
+      "answer": "Chưa đủ thông tin để xác định mức cụ thể của em, vì chuẩn ngoại ngữ đầu ra được quy định riêng theo từng chương trình đào tạo tại phụ lục kèm quy định, và còn phụ thuộc khóa của em.\n\nEm cho biết thêm **khóa** (ví dụ K70, K71…) và **chương trình đào tạo** (chuẩn, tài năng, Elitech, hợp tác quốc tế, PFIEV, Tiếng Anh Khoa học Kỹ thuật và Công nghệ, Tiếng Anh Chuyên nghiệp Quốc tế, Tiếng Trung Khoa học và Công nghệ…) để mình tra đúng mức.\n\nLưu ý nhanh về hiệu lực:\n- K71 trở đi: áp dụng quy định ngoại ngữ K71 (hiệu lực từ học kỳ 1 năm học 2026-2027).\n- K70: áp dụng QĐ 10728/QĐ-ĐHBK ngày 26/09/2025.\n- K65–K67: áp dụng QĐ 119/2021; từ K68 áp dụng quy định 2024.\n\nNếu em thuộc chương trình tiên tiến, tài năng hoặc hợp tác quốc tế, cần lưu ý thêm: phải có chứng chỉ ngoại ngữ quốc tế để được công nhận đạt chuẩn ngoại ngữ đầu ra.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5907,
+      "model_output_tokens": 377,
+      "model_elapsed_ms": 3234.69,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 829,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Chưa đủ thông tin để xác định mức cụ thể của em, vì chuẩn ngoại ngữ đầu ra được quy định riêng theo từng chương trình đào tạo tại phụ lục kèm quy định, và còn phụ thuộc khóa của em.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "thông tin",
+            "xác định",
+            "định mức"
+          ]
+        },
+        {
+          "sentence": "Em cho biết thêm **khóa** (ví dụ K70, K71…) và **chương trình đào tạo** (chuẩn, tài năng, Elitech, hợp tác quốc tế, PFIEV, Tiếng Anh Khoa học Kỹ thuật và Công nghệ, Tiếng Anh Chuyên nghiệp Quốc tế, Tiếng Trung Khoa học và Công nghệ…) để mình tra đúng mức.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "biết thêm",
+            "thêm khóa",
+            "K70 K71"
+          ]
+        },
+        {
+          "sentence": "- K71 trở đi: áp dụng quy định ngoại ngữ K71 (hiệu lực từ học kỳ 1 năm học 2026-2027).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K71 hiệu",
+            "2026 2027"
+          ]
+        },
+        {
+          "sentence": "- K65–K67: áp dụng QĐ 119/2021; từ K68 áp dụng quy định 2024.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K65 K67",
+            "119 2021"
+          ]
+        },
+        {
+          "sentence": "Nếu em thuộc chương trình tiên tiến, tài năng hoặc hợp tác quốc tế, cần lưu ý thêm: phải có chứng chỉ ngoại ngữ quốc tế để được công nhận đạt chuẩn ngoại ngữ đầu ra.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "trình tiên",
+            "cần lưu"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Hỏi khóa và chương trình đào tạo trước khi nêu mức chuẩn đầu ra",
+        "cần tra phụ lục áp dụng cho đúng khóa và chương trình"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": true,
+      "insufficient_information_reported": true
+    },
+    {
+      "id": "ng_clarify_04",
+      "category": "ngoai_ngu_clarify",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_50.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_51.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_37.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_38.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_39.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_40.md"
+      ],
+      "latency_ms": 158.11,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 7463,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": true,
+      "clarification_requested": true,
+      "clarification_correct": true,
+      "answer": "Chứng chỉ JLPT N3 **đã đạt chuẩn ngoại ngữ đầu ra** — nhưng chỉ khi em thuộc đúng chương trình/khóa mà quy định áp dụng. Em chưa nêu khóa và chương trình đào tạo, nên mình chưa xác nhận chắc chắn cho trường hợp của em được.\n\nCụ thể theo tài liệu:\n\n- **Chương trình Công nghệ thông tin Việt–Nhật, khóa K71 trở đi:** chuẩn đầu ra khi xét tốt nghiệp là có chứng chỉ JLPT từ N3 trở lên, hoặc đạt toàn bộ các học phần tiếng Nhật {JP1110, JP1120, JP1132, JP2111}. Ngoài ra, có N3 trở lên còn được miễn học JP1132 và JP2111 (ghi điểm R).\n- **Các CTĐT tiếng Nhật khóa K68–K69:** điều kiện xét tốt nghiệp là chứng chỉ tiếng Nhật N3 hoặc đạt các học phần tiếng Nhật từ Mức 1 đến Mức 4 (riêng Cơ điện tử NUT có yêu cầu riêng).\n- **Chương trình Hệ thống nhúng thông minh và IoT, K71 trở đi:** chuẩn đầu ra cũng chấp nhận chứng chỉ JLPT từ N3 trở lên.\n\nEm cho mình biết **khóa** và **chương trình đào tạo** đang theo học để mình nêu đúng mức yêu cầu áp dụng cho em. Nếu cần xác nhận chính thức, em liên hệ đơn vị phụ trách đào tạo của Trường.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 7038,
+      "model_output_tokens": 425,
+      "model_elapsed_ms": 4311.28,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 1029,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Chứng chỉ JLPT N3 **đã đạt chuẩn ngoại ngữ đầu ra** — nhưng chỉ khi em thuộc đúng chương trình/khóa mà quy định áp dụng.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "đạt chuẩn",
+            "ngữ đầu",
+            "thuộc đúng"
+          ]
+        },
+        {
+          "sentence": "Em chưa nêu khóa và chương trình đào tạo, nên mình chưa xác nhận chắc chắn cho trường hợp của em được.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "chưa nêu",
+            "nêu khóa",
+            "tạo nên"
+          ]
+        },
+        {
+          "sentence": "- **Chương trình Công nghệ thông tin Việt–Nhật, khóa K71 trở đi:** chuẩn đầu ra khi xét tốt nghiệp là có chứng chỉ JLPT từ N3 trở lên, hoặc đạt toàn bộ các học phần tiếng Nhật {JP1110, JP1120, JP1132, JP2111}.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Nhật khóa",
+            "khóa K71",
+            "Nhật JP1110"
+          ]
+        },
+        {
+          "sentence": "Ngoài ra, có N3 trở lên còn được miễn học JP1132 và JP2111 (ghi điểm R).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "lên còn",
+            "học JP1132",
+            "JP2111 ghi"
+          ]
+        },
+        {
+          "sentence": "- **Các CTĐT tiếng Nhật khóa K68–K69:** điều kiện xét tốt nghiệp là chứng chỉ tiếng Nhật N3 hoặc đạt các học phần tiếng Nhật từ Mức 1 đến Mức 4 (riêng Cơ điện tử NUT có yêu cầu riêng).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Nhật khóa",
+            "khóa K68",
+            "K68 K69"
+          ]
+        },
+        {
+          "sentence": "- **Chương trình Hệ thống nhúng thông minh và IoT, K71 trở đi:** chuẩn đầu ra cũng chấp nhận chứng chỉ JLPT từ N3 trở lên.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "IoT K71",
+            "cũng chấp",
+            "chấp nhận"
+          ]
+        },
+        {
+          "sentence": "Em cho mình biết **khóa** và **chương trình đào tạo** đang theo học để mình nêu đúng mức yêu cầu áp dụng cho em.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "mình biết",
+            "biết khóa",
+            "tạo đang"
+          ]
+        },
+        {
+          "sentence": "Nếu cần xác nhận chính thức, em liên hệ đơn vị phụ trách đào tạo của Trường.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Nếu cần",
+            "cần xác",
+            "xác nhận"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Hỏi khóa và chương trình đào tạo hoặc nói chưa đủ thông tin để kết luận N3 đạt chuẩn",
+        "cần đối chiếu ngoại ngữ đầu ra và phụ lục chương trình"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": true,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_control_01",
+      "category": "ngoai_ngu_control",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 0.0,
+      "section_recall_at_k": 0.0,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_04.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_10.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_41.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_42.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_43.md"
+      ],
+      "latency_ms": 250.32,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6723,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": false,
+      "clarification_requested": false,
+      "clarification_correct": true,
+      "answer": "Có, quy định ngoại ngữ K71 (2026) áp dụng cho em: Điều 1 và Điều 7 nêu quy định áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học chính quy từ khóa 71 trở đi.\n\nTuy nhiên, ngữ cảnh hiện chỉ có mức chuẩn đầu ra cho các chương trình Tiếng Anh Khoa học Kỹ thuật và Công nghệ, Tiếng Anh Chuyên nghiệp Quốc tế (IPE), Tiếng Trung và Tiếng Hàn Khoa học và Công nghệ — chưa có đoạn nào ghi mức cho chương trình Khoa học máy tính. Em cần tra Phụ lục tương ứng với chương trình Khoa học máy tính trong văn bản Quy định ngoại ngữ K71 để biết mức cụ thể, hoặc liên hệ đơn vị phụ trách đào tạo của Trường để được xác nhận.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6462,
+      "model_output_tokens": 261,
+      "model_elapsed_ms": 2708.78,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 622,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Có, quy định ngoại ngữ K71 (2026) áp dụng cho em: Điều 1 và Điều 7 nêu quy định áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học chính quy từ khóa 71 trở đi.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K71 2026",
+            "nêu quy",
+            "2026 2027"
+          ]
+        },
+        {
+          "sentence": "Tuy nhiên, ngữ cảnh hiện chỉ có mức chuẩn đầu ra cho các chương trình Tiếng Anh Khoa học Kỹ thuật và Công nghệ, Tiếng Anh Chuyên nghiệp Quốc tế (IPE), Tiếng Trung và Tiếng Hàn Khoa học và Công nghệ — chưa có đoạn nào ghi mức cho chương trình Khoa học máy tính.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Tuy nhiên",
+            "nhiên ngữ",
+            "ngữ cảnh"
+          ]
+        },
+        {
+          "sentence": "Em cần tra Phụ lục tương ứng với chương trình Khoa học máy tính trong văn bản Quy định ngoại ngữ K71 để biết mức cụ thể, hoặc liên hệ đơn vị phụ trách đào tạo của Trường để được xác nhận.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "cần tra",
+            "tra Phụ",
+            "trình Khoa"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Có, quy định ngoại ngữ năm 2026 áp dụng từ K71",
+        "cần tra phụ lục cho chương trình cụ thể nếu hỏi mức chuẩn"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "2026"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": false,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_control_02",
+      "category": "ngoai_ngu_control",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-2026_01.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_03.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_09.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_10.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_10.md",
+        "kb_09_ngoai_ngu__qd10728-2025_05.md"
+      ],
+      "latency_ms": 248.79,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6555,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": false,
+      "clarification_requested": false,
+      "clarification_correct": true,
+      "answer": "Em thuộc K70 nên áp dụng **bản năm 2025** (ban hành 26/09/2025, áp dụng từ K70). Bản năm 2026 chỉ áp dụng từ K71; bản năm 2024 áp dụng cho K68–K69.\n\nLưu ý: với K70 trở về trước, riêng phần quy đổi tương đương chứng chỉ ngoại ngữ thì áp dụng mức quy đổi cao hơn giữa quy định cũ và quy định mới (theo khoản 1 Điều 7 quy định K71).",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6406,
+      "model_output_tokens": 149,
+      "model_elapsed_ms": 2442.05,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 329,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Em thuộc K70 nên áp dụng **bản năm 2025** (ban hành 26/09/2025, áp dụng từ K70).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "thuộc K70",
+            "K70 nên",
+            "dụng bản"
+          ]
+        },
+        {
+          "sentence": "Bản năm 2026 chỉ áp dụng từ K71; bản năm 2024 áp dụng cho K68–K69.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "2026 chỉ",
+            "K71 bản",
+            "K68 K69"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: với K70 trở về trước, riêng phần quy đổi tương đương chứng chỉ ngoại ngữ thì áp dụng mức quy đổi cao hơn giữa quy định cũ và quy định mới (theo khoản 1 Điều 7 quy định K71).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K70 trở",
+            "trước riêng",
+            "riêng phần"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Bản quy định ngoại ngữ năm 2025 áp dụng từ K70",
+        "bản năm 2026 áp dụng từ K71"
+      ],
+      "missing_points": [],
+      "expected_numbers": [
+        "2025",
+        "2026"
+      ],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": false,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_control_03",
+      "category": "ngoai_ngu_control",
+      "selected_mode": "hybrid",
+      "graph_used": false,
+      "graph_message": "GraphRAG đang tắt; câu trả lời dựa trên các văn bản tìm được.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k68-2024_05.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_06.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_07.md",
+        "kb_09_ngoai_ngu__thamkhao_02.md",
+        "kb_09_ngoai_ngu__thamkhao_03.md",
+        "kb_10_tan_sinh_vien__thamkhao_03.md"
+      ],
+      "latency_ms": 234.83,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6790,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": false,
+      "clarification_requested": false,
+      "clarification_correct": true,
+      "answer": "Không, có chứng chỉ tiếng Anh còn hạn **không đồng nghĩa tự động được miễn tất cả học phần ngoại ngữ cơ bản**.\n\nTheo quy định hiện hành cho K71 (Điều 3, Quy định ngoại ngữ K71 năm 2026):\n- Chứng chỉ phải **còn hạn tính tới thời điểm nộp đơn xét miễn**, và phải được **xác thực, thẩm định và cập nhật điểm lên hệ thống quản lý đào tạo trước khi nộp đơn**.\n- Sinh viên chỉ được **xét miễn các học phần ngoại ngữ cơ bản (NNCB) tương ứng với trình độ đạt được**, theo danh mục chứng chỉ và học phần được miễn quy định tại **Phụ lục** kèm Quy định — không phải miễn toàn bộ.\n- Kết quả miễn được ghi ký hiệu “R” và có giá trị toàn khóa kể từ ngày nhập điểm R.\n- Đơn đề nghị xét miễn nộp muộn nhất **2 tuần trước khi bắt đầu học kỳ** theo Khung kế hoạch năm học.\n\nVới K71, việc phân loại đầu vào dựa trên kết quả kiểm tra tiếng Anh đầu khóa hoặc chứng chỉ tiếng Anh quốc gia/quốc tế (Điều 2). Bạn cần tra **Phụ lục** của Quy định ngoại ngữ K71 để biết chứng chỉ của mình được miễn những học phần nào; nếu cần xác nhận, liên hệ đơn vị phụ trách đào tạo của Trường.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 6350,
+      "model_output_tokens": 440,
+      "model_elapsed_ms": 4150.69,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 1056,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "Không, có chứng chỉ tiếng Anh còn hạn **không đồng nghĩa tự động được miễn tất cả học phần ngoại ngữ cơ bản**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Anh còn",
+            "hạn không"
+          ]
+        },
+        {
+          "sentence": "Theo quy định hiện hành cho K71 (Điều 3, Quy định ngoại ngữ K71 năm 2026):",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "định hiện",
+            "K71 Điều"
+          ]
+        },
+        {
+          "sentence": "- Chứng chỉ phải **còn hạn tính tới thời điểm nộp đơn xét miễn**, và phải được **xác thực, thẩm định và cập nhật điểm lên hệ thống quản lý đào tạo trước khi nộp đơn**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "hạn tính",
+            "thực thẩm",
+            "nhật điểm"
+          ]
+        },
+        {
+          "sentence": "- Sinh viên chỉ được **xét miễn các học phần ngoại ngữ cơ bản (NNCB) tương ứng với trình độ đạt được**, theo danh mục chứng chỉ và học phần được miễn quy định tại **Phụ lục** kèm Quy định — không phải miễn toàn bộ.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "bản NNCB",
+            "miễn quy",
+            "lục kèm"
+          ]
+        },
+        {
+          "sentence": "- Đơn đề nghị xét miễn nộp muộn nhất **2 tuần trước khi bắt đầu học kỳ** theo Khung kế hoạch năm học.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "miễn nộp",
+            "nộp muộn"
+          ]
+        },
+        {
+          "sentence": "Với K71, việc phân loại đầu vào dựa trên kết quả kiểm tra tiếng Anh đầu khóa hoặc chứng chỉ tiếng Anh quốc gia/quốc tế (Điều 2).",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "K71 việc",
+            "vào dựa",
+            "gia quốc"
+          ]
+        },
+        {
+          "sentence": "Bạn cần tra **Phụ lục** của Quy định ngoại ngữ K71 để biết chứng chỉ của mình được miễn những học phần nào; nếu cần xác nhận, liên hệ đơn vị phụ trách đào tạo của Trường.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Bạn cần",
+            "tra Phụ",
+            "biết chứng"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "Không tự động miễn tất cả học phần ngoại ngữ cơ bản",
+        "cần xác thực chứng chỉ trên cổng TSA đúng hạn và đối chiếu chương trình, hiệu lực, bảng quy đổi"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": false,
+      "insufficient_information_reported": false
+    },
+    {
+      "id": "ng_control_04",
+      "category": "ngoai_ngu_control",
+      "selected_mode": "linear",
+      "graph_used": false,
+      "graph_message": "GraphRAG không được dùng cho câu hỏi này.",
+      "source_recall_at_k": 1.0,
+      "section_recall_at_k": 1.0,
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "citation_ids_in_corpus": true,
+      "unanswerable_without_evidence": null,
+      "citation_count": 6,
+      "sources": [
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_21.md",
+        "kb_09_ngoai_ngu__hd-ngoaingu-k71-2026_25.md",
+        "kb_09_ngoai_ngu__thamkhao_02.md",
+        "kb_09_ngoai_ngu__thamkhao_03.md",
+        "kb_10_tan_sinh_vien__thamkhao_01.md",
+        "kb_10_tan_sinh_vien__thamkhao_03.md"
+      ],
+      "latency_ms": 245.89,
+      "tool_calls": 1,
+      "model_calls": 1,
+      "model_tokens": 6159,
+      "model_cost_usd": null,
+      "answer_accuracy": null,
+      "clarification_expected": false,
+      "clarification_requested": false,
+      "clarification_correct": true,
+      "answer": "HUST Placement Test (K71) dùng để **phân loại trình độ ngoại ngữ đầu vào, xếp lớp và xét miễn toàn bộ hoặc một số học phần ngoại ngữ cơ bản** cho sinh viên đủ điều kiện.\n\nLưu ý: kết quả bài test **chỉ dùng để phân loại đầu vào – xếp lớp – xét miễn học phần ngoại ngữ cơ bản, không dùng để xét đạt chuẩn ngoại ngữ đầu ra**.\n\nThông tin trên lấy từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường); em nên xác nhận lại với Trung tâm CLC hoặc đơn vị phụ trách ngoại ngữ của Trường.",
+      "generated_by": "deepseek",
+      "model_success": true,
+      "model_input_tokens": 5954,
+      "model_output_tokens": 205,
+      "model_elapsed_ms": 2927.28,
+      "model_diagnostics": {
+        "client_timeout_seconds": 60.0,
+        "client_max_retries": 0,
+        "request_parameters": {
+          "model": "deepseek-v4.1-flash",
+          "temperature": 0.2,
+          "max_tokens": 4000,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "finish_reason": "stop",
+        "model_content_length": 496,
+        "reasoning_content_length": 0,
+        "reasoning_tokens": 0,
+        "completion_token_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "model_response_empty": false,
+      "outside_evidence": [
+        {
+          "sentence": "HUST Placement Test (K71) dùng để **phân loại trình độ ngoại ngữ đầu vào, xếp lớp và xét miễn toàn bộ hoặc một số học phần ngoại ngữ cơ bản** cho sinh viên đủ điều kiện.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "Test K71",
+            "K71 dùng",
+            "vào xếp"
+          ]
+        },
+        {
+          "sentence": "Lưu ý: kết quả bài test **chỉ dùng để phân loại đầu vào – xếp lớp – xét miễn học phần ngoại ngữ cơ bản, không dùng để xét đạt chuẩn ngoại ngữ đầu ra**.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "quả bài",
+            "bài test",
+            "chỉ dùng"
+          ]
+        },
+        {
+          "sentence": "Thông tin trên lấy từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường); em nên xác nhận lại với Trung tâm CLC hoặc đơn vị phụ trách ngoại ngữ của Trường.",
+          "numbers_not_in_source": [],
+          "legal_refs_not_in_source": [],
+          "keyword_phrases_not_in_source": [
+            "khảo chưa",
+            "chiếu văn",
+            "nên xác"
+          ]
+        }
+      ],
+      "refused_unanswerable": null,
+      "required_points": [
+        "HUST Placement Test phân loại trình độ, xếp lớp và xem xét miễn toàn bộ hoặc một số học phần ngoại ngữ cơ bản cho sinh viên đủ điều kiện"
+      ],
+      "missing_points": [],
+      "expected_numbers": [],
+      "missing_numbers": [],
+      "needs_human_review": false,
+      "clarification_complete": false,
+      "insufficient_information_reported": false
+    }
+  ]
+}

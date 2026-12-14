@@ -1,0 +1,223 @@
+# MCP server và MCP tool (tab MCP)
+
+Chủ dự án yêu cầu ngày 2026-12-09: thêm một tab để chuẩn hóa API của app thành MCP, và quản lý MCP server cùng MCP
+tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main_path_plan.md](agent_main_path_plan.md) ở phần
+server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
+server ngoài app».
+
+## Quyết định (chủ dự án, 2026-12-09)
+
+| # | Câu hỏi | Chốt |
+|---|---|---|
+| M1 | Làm đến đâu? | Trang quản lý, và MCP chạy thật: app phục vụ giao thức MCP tại `http://127.0.0.1:8000/mcp/<server>`. Chưa tạo endpoint điểm hay thời khóa biểu mới |
+| M2 | Tool ghi (POST/PUT/PATCH/DELETE), như `subject_registration`? | Được phép, nhưng mỗi lần gọi phải chờ sinh viên bấm «Cho phép một lần» trên trang MCP rồi mới gửi |
+| M3 | Endpoint trỏ tới đâu? | Tool tự khai báo: chỉ API của chính app (`127.0.0.1:8000` / `localhost:8000`). Từ 2026-12-11 một server có thể là MCP server ngoài app (`url:`), mỗi lần gọi chờ duyệt trong chat |
+| M4 | Tool đặt ở đâu? | Trong thư mục riêng `mcp_servers/` ở gốc repo, không trong `skills/`. Thư mục skill chỉ chứa script; `SKILL.md` ghi tên tool cần gọi (`mcp__<server>__<tool>`) |
+| M5 | Script nào thành MCP? | Mọi code đọc của skill dùng lại được (chủ dự án: «tất cả các tệp .py … nếu có thể tái sử dụng thì đều chuẩn hóa thành MCP»), mỗi skill một server tên trùng thư mục skill. Tool lập nháp không ra MCP (xem «Tool MCP của các skill») |
+
+## Khái niệm
+
+- **MCP tool** bọc một API để agent dễ gọi. Tool có tên, mô tả (để agent biết khi nào gọi), schema đầu vào, và
+  endpoint mà nó bọc. Nhiều agent có thể gọi cùng một tool.
+- **MCP server** chứa nhiều tool. Tên tool mà agent thấy là `mcp__<server>__<tool>`.
+
+## Bố cục và code
+
+- `mcp_servers/<server>/server.yaml` (`title`, `description`, `external`) và `mcp_servers/<server>/tools/<tool>.yaml`
+  (`description`, `method`, `endpoint`, `params`). Cách viết tệp xem [mcp_servers/README.md](../mcp_servers/README.md).
+  Server của các skill nằm sẵn trong repo (mục dưới); sinh viên có thể thêm server của mình trên trang MCP.
+- `app/core/mcp/`:
+  - `catalog`: đọc và ghi các tệp YAML; kiểm tên (chữ thường, số, `_` đơn) và đối số; dựng `inputSchema`.
+  - `endpoints`: route nào được bọc (lấy từ OpenAPI của app, trừ các tiền tố bị cấm) và request mà một lời gọi tạo ra.
+  - `approvals`: các lời gọi tool ghi đang chờ duyệt.
+  - `protocol`: JSON-RPC của MCP.
+  - `routes`: API của trang (`/v1/mcp/…`) và endpoint MCP.
+  - `client`: client MCP nội bộ của vòng agent (mục «Agent của BK-Agent gọi tool MCP»).
+  - `remote`: client Streamable HTTP cho MCP server ngoài app.
+- `app/core/agent/calls.py`: thẻ «Cho phép một lần» trong chat cho tool hỏi trước (mục «Server sinh viên thêm và server
+  ngoài app»).
+- Trang: `web/src/mcp/` (`McpPage.tsx`, `ToolEditor.tsx`), route `/mcp`, mục «MCP» ở thanh bên.
+
+## Tool MCP của các skill
+
+Code đọc dùng lại được của một skill được khai báo trong `scripts/skill.py` là `Skill.api_tools`. Cách khai báo dùng
+lại `AgentTool` (tên, mô tả, model tham số, `run`), nên vẫn là code của skill. Mỗi khai báo thành:
+
+1. một API `POST /v1/tools/<id skill>/<tool>`, thân JSON là tham số (`app/core/mcp/skill_api.py`). OpenAPI ghi
+   `x-read-only`, nên gọi qua MCP không cần duyệt. Tool cần ngữ cảnh lượt chat được ngữ cảnh mới: giờ hiện tại,
+   scratch rỗng. `ToolRetry` / `ToolStop` trả 409;
+2. một tool MCP `mcp_servers/<thư mục skill>/tools/<tool>.yaml`, sinh bằng
+   `scripts/sync_mcp_tools.py` (chỉ ghi tệp còn thiếu, `--force` ghi lại, `--check` chỉ kiểm). Test giữ endpoint và
+   tham số khớp code;
+3. một dòng trong mục «Tool MCP» ở phần thân `SKILL.md` (test giữ khớp với server của skill).
+
+| Server | Tool | Chạy code |
+|---|---|---|
+| `student_qa` | `search_regulations`, `get_source_document` | `POST /retrieval`, `GET /v1/sources/document` (YAML viết tay) |
+| `personal_calendar` | `read_schedule`, `find_free_slots`, `reminder_channels`; `export_ics` | `agent_tools.py`; `GET /v1/calendar/classes.ics` (YAML viết tay) |
+| `timetable_lookup` | `read_timetable`, `read_portal_timetable`, `classes_on`, `compare_timetable` | `agent_tools.py` (`lookup`, `portal_timetable`), `api_tools.py` (`saved_days`, `compare`) |
+| `study_profile` | `read_graph`, `check_registration`, `upcoming_deadlines` | `agent_data.py`, `api_tools.py` (`course_checks`, `private_graph`) |
+| `academic_progress` | `get_gpa`, `get_marks`, `get_program`, `estimate_progress` | `progress`, `portal_marks`, `portal_program` |
+| `custom_skills` | `list_user_skills` | `agent_tools.py` |
+| `wayfinding` | `find_place`, `get_directions`, `next_class` | `api_tools.py` (`places`, `directions`, `next_class`) |
+| `student_requests` | `list_request_templates` | `GET /v1/student-requests` (YAML viết tay; không soạn, không gửi thư) |
+| `study_projects` | `list_projects`, `get_project`, `list_project_documents`; `search_project_documents` | `GET /v1/projects…` (YAML viết tay); `api_tools.py` (`project_documents`) |
+| `document_reader` | `ocr_image` | `api_tools.py` (`ocr.read_image_bytes`, chỉ Tesseract cục bộ, ảnh ≤ 5 MB) |
+| `academic_registration` | `plan_classes` | `api_tools.py` (`class_table.plan_with_wishes`, cùng code với bản nháp đăng ký; chỉ xếp lớp, không tạo nháp) |
+| `bk_memory` (lõi) | `read_memory` | `GET /v1/memory` (YAML viết tay) |
+| `bk_agent` (lõi) | `school_week`; `list_skills` | `app/core/mcp/core_tools.py` ở `POST /v1/tools/core/school_week`; `GET /v1/skills` (YAML viết tay) |
+
+Tool bọc thẳng một route GET có sẵn là YAML viết tay; `sync_mcp_tools.py` không đụng tới chúng.
+
+`get_gpa`, `get_marks` và `get_program` mới có ở dạng API. Chúng không được thêm vào danh mục tool của vòng agent,
+nên prompt agent và golden không đổi.
+
+**Tool ghi qua bản nháp** (đợt M3, `Skill.draft_api_tools`, `app/core/mcp/drafts.py`): `personal_calendar`
+`draft_calendar_change` (thêm/sửa/xóa lịch theo ngày giờ cụ thể), `draft_google_copy` (đưa lịch nhắc lên Google) và
+`academic_registration` `draft_registration` (đăng ký/hủy lớp trên QLĐT; server này vì thế mặc định tắt với agent ngoài),
+`timetable_lookup` `draft_portal_timetable_calendar` (đưa các lớp trong TKB QLĐT vào lịch, mỗi lớp một lịch nhắc hằng
+tuần) và `draft_portal_timetable_refresh` (sửa phòng, giờ, tuần học, buổi nghỉ của lớp đã lưu theo QLĐT). Hai tool TKB
+cần `read_portal_timetable` trong 30 phút trước (bản đọc giữ trong tiến trình app, `portal_timetable.last()`; chưa
+đọc thì lời gọi lỗi, không có gì chờ duyệt); bản sửa đọc lại cổng khi lập nháp.
+1. `tools/call` gọi `POST /v1/drafts/<skill>/<tool>`: tool dựng ý định, TaskAgent lập bản nháp trong một **phiên ẩn**
+   (UUID riêng, `FORCED_INTENT`, không ghi tin nhắn chat nên không thành cuộc trò chuyện; `RECORD_MESSAGES`). Chưa
+   ghi gì.
+2. Không có bản nháp (thiếu ngày giờ, Google chưa kết nối…): agent nhận câu hỏi lại, không có gì chờ duyệt.
+3. Có bản nháp: lời gọi chờ trên trang MCP với **bản xem trước của thẻ chat** (bảng lịch; dòng «Nhắn 'chốt lịch'…»
+   bỏ đi), viền đỏ khi là thao tác xóa. Thông báo Windows khi cửa sổ ẩn.
+4. «Cho phép một lần» chạy `drafts.confirm` ngay trong lần bấm: TaskAgent xác nhận bằng `control="confirm"` +
+   `draft_hash` như nút trên thẻ chat (kiểm lại → thực hiện → receipt), rồi agent nhận biên nhận. Lỗi chỉ khi trạng
+   thái là `unavailable`/`interrupted`. «Từ chối» hủy bản nháp; hết hạn thì không làm gì.
+5. Việc dừng chờ sinh viên (đăng ký lớp: đăng nhập QLĐT, rồi reCAPTCHA): bản nháp đã xác nhận được giữ, lời gọi ở
+   trạng thái `continue`; trang MCP hiện lời của app với «Tiếp tục» (`drafts.resume` = «tiếp tục» như trong chat,
+   `POST /v1/mcp/calls/<id>/continue`) và «Dừng» (hủy như «hủy» trong chat, `…/stop`). Không ai bấm trong 15 phút
+   (`approvals.CONTINUE_SECONDS`) thì agent nhận lời cuối cùng và «chưa bấm Tiếp tục»; app không tự gửi lại.
+6. Phiên ẩn bị xóa khi lời gọi kết thúc; lời gọi hết hạn được dọn ở lần trang MCP hỏi lại (`drafts.sweep`, bỏ qua
+   phiên của lời gọi còn mở). Câu hỏi của lượt ẩn là tên tool + đối số, để kiểm tra «mã phải xuất hiện trong lời yêu
+   cầu» của TaskAgent thấy mã lớp người gọi đưa.
+
+`registry.validate`: tool lập nháp qua MCP phải dựng ý định TaskAgent (không mở thẻ riêng), không dùng ngữ cảnh lượt
+chat, và không bao giờ thuộc `student-requests` (mail). Tham số mảng đối tượng (`events`) mang `item_schema` (catalog
+chỉ kiểm là object; model của endpoint kiểm phần còn lại, 422 trả về cho agent).
+
+Không ra MCP:
+- **Tool chỉ mở thẻ hoặc soạn thư:** `compose_message`, `open_*`, `show_*`, `use_user_skill`, `draft_calendar`
+  (chọn `slot_id` của lần tìm giờ trống trong cùng một run). Mail không bao giờ qua MCP.
+- **Phần còn lại của `scripts/`:** module nội bộ của các tool trên (parse trang, truy hồi, index, router, `skill.py`).
+  Chúng không có đầu vào/đầu ra đứng riêng.
+
+## Agent của BK-Agent gọi tool MCP (đợt M4, 2026-12-11)
+
+Trên đường chính (`AGENT_MAIN_PATH`), vòng agent dùng cùng tên tool với agent ngoài (`app/core/agent/mcp_tools.py`):
+
+- **Tool có bản MCP cùng tên** trong `mcp_servers/<thư mục skill>/tools/` mang tên `mcp__<thư mục>__<tool>` trong
+  danh mục, chỉ mục «Các skill», chữ của prompt và mục «Action và tool» của `SKILL.md`. Tool vẫn chạy trong tiến
+  trình bằng code của skill: tool đọc giữ `scratch` của lượt (`find_free_slots` → `draft_calendar`), tool lập nháp
+  (`draft_registration`, `draft_calendar_change`, `draft_google_copy`, `draft_portal_timetable_*`) vẫn kết thúc ở thẻ «Cho phép một lần» trong
+  chat, không chờ trên trang MCP.
+- **Tool đọc chỉ có ở MCP** (`get_gpa`, `plan_classes`, `school_week`, `next_class`, …) vào danh mục với tên MCP và
+  `inputSchema` của nó; vòng agent gọi qua client MCP nội bộ (`app/core/mcp/client.py`: `tools/call` của `protocol`
+  trong tiến trình, `external=False` nên công tắc «Cho agent ngoài gọi» không áp dụng). `app/main.py` gắn client với
+  `routes.forwarder(app)`. Client chỉ gọi tool đọc (không lập nháp, không cần duyệt); lỗi tham số trả về thành
+  `ToolRetry` để model sửa. `mcp_tools.EXCLUDED` ghi tool vòng agent không dùng và lý do (`list_skills`, `ocr_image`,
+  `export_ics`, `get_directions`).
+- Tool không có bản MCP giữ tên cũ: các thẻ chat (`draft_calendar`, `show_directions`, `open_request_form`,
+  `compose_message`, `show_waiting_draft`, …). Mail không bao giờ là tool MCP.
+- Khi tắt `AGENT_MAIN_PATH`, prompt cũ (`agent_decide_prompt_legacy.txt`) và tên cũ giữ nguyên.
+- Eval trước/sau: `evals/agent/runs/main_path_20261211_before_m4.json` và `…_after_m4.json`.
+
+## Server sinh viên thêm và server ngoài app (2026-12-11)
+
+Chủ dự án chốt ngày 2026-12-11: chỉ HTTP (không stdio), duyệt **mọi lần gọi**, sau khi duyệt agent đi tiếp, không xác
+thực.
+
+- **Server sinh viên thêm trên trang MCP** (bọc API của app): vòng agent trên đường chính thấy tool của nó với tên
+  `mcp__<server>__<tool>`. Tool đọc gọi thẳng qua client nội bộ; tool ghi là tool **hỏi trước**.
+- **MCP server ngoài app**: trên trang MCP chọn «MCP server bên ngoài (URL)» và nhập URL Streamable HTTP. `server.yaml`
+  ghi `url:`; app gọi `tools/list` ngay khi thêm và khi bấm «Làm mới», lưu danh sách vào `remote_tools.yaml` (tên
+  `[A-Za-z0-9_-]{1,64}`, mô tả tối đa 1.000 ký tự, schema tối đa 8.000 ký tự). Mọi tool của server ngoài là tool hỏi
+  trước, kể cả tool server tự ghi `readOnlyHint` (trang chỉ hiện gợi ý «server ghi “chỉ đọc”»).
+  - URL chỉ `http`/`https`; từ chối URL có user/password, có `#…`, hoặc trỏ vào chính app (cổng 8000 trên máy).
+  - `remote.py`: mỗi request mở một phiên riêng (`initialize` → `notifications/initialized` → request), nhận JSON
+    hoặc SSE, giữ `Mcp-Session-Id`, không theo chuyển hướng, chờ tối đa 30 giây, trả lời tối đa 2 MB, kết quả cắt ở
+    20.000 ký tự.
+  - Server ngoài không được app phục vụ lại ở `/mcp/<server>` (không có công tắc «Cho agent ngoài gọi»), không sửa tool
+    được trên trang.
+- **Tool hỏi trước** (`mcp_tools.asks_first`, `agent/calls.py`): khi model chọn, app kiểm đối số trước (tham số của
+  catalog, hoặc khóa bắt buộc của schema server ngoài; sai thì `ToolRetry`), rồi run dừng ở thẻ `mcp_call` trong chat
+  (trạng thái `awaiting_call`): tên server, dữ liệu đi đâu (URL ngoài app hoặc «API của app»), đối số. Nút «Cho phép
+  một lần» / «Từ chối và góp ý» gửi một lượt chat có `ChatRequest.mcp_call {call_id, nonce, allow}`; `turn_intent` biến
+  nó thành tiếp tục run, `runtime._answered_call` kiểm id, nonce (so hằng thời gian) và hạn 10 phút, gọi tool đúng một
+  lần, ghi kết quả vào vết rồi vòng agent đi tiếp. Gõ «ok» hay «tiếp tục» không bao giờ là duyệt; thẻ cũ hay đã trả lời
+  chỉ được báo là đã đóng. Tool ghi của server sinh viên được duyệt ở thẻ này thì chạy qua `client.call_approved`
+  (không chờ lần nữa trên trang MCP; không bao giờ là endpoint `/v1/drafts/…`).
+- Tool của server ngoài không bao giờ tự chạy, nên không thể gửi dữ liệu ra ngoài khi sinh viên chưa thấy đối số.
+
+## Giao thức
+
+- MCP bản 2025-06-18 (nhận cả 2025-03-26 và 2024-11-05), transport Streamable HTTP, chỉ trả JSON: không có SSE,
+  không có session. `GET`/`DELETE /mcp/<server>` trả 405.
+- Hỗ trợ `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`,
+  `resources/templates/list`, `prompts/list` và `prompts/get`; notification trả 202.
+- **Resource** (đợt M5): server của một skill có `skill: <id>` trong `server.yaml` (do `sync_mcp_tools.py` ghi, trang
+  MCP giữ nguyên khi sửa). `resources/list`/`read` đi qua `GET /v1/skills/builtin/<id>/files[/<path>]`, nhưng chỉ
+  trả `SKILL.md` và `references/` (`protocol._documentation`): trang Skills hiện cả `scripts/` (chủ dự án,
+  2026-12-11), client MCP thì không bao giờ nhận mã. URI
+  `bk-agent://skill/<id>/<path>`; chỉ đọc được tệp của chính skill đó.
+- **Prompt** (đợt M5): `mcp_servers/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
+  Chỉ còn `student_qa/prompts/hoi.yaml`: `/hoi` là lệnh cố định duy nhất (chủ dự án, 2026-12-11, bỏ các prompt
+  `/tiendo`, `/tkb`, `/homnay`, `/chiduong`, `/lich`, `/dangky`, `/huylop`, `/don`, `/trogiup`). Chữ của prompt chỉ agent
+  gọi đúng tool MCP; test giữ mọi tool được nhắc là tool có thật.
+- Resource và prompt là tài liệu, không có dữ liệu của sinh viên, nên phục vụ cả khi «Cho agent ngoài gọi» tắt.
+- App tự viết phần giao thức, không dùng gói `mcp`, nên không thêm phụ thuộc.
+- `tools/list` gắn `readOnlyHint` / `destructiveHint` theo endpoint.
+- `tools/call` gửi request vào chính app ngay trong tiến trình (httpx `ASGITransport`), không đi qua socket; chờ tối đa
+  600 giây (tool đọc cổng có thể chờ sinh viên đăng nhập trong Chrome).
+  - Đối số sai, HTTP ≥ 400, bị từ chối hay hết hạn đều trả về kết quả `isError`.
+  - Kết quả dài quá 100.000 ký tự thì bị cắt.
+- Endpoint MCP từ chối Origin lạ (`require_loopback_origin`), để trang web khác không gọi được.
+
+## Bảo vệ
+
+- **Server có sẵn không xóa được** (chủ dự án, 2026-12-11): server đi kèm app (của mọi skill, `bk_agent`,
+  `bk_memory`) có `builtin: true` trong `server.yaml`. `DELETE /v1/mcp/servers/<server>` trả 403 (`catalog.BuiltinServer`)
+  và giữ nguyên thư mục; tool của nó cũng không xóa được (`DELETE …/tools/<tool>` trả 403) và không thêm tool mới được
+  (`PUT` một tool chưa có trả 403), để tool nào trong đó cũng là của app. Trang MCP hiện nhãn «có sẵn», không có nút
+  «Xóa» (server lẫn tool) và «＋ Thêm tool». Sửa mô tả server, tool hay công tắc vẫn được và giữ dấu;
+  `ServerIn` không nhận `builtin`, nên server tạo trên trang luôn xóa được. `sync_mcp_tools.py` ghi dấu cho server của
+  code, `bk_memory` ghi tay; `--check` (và test) báo server nào thiếu.
+- **«Cho agent ngoài gọi»** (chủ dự án, 2026-12-11; `external` trong `server.yaml`, công tắc trên từng server ở trang
+  MCP): tắt thì agent ngoài gọi qua `POST /mcp/<server>` vẫn `initialize`/`ping` được, nhưng `tools/list` và
+  `tools/call` trả lỗi JSON-RPC `-32001` (`protocol.NOT_ALLOWED`). Agent của app gọi trong tiến trình
+  (`protocol.handle(..., external=False)`, `routes.forwarder`) nên luôn gọi được. Mặc định tắt: server mới tạo trên
+  trang, và server có dữ liệu cá nhân (`personal_calendar`, `timetable_lookup`, `study_profile`, `academic_progress`,
+  `study_projects`, `custom_skills`, `wayfinding` vì `next_class` đọc lịch, `bk_memory`, `academic_registration` vì
+  `draft_registration` đăng ký trên tài khoản của sinh viên). Bật sẵn: `bk_agent`, `student_qa`, `student_requests`,
+  `document_reader`.
+- **Route không bọc được** (`endpoints.DENIED_PREFIXES`):
+  - `/mcp` và `/v1/mcp`, để một lời gọi không thể tự duyệt lời gọi khác;
+  - `/v1/chat`, vì một chữ «chốt» gửi qua tool sẽ xác nhận bản nháp mà không qua card;
+  - `/v1/student-requests/mail`: mail chỉ được gửi qua prepare → «Xác nhận gửi» → confirm;
+  - `/v1/skills/script-runs`, `/v1/google`, `/v1/telegram`, `/v1/desktop`, `/v1/models/signin`.
+- **Tool ghi:**
+  - Mỗi lời gọi chờ trên trang MCP, kèm tên tool, endpoint và đối số. Trang hỏi lại mỗi 2 giây; khi cửa sổ ẩn, app
+    hiện thông báo Windows.
+  - Lời gọi chưa được duyệt sau 3 phút thì hết hạn và không bao giờ được gửi về sau. Khi client MCP hủy request, lời
+    gọi cũng hết hạn.
+  - Tối đa 5 lời gọi chờ cùng lúc.
+  - Chỉ lưu trong bộ nhớ tiến trình: khởi động lại thì mất hết, và chưa lời gọi nào được gửi.
+- **Nút duyệt** (`http_guard.require_page_click`): phải là JSON và phải có Origin của chính app. Client MCP và script
+  không gửi Origin nên bị từ chối. Một chương trình trên máy vẫn có thể giả header; đây là cùng mô hình tin cậy với
+  các API khác của app (một người dùng, chỉ trên máy này).
+- `POST /retrieval` là POST chỉ đọc (`endpoints.READ_ONLY`), nên gọi được mà không cần duyệt.
+
+## Kết nối
+
+```powershell
+claude mcp add --transport http academic_progress http://127.0.0.1:8000/mcp/academic_progress
+```
+
+## Chưa làm
+
+- Chưa thử với một MCP server ngoài app thật (chỉ có test với server giả).
+- Không có stdio, OAuth hay token cho server ngoài (chủ dự án chốt «Không xác thực»).

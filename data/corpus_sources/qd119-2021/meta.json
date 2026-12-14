@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD%20NN%20DHCQ-2020-2021-1501.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-ve-phan-loai-trinh-do-dau-vao-va-chuong-trinh-hoc-chuan-ngoai-ngu-doi-voi-sinh-vien-he-dai-hoc-chinh-quy-tu-nam-2020-38018-post-1KXLn63aJvsE82YNOxRb",
+  "retrieved_on": "2026-11-14",
+  "sha256": "b1529ce07003568dd8458b84b149d0d681eb1b35ab485e0c3e61ca931b0a0223",
+  "bytes": 12550193,
+  "content_type": "application/pdf",
+  "pages": 22,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD%20NN%20DHCQ-2020-2021-1501.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=38018",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định về phân loại trình độ đầu vào và chương trình học, chuẩn ngoại ngữ đối với sinh viên hệ đại học chính quy từ năm 2020» trên e.hust.edu.vn"
+  }
+}

@@ -1,0 +1,9 @@
+description: 'Tìm một tòa, phòng hay mốc trong khu Bách khoa: tên, tầng (với phòng), tọa độ và cổng gần nhất. Chỉ đọc dữ liệu
+  bản đồ trên máy.'
+method: POST
+endpoint: /v1/tools/wayfinding/find_place
+params:
+- name: text
+  type: string
+  required: true
+  description: 'Tòa, phòng hay mốc: "D9", "D3-5 301", "thư viện"'

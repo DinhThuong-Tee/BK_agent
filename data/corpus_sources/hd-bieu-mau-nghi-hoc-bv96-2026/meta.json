@@ -1,0 +1,47 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/bieu-mau-xin-nghi-xin-thoi-hoc-xin-tiep-nhan-tro-lai-chuyen-truong-96-post-9oG4b0V74rcyevaKBzB3",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "a18c2c54c00bab358c3b97893eb1fe7113543d101e5fcad7ee5ec8c09c0fdaa1",
+  "bytes": 15668,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "Biểu mẫu xin chuyển hệ đào tạo sang hệ Vừa làm vừa học (mục 28)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu đăng ký học chuyển tiếp lên chương trình đào tạo kỹ sư (mục 26)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu xin nghỉ học dài hạn (mục 23)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu xin thôi học rút hồ sơ (mục 22)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu xin tiếp nhận trở lại học (mục 24)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu xin chuyển trường (mục 25)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Biểu mẫu xin chuyển ngành đào tạo (mục 27)",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/phong-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=96",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 96 trên e.hust.edu.vn («Biểu mẫu xin nghỉ, xin thôi học, xin tiếp nhận trở lại, chuyển trường»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.69"
+  }
+}

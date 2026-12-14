@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/118/cac-hoat-dong-chinh-dau-khoa-k71",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "99a76fba25d71f1fcd644d2d55dbe6ac8232e8f8c25a8254609cbb2cf8aee787",
+  "bytes": 3531,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 118,
+  "title": "Các hoạt động chính đầu khoá K71",
+  "time_create": "2026-08-11 11:00:15",
+  "links": [
+    {
+      "text": "https://nhaphoc.hust.edu.vn/",
+      "href": "https://nhaphoc.hust.edu.vn/"
+    },
+    {
+      "text": "Click vào đây để xem lịch chi tiết",
+      "href": "https://ctsv.hust.edu.vn/?fbclid=IwY2xjawTne9FwZG9mAWV4dG4DYWVtAjEwAGJyaWQRMVRmWkhzY1VHNVlMcEVHSGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEewhxbQk8iSZyHNjY276hO0y_YcI6MgX3OzWQ9D9lkNmkVYJGMKfOU8oKYMzM_aem_veBWjupK0eywruKawk9NlA#/nhap-hoc/thong-tin/43/lich-nop-ho-so-nhap-hoc-25-28-8-2026"
+    },
+    {
+      "text": "Những điều Tân sinh viên",
+      "href": "https://ctsv.hust.edu.vn/#/tan-sinh-vien/nhung-dieu-can-biet"
+    },
+    {
+      "text": "Hướng dẫn nhập học BKHN K71",
+      "href": "https://www.facebook.com/nhaphocbkhnK71"
+    }
+  ],
+  "embedded_images": 0
+}

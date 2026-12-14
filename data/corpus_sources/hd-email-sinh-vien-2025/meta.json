@@ -1,0 +1,59 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/57/huong-dan-nhan-va-su-dung-tai-khoan-email-sinh-vien-bach-khoa",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "51820a0b5055482d5269379181806fd7aa8acc329b2ea3ff20eeeba8a0a30bb5",
+  "bytes": 6325,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 57,
+  "title": "Hướng dẫn nhận và sử dụng tài khoản Email sinh viên Bách khoa",
+  "time_create": "2025-09-09 16:46:49",
+  "links": [
+    {
+      "text": "mailadmin@hust.edu.vn,",
+      "href": "mailto:mailadmin@hust.edu.vn,"
+    },
+    {
+      "text": "ctsv@hust.edu.vn)",
+      "href": "mailto:ctsv@hust.edu.vn"
+    },
+    {
+      "text": "https://outlook.office.com/",
+      "href": "https://outlook.office.com/"
+    },
+    {
+      "text": "https://nhaphoc.hust.edu.vn;",
+      "href": "https://nhaphoc.hust.edu.vn"
+    },
+    {
+      "text": "https://ctt.hust.edu.vn",
+      "href": "https://ctt.hust.edu.vn"
+    },
+    {
+      "text": "https://qldt.hust.edu.vn,",
+      "href": "https://qldt.hust.edu.vn,"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn",
+      "href": "https://ctsv.hust.edu.vn"
+    },
+    {
+      "text": "https://ctt.hust.edu.vn/account/resetpassword",
+      "href": "https://ctt.hust.edu.vn/account/resetpassword"
+    },
+    {
+      "text": "024.3868.1643",
+      "href": "tel:+842438681643"
+    },
+    {
+      "text": "024.3868.2203",
+      "href": "tel:+842438682203"
+    },
+    {
+      "text": "office-bknic@hust.edu.vn",
+      "href": "mailto:office-bknic@hust.edu.vn"
+    }
+  ],
+  "embedded_images": 0
+}

@@ -1,0 +1,21 @@
+"""Declaration of the built-in skill `academic-registration` (see app/core/skills/api.py)."""
+from app.core.skills.api import Skill, TaskAction
+
+from skills.academic_registration.scripts.agent_tools import DRAFT_REGISTRATION
+from skills.academic_registration.scripts.api_tools import PLAN_CLASSES
+from skills.academic_registration.scripts.task_registration import RegistrationTaskMixin
+
+SKILL = Skill(
+    id='academic-registration',
+    handler='task-agent',
+    version='1.0.0',
+    requires=('study-profile',),
+    actions=(
+        TaskAction('course_register', 70, method='registration'),
+        TaskAction('class_register', 80, method='registration'),
+    ),
+    agent_mixin=RegistrationTaskMixin,
+    agent_tools=(DRAFT_REGISTRATION,),
+    api_tools=(PLAN_CLASSES,),  # mcp_servers/academic_registration/
+    draft_api_tools=(DRAFT_REGISTRATION,),  # MCP write tool: approved, then «Tiếp tục» on the MCP page
+)

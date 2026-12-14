@@ -1,0 +1,141 @@
+# Skills cho BK-Copilot cá nhân
+
+Thư viện skills nằm tại [`user_skills/`](../user_skills/). File
+[`user_skills/skill.md`](../user_skills/skill.md) mô tả cấu trúc và cách dùng chung.
+Mỗi thư mục con là một skill. Có thể thêm bằng cách sửa trực tiếp thư mục hoặc
+tải ZIP ở trang `/skills`. Skill mẫu: [`study-plan/`](../user_skills/study-plan/).
+
+Các chức năng do ứng dụng cung cấp được đăng ký riêng dưới dạng **built-in skills**
+trong [`skills/registry.py`](../skills/registry.py) (mã ở `skills/<skill>/scripts/`, nối bằng `scripts/skill.py`; mô tả ở `skills/<skill>/SKILL.md`): hỏi đáp, lịch, đăng ký HUST,
+soạn đơn/email, hồ sơ học tập, dự án, kết nối, workflow và đọc tệp. Chúng được tự
+định tuyến từ nội dung chat và dùng handler đáng tin cậy của ứng dụng; trang Skills
+chỉ liệt kê, không cho bật/tắt. Skill ZIP của người dùng vẫn chỉ có capability tư
+vấn và không thể gọi handler.
+
+Lớp "skill tin cậy" cũ (mỗi skill có `skill.yaml`, `SKILL.md` và một `handler.py` chỉ gọi lại hàm
+được truyền vào, bật bằng cặp cờ `*_ENABLED`/`*_PATH_ENABLED`, cùng bộ định tuyến shadow
+`SKILL_ROUTER_ENABLED`) đã bị gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`: mọi cờ đều tắt và handler
+không thêm gì. Các nhánh trong `app/core/chat/api.py` gọi thẳng mã của từng skill. Năm ID cũ
+(`regulations-qa`, `student-forms`, `schedule-reminder`, `study-projects`, `study-profile`) vẫn được giữ
+chỗ trong `skills/registry.py` để skill ZIP không chiếm được.
+
+Skill soạn đơn/email (`student-requests`) cho xem trước rồi để sinh viên tự chọn mở ứng dụng mail hoặc
+tải `.txt`.
+
+Các mẫu đơn/email được định nghĩa trong `config/student_request_templates.yaml`.
+Mỗi mẫu chỉ chọn một dòng của bảng thủ tục Ban Đào tạo (bản đã đối chiếu trong
+`data/corpus_updates/hd-thu-tuc-ban-dao-tao-2026/`) và liệt kê các trường cần điền.
+Người nhận, nhãn tiêu đề `[Hạng mục viết tắt]`, nơi nộp trực tiếp và link mẫu đơn
+chính thức đều đọc từ bảng (`skills/student_requests/scripts/procedures.py`). Khi bảng
+không có email cho một thủ tục cần gửi email, thẻ báo rõ và không tạo mailto. Khi
+bảng mất dòng hoặc nhãn, mẫu bị ẩn và API trả lý do. Thêm thủ tục mới thì thêm một
+khối YAML; thứ tự các mẫu trong file cũng là thứ tự ưu tiên của từ khóa định tuyến.
+
+Gửi email thật qua Gmail/Outlook của chính sinh viên là tuỳ chọn, mặc định tắt
+(`STUDENT_MAIL_SEND_ENABLED=false`). Khi bật, có file cấu hình OAuth và sinh viên đã
+kết nối tài khoản, thẻ có thêm bước «Chuẩn bị gửi» → «Xác nhận gửi». Cách cấu hình
+và các rủi ro đã xử lý: `docs/student_mail.md`.
+
+Hỏi đáp trong dự án (`study-projects`) gọi `project_advisor.answer`; API tạo/sửa dự án và upload/xóa
+tài liệu đi đường riêng. Các phép kiểm tra hồ sơ học tập (tiên quyết, tín chỉ, trùng lịch) gọi thẳng
+`private_graph`; kết quả `clear` chỉ nói về lịch đã biết, không bảo đảm mọi lịch đều trống.
+
+```text
+user_skills/
+├── skill.md
+└── study-plan/
+    ├── skill.yaml
+    ├── skill.md
+    ├── requirements/plan-rules.md
+    ├── context/hust-study.md
+    ├── examples/two-week-plan.md
+    └── tools/study_blocks.py
+```
+
+## `skill.md` làm gì?
+
+Nó phải nói rõ **khi nào dùng skill**, **các bước xử lý**, **khi nào đọc từng
+tệp phụ** và **đầu ra mong muốn**. Với skill upload, có thể dùng `SKILL.md`
+hoặc `instructions.md` thay cho `skill.md` để giữ tương thích. File `skill.yaml`
+chứa metadata và quy tắc nạp file phụ; ví dụ:
+
+```yaml
+id: study-plan
+version: 1.0.0
+name: Lập kế hoạch học tập
+description: Lập kế hoạch theo mục tiêu và thời gian rảnh.
+activation:
+  - Lập kế hoạch học hoặc ôn thi theo thời hạn.
+capabilities: [advisory]
+tools: []
+data_scopes: []
+references:
+  - path: examples/two-week-plan.md
+    when: [2 tuần, ôn thi]
+  - path: requirements/plan-rules.md
+    when: [kế hoạch, lịch học]
+```
+
+Người dùng có thể hỏi tự nhiên, chẳng hạn “Lập kế hoạch ôn thi Giải tích trong
+2 tuần”. Bộ định tuyến chỉ đọc metadata (`id`, `name`, `description`, `activation`)
+của các skill đang bật, dùng model hiểu ngữ nghĩa để chọn tối đa ba skill nếu
+phù hợp rõ ràng. Nếu không rõ hoặc model định tuyến không sẵn sàng, ứng dụng
+tiếp tục luồng chatbot/GraphRAG. Các tác vụ cần xác nhận vẫn đi qua Agent hiện
+có trước khi định tuyến skill.
+
+Lệnh `/skill study-plan lập kế hoạch ôn thi 2 tuần` gọi trực tiếp skill được
+chỉ định, bỏ qua bước lựa chọn tự động. Skill không tồn tại hoặc đã tắt sẽ được
+thông báo rõ ràng. Sau khi chọn, ứng dụng mới đọc `skill.md` và chỉ nạp tài
+liệu phụ có từ khoá `references[].when` khớp câu hỏi. Những file không khai
+báo trong `references` được lưu nhưng không đưa vào prompt. Nhật ký lựa chọn,
+tệp đã nạp và kết quả thực thi nằm tại `logs/skills.log` (không ghi nội dung
+câu hỏi hoặc tài liệu vào nhật ký).
+
+## Upload và quản lý
+
+ZIP phải chứa `skill.yaml` và đúng một file hướng dẫn chính tại thư mục gốc.
+Có thể thêm file văn bản trong `examples/`, `requirements/`, `context/` và
+file `.py` trong `tools/`. ZIP tối đa 2 MB, tối đa 40 file và tối đa 256 KB
+sau giải nén. Đường dẫn tuyệt đối, `..`, symlink, tệp mã hoá hoặc tệp ngoài
+các thư mục cho phép bị từ chối.
+
+Gói mới bắt đầu ở trạng thái `pending_review`; nó chưa được router chọn và
+`/skill` chưa thể gọi nó. Người dùng xem nội dung hướng dẫn, publisher/hash và
+danh sách tệp trong chat hoặc trang Skills, rồi bấm **Duyệt và bật** để publish.
+Mỗi `skill_id` có phiên bản SemVer tăng dần; bản cũ được lưu ở
+`user_skills/<id>/versions/<version>/` và giữ để rollback. Bản chờ có thể bị từ chối
+và xóa trước khi publish.
+
+Mã trong `tools/` **không được tự thực thi** khi upload hoặc khi chat. Nó là
+nguồn tham khảo; chưa có executor/sandbox cho script ZIP. Skill ZIP hiện chỉ có
+capability advisory, không có data scopes/tools, không thể gửi email, sửa lịch
+hoặc gọi handler built-in. Built-in skills riêng vẫn dùng code đã đăng ký trong
+ứng dụng. Hướng dẫn được đưa vào prompt như dữ liệu không tin cậy, không có quyền
+ghi đè system policy.
+
+Trang `/skills` cho phép bật/tắt và xoá skill. Dữ liệu skill được lưu trong
+`user_skills/<id>/`; trạng thái bật/tắt nằm trong `user_skills/.skills.sqlite3`. Dữ liệu
+skill cũ ở `data/skills.sqlite3` được sao chép vào vị trí mới khi chạy lần đầu,
+không xoá bản cũ.
+
+API: `GET /v1/skills`, `POST /v1/skills` (`application/zip`),
+`PATCH /v1/skills/{id}` với `{"enabled": false}` và `DELETE /v1/skills/{id}`.
+
+## Ba vị trí hiện tại và cách thêm skill
+
+| Vị trí | Ai đọc | Vai trò |
+|---|---|---|
+| `user_skills/` | `skills/custom_skills/scripts/skills.py` | Gói local và ZIP của người dùng; trạng thái trong `user_skills/.skills.sqlite3`. |
+| `skills/student_qa/scripts/deepagents/` | `skills/student_qa/scripts/orchestrator.py` | `SKILL.md` của DeepAgents (`student-qa`), nhánh đang tắt. |
+| `skills/<skill>/` | `app/core/chat/api.py`, `app/core/tasks/task_agent.py` | Mã Python của skill do ứng dụng sở hữu. Mỗi skill nối mã ở `scripts/skill.py`, mô tả ở `SKILL.md`; danh mục và ID giữ chỗ ở `registry.py`. |
+
+`user_skills/` là gói của người dùng (chỉ tư vấn, không chạy mã). `skill/` được đổi tên thành `user_skills/`
+ngày 16/11/2026; đường dẫn ảo `/skills/student-qa/SKILL.md` mà agent DeepAgents đọc giữ nguyên.
+
+Để thêm skill tư vấn của người dùng, tạo ZIP theo mẫu `skill.yaml` ở trên,
+upload, đọc bản chờ và publish. Chỉ các tệp tham khảo khai báo mới được nạp
+theo nhu cầu; mã trong ZIP không chạy. Không đặt ID trùng built-in hoặc ID được giữ chỗ
+trong `skills/registry.py`.
+
+Để thêm skill **do ứng dụng sở hữu**: mã trong `skills/<skill>/`, một khai báo `skill.py` (route keyword,
+action của TaskAgent, hook), thêm skill vào `skills/registry.py`, ca định tuyến trong `evals/routing/` và test.

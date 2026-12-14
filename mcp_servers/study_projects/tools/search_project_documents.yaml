@@ -1,0 +1,17 @@
+description: 'Tìm trong tài liệu đã tải lên của một dự án học tập (PDF, Word, slide): trả các đoạn khớp câu hỏi kèm tên tệp
+  và trang/slide. Chỉ đọc.'
+method: POST
+endpoint: /v1/tools/study-projects/search_project_documents
+params:
+- name: project_id
+  type: string
+  required: true
+  description: id của dự án (từ list_projects)
+- name: question
+  type: string
+  required: true
+  description: Câu hỏi hoặc từ khóa
+- name: limit
+  type: integer
+  required: false
+  description: Số đoạn trả về; mặc định 5

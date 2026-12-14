@@ -1,0 +1,48 @@
+{"id": "th-001", "text": "hôm nay mình học những môn gì", "expect": "timetable", "why": "xem lớp học hôm nay"}
+{"id": "th-002", "text": "hom nay hoc gi", "expect": "timetable", "why": "không dấu, xem lớp hôm nay"}
+{"id": "th-003", "text": "mai e học phòng nào v ạ", "expect": "timetable", "why": "hỏi phòng học ngày mai"}
+{"id": "th-004", "text": "tkb tuần này của tớ", "expect": "timetable", "why": "xem tkb tuần này"}
+{"id": "th-005", "text": "tuần sau mik có mấy tiết", "expect": "timetable", "why": "số tiết tuần sau"}
+{"id": "th-006", "text": "tuần 12 mình học gì", "expect": "timetable", "why": "xem lớp tuần học số 12"}
+{"id": "th-007", "text": "thứ 5 tuần này có môn nào ko", "expect": "timetable", "why": "xem lớp một ngày cụ thể"}
+{"id": "th-008", "text": "ngày 24/11 tớ học ở đâu", "expect": "timetable", "why": "phòng học theo ngày"}
+{"id": "th-009", "text": "Cho mình xem thời khóa biểu tuần sau với", "expect": "timetable", "why": "xem tkb tuần sau"}
+{"id": "th-010", "text": "hnay có tiết j k mn", "expect": "timetable", "why": "viết tắt, lớp hôm nay"}
+{"id": "th-011", "text": "xuất tkb ra file ics giúp mình", "expect": "timetable", "why": "xuất tkb ra .ics"}
+{"id": "th-012", "text": "tải thời khóa biểu của em về dạng file để thêm vào app lịch trên điện thoại", "expect": "timetable", "why": "tải tkb thành file"}
+{"id": "th-013", "text": "export lịch học ra file ics cho mình import vào iphone", "expect": "timetable", "why": "xuất lịch học .ics"}
+{"id": "th-014", "text": "đối chiếu lịch học của mình với tkb mới của trường", "expect": "timetable", "why": "so lớp đã lưu với tkb mới"}
+{"id": "th-015", "text": "lớp của mình có bị đổi phòng trong tkb mới ko", "expect": "timetable", "why": "hỏi đổi phòng theo tkb mới"}
+{"id": "th-016", "text": "so sánh mấy lớp đã lưu với file thời khóa biểu mới xem có gì thay đổi không", "expect": "timetable", "why": "so sánh với file tkb mới"}
+{"id": "th-017", "text": "trong tkb mới có lớp nào của em bị hủy không ạ", "expect": "timetable", "why": "lớp đã lưu bị hủy trong tkb mới"}
+{"id": "th-018", "text": "sáng mai mấy giờ mình vào học nhỉ", "expect": "timetable", "why": "giờ học ngày mai"}
+{"id": "th-019", "text": "tuan thu 15 lich hoc cua minh the nao", "expect": "timetable", "why": "không dấu, lịch học tuần 15"}
+{"id": "th-020", "text": "Em chào ạ, cho em hỏi chiều thứ 2 tuần sau em có học môn nào không ạ?", "expect": "timetable", "why": "lịch sự, lớp một ngày cụ thể"}
+{"id": "th-021", "text": "nhắc mình 6h sáng mai dậy đi học", "expect": "task", "why": "đặt nhắc nhở"}
+{"id": "th-022", "text": "xóa lịch học nhóm tối nay", "expect": "task", "why": "xóa sự kiện cá nhân"}
+{"id": "th-023", "text": "đổi phòng lịch IT1110 thành D9-105", "expect": "task", "why": "sửa sự kiện, không phải đối chiếu"}
+{"id": "th-024", "text": "lịch của mình hôm nay có gì", "expect": "task", "why": "lịch cá nhân chung, không nói học"}
+{"id": "th-025", "text": "xem lịch tuần này", "expect": "task", "why": "lịch chung, không nhắc học/lớp"}
+{"id": "th-026", "text": "thêm sự kiện họp CLB lúc 19h thứ 6 tuần sau", "expect": "task", "why": "tạo sự kiện"}
+{"id": "th-027", "text": "dời lịch hẹn với thầy hướng dẫn sang 3h chiều mai giúp em", "expect": "task", "why": "dời sự kiện"}
+{"id": "th-028", "text": "đồng bộ lịch lên google calendar giúp mình", "expect": "task", "why": "đẩy lên Google Calendar"}
+{"id": "th-029", "text": "đăng ký lớp 742001", "expect": "task", "why": "đăng ký lớp trên cổng trường"}
+{"id": "th-030", "text": "huy lop 742001 giup minh", "expect": "task", "why": "hủy lớp trên cổng trường"}
+{"id": "th-031", "text": "tạo nhắc nhở nộp bài tập lớn trước 23h59 ngày 15/12", "expect": "task", "why": "tạo nhắc nhở"}
+{"id": "th-032", "text": "hủy cái nhắc ôn thi tối nay đi", "expect": "task", "why": "xóa nhắc nhở"}
+{"id": "th-033", "text": "lịch thi cuối kỳ học kỳ này khi nào vậy", "expect": "advisory", "why": "lịch thi của trường"}
+{"id": "th-034", "text": "học kỳ 2 năm nay bắt đầu từ ngày nào", "expect": "advisory", "why": "mốc thời gian học kỳ"}
+{"id": "th-035", "text": "nếu lớp bị hủy thì có được hoàn học phí không ạ", "expect": "advisory", "why": "quy định hoàn học phí"}
+{"id": "th-036", "text": "thủ tục đổi lớp như thế nào ạ", "expect": "advisory", "why": "thủ tục đổi lớp"}
+{"id": "th-037", "text": "muốn bảo lưu kết quả học tập thì làm sao", "expect": "advisory", "why": "thủ tục bảo lưu"}
+{"id": "th-038", "text": "môn IT3080 học về cái gì", "expect": "advisory", "why": "nội dung học phần"}
+{"id": "th-039", "text": "kỳ sau ngành KHMT nên đăng ký những môn nào", "expect": "advisory", "why": "tư vấn chọn môn"}
+{"id": "th-040", "text": "hoc lai 1 mon thi dong tien the nao", "expect": "advisory", "why": "quy định học lại"}
+{"id": "th-041", "text": "phòng D9-105 có máy chiếu với điều hòa không", "expect": "advisory", "why": "cơ sở vật chất phòng"}
+{"id": "th-042", "text": "tuần sau trường có được nghỉ lễ không", "expect": "advisory", "why": "lịch nghỉ của trường"}
+{"id": "th-043", "text": "một học kỳ được đăng ký tối đa bao nhiêu tín chỉ", "expect": "advisory", "why": "quy chế tín chỉ"}
+{"id": "th-044", "text": "tkb kỳ sau bao giờ trường công bố vậy mn", "expect": "advisory", "why": "thông tin chung của trường"}
+{"id": "th-045", "text": "hôm nay có phải hạn cuối đóng học phí không", "expect": "advisory", "why": "hạn học phí của trường"}
+{"id": "th-046", "text": "chỉ đường tới D9 với", "expect": "wayfinding", "why": "hỏi đường tới nhà D9"}
+{"id": "th-047", "text": "từ thư viện Tạ Quang Bửu sang C7 đi thế nào", "expect": "wayfinding", "why": "hỏi đường giữa hai điểm"}
+{"id": "th-048", "text": "lam sao de di den phong 301 nha D3", "expect": "wayfinding", "why": "không dấu, hỏi đường tới phòng"}

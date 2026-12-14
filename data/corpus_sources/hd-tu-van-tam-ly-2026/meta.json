@@ -1,0 +1,27 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/98/phong-tu-van-hoc-tap-tam-ly-sinh-vien",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "e93104981ec00b5f1064b401b6402ef20fc07955e6321b75f8dae3d3c5b3c9c2",
+  "bytes": 5049,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 98,
+  "title": "PHÒNG TƯ VẤN HỌC TẬP & TÂM LÝ SINH VIÊN",
+  "time_create": "2026-10-29 10:48:01",
+  "links": [
+    {
+      "text": "https://hust.edu.vn/vi/sinh-vien/sinh-vien-hien-tai/bach-khoa-co-can-phong-giup-sinh-vien-bo-quen-buon-lo-ap-luc-646334.html",
+      "href": "https://hust.edu.vn/vi/sinh-vien/sinh-vien-hien-tai/bach-khoa-co-can-phong-giup-sinh-vien-bo-quen-buon-lo-ap-luc-646334.html"
+    },
+    {
+      "text": "https://www.facebook.com/phongtuvantamlydhbkhn",
+      "href": "https://www.facebook.com/phongtuvantamlydhbkhn"
+    },
+    {
+      "text": "https://forms.cloud.microsoft/r/4xAqPfj3u5",
+      "href": "https://forms.cloud.microsoft/r/4xAqPfj3u5"
+    }
+  ],
+  "embedded_images": 0
+}

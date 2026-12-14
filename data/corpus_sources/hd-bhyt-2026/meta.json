@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/70/huong-dan-ve-bhyt-va-su-dung-the-bhyt-kham-chua-benh-nam-2025-va-2026",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "7ba31c4a1eaa3abeaea4aed1440a7343839b2ccb5f5ab1de996d08c10ddd0144",
+  "bytes": 8264,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 70,
+  "title": "Hướng dẫn về BHYT và sử dụng thẻ BHYT khám, chữa bệnh năm 2025 và 2026",
+  "time_create": "2026-08-11 11:15:47",
+  "links": [
+    {
+      "text": "Thông tin XÁC NHẬN ĐÃ đóng tiền mua BHYT năm 2026 – Điền biểu mẫu",
+      "href": "https://forms.office.com/Pages/ResponsePage.aspx?id=n7jxBugHT0a0COwbRXA_MVAXRgwY4ChNg1KdJKxH27dUQlVVTU9YNVNGQzg1NTNGSVhEUzZISERaNC4u"
+    },
+    {
+      "text": "Chi.nghiemthikim@hust.edu.vn",
+      "href": "mailto:Chi.nghiemthikim@hust.edu.vn"
+    },
+    {
+      "text": "https://baohiemxahoi.gov.vn/tracuu",
+      "href": "https://baohiemxahoi.gov.vn/tracuu"
+    },
+    {
+      "text": "https://qldt.hust.edu.vn/#thong-tin-sinh-vien",
+      "href": "https://qldt.hust.edu.vn/#thong-tin-sinh-vien"
+    }
+  ],
+  "embedded_images": 0
+}

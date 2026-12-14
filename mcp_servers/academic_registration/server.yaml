@@ -1,0 +1,7 @@
+title: Đăng ký học HUST
+description: Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT sau khi sinh viên chốt;
+  sinh viên chỉ đăng nhập và tích reCAPTCHA. Với mã học phần (bước Đăng ký học phần) chỉ đưa hướng dẫn tự làm trên cổng, không
+  tự đăng ký.
+external: false
+skill: academic-registration
+builtin: true

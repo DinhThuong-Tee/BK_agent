@@ -1,0 +1,19 @@
+# HUST — Học phần SoICT theo mã và chương trình
+
+## IT4785E Phát triển ứng dụng cho thiết bị di động (Mobile Programming) — mô tả học phần, CTĐT Global ICT, Global ICT
+
+> Văn bản: Học phần SoICT trong các quyển CTĐT cử nhân; chưa xác nhận hiệu lực.
+> Áp dụng: đại học; khóa: không nêu riêng; chương trình: các chương trình cử nhân của Trường CNTT&TT (SoICT).
+> Nguồn: hd-ctdt-hoc-phan-soict-2026; DA_DOI_CHIEU (toàn văn PDF, đối chiếu 2026-11-14).
+
+Kỳ học chuẩn (theo bảng danh mục của quyển): Global ICT: kỳ 7; Global ICT: kỳ 7.
+
+- Khối lượng (Credits): 2 (2-1-0-4)
+- Học phần tiên quyết (Prerequisite):
+- Học phần học trước (Pre-courses): IT2110
+- Học phần song hành (Corequisite Courses): Không (None)
+- Tỷ lệ đánh giá (Evaluation ratio): 40% Quá trình (Progress) + 60% Thi (Final exam)
+
+Mục tiêu: Môn học này nhằm cung cấp cho sinh viên một các kỹ thuật lập trình để xây dựng ứng dụng cho thiết bị di động. Nội dung chính sẽ tập trung vào các lý thuyết và công nghệ xây dựng ứng dụng trên nền tảng Android – nền tảng chiếm thị phần lớn nhất trong các thiết bị di động hiện nay. Bên cạnh đó, sinh viên cũng sẽ được trang bị các kỹ thuật để phát triển các ứng dụng có thể triển khai đa nền tảng: Android, iOS, và Windows. Ngoài ra môn học cũng cung cấp cho sinh viên các kỹ năng làm việc nhóm, kỹ năng thuyết trình.
+
+Ghi chú biên tập: trích phần "Mô tả tóm tắt học phần" của quyển CTĐT "Bachelor-Global-ICT-program.pdf" (Công nghệ thông tin Global ICT; bìa ghi "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020") và quyển CTĐT "Bachelor-Global-ICT-program.pdf" (Công nghệ thông tin Global ICT; bìa ghi "CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020"); bỏ đoạn tiếng Anh lặp lại (Objectives/Content); dòng "Kỳ học chuẩn" lấy từ bảng danh mục học phần của cùng quyển.

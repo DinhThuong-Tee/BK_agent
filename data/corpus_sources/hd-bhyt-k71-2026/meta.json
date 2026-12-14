@@ -1,0 +1,23 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/51/thong-tin-ve-mua-bao-hiem-y-te-bat-buoc-cho-sinh-vien-khoa-71",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "9d49214f0a8992375e7bb1ac777b0ec2a74171048d60e83c72fed63fc5c3cf83",
+  "bytes": 4670,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 51,
+  "title": "Thông tin về mua bảo hiểm y tế (bắt buộc) cho sinh viên khóa 71",
+  "time_create": "2026-08-04 14:07:55",
+  "links": [
+    {
+      "text": "https://baohiemxahoi.gov.vn/tracuu/pages/tra-cuu-thoi-han-su-dung-the-bhyt.aspx",
+      "href": "https://baohiemxahoi.gov.vn/tracuu/pages/tra-cuu-thoi-han-su-dung-the-bhyt.aspx"
+    },
+    {
+      "text": "https://baohiemxahoi.gov.vn/tracuu/Pages/tra-cuu-ho-gia-dinh.aspx",
+      "href": "https://baohiemxahoi.gov.vn/tracuu/Pages/tra-cuu-ho-gia-dinh.aspx"
+    }
+  ],
+  "embedded_images": 0
+}

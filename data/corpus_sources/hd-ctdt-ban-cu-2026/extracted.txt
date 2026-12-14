@@ -1,0 +1,1166 @@
+===== IT2 it2_ctdt_2017.pdf (trang [[8, 11]]) =====
+4.5. Khai thác, bảo trì các hệ thống, sản phẩm, giải pháp kỹ thuật Công nghệ thông tin
+Exploiting and maintaining information technology systems, products and solutions
+3. Nội dung chương trình (Program Content)
+1.1. Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+51
+(General Education)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+Lý luận chính trị
+Pháp luật đại cương 13
+(Law and politics)
+Theo quy định của Bộ GD&ĐT
+GDTC/GD QP-AN (in accordance with regulations of Vietnam Ministry of
+(Physical Education/ Military Education and Training)
+Education) -
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Gồm 2 học phần Tiếng Anh cơ bản
+6
+(English) (02 basic English courses)
+Giáo dục chuyên nghiệp
+81
+(Professional Education)
+Cơ sở và cốt lõi ngành Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+48 (±2)
+(Basic and Core of Engineering) (consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ
+Kiến thức bổ trợ năng khác (6TC);
+(Soft skills) 9 - Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+- Social/Entrepreneurship/other skill (6 credits);
+- Technical Writing and Presentation (3 credits).
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho
+Tự chọn theo môđun sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+16 (±2)
+(Elective Module) Elective module provides specialized knowledge oriented
+towards different concentrations.
+Thực tập kỹ thuật Thực hiện từ trình độ năm thứ ba
+2
+(Engineering Internship) (scheduled for third year or above)
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và
+Đồ án tốt nghiệp cử nhân phù hợp với nội dung thực tập tốt nghiệp.
+6
+(Bachelor Thesis) (Topic must be relevant to major and knowledge gained
+during engineering practicum).
+Tổng cộng (Total) 132 tín chỉ (132 credits)
+4
+
+1.2. Danh mục học phần và kế hoạch học tập chuẩn (Course list & Standard schedule)
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+1 SSH1111 Triết học Mác - Lênin 3(3-0-0-6) 3
+2 SSH1121 Kinh tế chính trị Mác - Lênin 2(2-0-0-4) 2
+3 SSH1131 Chủ nghĩa xã hội khoa học 2(2-0-0-4) 2
+4 SSH1141 Lịch sử Đảng Cộng sản Việt Nam 2(2-0-0-4) 2
+Tư tưởng Hồ Chí Minh
+5 SSH1151 2(2-0-0-4) 2
+(Ho Chi Minh’s Thought)
+Pháp luật đại cương
+6 EM1170 2(2-0-0-4)
+(General Law) 2
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+8 PE1024 1(0-0-2-0)
+(Swimming)
+Tự chọn thể dục 1
+9 Tự chọn 1(0-0-2-0)
+(Elective course 1)
+trong danh
+Tự chọn thể dục 2
+10 mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+11 courses) 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quân sự của Đảng
+12 MIL1110 (Vietnam Communist Party’s Direction 0(3-0-0-6)
+on the National Defense)
+Công tác quốc phòng, an ninh
+13 MIL1120 0(3-0-0-6)
+(Introduction to the National Defense)
+QS chung và chiến thuật, kỹ thuật
+14 MIL1130 bắn súng tiểu liên AK (CKC) 0(3-2-0-8)
+(General Military Education)
+Tiếng Anh (English) 6
+15 FL1100 Tiếng Anh I (English I) 3(0-6-0-6) 3
+16 FL1101 Tiếng Anh II (English II) 3(0-6-0-6) 3
+Khối kiến thức Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+17 MI1111 Giải tích I (Calculus I) 4(3-2-0-8) 4
+18 MI1121 Giải tích II (Calculus II) 3(2-2-0-6) 3
+19 MI1131 Giải tích III (Calculus III) 3(2-2-0-6) 3
+20 MI1141 Đại số (Algebra) 4(3-2-0-8) 4
+21 MI2020 Xác suất thống kê (Statistics) 3(2-2-0-6) 3
+22 PH1110 Vật lý đại cương I (Physics I) 3(2-1-1-6) 3
+23 PH1120 Vật lý đại cương II (Physics II) 3(2-1-1-6) 3
+Tin học đại cương
+24 IT1110 4(3-1-1-8) 4
+(Introduction to Computer Science)
+Phương pháp tính (Numerical
+25 MI2010 2(2-0-0-4) 2
+Methods)
+5
+
+26 IT3020 Toán rời rạc (Discrete Math) 3(3-1-0-6) 3
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 48
+Nhập môn CNTT và TT (Introduction
+27 IT2000 to Information and Communication 3(2-0-2-6) 3
+Technology)
+Điện tử cho CNTT (Electronics for
+28 IT3420 2(2-1-0-4) 2
+Information Technology)
+Cấu trúc dữ liệu và thuật toán
+29 IT3011 2(2-1-0-4) 2
+(Data structure and Algorithms)
+Kiến trúc máy tính (Computer
+30 IT3030 3(3-1-0-6) 3
+Architectures)
+Kỹ thuật lập trình (Programming
+31 IT3040 2(2-0-1-4) 2
+techniques)
+Nguyên lý hệ điều hành (Operating
+32 IT3070 3(3-1-0-6) 3
+Systems)
+Thuật toán ứng dụng (Applied
+33 IT3170 2(2-0-1-4)
+Algorithms)
+34 IT3080 Mạng máy tính (Computer Networks) 3(3-0-1-6) 3
+35 IT3090 Cơ sở dữ liệu (Database) 3(2-1-1-6) 3
+Lập trình hướng đối tượng (Object
+36 IT3100 2(2-1-0-4) 2
+Oriented Programming)
+37 IT3150 Project I (Project I) 2(0-0-4-8) 2
+Nhập môn Kỹ thuật truyền thông
+38 IT4593 (Introduction to Communication 2(2-1-0-4) 2
+Enginieering)
+39 IT4172 Xử lý tín hiệu (Signal Processing) 2(2-1-0-4) 2
+Phân tích thiết kế hệ thống (System
+40 IT3120 2(2-1-0-4) 2
+analysis and design)
+Lập trình mạng (Network
+41 IT4060 2(2-1-0-4) 2
+Programming)
+Nhập môn công nghệ phần mềm
+42 IT3180 3(2-2-0-6) 3
+(Introduction to Software Engineering)
+Nhập môn an toàn thông tin
+43 IT4015 3(3-1-0-6) 3
+(Introduction to Information Security)
+44 IT3931 Project II (Project II) 2(0-0-4-8) 2
+Các hệ thống phân tán và ứng dụng
+45 IT4611 2(2-1-0-4) 2
+(Distributed Systems and Applications)
+46 IT3943 Project III (Project III) 3(0-0-6-12) 3
+Kiến thức bổ trợ (Soft skills) 9
+Bắt buộc (Mandatory)
+47 IT2030 Technical Writing and Presentation 3(2-2-0-6)
+Tự chọn (Elective)
+Quản trị học đại cương
+48 EM1010
+(Introduction to Management) 2(2-1-0-4)
+Văn hóa kinh doanh và tinh thần
+49 EM1180 khởi nghiệp (Business Culture and
+Entrepreneurship) 2(2-1-0-4)
+Tâm lý học ứng dụng
+50 ED3280
+(Applied Psychology) 2(1-2-0-4)
+51 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+Tư duy công nghệ và thiết kế kỹ
+52 ET3262 thuật (Technology and Technical Design
+Thinking) 2(1-2-0-4)
+53 TEX3123 Thiết kế mỹ thuật công nghiệp 2(1-2-0-4)
+6
+
+(Industrial Design)
+Tự chọn theo định hướng ứng dụng (Elective Module)
+Mô đun 1: Hệ thống nhúng và IoT
+16
+(Module 1: Embedded Systems and IoT)
+54 IT4210 Hệ nhúng (Embedded Systems) 3(3-0-1-6) 3
+Phát triển ứng dụng cho thiết bị di
+55 IT4785 2(2-1-0-4) 2
+động (Mobile Programming)
+IoT và ứng dụng (IoT and
+56 IT4735 2(2-1-0-4) 2
+Applications)
+Thiết kế và triển khai mạng IP (IP
+57 IT4651 3(2-0-2-6) 3
+Network Design and Implementation)
+Công nghệ Web và dịch vụ trực
+58 IT4409 tuyến (Web technologies and e- 3(2-2-0-6) 3
+Services)
+Lưu trữ và xử lý dữ liệu lớn (Bigdata
+59 IT4931 3(3-1-0-6) 3
+storage and processing)
+Mô đun 2: Mạng máy tính và Truyền thông dữ liệu
+(Module 2: Computer Networks and Data 16
+communications)
+Thiết kế và triển khai mạng IP (IP
+60 IT4651 3(2-0-2-6) 3
+Network Design and Implementation)
+Công nghệ Web và dịch vụ trực
+61 IT4409 tuyến (Web technologies and e- 3(2-2-0-6) 3
+Services)
+IoT và ứng dụng (IoT and
+62 IT4735 2(2-1-0-4) 2
+Applications)
+Truyền thông đa phương tiện
+63 IT4681 3(2-1-1-6) 3
+(Multimedia Communication)
+64 IT4263 An ninh mạng (Network Security) 3(2-0-2-6) 3
+Phát triển ứng dụng cho thiết bị di
+65 IT4785 2(2-1-0-4) 2
+động (Mobile Programming)
+Mô đun 3: An toàn thông tin
+16
+(Module 3: Information Security)
+Mật mã ứng dụng (Applied
+66 IT4025 3(3-1-0-6) 3
+Cryptography)
+67 IT4263 An ninh mạng (Network Security) 3(2-0-2-6) 3
+Phát triển ứng dụng cho thiết bị di
+68 IT4785 2(2-1-0-4) 2
+động (Mobile Programming)
+Thiết kế và triển khai mạng IP (IP
+69 IT4651 3(2-0-2-6) 3
+Network Design and Implementation)
+Công nghệ Web và dịch vụ trực
+70 IT4409 tuyến (Web technologies and e- 3(2-2-0-6) 3
+Services)
+Phòng chống tấn công mạng
+71 IT4831 2(2-0-1-4) 2
+(Network Attack and Defense)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân
+8
+(Engineering Internship and Bachelor Thesis)
+Thực tập kỹ thuật
+72 IT4991 2(0-0-4-4) 2
+(Engineering Internship)
+Đồ án tốt nghiệp Cử nhân
+73 IT4997 6(0-0-12-12) 6
+(Bachelor Thesis)
+7
+===== IT-E6 it-e6_ctdt_2020.pdf (trang [[10, 16]]) =====
+GDTC/GD QP-AN
+(Physical Education/ Military
+Education) 15
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Gồm 2 học phần Tiếng Anh TOEIC
+06
+(English) (02 TOEIC English courses)
+Ngoài 07 tín chỉ Tiếng Nhật tính CPA, còn có 16 tín chỉ
+Tiếng Nhật Tiếng Nhật không tính CPA
+07
+(Japanese) (In addition to the 07 credits of Japanese that are included
+in CPA, there are 16 credits of Japanese excluded from CPA)
+Tiếng Nhật chuyên ngành
+04
+(Specialized Japanese)
+Giáo dục chuyên nghiệp
+85
+(Professional Education)
+Cơ sở và cốt lõi ngành Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+53
+(Basic and Core of Engineering) (consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc và tự chọn:
+- Bắt buộc (7TC): Technical Writing and Presentation
+Kiến thức bổ trợ + Quản trị học đại cương + Văn hóa kinh doanh và
+(Soft skills) 09 tinh thần khởi nghiệp.
+- Tự chọn (2TC)
+Includes two mandatory and elective parts:
+Mandatory (7credits) and elective part (2credits)
+Kiến thức chuyên ngành
+15
+(Specialized knowledge)
+Thực tập công nghiệp (2TC)
+Thực tập kỹ thuật và Đồ án Đồ án TN cử nhân (6TC)
+TN cử nhân
+08
+(ITSS Internship & Bachelor ITSS Internship (2 credits)
+thesis) Bachelor thesis (6 credits)
+Tổng cộng (Total) 148 tín chỉ (148 credits)
+3.2 Danh mục học phần và kế hoạch học tập chuẩn (Course list & Standard schedule)
+KHUNG CHƯƠNG TRÌNH CỬ NHÂN HEDSPI (4 NĂM)
+KHỐI KỲ HỌC THEO KẾ HOACH
+TT MÃ HP TÊN HỌC PHẦN
+LƯỢNG CHUẨN
+1 2 3 4 5 6 7 8
+Lý luận chính trị 13
+5
+
+1 SSH1111 Triết học Mác-Lênin 3(3-0-0-6) 3
+Kinh tế chính trị Mác-
+2 SSH1121 2(2-0-0-4) 2
+Lênin
+Chủ nghĩa xã hội khoa
+3 SSH1131 2(2-0-0-4) 2
+học
+Lịch sử Đảng Cộng
+4 SSH1141 2(2-0-0-4) 2
+sản Việt Nam
+Tư tưởng Hồ Chí
+5 SSH1151 2(2-0-0-4) 2
+Minh
+6 EM1170 Pháp luật đại cương 2(2-0-0-4) 2
+Giáo dục thể chất 5
+7 PE1014 Lý luận TDTT 0(0-0-2-0) x
+8 PE1024 Bơi lội 0(0-0-2-0) x
+9 PE2x01 Giáo dục thể chất C 0(0-0-2-0) x
+10 PE2x02 Giáo dục thể chất D 0(0-0-2-0) x
+11 PE2x03 Giáo dục thể chất E 0(0-0-2-0) x
+Giáo dục quốc
+10
+phòng-an ninh
+Đường lối quân sự của
+12 MIL1110 0(3-0-0-6) x
+Đảng
+Công tác quốc phòng-
+13 MIL1120 0(3-0-0-6) x
+an ninh
+QS chung và KCT bắn
+14 MIL1130 0(3-0-2-8) x
+súng AK
+Tiếng Anh 6
+15 FL1101 Tiếng Anh TOEIC I 3(0-6-0-6) 3
+16 FL1102 Tiếng Anh TOEIC II 3(0-6-0-6) 3
+Tiếng Nhật 7
+5(0-10-0-
+18 JP1110 Tiếng Nhật 1 5
+10)
+5(0-10-0-
+19 JP1120 Tiếng Nhật 2 5
+10)
+20 JP1132 Tiếng Nhật 3 3(0-6-0-6) 3
+21 JP2111 Tiếng Nhật 4 3(0-6-0-6) 3
+22 JP2126 Tiếng Nhật 5 2(0-4-0-4) 2
+23 JP2132 Tiếng Nhật 6 2(0-4-0-4) 2
+24 JP2210 Tiếng Nhật 7 2(0-4-0-4) 2
+6
+
+25 JP2220 Tiếng Nhật 8 1(0-2-0-2) 1
+Tiếng Nhật chuyên
+4
+ngành
+Tiếng Nhật chuyên
+26 JP3110 2(0-4-0-4) 2
+ngành 1
+Tiếng Nhật chuyên
+27 JP3120 2(0-4-0-4) 2
+ngành 2
+Toán và khoa học cơ
+33
+bản
+Đại số tuyến tính
+29 MI1144 3 (2-2-0-6) 3
+(Algebra )
+Giải tích 1
+30 MI1114 3 (2-2-0-6) 3
+(Calculus I)
+Giải tích 2
+31 MI1124 3 (2-2-0-6) 3
+(Calculus II)
+Phương trình vi phân
+32 MI1134 và Chuỗi 3 (2-2-0-6) 3
+(DE and Series)
+Xác suất thống kê
+33 MI2021 (Probability and 2(2-0-0-4) 2
+Statistic)
+Vật lý đại cương
+34 PH1110 3(2-1-1-6) 3
+(Basic Physics)
+Điện tử cho CNTT
+(Electronics for
+35 IT3420 2(2-1-0-4) 2
+Information
+Technology)
+Điện tử cho CNTT lab
+(Electronics for
+36 IT2140 2(0-4-0-4) 2
+Information
+Technology lab)
+Nhập môn CNTT và
+37 IT2110 TT 2 (2-0-0-4) 2
+(Introduction to ICT)
+Kiến thức máy tính
+38 IT2120 2 (0-4-0-4) 2
+(Computer Literacy)
+Toán rời rạc
+39 IT3020 3(3-1-0-6) 3
+(Discrete Math)
+Tính toán khoa học
+40 IT4110 3(3-1-0-6) 3
+(Scientific computing)
+Xử lý tín hiệu
+41 IT4172 2(2-1-0-4) 2
+(Signal processing)
+7
+
+Cơ sở và cốt lõi
+53
+ngành
+Kỹ năng ITSS 1 (học
+bằng tiếng Nhật)
+42 IT3362 2 (0-4-0-4) 2
+(FE-ITS Practice in
+Japanese 1)
+Kỹ năng ITSS 2 (học
+bằng tiếng Nhật)
+43 IT3382 2 (0-4-0-4) 2
+(FE-ITS Practice in
+Japanese 2)
+Ngôn ngữ lập trình C
+44 IT3210 (C Programming 2 (2-0-0-4) 2
+Language)
+Thực hành ngôn ngữ
+lập trình C
+45 IT3220 2 (0-4-0-4) 2
+(C Programming
+(Introduction))
+Nhập môn kỹ thuật
+truyền thông
+46 IT4593 (Introduction to 2(2-1-0-4) 2
+Communication
+Enginieering)
+Cấu trúc dữ liệu và
+thuật toán
+47 IT3011 2(2-1-0-4) 2
+(Data Structures and
+Algorithms)
+Lập trình C (cơ bản)
+48 IT3230 (Data Structures and 2 (0-4-0-4) 2
+Algorithms Basic Lab)
+Thuật toán ứng dụng
+49 IT3170 2(2-0-1-4) 2
+(Applied Algorithms )
+Kỹ thuật phần mềm
+50 IT4082 (Software 2 (2-1-0-4) 2
+Engineering)
+Nguyên lý hệ điều
+51 IT3070 hành 3(3-1-0-6) 3
+(Operating Systems)
+Mạng máy tính
+52 IT3080 3(3-0-1-6) 3
+(Computer Networks)
+Cơ sở dữ liệu
+53 IT3292 2 (2-0-0-4) 2
+(Database)
+Thực hành cơ sở dữ
+liệu
+54 IT3290 2 (0-4-0-4) 2
+(Experiment in ICT1
+(Database))
+8
+
+Nhập môn Trí tuệ
+nhân tạo
+55 IT3160 3(3-1-0-6) 3
+(Introduction to
+Artificial Intelligence)
+Lập trình hướng đối
+tượng
+56 IT3103 3(2-1-1-6) 3
+(Object-oriented
+Programming)
+Kiến trúc máy tính
+57 IT3283 (Computer 2(2-1-0-4) 2
+Architecture)
+Thực hành kiến trúc
+máy tính
+58 IT3280 (Assembly Language 2(0-4-0-4) 2
+and Computer
+Architecture Lab)
+Nhập môn an toàn
+thông tin
+59 IT4015 3(3-1-0-6) 3
+(Introduction to
+Information Security)
+Nghiên cứu tốt nghiệp
+1
+60 IT5021 2 (0-0-4-4) 2
+(Graduation Research
+1)
+Nghiên cứu tốt nghiệp
+2
+61 IT5022 2 (0-0-4-4) 2
+(Graduation Research
+1)
+Phát triển phần mềm
+theo chuẩn kỹ năng
+62 IT4549 ITSS 3(3-1-0-6) 3
+(ITSS Software
+Development)
+Thực hành Lập trình
+mạng
+63 IT4062 2(0-4-0-4) 2
+(Network
+Programming)
+Xây dựng chương
+trình dịch
+64 IT3323 3(2-2-0-6) 3
+(Compiler
+Construction)
+Kiến thức bổ trợ xã hội 9
+Bắt buộc -
+Mandator
+y
+Technical Writing and
+65 IT2030 3(2-2-0-6) 3
+Presentation
+9
+
+Tự chọn (Elective) 6
+Quản trị học đại cương
+66 EM1010 (Introduction to 2(2-1-0-4)
+Management )
+Văn hóa kinh doanh và
+tinh thần khởi nghiệp
+67 EM1180 2(2-1-0-4)
+(Business Culture and
+Entrepreneurship )
+Tâm lý học ứng dụng
+68 ED3280 2(1-2-0-4)
+(Applied Psychology )
+Kỹ năng mềm
+69 ED3220 2(1-2-0-4)
+(Soft Skills )
+Tư duy công nghệ và
+thiết kế kỹ thuật
+70 ET3262 (Technology and 2(1-2-0-4)
+Technical Design
+Thinking )
+Thiết kế mỹ thuật công
+71 TEX3123 nghiệp 2(1-2-0-4)
+(Industrial Design )
+Tự chọn theo định hướng 15
+Module 1- AI and Big Data 15
+Công nghệ Web và
+dịch vụ trực tuyến
+B.1 IT4409 3(2-2-0-6) 3
+(Web technologies and
+e- Services)
+Phát triển ứng dụng
+cho thiết bị di động
+B.2 IT4785 2(2-1-0-4) 2
+(Mobile
+Programming )
+Quản trị phát triển
+phần mềm
+B.3 IT4542 (Management of 2(2-0-0-4) 2
+Software
+Development)
+Nhập môn Khoa học
+dữ liệu
+B.4 IT4930 2(2-1-0-4) 2
+(Introduction to Data
+Science )
+Học máy và khai phá
+dữ liệu
+B.5 IT3190 3(3-1-0-6) 3
+(Machine Learning
+and Data Mining)
+User Interface and
+User Experience (Giao
+B.6 IT4441 3(2-2-0-6) 3
+diện và trải nghiệm
+người dùng)
+10
+
+Module 2- AI and IoT 15
+Công nghệ Web và
+dịch vụ trực tuyến
+I.1 IT4409 3(2-2-0-6) 3
+(Web technologies and
+e-Services )
+Phát triển ứng dụng
+cho thiết bị di động
+I.2 IT4785 2(2-1-0-4) 2
+(Mobile
+Programming )
+Quản trị phát triển
+phần mềm
+I.3 IT4542 (Management of 2(2-0-0-4) 2
+Software
+Development)
+Hệ nhúng
+I.4 IT4210 3(3-0-1-6) 3
+(Embedded Systems)
+I.5 IT4735 IoT và ứng dụng 2(2-1-0-4) 2
+Thiết kế và triển khai
+I.6 IT4651 3(2-0-2-6) 3
+mạng IP
+Chuyên ngành bắt buộc + Tốt nghiệp 8
+Thực tập công nghiệp
+72 IT4948 2 (0-0-4-4) 2
+(ITSS Internship)
+Đồ án tốt nghiệp 6(0-0-12-
+73 IT4125 6
+(Graduation Thesis) 12)
+1 1 1 2 2 1
+Phân bổ theo kỳ (chỉ tính các môn CPA) 13 17
+6 9 8 1 0 6
+2 2 2 2 2 1
+Phân bổ theo kỳ (chỉ tất cả các môn) 18 19
+1 2 1 1 0 6
+Tổng số tín chỉ 148
+4 Mô tả tóm tắt học phần (Course Outlines)
+4.1 Khối kiến thức Giáo dục đại cương (General Education Courses)
+A. Lý luận chính trị + Pháp luật đại cương (Laws and politics)
+EM1170 Pháp luật đại cương (Introduction to the legal environment)
+- Khối lượng (Credits): 2(2-0-0-4)
+- Học phần tiên quyết (Prerequisite): Không (None)
+- Học phần học trước (Pre-courses): Không (None)
+- Học phần song hành (Corequisite Courses): Không (None)
+11
+===== MS5 ms5_ctdt_2020.pdf (trang [[11, 18]]) =====
+Having an ability in improving printing product quality, optimize developing process and control
+production system
+4.3 Có khả năng nghiên cứu chế tạo sản phẩm mới, tham gia chuyển giao công nghệ và
+dịch vụ kỹ thuật sau chuyển giao
+Having an ability in researching and producing new product, joint in transfer technology and
+technical service after transfer process.
+3.! Nội dung chương trình (Program Content)
+3.1! Cấu trúc chung của chương trình đào tạo (General Program Structure)
+I BẬC CỬ NHÂN
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+A 51
+(General Education)
+Lý luận chính trị
+A1 Pháp luật đại cương 13
+(Law and politics)
+Theo quy định của Bộ GD&ĐT
+GDTC/GD QP-AN
+(in accordance with regulations of Vietnam
+(Physical Education/ Military Ministry of Education and Training)
+A2 Education) -
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Gồm 2 học phần Tiếng Anh cơ bản
+A3 6
+(English) (02 basic English courses)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+A4 32
+(Mathematics and basic sciences) (Major oriented)
+Giáo dục chuyên nghiệp
+B 81
+(Professional Education)
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển
+Cơ sở và cốt lõi ngành
+B1 30 khai.
+(Basic and Core of Engineering)
+(consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc:
+-! Kiến thức bổ trợ về xã hội, khởi nghiệp
+và các kỹ năng khác (6TC);
+Kiến thức bổ trợ
+-! Technical Writing and Presentation
+B2 (Soft skills) 9 (3TC).
+Include of 02 compulsory modules:
+-! Social/Start-up/other skill (6 credits);
+-! Technical Writing and Presentation (3
+credits).
+Khối kiến thức Tự chọn theo môđun tạo
+Tự chọn theo môđun
+B3 33 điều kiện cho sinh viên học tiếp cận theo
+(Elective Module)
+một lĩnh vực ứng dụng.
+11
+
+Elective module provides specialized knowledge
+oriented towards different concentrations.
+Đồ án nghiên cứu là một báo cáo khoa học
+liên quan đến một hướng (hoặc đề tài)
+nghiên cứu do người học đề xuất dưới sự
+Đồ án nghiên cứu hướng dẫn của giảng viên.
+B4 8
+(Bachelor research-based thesis) Bachelor research-based thesis is in form of a
+scientific report, its research topic is proposed
+by student. Student must carry out thesis under
+lecturer’s supervision.
+Tổng cộng chương trình
+131 tín chỉ (131 credits)
+cử nhân (Total)
+II BẬC THẠC SĨ
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Môn Triết học đối với khối ngành kinh tế 4
+Kiến thức chung
+TC
+Tiếng Anh tự học. Sinh viên đạt chuẩn đầu
+(General Education)
+C ra B2.
+Triết học (Philosophy) 3
+Philosophy for economic sector group as 4
+Tiếng Anh (English)
+credits
+Self-learn English, learning outcome as B2
+Sinh viên theo học CTĐT tích hợp sẽ được
+công nhận 12 tín chỉ.
+Sinh viên không theo học CTĐT tích hợp sẽ
+được công nhận tối đa 6 tín chỉ và cần thực
+hiện đồ án nghiên cứu đề xuất với thời
+Kiến thức ngành rộng
+D 12 lượng 6 tín chỉ.
+(Major knowledge)
+Students apply the integrated program will be
+admitted 12 credits.
+Student do not apply the integrated program
+will be admitted 6 credits maximum and do
+research thesis with 6 credits.
+Đây là khối kiến thức ngành nâng cao,
+chuyên sâu theo các định hướng chuyên
+môn của ngành đào tạo.
+Khối kiến thức ngành nâng cao gồm 2 phần:
+(i)! Tín chỉ dành cho các học phần dạng
+thông thường.
+Kiến thức ngành nâng cao (ii)! Tín chỉ dành cho 02 chuyên
+16
+E (Advanced specialized đề/seminar; mỗi chuyên đề/seminar là
+3 TC. Khối này là 6 tín chỉ.
+knowledge)
+This is advance specialized knowledge, intensive
+depend on specialized orientation of trained
+sector
+(i)! Credits reserve for normal course name
+(ii)! Credits reserve for 02 seminars, each
+seminar as 03 credits. Total credits are
+06 credits
+12
+
+Có thể xây dựng nhiều mô đun định hướng
+nghiên cứu. Sinh viên có thể lựa chọn nhiều
+mô đun, nhưng khi đã chọn mô đun nào thì
+phải hoàn thành toàn bộ các học phần trong
+mô đun đó.
+Số lượng tín chỉ có thể điều chỉnh trong
+Mô đun định hướng khoảng 12-15 tín chỉ; nhưng phải đảm bảo
+nghiên cứu 14 tổng số tín chỉ của khối kiến thức ngành
+F
+nâng cao và mô đun định hướng nghiên cứu
+(Research-oriented elective
+là 30 tín chỉ.
+module)
+Maybe setup many oriented elective modules.
+However, if student selected a specify module,
+he must finish all course name in that module
+Number of credits can modify in range 12 - 15
+credits, but must guarantee total credits of
+advance specialized knowledge and research
+oriented elective module as 30 credits.
+Nội dung luận văn thạc sĩ được phát triển từ
+Luận văn thạc sĩ KH nội dung Đồ án nghiên cứu tại bậc học cử
+G 15
+(Master thesis) nhân
+Master thesis is developed from Bachelor thesis
+Tổng cộng chương trình 48 tín chỉ (48 credits) và 12 tín chỉ được công nhận
+thạc sĩ khoa học (Total) (12 transfer credits from Bachelor program)
+Tổng cộng chương trình
+tích hợp cử nhân-thạc sĩ 179 tín chỉ (179 credits)
+khoa học (Total)
+3.2! Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1
+1 2 3 4 5 6 7 8 9 11
+(Credit) 0
+BẬC CỬ NHÂN
+A. Giáo dục đại cương
+51
+(General Education)
+A1. Lý luận chính trị + Pháp luật đại cương
+12
+(Laws and politics)
+Những NLCB của CN Mác-Lênin I
+1 SSH1110 (Fundamental Principles of Marxism- 2(2-1-0-4) 2
+Leninism I)
+Những NLCB của CN Mác-Lênin II
+2 SSH1120 (Fundamental Principles of Marxism- 3(2-1-0-6) 3
+Leninism II)
+Tư tưởng Hồ Chí Minh
+3 SSH1050 2(2-0-0-4) 2
+(Ho-Chi-Minh’s Thought)
+Đường lối CM của Đảng CSVN
+4 SSH1130 (Revolution Policy of Vietnamese 3(2-1-0-6) 3
+Communist Party)
+Pháp luật đại cương
+5 EM1170 2(2-0-0-4) 2
+(General Law)
+A2. Giáo dục thể chất (Physical Education) 5
+13
+
+Lý luận thể dục thể thao
+6 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+7 PE1024 1(0-0-2-0)
+(Swimming)
+Tự chọn thể dục 1
+8 Tự chọn 1(0-0-2-0)
+(Elective course 1)
+trong danh
+Tự chọn thể dục 2
+9 mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+10 courses) 1(0-0-2-0)
+(Elective course 3)
+A2. Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quân sự của Đảng
+11 MIL1110 (Vietnam Communist Party’s Direction 0(3-0-0-6)
+on the National Defense)
+Công tác quốc phòng, an ninh
+12 MIL1120 0(3-0-0-6)
+(Introduction to the National Defense)
+QS chung và chiến thuật, kỹ thuật
+13 MIL1130 bắn súng tiểu liên AK (CKC) 0(3-2-0-8)
+(General Military Education)
+A3. Tiếng Anh (English) 6
+14 FL1100 Tiếng Anh I (English I) 3(0-6-0-6) 3
+15 FL1101 Tiếng Anh II (English II) 3(0-6-0-6) 3
+A4. Khối kiến thức Toán và Khoa học cơ bản
+33
+(Mathematics and basic sciences)
+16 MI1112 Giải tích I (Calculus I) 3(2-2-0-6) 3
+17 MI1122 Giải tích II (Calculus II) 3(2-2-0-6) 3
+18 MI1132 Giải tích III (Calculus III) 3(2-2-0-6) 3
+19 MI1142 Đại số (Algebra) 3(2-2-0-6) 3
+Xác suất thống kê
+20 MI2021 2(2-0-0-4) 2
+(Probability and Statistics)
+21 PH1111 Vật lý đại cương I (Physics I) 2(2-0-1-4) 2
+22 PH1121 Vật lý đại cương II (Physics II) 2(2-0-1-4) 2
+Tin học đại cương
+23 IT1140 4(3-1-1-8) 4
+(Introduction to Computer Science)
+24 PH1131 Vật lý đại cương III (Physics III) 2(2-0-1-4) 2
+25 CH1017 Hóa học (Fundamentals of chemistry) 3(2-1-1-6) 3
+26 CH3008 Hóa lý (Physical Chemistry) 2(2-1-0-4) 2
+27 CH3007 Thí nghiệm Hóa lý 1(0-0-2-2) 1
+28 EE2016 Kỹ thuật điện - điện tử 3(3-1-0-6) 3
+B. Giáo dục chuyên nghiệp
+(Professional Education)
+B1. Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 30
+Nhập môn Kỹ thuật in và truyền
+thông
+29 CH2004 3(3-1-0-6) 3 ! ! ! ! ! !
+(Introduction to Print and media
+engineering)
+Máy tính và mạng máy tính
+30 IT3087 3(2-1-1-6) ! ! 3 ! ! ! !
+(Computer and Computer Networks)
+Ảnh kỹ thuật số
+31 CH4728 2(2-1-0-4) ! ! ! 2 ! ! !
+(Image processing)
+32 CH3612 Lý thuyết phục chế màu 3(3-1-0-6) ! ! ! 3 ! ! !
+14
+
+(Theory of Color reproduction)
+Thí nghiệm màu
+33 CH3613 1(0-0-2-2) ! ! ! 1 ! ! !
+(Color reproduction Lab)
+Vật liệu ngành in
+34 CH3631 3(3-1-0-6) ! ! ! ! 3 ! !
+(Materials in Printing Process)
+Thí nghiệm Vật liệu
+35 CH3632 1(0-0-2-2) ! ! ! ! 1 ! !
+(Printing materials Lab)
+Hóa học trong công nghệ in
+36 CH3009 2(2-1-0-4) ! ! ! ! ! 2 !
+(Chemistry in Graphic arts)
+Thiết kế xuất bản phẩm
+37 CH3650 2(1-2-0-4) ! ! ! ! 2 ! !
+(Publication Design)
+Thiết kế bao bì
+38 CH3651 2(1-2-0-4) ! ! ! ! 2 ! !
+(Package Design)
+Thực tập nhập môn Kỹ thuật in
+39 CH2005 (Introductory internship in Print and 1(0-0-2-2) ! ! 1 ! ! !
+media engineering) !
+Đồ án nhập môn Kỹ thuật in(cid:1)
+40 CH2006 (Introductory project: workflow design 2(0-0-4-4) ! ! 2 ! ! !
+for print media) !
+Kỹ thuật chế bản điện tử
+41 CH3641 2(2-1-0-4) ! ! ! ! 2 ! !
+(Digital Imaging)
+Thí nghiệm chế bản điện tử
+42 CH3642 1(0-0-2-2) ! ! ! ! 1 ! !
+(Digital Imaging Lab.)
+Quản lý màu
+43 CH4714 2(2-1-0-4) ! ! ! ! ! ! 2
+(Colour management)
+B2. Kiến thức bổ trợ (Soft skills) 9
+Kỹ năng viết
+44 TE2020 3(2-2-0-6) 2
+(Technical Writing and Presentation)
+Quản trị học đại cương
+45 EM1010 2(2-1-0-4) 2
+(Introduction to Management)
+Thiết kế mỹ thuật công nghiệp
+46 TEX3123 2(1-2-0-4) 2
+(Industrial Design)
+Văn hóa kinh doanh và tinh thần
+khởi nghiệp
+47 EM1180 2(2-1-0-6) 2
+(Business Culture and
+Entrepreneurship)
+B3. Tự chọn theo định hướng ứng dụng (chọn theo mô
+đun) (Elective Module)
+B3.1. Mô đun: Kỹ thuật in
+33
+(Module: Printing Engineering)
+Cơ học kỹ thuật
+48 ME2040 3(3-1-0-6) 3 !!
+(Engineering Mechanics)
+Nguyên lý máy
+49 ME3060 3(3-1-0-6) 3 !!
+(Theory of Machinery)
+Kỹ thuật chế khuôn in
+50 CH4720 2(2-1-0-4) 2 !!
+(Plate making)
+Thí nghiệm chế khuôn
+51 CH4721 1(0-0-2-2) 1 !!
+(Plate making Lab)
+Kỹ thuật in offset
+52 CH5700 3(3-1-0-6) 3 !!
+(Offset Printing)
+Thí nghiệm in offset
+53 CH4749 1(0-0-2-2) 1 !!
+(Offset Printing Lab)
+54 CH4671 Kỹ thuật in số 2(2-1-0-4) 2 !!
+15
+
+(Digital Printing)
+Thí nghiệm in số
+55 CH4722 1(0-0-2-2) 1 !!
+(Digital Printing Lab)
+Kỹ thuật gia công đóng sách
+56 CH4723 2(2-1-0-4) 2 !!
+(Book Binding and finsishing)
+Kỹ thuật gia công bao bì
+57 CH4724 2(2-1-0-4) 2 !!
+(Package finishing)
+Thí nghiệm gia công
+58 CH4725 1(0-0-2-4) 1 !!
+(Finishing Lab)
+Đồ án tổ chức sản xuất sản phẩm in
+59 CH4726 3(0-6-0-6) 3 !!
+(Project: Print production management)
+Tổ chức và quản lý sản xuất in
+60 CH4674 2(2-1-0-4) 2 !!
+(Print production management)
+Thiết bị và dụng cụ đo trong in
+61 CH4727 (Printing measurements & control 2(2-1-0-4) 2 !!
+instruments)
+An toàn lao động & môi trường
+ngành in
+62 CH4672 2(2-1-0-4) 2 !!
+(Labor Safety and Environment in
+Printing Industry)
+Kỹ thuật in flexo và in lõm
+63 CH4751 3(3-1-0-6) 3 !
+(Flexo and Gravure Printing)
+B3.2. Mô đun: Đồ hoạ truyền thông
+33
+(Module: Media Engineering)
+Mỹ học đại cương
+48 CH4738 2(2-1-0-4) 2
+(Aesthetics and philosophy of art)
+Kỹ thuật chụp ảnh
+49 CH4739 2(2-1-0-4) 2
+(Photographic technology)
+Công nghệ in
+50 CH4747 3(3-1-0-6) 3
+(Printing technology)
+Thí nghiệm Công nghệ in
+51 CH4748 1(0-0-2-4) 1
+(Printing technology Lab)
+Kỹ thuật đồ họa 2D
+52 CH4729 3(2-2-0-6) 3
+(2D graphics technique)
+Kỹ thuật đồ họa 3D
+53 CH4736 2(2-1-0-4) 2
+(3D graphics technique)
+Thí nghiệm đồ họa
+54 CH4737 1(0-0-2-4) 1
+(Graphic design Lab)
+Truyền thông đa phương tiện
+55 CH4730 2(2-1-0-4) 2
+(Multimedia)
+Kỹ thuật xử lý ảnh
+56 CH4677 2(2-1-0-6) 2
+(Image processing)
+Thí nghiệm xử lý ảnh
+57 CH4679 1(0-0-2-2) 1
+(Image processing Lab)
+Công nghệ web
+58 CH4731 2(2-1-0-4) 2
+(Web technology)
+Thực hành thiết kế web
+59 CH4732 1(0-0-2-2) 1
+(Web design Lab)
+Thực hành thiết kế SP in
+60 CH4733 2(0-0-2-2) 2
+(Print design Lab)
+Xuất bản điện tử
+61 CH5705 2(2-1-0-4) 2
+(Desktop publishing)
+Đồ án thiết kế sản phẩm truyền
+62 CH4734 thông 3(0-0-6-6) 3
+(Project: media product design)
+63 CH4735 Quản lý truyền thông 2(2-1-0-4) 2
+16
+
+(Media management)
+Chuyên đề
+64 CH4663 2(2-1-0-4) 2
+(Topic)
+B4.1. Tốt nghiệp cử nhân
+8
+(Bachelor program)
+Thực tập kỹ thuật
+65 CH4692 2(0-0-4-4) 2
+(Technical Internship)
+Đồ án tốt nghiệp cử nhân 6(0-0-12-
+66 CH4902 6
+(Bachelor Final project) 12)
+B4.2. Học tích hợp Cử nhân - Thạc sĩ
+8
+(Apply Intergrated program Bachelor - Master of science)
+Đồ án nghiên cứu 8(0-0-16-
+66 CH4905 8
+(Bachelor research-based thesis) 24)
+II. BẬC THẠC SĨ
+C. Kiến thức chung (General Education)
+Triết học
+67 SS6010 3(3-1-0-6) 3
+(Philosophy)
+D. Kiến thức ngành rộng 12
+Đồ án đề xuất 6(0-0-12-
+68 DX6000 6
+(Research Thesis) 12)
+Kỹ thuật chế bản điện tử
+69 CH3641 2(2-1-0-4) 2
+(Digital Imaging)
+Mô đun: Kỹ thuật in
+(Module: Printing Engineering)
+Kỹ thuật in số
+70 CH4671 2(2-1-0-4) 2
+(Digital Printing)
+Tổ chức và quản lý sản xuất in
+71 CH4674 2(2-1-0-4) 2
+(Print production management)
+Mô đun: Đồ hoạ truyền thông
+(Module: Media Engineering)
+Mỹ học đại cương
+70 CH4738 2(2-1-0-4) 2
+(Aesthetics and philosophy of art)
+Kỹ thuật xử lý ảnh
+71 CH4677 2(2-1-0-4) 2
+(Image processing)
+E. Kiến thức ngành nâng cao 16
+Kỹ thuật chế bản điện tử nâng cao
+72 CH6363 2(2-1-0-4) 2
+(Advance Digital imaging)
+Phương pháp nghiên cứu và phân
+tích vật liệu
+73 CH6345 2(2-1-0-4) 2
+(Research method and material
+analyzing method)
+Hóa học bề mặt trong công nghệ in
+74 CH6353 2(2-1-0-4) 2
+(Surface chemistry in printing)
+Hóa học các hợp chất màu
+75 CH6265 2(2-1-0-4) 2
+(Chemistry in colorants)
+Kỹ thuật phân tích thống kê
+76 CH6346 2(2-1-0-4) 2
+(Statistical analyzing technique)
+Semina 1: Tổng quan lĩnh vực
+77 CH6601 nghiên cứu 3(1-3-0-6) 2
+(Literature review of Master thesis)
+Semina 2: Các kết quả nghiên cứu
+78 CH6602 ban đầu 3(1-3-0-6) 2
+(Report of research results)
+F. Mô đun định hướng nghiên cứu 14/18
+17
+
+Tự động hóa trong máy in
+79 CH5731 2(2-1-0-4) 2
+(Automation in Printing machine)
+Kỹ thuật in trên vật liệu đặc biệt
+80 CH5732 2(2-1-0-4) 2
+(Special printing engineering)
+Kỹ thuật in offset nâng cao 2(2-1-0-4)
+81 CH5710 2
+(Advance in Offset printing engineering)
+Thí nghiệm tối ưu hóa quá trình in
+82 CH5711 offset 1(0-0-2-2) 1
+(Advance offset printing laboratory)
+Kiểm soát chất lượng sản phẩm in
+83 CH5714 2(2-1-0-4) 2
+(Printing quality control)
+Vật liệu bao bì
+84 CH5718 2(2-1-0-4) 2
+(Packaging material)
+Kỹ thuật pha màu 2(2-1-0-4)
+85 CH5721 2
+(Color mixing engineering)
+Thiết kế dây chuyền sản xuất trong
+nhà máy in
+86 CH5712 3(3-1-0-6) 3
+(Printing plant layout and facility
+design)
+Vật liệu in bảo mật
+87 CH5730 2(2-1-0-4) 2
+(Secure priningt materials)
+G. Luận văn thạc sĩ KH
+(Master of Science Thesis)
+Luận văn thạc sĩ 15(0-0-30-
+88 CH6011 5 5 5
+(Master Thesis) 30)
+4.! Mô tả tóm tắt học phần (Course Outlines)
+BẬC CỬ NHÂN
+4.1! Các học phần thuộc khối kiến thức Giáo dục đại cương (General Education
+Courses)
+SSH1110 Những nguyên lý cơ bản của chủ nghĩa Mác-Lênin I (Fundamental
+Principles of Marxism- Leninism I)
+-! Khối lượng (Credits): 2(2-1-0-4)
+-! Học phần tiên quyết (Prerequisite): Không (None)
+-! Học phần học trước (Pre-courses): Không (None)
+-! Học phần song hành: (Corequisite Courses): Không (None)
+Mục tiêu:
+Cung cấp cho sinh viên những cơ sở lý luận cơ bản nhất để từ đó có thể tiếp cận được nội
+dung môn học Tư tưởng Hồ Chí Minh và Đường lối cách mạng của Đảng Cộng sản Việt
+Nam, hiểu biết nền tảng tư tưởng của Đảng; Xây dựng niềm tin, lý tưởng cách mạng cho sinh
+viên; Từng bước xác lập thế giới quan, nhân sinh quan và phương pháp luận chung nhất để
+tiếp cận các khoa học chuyên ngành được đào tạo.
+Objectives:
+Providing students with the most basic rationale from which to access the content of Ho Chi Minh
+Thought and the Revolution Policy of Vietnamese Communist Party courses, understanding the
+Party's ideological foundation; Building trust, revolutionary ideals for students; Step by step
+establishes the most general worldview, ecology and methodology to reach the professional majors.
+18

@@ -1,0 +1,25 @@
+{
+  "url": "https://drive.google.com/file/d/1wtSTDkVI5m_zaWTIWnv32FF521859gZu/view",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/141/quy-che-cong-tac-sinh-vien-2026",
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "retrieved_on": "2026-11-14",
+  "sha256": "f0362ab2dbab9e413a8b344a2cb5be30b3283a278582fb7d40b9e889c1c8738b",
+  "bytes": 795067,
+  "pages": 24,
+  "pdf_kind": "text",
+  "decision_number_note": "PDF công bố để trống số và ngày QĐ. Số 10370/QĐ-ĐHBK ngày 23/8/2026 lấy từ phần căn cứ của hai văn bản HUST ký số khác cùng được dẫn từ sổ tay CTSV: Quy định khung xử lý kỷ luật (hd-khung-ky-luat-2026, trang 1) và Quy định đánh giá kết quả rèn luyện (hd-ren-luyen-2026, trang 1). Chữ ký số trang 1 có mốc 2026-08-23.",
+  "signature_m_page_1": [
+    "D:20260821100858Z",
+    "D:20260823135155Z",
+    "D:20260824084155+07'00'",
+    "D:20260824084156+07'00'",
+    "D:20260824084157+07'00'",
+    "D:20260824084200+07'00'",
+    "D:20260824084201+07'00'"
+  ],
+  "decision_number": "10370/QĐ-ĐHBK",
+  "issued_on": "2026-08-23",
+  "supersedes": [
+    "Quy chế Công tác sinh viên đại học hệ chính quy, QĐ 2727/QĐ-ĐHBK ngày 13/03/2025 (Điều 52 khoản 2)"
+  ]
+}

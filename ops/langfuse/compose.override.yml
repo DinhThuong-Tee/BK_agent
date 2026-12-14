@@ -1,0 +1,23 @@
+# Laid over Langfuse's own docker-compose.yml (cloned to T:\~\ref\langfuse) by scripts/langfuse_local.py.
+# Everything stays on this machine:
+# - only the web UI/API (127.0.0.1:3000) and MinIO's upload port (127.0.0.1:9090, media the SDK uploads) reach the
+#   host; Postgres, Redis and ClickHouse are reached only inside the Docker network (5432 is the owner's own
+#   PostgreSQL, which would clash);
+# - the AI gateway is not started (BK-Agent only sends traces).
+services:
+  langfuse-worker:
+    ports: !reset []
+  langfuse-web:
+    ports: !override
+      - 127.0.0.1:3000:3000
+  langfuse-ai-gateway:
+    profiles: ["gateway"]
+  clickhouse:
+    ports: !reset []
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000
+  redis:
+    ports: !reset []
+  postgres:
+    ports: !reset []

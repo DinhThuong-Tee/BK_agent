@@ -1,0 +1,631 @@
+{
+  "snapshot": "0185666",
+  "labels_total": 164,
+  "labels_mapped": 136,
+  "unmapped": [
+    {
+      "case": "phuc-tra-diem-noi-nop",
+      "file": "kb_04_phuc_khao_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S014",
+          "section": "Thời hạn"
+        },
+        {
+          "source_id": "S014",
+          "section": "Không áp dụng"
+        },
+        {
+          "source_id": "S014",
+          "section": "Quy trình"
+        },
+        {
+          "source_id": "S014",
+          "section": "Nơi nộp đơn theo đơn vị"
+        },
+        {
+          "source_id": "S014",
+          "section": "Thời gian xử lý"
+        },
+        {
+          "source_id": "S014",
+          "section": "Liên hệ hỗ trợ điểm chưa lên hệ thống"
+        }
+      ]
+    },
+    {
+      "case": "hoc-phi-dau-moi",
+      "file": "kb_11_hoc_phi_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S011",
+          "section": "3. Học phí khi rút / thôi học"
+        },
+        {
+          "source_id": "S038",
+          "section": "Liên hệ Ban Đào tạo về học tập và học phí"
+        },
+        {
+          "source_id": "S042",
+          "section": "Miễn / Giảm học phí (theo NĐ 81/2021/NĐ-CP)"
+        },
+        {
+          "source_id": "S042",
+          "section": "Liên hệ hỗ trợ học phí"
+        },
+        {
+          "source_id": "S042",
+          "section": "Cập nhật quy trình tra cứu học phí và công nợ năm 2026"
+        }
+      ]
+    },
+    {
+      "case": "hoc-phi-dau-moi",
+      "file": "kb_17_don_vi_lien_he_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S033",
+          "section": "Ban Đào tạo (Nhà C1)"
+        },
+        {
+          "source_id": "S033",
+          "section": "Ban Công tác Sinh viên (CTSV – Nhà C1)"
+        }
+      ]
+    },
+    {
+      "case": "thu-tuc-bao-luu",
+      "file": "kb_05_bao_luu_thoi_hoc_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S052",
+          "section": "3. Nghỉ học dài hạn (bảo lưu) và tiếp nhận học trở lại"
+        },
+        {
+          "source_id": "S052",
+          "section": "7. Checklist trước khi nộp đơn bảo lưu hoặc xin trở lại học"
+        }
+      ]
+    },
+    {
+      "case": "hv001",
+      "file": "kb_01_quy_che_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Thông tin chung"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Định nghĩa loại hình chương trình"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Quy định kỷ luật"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Linh hoạt tổ chức đào tạo"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Cách tính Điểm trung bình toàn khóa (CPA) cho chương trình Kỹ sư"
+        },
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        }
+      ]
+    },
+    {
+      "case": "hv002",
+      "file": "kb_01_quy_che_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Thông tin chung"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Định nghĩa loại hình chương trình"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Quy định kỷ luật"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Linh hoạt tổ chức đào tạo"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Cách tính Điểm trung bình toàn khóa (CPA) cho chương trình Kỹ sư"
+        },
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        }
+      ]
+    },
+    {
+      "case": "hv003",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "hv004",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "hv008",
+      "file": "kb_06_datn_tot_nghiep_09.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "hd-datn-soict-2025",
+          "section": "Phân biệt loại học phần điều kiện"
+        },
+        {
+          "source_id": "hd-datn-soict-2025",
+          "section": "Đợt hỗ trợ cũ"
+        },
+        {
+          "source_id": "qd5445-2025",
+          "section": "Điều 13 — QĐ 5445/QĐ-ĐHBK: Đồ án/khóa luận tốt nghiệp đại học"
+        }
+      ]
+    },
+    {
+      "case": "hv010",
+      "file": "kb_01_quy_che_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Thông tin chung"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Định nghĩa loại hình chương trình"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Quy định kỷ luật"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Linh hoạt tổ chức đào tạo"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Cách tính Điểm trung bình toàn khóa (CPA) cho chương trình Kỹ sư"
+        },
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        }
+      ]
+    },
+    {
+      "case": "cb002",
+      "file": "kb_01_quy_che_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Thông tin chung"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Định nghĩa loại hình chương trình"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Quy định kỷ luật"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Linh hoạt tổ chức đào tạo"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Cách tính Điểm trung bình toàn khóa (CPA) cho chương trình Kỹ sư"
+        },
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        }
+      ]
+    },
+    {
+      "case": "cb003",
+      "file": "kb_01_quy_che_01.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Thông tin chung"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Định nghĩa loại hình chương trình"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Quy định kỷ luật"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Linh hoạt tổ chức đào tạo"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Cách tính Điểm trung bình toàn khóa (CPA) cho chương trình Kỹ sư"
+        },
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        }
+      ]
+    },
+    {
+      "case": "cb003",
+      "file": "kb_06_datn_tot_nghiep_06.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S040",
+          "section": "Xét tốt nghiệp (từ 2025)"
+        },
+        {
+          "source_id": "S040",
+          "section": "Xét tốt nghiệp (từ 2025) / Ví dụ các đợt gần đây"
+        },
+        {
+          "source_id": "S046",
+          "section": "Các điểm thay đổi nổi bật / Điều kiện học tập và tốt nghiệp"
+        },
+        {
+          "source_id": "S053",
+          "section": "1. Phân biệt các trạng thái"
+        }
+      ]
+    },
+    {
+      "case": "cb004",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "cb004",
+      "file": "kb_05_bao_luu_thoi_hoc_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S052",
+          "section": "3. Nghỉ học dài hạn (bảo lưu) và tiếp nhận học trở lại"
+        },
+        {
+          "source_id": "S052",
+          "section": "7. Checklist trước khi nộp đơn bảo lưu hoặc xin trở lại học"
+        }
+      ]
+    },
+    {
+      "case": "pk001",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "pk002",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "pk003",
+      "file": "kb_01_quy_che_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S046",
+          "section": "Cảnh báo học tập theo Quy chế 2025"
+        },
+        {
+          "source_id": "S046",
+          "section": "Đăng ký tín chỉ"
+        },
+        {
+          "source_id": "S046",
+          "section": "Rút học phần"
+        },
+        {
+          "source_id": "S046",
+          "section": "Bảng kiểm tra điều khoản chuyển tiếp"
+        }
+      ]
+    },
+    {
+      "case": "pk003",
+      "file": "kb_06_datn_tot_nghiep_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S006",
+          "section": "3. Đồ án/khóa luận tốt nghiệp và bù tín chỉ"
+        },
+        {
+          "source_id": "S006",
+          "section": "4. Khi điểm hoặc kết quả chưa hiển thị"
+        },
+        {
+          "source_id": "S010",
+          "section": "Ba loại điều kiện học phần"
+        }
+      ]
+    },
+    {
+      "case": "bl001",
+      "file": "kb_05_bao_luu_thoi_hoc_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S011",
+          "section": "4. Phiếu thanh toán ra trường"
+        },
+        {
+          "source_id": "S011",
+          "section": "Phân biệt ba trạng thái"
+        },
+        {
+          "source_id": "S011",
+          "section": "Checklist hồ sơ bảo lưu"
+        },
+        {
+          "source_id": "S040",
+          "section": "Cảnh báo học tập (Quy chế 2025 – dựa trên số TC không đạt) / Buộc thôi học"
+        }
+      ]
+    },
+    {
+      "case": "bl002",
+      "file": "kb_05_bao_luu_thoi_hoc_02.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S011",
+          "section": "4. Phiếu thanh toán ra trường"
+        },
+        {
+          "source_id": "S011",
+          "section": "Phân biệt ba trạng thái"
+        },
+        {
+          "source_id": "S011",
+          "section": "Checklist hồ sơ bảo lưu"
+        },
+        {
+          "source_id": "S040",
+          "section": "Cảnh báo học tập (Quy chế 2025 – dựa trên số TC không đạt) / Buộc thôi học"
+        }
+      ]
+    },
+    {
+      "case": "tn001",
+      "file": "kb_06_datn_tot_nghiep_05.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S027",
+          "section": "Ứng dụng chính trong học tập / 3. Hỗ trợ làm Bài tập lớn, Tiểu luận, Đồ án/khóa luận"
+        },
+        {
+          "source_id": "S032",
+          "section": "Hậu quả liên quan xếp loại tốt nghiệp"
+        },
+        {
+          "source_id": "S040",
+          "section": "Cảnh báo học tập (Quy chế 2025 – dựa trên số TC không đạt)"
+        },
+        {
+          "source_id": "S040",
+          "section": "Cảnh báo học tập (Quy chế 2025 – dựa trên số TC không đạt) / Hạn chế đăng ký tín chỉ"
+        }
+      ]
+    },
+    {
+      "case": "ng003",
+      "file": "kb_09_ngoai_ngu_04.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "hd-ngoaingu-2026",
+          "section": "Hậu kiểm chứng chỉ"
+        },
+        {
+          "source_id": "qd10728-2025",
+          "section": "Điều 1 — QĐ 10728/QĐ-ĐHBK: Phạm vi điều chỉnh và đối tượng áp dụng"
+        }
+      ]
+    },
+    {
+      "case": "ng008",
+      "file": "kb_10_tan_sinh_vien_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S051",
+          "section": "1. Nơi tra cứu đầu khóa"
+        },
+        {
+          "source_id": "S051",
+          "section": "2. Kiểm tra/xếp lớp tiếng Anh đầu vào"
+        }
+      ]
+    },
+    {
+      "case": "ts001",
+      "file": "kb_09_ngoai_ngu_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S044",
+          "section": "Xác thực chứng chỉ quốc tế (hậu kiểm)"
+        },
+        {
+          "source_id": "S044",
+          "section": "Bổ sung quy trình đầu vào K71 năm 2026"
+        },
+        {
+          "source_id": "hd-ngoaingu-2026",
+          "section": "Phiên bản quy định"
+        }
+      ]
+    },
+    {
+      "case": "ts002",
+      "file": "kb_10_tan_sinh_vien_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S051",
+          "section": "1. Nơi tra cứu đầu khóa"
+        },
+        {
+          "source_id": "S051",
+          "section": "2. Kiểm tra/xếp lớp tiếng Anh đầu vào"
+        }
+      ]
+    },
+    {
+      "case": "hs001",
+      "file": "kb_16_ho_so_giay_to_03.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "S016",
+          "section": "Khi thông tin hồ sơ bị sai hoặc thay đổi"
+        },
+        {
+          "source_id": "S052",
+          "section": "4. Giấy xác nhận và bảng điểm"
+        }
+      ]
+    },
+    {
+      "case": "ng_clarify_02",
+      "file": "kb_06_datn_tot_nghiep_09.md",
+      "reason": "No unique section matching expected_sections",
+      "candidates": [
+        {
+          "source_id": "hd-datn-soict-2025",
+          "section": "Phân biệt loại học phần điều kiện"
+        },
+        {
+          "source_id": "hd-datn-soict-2025",
+          "section": "Đợt hỗ trợ cũ"
+        },
+        {
+          "source_id": "qd5445-2025",
+          "section": "Điều 13 — QĐ 5445/QĐ-ĐHBK: Đồ án/khóa luận tốt nghiệp đại học"
+        }
+      ]
+    }
+  ]
+}

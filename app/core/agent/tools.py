@@ -1,0 +1,214 @@
+"""The agent loop's tools: the engine's own (``skill_view``, ``ask``, ``finish``) and those the skills declare.
+
+The skills' tools (``Skill.agent_tools``, app/core/skills/api.py) are read through the bridge: tools that read
+(the calendar, the regulations, the study profile …) and tools that draft (``draft_calendar``: the run ends in the
+TaskAgent's «Cho phép một lần» card). A skill tool marked ``main_path_only`` is offered only while
+``AGENT_MAIN_PATH`` is on (docs/agent_main_path_plan.md). A tool with ``uses_context`` gets the turn's time and the
+run's scratch (``ToolContext``): ``find_free_slots`` keeps its slots there for ``draft_calendar``.
+
+``skill_view`` is progressive disclosure (as in Hermes Agent's skills_tool): the loop's context lists each built-in
+skill's id, name and summary only; the model opens a skill's SKILL.md body, or a file under its references/, when it
+needs the steps. Ids and file names are checked against the registry's lists, so no path the model writes is read,
+and uploaded user skills are never served here.
+
+On the main path the engine also offers the memory's tools (``app/core/memory/tool.py``, after Hermes Agent):
+``memory`` (the student's USER.md / MEMORY.md on this computer, while the memory is on) and ``session_search`` (the
+saved conversations, SQLite only). Both are reads for the loop: ``memory`` writes nothing outside the machine.
+
+On the main path the skills' tools carry their MCP names (docs/mcp_plan.md M4, ``mcp_tools.py``): a tool whose
+skill's MCP server has a tool of the same name is ``mcp__<folder>__<tool>``, and the servers' other reading tools join
+the catalogue, called through the app's own MCP client. Every lookup here takes the name the catalogue shows."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from pydantic import Field, model_validator
+
+from app import chat_store
+from app.core.memory import store as memory_store
+from app.core.agent import mcp_tools
+from app.core.memory import tool as memory_tool
+from app.core.skills import bridge as skill_bridge
+from app.core.skills.api import ToolArguments as Arguments
+from app.core.skills.api import ToolContext
+from app.core.settings import settings
+
+
+class SkillView(Arguments):
+    skill: str = Field(min_length=1, max_length=80)
+    file: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode='after')
+    def known(self):
+        if self.skill not in {skill_id for skill_id, _, _ in skill_bridge.skill_index()}:
+            raise ValueError('skill phải là id có trong danh sách skills.')
+        if self.file is not None and self.file not in skill_bridge.skill_files(self.skill):
+            raise ValueError('file phải là một tệp references/ của skill đó, hoặc bỏ trống để đọc SKILL.md.')
+        return self
+
+
+SKILL_VIEW_LIMIT = 8000  # characters of one document in an observation
+
+
+class Ask(Arguments):
+    question: str = Field(min_length=1, max_length=600)
+
+
+class Finish(Arguments):
+    pass
+
+
+@dataclass(frozen=True)
+class Tool:
+    description: str
+    arguments: type[Arguments]
+    terminal: bool = False
+
+
+TOOLS = {
+    'skill_view': Tool('Đọc hướng dẫn của một skill có sẵn: bỏ trống file thì trả mô tả «Dùng khi / Không dùng '
+                       'khi» và SKILL.md (các bước, action, tool nào dùng lúc nào); file = một tệp references/ được liệt kê trong kết quả (câu hỏi mẫu). Gọi '
+                       'khi cần biết skill đó làm việc thế nào trước khi chọn bước tiếp theo.', SkillView),
+    'ask': Tool('Hỏi đúng thông tin còn thiếu hoặc làm rõ yêu cầu ngoài công cụ được cấp.', Ask, True),
+    'finish': Tool('Kết thúc, hiển thị dữ liệu công cụ đã đọc. Không khai báo thao tác thành công.', Finish, True),
+}
+
+
+def main_path() -> bool:
+    """AGENT_MAIN_PATH (docs/agent_main_path_plan.md): read here only, so tests patch ``tools.settings``."""
+    return settings.agent_main_path
+
+
+MEMORY_TOOLS = {
+    'memory': Tool(memory_tool.MEMORY_DESCRIPTION, memory_tool.MemoryArguments),
+    'session_search': Tool(memory_tool.SEARCH_DESCRIPTION, memory_tool.SessionSearchArguments),
+}
+
+
+def memory_tools() -> dict:
+    """The memory's tools offered now: main path only; ``memory`` while it is on, ``session_search`` on SQLite."""
+    if not main_path():
+        return {}
+    offered = dict(MEMORY_TOOLS)
+    if not memory_store.enabled():
+        offered.pop('memory')
+    if chat_store.postgres_url():
+        offered.pop('session_search')
+    return offered
+
+
+def skill_tools() -> dict:
+    """The skills' tools the loop offers now, by the name the catalogue shows (on the main path the MCP name of each
+    tool with a twin, then the MCP-only reading tools); a name the engine already uses is refused."""
+    declared = [tool for tool in skill_bridge.agent_tools() if main_path() or not tool.main_path_only]
+    if not main_path():
+        offered = {tool.name: tool for tool in declared}
+    else:
+        rename = mcp_tools.renamer()
+        offered = {rename(tool.name): tool for tool in declared}
+        offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
+    clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
+    if clash:
+        raise RuntimeError(f'skill agent tools reuse engine tool names: {sorted(clash)}')
+    return offered
+
+
+def skill_tool(name: str):
+    """A skill's tool by the catalogue's name, or by its plain name (a trace kept from before the MCP names)."""
+    tools = skill_tools()
+    return tools.get(name) or (tools.get(mcp_tools.presented(name)) if main_path() else None)
+
+
+def owner(name: str) -> str | None:
+    """The skill id of a tool the catalogue shows (the eval's tool → skill), or None for the engine's own."""
+    parts = mcp_tools.split(name)
+    plain = parts[1] if parts else name
+    folder = skill_bridge.agent_tool_folders().get(plain)
+    return folder.replace('_', '-') if folder else mcp_tools.owner(name)  # registry.folder_of, reversed
+
+
+def asks_first(name: str) -> dict | None:
+    """A tool that runs only after the student's «Cho phép một lần» for the call (mcp_tools.py): where it goes."""
+    if not main_path() or skill_tool(name) is None:
+        return None
+    return mcp_tools.asks_first(name)
+
+
+def check_call(name: str, arguments: dict) -> None:
+    """ToolRetry for arguments the tool that asks first would refuse, before its card is shown."""
+    mcp_tools.check(name, arguments)
+
+
+def find(name: str) -> Tool | None:
+    """The tool the model named, engine or skill: its arguments model and whether it ends the run."""
+    if name in TOOLS:
+        return TOOLS[name]
+    if name in (memory := memory_tools()):
+        return memory[name]
+    tool = skill_tool(name)
+    return Tool(tool.description, tool.arguments, tool.drafts) if tool else None
+
+
+def drafts(name: str) -> bool:
+    """A skill tool whose result is a draft for the TaskAgent (the run ends in its confirmation card)."""
+    tool = skill_tool(name)
+    return bool(tool and tool.drafts)
+
+
+def shows_result(name: str) -> bool:
+    """A read whose result the student sees when the loop finishes: every skill tool that reads, and session_search.
+    A memory write is not shown and not told in the answer (owner, 2026-12-03)."""
+    if name in MEMORY_TOOLS:
+        return name == 'session_search'
+    tool = skill_tool(name)
+    return bool(tool and not tool.drafts)
+
+
+def catalog():
+    """The skills' reading tools, then skill_view, the skills' drafting tools, ask and finish (terminal ones last)."""
+    tools = skill_tools()
+    entries = ([(name, tool.description, tool.arguments, False) for name, tool in tools.items() if not tool.drafts]
+               + [(name, tool.description, tool.arguments, False) for name, tool in memory_tools().items()]
+               + [('skill_view', TOOLS['skill_view'].description, TOOLS['skill_view'].arguments, False)]
+               + [(name, tool.description, tool.arguments, True) for name, tool in tools.items() if tool.drafts]
+               + [(name, TOOLS[name].description, TOOLS[name].arguments, True) for name in ('ask', 'finish')])
+    return {name: {'description': description, 'parameters': arguments.model_json_schema(), 'terminal': terminal}
+            for name, description, arguments, terminal in entries}
+
+
+def skill_index():
+    """[{id, name, summary}] of the built-in skills, for the loop's context."""
+    return [{'id': skill_id, 'name': name, 'summary': summary} for skill_id, name, summary in skill_bridge.skill_index()]
+
+
+def _call(name, args, run, now):
+    tool = skill_tool(name)
+    if tool.uses_context:
+        goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
+        return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal))
+    return tool.run(args)
+
+
+def execute_read(name, args, run, now):
+    """A reading tool's result (``run`` is the agent run's state, ``now`` the turn's time)."""
+    if name == 'skill_view':
+        text = skill_bridge.skill_document(args.skill, args.file)
+        return {'skill': args.skill, 'file': args.file or 'SKILL.md', 'content': text[:SKILL_VIEW_LIMIT],
+                'truncated': len(text) > SKILL_VIEW_LIMIT, 'files': list(skill_bridge.skill_files(args.skill))}
+    if name == 'memory':
+        return memory_tool.run_memory(args)
+    if name == 'session_search':
+        return memory_tool.run_search(args)
+    return _call(name, args, run, now)
+
+
+def make_draft(name, args, run, now):
+    """A drafting tool's ``Draft`` (app/core/skills/api.py): the intent for the TaskAgent and what the trace keeps."""
+    return _call(name, args, run, now)
+
+
+def render_result(name, result):
+    if name == 'session_search':
+        return memory_tool.render_search(result)
+    tool = skill_tool(name)
+    return tool.render(result) if tool and not tool.drafts else ''  # skill_view, memory, ask, finish, drafts: nothing

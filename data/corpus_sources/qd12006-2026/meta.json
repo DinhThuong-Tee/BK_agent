@@ -1,0 +1,15 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hocphi/2026-2027/12006_Q%C4%90-%C4%90HBK.pdf",
+  "retrieved_on": "2026-11-14",
+  "sha256": "3a0d3a2a7fa60720a83764b77d9fb414d94690450c095cfa5c190755ed425009",
+  "bytes": 1050532,
+  "content_type": "application/pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quyet-dinh-muc-hoc-phi-cac-chuong-trinh-dao-tao-dai-hoc-chinh-quy-kscs-dt-thuong-xuyen-va-sau-dai-hoc-nam-hoc-2026-2027-51639-post-6qGz3Bk4bbtMxOr68ExR",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_QDQC/Hocphi/2026-2027/12006_Q%C4%90-%C4%90HBK.pdf",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quyết định mức học phí các chương trình đào tạo đại học chính quy, KSCS, ĐT thường xuyên và Sau đại học năm học 2026-2027» trên e.hust.edu.vn"
+  }
+}

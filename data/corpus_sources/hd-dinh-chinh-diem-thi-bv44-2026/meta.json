@@ -1,0 +1,43 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/quy-trinh-ve-viec-dinh-chinh-sua-sai-diem-thi-44-post-1KXLnZBnJnUE4v6zBl3w",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "318b86ce53fc20607788bae626b232f39c6f1112b6cb669fec83de88a0234d1f",
+  "bytes": 18205,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "(",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/maudinhchinhdiem-giangvienV2.docx"
+    },
+    {
+      "text": "Biểu mẫu xem tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/maudinhchinhdiem-giangvienV2.docx"
+    },
+    {
+      "text": ")",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/maudinhchinhdiem-giangvienV2.docx"
+    },
+    {
+      "text": "(",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/mauphuctra-giangvienV2_2.docx"
+    },
+    {
+      "text": "Biểu mẫu xem tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/mauphuctra-giangvienV2_2.docx"
+    },
+    {
+      "text": ")",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/mauphuctra-giangvienV2_2.docx"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=44",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 44 trên e.hust.edu.vn («Quy trình về việc đính chính, sửa sai điểm thi»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.91"
+  }
+}

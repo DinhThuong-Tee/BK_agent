@@ -1,0 +1,39 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/40/huong-dan-chuan-bi-ho-so-nhap-hoc-cho-sinh-vien-khoa-71",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "b7dfd4023ef5e972a5a55bf04f87ce3f7070b35d4a6408129d6cfc933650746a",
+  "bytes": 3303,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 40,
+  "title": "Hướng dẫn chuẩn bị hồ sơ nhập học cho sinh viên Khóa 71",
+  "time_create": "2026-08-10 08:52:27",
+  "links": [
+    {
+      "text": "video hướng dẫn việc kê khai thông tin (Click) .",
+      "href": "https://fb.watch/mCr-Wn5JGa/"
+    },
+    {
+      "text": "Hướng dẫn \"Những điều tân sinh viên cần biết\" (click)",
+      "href": "https://ctsv.hust.edu.vn/#/nhap-hoc"
+    },
+    {
+      "text": "ctsv@hust.edu.vn",
+      "href": "mailto:ctsv@hust.edu.vn"
+    },
+    {
+      "text": "nhaphoc@hust.edu.vn",
+      "href": "mailto:nhaphoc@hust.edu.vn"
+    },
+    {
+      "text": "Hướng dẫn nhập học K68 HUST",
+      "href": "https://www.facebook.com/nhaphocbkhnK71"
+    },
+    {
+      "text": "(click)",
+      "href": "https://www.facebook.com/nhaphocbkhnK71"
+    }
+  ],
+  "embedded_images": 0
+}

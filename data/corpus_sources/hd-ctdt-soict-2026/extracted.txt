@@ -1,0 +1,1262 @@
+===== IT1 it1_k70.pdf (trang [[9, 13], [56, 61]]) =====
+3 Nội dung chương trình (Program Content)
+3.1 Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+51
+(General Education)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+Lý luận chính trị
+Pháp luật đại cương 13
+(Law and politics)
+Theo quy định của Bộ GD&ĐT
+GDTC/GD QP-AN
+(in accordance with regulations of Vietnam Ministry of
+(Physical Education/ Military Education and Training)
+Education) -
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Gồm 2 học phần Tiếng Anh cơ bản
+8
+(English) (02 basic English courses)
+Giáo dục chuyên nghiệp
+83
+(Professional Education)
+Cơ sở và cốt lõi ngành Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+50 (±2)
+(Basic and Core of Engineering) (consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ
+Kiến thức bổ trợ năng khác (6TC);
+(Soft skills) 9 - Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+- Social/Entrepreneurship/other skill (6 credits);
+- Technical Writing and Presentation (3 credits).
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho
+Tự chọn theo môđun sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+16 (±2)
+(Elective Module) Elective module provides specialized knowledge oriented
+towards different concentrations.
+Thực tập kỹ thuật Thực hiện từ trình độ năm thứ ba
+2
+(Engineering Internship) (scheduled for third year or above)
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và
+Đồ án tốt nghiệp cử nhân phù hợp với nội dung thực tập tốt nghiệp.
+6
+(Bachelor Thesis) (Topic must be relevant to major and knowledge gained
+during engineering practicum).
+Tổng cộng (Total) 136 tín chỉ (136 credits)
+4
+
+3.2 Danh mục học phần và kế hoạch học tập chuẩn (Course list & Standard schedule)
+CHƯƠNG TRÌNH ĐÀO TẠO CỬ NHÂN KHOA HỌC MÁY TÍNH
+KHỐI KẾ HOẠCH HỌC TẬP
+MÃ SỐ
+TT TÊN HỌC PHẦN LƯỢNG CHUẨN
+(Course
+Ord. (Course Name) Tín chỉ (Semester)
+ID)
+(Credit) 1 2 3 4 5 6 7 8
+BẬC CỬ NHÂN
+Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+Triết học Mác - Lênin
+1 SSH1111 3(3-0-0-6) 3
+(Marxist-Leninist Philosophy)
+Kinh tế chính trị Mác - Lênin
+2 SSH1121 2(2-0-0-4) 2
+(Marxist-Leninist political economy)
+Chủ nghĩa xã hội khoa học
+3 SSH1131 2(2-0-0-4) 2
+(Science socialism)
+Lịch sử Đảng Cộng sản Việt Nam
+4 SSH1141 2(2-0-0-4) 2
+(Vietnam communist parti history)
+Tư tưởng Hồ Chí Minh
+5 SSH1151 2(2-0-0-4) 2
+(Ho-Chi-Minh’s Ideology)
+Pháp luật đại cương
+6 EM1170 2(2-0-0-4) 2
+(General Law)
+Giáo dục thể chất (5TC)
+(Physical Education)
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+8 PE1024 1(0-0-2-0)
+(Swimming)
+Tự chọn thể dục 1
+9 1(0-0-2-0)
+Tự chọn
+(Elective course 1)
+trong
+Tự chọn thể dục 2
+10 danh mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+11
+courses)
+1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh
+(Military Education)
+Đường lối quốc phòng và an ninh của
+Đảng Cộng sản Việt Nam (Vietnam
+12 MIL1210 0(3-0-0-6)
+Communist Party’s direction on defense and
+secutity)
+Công tác quốc phòng và an ninh
+13 MIL1220 0(2-0-0-4)
+(Introduction to the National Defense)
+Quân sự chung
+14 MIL1230 0(1-0-1-4)
+(General Military Education)
+Tiếng Anh
+8
+(English)
+Tiếng Anh I
+15 FL1131 4(2-4-0-8) 4
+(English I)
+Tiếng Anh II
+16 FL1132 4(2-4-0-8) 4
+(English II)
+5
+
+Khối kiến thức Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+Giải tích I
+17 MI1111 4(3-2-0-8) 4
+(Calculus I)
+Giải tích II
+18 MI1121 3(2-2-0-6) 3
+(Calculus II)
+Giải tích III
+19 MI1131 3(2-2-0-6) 3
+(Calculus III)
+Đại số
+20 MI1141 4(3-2-0-8) 4
+(Algebra)
+Xác suất thống kê
+21 MI2020 3(2-2-0-6) 3
+(Probability and Statistics)
+Nhập môn CNTT và TT
+22 IT2000 (Introduction to Information Technology 3(2-0-2-6) 3
+and Communication)
+Vật lý đại cương II
+23 PH1120 3(2-1-1-6) 3
+(Physics II)
+Nhập môn lập trình
+24 IT1108 4(3-1-1-8) 4
+(Introduction to Programming)
+Toán rời rạc
+25 IT3020 3(3-1-0-6) 3
+(Discrete Matematics)
+26 MI3052 Nhập môn các phương pháp tối ưu 2(2-1-0-4) 2
+Cơ sở và cốt lõi ngành
+50
+(Basic and Core of Engineering)
+Thống kê ứng dụng và quy hoạch
+thực nghiệm
+27 IT2022 3(2-2-0-6) 3
+(Introduction to Information Technology
+and Communication)
+Cấu trúc dữ liệu và thuật toán
+28 IT3011 2(2-1-0-4) 2
+(Data Structures and Algorithms)
+Kiến trúc máy tính
+29 IT3030 3(3-1-0-6) 3
+(Computer Architecture)
+Kỹ thuật lập trình
+30 IT3040 2(2-0-1-4) 2
+(Programming technique)
+Nguyên lý hệ điều hành
+31 IT3070 3(3-1-0-6) 3
+(Operating systems)
+Học sâu và ứng dụng
+32 IT4653 2(2-1-0-4) 2
+(Deep Learning and Its Applications)
+Mạng máy tính
+33 IT3080 3(3-0-1-6) 3
+(Computer Networks)
+Cơ sở dữ liệu
+34 IT3090 3(2-1-1-6) 3
+(Database)
+Lập trình hướng đối tượng
+35 IT3100 2(2-1-0-4) 2
+(Object Oriented Programming)
+Thuật toán ứng dụng
+36 IT3170 2(2-0-1-4) 2
+(Applied Algorithms)
+Nhập môn công nghệ phần mềm
+37 IT3180 3(2-2-0-6) 3
+(Introduction to Software Engineering)
+6
+
+38 IT3150 Project I 2(0-0-4-8) 2
+Nhập môn Trí tuệ nhân tạo
+39 IT3160 3(3-1-0-6) 3
+(Introduction to Artificial Intelligence)
+Phân tích và thiết kế hệ thống
+40 IT3120 2(2-1-0-4) 2
+(System Analysis and Design)
+Nhập môn An toàn thông tin
+41 IT4015 3(3-1-0-6) 3
+(Introductory Information Security)
+Nhập môn Học máy và khai phá dữ liệu
+42 IT3190 (Introduction to Machine Learning and Data 3(3-1-0-6) 3
+Mining)
+Nhập môn Khoa học dữ liệu
+43 IT4930 2(2-1-0-4) 2
+(Introduction to Data Science)
+44 IT3930 Project II 2(0-0-4-8) 2
+3(0-0-6-
+45 IT3940 Project III 3
+12)
+Quản trị dự án công nghệ thông tin
+46 IT4244 (Information Technology project 2(2-1-0-4) 2
+administration)
+Kiến thức bổ trợ xã hội
+9TC
+(Soft skills)
+Bắt buộc (Mandatory) 3TC
+47 IT2030 Technical Writing and Presentation 3(2-2-0-6) 3
+Tự chọn (Elective) 6TC
+Quản trị học đại cương
+48 EM1010 2(2-1-0-4)
+(Introduction to Management)
+Văn hóa kinh doanh và tinh thần khởi
+49 EM1180 nghiệp 2(2-1-0-4)
+(Business Culture and Entrepreneurship)
+Tâm lý học ứng dụng
+50 ED3280 2(1-2-0-4)
+(Applied Psychology)
+Kỹ năng mềm
+51 ED3220 2(1-2-0-4)
+(Soft Skills)
+Tư duy công nghệ và thiết kế kỹ thuật
+52 ET3262 2(1-2-0-4)
+(Technology and Technical Design Thinking)
+Thiết kế mỹ thuật công nghiệp
+53 TEX3123 2(1-2-0-4)
+(Industrial Design)
+Tự chọn theo định hướng ứng dụng
+16TC
+(Elective Modules)
+Mô đun 1: Định hướng Công nghệ phần mềm
+10TC
+(Module 1: Software Engineering)
+Thiết kế và xây dựng phần mềm
+54 IT4490 3(2-1-1-6) 3
+(Software Design and Construction)
+Giao diện và trải nghiệm người dùng
+55 IT4441 3(2-2-0-6) 3
+(User Interface and User Experience)
+7
+
+Đảm bảo chất lượng phần mềm
+56 IT4501 2(2-1-0-4) 2
+(Software Quality Assurance)
+Phát triển ứng dụng cho thiết bị di động
+57 IT4785 2(2-1-0-4) 2
+(Mobile Programming)
+Mô đun 2: Định hướng Hệ thống thông tin
+10TC
+(Module 2: Information System)
+Kiến trúc các hệ thống thông tin và ứng
+58 IT4350 dụng (Architecture of Information Systems 3(3-1-0-6) 3
+and Applications)
+Các hệ thống phân tán và ứng dụng
+59 IT4611 2(2-1-0-4) 2
+(Distributed systems and applications)
+Hệ trợ giúp quyết định
+60 IT4341 2(2-1-0-4) 2
+(Decision support system)
+Tìm kiếm thông tin
+61 IT4863 3(3-1-0-6) 3
+(Information Retrieval)
+Mô đun 3: Định hướng Phân tích dữ liệu thông minh
+10TC
+(Module 3: Intelligent data analysis)
+62 IT4818 Phân tích nghiệp vụ thông minh 2(2-1-0-4) 2
+Lưu trữ và Xử lý dữ liệu lớn
+63 IT4931 3(3-1-0-6) 3
+(Bigdata storage and processing)
+Quản trị dữ liệu và trực quan hóa
+64 IT5425 2(2-1-0-4) 2
+(Data management and visualization)
+Tính toán tiến hóa
+65 IT4906 3(3-1-0-6) 3
+(Evolutionary Computation)
+Mô đun 4: Phát triển ứng dụng nghiệp vụ
+6TC
+(Module 4: Business application development)
+Công nghệ Web và dịch vụ trực tuyến
+66 IT4409 3(2-2-0-6) 3
+(Web technologies and e-Services)
+Phát triển ứng dụng đa nền tảng
+67 IT4788 3(2-2-0-6) 3
+(Cross-platform application development)
+Mô đun 5: Phát triển ứng dụng thông minh
+6TC
+(Module 5: Intelligent application development)
+Tối ưu lập kế hoạch
+68 IT4663 3(3-1-0-6) 3
+(Planning Optimization)
+Hệ gợi ý
+69 IT4613 3(2-2-0-6) 3
+(Recommender System)
+Thực tập kỹ thuật
+2TC
+(Engineering Internship)
+Thực tập kỹ thuật
+70 IT4991 2(0-0-4-4) 2
+(Engineering Internship)
+Đồ án tốt nghiệp
+6TC
+(Bachelor Thesis)
+6(0-0-12-
+71 IT4995 Đồ án tốt nghiệp (Bachelor Thesis) 6
+24)
+(1) Sinh viên nên lựa chọn kết hợp một mô-đun 10 TC (mô-đun 1, 2, 3) với một mô-đun 6TC (mô-
+đun 4, 5)
+8
+
+5. Quá trình cập nhật chương trình đào tạo (Program change log)
+LẦN CẬP NHẬT: 01
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT3120 - Phân tích và thiết kế hệ thống
+• Nội dung: Sửa lại điều kiện học phần
+- Chuyển học phần điều kiện IT3100 từ học trước sang song hành
+- Thêm các học phần điều kiện của CTĐT Việt Nhật
+• Áp dụng: Kỳ 2021.1
+• Ghi chú:
+- Cập nhật lại tóm tắt học phần (Trang 30)
+2. Học phần IT4930 - Nhập môn Khoa học dữ liệu
+• Nội dung: Sửa lại điều kiện học phần
+- Chuyển học phần điều kiện IT3190 từ học trước sang song hành
+- Thêm các học phần điều kiện của CTĐT Việt Nhật
+• Áp dụng từ: Kỳ 2021.1
+• Ghi chú:
+- Cập nhật lại tóm tắt học phần (Trang 42)
+51
+
+LẦN CẬP NHẬT: 02
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT3090. Cơ sở dữ liệu
+• Nội dung: Tỷ trọng điểm giữa kỳ, cuối kỳ chuyển thành 0.5 – 0.5
+• Áp dụng: Kỳ 2021.1
+• Ghi chú:
+- Biên bản họp NCM: Ngày 21/9/2021
+- Không thay đổi quyển chương trình đào tạo, cập nhật đề cương chi tiết
+2. Học phần IT3180. Nhập môn Công nghệ phần mềm
+• Nội dung: Thay đổi học phần học trước thành IT3100
+• Áp dụng từ: Kỳ 2022.1
+• Ghi chú:
+- Biên bản họp NCM: Ngày 3/3/2022
+- Cập nhật lại tóm tắt học phần (Trang 32)
+3. Học phần IT4490. Thiết kế và xây dựng phần mềm
+• Nội dung: Thay đổi thời lượng từ 3(2-1-1-6) sang 3(2-2-0-6)
+• Áp dụng: Kỳ 2022.1
+• Ghi chú
+- Biên bản NCM: Ngày 20/5/2022
+- Cập lại Khung CTĐT (Trang 7) và Tóm tắt học phần (Trang 37)
+52
+
+LẦN CẬP NHẬT: 03
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày: 5/2024
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: 68
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT1108 - Nhập môn lập trình 4(3-0-2-8)
+• Nội dung: Thêm mới, thay thế cho học phần IT1110 - Tin học đại
+cương 4(3-1-1-8) học vào kỳ 1
+• Áp dụng: Kỳ 2023.1
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 6) và Tóm tắt học phần (Trang
+17)
+2. Điều chỉnh kế hoạch học tập chuẩn
+Học kỳ Học kỳ
+STT Mã học phần Tên học phần
+cũ mới
+1
+IT1108
+Nhập môn lập trình
+2 1
+Đổi từ IT1110 - Tin học đại cương
+2 IT3020 Toán rời rac 3 2
+3 IT3011 Cấu trúc dữ liệu và thuật toán 3 2
+4 IT3030 Kiến trúc máy tính 4 3
+5 IT3100 Lập trình hướng đối tượng 4 3
+6 IT3040 Kỹ thuật lập trình 5 4
+7 IT3080 Mạng máy tính 5 4
+8 IT3170 Thuật toán ứng dụng 6 5
+9 IT2030 Technical Writing and Presentation 4
+10 EM1170 Pháp luật đại cương 1 2
+• Áp dụng: Kỳ 2023.1
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 6)
+53
+
+LẦN CẬP NHẬT: 04
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày: 11/12/2024
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: 68
+Áp dụng từ kỳ: Kỳ 2024.2
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT4653 - Học sâu và ứng dụng (2TC)
+• Nội dung: Chuyển từ Module 3 sang Cơ sở và cốt lõi ngành; thay thế cho
+IT4480 - Làm việc nhóm và kỹ năng giao tiếp (2TC); học vào kỳ 6
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 7)
+2. Học phần IT5425 - Quản trị dữ liệu và trực quan hóa (2TC)
+• Nội dung: Thêm mới vào Module 3 (Định hướng Phân tích dữ liệu thông
+minh), thay vị trí của IT4653 - Học sâu và ứng dụng (2TC) ở Module 3;
+học vào kỳ 7
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 8) và Tóm tắt học phần (Trang
+44)
+54
+
+LẦN CẬP NHẬT: 05
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày: 11/12/2024
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: 69
+Áp dụng từ kỳ: Kỳ 2024.2
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT2000 - Nhập môn CNTT&TT (3TC)
+• Nội dung: Chuyển từ Cơ sở và cốt lõi ngành lên thay thế cho PH1110
+(3TC); học vào kỳ 1;
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 6)
+2. Học phần IT2022 - Thống kê ứng dụng và quy hoạch thực nghiệm
+(Applied Statistics and Experimental Design) (3TC)
+• Nội dung: Bổ sung mới vào Cơ sở và cốt lõi ngành; thay vị trí của IT2000
+(3TC); Học vào kỳ 2;
+• Ghi chú
+- Cập lại Khung CTĐT (Trang 6) và Tóm tắt học phần (Trang 25)
+55
+
+LẦN CẬP NHẬT: 06
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: 70
+Áp dụng từ kỳ: Kỳ 2025.1
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Học phần IT4818 - Phân tích nghiệp vụ thông minh (2TC)
+• Nội dung: Thêm mới vào Module 3 (Định hướng Phân tích dữ liệu thông
+minh), thay vị trí của IT4930 - Nhập môn Khoa học dữ liệu (2TC) ở
+Module 3; học vào kỳ 7
+• Ghi chú
+- Cập lại Cấu trúc chung của chương trình đào tạo (trang 4),
+Danh mục học phần và kế hoạch học tập chuẩn (Trang 8) và
+Tóm tắt học phần (Trang 43)
+56
+===== IT-E7 it-e7_v4.4.pdf (trang [[10, 16], [56, 59]]) =====
+Nhóm 5: CĐR liên quan đến Đạo đức nghề nghiệp
+Group 5: PLOs related on professional ethics
+PLO 9. Giữ gìn đạo đức nghề nghiệp, thể hiện tinh thần trách nhiệm, tuân thủ pháp luật và các qui
+định của ngành
+PLO 9. Respect professional ethics, demonstrate a sense of responsibility, and comply with laws
+and industry regulations
+- PI 9.1 Tuân thủ các quy định pháp luật và chuẩn mực ngành nghề trong lĩnh vực công nghệ
+thông tin.
+PI 9.1 Comply with legal regulations and professional standards in the field of information
+technology.
+- PI 9.2 Thể hiện trách nhiệm nghề nghiệp và tôn trọng các giá trị đạo đức trong công việc.
+PI 9.2 Demonstrate professional responsibility and respect for ethical values in work.
+- PI 9.3 Thể hiện tinh thần trách nhiệm đối với cộng đồng, xã hội, và môi trường.
+PI 9.3 Demonstrate responsibility toward the community, society, and the environment.
+Nhóm 6: CĐR liên quan đến Nghiên cứu khoa học
+Group 6: PLOs related on research
+PLO 10. Khảo sát, thiết kế, triển khai thử nghiệm, hoặc nghiên cứu khoa học trong lĩnh vực Công
+nghệ thông tin
+PLO 10. Surveys, design, conduct experiments or scientific research in the field of Information
+Technology.
+- PI 10.1 Đề xuất giải pháp thực tế hoặc giải pháp nghiên cứu khoa học trong lĩnh vực Công nghệ
+thông tin thông qua khảo sát, phân tích, phát triển và triển khai thử nghiệm.
+PI 10.1 Propose practical or scientific research solutions in the field of Information Technology
+through survey, analysis, development, and experimental implementation.
+3 Nội dung chương trình (Program Content)
+3.1 Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+52
+(General Education)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+Lý luận chính trị
+Pháp luật đại cương 13
+Theo quy định của Bộ GD&ĐT
+(Law and politics)
+(in accordance with regulations of Vietnam Ministry of
+GDTC/GD QP-AN Education and Training)
+-
+(Physical Education/ Military
+Education)
+5
+
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Theo chương trình HUST start
+0
+(English) (Follow HUST start program)
+Giáo dục chuyên nghiệp
+81
+(Professional Education)
+Cơ sở và cốt lõi ngành Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+48
+(Basic and Core of Engineering) (consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc và tự chọn:
+Kiến thức bổ trợ - Bắt buộc (3TC): Technical Writing and Presentation
+(Soft skills) 09 - Tự chọn (6TC)
+Includes two mandatory and elective parts:
+Mandatory (3 credits) and elective part (6 credits)
+Kiến thức chuyên ngành
+22
+(Specialized knowledge)
+Thực tập công nghiệp (2TC)
+Thực tập kỹ thuật và Đồ án Đồ án TN cử nhân (6TC)
+TN cử nhân
+08
+(ITSS Internship & Bachelor ITSS Internship (2 credits)
+thesis) Bachelor thesis (6 credits)
+Tổng cộng (Total) 132 tín chỉ (132 credits)
+3.2 Danh mục học phần và kế hoạch học tập chuẩn (Course list & Standard schedule)
+KHUNG CHƯƠNG TRÌNH CỬ NHÂN CNTT Global ICT (4 năm) áp dụng từ
+K70
+Global ICT Bachelor program (4 years) applied from intake in 2025
+TT MÃ SỐ TÊN HỌC PHẦN KHỐI KỲ HỌC THEO KẾ HOẠCH
+# Course ID Course Title LƯỢNG CHUẨN
+Credit Semester
+1 2 3 4 5 6 7 8
+Lý luận chính trị +Pháp luật đại cương 13
+Social sciences and Humanities
+1 SSH1111 Triết học Mác – Lênin (Philosophy of 3(3-0-0-6) 3
+Marxism and Leninism)
+2 SSH1121 Kinh tế chính trị Mác – Lênin 2(2-0-0-4) 2
+(Political Economics of Marxism and
+Leninism)
+3 SSH1131 Chủ nghĩa xã hội khoa học (Scientific 2(2-0-0-4) 2
+Socialism)
+4 SSH1141 Lịch sử Đảng Cộng sản Việt Nam 2(2-0-0-4) 2
+(History of Vietnamese Communist
+Party)
+5 SSH1151 Tư tưởng Hồ Chí Minh (Ho Chi 2(2-0-0-4) 2
+Minh's Ideology)
+6
+
+6 EM1170 Pháp luật đại cương (Introduction to 2(2-0-0-4) 2
+the Legal Enviroment)
+Giáo dục thể chất - Physical Education (5)
+7 PE1014 Lý luận thể dục thể thao (Theory in 0(0-0-2-0) x
+Sport)
+8 PE1024 Bơi lội (Swimming) 0(0-0-2-0) x
+9 Tự chọn Tự chọn thể dục 1 (Elective course 1) 0(0-0-2-0) x
+(Elective)
+10 Tự chọn thể dục 2 (Elective course 2) 0(0-0-2-0) x
+11 Tự chọn thể dục 3 (Elective course 3) 0(0-0-2-0) x
+GDQP - Defense and security education (10)
+12 MIL1210 Đường lối quốc phòng và an ninh của 0(3-0-0-6) x
+Đảng Cộng sản Việt Nam (Vietnam
+Communist Party’s direction on
+defense and secutity)
+13 MIL1220 Công tác quốc phòng và an 0(2-0-0-4) x
+ninh (Introduction to the National
+Defense)
+14 MIL1230 Quân sự chung (General Military 0(1-0-1-4) x
+Education)
+15 MIL1240 Kỹ thuật chiến đấu bộ binh và chiến 0(0-0-4-8) x
+thuật (Infantry combat techniques
+and tactics)
+Tiếng Anh HUST start - English 0
+16 FL1141 Practical Grammar for writing 3(1-4-0-6) 3
+17 FL1142 Communication skills 1 3(1-4-0-6) 3
+18 FL1143 Working with text 1 3(1-4-0-6) 3
+19 FL1144 Listening 1 3(2-2-0-6) 3
+20 FL1145 Speaking 1 2(1-3-0-4) 2
+21 FL1146 Reading 1 2(1-2-0-4) 2
+22 FL1147 Writing 1 3(2-2-0-6) 3
+23 FL1148 Foundation writing 2(1-2-0-4) 2
+24 FL1149 English communication skills 2 3(2-2-0-6) 3
+7
+
+25 FL1150 Working with text 2 2(1-2-0-4) 2
+26 FL1120 IELTS Listening 1 2(2-1-0-4) 2
+27 FL1121 IELTS Speaking 1 1(1-1-0-4) 1
+28 FL1122 IELTS Reading 1 1(1-1-0-4) 1
+29 FL1123 IELTS Writing 1 2(2-1-0-4) 2
+30 FL1124 IELTS Listening 2 2(2-1-0-4) 2
+31 FL1125 IELTS Speaking 2 1(1-1-0-4) 1
+32 FL1126 IELTS Reading 2 1(1-1-0-4) 1
+33 FL1127 IELTS Writing 2 2(2-1-0-4) 2
+Toán và KH cơ bản 32
+Math and Fundamental Science
+34 MI1144E Algebra 3(2-2-0-6) 3
+35 MI1114E Caculus 1 3(2-2-0-6) 3
+36 MI1124E Caculus 2 3(2-2-0-6) 3
+37 MI1134E Derivative equations and series 3(2-2-0-6) 3
+38 MI2020E Probability and Statistic 1 2(2-1-0-4) 2
+39 PH1120E Physics 2 3(2-1-1-6) 3
+40 IT3420E Electronics for Information 2(2-1-0-4) 2
+Technology
+41 IT2140E Electronics for Information 2(0-4-0-4) 2
+Technology lab
+42 IT2000 Introduction to ICT 3(2-0-2-6) 3
+43 IT3020E Discrete Math 3(3-1-0-6) 3
+44 IT4110E Scientific computing 3(3-1-0-6) 3
+45 IT4172E Signal processing 2(2-1-0-4) 2
+Cơ sở Cốt lõi - Major core courses 48
+8
+
+46 IT3210 C Programming Language 2(2-0-0-4) 2
+47 IT3220 C Programming Language Lab 2(0-4-0-4) 2
+48 IT4593E Introduction to Communication 2(2-1-0-4) 2
+Engineering
+49 IT3312E Data Structures and Algorithms 2(2-1-0-4) 2
+50 IT3170E Applied Algorithms 2(2-0-1-4) 2
+51 IT4082E Software Engineering 2(2-1-0-4) 2
+52 IT3070E Operating Systems 3(3-1-0-6) 3
+53 IT3080E Computer Networks 3(3-0-1-6) 3
+54 IT3292E Database 2(2-0-0-4) 2
+55 IT3290E Database Lab 2(0-4-0-4) 2
+56 IT3160E Introduction to Artificial Intelligence 3(3-1-0-6) 3
+57 IT3101E Object-Oriented Programming 2(2-1-0-4) 2
+58 IT3283E Computer Architecture 2(2-1-0-4) 2
+59 IT3280E Assembly Language and Computer 2(0-4-0-4) 2
+Architecture Lab
+60 IT4015E Introduction to Information Security 3(3-1-0-6) 3
+61 IT5023E Graduation Research 1 2(0-0-4-4) 2
+62 IT5024E Graduation Research 2 2(0-0-4-4) 2
+63 IT4549E ITSS Software Development 3(2-2-0-6) 3
+64 IT4062E Network Programming 2(0-4-0-4) 2
+65 IT3323E Compiler Construction 3(2-2-0-6) 3
+66 IT4527E Blockchain and applications 2(2-1-0-4) 2
+Kiến thức bổ trợ xã hội- Soft skills 9
+Bắt buộc (Mandatory)
+9
+
+67 IT2030 Technical Writing and Presentation 3(2-2-0-6) 3
+Tự chọn (Elective) (Chọn 6 tín chỉ) 6
+68 EM1010 Quản trị học đại cương (Introduction 2(2-1-0-4)
+to Management)
+69 EM1180 Văn hóa kinh doanh và tinh thần khởi 2(2-1-0-4)
+nghiệp (Business Culture and
+Entrepreneurship)
+70 ED3280 Tâm lý học ứng dụng (Applied 2(1-2-0-4)
+Psychology)
+71 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+72 ET3262 Tư duy công nghệ và thiết kế kỹ 2(1-2-0-4)
+thuật (Technology and Technical
+Design Thinking)
+73 TEX3123 Thiết kế mỹ thuật công 2(1-2-0-4)
+nghiệp (Industrial Design)
+Tự chọn theo định hướng- Elective course 22
+Module 1- Trí tuệ nhân tạo và Dữ liệu lớn 22
+Module 1- AI and Big Data
+74 IT4409E Web technologies and e- Services 3(2-2-0-6) 3
+75 IT4785E Mobile Programming 2(2-1-0-4) 2
+76 IT4654E Deep Learning and applications 3(3-0-1-6) 3
+77 IT4142E Introduction to Data Science 2(2-1-0-4) 2
+78 IT3191E Machine Learning and Data Mining 3(3-1-0-6) 3
+79 IT4441E User Interface and User Experience 3(2-2-0-6) 3
+80 IT4443E Generative AI 3(3-0-1-6) 3
+81 IT4343E Computer Vision 3(3-1-0-6) 3
+Module 2- IoT thông minh Module 2- AIoT 22
+82 IT4409E Web technologies and e- Services 3(2-2-0-6) 3
+83 IT3191E Machine Learning and Data Mining 3(3-1-0-6) 3
+84 IT4654E Deep Learning and applications 3(3-0-1-6) 3
+10
+
+85 IT4210E Embedded Systems 3(3-0-1-6) 3
+86 IT4735E IoT and Applications 2(2-1-0-4) 2
+87 IT4142E Introduction to Data Science 2(2-1-0-4) 2
+88 IT4443E Generative AI 3(3-0-1-6) 3
+89 IT4343E Computer Vision 3(3-1-0-6) 3
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân - 8
+Engineering Internship and Bachelor Thesis
+90 IT4948 ITSS Internship 2(0-0-4-4) 2
+91 IT4125E Bachelor Thesis 6(0-0-12- 6
+12)
+Tổng số tín chỉ- Total credits 132 15 15 16 18 19 20 17 6
+4. Mô tả tóm tắt học phần (Course Outlines)
+4.1 Khối kiến thức Giáo dục đại cương (General Education Courses)
+A. Lý luận chính trị + Pháp luật đại cương (Laws and politics)
+EM1170 Pháp luật đại cương (Introduction to the legal environment)
+- Khối lượng (Credits): 2(2-0-0-4)
+- Học phần tiên quyết (Prerequisite): Không (None)
+- Học phần học trước (Pre-courses): Không (None)
+- Học phần song hành (Corequisite Courses): Không (None)
+Mục tiêu: Trang bị cho sinh viên những lý thuyết chung về khái niệm cơ bản của khoa học pháp lý
+về Nhà nước và Pháp luật, những nội dung cơ bản của các ngành luật gốc như Hiến pháp, Hành
+chính, Dân sự, Hình sự trong hệ thống Pháp luật Việt Nam. Đồng thời trang bị cho sinh viên kiến
+thức Pháp luật chuyên ngành giúp sinh viên biết áp dụng Pháp luật trong cuộc sống và công việc.
+Objectives: This course equips students with general knowledge about concept of legal science of State and Law, basic
+content of fundamental laws, such as the Constitution, Administration, Civil and Criminal Law in Vietnamese legal
+system. This module also equips students with specialized legal knowledge to help students apply the law in their life
+and work.
+Nội dung: Khái quát về nguồn gốc ra đời nhà nước và pháp luật; bản chất, chức năng và các kiểu
+nhà nước, pháp luật; về bộ máy Nhà nước CHXHCN Việt Nam; về hệ thống văn bản quy phạm
+pháp luật; thực hiện pháp luật, vi phạm pháp luật và trách nhiệm pháp lý. Giới thiệu những nội dung
+cơ bản nhất của những ngành luật chủ yếu ở nước ta hiện nay.
+Contents: Overview of origin of State and Law; Nature, function and types of State and Law; The state apparatus of
+the Socialist Republic of Vietnam; The system of legal documents; Law enforcement, legal violations and liability.
+Introduction of the most basic content of the major law branches in Vietnam.
+11
+
+LẦN CẬP NHẬT: 12
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày: 10/2025
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: K70
+Áp dụng từ kỳ: 2025-1
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+1. Điều chỉnh về danh mục học phần: các điều chỉnh được áp dụng từ K70
+TT Mã HP Tên học phần Đề nghị
+Khối Ngoại ngữ
+FL1141 Practical Grammar for Chuyển thành học phần không tính tín chỉ
+1
+writing trong chương trình đào tạo theo hướng dẫn
+của Đại học
+2 FL1142 Communication skills 1
+3 FL1143 Working with text 1
+4 FL1144 Listening 1
+5 FL1145 Speaking 1
+6 FL1146 Reading 1
+7 FL1147 Writing 1
+8 FL1148 Foundation writing
+FL1149 English communication
+9
+skills 2
+10 FL1150 Working with text 2
+11 FL1120 IELTS Listening 1
+12 FL1121 IELTS Speaking 1
+13 FL1122 IELTS Reading 1
+14 FL1123 IELTS Writing 1
+15 FL1124 IELTS Listening 2
+16 FL1125 IELTS Speaking 2
+17 FL1126 IELTS Reading 2
+18 FL1127 IELTS Writing 2
+Khối cơ sở cốt lõi
+IT3230E Data Structures and Loại bỏ
+1
+Algorithms Basic Lab
+IT3100E Object Oriented Loại bỏ
+2
+Programming
+IT3101E Object Oriented Thêm mới vào kỳ 4
+3
+Programming 2(2-1-0-4)
+51
+
+IT4527E Blockchain and Thêm mới vào kỳ 7
+4
+applications 2(2-1-0-4)
+Module 1 AI and Big Data
+Introduction to Deep
+1 IT3320E Loại bỏ
+Learning
+Deep Learning and its
+2 IT4654E Thêm mới vào kỳ 6
+Applications
+Generative AI (Trí tuệ
+3 IT4443E Thêm mới vào kỳ 7
+nhân tạo tạo sinh)
+4 IT4343E Computer Vision Thêm mới vào kỳ 7
+Module 2 AIoT
+1 Introduction to Deep
+IT3320E Loại bỏ
+Learning
+2 Deep Learning and its
+IT4654E Thêm mới vào kỳ 6
+Applications
+3 Generative AI (Trí tuệ Thêm mới vào kỳ 7
+IT4443E
+nhân tạo tạo sinh)
+4 IT4343E Computer Vision Thêm mới vào kỳ 7
+2. Điều chỉnh về kế hoạch học tập chuẩn: các điều chỉnh được áp dụng từ K70
+TT Mã HP Tên học phần Học kỳ cũ Học kỳ mới
+EM1170 Pháp luật đại cương (Introduction to the 4 1
+1
+Legal Enviroment)
+2 IT3020E Discrete Math 3 2
+3 IT4172E Signal processing 4 3
+4 IT4593E Introduction to Communication Engineering 5 4
+5 IT4015E Introduction to Information Security 7 6
+6 IT4062E Network Programming 7 6
+7 IT3323E Compiler Construction 6 4
+8 IT3191E Machine Learning and Data Mining 6 5
+3. Điều chỉnh về khung chương trình đào tạo: các điều chỉnh được áp dụng từ K70
+TT Khối kiến thức Số TC Ghi chú
+1 Lý luận chính trị + Pháp luật đại cương 13
+2 Khối kiến thức Toán và Khoa học cơ bản 32
+3 Cơ sở và cốt lõi ngành 48 Giảm 1TC
+4 Kiến thức bổ trợ xã hội 9
+5 Tự chọn theo định hướng ứng dụng 22 Tăng thêm 7 TC
+6 Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân 8
+Tổng TC 132
+52
+
+4. Điều chỉnh về điều kiện tốt nghiệp: các điều chỉnh được áp dụng từ K70
+LLCT:13+TKHCB:32+CSCLN:48+KTBT:9+(MOD1:22|MOD2:22)+TT:2+ĐAKLTN:6
+LẦN CẬP NHẬT: 13
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày: 24/02/2026
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ: 2025.2
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có): điều chỉnh phân bổ khối
+lượng học phần IT4549E Phát triển phần mềm theo chuẩn kỹ năng ITSS (ITSS
+Software Development) từ 3(3-1-0-6) sang 3(2-2-0-6).
+LẦN CẬP NHẬT: 14
+Số Quyết định/Tờ trình/Công văn: 109/TTr-VPT
+Ký ngày: 29/07/2026
+Phòng Đào tạo nhận ngày: Cập nhật trên SIS ngày 4/9/2026
+Áp dụng từ khóa:
+Áp dụng từ kỳ: 2026.1
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có): điều chỉnh phân bổ đánh
+giá học phần IT3280E (Assembly Language and Computer Architecture Lab từ 0.3-0.7 sang
+0.5-0.5 và cập nhật hình thức đánh giá giữa kỳ.
+LẦN CẬP NHẬT: 15
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày: Cập nhật trên SIS ngày: sửa trên QLDT ngày
+07/10/2026
+53
+
+Áp dụng từ kỳ: 2026.1
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có): Cập nhật điều kiện của
+các học phần:
+- IT3312E, IT4082E, IT3101E, IT4549E, IT3323E, IT4409E, IT4785E,
+IT4654E, IT4527E, IT4343E, IT4443E.
+54
+===== IT-E15 it-e15_v11112025.pdf (trang [[6, 11], [48, 52]]) =====
+• Sử dụng thành thạo các công cụ chuyên dụng, hiện đại trong thiết kế, phát triển, kiểm thử các
+hệ thống, sản phẩm, giải pháp công nghệ thông tin.
+Proficiently use specialized and modern tools in designing, developing, and testing
+information technology systems, products, and solutions.
+• Lập kế hoạch tích hợp, triển khai, vận hành hệ thống công nghệ thông tin và giải pháp công
+nghệ đảm bảo an toàn thông tin.
+Plan for the integration, deployment, and operation of information technology systems
+and technology solutions to ensure information security.
+• Thể hiện khả năng lãnh đạo và kỹ năng làm việc nhóm phù hợp với môi trường cộng tác đa
+ngành và quốc tế; đạt chuẩn ngoại ngữ theo yêu cầu đối với trình độ đại học của Việt Nam.
+Demonstrate leadership and the ability to participate in teamwork in an environment with
+different disciplines of engineering, science, and business; fulfill foreign language
+requirements as mandated for Vietnamese university standards.
+• Vận dụng hiệu quả kỹ năng giao tiếp bằng lời nói, văn bản, đa phương tiện trong các tình
+huống xã hội và nghề nghiệp.
+Use proficient verbal, written, and interpersonal communication skills in social and
+professional settings.
+• Vận dụng tư duy phản biện, sáng tạo và đổi mới trong công việc và trong nghiên cứu.
+Apply critical, creative and innovative thinking at work and in research.
+• Định hướng nghề nghiệp tương lai rõ ràng và ý thức học tập suốt đời.
+Demonstrate a clear future career orientation and a sense of lifelong learning.
+• Giữ gìn đạo đức nghề nghiệp, thể hiện tinh thần trách nhiệm, tuân thủ pháp luật và các qui
+định của ngành.
+Demonstrate a sense of responsibility, adhere to industry regulations and laws, and maintain
+professional ethics.
+• Thiết kế, triển khai dự án nghiên cứu khoa học về các vấn đề của ngành.
+Design and implement research projects to find solutions for technical challenges.
+3. Nội dung chương trình (Program Content)
+3.1 Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+BẬC CỬ NHÂN (BACHELOR LEVEL)
+Giáo dục đại cương
+45
+(General Education)
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+Lý luận chính trị Theo quy định của Bộ GD&ĐT
+Pháp luật đại cương 13 (in accordance with regulations of Vietnam Ministry of
+(Law and politics) Education and Training)
+
+GDTC/GD QP-AN
+(Physical Education/ Military
+Education) -
+Military Education is for
+Vietnamese student only.
+Tiếng Anh Theo chương trình HUST Start
+0
+(English) (Follow HUST Start program)
+Giáo dục chuyên nghiệp
+88
+(Professional Education)
+Cơ sở và cốt lõi ngành Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+52
+(Basic and Core of Engineering) (Consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc:
+1. Kiến thức bổ trợ về xã hội, khởi nghiệp và các
+Kiến thức bổ trợ kỹ năng khác (6TC);
+(Soft skills) 9 2. Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+1. Social/Entrepreneurship/other skill (6 credits)
+2. Technical Writing and Presentation (3 credits).
+Khối kiến thức Tự chọn theo môđun tạo điều kiện
+cho sinh viên học tiếp cận theo một lĩnh vực ứng
+Tự chọn cử nhân
+19 dụng.
+(Elective Module)
+Elective module provides specialized knowledge oriented
+towards different concentrations.
+Thực hiện từ trình độ năm thứ ba
+(Scheduled for third year)
+Thực tập kỹ thuật
+2 Theo chương trình đào tạo cử nhân đã được phê
+(Engineering Internship)
+duyệt
+(Conform to approved bachelor program)
+- SV đăng ký thực hiện Đồ án cử nhân nếu muốn
+ra trường với bằng cử nhân kỹ thuật.
+- SV học chương trình tích hợp cử nhân-kỹ sư thì
+Đồ án tốt nghiệp cử nhân đăng ký thực hiện 02 Đồ án thiết kế với khối lượng
+Đồ án thiết kế 6 2x3= 6 tín chỉ.
+(Bachelor Thesis) Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và
+phù hợp với nội dung thực tập tốt nghiệp.
+(Topic must be relevant to major and knowledge gained
+during engineering practicum)
+Tổng cộng chương trình cử
+133 tín chỉ (133 credits)
+nhân (Total)
+3.2 Danh mục học phần và kế hoạch học tập chuẩn (Course list & Standard schedule)
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN
+LƯỢNG (Semester)
+(No.) (Cource ID) (Course Name)
+(TC)
+1 2 3 4 5 6 7 8 9 10 11
+
+(Credit)
+BẬC CỬ NHÂN (BACHELOR LEVEL)
+Lý luận chính trị + Pháp luật đại cương
+13
+(Law and politics)
+1 SSH1111 Triết học Mác - Lênin 3(2-1-0-6) 3
+2 SSH1121 Kinh tế chính trị Mác - Lênin 2(2-0-0-4) 2
+3 SSH1131 Chủ nghĩa xã hội khoa học 2(2-0-0-4) 2
+Lịch sử Đảng Cộng sản Việt
+4 SSH1141 2(2-0-0-4) 2
+Nam
+Tư tưởng Hồ Chí Minh
+5 SSH1151 2(2-0-0-4) 2
+(Ho-Chi-Minh’s Thought)
+Pháp luật đại cương
+6 EM1170 2(2-0-0-4) 2
+(General Law)
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+(Theory in Sport)
+8 PE1024 Bơi lội (Swimming) 1(0-0-2-0)
+Tự chọn thể dục 1
+9 Tự chọn 1(0-0-2-0)
+(Elective course 1)
+trong danh
+Tự chọn thể dục 2
+10 mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+11 courses) 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh
+(Military Education)
+Đường lối quốc phòng và an
+ninh của Đảng Cộng sản Việt
+12 MIL1210 Nam (Vietnam Communist 0(3-0-0-6)
+Party’s direction on defense and
+secutity)
+Công tác quốc phòng và
+an ninh
+13 MIL1220 0(2-0-0-4)
+(Introduction to the National
+Defense)
+Quân sự chung
+14 MIL1230 0(1-0-1-4)
+(General Military Education)
+Kỹ thuật chiến đấu bộ binh và
+chiến thuật
+15 MIL1240 0(0-0-4-8)
+(Infantry combat techniques and
+tactics)
+Tiếng Anh (English)
+16 FL1141 Practical grammar for writing 3(1-4-0-6)
+17 FL1142 Communication Skills 1 3(1-4-0-6)
+18 FL1143 Working with text 1 3(1-4-0-6)
+19 FL1144 Listening 3(2-2-0-6)
+20 FL1145 Speaking 2(1-3-0-4)
+21 FL1146 Reading 2(1-2-0-4)
+
+22 FL1147 Writing 3(2-2-0-6)
+23 FL1148 Foundation Writing 2(1-2-0-4)
+24 FL1149 Communication Skills 2 3(2-2-0-6)
+25 FL1150 Working with text 2 2(1-2-0-4)
+26 FL1120 IELTS Listening 1 2(2-1-0-4)
+27 FL1121 IELTS Speaking 1 1(1-1-0-4)
+28 FL1122 IELTS Reading 1 1(1-1-0-4)
+29 FL1123 IELTS Writing 1 2(2-1-0-4)
+30 FL1124 IELTS Listening 2 2(2-1-0-4)
+31 FL1125 IELTS Speaking 2 1(1-1-0-4)
+32 FL1126 IELTS Reading 2 1(1-1-0-4)
+33 FL1127 IELTS Writing 2 2(2-1-0-4)
+Khối kiến thức Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+Giải tích 1
+34 MI1111E 4(3-2-0-8) 4
+(Calculus I)
+Giải tích 2
+35 MI1121E 3(2-2-0-6) 3
+(Calculus II)
+Giải tích 3
+36 MI1131E 3(2-2-0-6) 3
+(Calculus III)
+Đại số
+37 MI1141E 4(3-2-0-8) 4
+(Algebra)
+Vật lý đại cương II
+38 PH1120E 3(2-1-1-6) 3
+(Physics II)
+Nhập môn lập trình
+39 IT1110E (Introduction to 4(3-1-1-8) 4
+Programming)
+Xác suất thống kê
+40 MI2020E 2(2-1-0-4) 2
+(Probability and Statistics I)
+Toán rời rạc
+41 IT3020E 3(3-1-0-6) 3
+(Discrete Mathematics)
+Nhập môn CNTT và TT
+42 IT2000 3(2-0-2-6) 3
+(Introduction to ICT)
+Tối ưu hóa
+43 IT3052E (Fundamentals of 3(3-1-0-6) 3
+optimization)
+Cơ sở và cốt lõi ngành
+52
+(Basic and Core of Engineering)
+Cấu trúc dữ liệu và giải thuật
+44 IT3312E (Data Structures and 2(2-1-0-4) 2
+Algorithms)
+Kiến trúc máy tính
+45 IT3030E 3(3-1-0-6) 3
+(Computer Architecture)
+Nhập môn Trí tuệ nhân tạo
+46 IT3160E (Introduction to Artificial 3(3-1-0-6) 3
+Intelligence)
+
+Lập trình hướng đối tượng
+47 IT3101E (Object-oriented 2(2-1-0-4) 2
+Programming)
+Cơ sở dữ liệu
+48 IT3090E 3(2-1-1-6) 3
+(Database)
+Học máy
+49 IT3190E 3(3-1-0-6) 3
+(Machine Learning)
+50 IT3910E Project I 2(0-0-4-8) 2
+Phát triển ứng dụng cho thiết
+51 IT4785E bị di động 2(2-1-0-4) 2
+(Mobile Programming)
+Nhập môn an toàn thông tin
+52 IT4010E (Introduction to Cryptography 3(3-1-0-6) 3
+and Security)
+Nguyên lý hệ điều hành
+53 IT3070E 3(3-1-0-6) 3
+(Operating Systems)
+Mạng máy tính
+54 IT3080E 3(3-0-1-6) 3
+(Computer Networks)
+Phân tích thiết kế hệ thống
+55 IT3120E 2(2-1-0-4) 2
+(Systems Analysis and Design)
+Nhập môn Học sâu
+56 IT4654E (Introduction to Deep 3(3-0-1-6) 3
+Learning)
+Cơ sở về điện toán lượng tử
+57 IT4444E (Quantum Computing 2(2-1-0-4) 2
+Fundamentals)
+Lập trình hệ thống
+58 IT3106E 3(3-1-0-6) 3
+(System Programming)
+Nhập môn Công nghệ phần
+mềm
+59 IT3180E 3(2-2-0-6) 3
+(Introduction to Software
+Engineering)
+An ninh mạng
+60 IT4260E 3(2-2-0-6) 3
+(Network Security)
+Trí tuệ nhân tạo tạo sinh
+61 IT4443E 3(3-1-0-6) 3
+(Generative AI)
+62 IT3930E Project II 2(0-0-4-8) 2
+Thiết kế và quản trị mạng IP
+63 IT4815E (IP Network Design and 2(2-0-1-4) 2
+Management)
+Kiến thức bổ trợ xã hội (Soft skills) 9
+Bắt buộc (Mandatory)
+Technical Writing and
+64 IT2030 3(2-2-0-6)
+Presentation
+Tự chọn (Elective)
+
+Quản trị học đại cương
+65 EM1010 2(2-1-0-4)
+(Introduction to Management)
+Văn hóa kinh doanh và tinh
+thần khởi nghiệp
+66 EM1180 2(2-1-0-4)
+(Business Culture and
+Entrepreneurship)
+Tâm lý học ứng dụng (Applied
+67 ED3280 2(1-2-0-4)
+Psychology)
+Kỹ năng mềm
+68 ED3220 2(1-2-0-4)
+(Soft Skills)
+Tư duy công nghệ và thiết kế
+kỹ thuật
+69 ET3262 2(1-2-0-4)
+(Technology and Technical
+Design Thinking)
+Thiết kế mỹ thuật công nghiệp
+70 TEX3123 2(1-2-0-4)
+(Industrial Design)
+Tự chọn cử nhân (Elective Module) 19
+Mật mã ứng dụng
+71 IT4025E 2(2-1-0-4) 2
+(Applied Cryptography)
+Hệ thống xác thực sinh trắc
+học
+72 IT4432E 2(2-1-0-4) 2
+(Biometric Authentication
+Systems)
+Blockchain và ứng dụng
+73 IT4527E 2(2-1-0-4) 2
+(Blockchain and Applications)
+An toàn phần mềm
+74 IT4508E 2(2-1-0-4) 2
+(Software Security)
+Phân tích mã độc
+75 IT4630E 2(2-1-0-4) 2
+(Malware Analysis)
+Phòng chống tấn công mạng
+76 IT4831E 2(2-1-0-4) 2
+(Network Defense)
+Điều tra số
+77 IT4450E 2(2-1-0-4) 2
+(Digital Forensics)
+Kiểm thử xâm nhập
+78 IT4413E 2(0-0-4-4) 2
+(Penetration Testing Practice)
+79 IT3940E Project III 3(0-0-6-12) 3
+Thực tập kỹ thuật và Đồ án tốt nghiệp cử nhân
+8
+(Engineering Internship and Bachelor Thesis)
+Thực tập kỹ thuật
+80 IT4991E 2(0-0-4-4) 2
+(Engineering Internship)
+Đồ án tốt nghiệp cử nhân
+81 IT4126E 6(0-0-12-12) 6
+(Bachelor Thesis)
+
+5. Quá trình cập nhật chương trình đào tạo (Program change log)
+LẦN CẬP NHẬT: 01
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+Viện đề nghị PĐT cấp mã mới cho các học phần Lập trình hệ thống, Mật mã ứng
+dụng, Phát triển hệ thống Web an toàn, An ninh mạng, Hệ thống xác thực sinh trắc
+học, Blockchain và ứng dụng, An toàn phần mềm, Phân tích mã độc, Phòng chống tấn
+công mạng, Điều tra số, Kiểm thử xâm nhập, Học máy cho an toàn không gian số, An
+toàn mạng không dây, Quản trị dữ liệu và trực quan hóa, Quản trị dự án công nghệ
+thông tin, Ứng cứu sự cố an toàn thông tin, An toàn ứng dụng di động, Thị giác máy
+tính, Mạng thế hệ sau, An toàn thông tin cho IoT. Viện cũng đề nghị PĐT cấp mã mới
+cho học phần Thiết kế và triển khai mạng IP cho chương trình do có số lượng tín chỉ
+khác với học phần IT4651E.
+
+LẦN CẬP NHẬT: 02
+Số Quyết định/Tờ trình/Công văn: 26/SICT
+Ký ngày: 05/06/2023
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: K68
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+Trường CNTT&TT đề xuất sắp xếp lại kế hoạch học tập chuẩn của tất cả chương trình đào
+tạo. Đối với Chương trình tích hợp cử nhân kỹ sư an toàn không gian số, nội dung cập nhật
+gồm:
+- Nhập môn lập trình: Kỳ 2 → Kỳ 1
+- Toán rời rạc: Kỳ 3 → Kỳ 2
+- Pháp luật đại cương: Kỳ 1 → Kỳ 4
+- Cấu trúc dữ liệu và giải thuật: Kỳ 3 → Kỳ 2
+- Lập trình hướng đối tượng: Kỳ 4 → Kỳ 3
+
+LẦN CẬP NHẬT: 03
+Số Quyết định/Tờ trình/Công văn: 12966/QĐ-ĐHBK
+Ký ngày: 27/12/2024
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa: K68/K69
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+Áp dụng riêng cho khóa K68:
+- Nhập môn học sâu (IT3320E) thay thế IT4403E Phát triển ứng dụng Web an toàn
+- Học kỳ chuẩn của Nhập môn học sâu (IT3320E) là Kỳ 5
+- Hệ thống xác thực sinh trắc học: Kỳ 5 → Kỳ 6
+Áp dụng riêng cho khóa K69:
+- Vật lý đại cương II (PH1120E) thay thế Vật lý đại cương I (PH1110E)
+- Nhập môn học sâu (IT3320E) thay thế IT4403E Phát triển ứng dụng Web an toàn
+- Học kỳ chuẩn của Nhập môn học sâu (IT3320E) là Kỳ 5
+- Hệ thống xác thực sinh trắc học: Kỳ 5 → Kỳ 6
+- Tối ưu hóa: Kỳ 3 → Kỳ 2
+
+LẦN CẬP NHẬT: 04
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):
+Áp dụng riêng cho khóa K70:
+- Bổ sung học phần IT4443E Generative AI
+- Bổ sung học phần IE4444E Quantum Computing Fundamentals
+- Thay thế IT3100E bằng IT3101E
+- Thay thế IT3320E bằng IT4654E
+- Thay thế IT3010E bằng IT3312E
+- Chuyển IT4025E từ Khối kiến thức Cơ sở cốt lõi ngành sang Kiến thức chuyên ngành
+
+LẦN CẬP NHẬT: 05
+Số Quyết định/Tờ trình/Công văn:
+Ký ngày:
+Phòng Đào tạo nhận ngày:
+Áp dụng từ khóa:
+Áp dụng từ kỳ:
+Nội dung tóm tắt của đề xuất cập nhật (kèm ghi chú nếu có):

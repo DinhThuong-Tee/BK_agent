@@ -1,0 +1,27 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/58/huong-dan-su-dung-cong-thong-tin-sinh-vien-gom-ca-phan-danh-cho-phu-huynh",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "e9f93cfd0872f014e8c2223f32755bdea7dfc90229229d933dfda10eeb164604",
+  "bytes": 8386,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 58,
+  "title": "Hướng dẫn sử dụng Cổng thông tin sinh viên (gồm cả phần dành cho phụ huynh)",
+  "time_create": "2026-08-09 09:57:16",
+  "links": [
+    {
+      "text": "https://ctt.hust.edu.vn",
+      "href": "https://ctt.hust.edu.vn"
+    },
+    {
+      "text": "https://ctt.hust.edu.vn/",
+      "href": "https://ctt.hust.edu.vn/"
+    },
+    {
+      "text": "tại đây",
+      "href": "https://sv-ctt.hust.edu.vn/#/nhap-hoc/thong-tin/53/lien-he-giai-dap-thac-mac"
+    }
+  ],
+  "embedded_images": 6
+}

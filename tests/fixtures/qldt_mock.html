@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>QLĐT (mô phỏng cho test)</title>
+<style>.hidden{display:none}</style></head>
+<body>
+<!-- Mock of qldt.hust.edu.vn "Đăng ký lớp học phần", following the school's 2026 guide.
+     Query: ?login=1 shows the sign-in form; ?term=20251 changes the open term;
+     ?silent=1 submits without the success notice and leaves the result table hidden. -->
+<form id="login" class="hidden"><h2>Đăng nhập</h2><label>Tài khoản <input name="user"></label>
+  <label>Mật khẩu <input type="password" name="pass"></label></form>
+<nav id="menu" class="hidden"><a href="#" id="study">Học tập</a>
+  <ul id="study-items" class="hidden"><li><a href="#">Thời khoá biểu</a></li><li><a href="#" id="open-reg">Đăng ký lớp học phần</a></li></ul></nav>
+<main id="reg" class="hidden">
+  <h1 id="heading"></h1>
+  <div><span id="tab1">Bước 1: Chọn lớp</span> <span id="tab2">Bước 2: Gửi đăng ký</span></div>
+  <div id="toasts"></div>
+  <section id="step1"><input placeholder="Mã lớp, mã học phần" id="search">
+    <button type="button" id="undo">Hủy thay đổi</button>
+    <table><thead><tr><th>✓</th><th>Mã lớp</th><th>Học phần</th><th>Loại lớp</th></tr></thead><tbody id="list"></tbody></table></section>
+  <section id="step2" class="hidden"><button type="button" id="confirm">Xác nhận đăng ký</button>
+    <table><thead><tr><th>Mã lớp</th><th>KQ đăng ký</th><th>Thao tác</th></tr></thead><tbody id="sent"></tbody></table></section>
+</main>
+<div role="dialog" id="review" class="hidden"><p>Xem lại đăng ký</p>
+  <button type="button" id="review-close">Đóng</button><button type="button" id="review-ok">Xác nhận đăng ký</button></div>
+<div role="dialog" id="final" class="hidden"><h2>Xác nhận đăng ký</h2><p>Bạn chắc chắn muốn đăng ký?</p>
+  <label><input type="checkbox" id="captcha"> Tôi không phải là người máy</label>
+  <textarea name="g-recaptcha-response" class="hidden"></textarea>
+  <button type="button" id="final-close">Đóng</button><button type="button" id="final-ok">Xác nhận</button></div>
+<script>
+const params = new URLSearchParams(location.search);
+const classes = [
+  {code: '760816', course: 'EE6868', kind: 'TN'}, {code: '162559', course: 'EE6868', kind: 'LT+BT'},
+  {code: '162558', course: 'IT3083', kind: 'LT+BT', clash: '162559'}, {code: '760814', course: 'EE6868', kind: 'TN', full: true},
+  {code: '166087', course: 'FL1134', kind: 'LT+BT', fullOnSubmit: true}];
+const state = {checked: new Set(), result: {'100001': 'Thành công'}, cancel: new Set()};
+const $ = id => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+if (params.get('login')) show('login', true); else show('menu', true);
+$('heading').textContent = `Đăng ký lớp kỳ ${params.get('term') || '20261'} (Từ 21/10/2026 - 21/11/2026)`;
+$('study').onclick = event => { event.preventDefault(); show('study-items', true); };
+$('open-reg').onclick = event => { event.preventDefault(); show('reg', true); };
+$('tab1').onclick = () => { show('step1', true); show('step2', false); };
+$('tab2').onclick = () => { show('step1', false); show('step2', true); renderSent(); };
+function toast(text) { const node = document.createElement('div'); node.setAttribute('role', 'alert'); node.textContent = text; $('toasts').append(node); }
+$('search').onkeydown = event => {
+  if (event.key !== 'Enter') return;
+  const term = $('search').value.trim();
+  $('list').innerHTML = '';
+  for (const item of classes.filter(c => c.code === term || c.course === term)) {
+    const row = document.createElement('tr');
+    const box = document.createElement('input'); box.type = 'checkbox'; box.checked = state.checked.has(item.code);
+    box.disabled = !!item.full || state.result[item.code] === 'Thành công';
+    box.onchange = () => {
+      if (!box.checked) { state.checked.delete(item.code); return; }
+      state.checked.add(item.code);
+      if (item.clash && state.checked.has(item.clash)) toast(`Trùng thời khoá biểu:${item.clash}<>${item.code};`);
+    };
+    const cell = document.createElement('td'); cell.append(box); row.append(cell);
+    for (const text of [item.code, item.course, item.kind]) { const td = document.createElement('td'); td.textContent = text; row.append(td); }
+    $('list').append(row);
+  }
+};
+$('undo').onclick = () => { state.checked.clear(); state.cancel.clear(); $('toasts').innerHTML = ''; $('list').innerHTML = ''; };
+function renderSent() {
+  $('sent').innerHTML = '';
+  const codes = new Set([...Object.keys(state.result), ...state.checked]);
+  for (const code of codes) {
+    const row = document.createElement('tr');
+    const status = state.cancel.has(code) ? 'Yêu cầu hủy' : (state.result[code] || 'Đã chọn');
+    const action = document.createElement('td');
+    if (state.result[code] && !state.cancel.has(code)) {
+      const link = document.createElement('a'); link.href = '#'; link.textContent = 'Hủy';
+      link.onclick = event => { event.preventDefault(); state.cancel.add(code); renderSent(); };
+      action.append(link);
+    }
+    for (const text of [code, status]) { const td = document.createElement('td'); td.textContent = text; row.append(td); }
+    row.append(action);
+    $('sent').append(row);
+  }
+}
+$('confirm').onclick = () => show('review', true);
+$('review-close').onclick = () => show('review', false);
+$('review-ok').onclick = () => { show('review', false); show('final', true); };
+$('final-close').onclick = () => show('final', false);
+$('captcha').onchange = () => { document.querySelector('[name="g-recaptcha-response"]').value = $('captcha').checked ? 'human-token' : ''; };
+$('final-ok').onclick = () => {
+  if (!document.querySelector('[name="g-recaptcha-response"]').value) return;
+  for (const code of state.checked) state.result[code] = classes.find(c => c.code === code)?.fullOnSubmit ? 'Hết chỗ' : 'Thành công';
+  for (const code of state.cancel) delete state.result[code];
+  state.checked.clear(); state.cancel.clear();
+  show('final', false);
+  if (params.get('silent')) { show('step2', false); return; }  // ?silent=1: no notice, result table not shown
+  toast('Xác nhận gửi đăng ký lớp thành công!'); renderSent();
+};
+</script>
+</body></html>

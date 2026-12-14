@@ -1,0 +1,6 @@
+description: |-
+  Danh sách skill của BK-Agent (có sẵn và tải lên): id, tên, câu tóm tắt, bật hay tắt. Dùng khi cần biết app làm được
+  những gì. Chỉ đọc.
+method: GET
+endpoint: /v1/skills
+params: []

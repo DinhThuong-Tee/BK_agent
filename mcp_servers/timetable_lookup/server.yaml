@@ -1,0 +1,6 @@
+title: Tra cứu thời khóa biểu
+description: 'Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng,
+  trạng thái. Chỉ đọc.'
+external: false
+skill: timetable-lookup
+builtin: true

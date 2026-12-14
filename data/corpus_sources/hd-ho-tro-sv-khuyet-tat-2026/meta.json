@@ -1,0 +1,27 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/144/cac-chinh-sach-ho-tro-cho-sinh-vien-khuyet-tat-dang-hoc-tap-tai-dai-hoc-bach-khoa-ha-noi",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "2e42efa76ed17c11c6e4b7151793700d74752ab4463f07cdf49bd20ef66fb79f",
+  "bytes": 3409,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 144,
+  "title": "Các chính sách hỗ trợ cho sinh viên khuyết tật đang học tập tại Đại học Bách khoa Hà Nội",
+  "time_create": "2026-09-16 14:39:14",
+  "links": [
+    {
+      "text": "TẠI ĐÂY",
+      "href": "https://ctsv.hust.edu.vn/so-tay-sv/62/huong-dan-ho-so-che-do-chinh-sach-mien-giam-hoc-phi-vay-von-ngan-hang"
+    },
+    {
+      "text": "ssu@hust.edu.vn)",
+      "href": "mailto:ssu@hust.edu.vn)"
+    },
+    {
+      "text": "CLICK HERE",
+      "href": "https://ctsv.hust.edu.vn/Support-Policies-For-Students-With-Disabilities-Studying-At-Hust"
+    }
+  ],
+  "embedded_images": 0
+}

@@ -1,0 +1,24 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/2022-12-21%20Quy%20dinh%20tuong%20duong%20NN.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-bo-sung-danh-muc-quy-doi-tuong-duong-cac-chung-chi-tieng-anh-40291-post-nqVaW7OA2WfbD5LVzMx5",
+  "retrieved_on": "2026-11-14",
+  "sha256": "38b3d1a55bd4679df9eb63d2788a5c22acff594bf270dba51a462b7ad15b13e7",
+  "bytes": 796354,
+  "content_type": "application/pdf",
+  "pages": 2,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [
+    "D:20221221093020+07'00'",
+    "D:20221221105100+07'00'",
+    "D:20221221112558+07'00'",
+    "D:20221221112559+07'00'",
+    "D:20221221112559+07'00'"
+  ],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/2022-12-21%20Quy%20dinh%20tuong%20duong%20NN.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=40291",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định bổ sung danh mục quy đổi tương đương các chứng chỉ tiếng Anh» trên e.hust.edu.vn"
+  }
+}

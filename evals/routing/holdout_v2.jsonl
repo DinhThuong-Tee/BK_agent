@@ -1,0 +1,44 @@
+{"id": "v2-001", "text": "thủ tục phúc tra điểm gồm những gì vậy ạ, cần nộp giấy tờ j ko", "expect": "advisory", "why": "trap: asks how the grade-review procedure works, not to write the đơn"}
+{"id": "v2-002", "text": "hoc phi ky nay han cuoi dong la ngay nao vay", "expect": "advisory", "why": "fee deadline information"}
+{"id": "v2-003", "text": "sv bị cảnh cáo học tập mức 2 thì có bị buộc thôi học ko ạ", "expect": "advisory", "why": "academic warning regulation question"}
+{"id": "v2-004", "text": "phòng đào tạo nằm ở tòa nào thế mn, mk cần lên hỏi trực tiếp", "expect": "advisory", "why": "trap: 'tạo' inside 'đào tạo' is not a create action; location question"}
+{"id": "v2-005", "text": "don vi hoc trinh voi tin chi khac nhau ntn, 1 tc bang bao nhieu tiet", "expect": "advisory", "why": "trap: 'don vi' (đơn vị) folds to the same letters as đơn; credit-rule question"}
+{"id": "v2-006", "text": "làm sao kết nối wifi của trường trên laptop vậy, mk nhập mk mãi ko đc", "expect": "advisory", "why": "trap: 'kết nối' about campus wifi, not app connections"}
+{"id": "v2-007", "text": "mình muốn cải thiện skill thuyết trình thì trường có clb hay khóa nào ko", "expect": "advisory", "why": "trap: 'skill' means a personal ability, not an app skill"}
+{"id": "v2-008", "text": "dự án môn học làm nhóm có được cộng điểm rèn luyện không ạ", "expect": "advisory", "why": "trap: 'dự án' is a coursework project in a regulations question"}
+{"id": "v2-009", "text": "điều kiện để được xét học bổng khuyến khích học tập là gì ạ", "expect": "advisory", "why": "scholarship eligibility information"}
+{"id": "v2-010", "text": "mẫu đơn xin hoãn thi cuối kỳ lấy ở đâu vậy bạn", "expect": "advisory", "why": "trap: asks where to get the form, not to draft it"}
+{"id": "v2-011", "text": "bot này làm được những gì thế", "expect": "advisory", "why": "question about app abilities, no management action"}
+{"id": "v2-012", "text": "chào bạn, nay thi xong mệt quá huhu", "expect": "advisory", "why": "general chat"}
+{"id": "v2-013", "text": "thu tuc chuyen nganh co phuc tap ko, can dieu kien gi a", "expect": "advisory", "why": "trap: change_major topic but asks about conditions, not to write the đơn"}
+{"id": "v2-014", "text": "thứ 7 thư viện Tạ Quang Bửu có mở cửa không ạ", "expect": "advisory", "why": "trap: 'thứ' and 'thư viện' resemble 'thư' (letter); opening-hours question"}
+{"id": "v2-015", "text": "nhắc mình nộp đơn phúc khảo vào 9h sáng thứ 6 này nhé", "expect": "task", "why": "trap: reminder whose title mentions a đơn; user wants a reminder, not a letter"}
+{"id": "v2-016", "text": "them lich hop nhom do an luc 3h chieu mai giup minh", "expect": "task", "why": "add calendar event"}
+{"id": "v2-017", "text": "tuần sau mình có lịch gì không", "expect": "task", "why": "check own schedule"}
+{"id": "v2-018", "text": "xoa giup mk cai lich di don em gai chieu thu 5", "expect": "task", "why": "trap: 'don' here is đón (pick up), and 'thu' is thứ; delete a calendar event"}
+{"id": "v2-019", "text": "lưu vào hồ sơ giúp mình: đã qua Giải tích 1 với Đại số, tích lũy được 45 tc", "expect": "task", "why": "save facts to study profile"}
+{"id": "v2-020", "text": "đk giúp mk lớp IT3011 nhóm sáng nhé", "expect": "task", "why": "register a class"}
+{"id": "v2-021", "text": "ok chốt", "expect": "task", "why": "confirm pending draft"}
+{"id": "v2-022", "text": "thôi hủy cái vừa rồi nha, mình đổi ý rồi", "expect": "task", "why": "cancel pending draft"}
+{"id": "v2-023", "text": "id telegram của mình là 5839201746 nhé", "expect": "task", "why": "trap: mentions telegram but is sending a user id, which is task"}
+{"id": "v2-024", "text": "đặt nhắc dọn phòng ktx lúc 8h tối nay", "expect": "task", "why": "trap: 'dọn' folds to 'don' like đơn; this is a reminder"}
+{"id": "v2-025", "text": "hủy đăng ký lớp MI1114 trên hệ thống giúp mình luôn", "expect": "task", "why": "trap: cancelling a class directly is a task, not a course_withdrawal letter"}
+{"id": "v2-026", "text": "ừ đúng rồi đó, cứ tiếp tục đi bạn", "expect": "task", "why": "trap: confirmation word 'tiếp tục' inside a longer sentence; resume pending draft"}
+{"id": "v2-027", "text": "viết giúp mình đơn xin phúc tra điểm môn Vật lý đại cương 1 với", "expect": "form:grade_review", "why": "draft grade review application"}
+{"id": "v2-028", "text": "soan don xin nghi hoc 1 ky de di nghia vu quan su giup em", "expect": "form:leave", "why": "draft long leave / deferment application"}
+{"id": "v2-029", "text": "mk bị ốm ko thi đc môn ktct, viết đơn xin hoãn thi cuối kỳ giúp mk với", "expect": "form:exam_deferral", "why": "draft final exam deferral application"}
+{"id": "v2-030", "text": "viết email hỏi phòng tài chính sao học phí kỳ này của mình bị tính thừa 3 tc", "expect": "form:tuition", "why": "draft email about tuition"}
+{"id": "v2-031", "text": "soạn giúp em email gửi phòng CTSV hỏi vì sao em ko có tên trong ds học bổng KKHT ạ", "expect": "form:scholarship", "why": "draft email about merit scholarship"}
+{"id": "v2-032", "text": "làm đơn rút bớt học phần giúp mình, lỡ đăng ký quá số tc", "expect": "form:course_withdrawal", "why": "draft course withdrawal application"}
+{"id": "v2-033", "text": "viết đơn xin cấp lại thẻ sinh viên bị mất giúp mình", "expect": "form:", "why": "draft a đơn with no matching template"}
+{"id": "v2-034", "text": "giúp mình viết thư cho phòng đào tạo hỏi vì sao ko đăng ký được học phần trên hệ thống", "expect": "form:registration", "why": "trap: 'đào tạo' contains 'tạo' and 'đăng ký' looks like a task; user wants a letter about registration"}
+{"id": "v2-035", "text": "tạo project mới tên Đồ án tốt nghiệp", "expect": "projects", "why": "create a project"}
+{"id": "v2-036", "text": "mo du an Giai tich 2 cua minh ra", "expect": "projects", "why": "open a project"}
+{"id": "v2-037", "text": "upload file slide chương 3 vào project Mạng máy tính giúp mk", "expect": "projects", "why": "upload document to a project"}
+{"id": "v2-038", "text": "đổi tên dự án XLTH thành Xử lý tín hiệu", "expect": "projects", "why": "rename a project"}
+{"id": "v2-039", "text": "liệt kê các skill đang bật cho mình xem", "expect": "skills", "why": "list skills"}
+{"id": "v2-040", "text": "tat skill dich thuat di", "expect": "skills", "why": "disable a skill"}
+{"id": "v2-041", "text": "xóa plugin tóm tắt pdf giúp mình nhé", "expect": "skills", "why": "delete a skill"}
+{"id": "v2-042", "text": "google calendar của mình đã kết nối chưa vậy", "expect": "connections", "why": "check connection status"}
+{"id": "v2-043", "text": "ngắt kết nối telegram giúp mình", "expect": "connections", "why": "disconnect Telegram"}
+{"id": "v2-044", "text": "ket noi tai khoan google calendar vao app cho minh voi", "expect": "connections", "why": "connect Google Calendar"}

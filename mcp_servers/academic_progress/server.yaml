@@ -1,0 +1,7 @@
+title: Tiến độ học tập
+description: Đọc GPA, CPA, tín chỉ tích lũy, điểm rèn luyện và cảnh báo từng kỳ trên cổng QLĐT, điểm từng môn gồm cả các lần
+  học lại và chương trình đào tạo trên ctt-sis, trong cửa sổ Chrome bạn đã đăng nhập; chưa đọc được cổng thì tính CPA từ các
+  môn đã lưu trong hồ sơ học tập theo quy chế hiện hành, có trích dẫn. Chỉ lưu điểm vào hồ sơ khi bạn yêu cầu và «chốt».
+external: false
+skill: academic-progress
+builtin: true

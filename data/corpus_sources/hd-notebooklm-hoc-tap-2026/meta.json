@@ -1,0 +1,31 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/127/ung-dung-ai-notebooklm-trong-hoc-tap-tim-hieu-quy-che",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "6717a75cca3bfa9edd17170e7a26b85556e5c78a0db3a50ddf4e24ea3d89dce1",
+  "bytes": 2935,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 127,
+  "title": "Ứng dụng (AI) NotebookLM trong Học tập - Tìm hiểu quy chế",
+  "time_create": "2026-07-30 09:11:50",
+  "links": [
+    {
+      "text": "https://notebooklm.google/",
+      "href": "https://notebooklm.google/"
+    },
+    {
+      "text": "tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_bieumau/Hoc_tap/02_gioi%20thieu%20NoteBookLM.pdf"
+    },
+    {
+      "text": "tại đây",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung"
+    },
+    {
+      "text": "tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_bieumau/Hoc_tap/02_%20Th%E1%BB%A7%20th%E1%BB%A5c_Bi%E1%BB%83u%20m%E1%BA%ABu%20(k%C3%A8m%20Quy%20ch%E1%BA%BF%20%C4%90T).pdf"
+    }
+  ],
+  "embedded_images": 0
+}

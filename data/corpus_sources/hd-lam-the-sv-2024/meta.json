@@ -1,0 +1,23 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/106/luu-y-khi-lam-the",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "dd6f00622882863d5f0a43608103dc888576cbf993218d031e66fdab8d990d70",
+  "bytes": 1720,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 106,
+  "title": "Lưu ý khi làm thẻ",
+  "time_create": "2024-09-09 10:13:56",
+  "links": [
+    {
+      "text": "tại đây",
+      "href": "https://ctsv.hust.edu.vn/#/viet-giay/01_GCNSV"
+    },
+    {
+      "text": "(click)",
+      "href": "https://ctsv.hust.edu.vn/#/viet-giay/01_GCNSV"
+    }
+  ],
+  "embedded_images": 0
+}

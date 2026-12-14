@@ -1,0 +1,68 @@
+{
+  "url": "https://sme.hust.edu.vn/vi/tuyen-sinh/tuyen-sinh-dai-hoc/nganh-chuong-trinh-tuyen-sinh-nam-2025-30.html",
+  "linked_from": null,
+  "retrieved_on": "2026-11-25",
+  "content_type": "text/html+application/pdf",
+  "page": {
+    "url": "https://sme.hust.edu.vn/vi/tuyen-sinh/tuyen-sinh-dai-hoc/nganh-chuong-trinh-tuyen-sinh-nam-2025-30.html",
+    "sha256": "ea2912de958cafd2b3f09601ec61b5d5344c17131e67851b92f187c7c3a4da0a"
+  },
+  "files": {
+    "me1_k70.pdf": {
+      "programme": "ME1",
+      "url": "https://sme.hust.edu.vn/uploads/sme/dao-tao/2026_08/ctdt-chuan-ky-thuat-co-dien-tu_k70.pdf",
+      "title": null,
+      "sha256": "cc3abdd9fd31f671f4c51473d70af901c26b015263291a3de9177170cfea5152",
+      "pages": 6
+    },
+    "me-gu_k70.pdf": {
+      "programme": "ME-GU",
+      "url": "https://sme.hust.edu.vn/uploads/sme/dao-tao/2026_08/update-me-gu-programme-from-k70-onwards.pdf",
+      "title": null,
+      "sha256": "5436b9e10934111319727598c263973891ce67d1a6dc5ec6a37787fc27632192",
+      "pages": 7
+    },
+    "te3_k70.pdf": {
+      "programme": "TE3",
+      "url": "https://sme.hust.edu.vn/uploads/sme/dao-tao/2025_07/te3-2026-phu-luc-qd-10445-phe-duyet-ctdt-chuan-ky-thuat-hang-khong_k70.pdf",
+      "title": null,
+      "sha256": "5d8208e9e0fe8bf25e11bd4e805da3cdb0a0862d6e4ecfa5b80fc656010c0f43",
+      "pages": 8
+    },
+    "te-ep_k70.pdf": {
+      "programme": "TE-EP",
+      "url": "https://sme.hust.edu.vn/uploads/sme/dao-tao/2025_07/teep-2026-phu-luc-qd-10396-phe-duyet-ctdt-co-khi-hang-khong-pfiev_k70.pdf",
+      "title": null,
+      "sha256": "60385f403387933a0c434e9f9a9d70d75be01ea29c530ba8eee0f98854b45f7a",
+      "pages": 8
+    },
+    "me2_mo_ta.pdf": {
+      "programme": "ME2",
+      "url": "https://husteduvn-my.sharepoint.com/:b:/g/personal/sme_hust_edu_vn/EW1xJTGkSJpMjGxpaMl3A28BZtV6Bz35DUKngyBU6TIExA?e=DdNKtC",
+      "title": null,
+      "sha256": "af69d768caab63fc29c015c5507c1dd32d3e8e452bfede22876b5d8d971fa2cc",
+      "pages": 4
+    },
+    "he1_mo_ta.pdf": {
+      "programme": "HE1",
+      "url": "https://husteduvn-my.sharepoint.com/:b:/g/personal/sme_hust_edu_vn/ESiN4HKvW-9Emw8tv4oX3sIBf7iBIvjF7K763qAcOrg_uQ?e=Q3pE0T",
+      "title": null,
+      "sha256": "70ed3b2274fbd6256f3d144d88633169a60b046533b491dd93387459cad57d50",
+      "pages": 4
+    },
+    "me-nut_k69-k70.pdf": {
+      "programme": "ME-NUT",
+      "url": "https://sme.hust.edu.vn/uploads/sme/dao-tao/2026_11/nut-k69.pdf",
+      "title": "Quyết định (bản chưa ghi số, 2025) phê duyệt cập nhật CTĐT ME-NUT, áp dụng với các khóa từ K69",
+      "sha256": "d906291dd60fd43500f75fbe49b649ec167fd59bdc5859b33dbc396aebe419d7",
+      "pages": 9
+    },
+    "me-e1_truoc_k70.pdf": {
+      "programme": "ME-E1",
+      "url": "https://drive.google.com/uc?export=download&id=1oKaGJ5xoW36uj6wDpc1FLZ6TyVkckwF-",
+      "title": "Danh mục học phần và kế hoạch học tập chuẩn ME-E1 (các khóa trước K70)",
+      "sha256": "4e85296c863ae98f4a5ce7bab30957122803854ba303495db4c6c2b458e602c4",
+      "pages": 4
+    }
+  }
+}

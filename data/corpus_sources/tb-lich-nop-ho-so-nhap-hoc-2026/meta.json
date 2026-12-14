@@ -1,0 +1,27 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/43/lich-nop-ho-so-nhap-hoc-25-28-8-2026",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "0cc2445c3557b962ef08c0cda33b8a5411055c601906cd35dabcd90a0e0dc099",
+  "bytes": 9889,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 43,
+  "title": "Lịch nộp hồ sơ nhập học 25 - 28/8/2026",
+  "time_create": "2026-08-22 16:34:23",
+  "links": [
+    {
+      "text": "click vào để xem hướng",
+      "href": "https://ctsv.hust.edu.vn/#/nhap-hoc/thong-tin/47/huong-dan-thu-tuc-di-chuyen-nghia-vu-quan-su-nvqs"
+    },
+    {
+      "text": "https://tsa.hust.edu.vn",
+      "href": "https://tsa.hust.edu.vn"
+    },
+    {
+      "text": "https://clc.hust.edu.vn/dang-ky/",
+      "href": "https://clc.hust.edu.vn/dang-ky/"
+    }
+  ],
+  "embedded_images": 0
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/100/huong-dan-chup-cong-chung-muon-va-rut-hoc-ba-trong-ho-so-sinh-vien",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "cf89394978c258d7fe8b2fc4b7003dd645a22ec090914201afa3a326e88109f0",
+  "bytes": 6202,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 100,
+  "title": "Hướng dẫn chụp, công chứng, mượn và rút học bạ trong hồ sơ sinh viên",
+  "time_create": "2026-07-29 17:10:27",
+  "links": [
+    {
+      "text": "https://ctsv.hust.edu.vn/#/cap-nhat-ho-so",
+      "href": "https://ctsv.hust.edu.vn/#/cap-nhat-ho-so"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO",
+      "href": "https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO",
+      "href": "https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO"
+    },
+    {
+      "text": "TẠI ĐÂY",
+      "href": "https://husteduvn-my.sharepoint.com/:w:/g/personal/khai_tranquang_hust_edu_vn1/IQALcDMWqSVwRZPdJ5epDap_AY9zo00G4B2sj7vowspnsGA?e=bpUOxO"
+    },
+    {
+      "text": "TẠI ĐÂY",
+      "href": "https://husteduvn-my.sharepoint.com/:w:/g/personal/khai_tranquang_hust_edu_vn1/IQA8J7TGGC8gTKhi0zhM5FCDAd3i1qwDwrRZxOPp47xy-1A?e=lA9IWY"
+    }
+  ],
+  "embedded_images": 0
+}

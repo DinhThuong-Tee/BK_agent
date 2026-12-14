@@ -1,0 +1,5 @@
+# Đối chiếu hd-mau-don-ban-sao-van-bang-2026 — Đơn đề nghị cấp bản sao văn bằng tốt nghiệp
+
+- Nguồn: https://ctt-sis.hust.edu.vn/Content/BieuMau/DonXinCapBangSaoBangTNBD.docx (file .docx trên ctt-sis.hust.edu.vn), dẫn từ bảng thủ tục Ban Đào tạo dòng 38 "Cấp bản sao văn bằng" (https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi, sổ tay CTSV mục 69, cập nhật 17/10/2026; `fetch_hust_sources.py` kiểm tra link có trên bài). Tải ngày 2026-11-15; SHA-256 `ec9967f0726230eb03586e2548b9407d0c5f7e1105737452fcd9c5c54b6caea9` (`source.docx`, gitignored).
+- `extracted.txt`: chữ của từng đoạn văn trong `word/document.xml` (một dòng/đoạn, bỏ đoạn trống; chỉ dùng thư viện chuẩn). Mẫu không ghi ngày; `validity: hien_hanh` vì là mẫu bài sổ tay hiện hành dẫn tới.
+- Đã so: toàn văn phần "CÁC LƯU Ý" (giấy tờ cần nộp kèm; người có quyền yêu cầu; người nhận bản sao) và các mục cần khai trong đơn (bỏ ô đánh dấu trống và dòng chấm) — nguyên văn từng dòng; assert các câu then chốt. Mẫu đơn **không** nêu thời gian xử lý.

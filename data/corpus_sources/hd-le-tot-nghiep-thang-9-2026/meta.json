@@ -1,0 +1,43 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/135/huong-dan-du-le-tot-nghiep-va-nhan-ho-so-tot-nghiep-dot-thang-9-2026",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "ffec7907d25306217d7c682c54aaf256272f5788bbdac8a9538c9297d1a9d96f",
+  "bytes": 6689,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 135,
+  "title": "Hướng dẫn dự Lễ tốt nghiệp và nhận hồ sơ tốt nghiệp đợt tháng 9.2026.",
+  "time_create": "2026-08-30 15:36:26",
+  "links": [
+    {
+      "text": "http://ctsv.hust.edu.vn/#/cong-no",
+      "href": "http://ctsv.hust.edu.vn/#/cong-no"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/le-tot-nghiep",
+      "href": "https://ctsv.hust.edu.vn/#/le-tot-nghiep"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/so-tay-sv/135/huong-dan-du-le-tot-nghiep-va-nhan-ho-so-tot-nghiep-dot-thang-9-2026",
+      "href": "https://ctsv.hust.edu.vn/#/so-tay-sv/135/huong-dan-du-le-tot-nghiep-va-nhan-ho-so-tot-nghiep-dot-thang-9-2026"
+    },
+    {
+      "text": "https://ctsv.hust.edu.vn/#/le-tot-nghiep",
+      "href": "https://ctsv.hust.edu.vn/#/le-tot-nghiep"
+    },
+    {
+      "text": "http://ctsv.hust.edu.vn/#/cong-no",
+      "href": "http://ctsv.hust.edu.vn/#/cong-no"
+    },
+    {
+      "text": "ctsv@hust.edu.vn",
+      "href": "mailto:ctsv@hust.edu.vn"
+    },
+    {
+      "text": "https://www.facebook.com/ctsvbkhanoi",
+      "href": "https://www.facebook.com/ctsvbkhanoi"
+    }
+  ],
+  "embedded_images": 0
+}

@@ -1,0 +1,70 @@
+{
+ "checked_on": "2026-12-03",
+ "note": "ctt.hust.edu.vn ngừng hoạt động; link trong chữ của nguồn chính thức được scripts/corpus_builder_v4.py thay khi dựng input/. Importer vẫn chép nguyên văn trang đã lưu. Chỉ ghi link đã kiểm; link chưa tìm được thì để nguyên.",
+ "links": {
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=3179": {
+   "new": "https://e.hust.edu.vn/students/news/huong-dan-kiem-tra-dieu-kien-tot-nghiep-3179-post-qoXbMK9zolHDvK2NzvRz",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=34476": {
+   "new": "https://e.hust.edu.vn/students/news/trien-khai-chuc-nang-%22tra-cu-diem-ky-moi-nhat%22-de-phuc-vu-cong-tac-phuc-tra-34476-post-lG15xVKBv3CY4N39v6ee",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35518": {
+   "new": "https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-xin-nhan-bang-hoac-xin-giay-chung-nhan-tot-nghiep-thay-bang-bi-mat-35518-post-eGVW1YYjXaI3BNl1V5Ej",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35798": {
+   "new": "https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-chuyen-truong-danh-cho-du-hoc-sinh-va-sinh-vien-quoc-te-35798-post-G7znk4mlrYhWqv6Z5ny3",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43": {
+   "new": "https://e.hust.edu.vn/students/news/quy-dinh-ve-de-nghi-cap-ban-sao-bang-tot-nghiep-43-post-9oG4b03bwbfyevaKBz2X",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=6129": {
+   "new": "https://e.hust.edu.vn/students/news/huong-dan-dang-ky-hoc-tap-6129-post-4KG8Onxlb3cr0qYJB00O",
+   "check": "bảng ánh xạ nguồn"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_bieumau/Hoc_tap/02_%20Th%E1%BB%A7%20th%E1%BB%A5c_Bi%E1%BB%83u%20m%E1%BA%ABu%20(k%C3%A8m%20Quy%20ch%E1%BA%BF%20%C4%90T).pdf": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/02_%20Th%E1%BB%A7%20th%E1%BB%A5c_Bi%E1%BB%83u%20m%E1%BA%ABu%20(k%C3%A8m%20Quy%20ch%E1%BA%BF%20%C4%90T).pdf",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_bieumau/Hoc_tap/02_gioi%20thieu%20NoteBookLM.pdf": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/02_gioi%20thieu%20NoteBookLM.pdf",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Vi%E1%BB%87t%20Ti%E1%BA%BFn/files/M%E1%BA%ABu%20%C4%91%C6%A1n%20h%E1%BB%8Dc%20b%E1%BB%95ng%20T%C4%90N.docx": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/M%E1%BA%ABu%20%C4%91%C6%A1n%20h%E1%BB%8Dc%20b%E1%BB%95ng%20T%C4%90N.docx",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/DATN-TN/MAU-DON-THAC-MAC-TN-18052021.doc": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/DATN-TN/MAU-DON-THAC-MAC-TN-18052021.doc",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/DATN-TN/mau_t-sv-03_don_de_nghi_xet_cong_nhan_tot_nghiep(NEW).doc": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/DATN-TN/mau_t-sv-03_don_de_nghi_xet_cong_nhan_tot_nghiep(NEW).doc",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/Hoc_tap/Don%20dieu%20chinh%20diem_GV.docx": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/Don%20dieu%20chinh%20diem_GV.docx",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/Hoc_tap/maudinhchinhdiem-giangvienV2.docx": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/maudinhchinhdiem-giangvienV2.docx",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/Hoc_tap/maudkht.docx": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/maudkht.docx",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/Hoc_tap/mauphuctra-giangvienV2_2.docx": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_bieumau/Hoc_tap/mauphuctra-giangvienV2_2.docx",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "https://ctt.hust.edu.vn/Upload/Nguyen%20Viet%20Tien/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc": {
+   "new": "https://storage.googleapis.com/hust-files/info-portal/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc",
+   "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  }
+ }
+}

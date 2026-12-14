@@ -1,0 +1,16 @@
+# HUST — Loại chương trình và chuyển đổi chương trình
+
+## PH1 Vật lý Kỹ thuật: học phần — Đồ án nghiên cứu Cử nhân (Research based thesis) (dành cho SV học theo CTĐT tích hợp Cử nhân – Thạc sĩ) (Cử nhân Vật lý kỹ thuật) — Chương trình đào tạo Khoa Vật lý Kỹ thuật (sep.hust.edu.vn)
+
+> Văn bản: Chương trình đào tạo Khoa Vật lý Kỹ thuật (sep.hust.edu.vn); chưa xác nhận hiệu lực.
+> Áp dụng: đại học; khóa: không nêu riêng; chương trình: không nêu riêng.
+> Nguồn: hd-ctdt-sep-2026; DA_DOI_CHIEU (toàn văn PDF, đối chiếu 2026-11-24).
+
+**Đồ án nghiên cứu Cử nhân (Research based thesis) (dành cho SV học theo CTĐT tích hợp Cử nhân – Thạc sĩ)**
+
+| TT | MÃ SỐ | TÊN HỌC PHẦN | KHỐI LƯỢNG (TC) | Kỳ học (theo lưới học kỳ) |
+|---|---|---|---|---|
+| 75 | PH4009 | Đồ án nghiên cứu Cử nhân (Vật lý kỹ thuật) (Bachelor of Science Research Project) | 8(0-0-16-32) | 8 |
+| TỔNG CỘNG | TỔNG CỘNG | TỔNG CỘNG | 126 tín chỉ + 8 tín chỉ (Ngoại ngữ) | 1, 2, 3, 4, 5, 6, 7, 8 |
+
+Ghi chú biên tập: trang khung chương trình của khoa không ghi bảng này áp dụng cho khóa nào; cần đối chiếu với khoa hoặc Ban Đào tạo cho khóa của mình.

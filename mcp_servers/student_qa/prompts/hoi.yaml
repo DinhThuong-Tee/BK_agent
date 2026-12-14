@@ -1,0 +1,11 @@
+description: Như lệnh /hoi của BK-Agent - tra quy chế, quy định, thủ tục của Đại học Bách khoa Hà Nội, trả lời có dẫn nguồn.
+arguments:
+- name: cau_hoi
+  description: Câu hỏi về quy chế, ví dụ «điều kiện xét tốt nghiệp»
+  required: true
+text: |-
+  Trả lời câu hỏi về quy chế của Đại học Bách khoa Hà Nội: «{cau_hoi}».
+  1. Gọi tool mcp__student_qa__search_regulations với query là câu hỏi (hoặc từ khóa chính của nó).
+  2. Chỉ trả lời từ các đoạn tool trả về, dẫn nguồn (tên văn bản, điều khoản) cho mỗi ý; không suy đoán hay làm tròn số.
+  3. found = false hoặc các đoạn không nói tới điều được hỏi: nói rõ kho văn bản không có, đừng trả lời như thể quy chế có nói.
+  4. Cần đọc trọn điều khoản quanh một đoạn thì gọi mcp__student_qa__get_source_document với source của đoạn đó.

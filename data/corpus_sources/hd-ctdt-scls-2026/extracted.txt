@@ -1,0 +1,3204 @@
+===== CH1 qd_ctdt_ky_thuat_hoa_hoc_k71_ct_chuan.pdf =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI HỌC BÁCH KHOA HÀ NỘI Độc lập – Tự do – Hạnh phúc
+Số: /QĐ-ĐHBK Hà Nội, ngày tháng năm
+QUYẾT ĐỊNH
+Về việc phê duyệt chương trình đào tạo Cử nhân Kỹ thuật Hóa học
+áp dụng từ khóa tuyển sinh năm 2026 (khóa 71)
+GIÁM ĐỐC ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Căn cứ Luật Giáo dục đại học ngày 10 tháng 12 năm 2025;
+Căn cứ Nghị định 91/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ về việc
+Quy định chi tiết và biện pháp tổ chức, hướng dẫn thi hành một số điều của Luật Giáo dục
+đại học;
+Căn cứ Thông tư số 56/2026 /TT-BGDĐT ngày 07 tháng 7 năm 2026 của Bộ trưởng Bộ
+Giáo dục và Đào tạo ban hành Quy chế đào tạo trình độ đại học;
+Căn cứ Quy chế Tổ chức và hoạt động của Đại học Bách khoa Hà Nội do Hội đồng đại
+học ban hành theo Nghị quyết số 40/NQ-ĐHBK ngày 02 tháng 12 năm 2024;
+Căn cứ Quy chế tổ chức và quản lý đào tạo của Đại học Bách khoa Hà Nội do Giám
+đốc ban hành theo Quyết định số 8460/QĐ-ĐHBK ngày 20 tháng 8 năm 2024;
+Căn cứ Quy chế đào tạo của Đại học Bách khoa Hà Nội do Giám đốc ban hành theo
+Quyết định số 5445/QĐ-ĐHBK ngày 28 tháng 5 năm 2025;
+Căn cứ Công văn số 207/VPT ngày 21 tháng 7 năm 2026 của Trường Hóa và Khoa học
+Sự sống về việc điều chỉnh Khung CTĐT tích hợp Cử nhân - Thạc sĩ khoa học và CTĐT Kỹ
+sư chuyên sâu ngành Kỹ thuật Hóa học;
+Theo đề nghị của Trưởng Ban Đào tạo.
+QUYẾT ĐỊNH:
+Điều 1. Phê duyệt cập nhật danh mục học phần và kế hoạch học tập chuẩn (Phụ lục kèm
+theo) của các chương trình đào tạo sau, áp dụng từ khóa tuyển sinh năm 2026 (khóa 71):
+a) Chương trình đào tạo chuẩn Cử nhân Kỹ thuật Hóa học;
+b) Phần đào tạo trình độ cử nhân thuộc Chương trình đào tạo tích hợp Cử nhân – Thạc sĩ
+Kỹ thuật Hóa học.
+Điều 2. Cập nhật và quản lý bản mô tả CTĐT và hồ sơ kỹ thuật:
+1. Hội đồng phát triển CTĐT Kỹ thuật Hóa học có trách nhiệm tổ chức rà soát, cập nhật
+và hoàn thiện bản mô tả CTĐT (sau đây gọi là quyển CTĐT) và các hồ sơ kỹ thuật của chương
+trình đào tạo. Nội dung cập nhật trọng tâm bao gồm:
+a) Cập nhật quyển CTĐT để bảo đảm thể hiện đầy đủ, chính xác các nội dung điều chỉnh
+được phê duyệt.
+
+2
+b) Cập nhật ma trận liên kết giữa Chuẩn đầu ra CTĐT - Các chỉ số thực hiện
+(Performance Indicators) - Các học phần nhằm đảm bảo tính thống nhất giữa chuẩn đầu ra
+đến hoạt động giảng dạy và đánh giá trong toàn bộ CTĐT.
+2. Việc cập nhật và ban hành các phiên bản của quyển CTĐT chỉ nhằm cụ thể hóa và thể
+hiện các nội dung đã được phê duyệt, không làm phát sinh hoặc thay đổi các nội dung của
+CTĐT ngoài phạm vi các quyết định đã ban hành.
+3. Trường Hóa và Khoa học Sự sống chịu trách nhiệm tổ chức phê duyệt và ban hành
+phiên bản cập nhật của quyển CTĐT tương ứng tại Điều 1 trong thời hạn 45 ngày kể từ ngày
+Quyết định này có hiệu lực. Văn bản ban hành phải được chuyển tiếp đến Ban Đào tạo và các
+đơn vị liên quan để lưu trữ, giám sát và phối hợp thực hiện.
+4. Trong Điều này:
+a) Quyển CTĐT: là tài liệu tổng hợp thể hiện mục tiêu, chuẩn đầu ra, cấu trúc chương
+trình, danh mục học phần, ma trận liên kết (Chuẩn đầu ra CTĐT - Các chỉ số thực hiện - Học
+phần), kế hoạch học tập chuẩn và mô tả tóm tắt các học phần.
+b) Hồ sơ kỹ thuật của CTĐT: là các tài liệu phục vụ triển khai, quản lý, bảo đảm chất
+lượng và kiểm định CTĐT, bao gồm: đề cương học phần; kết quả khảo sát các bên liên quan;
+biên bản họp; báo cáo giải trình và các tài liệu có liên quan khác.
+Điều 3. Các nhóm chuyên môn phụ trách giảng dạy học phần có trách nhiệm rà soát, xây
+dựng và cập nhật đề cương các học phần phù hợp với danh mục học phần và kế hoạch học
+tập chuẩn đã được phê duyệt; Trường/Khoa quản lý học phần có trách nhiệm tổ chức phê
+duyệt và quản lý việc thực hiện các đề cương học phần.
+Điều 4. Các Ông/Bà Trưởng ban Ban Đào tạo, Hiệu trưởng Trường Hóa và Khoa học Sự
+sống, các thành viên Hội đồng phát triển CTĐT Kỹ thuật Hóa học và trưởng các đơn vị có
+liên quan chịu trách nhiệm thi hành Quyết định này./.
+Nơi nhận: KT. GIÁM ĐỐC
+- Như Điều 4; PHÓ GIÁM ĐỐC
+- Lưu: VT, ĐT.
+GS.TS. Vũ Văn Yêm
+
+Phụ lục
+DANH MỤC HỌC PHẦN VÀ KẾ HOẠCH HỌC TẬP CHUẨN
+CỦA CHƯƠNG TRÌNH ĐÀO TẠO CHUẨN CỬ NHÂN KỸ THUẬT HÓA HỌC
+ÁP DỤNG TỪ KHÓA TUYỂN SINH NĂM 2026 (KHÓA 71)
+(kèm theo Quyết định số /QĐ-ĐHBK ngày tháng năm 2026
+của Giám đốc Đại học Bách khoa Hà Nội)
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+Giáo dục thể chất (5 TC)
+PE1014 Lý luận TDTT 1 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+Giáo dục Quốc phòng - an ninh (165 tiết)
+MIL1210 Đường lối quốc phòng và an ninh của Đảng Cộng 0(3-0-0-6)
+sản Việt Nam
+MIL1220 Công tác quốc phòng và an ninh 0(2-0-0-4)
+MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Khối Ngoại ngữ cơ sở
+FL1131 Tiếng Anh cơ sở 1 1 0 4(2-4-0-8)
+FL1132 Tiếng Anh cơ sở 2 2 0 4(2-4-0-8)
+FL1133 Tiếng Anh cơ sở 3 3 0 4(2-4-0-8)
+FL1134 Tiếng Anh cơ sở 4 4 0 4(2-4-0-8)
+FL1135 Tiếng Anh cơ sở 5 5 0 4(2-4-0-8)
+Lý luận chính trị & Pháp luật đại cương 13
+SSH1111 Triết học Mác - Lênin 1 3 3(2-1-0-6)
+SSH1121 Kinh tế chính trị Mác - Lênin 2 2 2(2-0-0-4)
+SSH1131 Chủ nghĩa xã hội khoa học 3 2 2(2-0-0-4)
+SSH1141 Lịch sử Đảng cộng sản Việt Nam 4 2 2(2-0-0-4)
+SSH1151 Tư tưởng Hồ Chí Minh 4 2 2(2-0-0-4)
+EM1170 Pháp luật đại cương 2 2 2(2-0-0-4)
+Toán và Khoa học cơ bản 32
+MI1112 Giải tích I 1 3 3(2-2-0-6)
+MI1142 Đại số 1 3 3(2-2-0-6)
+IT1140 Tin học đại cương 2 4 4(3-1-1-8)
+MI1122 Giải tích II 2 3 3(2-2-0-6)
+PH1111 Vật lý đại cương I 2 2 2(2-0-1-4)
+CH1012 Hóa học 1 1 2 2(2-1-0-4)
+CH1015 Hóa học II 2 3 3(2-1-1-6)
+MI1132 Giải tích III 3 3 3(2-2-0-6)
+
+2
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+PH1121 Vật lý đại cương II 3 2 2(2-0-1-4)
+ME2015 Đồ họa kỹ thuật cơ bản 4 3 3(3-1-0-6)
+PH1131 Vật lý đại cương III 4 2 2(2-0-1-4)
+MI2021 Xác suất thống kê 6 2 2(2-0-0-4)
+Cơ sở cốt lõi ngành 48
+CH2007 Nhập môn Kỹ thuật Hóa học 1 2 2(2-1-0-4)
+CH3051 Hóa lý 1 3 2 2(2-1-0-4)
+CH3052 TN Hóa lý I 3 1 1(0-0-2-2)
+CH3400 Quá trình và thiết bị CNHH I 3 3 3(3-1-0-6)
+CH3061 Hóa lý II 4 3 3(3-1-0-6)
+CH3062 TN Hóa lý II 4 1 1(0-0-2-2)
+CH3120 Hóa vô cơ 4 3 3(3-1-0-6)
+CH3130 TN Hóa vô cơ 5 1 1(0-0-2-2)
+CH3330 Hoá phân tích 4 2 2(2-1-0-4)
+CH3340 TN Hóa phân tích 5 2 2(0-0-4-4)
+CH3412 Quá trình và thiết bị CNHH II 4 2 2(2-1-0-4)
+CH3480 TN Quá trình và thiết bị I 4 1 1(0-0-2-2)
+CH3220 Hóa hữu cơ 5 4 4(4-1-0-8)
+CH3230 TN Hóa hữu cơ 5 1 1(0-0-2-2)
+CH3323 Phân tích bằng công cụ 5 2 2(2-1-0-4)
+CH3324 Thực hành phân tích công cụ 5 1 1(0-0-2-2)
+CH3420 Quá trình và thiết bị CNHH III 5 3 3(3-1-0-6)
+CH3490 TN Quá trình và thiết bị II 5 1 1(0-0-2-2)
+EE2090 Kỹ thuật Điện và Điều khiển quá trình 5 2 2(2-0-1-4)
+CH2022 Đồ họa kỹ thuật trong công nghệ hóa học 6 2 2(2-1-0-4)
+CH3440 Đồ án quá trình và thiết bị 6 2 2(0-0-4-4)
+CH3452 Mô phỏng trong CNHH 6 3 3(2-0-2-6)
+CH3455 Cơ khí ứng dụng 6 2 2(2-1-0-4)
+CH4780 An toàn trong nhà máy hóa chất 6 2 2(2-1-0-4)
+Kiến thức bổ trợ 9
+CH2020 Technical Writing and Presentation (bắt buộc) 3 3 3(2-2-0-6)
+CH2021 Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2 2(2-1-0-4)
+ED3220 Kỹ năng mềm (tự chọn) 2 2(1-2-0-4)
+ED3280 Tâm lý học ứng dụng (tự chọn) 2 2(1-2-0-4)
+EM1010 Quản trị học đại cương (tự chọn) 2 2(2-1-0-4)
+EM1180 Văn hóa kinh doanh và tinh thần khởi nghiệp (tự 2 2(2-1-0-4)
+chọn)
+ET3262 Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2 2(1-2-0-4)
+ME3123 Thiết kế mỹ thuật công nghiệp (tự chọn) 2 2(1-2-0-4)
+ME3124 Thiết kế quảng bá sản phẩm (tự chọn) 2 2(1-2-0-4)
+
+3
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+Tự chọn định hướng (chọn 1 trong các mô đun) 22
+Mô đun 1: Kỹ thuật Lọc hóa dầu 22
+CH4029 Hóa học dầu mỏ và khí 6 3 3(3-1-0-6)
+CH4030 Động học xúc tác 6 2 2(2-1-0-4)
+CH4008 Công nghệ chế biến khí 7 3 3(3-1-0-6)
+CH4014 Thí nghiệm chuyên ngành hóa dầu 1 7 2 2(0-0-4-4)
+CH4036 Công nghệ chế biến dầu 7 3 3(3-1-0-6)
+CH4040 Công nghệ tổng hợp hữu cơ hóa dầu 7 2 2(2-1-0-4)
+CH4047 Sản phẩm dầu mỏ và phụ gia 7 2 2(2-1-0-4)
+CH5201 Công nghệ tổng hợp hợp chất trung gian 7 2 2(2-1-0-4)
+CH5208 Thiết bị nhà máy lọc hóa dầu 7 3 3(3-1-0-6)
+Mô đun 2: Kỹ thuật Hóa dược và bảo vệ thực vật 22
+CH4497 Các quá trình cơ bản tổng hợp hữu cơ, hóa dược 6 3 3(3-1-0-6)
+CH4510 Hóa dược đại cương 6 2 2(2-1-0-4)
+CH5611 Kỹ thuật tách và tinh chế 6 2 2(2-1-0-4)
+CH4486 Hóa học bảo vệ thực vật 7 3 3(3-1-0-6)
+CH4490 Cơ sở kỹ thuật bào chế 7 2 2(2-1-0-4)
+CH4499 Hóa sinh 7 2 2(2-1-0-4)
+CH4501 Thí nghiệm chuyên ngành hóa dược I 7 2 2(0-0-4-4)
+CH4503 Công nghệ mỹ phẩm 7 2 2(2-0-0-4)
+CH4512 Phân tích cấu trúc bằng phổ 7 2 2(2-1-0-4)
+CH5600 Tổng hợp Hóa dược 1 7 2 2(2-1-0-4)
+Mô đun 3: Kỹ thuật Giấy, Bao bì và Cao su 22
+CH5561 Hóa học sinh khối 6 2 2(2-1-0-4)
+CH4421 Hóa học và hóa lý polyme 7 2 2(2-0-1-4)
+CH4439 Kỹ thuật cao su và latex 7 2 2(2-1-0-4)
+CH4445 Thí nghiệm chuyên ngành Giấy - Bao bì – Cao su 7 2 2(0-0-4-4)
+CH4447 Đồ án chuyên ngành Giấy - Bao bì - Cao su 7 2 2(0-0-4-4)
+CH4455 Công nghệ sản xuất bột giấy 7 2 2(2-1-0-4)
+CH4457 Công nghệ sản xuất giấy 7 2 2(2-1-0-4)
+CH4459 Thiết bị sản xuất bột giấy, giấy và bao bì 7 2 2(2-1-0-4)
+CH5553 Công nghệ sản xuất giấy tissue 7 2 2(2-1-0-4)
+CH5556 Kỹ thuật sản xuất cactong và bao bì giấy 7 2 2(2-1-0-4)
+CH5563 Công nghệ tái chế giấy 7 2 2(2-1-0-4)
+Mô đun 4: Kỹ thuật Vô cơ - Điện hóa 22
+CH4131 Công nghệ điện hóa 6 3 3(3-1-0-6)
+CH4155 Ăn mòn và bảo vệ kim loại 6 3 3(3-1-0-6)
+CH4133 Kỹ thuật điện phân 7 2 2(2-1-0-4)
+CH4135 Công nghệ xử lý bề mặt kim loại 7 2 2(2-1-0-4)
+
+4
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+CH4251 Công nghệ muối khoáng 7 2 2(2-1-0-4)
+CH4257 Chế biến khoáng sản 7 2 2(2-1-0-4)
+CH4265 Thí nghiệm chuyên ngành vô cơ-điện hóa 7 2 2(0-0-4-4)
+CH4272 Kỹ thuật tách và làm sạch 7 2 2(2-1-0-4)
+CH4276 Vật liệu vô cơ 7 2 2(2-1-0-4)
+CH5411 Xử lí nước 7 2 2(2-1-0-4)
+Mô đun 5: Kỹ thuật Vật liệu silicat 22
+CH4209 Hóa lý silicat I 6 2 2(2-1-0-4)
+CH4213 Thiết bị Silicat 1 6 3 3(3-1-0-6)
+CH4214 Lò công nghiệp silicat 6 3 3(3-1-0-6)
+CH4220 Hóa lý silicat II 7 2 2(2-0-1-4)
+CH5352 Công nghệ các chất kết dính vô cơ 7 3 3(3-1-0-6)
+CH5353 Công nghệ gốm sứ 7 3 3(3-1-0-6)
+CH5354 Công nghệ thủy tinh 7 3 3(3-1-0-6)
+CH5365 Thí nghiệm các chất kết dính vô cơ 7 1 1(0-0-2-2)
+CH5366 Thí nghiệm gốm sứ 7 1 1(0-0-2-2)
+CH5367 Thí nghiệm thuỷ tinh 7 1 1(0-0-2-2)
+Mô đun 6: Kỹ thuật Quá trình thiết bị và máy hóa chất 22
+CH4371 Cơ sở các quá trình phân tách tiên tiến 6 2 2(2-1-0-4)
+CH3454 Phương pháp số trong CNHH 7 2 2(2-0-1-4)
+CH3461 Mô hình hoá các quá trình công nghệ hoá học 7 2 2(2-1-0-4)
+CH3474 Kỹ thuật hóa học đại cương 7 2 2(2-1-0-4)
+CH4376 Kỹ thuật phản ứng 7 2 2(2-1-0-4)
+CH4377 Cơ học kết cấu trong công nghiệp hóa chất 7 2 2(2-1-0-4)
+CH4607 Chi tiết máy trong công nghiệp hóa chất 7 2 2(2-1-0-4)
+CH4659 Đồ án chuyên ngành QTTB-Máy hóa chất 7 2 2(0-0-4-4)
+CH5656 Đường ống - Bể chứa 7 2 2(2-1-0-4)
+CH5658 Máy gia công vật liệu rắn 7 2 2(2-1-0-4)
+CH5665 Cơ sở thiết kế thiết bị hóa chất 7 2 2(2-1-0-4)
+Thực tập và Đồ án tốt nghiệp 8
+CH3900 Thực tập kỹ thuật 8 2 2(0-0-4-4)
+CH4900 Đồ án tốt nghiệp cử nhân 8 6 6(0-0-12-12)
+CH4904 Đồ án nghiên cứu Cử nhân (Kỹ thuật hóa học) 8 8 8(0-0-16-32)
+(dành cho SV học tích hợp CN-ThS)
+Điều kiện tốt nghiệp:
+LLCT:13+TKHCB:32+CSCLN:48+KTBT:9+(MOD1:22|MOD2:22|MOD3:22|MOD4:22|MOD5:22|MOD6:
+22)+((TT:2+ĐAKLTN:6)|(ĐANC:8))
+===== CH2 2026_scls_ch2_cu_nhan_hoa_hoc_k70.pdf =====
+I. Chuẩn đầu ra của CTĐT Cử nhân Hóa học
+1. Áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và kiến
+thức cơ sở ngành để giải quyết các vấn đề trong hóa học và các lĩnh vực liên quan.
+Apply fundamental knowledge in mathematics, natural sciences, social sciences, and
+core chemistry to solve problems in chemistry and related fields.
+2. Đề xuất giải pháp sáng tạo và bền vững cho các vấn đề hóa học dựa trên kiến thức
+chuyên sâu của lĩnh vực hóa học.
+Propose innovative and sustainable solutions to chemical problems based on in-depth
+knowledge of the field of chemistry.
+3. Nghiên cứu các vấn đề hóa học một cách an toàn và hiệu quả thông qua thực hiện
+các quy trình thí nghiệm và phân tích dữ liệu để rút ra kết luận khoa học phù hợp.
+Investigate chemical problems safely and effectively by conducting laboratory
+procedures and analyzing data to draw relevant scientific conclusions.
+4. Sử dụng hiệu quả công nghệ thông tin và các phần mềm chuyên dụng để nghiên cứu
+và giải quyết các vấn đề trong hóa học và các lĩnh vực liên quan.
+Utilize information technology and specialized software to investigate and solve
+problems in chemistry and related fields.
+5. Sử dụng kỹ năng làm việc nhóm và giao tiếp khoa học hiệu quả bằng tiếng Việt và
+ngoại ngữ, để phục vụ học tập, nghiên cứu và làm việc.
+Apply teamwork and effective scientific communication skills, including foreign
+languages, to support learning, research, and professional work.
+6. Phát triển tư duy phản biện, sáng tạo, khả năng học tập suốt đời, và kỹ năng quản lý
+thời gian để thích ứng với môi trường học tập và làm việc đa dạng.
+Develop critical thinking, creativity, lifelong learning abilities, and time management
+skills to adapt to various academic and professional environments.
+7. Thể hiện trách nhiệm xã hội và đạo đức nghề nghiệp trong hóa học và lĩnh vực liên
+quan.
+Demonstrate social responsibility and professional ethics in chemistry and related
+fields.
+8. Tuân thủ pháp luật, quy chuẩn và tiêu chuẩn của ngành hóa học và lĩnh vực liên
+quan.
+Comply with laws, regulations, and professional standards in chemistry and related
+fields.2
+9. Thiết kế và triển khai các nghiên cứu, đề tài hoặc dự án khoa học trong lĩnh vực hóa
+học và các lĩnh vực liên quan, từ đó có thể đề xuất sáng kiến khởi nghiệp.
+Design and implement scientific research, projects, or studies in chemistry and related
+fields to propose entrepreneurial initiatives.
+
+II. Kế hoạch học tập chuẩn CTĐT Cử nhân Hóa học
+Tín chỉ Học kỳ chuẩn
+tính Phân bố
+Mã HP Tên học phần
+trong thời lượng 1 2 3 4 5 6 7 8
+CTĐT
+Giáo dục thể chất (5 TC)
+PE1014 Lý luận TDTT 0(0-2-0-2)
+0
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+Giáo dục Quốc phòng - an ninh (165
+tiết)
+MIL1210 Đường lối quốc phòng và an 0(3-0-0-6)
+ninh của Đảng Cộng sản
+Việt Nam
+MIL1220 Công tác quốc phòng và an 0(2-0-0-4)
+ninh
+MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh 0(0-0-4-8)
+và chiến thuật
+Khối Ngoại ngữ cơ sở
+FL1131 Tiếng Anh cơ sở 1 0 4(2-4-0-8) 0
+FL1132 Tiếng Anh cơ sở 2 0 4(2-4-0-8) 0
+FL1133 Tiếng Anh cơ sở 3 0 4(2-4-0-8) 0
+FL1134 Tiếng Anh cơ sở 4 0 4(2-4-0-8) 0
+FL1135 Tiếng Anh cơ sở 5 0 4(2-4-0-8) 0
+Lý luận chính trị & Pháp luật đại 13
+cương
+SSH1111 Triết học Mác - Lênin 3 3(2-1-0-6) 3
+SSH1121 Kinh tế chính trị Mác - 2 2(2-0-0-4) 2
+Lênin
+SSH1131 Chủ nghĩa xã hội khoa học 2 2(2-0-0-4) 2
+SSH1141 Lịch sử Đảng cộng sản Việt 2 2(2-0-0-4) 2
+Nam
+SSH1151 Tư tưởng Hồ Chí Minh 2 2(2-0-0-4) 2
+EM1170 Pháp luật đại cương 2 2(2-0-0-4) 2
+Toán và Khoa học cơ bản 32
+CH1012 Hóa học 1 2 2(2-1-0-4) 2
+CH1015 Hóa học II 3 3(2-1-1-6) 3
+CH2014 Hóa sinh đại cương 3 3(3-0-0-6) 3
+IT1140 Tin học đại cương 4 4(3-1-1-8) 4
+MI1112 Giải tích I 3 3(2-2-0-6) 3
+MI1122 Giải tích II 3 3(2-2-0-6) 3
+MI1132 Giải tích III 3 3(2-2-0-6) 3
+MI1142 Đại số 3 3(2-2-0-6) 3
+
+Tín chỉ Học kỳ chuẩn
+tính Phân bố
+Mã HP Tên học phần
+trong thời lượng 1 2 3 4 5 6 7 8
+CTĐT
+MI2021 Xác suất thống kê 2 2(2-0-0-4) 2
+PH1111 Vật lý đại cương I 2 2(2-0-1-4) 2
+PH1121 Vật lý đại cương II 2 2(2-0-1-4) 2
+PH1131 Vật lý đại cương III 2 2(2-0-1-4) 2
+Cơ sở cốt lõi ngành 48
+CH2003 Nhập môn hóa học 2 2(2-0-1-4) 2
+CH2010 Cơ sở hóa học vật liệu 3 3(2-1-1-6) 3
+CH3042 Hóa lý I 3 3(3-1-0-6) 3
+CH3052 TN Hóa lý I 1 1(0-0-2-2) 1
+CH3061 Hóa lý II 3 3(3-1-0-6) 3
+CH3062 TN Hóa lý II 1 1(0-0-2-2) 1
+CH3120 Hóa vô cơ 3 3(3-1-0-6) 3
+CH3131 TN Hóa vô cơ 2 2(0-0-4-4) 2
+CH3202 Hóa Hữu cơ I 3 3(3-1-0-6) 3
+CH3203 Hóa Hữu cơ II 2 2(2-1-0-4) 2
+CH3208 Cơ sở hóa học hương liệu 2 2(2-1-0-4) 2
+CH3231 TN Hóa hữu cơ I 1 1(0-0-2-2) 1
+CH3232 TN Hóa hữu cơ II 1 1(0-0-2-2) 1
+CH3322 Các phương pháp phân tích 2 2(2-1-0-4) 2
+bằng công cụ
+CH3331 Cơ sở hóa phân tích 3 3(3-1-0-6) 3
+CH3340 TN Hóa phân tích 2 2(0-0-4-4) 2
+CH3341 TN Phân tích bằng công cụ 1 1(0-0-2-2) 1
+CH3403 Quá trình và thiết bị CNHH 4 4(4-1-0-8) 4
+CH3474 Kỹ thuật hóa học đại cương 2 2(2-1-0-4) 2
+CH3903 Đồ án nghiên cứu 2 2(0-0-4-4) 2
+CH4093 Hóa polyme 3 3(3-1-0-6) 3
+EV3301 Kỹ thuật bảo vệ môi trường 2 2(2-0-0-4) 2
+công nghiệp
+Kiến thức bổ trợ 9
+CH2020 Technical Writing and 3 3(2-2-0-6)
+Presentation (bắt buộc)
+CH2021 Đổi mới sáng tạo và khởi 2 2(2-1-0-4)
+nghiệp (tự chọn)
+ED3220 Kỹ năng mềm (tự chọn) 2 2(1-2-0-2)
+ED3280 Tâm lý học ứng dụng (tự 2 2(1-2-0-4)
+chọn)
+EM1010 Quản trị học đại cương (tự 2 2(2-1-0-4)
+chọn)
+EM1180 Văn hóa kinh doanh và tinh 2 2(2-1-0-4)
+thần khởi nghiệp (tự chọn)
+ET3262 Tư duy công nghệ và thiết 2 2(1-2-0-4)
+kế kỹ thuật (tự chọn)
+
+Tín chỉ Học kỳ chuẩn
+tính Phân bố
+Mã HP Tên học phần
+trong thời lượng 1 2 3 4 5 6 7 8
+CTĐT
+ME3123 Thiết kế mỹ thuật công 2 2(1-2-0-4)
+nghiệp (tự chọn)
+ME3124 Thiết kế quảng bá sản phẩm 2 2(1-2-0-4)
+(tự chọn)
+Tự chọn định hướng 22
+CH4313 Hóa học vật liệu tiên tiến 2 2(2-1-0-4) 2
+CH4328 Các phương pháp xử lý 2 2(2-1-0-4) 2
+nước thải
+CH4330 Quá trình điện hóa 2 2(2-1-0-4) 2
+CH4338 Hóa học các chất hoạt động 2 2(2-1-0-4) 2
+bề mặt
+CH4340 Ứng dụng tin học trong hóa 2 2(2-1-0-4) 2
+học
+CH4800 Hóa keo 2 2(2-1-0-4) 2
+CH4801 Kỹ thuật xúc tác 2 2(2-1-0-4) 2
+CH4825 Các phương pháp tổng hợp 3 3(2-2-0-6) 3
+hữu cơ
+CH4826 Xúc tác hữu cơ 2 2(2-0-0-4) 2
+CH4827 Hóa học các hợp chất thiên 3 3(3-0-0-6) 3
+nhiên
+CH4829 Phân tích thành phần và cấu 2 2(2-1-0-4) 2
+trúc các hợp chất hữu cơ
+CH4833 Hương liệu và mỹ phẩm 2 2(2-0-0-4) 2
+CH4834 Tổng hợp các hợp chất có 2 2(2-0-0-4) 2
+hoạt tính sinh học
+CH4850 Hóa học phức chất 2 2(2-0-0-4) 2
+CH4851 Hóa học và công nghệ các 2 2(2-0-0-4) 2
+nguyên tố đất hiếm
+CH4852 Hóa học phóng xạ 3 3(3-0-0-6) 3
+CH4853 Hóa sinh vô cơ 3 3(3-0-0-6) 3
+CH4855 Hóa học xanh 2 2(2-0-0-4) 2
+CH4859 Vật liệu y sinh 2 2(2-1-0-4) 2
+CH4876 Các phương pháp phân tích 2 2(2-1-0-4) 2
+quang phổ
+CH4877 Các phương pháp phân tích 2 2(2-1-0-4) 2
+điện hóa
+CH4881 Xử lý số liệu thực nghiệm 2 2(2-1-0-4) 2
+trong hoá phân tích
+CH4882 Các phương pháp tách trong 2 2(2-1-0-4) 2
+hóa phân tích
+CH4883 Kỹ thuật xử lý mẫu trong 2 2(2-0-0-4) 2
+Hóa phân tích
+
+Tín chỉ Học kỳ chuẩn
+tính Phân bố
+Mã HP Tên học phần
+trong thời lượng 1 2 3 4 5 6 7 8
+CTĐT
+CH4884 Các phương pháp phân tích 2 2(2-1-0-4) 2
+hình thái và cấu trúc vật
+liệu
+Thực tập và Đồ án tốt nghiệp 8
+CH3902 Thực tập kỹ thuật 2 2(0-0-4-4) 2
+CH4901 Đồ án tốt nghiệp cử nhân 6 6(0-0-12-12) 6
+CH4903 Đồ án nghiên cứu Cử nhân 8 8(0-0-16-32) 8
+(Hóa học) (dành cho SV học
+tích hợp CN-ThS)
+Điều kiện tốt nghiệp:
+LLCT:13+TKHCB:32+CSCLN:48+KTBT:9+(MOD1:22)+(TT:2+ĐAKLTN:6)|(ĐANC:8)
+===== CH-E11 qd_cap_nhat_cttt_hoa_duoc_k70.pdf =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI HỌC BÁCH KHOA HÀ NỘI Độc lập – Tự do – Hạnh phúc
+Số: /QĐ-ĐHBK Hà Nội, ngày tháng năm
+QUYẾT ĐỊNH
+Về việc phê duyệt chương trình đào tạo Cử nhân Kỹ thuật Hóa dược (Chương
+trình tiên tiến) áp dụng từ khóa tuyển sinh năm 2025 (khóa 70)
+GIÁM ĐỐC ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Căn cứ Luật Giáo dục đại học ngày 10 tháng 12 năm 2025;
+Căn cứ Nghị định 91/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ về việc
+Quy định chi tiết và biện pháp tổ chức, hướng dẫn thi hành một số điều của Luật Giáo dục
+đại học;
+Căn cứ Thông tư số 56/2026 /TT-BGDĐT ngày 07 tháng 7 năm 2026 của Bộ trưởng Bộ
+Giáo dục và Đào tạo ban hành Quy chế đào tạo trình độ đại học;
+Căn cứ Quy chế Tổ chức và hoạt động của Đại học Bách khoa Hà Nội do Hội đồng đại
+học ban hành theo Nghị quyết số 40/NQ-ĐHBK ngày 02 tháng 12 năm 2024;
+Căn cứ Quy chế Tổ chức và quản lý đào tạo của Đại học Bách khoa Hà Nội do Giám
+đốc ban hành theo Quyết định số 8460/QĐ-ĐHBK ngày 20 tháng 8 năm 2024;
+Căn cứ Quy chế Đào tạo của Đại học Bách khoa Hà Nội do Giám đốc ban hành theo
+Quyết định số 5445/QĐ-ĐHBK ngày 28 tháng 5 năm 2025;
+Căn cứ Quyết định số 5673/QĐ-ĐHBK ngày 04 tháng 6 năm 2025 của Giám đốc Đại
+học Bách khoa Hà Nội về việc ban hành Khung chương trình đào tạo cử nhân 2025;
+Căn cứ Công văn số 258/VPT ngày 11 tháng 9 năm 2026 của Trường Hóa và Khoa học
+Sự sống về việc điều chỉnh danh mục học phần trong CTĐT Chương trình tiên tiến kỹ thuật
+Hóa dược;
+Theo đề nghị của Trưởng Ban Đào tạo.
+QUYẾT ĐỊNH:
+Điều 1. Phê duyệt cập nhật Chương trình đào tạo Cử nhân Kỹ thuật Hóa dược (Chương
+trình tiên tiến) áp dụng từ khóa tuyển sinh năm 2025 (khóa 70). Các nội dung điều chỉnh tại
+Phụ lục được thực hiện từ học kỳ 1 năm học 2026 - 2027.
+Nội dung cập nhật cụ thể như sau:
+- Chuẩn đầu ra: Tiếp tục áp dụng Chuẩn đầu ra của Chương trình đào tạo đã được phê
+duyệt tại Quyết định số 4150/QĐ-ĐHBK ngày 21 tháng 4 năm 2025 của Giám đốc Đại học
+Bách khoa Hà Nội.
+- Danh mục học phần và kế hoạch học tập chuẩn: Phê duyệt các nội dung điều chỉnh, cập
+nhật tại Phụ lục kèm theo Quyết định này.
+Điều 2. Cập nhật và quản lý bản mô tả CTĐT và hồ sơ kỹ thuật:
+1. Hội đồng phát triển CTĐT Kỹ thuật Hóa dược có trách nhiệm tổ chức rà soát, cập nhật
+và hoàn thiện bản mô tả CTĐT (sau đây gọi là quyển CTĐT) và các hồ sơ kỹ thuật của chương
+trình đào tạo. Nội dung cập nhật trọng tâm bao gồm:
+
+2
+a) Cập nhật quyển CTĐT để bảo đảm thể hiện đầy đủ, chính xác các nội dung điều chỉnh
+được phê duyệt.
+b) Cập nhật ma trận liên kết giữa Chuẩn đầu ra CTĐT - Các chỉ số thực hiện
+(Performance Indicators) - Các học phần nhằm đảm bảo tính thống nhất giữa chuẩn đầu ra
+đến hoạt động giảng dạy và đánh giá trong toàn bộ CTĐT.
+2. Việc cập nhật và ban hành các phiên bản của quyển CTĐT chỉ nhằm cụ thể hóa và thể
+hiện các nội dung đã được phê duyệt, không làm phát sinh hoặc thay đổi các nội dung của
+CTĐT ngoài phạm vi các quyết định đã ban hành.
+3. Trường Hóa và Khoa học Sự sống chịu trách nhiệm tổ chức phê duyệt và ban hành
+phiên bản cập nhật của quyển CTĐT tương ứng tại Điều 1 trong thời hạn 45 ngày kể từ ngày
+Quyết định này có hiệu lực. Văn bản ban hành phải được chuyển tiếp đến Ban Đào tạo và các
+đơn vị liên quan để lưu trữ, giám sát và phối hợp thực hiện.
+4. Trong Điều này:
+a) Quyển CTĐT: là tài liệu tổng hợp thể hiện mục tiêu, chuẩn đầu ra, cấu trúc chương
+trình, danh mục học phần, ma trận liên kết (Chuẩn đầu ra CTĐT - Các chỉ số thực hiện - Học
+phần), kế hoạch học tập chuẩn và mô tả tóm tắt các học phần.
+b) Hồ sơ kỹ thuật của CTĐT: là các tài liệu phục vụ triển khai, quản lý, bảo đảm chất
+lượng và kiểm định CTĐT, bao gồm: đề cương học phần; kết quả khảo sát các bên liên quan;
+biên bản họp; báo cáo giải trình và các tài liệu có liên quan khác.
+Điều 3. Các nhóm chuyên môn phụ trách giảng dạy học phần có trách nhiệm rà soát, xây
+dựng và cập nhật đề cương các học phần phù hợp với danh mục học phần và kế hoạch học
+tập chuẩn đã được phê duyệt; Trường/Khoa quản lý học phần có trách nhiệm tổ chức phê
+duyệt và quản lý việc thực hiện các đề cương học phần.
+Điều 4. Các Ông/Bà Trưởng ban Ban Đào tạo, Hiệu trưởng Trường Hóa và Khoa học Sự
+sống, các thành viên Hội đồng phát triển CTĐT và trưởng các đơn vị có liên quan chịu trách
+nhiệm thi hành Quyết định này./.
+Nơi nhận: KT. GIÁM ĐỐC
+- Như Điều 4; PHÓ GIÁM ĐỐC
+- Lưu: VT, ĐT.
+GS.TS. Vũ Văn Yêm
+
+Phụ lục
+CHƯƠNG TRÌNH ĐÀO TẠO
+CỬ NHÂN KỸ THUẬT HÓA DƯỢC (CHƯƠNG TRÌNH TIÊN TIẾN)
+ÁP DỤNG TỪ KHÓA TUYỂN SINH NĂM 2025 (KHÓA 70)
+(kèm theo Quyết định số /QĐ-ĐHBK ngày tháng năm 2026
+của Giám đốc Đại học Bách khoa Hà Nội)
+I. Chuẩn đầu ra của chương trình đào tạo
+1. Áp dụng các nguyên lý cơ bản của toán học, khoa học tự nhiên, khoa học xã hội và
+pháp luật để giải quyết các vấn đề trong Kỹ thuật Hóa dược và các lĩnh vực liên quan
+2. Áp dụng các kiến thức cơ sở ngành và chuyên ngành để phân tích và giải quyết các
+vấn đề lý thuyết và thực tiễn trong Kỹ thuật Hóa dược và các lĩnh vực liên quan
+3. Áp dụng các kiến thức cơ sở ngành để thiết kế các hệ thống và thiết bị cơ bản trong
+Kỹ thuật Hóa dược và các lĩnh vực liên quan
+4. Sử dụng các phần mềm chuyên dụng, công cụ kỹ thuật và các công cụ ứng dụng
+công nghệ thông tin để giải quyết các vấn đề trong Kỹ thuật Hóa dược và các lĩnh vực liên
+quan
+5. Áp dụng các quy trình và tiêu chuẩn kỹ thuật để vận hành các hệ thống, thiết bị và
+đánh giá chất lượng sản phẩm trong Kỹ thuật Hóa dược và các lĩnh vực liên quan
+6. Vận dụng kỹ năng tư duy phản biện, sáng tạo và học tập suốt đời nhằm thích ứng
+với các thay đổi công nghệ và thúc đẩy tiềm năng khởi nghiệp
+7. Làm việc nhóm hiệu quả trong môi trường quốc tế và đa ngành, sử dụng thành thạo
+các kỹ năng giao tiếp và ngoại ngữ chuyên ngành
+8. Thể hiện sự trung thực, đạo đức nghề nghiệp, trách nhiệm xã hội trong công việc
+9. Tuân thủ pháp luật và các quy định, quy chuẩn và tiêu chuẩn trong Kỹ thuật Hóa
+dược và các lĩnh vực liên quan
+10. Tham gia các hoạt động nghiên cứu trong Kỹ thuật Hóa dược và các lĩnh vực liên
+quan nhằm giải quyết các vấn đề học thuật hoặc thực tiễn
+II. Danh mục học phần và kế hoạch học tập chuẩn
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+Giáo dục thể chất (5 TC)
+PE1014 Lý luận TDTT 1 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+PExxxx 0(0-2-0-2)
+Giáo dục Quốc phòng - an ninh (165 tiết)
+
+2
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+MIL1210 Đường lối quốc phòng và an ninh của Đảng Cộng 0(3-0-0-6)
+sản Việt Nam
+MIL1220 Công tác quốc phòng và an ninh 0(2-0-0-4)
+MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Khối Ngoại ngữ cơ sở 0
+FL1211 Listening 1 1 0 3(3-1-0-6)
+FL1212 Speaking 1 1 0 3(3-1-0-6)
+FL1213 Reading 1 1 0 3(3-0-0-6)
+FL1214 Writing 1 1 0 3(3-1-0-6)
+FL1221 Listening 2 2 0 2(2-1-0-4)
+FL1222 Speaking 2 2 0 1(1-1-0-4)
+FL1223 Reading 2 2 0 1(1-1-0-4)
+FL1224 Writing 2 2 0 2(2-1-0-4)
+FL1231 Listening 3 3 0 2(2-1-0-4)
+FL1232 Speaking 3 3 0 1(1-1-0-4)
+FL1233 Reading 3 3 0 1(1-1-0-4)
+FL1234 Writing 3 3 0 2(2-1-0-4)
+Lý luận chính trị & Pháp luật đại cương 13
+SSH1111 Triết học Mác - Lênin 1 3 3(2-1-0-6)
+SSH1121 Kinh tế chính trị Mác - Lênin 2 2 2(2-0-0-4)
+SSH1131 Chủ nghĩa xã hội khoa học 3 2 2(2-0-0-4)
+SSH1141 Lịch sử Đảng cộng sản Việt Nam 4 2 2(2-0-0-4)
+SSH1151 Tư tưởng Hồ Chí Minh 4 2 2(2-0-0-4)
+EM1170 Pháp luật đại cương 2 2 2(2-0-0-4)
+Toán và Khoa học cơ bản 32
+MI1016 Giải tích I 1 4 4(3-2-0-8)
+MI1036 Đại số 1 4 4(3-2-0-8)
+CH1012E Hóa học 1 2 2 2(2-1-0-4)
+MI1026 Giải tích II 2 4 4(3-2-0-8)
+MI2026 Xác suất thống kê 2 4 4(3-2-0-8)
+CH1015E Hóa học II 3 2 2(2-0-1-4)
+CH3200E Hóa hữu cơ I 3 3 3(3-1-0-6)
+IT1016 Tin học đại cương 3 3 3(2-1-2-6)
+CH3006E Hóa lý 4 3 3(3-1-0-6)
+CH3330E Hóa phân tích 4 3 3(3-1-0-6)
+Cơ sở cốt lõi ngành 48
+CH2040E Đại cương về kỹ thuật quá trình 3 3 3(3-1-0-6)
+CH2041E Cơ học chất lỏng 3 2 2(2-1-0-4)
+CH3480E Thí nghiệm quá trình thiết bị I 3 1 1(0-0-2-2)
+
+3
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+CH2014E Hoá sinh đại cương 4 3 3(3-0-0-6)
+CH2043E Truyền nhiệt và Chuyển khối 4 3 3(3-1-0-6)
+CH3007E Thí nghiệm Hóa lý 4 1 1(0-0-2-2)
+CH3340E Thí nghiệm Hóa phân tích 4 2 2(0-0-4-4)
+CH3490E Thí nghiệm Quá trình thiết bị II 4 1 1(0-0-2-2)
+CH4510E Hoá dược đại cương 4 2 2(2-1-0-4)
+CH4602E Các nguyên lý về kỹ thuật quá trình 4 2 2(2-1-0-4)
+CH3210E Hóa hữu cơ II 5 2 2(2-1-0-4)
+CH3231E Thí nghiệm hoá hữu cơ I 5 1 1(0-0-2-2)
+CH3232E Thí nghiệm hóa hữu cơ II 5 1 1(0-0-2-2)
+CH3452E Mô phỏng và khái niệm thiết kế 5 3 3(3-1-0-6)
+CH3840E Động học và thiết kế thiết bị phản ứng 5 3 3(3-1-0-4)
+CH4400E Thiết bị và điều khiển quá trình 5 2 2(2-1-0-4)
+CH4481E Phân tích cấu trúc bằng phổ 5 3 3(3-1-0-6)
+CH4490E Cơ sở kỹ thuật bào chế 5 2 2(2-1-0-4)
+CH4827E Hóa hợp chất thiên nhiên 5 3 3(3-0-0-6)
+CH4516E Seminar 6 3 3(2-2-0-6)
+CH4517E Tương quan giữa cấu trúc và hoạt tính 6 3 3(3-1-0-6)
+CH5606E Kỹ thuật tách và tinh chế 6 2 2(2-1-0-4)
+Kiến thức bổ trợ 6
+CH2021 Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2 2(2-1-0-4)
+ED3220E Kỹ năng mềm (tự chọn) 2 2(1-2-0-4)
+ED3220 Kỹ năng mềm (tự chọn) 2 2(1-2-0-4)
+ED3280 Tâm lý học ứng dụng (tự chọn) 2 2(1-2-0-4)
+EM1010 Quản trị học đại cương (tự chọn) 2 2(2-1-0-4)
+EM1180 Văn hóa kinh doanh và tinh thần khởi nghiệp (tự 2 2(2-1-0-4)
+chọn)
+ET3262 Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2 2(1-2-0-4)
+ME3123 Thiết kế mỹ thuật công nghiệp (tự chọn) 2 2(1-2-0-4)
+ME3124 Thiết kế quảng bá sản phẩm (tự chọn) 2 2(1-2-0-4)
+Kiến thức định hướng chuyên ngành 25
+CH4485E Dược lý 5 2 2(2-0-0-4)
+CH4492E Hoá dược I 5 2 2(2-1-0-4)
+CH4484E Tổng hợp hóa dược nâng cao 6 3 3(3-1-0-6)
+CH4496E Hoá dược II 6 2 2(2-1-0-4)
+CH4500E Thí nghiệm hóa dược I 6 2 2(0-0-4-4)
+CH4502E Đồ án nghiên cứu 6 2 2(0-0-4-4)
+CH3853E Nghiên cứu và phát triển thuốc 7 2 2(2-1-0-4)
+CH4503E Thí nghiệm hoá dược II 7 3 3(0-0-6-6)
+CH4505E Thí nghiệm bào chế I 7 1 1(0-0-2-2)
+
+4
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+CH4509E Bào chế II 7 2 2(2-0-0-4)
+BF4661E Quản lý chất lượng trong công nghiệp dược phẩm 8 2 2(2-0-0-4)
+và thực phẩm
+CH4833E Hương liệu và mỹ phẩm 8 2 2(2-1-0-4)
+Thực tập và Đồ án tốt nghiệp 8
+CH3900E Thực tập kỹ thuật 8 2 2(0-0-4-4)
+CH4900E Đồ án tốt nghiệp Cử nhân 8 6 6(0-0-12-24)
+Điều kiện tốt nghiệp:
+LLCT:13+TKHCB:32+CSCLN:48+KTBT:6+(MOD1:25)+(TT:2+ĐAKLTN:6)
+===== CH-E20 2026_scls_che20_hoa_hoc_my_pham_khung_ctdt.pdf =====
+CHƯƠNG TRÌNH ĐÀO TẠO
+Tên chương trình: Hóa học mỹ phẩm (Chương trình tiên tiến)
+Name of program: Cosmetic Chemistry (Advanced Program)
+Trình độ đào tạo: Cử nhân
+Education level: Bachelor
+Ngành đào tạo: Chemistry
+Major: Chemistry
+Mã ngành: 7440112 (Cử nhân)
+Program codes: 7440112 (Bachelor)
+Thời gian đào tạo: 4 năm
+Duration: 4 years
+Bằng tốt nghiệp: Cử nhân Hóa học
+Degree: Bachelor in Chemistry
+Khối lượng kiến
+thức toàn khóa: 132 tín chỉ
+Credits in total: 132 credits
+
+7.1. Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+A Giáo dục đại cương
+45
+(General Education)
+A1 Lý luận chính trị (Politics) 11
+A2 Pháp luật đại cương (Law) 02 Theo quy định của Bộ GD&ĐT
+GDTC/GD QP-AN (in accordance with the regulations of
+Vietnam Ministry of Education and
+(Physical Education/ Military Education)
+A3 - Training)
+Military Education is for Vietnamese students
+only.
+Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+A4 32
+(Mathematics and basic sciences) (Major oriented)
+B Giáo dục chuyên nghiệp
+87
+(Professional Education)
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển
+Cơ sở và cốt lõi ngành
+B1 48 khai.
+(Basic and Core of Engineering)
+(consist of at least 1÷3 projects)
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và
+Kiến thức bổ trợ
+các kỹ năng khác.
+B2 (Soft Skills ) 9
+(Social/Start-up/other skills)
+- Technical writing and presentation (3 TC)
+Khối kiến thức chuyên ngành tạo điều kiện
+cho sinh viên học tiếp cận theo định hướng
+chuyên sâu Hóa học mỹ phẩm.
+Kiến thức chuyên ngành
+B3 22 The specialized knowledge block provides a
+(Specialized Knowledge)
+foundation for students to pursue an
+advanced orientation in Cosmetic
+Chemistry.
+Đồ án tốt nghiệp cử nhân là một báo cáo
+khoa học liên quan đến một hướng (hoặc đề
+tài) nghiên cứu do người học đề xuất dưới
+Thực tập kỹ thuật và
+sự hướng dẫn của giảng viên.
+Đồ án/Khóa luận tốt nghiệp cử nhân
+B4 8 A bachelor final project is in the form of a
+(Industrial Internship and
+scientific report, and the research topic is
+Bachelor Final Project/ Thesis)
+proposed by students. The students must
+carry out the project under the lecturer’s
+supervision.
+Tổng cộng chương trình cử nhân (Total) 132 tín chỉ (132 credits)
+7.2. Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+TT TÊN HỌC PHẦN
+(No.) (Course Name)
+I. BẬC CỬ NHÂN
+A. Giáo dục đại cương
+
+TT TÊN HỌC PHẦN
+(No.) (Course Name)
+(General Education)
+A1. Lý luận chính trị
+(Politics)
+Triết học Mác – Lênin
+1
+(Philosophy of Marxism and Leninism)
+Kinh tế chính trị Mác – Lênin
+2
+(Political Economics of Marxism and Leninism)
+Chủ nghĩa xã hội khoa học
+3
+(Scientific Socialism)
+Tư tưởng Hồ Chí Minh
+4
+(Ho Chi Minh Ideology)
+Lịch sử Đảng cộng sản Việt Nam
+5
+(History of Vietnamese Communist Party)
+A2. Pháp luật (Law)
+Pháp luật đại cương
+6
+(Introduction to the Legal Environment)
+A3.1. Giáo dục thể chất (Physical Education)
+Lý luận thể dục thể thao
+7
+(Sports theory)
+8 Bơi lội (Swimming)
+9 Tự chọn thể dục 1 (Elective course 1)
+10 Tự chọn trong danh mục Tự chọn thể dục 2 (Elective course 2)
+(Elective courses)
+11 Tự chọn thể dục 3 (Elective course 3)
+A3.2. Giáo dục Quốc phòng - An ninh
+(Military Education)
+Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam
+12
+(Vietnam Communist Party’s direction on defense and secutity)
+Công tác quốc phòng và an ninh
+13
+(Introduction to the National Defense)
+Quân sự chung
+14
+(General Military Education)
+Kỹ thuật chiến đấu bộ binh và chiến
+15 thuật
+(Infantry combat techniques and tactics)
+A4. Khối kiến thức Toán và Khoa học cơ bản
+(Mathematics and Basic Sciences)
+16 Giải tích I (Calculus I)
+17 Giải tích II (Calculus II)
+18 Đại số (Algebra)
+Xác suất thống kê
+19
+(Probability and Statistics)
+Tin học đại cương
+20
+(Introduction to Computer Science)
+21 Hóa học 1 (Chemistry 1)
+
+TT TÊN HỌC PHẦN
+(No.) (Course Name)
+22
+Hóa học 2 (Chemistry 2)
+23 Hóa sinh đại cương
+(General Bio-chemistry)
+Nhập môn Hóa học mỹ phẩm
+24
+(Introduction to Cosmetic Chemistry)
+25 Cơ sở hóa học vật liệu (Fundamentals of Material Chemistry)
+Giải phẫu sinh lý da và tóc
+26
+(Anatomy and Physiology of Skin and Hair)
+B. Giáo dục chuyên nghiệp
+(Professional Education)
+B1. Cơ sở và cốt lõi ngành (Basic and Core Courses of Chemistry)
+27 Hóa lý I (Physical Chemistry I)
+Thí nghiệm Hóa lý I
+28
+(Physical Chemistry Lab I)
+29 Hóa lý II (Physical Chemistry II)
+Thí nghiệm Hóa lý II
+30
+(Physical Chemistry Lab II)
+31 Hóa vô cơ (Inorganic Chemistry)
+Thí nghiệm Hóa vô cơ
+32
+(Inorganic Chemistry Lab)
+33 Hóa Hữu cơ I (Organic Chemistry I)
+Thí nghiệm Hóa hữu cơ I
+34
+(Organic Chemistry Lab I)
+35 Hóa Hữu cơ II (Organic Chemistry II)
+Thí nghiệm Hóa hữu cơ II
+36
+(Organic Chemistry Lab II)
+37 Cơ sở hóa phân tích (Fundamentals of Analytical Chemistry)
+Thí nghiệm Hóa phân tích
+38
+(Analytical Chemistry Lab)
+39 Các phương pháp phân tích bằng công cụ (Instrumental methods of Analysis)
+Thí nghiệm phân tích bằng công cụ
+40
+(Instrumental Analysis Lab)
+Phân tích thành phần và cấu trúc các hợp chất hữu cơ (Analysis of Composition and Structure of Organic
+41
+Compounds)
+42 Quá trình và thiết bị công nghệ hóa học (Chemical Process Engineering)
+43 Hóa keo (Colloid Chemistry)
+44 Khoa học mỹ phẩm (Cosmetic Science)
+45 Thí nghiệm cơ sở hóa học mỹ phẩm (Fundamental Cosmetic Chemistry Lab)
+46 Hóa học các hợp chất thiên nhiên cho mỹ phẩm (Chemistry of Natural Products for Cosmetics)
+Cơ sở hóa học mỹ phẩm và hương liệu thiên nhiên (Fundamental Cosmetic Chemistry and Natural
+47
+Fragrances)
+48 Kỹ thuật bảo vệ môi trường công nghiệp (Introduction to Industrial Environmental Protection Engineering)
+49 Đồ án chuyên ngành (Research Project)
+B2. Kiến thức bổ trợ (Soft Skills)
+
+TT TÊN HỌC PHẦN
+(No.) (Course Name)
+Kỹ năng xã hội, kỹ năng mềm, khởi nghiệp
+Tự chọn 6 TC trong các học phần dưới đây
+Tâm lý học ứng dụng
+50
+(Applied Psychology)
+51 Tư duy công nghệ và thiết kế kỹ thuật (Technology and Technical Design Thinking)
+Thiết kế mỹ thuật công nghiệp
+52
+(Industrial Design)
+Kỹ năng mềm
+53
+(Soft Skills)
+Đổi mới sáng tạo và khởi nghiệp
+54
+(Innovation and Entrepreneurship)
+Quản trị học đại cương
+55
+(Introduction to Management)
+Tiếng Anh chuyên ngành
+56 Technical Writing and Presentation
+B3. Định hướng chuyên sâu (Specialized Knowledge)
+57 Kỹ thuật bào chế mỹ phẩm(Cosmetic Formulation Techniques)
+Hóa học Mỹ phẩm Hương liệu
+58
+(Chemistry of Cosmetics Fragrances)
+59 Mô hình hóa và dự đoán tính chất phân tử (Molecular Modeling and Property Prediction)
+Kiểm nghiệm mỹ phẩm
+60
+(Cosmetic Testing)
+Nguyên liệu mỹ phẩm thiên nhiên
+61
+(Natural Cosmetic Ingredients)
+Hóa học xanh
+62
+(Green Chemistry)
+Hóa học vật liệu tiên tiến
+63
+(Chemistry of Advanced Materials)
+Quản lý chất lượng mỹ phẩm
+64
+(Cosmetic Quality Management)
+Thực hành bào chế mỹ phẩm
+65
+(Practice in Cosmetic Formulation)
+Phát triển và marketing mỹ phẩm
+66
+(Cosmetics Development and Marketing)
+67 Hóa học sản phẩm tẩy rửa và chăm sóc cá nhân (Chemistry of Detergents and Personal Care Products)
+B4. Thực tập kỹ thuật và Đồ án/Khóa luận tốt nghiệp cử nhân (Industrial Internship and Bachelor Final Project/
+Thesis)
+Thực tập kỹ thuật
+68
+(Industrial Internship)
+Đồ án tốt nghiệp cử nhân
+69
+(Bachelor Final Project)
+Tổng số tín chỉ (Total Credits): 132
+===== BF1 ctdt_ky_thuat_sinh_hoc_k70_ctdt_chuan.pdf =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI HỌC BÁCH KHOA HÀ NỘI Độc lập – Tự do – Hạnh phúc
+Số: /QĐ-ĐHBK Hà Nội, ngày tháng năm
+QUYẾT ĐỊNH
+Về việc phê duyệt chương trình đào tạo Cử nhân Kỹ thuật Sinh học
+áp dụng từ khóa tuyển sinh năm 2025 (khóa 70)
+GIÁM ĐỐC ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Căn cứ Luật Giáo dục đại học ngày 10 tháng 12 năm 2025;
+Căn cứ Nghị định 91/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ về việc
+Quy định chi tiết và biện pháp tổ chức, hướng dẫn thi hành một số điều của Luật Giáo dục
+đại học;
+Căn cứ Thông tư số 56/2026 /TT-BGDĐT ngày 07 tháng 7 năm 2026 của Bộ trưởng Bộ
+Giáo dục và Đào tạo ban hành Quy chế đào tạo trình độ đại học;
+Căn cứ Quy chế Tổ chức và hoạt động của Đại học Bách khoa Hà Nội do Hội đồng đại
+học ban hành theo Nghị quyết số 40/NQ-ĐHBK ngày 02 tháng 12 năm 2024;
+Căn cứ Quy chế Tổ chức và quản lý đào tạo của Đại học Bách khoa Hà Nội do Giám
+đốc ban hành theo Quyết định số 8460/QĐ-ĐHBK ngày 20 tháng 8 năm 2024;
+Căn cứ Quy chế Đào tạo của Đại học Bách khoa Hà Nội do Giám đốc ban hành theo
+Quyết định số 5445/QĐ-ĐHBK ngày 28 tháng 5 năm 2025;
+Căn cứ Quyết định số 5673/QĐ-ĐHBK ngày 4 tháng 6 năm 2025 của Giám đốc Đại học
+Bách khoa Hà Nội về việc ban hành Khung chương trình đào tạo cử nhân 2025;
+Căn cứ Công văn số 50/VPT ngày 15 tháng 2 năm 2026 của Trường Hóa và Khoa học
+Sự sống về việc cập nhật chương trình đào tạo cử nhân Kỹ thuật Sinh học;
+Theo đề nghị của Trưởng Ban Đào tạo.
+QUYẾT ĐỊNH:
+Điều 1. Phê duyệt cập nhật các chương trình đào tạo sau, áp dụng từ khóa tuyển sinh năm
+2025 (khóa 70):
+a) Chương trình đào tạo chuẩn Cử nhân Kỹ thuật Sinh học;
+b) Phần đào tạo trình độ cử nhân thuộc Chương trình đào tạo tích hợp Cử nhân – Thạc sĩ
+Kỹ thuật Sinh học.
+Nội dung cập nhật cụ thể như sau:
+- Chuẩn đầu ra: Tiếp tục áp dụng Chuẩn đầu ra của Chương trình đào tạo đã được phê
+duyệt tại Quyết định số 4150/QĐ-ĐHBK ngày 21 tháng 4 năm 2025 của Giám đốc Đại học
+Bách khoa Hà Nội.
+- Danh mục học phần và kế hoạch học tập chuẩn: Phê duyệt các nội dung điều chỉnh, cập
+nhật tại Phụ lục kèm theo Quyết định này.
+Điều 2. Cập nhật và quản lý bản mô tả CTĐT và hồ sơ kỹ thuật:
+
+2
+1. Hội đồng phát triển CTĐT Kỹ thuật Sinh học có trách nhiệm tổ chức rà soát, cập nhật
+và hoàn thiện bản mô tả CTĐT (sau đây gọi là quyển CTĐT) và các hồ sơ kỹ thuật của chương
+trình đào tạo. Nội dung cập nhật trọng tâm bao gồm:
+a) Cập nhật quyển CTĐT để bảo đảm thể hiện đầy đủ, chính xác các nội dung điều chỉnh
+được phê duyệt.
+b) Cập nhật ma trận liên kết giữa Chuẩn đầu ra CTĐT - Các chỉ số thực hiện
+(Performance Indicators) - Các học phần nhằm đảm bảo tính thống nhất giữa chuẩn đầu ra
+đến hoạt động giảng dạy và đánh giá trong toàn bộ CTĐT.
+2. Việc cập nhật và ban hành các phiên bản của quyển CTĐT chỉ nhằm cụ thể hóa và thể
+hiện các nội dung đã được phê duyệt, không làm phát sinh hoặc thay đổi các nội dung của
+CTĐT ngoài phạm vi các quyết định đã ban hành.
+3. Trường Hóa và Khoa học Sự sống chịu trách nhiệm tổ chức phê duyệt và ban hành
+phiên bản cập nhật của quyển CTĐT tương ứng tại Điều 1 trong thời hạn 45 ngày kể từ ngày
+Quyết định này có hiệu lực. Văn bản ban hành phải được chuyển tiếp đến Ban Đào tạo và các
+đơn vị liên quan để lưu trữ, giám sát và phối hợp thực hiện.
+4. Trong Điều này:
+a) Quyển CTĐT: là tài liệu tổng hợp thể hiện mục tiêu, chuẩn đầu ra, cấu trúc chương
+trình, danh mục học phần, ma trận liên kết (Chuẩn đầu ra CTĐT - Các chỉ số thực hiện - Học
+phần), kế hoạch học tập chuẩn và mô tả tóm tắt các học phần.
+b) Hồ sơ kỹ thuật của CTĐT: là các tài liệu phục vụ triển khai, quản lý, bảo đảm chất
+lượng và kiểm định CTĐT, bao gồm: đề cương học phần; kết quả khảo sát các bên liên quan;
+biên bản họp; báo cáo giải trình và các tài liệu có liên quan khác.
+Điều 3. Các nhóm chuyên môn phụ trách giảng dạy học phần có trách nhiệm rà soát, xây
+dựng và cập nhật đề cương các học phần phù hợp với danh mục học phần và kế hoạch học
+tập chuẩn đã được phê duyệt; Trường/Khoa quản lý học phần có trách nhiệm tổ chức phê
+duyệt và quản lý việc thực hiện các đề cương học phần.
+Điều 4. Các Ông/Bà Trưởng ban Ban Đào tạo, Quản lý chất lượng, Hiệu trưởng Trường
+Hóa và Khoa học Sự sống, các thành viên Hội đồng phát triển CTĐT và trưởng các đơn vị có
+liên quan chịu trách nhiệm thi hành Quyết định này./.
+Nơi nhận: KT. GIÁM ĐỐC
+- Như Điều 4; PHÓ GIÁM ĐỐC
+- Lưu: VT, ĐT.
+GS.TS. Vũ Văn Yêm
+
+Phụ lục
+CHƯƠNG TRÌNH ĐÀO TẠO CỬ NHÂN KỸ THUẬT SINH HỌC
+ÁP DỤNG TỪ KHÓA TUYỂN SINH NĂM 2025 (KHÓA 70)
+(kèm theo Quyết định số /QĐ-ĐHBK ngày tháng năm 2026
+của Giám đốc Đại học Bách khoa Hà Nội)
+I. Chuẩn đầu ra của chương trình đào tạo
+1. Áp dụng kiến thức cơ bản của toán học, khoa học tự nhiên, khoa học xã hội và cơ
+sở ngành để giải quyết các vấn đề kỹ thuật sinh học
+2. Áp dụng kiến thức chuyên sâu để thử nghiệm/thiết kế quy trình công nghệ/giải
+pháp/sản phẩm sinh học đáp ứng những yêu cầu trong công nghệ sinh học hướng tới phát
+triển bền vững
+3. Sử dụng thành thạo các công cụ hiện đại/phần mềm chuyên ngành để giải quyết các
+vấn đề kỹ thuật sinh học
+4. Phát triển tư duy phản biện, sáng tạo, khởi nghiệp, học tập suốt đời, kỹ năng quản
+trị, quản lý, làm việc nhóm
+5. Giao tiếp thành thạo thông qua văn bản, thuyết trình, thảo luận khoa học, có trình
+độ tiếng Anh đáp ứng yêu cầu
+6. Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu
+chuẩn trong ngành kỹ thuật sinh học
+7. Tham gia thực hiện các nghiên cứu, đề tài hoặc dự án khoa học trong lĩnh vực sinh
+học và lĩnh vực liên quan
+II. Danh mục học phần và kế hoạch học tập chuẩn
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+Giáo dục thể chất (5 TC)
+PE1014 Lý luận TDTT 1 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+Giáo dục Quốc phòng - an ninh (165 tiết)
+Đường lối quốc phòng và an ninh của Đảng Cộng
+MIL1210 0(3-0-0-6)
+sản Việt Nam
+MIL1220 Công tác quốc phòng và an ninh 0(2-0-0-4)
+MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Khối Ngoại ngữ cơ sở
+
+2
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+FL1131 Tiếng Anh cơ sở 1 1 0 4(2-4-0-8)
+FL1132 Tiếng Anh cơ sở 2 2 0 4(2-4-0-8)
+FL1133 Tiếng Anh cơ sở 3 3 0 4(2-4-0-8)
+FL1134 Tiếng Anh cơ sở 4 4 0 4(2-4-0-8)
+FL1135 Tiếng Anh cơ sở 5 5 0 4(2-4-0-8)
+Lý luận chính trị & Pháp luật đại cương 13
+SSH1111 Triết học Mác - Lênin 1 3 3(2-1-0-6)
+SSH1121 Kinh tế chính trị Mác - Lênin 2 2 2(2-0-0-4)
+SSH1131 Chủ nghĩa xã hội khoa học 3 2 2(2-0-0-4)
+SSH1141 Lịch sử Đảng cộng sản Việt Nam 4 2 2(2-0-0-4)
+SSH1151 Tư tưởng Hồ Chí Minh 4 2 2(2-0-0-4)
+EM1170 Pháp luật đại cương 2 2 2(2-0-0-4)
+Toán và Khoa học cơ bản 32
+CH1018 Hoá học 1 2 2(2-1-0-4)
+MI1112 Giải tích I 1 3 3(2-2-0-6)
+MI1142 Đại số 1 3 3(2-2-0-6)
+IT1140 Tin học đại cương 2 4 4(3-1-1-8)
+MI1122 Giải tích II 2 3 3(2-2-0-6)
+PH1111 Vật lý đại cương I 2 2 2(2-0-1-4)
+CH3224 Hóa hữu cơ 3 2 2(2-1-0-4)
+PH1121 Vật lý đại cương II 3 2 2(2-0-1-4)
+CH3081 Hoá lý 4 2 2(2-1-0-4)
+CH3082 Thí nghiệm Hoá lý 4 1 1(0-0-2-2)
+MI1132 Giải tích III 4 3 3(2-2-0-6)
+PH1131 Vật lý đại cương III 4 2 2(2-0-1-4)
+MI3180 Xác suất thống kê và QHTN 5 3 3(3-1-0-6)
+Cơ sở và cốt lõi ngành 48
+BF2701 Nhập môn kỹ thuật sinh học 3 2 2(1-1-1-4)
+CH3316 Hóa phân tích 3 2 2(2-1-0-4)
+CH3318 TN hóa phân tích 3 1 1(0-0-2-2)
+EE2012 Kỹ thuật điện 3 2 2(2-1-0-4)
+ME2015 Đồ họa kỹ thuật cơ bản 3 3 3(3-1-0-6)
+BF2702 Hóa sinh 4 4 4(4-0-0-8)
+BF2703 Thí nghiệm hóa sinh 4 2 2(0-0-4-4)
+BF3711 Quá trình và thiết bị CNSH I 4 2 2(1-1-1-4)
+
+3
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+BF3701 Vi sinh vật I 5 3 3(3-0-0-6)
+BF3702 Thí nghiệm vi sinh vật 5 2 2(0-0-4-4)
+BF3703 Sinh học tế bào 5 2 2(2-0-1-4)
+BF3712 Quá trình và thiết bị CNSH II 5 3 3(2-1-1-6)
+BF3704 Miễn dịch học 6 2 2(2-0-0-4)
+BF3705 Di truyền học và Sinh học phân tử 6 3 3(2-2-0-6)
+BF3706 Kỹ thuật gen 6 2 2(2-0-1-4)
+BF3707 Tin sinh học 6 2 2(1-2-0-4)
+BF3708 Phương pháp phân tích trong CNSH 6 2 2(2-0-1-4)
+BF3713 Quá trình và thiết bị CNSH III 6 2 2(2-1-0-4)
+BF3714 Đồ án quá trình và thiết bị CNSH 6 1 1(0-2-0-2)
+BF4727 Đồ án chuyên ngành KTSH 7 2 2(0-4-0-4)
+Kỹ thuật đo lường và điều khiển tự động trong
+BF4725 8 2 2(2-0-1-4)
+CNSH
+BF4726 Quản lý chất lượng trong CNSH 8 2 2(2-0-0-4)
+Kiến thức bổ trợ 9
+BF2020 Technical Writing and Presentation (bắt buộc) 3 3 3(2-2-0-6)
+CH2021 Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2 2(2-1-0-4)
+ED3220 Kỹ năng mềm (tự chọn) 2 2(1-2-0-4)
+ED3280 Tâm lý học ứng dụng (tự chọn) 2 2(1-2-0-4)
+EM1010 Quản trị học đại cương (tự chọn) 2 2(2-1-0-4)
+Văn hóa kinh doanh và tinh thần khởi nghiệp (tự
+EM1180 2 2(2-1-0-4)
+chọn)
+ET3262 Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2 2(1-2-0-4)
+ME3123 Thiết kế mỹ thuật công nghiệp (tự chọn) 2 2(1-2-0-4)
+ME3124 Thiết kế quảng bá sản phẩm (tự chọn) 2 2(1-2-0-4)
+Tự chọn định hướng (chọn 1 trong các mô đun) 22
+Mô đun 1: Công nghệ sinh học Môi trường 22
+BF4701 Kỹ thuật sinh học xử lý chất thải 7 3 3(2-2-0-6)
+BF4702 Độc tố học môi trường 7 2 2(2-0-0-4)
+BF4703 Vi sinh vật II - môi trường 7 2 2(2-0-0-4)
+BF4704 TN Kỹ thuật sinh học xử lý chất thải 7 2 2(0-0-4-4)
+BF4705 Kỹ thuật lên men 7 3 3(2-2-0-6)
+BF4708 Thí nghiệm kỹ thuật lên men 7 2 2(0-0-4-4)
+BF4709 Kỹ thuật thu hồi hoàn thiện sản phẩm 7 2 2(2-0-0-4)
+
+4
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+BF4731 Phát triển bền vững trong CNSH 7 2 2(2-0-0-4)
+BF4742 Chuyên đề 7 2 2(0-2-0-4)
+EV4241 Quản lý môi trường 7 2 2(2-0-0-4)
+Mô đun 2: Công nghệ sinh học Thực phẩm 22
+BF4511 Enzym trong công nghệ thực phẩm 7 2 2(2-0-0-4)
+BF4701 Kỹ thuật sinh học xử lý chất thải 7 3 3(2-2-0-6)
+BF4704 TN Kỹ thuật sinh học xử lý chất thải 7 2 2(0-0-4-4)
+BF4705 Kỹ thuật lên men 7 3 3(2-2-0-6)
+BF4706 Kỹ thuật phân tích phân tử trong CNTP 7 2 2(2-0-1-4)
+BF4707 Vi sinh vật II - thực phẩm 7 2 2(2-0-0-4)
+BF4708 Thí nghiệm kỹ thuật lên men 7 2 2(0-0-4-4)
+BF4721 Sinh vật biến đổi gen và ứng dụng 7 2 2(2-0-0-4)
+BF4731 Phát triển bền vững trong CNSH 7 2 2(2-0-0-4)
+BF4742 Chuyên đề 7 2 2(0-2-0-4)
+Mô đun 3: Công nghệ sinh học Công nghiệp 22
+BF4701 Kỹ thuật sinh học xử lý chất thải 7 3 3(2-2-0-6)
+BF4704 TN Kỹ thuật sinh học xử lý chất thải 7 2 2(0-0-4-4)
+BF4705 Kỹ thuật lên men 7 3 3(2-2-0-6)
+BF4708 Thí nghiệm kỹ thuật lên men 7 2 2(0-0-4-4)
+BF4709 Kỹ thuật thu hồi hoàn thiện sản phẩm 7 2 2(2-0-0-4)
+BF4711 Vi sinh vật II - công nghiệp 7 2 2(2-0-0-4)
+BF4712 Enzyme học 7 2 2(2-0-0-4)
+Kỹ thuật thu nhận Hợp chất có hoạt tính sinh học từ
+BF4718 7 2 2(2-1-0-4)
+thực vật
+BF4731 Phát triển bền vững trong CNSH 7 2 2(2-0-0-4)
+BF4742 Chuyên đề 7 2 2(0-2-0-4)
+Mô đun 4: Kỹ thuật sinh học phân tử và tế bào 22
+BF4705 Kỹ thuật lên men 7 3 3(2-2-0-6)
+BF4708 Thí nghiệm kỹ thuật lên men 7 2 2(0-0-4-4)
+BF4709 Kỹ thuật thu hồi hoàn thiện sản phẩm 7 2 2(2-0-0-4)
+BF4713 Công nghệ tế bào động vật 7 3 3(2-2-0-6)
+BF4714 Kỹ thuật phân tích và chẩn đoán phân tử 7 2 2(2-0-1-4)
+BF4715 Kỹ thuật nuôi cấy vi rút 7 2 2(2-0-0-4)
+BF4716 Công nghệ DNA tái tổ hợp 7 2 2(2-0-0-4)
+BF4717 TN Kỹ thuật DNA tái tổ hợp 7 2 2(0-0-4-4)
+
+5
+Tín
+chỉ
+Kỳ Phân bố
+Mã HP Tên học phần tính
+học thời lượng
+trong
+CTĐT
+BF4731 Phát triển bền vững trong CNSH 7 2 2(2-0-0-4)
+BF4742 Chuyên đề 7 2 2(0-2-0-4)
+Thực tập và Đồ án tốt nghiệp 8
+BF4781 Thực tập kỹ thuật KTSH 8 2 2(0-0-6-4)
+BF4791 Đồ án tốt nghiệp cử nhân 8 6 6(0-0-12-12)
+Đồ án nghiên cứu Cử nhân (Kỹ thuật sinh học) (dành
+BF4792 8 8 8(0-0-16-32)
+cho SV học tích hợp CN-ThS)
+Điều kiện tốt nghiệp:
+LLCT:13+TKHCB:32+CSCLN:48+KTBT:9+(MOD1:22|MOD2:22|MOD3:22|MOD4:22)+
+((TT:2+ĐAKLTN:6)|(ĐANC:8))
+===== BF2 2025_scls_bf2_cu_nhan_kttp_k70.pdf =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+MINISTRY OF EDUCATION AND TRAINING
+HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY
+KHUNG CHƯƠNG TRÌNH
+ĐÀO TẠO
+2025
+CỬ NHÂN
+KỸ THUẬT THỰC PHẨM
+TRAINING PROGRAM
+2025
+BACHELOR IN FOOD ENGINEERING
+1
+
+CHƯƠNG TRÌNH ĐÀO TẠO
+TRAINING PROGRAM
+CỬ NHÂN
+BACHELOR
+KỸ THUẬT THỰC PHẨM
+IN FOOD ENGINEERING
+T/M Hội đồng xây dựng và phát Phê duyệt ban hành
+triển chương trình đào tạo
+Ngày tháng năm
+Ngày tháng năm
+HIỆU TRƯỞNG
+CHỦ TỊCH HỘI ĐỒNG
+PRESIDENT
+CHAIR
+PGS. TS Hồ Phú Hà
+2
+
+MỤC LỤC (Content)
+Mục tiêu chương trình đào tạo (Program Goals) ........................................................................ 2
+Chuẩn đầu ra của chương trình đào tạo (Programme’s Expected Learning Outcomes) ............ 3
+Nội dung chương trình (Program Content) ................................................................................ 4
+Cấu trúc chung của chương trình đào tạo (General Program Structure) ................................ 4
+Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule) ............................ 6
+1
+
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI HỌC BÁCH KHOA HÀ NỘI Độc lập - Tự do - Hạnh phúc
+CHƯƠNG TRÌNH ĐÀO TẠO
+CỬ NHÂN
+Education Program
+Bachelor
+Tên chương trình: Kỹ thuật thực phẩm
+Name of program: Food Engineering
+Trình độ đào tạo: Cử nhân
+Education level Bachelor
+Ngành đào tạo: Kỹ thuật Thực phẩm
+Major Food Engineering
+Mã ngành: 7540102
+Program code: 7540102
+Thời gian đào tạo: 4 năm
+Duration: 4 years
+Bằng tốt nghiệp: Cử nhân Kỹ thuật Thực phẩm
+Degree Bachelor in Food Engineering
+Khối lượng kiến thức
+toàn khóa: 132 tín chỉ
+Credits in total: 132 credites
+(Ban hành tại Quyết định số ngày tháng năm của
+Giám đốc Đại học Bách khoa Hà Nội)
+Mục tiêu chương trình đào tạo (Program Goals)
+Sinh viên tốt nghiệp chương trình Cử nhân Kỹ thuật Thực phẩm sẽ có được:
+On successful completion of the bachelor’s programme in Food Engineering, students will
+have:
+1. Kiến thức cơ sở chuyên môn vững chắc để thích ứng tốt với những công việc khác nhau
+như nghiên cứu, phát triển và sản xuất trong lĩnh vực rộng của ngành Kỹ thuật Thực
+phẩm.
+A solid specialization knowledge to adapt well to various jobs in research, development
+and production in the wide field of Food engineering.
+2. Kỹ năng chuyên nghiệp và phẩm chất cá nhân cần thiết để thành công trong nghề nghiệp.
+Professional skills and personal qualities needed to succeed in careers.
+3. Kỹ năng xã hội cần thiết để làm việc hiệu quả trong nhóm đa ngành và trong môi trường
+quốc tế.
+2
+
+Social skills needed to work effectively in multidisciplinary specialization and in the
+international environment.
+4. Năng lực tham gia lập dự án, thiết kế, thực hiện và vận hành các thiết bị sử dụng trong
+lĩnh vực Công nghệ Thực phẩm.
+The capacity to participate in project planning, designing, implementing and
+operating equipment used in the field of Food Technology
+Chuẩn đầu ra của chương trình đào tạo (Programme’s Expected
+Learning Outcomes)
+Sinh viên tốt nghiệp Cử nhân kỹ thuật ngành Kỹ thuật Thực phẩm có các kiến thức, kỹ năng và
+năng lực như sau:
+Graduates of Bachelor’s degree in Food engineering must have the following knowledge, skills
+and competencies:
+1. Áp dụng các nguyên lý cơ bản của toán học, khoa học tự nhiên và khoa học xã hội để giải
+quyết các vấn đề trong lĩnh vực Kỹ thuật Thực phẩm (Apply fundamental principles of
+mathematics, natural sciences and social sciences to solve problems in the field of Food
+Engineering).
+2. Phân tích, đánh giá các vấn đề kỹ thuật trong các quá trình thiết bị, công nghệ sản xuất và
+quản lý chất lượng thực phẩm (Analyze and evaluate technical issues in processing equipment,
+production technologies and food quality management).
+3. Đề xuất giải pháp kỹ thuật trong thiết kế, phát triển sản phẩm thực phẩm và dịch vụ liên quan
+(Propose technical solutions for the design and development of food products and related
+services).
+4. Sử dụng thành thạo các phần mềm chuyên ngành, công cụ hiện đại và thao tác thí nghiệm
+đáp ứng yêu cầu công việc trong lĩnh vực kỹ thuật thực phẩm và dịch vụ liên quan (Proficiently
+use specialized software, modern tools and laboratory techniques to meet work requirements
+in the field of food engineering and related services).
+5. Phát triển tư duy phản biện, sáng tạo khởi nghiệp và học tập suốt đời (Develop critical
+thinking, creativity, entrepreneurship and lifelong learning skills).
+6. Giao tiếp hiệu quả đa phương tiện bằng tiếng Việt và tiếng Anh, tổ chức và quản lý nhóm
+thực hiện nhiệm vụ, nâng cao hiệu suất công việc trong vai trò lãnh đạo hoặc thành viên nhóm
+(Communicate effectively using multimedia in both Vietnamese and English, organize and
+manage teams to accomplish tasks and enhance work efficiency in leadership or team member
+roles).
+7. Thể hiện sự trung thực, trách nhiệm với nghề nghiệp và xã hội, tuân thủ pháp luật và các quy
+chuẩn, tiêu chuẩn ngành nghề (Demonstrate honesty, professional and social responsibility and
+comply with laws, regulations and industry standards).
+8. Triển khai các đề tài nghiên cứu, chuyển giao công nghệ trong lĩnh vực Kỹ thuật Thực phẩm
+(Implement research projects and technology transfer in the field of Food Engineering).
+3
+
+Nội dung chương trình (Program Content)
+Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Cử nhân Kỹ thuật Thực phẩm (Bachlor in Food Engineering)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+45
+(General Education)
+Toán và khoa học cơ bản
+Thiết kế phù hợp theo nhóm ngành đào tạo
+(Mathematics and basic 32
+sciences) (Designed in a major oriented manner)
+Lý luận chính trị
+Pháp luật đại cương
+13 Theo quy định của Bộ GD&ĐT
+(Scocial science and
+Humanities) (in accordance with regulations of Vietnam Ministry
+of Education and Training)
+165
+GDTC/GD QP-AN
+(tiết)
+Giáo dục thể chất 05
+Giáo dục chuyên nghiệp
+87
+(Enginerring Education)
+Cơ sở và cốt lõi ngành
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+(Basic and Core of 50
+Engineering) (consist of at least 1÷3 projects)
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ
+Kiến thức bổ trợ năng khác (6TC);
+- Technical Writing and Presentation (3TC).
+(Soft skills) 9
+Include of 02 compulsory modules:
+- Social/Start-up/other skill (6 credits)
+- Technical Writing and Presentation (3 credits)
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho
+Tự chọn theo môđun sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+20
+(Elective Module)
+Elective module provides oriented knowledge toward
+minnor.
+Thực tập kỹ thuật Thực hiện từ trình độ năm thứ ba
+2
+(Engineering Practicum)
+(scheduled for third year)
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và
+Đồ án tốt nghiệp cử nhân phù hợp với nội dung thực tập tốt nghiệp.
+6
+(Bachelor Thesis)
+(Topic must be relevant to major and knowledge
+gained during engineering practicum)
+Tổng cộng (Total) 132 tín chỉ (132 credits)
+4
+
+5
+
+Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+KHỐI KỲ HỌC
+LƯỢNG
+(Semester)
+TT MÃ SỐ TÊN HỌC PHẦN
+Ord (Course ID) (Course Name)
+(Tín chỉ)
+1 2 3 4 5 6 7 8
+(Credit)
+Lý luận chính trị + Pháp luật đại cương
+13
+(Scocial science and Humanities)
+Triết học Mác -
+Lênin
+1 SSH1111 3(2-1-0-6) 3
+(Principles of
+Marxism-Leninism)
+Kinh tế chính trị
+Mác-Lênin
+2 SSH1121 (Political economy 2(2-0-0-4) 2
+of Marxism-
+Leninism)
+Chủ nghĩa xã hội
+2
+3 SSH1131 khoa học (Science 2(2-0-0-4)
+socialism)
+Lịch sử Đảng Cộng
+sản Việt Nam
+4 SSH1141 (History of 2(2-0-0-4) 2
+Commnist party of
+Vietnam)
+Tư tưởng Hồ Chí
+5 SSH1151 Minh (Ho-Chi- 2(2-0-0-4)
+2
+Minh’s Thought)
+Pháp luật đại cương
+(Introduction to the 2
+6 EM1170 2(2-0-0-4)
+Legal
+Environment)
+Giáo dục thể chất (Physical Education) 05
+Lý luận thể dục thể
+7 PE1014 1(0-0-2-0)
+thao (Theory in sport)
+8 PE1024 Bơi lội (Swimming) 1(0-0-2-0)
+Tự chọn trong Tự chọn thể dục 1
+9 1(0-0-2-0)
+danh mục (Elective course 1)
+6
+
+Elective course Tự chọn thể dục 2
+10 1(0-0-2-0)
+(Elective course 2)
+Tự chọn thể dục 3
+11 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+MIL1210 Đường lối quốc 0(3-0-0-6)
+phòng và an ninh của
+Đảng Cộng sản Việt
+12 Nam (Vietnam
+Communist Party’s
+direction on defense
+and security)
+Công tác quốc phòng,
+an ninh (Introduction
+13 MIL1220 0(2-0-0-4)
+to the National
+Defense)
+QS chung (General
+14 MIL1230 0(1-0-1-4)
+Military Education)
+Kỹ thuật chiến đấu bộ
+binh và chiến thuật
+15 MIL1140 (Infantry combat 0(0-0-4-8)
+techniques and
+tactics)
+Khối kiến thức Toán và Khoa học cơ bản 32
+17 MI1112 Giải tích I (Analysis I) 3(2-2-0-6) 3
+Giải tích II (Analysis
+18 MI1122 3(2-2-0-6) 3
+II)
+Giải tích III (Analysis
+19 MI1132 3(2-2-0-6) 3
+III)
+20 MI1142 Đại số (Algebra) 3(2-2-0-6) 3
+Xác suất thống kê và
+qui hoạch thực
+21 MI3180 3(3-1-0-6) 3
+nghiệm (Exprimental
+Probability- Statistics)
+Vật lý đại cương I
+22 PH1111 2(2-0-1-4) 2
+(Physics I)
+Vật lý đại cương II
+23 PH1121 2(2-0-1-4) 2
+(Physics II)
+Tin học đại cương
+24 IT1140 (Introduction to 4(3-1-1-8) 4
+Computer Science)
+Vật lý đại cương III
+25 PH1131 2(2-0-1-4) 2
+(Physics III)
+7
+
+26 CH1018 Hóa học I (Chemistry) 2(2-1-0-4) 2
+Hoá hữu cơ (Organic
+27 CH3224 2(2-1-0-4) 2
+Chemistry)
+Hóa lý (Physical
+28 CH3081 2(2-1-0-4) 2
+Chemistry)
+Thí nghiệm hóa lý
+29 CH3082 (Physical Chemistry 1(0-0-2-2) 1
+Lab)
+Cơ sở và cốt lõi ngành (Basic and Core of
+50
+Engineering)
+Hoá phân tích
+30 CH3316 2(2-1-0-4) 2
+(Analytical Chemistry)
+Thí nghiệm hóa phân
+31 CH3318 tích (Experiments in 1(0-0-2-2) 1
+Analytical Chemistry)
+Kỹ thuật điện
+32 EE2012 2(2-1-0-4) 2
+(Electrotechniques)
+Đồ họa kỹ thuật cơ
+33 ME2015 bản (Descriptive 3(3-1-0-6) 3
+Geometry)
+Nhập môn Công nghệ
+34 BF2511
+thực phẩm
+2(1-0-2-4) 2
+(Introduction to Food
+Technology)
+Quá trình và thiết bị
+CNTP I (Process and
+35 BF3531 2(2-0-1-4) 2
+Equipment in Food
+technology I)
+Quá trình và thiết bị
+CNTP II (Process and
+36 BF3532 3(2-1-1-6) 3
+Equipment in Food
+technology II)
+Quá trình và thiết bị
+CNTP III (Process and
+37 BF3533 3(2-1-1-6) 3
+Equipment in Food
+technology III)
+Kỹ thuật đo lường và
+lý thuyết điều khiển
+tự động trong CNTP
+38 BF3534 (Techniques for 3(3-0-1-6) 3
+Measuring and
+Automatic control in
+Food technology)
+Quản lý chất lượng
+39 BF3525 2(2-0-0-4) 2
+trong công nghiệp
+8
+
+thực phẩm (Quality
+Management in Food
+Industry)
+Đồ án I – Quá trình và
+thiết bị CNTP
+40 BF3536
+(Project I Processing
+1(0-2-0-2) 1
+and Equipments in
+Food Technology)
+Hóa sinh
+41 BF3507 4(4-0-0-8) 4
+(Biochemistry)
+Thí nghiệm hóa sinh
+42 BF3508 (Experiments in 2(0-0-4-4) 2
+Biochemistry)
+Vi sinh vật thực phẩm
+43 BF3509 3(3-0-0-6) 3
+(Food microbiology)
+Thí nghiệm vi sinh
+vật thực phẩm
+44 BF3501 2(0-0-4-4) 2
+(Experiments in Food
+Microbiology)
+Vật lý học Thực
+45 BF3522 2(2-0-0-4) 2
+phẩm (Food Physic)
+Công nghệ thực phẩm
+46 BF3513 đại cương (Geneal 3(3-0-0-6) 3
+Food technology)
+Nguyên liệu thực
+47 BF3516 phẩm (Food 3(3-0-0-6) 3
+Materials)
+Phương pháp đánh
+giá chất lượng thực
+48 BF3524 phẩm (Analytical 4(3-0-2-8) 4
+methods in Food
+quality assessment)
+Dinh dưỡng
+49 BF3514 2(2-0-0-4) 2
+(Nutrition)
+An toàn thực phẩm
+50 BF3515 2(2-0-0-4) 2
+(Food Safety)
+Kiến thức bổ trợ (Soft skills) 09
+Quản trị học đại
+51 EM1010 cương (Introduction to 2(2-1-0-4)
+Management)
+Văn hóa kinh doanh
+52 EM1180 và tinh thần khởi 2(2-1-0-4)
+nghiệp (Business
+9
+
+Culture and
+Entrepreneurship)
+Tâm lý học ứng dụng
+53 ED3280 2(1-2-0-4)
+(Applied Psychology)
+Kỹ năng mềm (Soft
+54 ED3220 2(1-2-0-4)
+Skills)
+Tư duy công nghệ và
+thiết kế kỹ thuật
+55 ET3262 (Technology and 2(1-2-0-4)
+Technical Design
+Thinking)
+Thiết kế mỹ thuật
+56 TEX3123 công nghiệp 2(1-2-0-4)
+(Industrial Design)
+Technical Writing
+57 BF2020 3(2-2-0-6)
+and Presentation
+Tự chọn theo định hướng ứng dụng (chọn
+theo mô đun) (Elective Module + Elective 20
+courses )
+Mô đun 1: Công nghệ Thực phẩm
+20
+Module 1: Food Technology
+Enzym trong công
+nghệ thực phẩm
+58 BF4511 2(2-0-0-4) 2
+(Enzyme in Food
+Technology)
+Bao bì thực phẩm
+59 BF4512 2(2-0-0-4) 2
+(Food Packaging)
+Phụ gia Thực phẩm
+60 BF4521 2(2-0-0-4) 2
+(Food Additives)
+Công nghệ lạnh Thực
+phẩm (Refrigeration
+61 BF4514 2(2-1-0-4) 2
+technology for food
+production)
+Bảo quản sau thu
+62 BF4515 hoạch (Postharvest 2(2-0-0-4) 2
+Preservation)
+Quản lý chất thải
+trong công nghiệp
+63 BF4506 thực phẩm (Waste 2(2-0-0-4) 2
+management in Food
+industry)
+10
+
+Kỹ thuật phân tích
+63 BF4522 cảm quan thực phẩm 2(1-0-2-4) 2
+(Sensory analysis)
+Đồ án chuyên ngành
+64 BF4518 CNTP (Project in 2(0-2-2-4) 2
+Food Technology)
+Văn hóa Thực phẩm
+65 BF4528 2(2-0-0-4) 2
+(Food Culture)
+Xu hướng chuyển đổi
+số trong ngành kỹ
+thuật thực phẩm
+66 BF4536 2(2-1-0-4) 2
+(Trend of digital
+transformation in
+food engineering)
+Mô đun 2: Quản lý chất lượng
+20
+Module 2: Quality Management
+Kiểm soát vi sinh vật
+trong Thực phẩm
+67 BF4513 2(1-0-2-4) 2
+(Microbiological
+control of Food)
+Kỹ thuật phân tích
+cảm quan thực phẩm
+68 BF4522 2(1-0-2-4) 2
+(Sensory analysis of
+Food)
+Phân tích thành phần
+lý hóa thực phẩm
+69 BF4523 2(1-0-2-4) 2
+(Physico-chemical
+analysis in food)
+Hệ thống quản lý và
+đảm bảo chất lượng
+thực phẩm (Food
+70 BF4524 3(2-2-0-6) 3
+Quality Assurance
+and Management
+System)
+Thống kê ứng dụng
+trong Công nghệ
+71 BF4525 Thực phẩm 2(2-1-0-4) 2
+(Statistical analysis
+in Food Technology)
+Marketing thực phẩm
+72 BF4526 2(2-0-0-4) 2
+(Food Marketing)
+Phụ gia Thực phẩm
+73 BF4521 2(2-0-0-4) 2
+(Food Additives)
+11
+
+Đồ án Chuyên ngành
+Quản lý chất lượng
+74 BF4527 1(0-2-0-2) 1
+(Project in Quality
+Management)
+Văn hóa Thực phẩm
+75 BF4528 2(2-0-0-4) 2
+(Food Culture)
+Xu hướng chuyển đồi
+số trong ngành kỹ
+thuật thực phẩm
+76 BF4536 2(2-1-0-4) 2
+(Trend of digital
+transformation in
+food engineering)
+Mô đun 3: Quá trình và thiết bị Công nghệ
+thực phẩm 20
+Module 3: Food processing and equipment
+Máy và thiết bị chế
+biến thực phẩm
+77 BF4537 (Machines and 4(4-0-0-6) 3
+Equipments in Food
+Processing)
+Điều khiển tự động
+các quá trình công
+78 BF4532 nghệ thực phẩm 2(2-1-0-4) 2
+(Automatic control
+for food processing)
+Chi tiết máy (Food
+79 ME3216 2(2-1-0-6) 3
+machine elements)
+Sức bền vật liệu
+(Strength of material
+80 ME2101 2(2-0-1-4) 2
+in food machine
+calculations)
+Thí nghiệm chuyên
+ngành QTTB
+(Experiments in
+81 BF4533 2(0-0-4-4) 2
+Process and
+Equipments in Food
+Technology)
+Máy tự động trong
+sản xuất TP
+82 BF4534 2(2-0-0-4) 2
+(Automatic machines
+in food production)
+Đồ án chuyên ngành
+83 BF4535 QTTB (Project 2(0-4-0-4) 2
+specialized in
+12
+
+Process and
+Equipment)
+Văn hóa Thực phẩm
+84 BF4528 2(2-0-0-4) 2
+(Food Culture)
+Xu hướng chuyển đồi
+số trong ngành kỹ
+thuật thực phẩm
+85 BF4536 2(2-1-0-4) 2
+(Trend of digital
+transformation in
+food engineering)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử
+08
+nhân
+Đồ án nghiên cứu tốt
+86 BF4992 nghiệp cử nhân 8(0-0-16-32) 8
+(Bachelor thesis)
+SV không học tích hợp sử dụng 2 mã HP sau
+(for non-integrated programme)
+Thực tập kỹ thuật
+87 BF4980 2(0-0-6-4) 2
+(Technical Practice)
+Đồ án tốt nghiệp cử
+88 BF4991 nhân (Bachelor 6(0-0-12-12) 6
+thesis)
+13
+===== BF-E12 2025_scls_bf_e12_cttt_kttp_khung_k70.pdf =====
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+TRƯỜNG HÓA VÀ KHOA HỌC SỰ SỐNG
+HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY
+SCHOOL OF CHEMISTRY AND LIFE SCIENCES
+CHƯƠNG TRÌNH
+GIÁO DỤC ĐẠI HỌC
+2025
+UNDERGRADUATE PROGRAM
+CHƯƠNG TRÌNH TIÊN TIẾN
+CỬ NHÂN KỸ THUẬT THỰC PHẨM
+ADVANCED PROGRAM
+BACHELOR IN FOOD ENGINEERING
+1
+
+CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2025
+CHƯƠNG TRÌNH TIÊN TIẾN
+CỬ NHÂN KỸ THUẬT THỰC PHẨM
+T/M Hội đồng xây dựng và phát Phê duyệt ban hành
+triển chương trình đào tạo
+Ngày tháng năm
+Ngày tháng năm
+HIỆU TRƯỞNG
+CHỦ TỊCH HỘI ĐỒNG
+PGS. TS. Hồ Phú Hà
+2
+
+MỤC LỤC (Content)
+I. Mục tiêu chương trình đào tạo (Program Goals) ............................................................. 4
+II. Chuẩn đầu ra của chương trình đào tạo (Programme’s Expected Learning Outcomes) .... 5
+III. Nội dung chương trình (Program Content)...................................................................... 6
+III.1. Cấu trúc chung của chương trình đào tạo (General Program Structure) ................. 6
+III.2. Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule) ............. 7
+3
+
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC
+Tên chương trình: Kỹ thuật Thực phẩm (chương trình tiên tiến)
+Name of program: Food Engineering (Advanced Program)
+Trình độ đào tạo: Cử nhân
+Education level Bachelor
+Ngành đào tạo: Kỹ thuật Thực phẩm
+Major Food Engineering
+Mã ngành: 7540102
+Program code: 7540102
+Thời gian đào tạo: 4 năm
+Duration: 4 years
+Bằng tốt nghiệp: Cử nhân Kỹ thuật Thực phẩm
+Degree Bachelor in Food Engineering
+Khối lượng kiến
+thức toàn khóa: 133 tín chỉ (chưa tính tín chỉ các học phần ngoại ngữ)
+Credits in total: 133 credites (English subject’s credit is not included)
+(Ban hành tại Quyết định số /QĐ-ĐHBK-ĐTĐH ngày tháng năm
+của Giám đốc Đại học Bách khoa Hà Nội)
+I. Mục tiêu chương trình đào tạo (Program Goals)
+Sinh viên tốt nghiệp chương trình tiên tiến Cử nhân Kỹ thuật Thực phẩm sẽ có được:
+On successful completion of the bachelor’s advanced program in Food Engineering, students
+will have:
+1. Kiến thức cơ sở chuyên môn vững chắc để thích ứng tốt với những công việc khác nhau
+như nghiên cứu, phát triển và sản xuất trong lĩnh vực rộng của ngành Kỹ thuật Thực phẩm.
+A solid specialization knowledge to adapt well to various jobs in research, development and
+production in the wide field of Food engineering.
+2. Kỹ năng chuyên nghiệp và phẩm chất cá nhân cần thiết để thành công trong nghề nghiệp.
+Professional skills and personal qualities needed to succeed in careers.
+3. Kỹ năng xã hội và các kỹ năng làm việc trong môi trường có yếu tố nước ngoài cần thiết để
+làm việc hiệu quả trong nhóm đa ngành và trong môi trường quốc tế.
+Social skills needed to work effectively in multidisciplinary specialization and in the
+international environment.
+4. Năng lực tham gia nghiên cứu trong các dự án trong nước và quốc tế lập, thiết kế, thực hiện
+và vận hành các thiết bị sử dụng trong lĩnh vực Công nghệ Thực phẩm.
+The capacity to participate in project planning, designing, implementating and operating
+equipment used in the field of Food Technology
+4
+
+II. Chuẩn đầu ra của chương trình đào tạo (Programme’s Expected Learning Outcomes)
+Sinh viên tốt nghiệp Cử nhân kỹ thuật chương trình tiên tiến ngành Kỹ thuật Thực phẩm có các
+kiến thức, kỹ năng và năng lực như sau:
+Graduates of Bachelor’s degree in advanced program of Food engineering must have the
+following knowledge, skills and competencies:
+PLO1: Áp dụng các nguyên lý cơ bản của toán học, khoa học tự nhiên và khoa học xã hội để
+giải quyết các vấn đề trong lĩnh vực Kỹ thuật Thực phẩm (Apply fundamental principles of
+mathematics, natural sciences and social sciences to solve problems in the field of Food
+Engineering).
+PLO2: Phân tích, đánh giá các vấn đề kỹ thuật trong các quá trình thiết bị, công nghệ sản xuất
+và quản lý chất lượng thực phẩm (Analyze and evaluate technical issues in processing
+equipment, production technologies and food quality management).
+PLO3: Đề xuất giải pháp kỹ thuật tiên tiến trong thiết kế, phát triển sản phẩm thực phẩm và
+dịch vụ liên quan trong bối cảnh doanh nghiệp trong nước và quốc tế (Propose updated
+technical solutions for the design and development of food products and related services in
+domestic and international business contexts).
+PLO4: Sử dụng thành thạo các phần mềm chuyên ngành, công cụ hiện đại và thao tác thí nghiệm
+đáp ứng yêu cầu công việc trong lĩnh vực Kỹ thuật Thực phẩm và dịch vụ liên quan trong bối
+cảnh hội nhập quốc tế (Proficiently use specialized software, modern tools and laboratory
+techniques to meet work requirements in the field of Food Engineering and related services in
+the context of international integration).
+PLO5: Phát triển tư duy phản biện, sáng tạo khởi nghiệp và học tập suốt đời (Develop critical
+thinking, creativity, entrepreneurship and lifelong learning skills).
+PLO6: Làm chủ giao tiếp đa phương tiện đa văn hóa trong các tổ chức trong nước và quốc tế
+bằng tiếng Anh và tiếng Việt; tổ chức và quản lý nhóm thực hiện nhiệm vụ, nâng cao hiệu suất
+công việc (Master multicultural multimedia communication in domestic and international
+organizations in both English and Vietnamese; organize and manage teams to accomplish tasks
+and enhance work efficiency).
+PLO7: Thể hiện sự trung thực, trách nhiệm với nghề nghiệp và xã hội, tuân thủ pháp luật và
+các quy chuẩn, tiêu chuẩn ngành nghề trong và ngoài nước (Demonstrate honesty, professional
+and social responsibility and comply with legal regulations and industry standards both
+domestically and internationally).
+PLO8: Triển khai các đề tài nghiên cứu, chuyển giao công nghệ, hợp tác quốc tế trong lĩnh vực
+Kỹ thuật Thực phẩm (Implement research projects, technology transfer and international
+cooperation in the field of Food Engineering).
+5
+
+III. Nội dung chương trình (Program Content)
+III.1. Cấu trúc chung của chương trình đào tạo (General Program Structure)
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+Giáo dục đại cương
+(General Education)
+Toán và khoa học cơ bản
+Thiết kế phù hợp theo nhóm ngành đào tạo
+(Mathematics and basic 33
+(Designed in a major oriented manner)
+sciences)
+Lý luận chính trị
+Pháp luật đại cương
+13 Theo quy định của Bộ GD&ĐT
+(Scocial science and
+(in accordance with regulations of Vietnam
+Humanities)
+Ministry of Education and Training)
+165
+GDTC/GD QP-AN
+(tiết)
+Giáo dục thể chất
+05
+Giáo dục chuyên nghiệp
+(Enginerring Education)
+Cơ sở và cốt lõi ngành
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+(Basic and Core of 47
+(consist of at least 1÷3 projects)
+Engineering)
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các
+Kiến thức bổ trợ kỹ năng khác (6TC);
+(Soft skills) 9 - Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+- Social/Start-up/other skill (6 credits)
+- Technical Writing and Presentation (3 credits)
+Khối kiến thức Tự chọn theo môđun tạo điều kiện
+cho sinh viên học tiếp cận theo một lĩnh vực ứng
+Tự chọn theo môđun
+24 dụng.
+(Elective Module)
+Elective module provides oriented knowledge
+toward minnor.
+Thực tập kỹ thuật Thực hiện từ trình độ năm thứ ba
+2
+(Engineering Practicum) (scheduled for third year)
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và
+Đồ án tốt nghiệp cử nhân phù hợp với nội dung thực tập tốt nghiệp.
+6
+(Bachelor Thesis) (Topic must be relevant to major and knowledge
+gained during engineering practicum)
+133 tín chỉ (chưa tính các học phần ngoại ngữ)
+Tổng cộng (Total)
+(133 credits, English subject’s credit is not included)
+6
+
+III.2. Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+KHỐI KỲ HỌC
+MÃ SỐ
+TT TÊN HỌC PHẦN LƯỢNG (Semester)
+Ord. (Course (Course Name) (Tín chỉ)
+ID) 1 2 3 4 5 6 7 8
+(Credit)
+Lý luận chính trị + Pháp luật đại cương
+13
+(Law and politics)
+Triết học Mác – Lênin
+1 SSH1111 (Philosophy of Marxism and 3(2-1-0-6) 3
+Leninism)
+Kinh tế chính trị Mác – Lênin
+2 SSH1121 (Political Economics of Marxism 2(2-0-0-4) 2
+and Leninism)
+Chủ nghĩa xã hội khoa học
+3 SSH1131 2(2-0-0-4) 2
+(Scientific Socialism)
+Lịch sử Đảng cộng sản Việt
+4 SSH1141 Nam (History of Vietnamese 2(2-0-0-4) 2
+Communist Party)
+Tư tưởng Hồ Chí Minh
+5 SSH1151 2(2-0-0-4) 2
+(Ho Chi Minh Ideology)
+Pháp luật đại cương (Introduction
+6 EM1170 2(2-0-0-4) 2
+to the Legal Environment)
+Giáo dục thể chất (Physical Education) 5
+Lý luận thể dục thể thao (Theory
+7 PE1014 1(0-0-2-0)
+in sport)
+8 PE1024 Bơi lội (Swimming) 1(0-0-2-0)
+Tự chọn thể dục 1
+9 1(0-0-2-0)
+Tự chọn (Elective course 1)
+trong danh
+Tự chọn thể dục 2
+10 mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+courses) Tự chọn thể dục 3
+11 1(0-0-2-0)
+(Elective course 3)
+Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quốc phòng và an ninh
+của Đảng Cộng sản Việt Nam
+12 MIL1210 (Vietnam Communist Party’s 0(3-0-0-6) 0
+direction on defense and
+security)
+Công tác quốc phòng và an ninh
+13 MIL1220 (Introduction to the National 0(2-0-0-4) 0
+Defense)
+Quân sự chung (General Military
+14 MIL1230 0(1-0-1-4) 0
+Education)
+Kỹ thuật chiến đấu bộ binh và
+15 MIL1240 chiến thuật (Infantry combat 0(0-0-4-8) 0
+techniques and tactics)
+7
+
+KHỐI KỲ HỌC
+MÃ SỐ
+TT TÊN HỌC PHẦN LƯỢNG (Semester)
+Ord. (Course (Course Name) (Tín chỉ)
+ID)
+1 2 3 4 5 6 7 8
+(Credit)
+Khối kiến thức Toán và Khoa học cơ bản
+33
+(Mathematics and basic sciences)
+Giải tích I
+16 MI1016 4(3-2-0-6) 4
+Calculus I
+Giải tích II
+17 MI1026 4(3-2-0-6) 4
+Calculus II
+Đại số
+18 MI1036 4(3-2-0-6) 4
+Algebra
+Vật lý đại cương I
+19 PH1016 4(2-2-1-8) 4
+Physics I
+Vật lý đại cương II
+20 PH1026 4(2-2-1-8) 4
+Physics II
+Tin học đại cương
+21 IT1016 3(2-1-2-6) 3
+General Informatics
+Hóa học I 2(2-1-0-4)
+22 CH1018E 2
+Chemistry
+Hoá hữu cơ 2(2-1-0-4)
+23 CH3224E 2
+Organic Chemistry
+Hóa lý 2(2-1-0-4)
+24 CH3081E 2
+Physical Chemistry
+Thí nghiệm hóa lý 1(0-0-2-2)
+25 CH3082E 1
+Physical Chemistry Lab
+Hoá phân tích 2(2-1-0-4)
+26 CH3316E 2
+Analytical Chemistry
+Thí nghiệm hóa phân tích 1(0-0-2-2)
+27 CH3318E Experiments in Analytical 1
+Chemistry
+Cơ sở và cốt lõi ngành (Basic and Core of Engineering) 47
+28 EE2018 Kỹ thuật điện 3(3-0-1-6) 3
+Đồ họa kỹ thuật cơ bản
+29 ME2016 2(2-0-0-4) 2
+Graphic 1
+Nhập môn Công nghệ thực phẩm
+30 BF2511E 1(1-0-1-2) 2
+Introduction to Food Technology
+Kỹ thuật các Quá trình trong
+31 BF2571E CNTP I 2(2-0-1-4) 2
+Processes in Food engineering I
+Kỹ thuật các Quá trình trong
+32 BF2572E CNTP II 3(2-1-1-6) 3
+Processes in Food engineering II
+Kỹ thuật các Quá trình trong
+CNTP III
+33 BF2573E 3(2-1-1-6) 3
+Processes in Food engineering
+III
+Kỹ thuật đo lường và lý thuyết
+34 BF3534E 3(3-0-1-6) 3
+điều khiển tự động trong CNTP
+8
+
+KHỐI KỲ HỌC
+MÃ SỐ
+TT TÊN HỌC PHẦN LƯỢNG (Semester)
+Ord. (Course (Course Name) (Tín chỉ)
+ID)
+1 2 3 4 5 6 7 8
+(Credit)
+Measurement Techniques and
+Automated Control Theory in
+Food Technology
+Quản lý chất lượng trong công
+nghiệp thực phẩm
+35 BF3525E 3(3-0-0-6) 3
+Quality management in Food
+Industry (+Food legislation)
+Hoá sinh
+36 BF3507E 4(4-0-0-8) 4
+Biochemistry
+Thí nghiệm hóa sinh
+37 BF3508E 2(0-0-4-4) 2
+Biochemistry Lab
+Vi sinh vật đại cương
+38 BF3509E 3(3-0-0-6) 3
+General Microbiology
+Thí nghiệm vi sinh vật thực phẩm
+39 BF3501E 2(0-0-4-4) 2
+Microbiology Lab
+Vật lý Thực phẩm
+40 BF3522E 2(2-0-0-4) 2
+Food Physic
+Nguyên liệu thực phẩm (Food
+41 BF3516E 2(2-0-0-4) 3
+Materials)
+Công nghệ thực phẩm đại cương
+42 BF3513E 3(3-0-0-6) 2
+(General Food Technology)
+Phương pháp đánh giá chất lượng
+43 BF3524E thực phẩm 4(3-0-2-8) 4
+Food Quality Analysis
+Dinh dưỡng
+44 BF3514E 2(2-0-0-4) 2
+Nutrition
+An toàn thực phẩm
+45 BF3515E 2(2-0-0-4) 2
+Food safety
+Kiến thức bổ trợ (Soft skills) 9
+Quản trị học đại cương
+46 EM1010 2(2-1-0-4)
+(Introduction to Management)
+Văn hóa kinh doanh và tinh thần
+47 EM1180 khởi nghiệp (Business Culture and 2(2-1-0-4)
+Entrepreneurship)
+Tâm lý học ứng dụng (Applied
+48 ED3280 2(1-2-0-4)
+Psychology)
+49 ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+Tư duy công nghệ và thiết kế kỹ
+50 ET3262 thuật (Technology and Technical 2(1-2-0-4)
+Design Thinking)
+Thiết kế mỹ thuật công nghiệp
+50 TEX3123 2(1-2-0-4)
+(Industrial Design)
+Technical Writing and
+51 BF2020 3(2-2-0-6)
+Presentation
+Kiến thức chuyên ngành
+24
+Specialize
+9
+
+KHỐI KỲ HỌC
+MÃ SỐ
+TT TÊN HỌC PHẦN LƯỢNG (Semester)
+Ord. (Course (Course Name) (Tín chỉ)
+ID)
+1 2 3 4 5 6 7 8
+(Credit)
+Enzym trong công nghệ thực
+52 BF4511E phẩm 2(2-0-0-4) 2
+Enzyme in Food Technology
+Bao bì thực phẩm
+53 BF4512E 2(2-0-0-4) 2
+Food Packaging
+Vi sinh vật thực phẩm và bảo
+quản sau thu hoạch
+54 BF4559E 3(3-0-0-6) 3
+Food Microbiology and
+Preservation
+Quản lý chất thải trong công
+nghiệp thực phẩm
+55 BF4506E 2(2-0-0-4) 2
+Waste management in Food
+Industry
+Kỹ thuật phân tích cảm quan thực
+56 BF4522E phẩm 2(1-0-2-4) 2
+Sensory Analysis of Food
+Phân tích nhanh thực phẩm
+57 BF4561E 3(2-0-2-4) 3
+Food rapid Analysis
+Hệ thống quản lý Chất lượng
+58 BF4562E Thực phẩm 2(2-0-0-4) 2
+Quality Management System
+Marketing thực phẩm
+59 BF4526E 2(2-0-0-4) 2
+Food marketing
+Đồ án CNTP
+60 BF4598E 2(0-2-2-4) 2
+Project in Food Technology
+Văn hóa Thực phẩm (Food
+61 BF4528E 2(2-0-0-4) 2
+Culture)
+Xu hướng chuyển đồi số trong
+ngành kỹ thuật thực phẩm (Trend
+62 BF4536E 2(2-1-0-4) 2
+of digital transformation in food
+engineering)
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân
+8
+(Technical Practice and Bachelor thesis)
+Thực tập kỹ thuật (Technical
+63 BF4980E 2(0-0-4-6) 2
+Practice)
+Đồ án tốt nghiệp cử nhân
+64 BF4991E 6(0-0-12-12) 6
+(Bachelor Thesis)
+10
+===== BF-E19 2025_scls_bf_e19_cttt_ktsh_khung_k70.pdf =====
+PHỤ LỤC 1. KHUNG CHƯƠNG TRÌNH ĐÀO TẠO CỬ NHÂN
+ELITECH KỸ THUẬT SINH HỌC
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (credit) (note)
+Giáo dục đại cương 45
+(General Education)
+Toán và khoa học cơ bản 32 Thiết kế phù hợp theo nhóm ngành đào tạo
+(Mathematics and basic sciences) (Designed in a major oriented manner)
+Lý luận chính trị Pháp luật đại 13 Theo quy định của Bộ GD&ĐT
+cương (in accordance with regulations of Vietnam
+(Scocial science and Humanities) Ministry of Education and Training)
+GDTC/GD QP-AN -
+Giáo dục chuyên nghiệp 87
+(Enginerring Education)
+Cơ sở và cốt lõi ngành 52 Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển
+(Basic and Core of Engineering) khai (consist of at least 1÷3 projects)
+Kiến thức bổ trợ 9 Gồm hai phần kiến thức bắt buộc:- Kiến thức
+(Soft skills) bổ trợ về xã hội, khởi nghiệp và các kỹnăng
+khác (6TC);
+- Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:- Social/Start-
+up/other skill (6 credits)- Technical Writing and
+Presentation (3 credits)
+Kiến thức chuyên ngành 18
+Specialize subjects
+Thực tập kỹ thuật 2 Thực hiện từ trình độ năm thứ ba
+(Engineering Practicum) (scheduled for third year)
+Đồ án tốt nghiệp cử nhân 6 or 8 Sinh viên tốt nghiệp cử nhân sẽ làm đồ án tốt
+(Bachelor Thesis) nghiệp cử nhân 6 TC, sinh viên học tích hợp
+sẽ làm đồ án nghiên cứu cử nhân 8 TC.
+(Students with a bachelor's degree will do a 6-
+credit bachelor's thesis, and integrated students
+will do an 8-credit bachelor's research-based
+thesis.)
+Tổng cộng 132
+(Total)
+1
+
+CHƯƠNG TRÌNH CỬ NHÂN ELITECH KỸ THUẬT SINH HỌC
+KHỐI KỲ HỌC
+MÃ SỐ LƯỢNG (Semester)
+TT TÊN HỌC PHẦN
+(Course
+Ord (Course Name) 1
+ID) (Tín chỉ) 1 2 3 4 5 6 7 8 9 11
+0
+(Credit)
+Lý luận chính trị + Pháp luật đại cương Scocial
+13
+science and Humanities
+Triết học Mác -Lênin
+1 SSH1111 (Philosophy of Marxism 3(2-1-0-6) 3
+and Leninism)
+Kinh tế chính trị Mác-
+Lênin (Political
+2 SSH1121 2(2-0-0-4) 2
+Economics of Marxism
+and Leninism)
+Chủ nghĩa xã hội khoa
+3 SSH1131 học (Scientific 2(2-0-0-4) 2
+Socialism)
+Lịch sử Đảng Cộng sản
+Việt Nam (History of
+4 SSH1141 2(2-0-0-4) 2
+Vietnamese Communist
+Party)
+Tư tưởng Hồ Chí Minh
+5 SSH1151 2(2-0-0-4) 2
+(Ho Chi Minh Ideology)
+Pháp luật đại cương
+6 EM1170 (Introduction to the 2(2-0-0-4) 2
+Legal Environment)
+Giáo dục thể chất
+05
+Physical Education
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+Theory in sport
+Tự chọn thể dục 1
+8 1(0-0-2-0)
+Elective course 1
+Tự chọn
+Tự chọn thể dục 2
+9 trong danh 1(0-0-2-0)
+Elective course 2
+mục
+Tự chọn thể dục 3
+10 Elective 1(0-0-2-0)
+Elective course 3
+course
+Tự chọn thể dục 4
+11 1(0-0-2-0)
+Elective course 4
+Giáo dục Quốc phòng - An ninh (165 tiết)
+Military Education
+Đường lối quốc phòng
+và an ninh của Đảng
+Cộng sản Việt Nam
+12 MIL1210 0(3-0-0-6) 0
+(Vietnam Communist
+Party’s direction on
+defense and security)
+Công tác quốc phòng và
+13 MIL1220 an ninh (Introduction to 0(2-0-0-4) 0
+the National Defense)
+Quân sự chung (General
+MIL1230 0(1-0-1-4) 0
+Military Education)
+Kỹ thuật chiến đấu bộ
+binh và chiến thuật
+14 MIL1240 0(0-0-4-8) 0
+(Infantry combat
+techniques and tactics)
+Tiếng Anh English
+Theo quy định -According to rules
+Khối kiến thức Toán và Khoa học cơ bản
+32
+Mathematics and basic sciences
+2
+
+KHỐI KỲ HỌC
+MÃ SỐ LƯỢNG (Semester)
+TT TÊN HỌC PHẦN
+(Course
+Ord (Course Name) 1
+ID) (Tín chỉ) 1 2 3 4 5 6 7 8 9 11
+0
+(Credit)
+MI1016 Giải tích I 4(3-2-0-8)
+33 4
+Calculus I
+MI1026 Giải tích II 4(3-2-0-8)
+34 4
+Calculus II
+MI1036 Đại số 4(3-2-0-8) 4
+35
+Algebra
+PH1016 Vật lý đại cương I 4(2-2-1-8)
+36 4
+Physics I
+PH1026 Vật lý đại cương II 4(3-2-1-8)
+37
+Physics II 4
+IT1016 Tin học đại cương 3(2-1-2-6) 3
+38
+General Informatics
+CH1018E Hóa học I 2(2-1-0-4)
+39
+Chemistry 2
+CH3224E Hoá hữu cơ 2(2-1-0-4)
+40 2
+Organic Chemistry
+CH3081E Hóa lý 2(2-1-0-4)
+41 2
+Physical Chemistry
+CH3082E Thí nghiệm hóa lý 1(0-0-2-2)
+42 1
+Physical Chemistry Lab
+ME2016E Vẽ kỹ thuật I 2(2-1-0-4)
+43 2
+Technical Drawing I
+Cơ sở và cốt lõi ngành
+52
+Basic and Core of Engineering
+CH3316E Hoá phân tích 2(2-1-0-4)
+44 2
+Analytical Chemistry
+CH3318E Thí nghiệm hóa phân 1(0-0-2-2)
+tích
+45 1
+Experiments in
+Analytical Chemistry
+BF2701E Nhập môn Kỹ thuật Sinh 3(3-0-0-6)
+học
+46 3
+Introduction to
+Biotechnology
+BF2702E Hoá sinh 4(4-0-0-8)
+47 4
+Biochemistry
+BF2703E Thí nghiệm hóa sinh 2(0-0-4-4)
+48 2
+Biochemistry Lab
+BF3701E Vi sinh vật I 3(3-0-0-6)
+49 3
+Microbiology I
+BF3702E Thí nghiệm vi sinh vật 2(0-0-4-4)
+50 Experiments in 2
+Microbiology
+BF3703E Sinh học tế bào 2(2-0-1-4)
+51 2
+Cell Biology
+BF3704E Miễn dịch học 2(2-0-0-4)
+52 2
+Immunology
+BF3705E Di truyền học và Sinh 3(2-2-0-6)
+học phân tử
+53 3
+Genetics and Molecular
+Biology
+BF3706E Kỹ thuật gen 2(2-0-1-4)
+54 2
+Genetic Engineering
+BF3707E Tin sinh học 2(1-2-0-4)
+55 2
+Bioinformatics
+3
+
+KHỐI KỲ HỌC
+MÃ SỐ LƯỢNG (Semester)
+TT TÊN HỌC PHẦN
+(Course
+Ord (Course Name) 1
+ID) (Tín chỉ) 1 2 3 4 5 6 7 8 9 11
+0
+(Credit)
+BF3708E Phương pháp phân tích 2(2-0-1-4)
+trong CNSH
+56 2
+Analytical Methods in
+Biotechnology
+BF3709E Quá trình và thiết bị 3(2-2-0-6)
+57 3
+Process and Equipment
+BF3710E Quá trình và thiết bị 2 (2-1-0-4)
+CNSH
+58 2
+Process and Equipment
+in Biotechnology
+BF3711E Vật liệu sinh học 2 (2-1-0-4)
+59 2
+Biomaterial
+BF3712E Dược học 2 (2-0-0-4)
+60 2
+Pharmacology
+BF3713E An toàn sinh học và Đạo 2 (2-0-0-4)
+đức sinh học
+61 2
+Biosafety and Ethics in
+bioengineering
+BF4705E Kỹ thuật lên men 3 (2-2-0-6)
+62 Fermentation
+3
+Engineering
+BF4711E Vi sinh vật II - Y Dược 2 (2-0-0-4)
+63 Microbiology II - 2
+Medicine and Pharmacy
+BF4712E Các hoạt chất có hoạt
+tính sinh học
+64 2
+Natural Bioactive
+products 2 (2-1-0-4)
+CH3853E Nghiên cứu và phát triển 2 (2-1-0-4)
+thuốc
+65 2
+Drug Design and
+Development
+BF4726E Quản lý chất lượng trong 2(2-0-0-4)
+CNSH
+66 Quality Product 2
+Management in
+Biotechnology
+Kiến thức bổ trợ
+09
+Soft skills
+Technical Writing and
+67 BF2020 3(2-2-0-6)
+Presentation
+Quản trị học đại cương
+68 EM1010 Introduction to 2(2-1-0-4)
+Management
+Văn hóa kinh doanh và
+tinh thần khởi nghiệp
+69 EM1180 2(2-1-0-4)
+Business Culture and
+Entrepreneurship
+Tâm lý học ứng dụng
+70 ED3280 2(1-2-0-4)
+Applied Psychology
+Kỹ năng mềm
+71 ED3220 2(1-2-0-4)
+Soft Skills
+Tư duy công nghệ và
+72 ET3262 2(1-2-0-4)
+thiết kế kỹ thuật
+4
+
+KHỐI KỲ HỌC
+MÃ SỐ LƯỢNG (Semester)
+TT TÊN HỌC PHẦN
+(Course
+Ord (Course Name) 1
+ID) (Tín chỉ) 1 2 3 4 5 6 7 8 9 11
+0
+(Credit)
+Technology and
+Technical Design
+Thinking
+Thiết kế mỹ thuật công
+73 TEX3123 nghiệp 2(1-2-0-4)
+Industrial Design
+Kiến thức chuyên ngành
+18
+Specialize Subjects
+Kỹ thuật chẩn đoán phân 3(2-1-0.5-6) 3
+74 BF4605E tử
+Molecular Diagnostics
+Công nghệ tế bào động 3(2-2-0-6) 3
+75 BF4713E vật
+Animal Cell Technology
+Vaccin 3(2-2-0-6)
+76 BF4728E 3
+Vaccine
+Dược phẩm sinh học 3(2-2-0-6)
+77 BF4729E 3
+Biopharmaceuticals
+Đồ án chuyên ngành 2(0-4-0-4) 2
+KTSH
+78 BF4727E
+Project work in
+Bioenginering
+Thí nghiệm chuyên 2 (0-0-4-4) 2
+ngành KỸ THUẬT
+79 BF4717E
+SINH HỌC
+Special experiments
+BF4742E Chuyên đề (Project) 2 (0-2-0-4) 2
+Đồ án tốt nghiệp Cử nhân nghiên cứu
+08
+Bachelor thesis
+Đồ án nghiên cứu cử
+nhân
+80 BF4792E 8(0-0-16-16) 8
+Bachelor of Science
+Research Theisis
+SV không học tích hợp sử dụng 2 mã HP sau 08
+Thực tập kỹ thuật
+81 BF4781E 2(0-0-4-4) 2
+Engineering Practicum
+Đồ án tốt nghiệp cử nhân
+82 BF4791E 6(0-0-12-12) 6
+Bachelor Thesis
+5
+===== EV1 2025_scls_ev1_ktmt_khung_k70.pdf =====
+1. Nội dung chương trình (Program Content)
+1.1. Cấu trúc chung của chương trình đào tạo (General Program Structure)
+I BẬC CỬ NHÂN
+Khối kiến thức Tín chỉ Ghi chú
+(Professional component) (Credit) (Note)
+A Giáo dục đại cương
+45
+(General Education)
+A1 Lý luận chính trị +
+Pháp luật đại cương 13
+(Law and politics)
+A2 Giáo dục thể chất
+- Theo quy định của Bộ GD&ĐT
+(Physical Education)
+(in accordance with regulations of Vietnam Ministry of
+A3 Giáo dục quốc phòng - an Education and Training)
+ninh
+-
+(Military Education)
+Military Education is for
+Vietnamese student only.
+A4 Toán và khoa học cơ bản Thiết kế phù hợp theo nhóm ngành đào tạo
+32
+(Mathematics and basic sciences) (Major oriented)
+B Giáo dục chuyên nghiệp
+87
+(Professional Education)
+B1 Trong đó từ 4 TC đồ án, mỗi kỳ thực hiện không quá 1
+Cơ sở và cốt lõi ngành
+50 đồ án (consist of at least 4 credits of projects, each
+(Basic and Core of Engineering)
+semester has not more than 1 Project).
+Gồm hai phần kiến thức bắt buộc:
+- Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ
+năng khác (6TC);
+Kiến thức bổ trợ
+B2 9 - Technical Writing and Presentation (3TC).
+(Soft skills)
+Include of 02 compulsory modules:
+- Social/Start-up/other skill (6 credits);
+- Technical Writing and Presentation (3 credits).
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho
+Tự chọn theo môđun sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+B3 20
+(Elective Module) Elective module provides specialized knowledge oriented
+towards different concentrations.
+Thực tập kỹ thuật và Đồ án tốt Thực tập kỹ thuật và đồ án tốt nghiệp:
+nghiệp cử nhân (Technical - Áp dụng đối với SV tốt nghiệp cử nhân, không đăng
+Internship and Bachelor
+ký chương trình tích hợp;
+Graduation Thesis)
+- Bao gồm Thực tập kỹ thuật (2TC) và Đồ án tốt
+B4.1
+nghiệp (6TC).
+Technical Internship and Bachelor Graduation Thesis:
+- Apply for students completing Bachelor Program but
+not pursue integrated Master program);
+1
+
+Hoặc/or - Include of Technical Internship (2TC) and
+Graduation Thesis (6TC).
+Đồ án nghiên cứu 8
+(Bachelor research-based thesis) Đồ án nghiên cứu là một báo cáo khoa học liên quan
+đến một hướng (hoặc đề tài) nghiên cứu do người học
+đề xuất dưới sự hướng dẫn của giảng viên.
+- Áp dụng đối với SV đăng ký chương trình tích hợp;
+B4.2
+Bachelor research-based thesis is in form of a scientific
+report, its research topic is proposed by student. Student
+must carry out thesis under lecturer’s supervision.
+Apply for students completing Bachelor Program and
+pursue the integrated program
+Tổng cộng chương trình
+132 tín chỉ (132 credits)
+cử nhân (Total)
+2
+
+1.1. Danh mục học phần và kế hoạch học tập chuẩn (Course list & Schedule)
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1 1
+1 2 3 4 5 6 7 8 9
+0 1
+(Credit)
+I. BẬC CỬ NHÂN
+A. Giáo dục đại cương
+45
+(General Education)
+A1. Lý luận chính trị + Pháp luật đại cương
+13
+(Laws and politics)
+SSH1111 Triết học Mác – Lênin (Philosophy 3(3-0-0-6)
+1 3
+of Marxism and Leninism)
+SSH1121 Kinh tế chính trị Mác – Lênin 2(2-0-0-4)
+2 (Political Economics of Marxism 2
+and Leninism)
+SSH1131 Chủ nghĩa xã hội khoa học 2(2-0-0-4)
+3 2
+(Scientific Socialism)
+SSH1141 Lịch sử Đảng Cộng sản Việt Nam 2(2-0-0-4)
+4 (History of Vietnamese Communist 2
+Party)
+SSH1151 Tư tưởng Hồ Chí Minh (Ho Chi 2(2-0-0-4)
+5 2
+Minh Ideology)
+EM1170 Pháp luật đại cương (Introduction 2(2-0-0-4)
+6
+to the Legal Environment) 2
+A2. Giáo dục thể chất (Physical Education)
+Lý luận thể dục thể thao
+7 PE1014 1(0-0-2-0)
+(Theory in Sport)
+Bơi lội
+8 PE1024 1(0-0-2-0)
+(Swimming)
+Tự chọn thể dục 1
+9 Tự chọn 1(0-0-2-0)
+(Elective course 1)
+trong
+Tự chọn thể dục 2
+10 danh mục 1(0-0-2-0)
+(Elective course 2)
+(Elective
+Tự chọn thể dục 3
+11 courses) 1(0-0-2-0)
+(Elective course 3)
+A3. Giáo dục Quốc phòng - An ninh (165 tiết)
+(Military Education)
+Đường lối quốc phòng và an ninh
+của Đảng Cộng sản Việt Nam
+12 MIL1210 0(3-0-0-6) 0
+(Vietnam Communist Party’s
+direction on defense and security)
+Công tác quốc phòng và an ninh
+13 MIL1220 (Introduction to the National 0(2-0-0-4) 0
+Defense)
+Quân sự chung (General Military
+14 MIL1230 0(1-0-1-4) 0
+Education)
+Kỹ thuật chiến đấu bộ binh và chiến
+15 MIL1240 thuật (Infantry combat techniques 0(0-0-4-8) 0
+and tactics)
+A4. Toán và Khoa học cơ bản
+32
+(Mathematics and basic sciences)
+16 MI1112 Giải tích I (Calculus I) 3(2-2-0-6) 3
+17 MI1122 Giải tích II (Calculus II) 3(2-2-0-6) 3
+3
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1 1
+1 2 3 4 5 6 7 8 9
+0 1
+(Credit)
+18 MI1132 Giải tích III (Calculus III) 3(2-2-0-6) 3
+19 MI1142 Đại số (Algebra) 3(2-2-0-6) 3
+Xác suất thống kê (Probability and
+20 MI2021 2(2-0-0-4) 2
+statistics)
+21 PH1111 Vật lý đại cương I (Physics I) 2(2-0-1-4) 2
+22 PH1121 Vật lý đại cương II (Physics II) 2(2-0-1-4) 2
+23 PH1131 Vật lý đại cương III (Physics III) 2(2-0-1-4) 2
+Tin học đại cương 4
+24 IT1140 4(3-1-1-8)
+(Introduction to Computer Science)
+25 CH1018 Hóa học I (Chemistry I) 2(2-1-0-4) 2
+26 CH3071 Hoá lý (Physical Chemistry) 2(2-1-0-4) 2
+Thí nghiệm hóa lý (Physical
+27 CH3072 1(0-0-2-2) 1
+Chemistry Lab)
+Nhập môn Kỹ thuật môi trường
+28 EV2211 (Introduction of Environmental 3(2-2-0-6)
+3
+Engineering)
+B. Giáo dục chuyên nghiệp
+87
+(Professional Education)
+B1. Cơ sở và cốt lõi ngành (Basic and Core of
+50
+Engineering)
+Hóa hữu cơ (Organic Chemistry)
+29 CH3225 3(3-0-1-6)
+3
+Hóa phân tích (Fundamental of
+30 CH3316 2(2-1-0-4) 2
+Analytical Chemistry)
+Thí nghiệm hóa phân tích định
+31 EV2201 lượng (Quantitative Chemical 1(0-0-2-2) 1
+Analysis Lab)
+Đồ họa kỹ thuật cơ bản
+32 ME2015 (Fundamental Engineering 3(3-1-0-6)
+3
+Graphics)
+Thủy lực trong CNMT (Hydraulics
+33 EV2101 3(2-1-1-6)
+in Environmental Engineering) 3
+Truyền nhiệt trong CNMT (Heat
+34 EV2102 Transfer in Environmental 2(2-1-0-4) 2
+Engineering)
+Chuyển khối trong CNMT (Mass
+35 EV3103 Transfer in Environmental 3(2-1-1-6)
+3
+Engineering)
+Kỹ thuật phản ứng (Reaction
+36 EV3104 2(2-1-0-4) 2
+Engineering)
+Hóa sinh môi trường
+37 EV3105 3(3-0-1-6) 3
+(Environmental Biochemistry)
+Hóa học môi trường 3
+38 EV3106 3(3-0-1-6)
+(Environmental Chemistry)
+Vi sinh môi trường (Environmental 3
+39 EV3107 3(3-0-1-6)
+Microbiology)
+4
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1 1
+1 2 3 4 5 6 7 8 9
+0 1
+(Credit)
+2
+40 EV3108 Đồ án I (Project I) 2(0-0-4-4)
+Kỹ thuật kiểm soát ô nhiễm không
+3
+41 EV3109 khí (Air pollution control 3(3-0-1-6)
+engineering)
+Kỹ thuật xử lý nước thải
+3
+42 EV3118 (Wastewater Treament 3(3-1-0-6)
+Engineering)
+Sinh thái học môi trường
+43 EV2225 2(2-1-0-4)
+(Environmental Ecology) 2
+Phân tích chất lượng môi trường
+44 EV3224 3(2-0-2-6) 3
+(Environmental Analysis)
+Quản lý chất thải rắn (Solid Waste 3
+45 EV3226 3(3-0-1-6)
+Management)
+Quản lý chất thải nguy hại 3
+46 EV3228 3(2-1-1-6)
+(Hazardous waste Management)
+Mô hình hóa môi trường
+47 EV3229 3(2-1-1-6)
+(Environmental Modeling) 3
+B2. Kiến thức bổ trợ (Soft skills) 9
+EM1010 Quản trị học đại cương 2(2-1-0-4)
+48
+(Introduction to Management)
+EM1180 Văn hóa kinh doanh và tinh thần 2(2-1-0-4)
+49 khởi nghiệp (Business Culture and
+Entrepreneurship)
+ED3280 Tâm lý học ứng dụng (Applied 2(1-2-0-4)
+50
+Psychology)
+ED3220 Kỹ năng mềm (Soft Skills) 2(1-2-0-4)
+51
+ET3262 Tư duy công nghệ và thiết kế kỹ 2(1-2-0-4)
+52 thuật (Technology and Technical
+Design Thinking)
+TEX3123 Thiết kế mỹ thuật công nghiệp 2(1-2-0-4)
+53
+(Industrial Design)
+ME3124 Thiết kế quảng bá sản phẩm 2(1-2-0-4)
+54
+(Product Promotion Design)
+CH2021 Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4)
+55
+(Innovation and Entrepreneurship)
+EV2020 Technical Writing and Presentation 3(2-2-0-6)
+56 3
+B3. Tự chọn theo định hướng ứng dụng (chọn theo
+20
+mô đun) (Elective Module)
+B3-1. Mô đun: Mô đun: Công nghệ Môi trường
+20
+(Module: Environmental Technology)
+Kỹ thuật xử lý nước cấp (Water
+57 EV4129 3(3-0-0-6) 3
+treatment engineering)
+Độc học môi trường
+58 EV3121 2(2-0-1-4) 2
+(Environmental Toxicology)
+Phục hồi ô nhiễm đất (Soil
+59 EV4123 2(2-1-0-4) 2
+Remediation)
+5
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1 1
+1 2 3 4 5 6 7 8 9
+0 1
+(Credit)
+Xử lý nước thải bằng các quá trình
+60 EV4115 tự nhiên (Wastewater treatment by 2(2-1-0-4) 2
+natural processes)
+61 EV4128 Đồ án II-CNMT (Project II-CNMT) 2(0-4-0-4) 2
+Xử lý chất thải bằng kỹ thuật nhiệt
+62 EV4125 2(2-1-0-4) 2
+(Thermal waste treatment)
+Tự động hóa và điều khiển trong kỹ
+thuật môi trường (Automation and
+63 EE4256 2(2-1-0-4) 2
+Control in Environmental
+Engineering)
+Quản lý và vận hành hệ thống xử lý
+chất thải (Operation and
+64 EV4133 3(2-1-1-6) 3
+Management of Waste Treatment
+System)
+Thực hành Thiết kế trong kỹ thuật
+65 EV4134 môi trường (Design Practice in 2(2-1-0-4) 3
+environmental engieering)
+B3-2. Mô đun: Kỹ thuật kiểm soát ô nhiễm
+20
+(Module: Pollution control engineering
+Độc học môi trường
+66 EV3121 2(2-0-1-4) 2
+(Environmental Toxicology)
+Ô nhiễm không khí trong nhà
+67 EV4135 3(3-0-0-6) 3
+(Indoor Air Pollution)
+Tự động hóa và điều khiển trong kỹ
+thuật môi trường (Automation and
+68 EE4256 2(2-1-0-4) 2
+Control in Environmental
+Engineering)
+69 EV4128 Đồ án II-CNMT (Project II-CNMT) 2(0-4-0-4) 2
+Chuyên đề công nghệ môi trường I
+70 EV4132 2(2-0-0-4) 2
+(Special Topics)
+Đánh giá tác động môi trường
+71 EV4223 2(2-1-0-4) 2
+(Environmental Impact Assessment)
+Quan trắc môi trường
+72 EV4222 3(2-0-2-6) 3
+(Environmental Monitoring)
+Kiểm soát bùn thải (Sludge control
+73 EV4126 2(2-0-0-4) 2
+Engineeering)
+Thực hành Thiết kế trong kỹ thuật
+74 EV4134 môi trường (Design Practice in 2(2-1-0-4) 2
+environmental engieering)
+B3-3. Mô đun: An toàn- Sức khỏe - Môi trường
+20
+(Module: Health- Safety- Environment)
+Quan trắc môi trường
+75 EV4222 3(2-0-2-6) 2
+(Environmental Monitoring)
+Đánh giá tác động môi trường
+76 EV4223 2(2-1-0-4) 2
+(Environmental Impact Assessment)
+An toàn sức khỏe nghề nghiệp
+77 EV4224 2(2-1-0-4) 2
+(Occupation Health and Safety)
+Các quá trình sản xuất cơ bản
+78 EV4202 3(3-0-0-6) 2
+(Fundamental Production Process)
+6
+
+KHỐI KỲ HỌC
+TT MÃ SỐ TÊN HỌC PHẦN LƯỢNG (Semester)
+(No.) (Course ID) (Course Name) (Tín chỉ) 1 1
+1 2 3 4 5 6 7 8 9
+0 1
+(Credit)
+Đồ án II -QLMT (Project II-
+79 EV4238 2(0-4-0-4) 2
+QLMT)
+Luật và chính sách môi trường
+80 EV4229 2(2-0-0-4) 2
+(Environmental Laws and Policy)
+Nguyên lý sản xuất sạch hơn
+81 EV4220 3(3-0-0-6) 2
+(Cleaner Production Principles)
+Quản lý và vận hành hệ thống xử lý
+chất thải (Operation and
+82 EV4133 3(2-1-1-6) 2
+Management of Waste Treatment
+System)
+Quan trắc môi trường
+83 EV4222 3(2-0-2-6) 2
+(Environmental Monitoring)
+Đánh giá tác động môi trường
+84 EV4223 2(2-1-0-4) 2
+(Environmental Impact Assessment)
+An toàn sức khỏe nghề nghiệp
+85 EV4224 2(2-1-0-4) 2
+(Occupation Health and Safety)
+B4.1. Tốt nghiệp cử nhân 8
+Thực tập kỹ thuật
+86 EV3398 2(0-0-4-4)
+(Technical Internship) 2
+Đồ án tốt nghiệp cử nhân
+87 EV4398 6(0-0-12-12) 6
+(Bachelor Thesis)
+B4.2. Học tích hợp Cử nhân - Thạc sĩ 8
+Đồ án nghiên cứu (Bachelor
+88 EV4399 8(0-0-16-16) 8
+Research-based Thesis)
+7
+===== EV2 ctdt_quan_ly_tai_nguyen_va_moi_truong_k70.pdf =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+ĐẠI HỌC BÁCH KHOA HÀ NỘI Độc lập – Tự do – Hạnh phúc
+Số: /QĐ-ĐHBK Hà Nội, ngày tháng năm
+QUYẾT ĐỊNH
+Về việc phê duyệt chương trình đào tạo Quản lý Tài nguyên và Môi trường
+áp dụng từ khóa tuyển sinh năm 2025 (khóa 70)
+GIÁM ĐỐC ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Căn cứ Luật Giáo dục đại học ngày 10 tháng 12 năm 2025;
+Căn cứ Nghị định 91/2026/NĐ-CP ngày 30 tháng 3 năm 2026 của Chính phủ về việc
+Quy định chi tiết và biện pháp tổ chức, hướng dẫn thi hành một số điều của Luật Giáo dục
+đại học;
+Căn cứ Thông tư số 56/2026 /TT-BGDĐT ngày 07 tháng 7 năm 2026 của Bộ trưởng Bộ
+Giáo dục và Đào tạo ban hành Quy chế đào tạo trình độ đại học;
+Căn cứ Quyết định số 2333/QĐ-BGDĐT ngày 18 tháng 8 năm 2025 của Bộ trưởng Bộ
+Giáo dục và Đào tạo về việc ban hành Chuẩn chương trình đào tạo lĩnh vực Môi trường và
+bảo vệ môi trường trình độ đại học;
+Căn cứ Quy chế Tổ chức và hoạt động của Đại học Bách khoa Hà Nội do Hội đồng đại
+học ban hành theo Nghị quyết số 40/NQ-ĐHBK ngày 02 tháng 12 năm 2024;
+Căn cứ Quy chế tổ chức và quản lý đào tạo của Đại học Bách khoa Hà Nội do Giám
+đốc ban hành theo Quyết định số 8460/QĐ-ĐHBK ngày 20 tháng 8 năm 2024;
+Căn cứ Quy chế đào tạo của Đại học Bách khoa Hà Nội do Giám đốc ban hành theo
+Quyết định số 5445/QĐ-ĐHBK ngày 28 tháng 5 năm 2025;
+Căn cứ Quyết định số 5673/QĐ-ĐHBK ngày 04 tháng 6 năm 2025 của Giám đốc Đại
+học Bách khoa Hà Nội về việc ban hành Khung chương trình đào tạo cử nhân 2025;
+Căn cứ Công văn số 214/VPT ngày 03 tháng 8 năm 2026 của Trường Hóa và Khoa học
+Sự sống về việc điều chỉnh chương trình đào tạo Cử nhân Quản lý Tài nguyên và Môi trường;
+Theo đề nghị của Trưởng Ban Đào tạo.
+QUYẾT ĐỊNH:
+Điều 1. Phê duyệt cập nhật chương trình đào tạo Cử nhân Quản lý Tài nguyên và Môi
+trường áp dụng từ khóa tuyển sinh năm 2025 (khóa 70).
+Nội dung cập nhật cụ thể như sau:
+- Chuẩn đầu ra: Tiếp tục áp dụng Chuẩn đầu ra của Chương trình đào tạo đã được phê
+duyệt tại Quyết định số 4150/QĐ-ĐHBK ngày 21 tháng 4 năm 2025 của Giám đốc Đại học
+Bách khoa Hà Nội.
+- Danh mục học phần và kế hoạch học tập chuẩn: Phê duyệt các nội dung điều chỉnh, cập
+nhật tại Phụ lục kèm theo Quyết định này.
+Điều 2. Cập nhật và quản lý bản mô tả CTĐT và hồ sơ kỹ thuật:
+
+2
+1. Hội đồng phát triển CTĐT Quản lý Tài nguyên và Môi trường có trách nhiệm tổ chức
+rà soát, cập nhật và hoàn thiện bản mô tả CTĐT (sau đây gọi là quyển CTĐT) và các hồ sơ
+kỹ thuật của chương trình đào tạo. Nội dung cập nhật trọng tâm bao gồm:
+a) Cập nhật quyển CTĐT để bảo đảm thể hiện đầy đủ, chính xác các nội dung điều chỉnh
+được phê duyệt.
+b) Cập nhật ma trận liên kết giữa Chuẩn đầu ra CTĐT - Các chỉ số thực hiện
+(Performance Indicators) - Các học phần nhằm đảm bảo tính thống nhất giữa chuẩn đầu ra
+đến hoạt động giảng dạy và đánh giá trong toàn bộ CTĐT.
+2. Việc cập nhật và ban hành các phiên bản của quyển CTĐT chỉ nhằm cụ thể hóa và thể
+hiện các nội dung đã được phê duyệt, không làm phát sinh hoặc thay đổi các nội dung của
+CTĐT ngoài phạm vi các quyết định đã ban hành.
+3. Trường Hóa và Khoa học Sự sống chịu trách nhiệm tổ chức phê duyệt và ban hành
+phiên bản cập nhật của quyển CTĐT tương ứng tại Điều 1 trong thời hạn 45 ngày kể từ ngày
+Quyết định này có hiệu lực. Văn bản ban hành phải được chuyển tiếp đến Ban Đào tạo và các
+đơn vị liên quan để lưu trữ, giám sát và phối hợp thực hiện.
+4. Trong Điều này:
+a) Quyển CTĐT: là tài liệu tổng hợp thể hiện mục tiêu, chuẩn đầu ra, cấu trúc chương
+trình, danh mục học phần, ma trận liên kết (Chuẩn đầu ra CTĐT - Các chỉ số thực hiện - Học
+phần), kế hoạch học tập chuẩn và mô tả tóm tắt các học phần.
+b) Hồ sơ kỹ thuật của CTĐT: là các tài liệu phục vụ triển khai, quản lý, bảo đảm chất
+lượng và kiểm định CTĐT, bao gồm: đề cương học phần; kết quả khảo sát các bên liên quan;
+biên bản họp; báo cáo giải trình và các tài liệu có liên quan khác.
+Điều 3. Các nhóm chuyên môn phụ trách giảng dạy học phần có trách nhiệm rà soát, xây
+dựng và cập nhật đề cương các học phần phù hợp với danh mục học phần và kế hoạch học
+tập chuẩn đã được phê duyệt; Trường/Khoa quản lý học phần có trách nhiệm tổ chức phê
+duyệt và quản lý việc thực hiện các đề cương học phần.
+Điều 4. Các Ông/Bà Trưởng ban Ban Đào tạo, Hiệu trưởng Trường Hóa và Khoa học Sự
+sống, các thành viên Hội đồng phát triển CTĐT và trưởng các đơn vị có liên quan chịu trách
+nhiệm thi hành Quyết định này./.
+Nơi nhận: KT. GIÁM ĐỐC
+- Như Điều 4; PHÓ GIÁM ĐỐC
+- Lưu: VT, ĐT.
+GS.TS. Vũ Văn Yêm
+
+Phụ lục
+CHƯƠNG TRÌNH ĐÀO TẠO
+CỬ NHÂN QUẢN LÝ TÀI NGUYÊN VÀ MÔI TRƯỜNG
+ÁP DỤNG TỪ KHÓA TUYỂN SINH NĂM 2025 (KHÓA 70)
+(kèm theo Quyết định số /QĐ-ĐHBK ngày tháng năm 2026
+của Giám đốc Đại học Bách khoa Hà Nội)
+I. Chuẩn đầu ra của chương trình đào tạo
+1. Áp dụng các nguyên lý cơ bản của toán, khoa học tự nhiên, khoa học xã hội để giải
+quyết các vấn đề thực tiễn, liên ngành trong lĩnh vực quản lý tài nguyên và môi trường.
+2. Phân tích các hệ thống, quy trình, hoặc giải pháp kỹ thuật để giải quyết các vấn đề
+về chất lượng môi trường, quản lý hiệu quả tài nguyên, phát triển bền vững, kinh tế tuần hoàn,
+năng lượng - môi trường và biến đổi khí hậu.
+3. Mô hình hóa các hệ thống và quy trình trong lĩnh vực quản lý tài nguyên và môi
+trường.
+4. Đánh giá các giải pháp quản lý tài nguyên và bảo vệ môi trường.
+5. Sử dụng thành thạo các phần mềm chuyên dụng và công cụ số trong quản lý tài
+nguyên và môi trường.
+6. Áp dụng các hệ thống, quy trình, tiêu chuẩn và quy chuẩn kỹ thuật trong lĩnh vực
+quản lý tài nguyên và môi trường.
+7. Vận dụng tư duy phản biện, sáng tạo trong giải quyết các vấn đề thuộc lĩnh vực quản
+lý tài nguyên và môi trường.
+8. Vận dụng hiệu quả các kỹ năng làm việc nhóm, năng lực lãnh đạo, kỹ năng giao
+tiếp.
+9. Sử dụng thành thạo ngoại ngữ trong lĩnh vực chuyên ngành.
+10. Tuân thủ pháp luật và các tiêu chuẩn nghề nghiệp, trách nhiệm xã hội và trách
+nhiệm nghề nghiệp.
+11. Thể hiện sự trung thực, bền bỉ, và kiên trì trước các thách thức.
+12. Tham gia các chương trình, dự án hoặc đề tài nghiên cứu khoa học các cấp trong
+lĩnh vực quản lý tài nguyên và môi trường.
+II. Danh mục học phần và kế hoạch học tập chuẩn
+Tín chỉ
+Kỳ tính Phân bố
+Mã HP Tên học phần
+học trong thời lượng
+CTĐT
+Giáo dục thể chất (5 TC)
+PE1014 Lý luận TDTT 1 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+
+2
+Tín chỉ
+Kỳ tính Phân bố
+Mã HP Tên học phần
+học trong thời lượng
+CTĐT
+PExxxx Tự chọn học tích lũy 4 TC 0(0-2-0-2)
+Giáo dục Quốc phòng - an ninh (165 tiết)
+Đường lối quốc phòng và an ninh của Đảng Cộng
+MIL1210 0(3-0-0-6)
+sản Việt Nam
+MIL1220 Công tác quốc phòng và an ninh 0(2-0-0-4)
+MIL1230 Quân sự chung 0(1-0-1-4)
+MIL1240 Kỹ thuật chiến đấu bộ binh và chiến thuật 0(0-0-4-8)
+Khối Ngoại ngữ cơ sở 0
+FL1131 Tiếng Anh cơ sở 1 1 0 4(2-4-0-8)
+FL1132 Tiếng Anh cơ sở 2 2 0 4(2-4-0-8)
+FL1133 Tiếng Anh cơ sở 3 3 0 4(2-4-0-8)
+FL1134 Tiếng Anh cơ sở 4 4 0 4(2-4-0-8)
+FL1135 Tiếng Anh cơ sở 5 5 0 4(2-4-0-8)
+Lý luận chính trị & Pháp luật đại cương 13
+SSH1111 Triết học Mác - Lênin 1 3 3(2-1-0-6)
+SSH1121 Kinh tế chính trị Mác - Lênin 2 2 2(2-0-0-4)
+SSH1131 Chủ nghĩa xã hội khoa học 3 2 2(2-0-0-4)
+SSH1141 Lịch sử Đảng cộng sản Việt Nam 4 2 2(2-0-0-4)
+SSH1151 Tư tưởng Hồ Chí Minh 4 2 2(2-0-0-4)
+EM1170 Pháp luật đại cương 2 2 2(2-0-0-4)
+Toán và Khoa học cơ bản 32
+IT1140 Tin học đại cương 1 4 4(3-1-1-8)
+MI1112 Giải tích I 1 3 3(2-2-0-6)
+MI1142 Đại số 1 3 3(2-2-0-6)
+CH1018 Hoá học 2 2 2(2-1-0-4)
+ME2015 Đồ họa kỹ thuật cơ bản 2 3 3(3-1-0-6)
+MI1122 Giải tích II 2 3 3(2-2-0-6)
+PH1111 Vật lý đại cương I 2 2 2(2-0-1-4)
+CH3071 Hóa lý 3 2 2(2-1-0-4)
+CH3072 Thí nghiệm Hóa lý 3 1 1(0-0-2-2)
+MI1132 Giải tích III 3 3 3(2-2-0-6)
+MI2021 Xác suất thống kê 3 2 2(2-0-0-4)
+PH1121 Vật lý đại cương II 3 2 2(2-0-1-4)
+PH1131 Vật lý đại cương III 4 2 2(2-0-1-4)
+
+3
+Tín chỉ
+Kỳ tính Phân bố
+Mã HP Tên học phần
+học trong thời lượng
+CTĐT
+Cơ sở và cốt lõi ngành 50
+EV1250 Nhập môn quản lý tài nguyên và môi trường 1 3 3(2-2-0-6)
+EV2251 Các quá trình cơ bản trong CNMT I 3 2 2(2-1-0-4)
+EV2225 Sinh thái học môi trường 4 2 2(2-1-0-4)
+EV2252 Các quá trình cơ bản trong CNMT II 4 2 2(2-1-0-4)
+EV2253 Môi trường và xã hội 4 2 2(2-1-0-4)
+EV3106 Hóa học môi trường 4 3 3(3-0-1-6)
+EV3121 Độc học môi trường 5 2 2(2-0-1-4)
+EV3226 Quản lý chất thải rắn 5 3 3(3-0-1-6)
+EV3228 Quản lý chất thải nguy hại 5 3 3(2-1-1-6)
+EV3229 Mô hình hóa môi trường 5 3 3(2-1-1-6)
+EV3254 Đồ án I (QLMT) 5 2 2(0-0-4-4)
+EV3256 Quan trắc và đánh giá chất lượng môi trường 5 3 3(2-0-2-6)
+EV4131 Kiểm soát ô nhiễm nước 5 2 2(2-0-0-4)
+EV4223 Đánh giá tác động môi trường 5 2 2(2-1-0-4)
+EV3109 Kỹ thuật kiểm soát ô nhiễm không khí 6 3 3(3-0-1-6)
+EV3257 Kinh tế tài nguyên và môi trường 6 3 3(3-1-0-6)
+Viễn thám và GIS ứng dụng trong quản lý tài
+EV3258 6 2 2(2-0-1-4)
+nguyên và môi trường
+EV3259 Thống kê sinh thái 6 2 2(2-0-0-4)
+EV3260 Đặc tính hóa tài nguyên 6 2 2(2-1-0-4)
+EV3261 Quản lý tổng hợp tài nguyên nước 6 2 2(2-1-0-4)
+EV3262 Bảo tồn và quản lý tài nguyên đất 6 2 2(2-1-0-4)
+Kiến thức bổ trợ 9
+EV2020 Technical Writing and Presentation (bắt buộc) 2 3 3(2-2-0-6)
+CH2021 Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2 2(2-1-0-4)
+ED3220 Kỹ năng mềm (tự chọn) 2 2(1-2-0-4)
+ED3280 Tâm lý học ứng dụng (tự chọn) 2 2(1-2-0-4)
+EM1010 Quản trị học đại cương (tự chọn) 2 2(2-1-0-4)
+Văn hóa kinh doanh và tinh thần khởi nghiệp (tự
+EM1180 2 2(2-1-0-4)
+chọn)
+ET3262 Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2 2(1-2-0-4)
+ME3123 Thiết kế mỹ thuật công nghiệp (tự chọn) 2 2(1-2-0-4)
+ME3124 Thiết kế quảng bá sản phẩm (tự chọn) 2 2(1-2-0-4)
+
+4
+Tín chỉ
+Kỳ tính Phân bố
+Mã HP Tên học phần
+học trong thời lượng
+CTĐT
+Tự chọn theo định hướng ứng dụng (chọn 1 trong các mô đun) 16
+Mô đun 1: Kinh tế tuần hoàn và Phát triển bền vững 16
+EV2212 Các quá trình sản xuất cơ bản 7 2 2(2-1-0-4)
+EV4233 Kinh tế sinh thái 7 2 2(2-0-0-4)
+EV4264 Công nghệ sinh học hướng tới kinh tế tuần hoàn 7 2 2(2-0-0-4)
+EV4266 Sản xuất và tiêu dùng bền vững 7 2 2(2-0-0-4)
+EV4281 Hệ thống quản lý môi trường 7 2 2(2-1-0-4)
+EV4322 Đồ án II (QLMT) 7 2 2(0-0-4-4)
+EV4229 Luật và chính sách môi trường 8 2 2(2-0-0-4)
+EV4235 Quy hoạch môi trường 8 2 2(2-0-0-4)
+Mô đun 2: Năng lượng, Môi trường và Biến đổi khí hậu 16
+EV4225 Nguyên lý sản xuất sạch hơn 7 2 2(2-1-0-4)
+EV4242 Hệ thống quản lý năng lượng 7 2 2(2-0-0-4)
+EV4267 Giảm nhẹ và thích ứng với biến đổi khí hậu 7 2 2(2-0-0-4)
+EV4269 Đánh giá tính dễ bị tổn thương do biến đổi khí hậu 7 2 2(2-0-0-4)
+EV4322 Đồ án II (QLMT) 7 2 2(0-0-4-4)
+EV5250 Kiểm kê phát thải 7 2 2(2-1-0-4)
+EV4235 Quy hoạch môi trường 8 2 2(2-0-0-4)
+EV4268 Năng lượng từ chất thải 8 2 2(2-0-0-4)
+Thực tập kỹ thuật và đồ án tốt nghiệp 12
+EV3298 Thực tập kỹ thuật 6 2 2(0-0-4-4)
+EV4299 Đồ án nghiên cứu cử nhân 8 10 10(0-0-20-20)
+Điều kiện tốt nghiệp:
+LLCT:13+TKHCB:32+CSCLN:50+KTBT:9+(MOD1:16|MOD2:16)+(TT:2+ĐANC:10)

@@ -1,0 +1,20 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QD7323DT2023.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/huong-dan-quy-doi-tuong-duong-tin-chi-hoc-tap-dai-hoc-bach-khoa-ha-noi-sang-he-thong-chuyen-doi-va-tich-luy-tin-chi-chau-au-(ects)-43401-post-Dn2EaJEoOyuBkD06w4N3",
+  "retrieved_on": "2026-11-14",
+  "sha256": "ad3c7d20079914b2a2ef1c9bc259df11d1f9223bbf8bcf4cf2ad2cd8fec45260",
+  "bytes": 2533756,
+  "content_type": "application/pdf",
+  "pages": 4,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [
+    "D:20231219164803+07'00'"
+  ],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QD7323DT2023.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=43401",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Hướng dẫn quy đổi tương đương tín chỉ học tập Đại học Bách Khoa Hà Nội sang hệ thống chuyển đổi và tích lũy tín chỉ Châu Âu (ECTS)» trên e.hust.edu.vn"
+  }
+}

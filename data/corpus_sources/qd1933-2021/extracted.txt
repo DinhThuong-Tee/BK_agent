@@ -1,0 +1,267 @@
+# OCR thô Tesseract 5.5 (vie, psm 6, 300 dpi) — chưa soát; bản đã soát nằm ở data/corpus_updates/qd1933-2021/qd1933-2021.ocr.txt
+
+===== PDF page 1 =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+TRƯỜNG ĐH BÁCH KHOA HÀ NỘI Độc lập - Tự do - Hạnh phúc
+Số: 1933/QĐ-ĐHBK-ĐT Hà Nội, ngày 08 tháng 9 năm 2021
+QUYÉT ĐỊNH l
+Về việc ban hành Quy định công nhận tín chỉ và chuyển đổi kết quả
+học phần tương đương của Trường Đại học Bách khoa Hà Nội
+HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI
+__ Căn cứ Luật Giáo đục đại học ngày 18/06/2012 và Luật sửa đổi, bổ sung một số
+điễu của Luật Giáo dục đại học ngày 19/11/2018;
+Căn cứ Quy chế Tổ chức và hoạt động của Trường Đại học Bách khoa Hà Nội do
+Hội động trường ban hành tại văn bản số 16(QC-ĐHBK ngày 07/9/2020;
+
+Căn cứ Quy định về tổ chức và quản ÿý đào tạo của Trường Đại học Bách khoa
+Hà Nội ban hành theo Quyết định số 22/QĐ-ĐHBK-ĐT ngày 19/10/2018 của Hiệu
+trưởng Trường Đại học Bách khoa Hà Nội;
+
+Căn cứ Quy chế đào tạo chính quy ban hành theo Quyết định số 66QĐ-ĐÐHDBK-
+DĨ ngày 04/12/2018 của Hiệu trưởng Trường Đại học Bách khoa Hò Nội;
+
+Căn cứ Quy chế đào tạo trình độ đại học ban hành theo Thông tư số 08/2021/TT-
+BGDĐT ngày 18/3/2021 của Bộ trưởng Bộ Giáo đục và Đào tạo;
+
+Theo đề nghị của Tì rưởng Phòng Đào tạo.
+
+QUYÉT ĐỊNH:
+____ Điều 1, Ban hành kèm theo Quyết định này Quy định công nhận tín chỉ và chuyển
+đôi kêt quả học phân tương đương của Trường Đại học Bách khoa Hà Nội.
+
+Điều 2. Quyết định này có hiệu lực kể từ ngày ký và được áp dụng từ năm học
+2021-2022.
+
+Điều 3. Các Ông/Bà Trưởng phòng Đào tạo, Trưởng phòng Hợp tác Đối ngoại,
+Trưởng phòng Công tác Sinh viên, Trưởng các Khoa/ Viện, các đơn vị có liên quan, các
+sinh viên, học viên cao học và nghiên cứu sinh của Trường chịu trách nhiệm thi hành
+Quyết định này.
+
+Nơi nhận: éc KTSNIỆU TRƯỞNG
+- Như Điều 3; ©S “Phổ HÊU TRƯỞNG
+- Lưu: ĐT. o/£ TRƯỜNG SÀ
+xÍ ĐẠIHỌC lD
+o\BÁCH KHOAỂ\ J} /
+Ø HÀ Ọ đá? Á _
+PGS. LS⁄guyên Phong Điện
+
+===== PDF page 2 =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+TRƯỜNG ĐH BÁCH KHOA HÀ NỘI Độc lập - Tự do - Hạnh phúc
+QUY ĐỊNH
+Về chuyển đỗi kết quả học phần tương đương và công nhận tín chỉ tích lũy
+(Ban hành kèm theo Quyết định số 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021
+của Hiệu trưởng Trường Đại học Bách khoa Hà Nội)
+
+Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng
+
+1. Văn bản này quy định về tiêu chuẩn, thủ tục chuyển đổi kết quả học tập tương
+đương và công nhận tín chỉ tích lũy (sau đây gọi tắt là công nhận tín chỉ) đối với một số
+loại học phẩn/môn học trong chương trình đào tạo đại học, thạc sĩ, tiễn sĩ của Trường
+Đại học Bách khoa Hà Nội (sau đây viết tắt là Trường ĐHBK Hà Nội hoặc Trường).
+
+2. Quy định này áp dụng đối với sinh viên, học viên cao học, nghiên cứu sinh
+(sau đây gọi chung là người họe) đã tham gia và hoàn thành khóa đào tạo, thực tập.
+nghiên cứu tại cơ sở giáo dục đại học, viện nghiên cứu, doanh nghiệp (sau đây gọi chung
+là đơn vị đối tác) theo các chương trình trao đổi, hợp tác đã được ký kết với Trường
+hoặc các đơn vị chuyên môn thuộc Trường ĐHBK Hà Nội.
+
+Điều 2. Học phần được công nhận tín chỉ
+
+1. Các loại học phần được công nhận tín chỉ bao gồm các học phần giáo dục quốc
+phòng-an ninh, lý luận chính trị, pháp luật đại cương, ngoại ngữ cơ bản/cơ sở, giáo đục
+thể chất; các học phần cốt lõi ngành/chuyên ngành; học phần thực hành, thực tập; các
+chuyên đề nghiên cứu. Không chuyển đổi kết quả học phân đồ án/khóa luận tốt nghiệp
+đại học, luận văn thạc sĩ, luận án tiến sĩ.
+
+2. Khối lượng của 01 (một) tín chỉ được tính theo quy định hiện hành của Trường
+ĐHBK Hà Nội. Chỉ những học phần đã hoàn thành ở đơn vị đối tác có kết quả đạt từ
+4,0 theo thang điểm 10 hoặc điểm D theo thang điểm chữ trở lên mới được xét công
+nhận tín chỉ và chuyên đổi kết quả sang học phần tương đương thuộc chương trình đào
+tạo của Trường.
+
+3. Các học phần hoặc mô-đun (gồm một nhóm học phần) được công nhận tín chỉ
+nếu được khoa/viện phụ trách giảng dạy chấp thuận trên cơ sở đối sánh về chuẩn đầu Ta,
+kiến thức, nội dung, thời lượng và hình thức giảng dạy (lý thuyết, bài tập, thực hành, thí
+nghiệm) và cách thức đánh giá học phần. Số tín chỉ được công nhận, chuyển đổi phải
+lớn hơn hoặc bằng số tín chỉ của học phân hoặc mô-đun trong chương trình của Trường
+ĐHBK Hà Nội.
+
+4. Các học phần được công nhận sẽ được tính tín chỉ tích lũy và ghi điểm cho học
+phần tương ứng trong bảng điểm của sinh viên để tính điểm trung bình tích lũy (CPA),
+(chỉ tiết trong Phụ lục ]). Trường hợp sinh viên có kết quả của một học phần “đạt” theo
+cách đánh giá của đơn vị đối tác thì học phần đó được công nhận tín chỉ và với điểm R.
+(điểm miễn) và không sử dụng để tính điểm CPA.
+
+5. Mỗi sinh viên chỉ được xét công nhận tối đa 30 tín chỉ.
+
+l
+
+===== PDF page 3 =====
+Điều 3. Quy trình xét công nhận tín chỉ
+
+1. Sinh viên trình khoa/viện thông qua kế hoạch và nội dung chỉ tiết học tập, thực
+tập, nghiên cứu tại đơn vị đôi tác (theo biêu mẫu tại Phụ lục II).
+
+2. Khoa/viện thông qua danh sách học phần được công nhận tương đương trong
+chương trình đào tạo của sinh viên.
+
+3. Sinh viên nộp đơn xin thực hiện khóa học, thực tập, nghiên cứu tại đơn vị đối
+tác cho phòng Đào tạo, có xác nhận của khoa/viện, phòng Hợp tác Đối ngoại và kèm
+theo các minh chứng như bản sao thư mời hoặc xác nhận cấp kinh phí, học bổng cho
+khóa học, thỏa thuận học tập.
+
+4. Phòng Đào tạo trình Hiệu trưởng ra quyết định đồng ý cho phép sinh viên tham
+gia khóa học, thực tập, nghiên cứu tại đơn vị đối tác và gửi quyết định cho các đơn vị
+liên quan đề phôi hợp thực hiện.
+
+9. Sinh viên sau khi hoàn thành khóa học, thực tập, nghiên cứu tại đơn vị đối tác
+quay về Trường, báo cáo kêt quả học tập tại đơn vị chuyên môn/khoa/viện, nộp đơn xin
+công nhận chuyên đổi kết quả học tập, tín chỉ tích lũy (theo biểu mẫu tại phụ lục H]),
+kèm theo minh chứng kết quả học tập do đôi tác cập cho phòng Đào tạo.
+
+6. Phòng Đào tạo xét hồ sơ, nhập kết quá học tập vào các học phần được công
+nhận tương đương trong chương trình đào tạo của sinh viên.
+
+Điều 4. Trách nhiệm của người học
+
+1. Thực hiện các thủ tục cần thiết theo hướng dẫn của Trường.
+
+2. Thực hiện đúng các quy định của đơn vị đối tác và hoàn thành chương trình
+học tập, thực tập, nghiên cứu theo đúng kế hoạch.
+
+3. Đáo cáo kết quả thực hiện tại đơn vị chuyên môn khoa/viện; hoàn thành các
+thủ tục công nhận tín chỉ và chuyên đối kết quả học tập học phân với Phòng Đào tạo.
+
+4. Hoàn thành nghĩa vụ nộp học phí đối với học phần được công nhận tín chỉ theo
+mức học phí tương ứng của Trường.
+
+Điều 5. Tổ chức thực hiện
+
+1. Các đơn vị chuyên môn khoa/viện có các nhiệm vụ: thông tin đầy đủ về các
+chương trình hợp tác, khóa học ngoài Trường tới người học thuộc đơn vị quản lý; chọn
+lựa ứng viên đáp ứng đủ điêu kiện tham gia; hỗ trợ, tư vấn người học chọn lựa nội dung
+
+học tập/nghiên cứu, xây dựng kê hoạch thực hiện; tô chức cho người học báo cáo kết
+quả học tập, nghiên cứu; tô chức xét duyệt công nhận tín chỉ đối với các học phân có
+liên quan; hồ trợ người học hoàn thành thủ tục công nhận tín chỉ.
+
+2. Phòng Hợp tác đối ngoại có các nhiệm vụ: cung cấp thông tin cho người học
+về các chương trình trao đồi, hợp tác về đào tạo, thực tập, nghiên cứu tại nước ngoài; là
+đâu môi liên hệ, hỗ trợ thủ tục, đánh giá hỗ sơ đăng ký học tập, nghiên cứu, thực tập tại
+nước ngoài theo các chương trình trao đôi, hợp tác của Trường; thống kê số liệu và lập
+báo cáo kêt quả thực hiện.
+
+3. Phòng Đào tạo có các nhiệm vụ: Tư vấn, hướng dẫn về quy định và quy trình
+công nhận tín chỉ; duyệt kê hoạch học tập và trình Hiệu trưởng ký quyêt định cho phép
+người học được học tập, nghiên cứu ở đơn vị đối tác; thực hiện các thủ tục để công nhận
+tín chỉ và chuyên đối kêt quả tương đương.
+
+2
+
+===== PDF page 4 =====
+4. Phòng Công tác sinh viên có các nhiệm vụ: cung cấp thông tin cho người học
+về các chương trình trao đổi, hợp tác về đào tạo, thực tập, nghiên cứu và cơ hội tuyển
+dụng tại các đối tác trong nước; là đầu mối liên hệ, hỗ trợ, giám sát quá trình học tập,
+nghiên cứu, thực tập của người học tại đơn vị đối tác; thống kê số liệu và lập báo cáo
+kết quả thực hiện.
+
+T-THỆU TRƯỞNG “
+SPHOHIEN TRƯỜNG
+O//TRƯỜNG `6
+«[_ ĐẠI HỌC R),
+@\ BÁCH KHOfÿ
+HÀ Nột |À4
+Ơ ` `
+`€S.T8- Nhy ên Phong Điện
+3
+
+===== PDF page 5 =====
+Phụ lục Ï
+(Kèm theo Quyết định 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021
+của Hiệu trưởng Trường Đại học Bách khoa Hà Nội)
+BÁNG QUY ĐỎI THANG ĐIÊỄM
+Thang Đổi từ thang điểm | Dối từ thang điểm
+:Ä :Ä Thang chữ sang thang 10 | chữ sang thang 10
+TT | Thang điểm 10 .. điểm 4 | (chia thang A,A+, | (chia thang A,B,
+cau B, B+t, C, C+, D, D+) C, D)
+Jj": Ha. mma=.
+Ba mamnamaman.
+4
+
+===== PDF page 6 =====
+Phụ lục H
+MẪU ĐƠN ĐĂNG KÝ HỌC, THỰC TẬP TẠI CƠ SỞ ĐÓI TÁC
+(Kèm theo Quyết định 1933/QĐ-DHBK-ĐT ngày 06/9/2021
+của Hiệu trưởng Trường Đại học Bách khoa Hà Nội)
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+hà Nội, ngày ...... thẳng...... năm .......
+ĐƠN ĐĂNG KÝ HỌC CÁC HỌC PHẢN TRONG CHƯƠNG TRÌNH ĐÀO TẠO
+ĐE ĐƯỢC CÔNG NHẬN TÍN CHÍ VÀ KÉT QUÁ TƯƠNG ĐƯƠNG
+Kính gửi:
+- Phòng Đào tạo; -
+- Phòng Hợp tác Đôi ngoại;
+-  Khoa/@iện....
+
+Em tên là:... Mã số sinh viên: ...
+
+Khóa:... Khoa/ Viện:...
+
+Em được trường....... đồng ý tiếp nhận cho phép tham gia khóa học, thực tập tại
+trường ... , <quôc gia> từ .... đền .... (kèm theo thư châp nhận/xác nhận câp kinh phí,
+học bông). l
+
+Trong thời gian học tập tại <trường đôi tác>, em sẽ tham gia các khóa học:
+(kèm theo thỏa thuận học tập/Learning Agreemenf)
+
+Vì vậy, em làm đơn này kính đề nghị <Khoa/viện>, phòng Đào tạo xét cho phép
+em đăng ký các học phân: ...... trong chương trình đảo tạo của trường để xét chuyên
+tương đương khi em có kêt quả học tập tại <trường đôi tác>.
+
+Em xin trân trọng cảm ơn.
+
+Người làm đơn
+(Sinh viên ký, ghi rõ họ tên)
+kKkhoa/ Viện xét duyệt Phòng Đào tạo Phòng Hợp tác Đối ngoại
+3
+
+===== PDF page 7 =====
+- l ._ PhụlụclH ¬ - -
+MẪU ĐƠN ĐÈ NGHỊ CÔNG NHẬN TÍN CHỈ VÀ CHUYỄN ĐIỂM
+(Kèm theo Quyết định 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021
+của hiệu trưởng Trường Đại học Bách khoa Hà Nội)
+CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+Hà Nội, ngày .... tháng ...... nằm .......
+ĐƠN ĐÈ NGHỊ CÔNG NHẬN HỌC PHẢN, TÍN CHÍ TƯƠNG ĐƯƠNG VÀ
+CHUYÉN KÉT QUÁ HỌC TẬP
+Kính gửi:
+- Phòng Đào tạo; -
+- Phòng Hợp tác Đôi ngoại;
+-  Khoa@Wiện....
+Em tên là: ... Mã số sinh viên: ...
+Khóa: ... Khoa/ Viện: ...
+- Được sự đồng ý của nhà trường, em đã tham gia khóa học, thực tập tại trường...
+; <quôc gia> từ .... đên .... và đã hoàn thành khóa học, đã báo cáo kết quả học tập tại
+đơn vị chuyên môn.
+Theo thỏa thuận học tập (Learning Agreemenf) em đã hoàn thành các học phần
+tại <trường đôi tác> và đã được câp chứng nhận điểm học phân (kèm theo minh chứng).
+Ộ Em làm đơn này kính đề nghị <Khoa/viện>, phòng Đào tạo xét công nhận học
+phân, tín chỉ và chuyên kêt quả học tập sang chương trình đào tạo của em ở Trường.
+ẠA À » Tên học phần/TC thực hiện tại
+rrị lê „+ FU? | cơ sở đối tác/TC/số tiết học Ghi chú
+quy đôi tương đương HUST
+ma Ha
+Em xin trân trọng cảm ơn.
+Người làm đơn
+(Sinh viên ký, ghỉ rõ họ tên)
+Khoa/ Viện xét duyệt Phòng Đào tạo Phòng Hợp tác Đối ngoại
+(xét từng môn ghi điểm
+quá trình, điểm cuôi kỳ
+hay ghi điêm R)
+Chú ý: có thể cách đánh giá của đối tác chỉ có 1 điểm thì kết thúc học phân, không có
+điểm quá trình, khoa/viện có thê đề nghị điềm quá trình bằng điêm thi kêt thúc đề không
+ảnh hưởng đên kêt quả học tập của sinh viên. Nêu kêt quả do đôi tác đánh giá chỉ là
+đại, sẽ đề xuất ghỉ điểm R.
+6

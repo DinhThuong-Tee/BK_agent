@@ -1,0 +1,15 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/06_%20Quy%20%C4%91%E1%BB%8Bnh%20ngo%E1%BA%A1i%20ng%E1%BB%AF%20t%E1%BB%AB%20K70_ch%C3%ADnh%20quy_final.pdf",
+  "retrieved_on": "2026-11-14",
+  "sha256": "4b1141abe4f9483dd242199eb8c141ef0d2bd8d35ac6ee2b04bf51e59a4b15db",
+  "bytes": 4413813,
+  "content_type": "application/pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-ve-ngoai-ngu-tu-khoa-k70-44574-post-mk1vMY9LjYTjzoelZ74B",
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Qu%E1%BB%91c%20%C4%90%E1%BA%A1t/files/DTDH_QDQC/Hoctap/06_%20Quy%20%C4%91%E1%BB%8Bnh%20ngo%E1%BA%A1i%20ng%E1%BB%AF%20t%E1%BB%AB%20K70_ch%C3%ADnh%20quy_final.pdf",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định về ngoại ngữ từ khóa K70» trên e.hust.edu.vn"
+  }
+}

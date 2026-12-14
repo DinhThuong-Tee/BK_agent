@@ -1,0 +1,279 @@
+from __future__ import annotations
+
+from enum import StrEnum
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+class RetrievalMode(StrEnum):
+    AUTO = "auto"
+    LINEAR = "linear"
+    GRAPH = "graph"
+    HYBRID = "hybrid"
+
+
+class McpCallAnswer(BaseModel):
+    """The student's «Cho phép một lần» / «Từ chối» on an ``mcp_call`` card: the call's id and nonce, so only that one
+    call, as the card showed it, is answered (app/core/agent/calls.py)."""
+    model_config = ConfigDict(extra="forbid")
+    call_id: UUID
+    nonce: str = Field(pattern=r"^[0-9a-f]{64}$")
+    allow: bool
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=30_000)
+    mode: RetrievalMode = RetrievalMode.AUTO
+    conversation: list[str] = Field(default_factory=list, max_length=8)
+
+    @field_validator("mode", mode="before")
+    @classmethod
+    def _always_auto(cls, value):
+        # Retrieval mode is not user-selectable: the router picks BM25, GraphRAG or both per question.
+        # The field stays so older clients that still send it are accepted; their value is ignored.
+        return RetrievalMode.AUTO
+
+    @field_validator("question", "conversation", mode="before")
+    @classmethod
+    def _no_nul(cls, value):
+        # PostgreSQL text cannot hold NUL: a pasted NUL failed the turn after it ran (review F133).
+        if isinstance(value, str):
+            return value.replace("\x00", "")
+        if isinstance(value, list):
+            return [item.replace("\x00", "") if isinstance(item, str) else item for item in value]
+        return value
+    session_id: UUID | None = None
+    request_id: UUID | None = None
+    draft_id: UUID | None = None
+    attachment_id: UUID | None = None
+    project_id: UUID | None = None
+    # A Xác nhận / Hủy button: the control itself, and the draft_hash of the confirm_draft action it came from.
+    control: Literal["confirm", "cancel"] | None = None
+    draft_hash: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    # The chat's model picker (docs/model_settings.md): a model id from GET /v1/models/choices, or "auto" for the
+    # settings page's models. Saved as the conversation's choice; None leaves the saved choice as it is.
+    model: str | None = Field(default=None, max_length=80, pattern=r"^[A-Za-z0-9._-]{1,80}$")
+    # The answer to the agent's waiting MCP call (an ``mcp_call`` card's button); the run goes on from it.
+    mcp_call: McpCallAnswer | None = None
+
+
+class Citation(BaseModel):
+    id: str
+    source: str
+    section: str
+    excerpt: str
+    score: float
+    article: str | None = None
+    retriever: Literal["linear", "hybrid", "elasticsearch", "graph"] = "linear"
+    # Readable source for the chat: document title, its official page/PDF, and whether the text was
+    # checked against that original (False for the older summary notes).
+    source_id: str | None = None
+    title: str | None = None
+    url: str | None = None
+    verified: bool | None = None
+    # Where the passage is in that original (skills/student_qa/scripts/regulations/source_anchor.py): a link that
+    # scrolls to it (a web page's text fragment, a direct PDF's #page=N) and the PDF page; None when not found.
+    anchor_url: str | None = None
+    page: int | None = None
+
+
+class RetrievalStatus(BaseModel):
+    linear: bool
+    graph: bool
+    graph_message: str | None = None
+    selected_mode: RetrievalMode
+    selection_reason: str
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    citations: list[Citation]
+    retrieval: RetrievalStatus
+    generated_by: str
+    actions: list[dict] = Field(default_factory=list)
+    task_status: str | None = None
+    # Link policy (review F026). A list: the answer was written by a model, and only these http(s) addresses (the
+    # ones in the sources it was given) are clickable; any other address is shown as plain text. None: the reply
+    # was composed by the app itself (task replies, form lists from the verified procedures table), so its links
+    # stay clickable. A path inside the app ("/connections") is clickable either way.
+    links: list[str] | None = None
+
+
+# --- Actions a chat answer can carry (the UI renders one card or button per action) -------------------------------
+# Internally responses keep actions as dicts; /v1/chat validates them against these models, so the OpenAPI schema
+# (and the web client's generated types) list every action type exactly.
+
+class SkillBadge(BaseModel):
+    type: Literal["builtin_skill"]
+    skill_id: str
+
+
+class UserSkillBadge(BaseModel):
+    type: Literal["user_skill"]
+    skill_ids: list[str]
+
+
+class RequestFormAction(BaseModel):
+    type: Literal["student_request_form"]
+    template_id: str | None = None
+
+
+class MessageDraftAction(BaseModel):
+    """A free email the agent drafted (compose_message, plan 5h): the card lets the student edit and send it."""
+    type: Literal["student_message_draft"]
+    to: str = ""
+    subject: str
+    body: str
+
+
+class ManagerAction(BaseModel):
+    type: Literal["builtin_manager"]
+    manager: Literal["projects", "skills", "connections"]
+
+
+class ConnectTelegramAction(BaseModel):
+    type: Literal["connect_telegram"]
+
+
+class ConnectGoogleAction(BaseModel):
+    type: Literal["connect_google"]
+    label: str
+
+
+class SetupGoogleAction(BaseModel):
+    type: Literal["setup_google"]
+    url: str
+    label: str
+
+
+class ConfirmDraftAction(BaseModel):
+    """Xác nhận / Hủy for a draft. Send control + draft_id + draft_hash back to confirm exactly this draft."""
+    type: Literal["confirm_draft"]
+    draft_id: str
+    expires_at: str
+    draft_hash: str | None = None       # absent in answers stored before Phase 5
+    confirm_label: str = "Xác nhận"
+    danger: bool = False
+
+
+class PendingDraftAction(BaseModel):
+    """A draft still waits (for more information or a connection); shown as a reminder, not as buttons."""
+    type: Literal["pending_draft"]
+    draft_id: str
+    expires_at: str | None = None
+
+
+class QuickReply(BaseModel):
+    label: str
+    message: str  # sent as the student's next message, exactly as if typed
+
+
+class QuickRepliesAction(BaseModel):
+    """Buttons for the replies an answer asks for ("nhắn “vẫn tạo”"), so the student does not type them
+    (app/core/chat/quick_replies.py). Pressing one sends its message; the server handles it as typed text."""
+    type: Literal["quick_replies"]
+    options: list[QuickReply]
+
+
+class RouteMapAction(BaseModel):
+    """The walking-route image of the wayfinding skill (skills/wayfinding/scripts/render.py), drawn on this machine from OSM data;
+    ``maps_url`` is only a link the student may open."""
+    type: Literal["route_map"]
+    image_url: str
+    alt: str
+    distance_m: int
+    minutes: int
+    maps_url: str
+
+
+class RouteOriginPickerAction(BaseModel):
+    """The ward base map the wayfinding skill shows when it does not know where the student is: pressing a point (or
+    «Vị trí của tôi») sends «Chỉ đường đến <destination> từ <lat>,<lon>». The image is a linear lat/lon projection inside the
+    south/west/north/east bounds."""
+    type: Literal["route_origin_picker"]
+    image_url: str
+    south: float
+    west: float
+    north: float
+    east: float
+    destination: str
+    target_label: str
+    target_lat: float
+    target_lon: float
+
+
+class ScriptRunAction(BaseModel):
+    """An uploaded skill asks to run one of its scripts (skills/custom_skills/scripts/script_runs.py). Nothing has run:
+    «Cho phép một lần» posts the nonce to /v1/skills/script-runs/{plan_id}/run, «Từ chối» to …/decline."""
+    type: Literal["script_run"]
+    plan_id: str
+    nonce: str
+    skill_id: str
+    skill_name: str
+    script: str
+    description: str
+    input: dict
+    scripts_hash: str
+    timeout_seconds: int
+    expires_at: str
+
+
+class FileDownloadAction(BaseModel):
+    """A file the app builds on this computer for the student to save («Tải tệp lịch học .ics»): ``url`` is one of the
+    app's own read-only GET routes (``/v1/…``); the page asks where to save it. Nothing is sent anywhere."""
+    type: Literal["file_download"]
+    url: str = Field(pattern=r"^/v1/[A-Za-z0-9/_.-]+$", max_length=200)
+    filename: str = Field(pattern=r"^[A-Za-z0-9._-]{1,80}$")
+    label: str = Field(max_length=120)
+
+
+class McpCallAction(BaseModel):
+    """The agent asks to call one MCP tool that needs the student's word first (a write tool of a server they made, or
+    any tool of a server outside the app; app/core/agent/calls.py). Nothing has been sent: «Cho phép một lần» sends a
+    chat turn with ``mcp_call`` {call_id, nonce, allow}, and the run goes on from the result."""
+    type: Literal["mcp_call"]
+    call_id: str
+    nonce: str
+    server: str
+    server_title: str
+    tool: str
+    description: str = Field(max_length=1_200)
+    arguments: dict
+    where: str = Field(max_length=255, description="Máy chủ ngoài app nhận dữ liệu; rỗng = API của app trên máy này")
+    expires_at: str
+
+
+ChatAction = Annotated[
+    SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectTelegramAction | ConnectGoogleAction
+    | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
+    | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction,
+    Field(discriminator="type"),
+]
+
+
+class TurnStep(BaseModel):
+    """One step of a chat turn as the chat shows it (app/core/progress.py): a pipeline step or agent tool
+    (tool_call), the draft waiting for Cho phép / Từ chối (approval_request), or the agent's plan (plan)."""
+    id: int
+    kind: Literal["tool_call", "approval_request", "plan"]
+    title: str
+    state: Literal["running", "done", "stopped", "waiting"]
+    # What the step found, when known ("5 đoạn từ 2 văn bản", "3 lịch"): counts and names, never the student's data.
+    detail: str | None = None
+
+
+class ChatResponseOut(ChatResponse):
+    """ChatResponse as /v1/chat publishes it: the same fields, with typed actions; ``steps`` only from the stream
+    (and in the saved history of a streamed turn)."""
+    actions: list[ChatAction] = Field(default_factory=list)
+    steps: list[TurnStep] | None = None
+    # The source and model that answered, e.g. "Groq · llama-3.3-70b-versatile" (model router; stream only).
+    answered_by: str | None = None
+
+
+class HealthResponse(BaseModel):
+    status: str
+    documents: int
+    graphrag_ready: bool

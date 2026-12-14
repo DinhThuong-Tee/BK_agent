@@ -1,0 +1,21 @@
+[
+ "advisory",
+ "agent_run",
+ "calendar_add",
+ "calendar_delete",
+ "calendar_list",
+ "calendar_mirror",
+ "calendar_update",
+ "cancel",
+ "clarify",
+ "class_register",
+ "confirm",
+ "course_register",
+ "google_connect",
+ "graph_query",
+ "index_document",
+ "resume",
+ "task_switch",
+ "tasks_list",
+ "telegram_pair"
+]

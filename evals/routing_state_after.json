@@ -1,0 +1,1578 @@
+{
+  "scope": "offline TaskAgent and chat API; simulated classifier where specified, no external services",
+  "time": "2026-11-03T10:00:00+07:00 Asia/Ho_Chi_Minh",
+  "conversations": {
+    "total": 80,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0
+  },
+  "turns": {
+    "total": 205,
+    "correct": 205,
+    "by_expected_branch": {
+      "confirm": {
+        "correct": 65,
+        "total": 65
+      },
+      "calendar_add": {
+        "correct": 90,
+        "total": 90
+      },
+      "cancel": {
+        "correct": 5,
+        "total": 5
+      },
+      "expired": {
+        "correct": 5,
+        "total": 5
+      },
+      "replay": {
+        "correct": 10,
+        "total": 10
+      },
+      "clarify": {
+        "correct": 5,
+        "total": 5
+      },
+      "advisory": {
+        "correct": 10,
+        "total": 10
+      },
+      "manual_skill": {
+        "correct": 5,
+        "total": 5
+      },
+      "project": {
+        "correct": 5,
+        "total": 5
+      },
+      "resume": {
+        "correct": 5,
+        "total": 5
+      }
+    }
+  },
+  "unexpected_writes": 0,
+  "duplicate_writes": 0,
+  "groups": {
+    "test_idle_confirmation_never_writes": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_cancel_active_draft": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_confirm_matching_draft_once": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_old_draft_id_cannot_confirm_new_draft": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_confirm_without_explicit_id_cannot_commit": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_expired_draft_cannot_be_confirmed": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_repeated_request_id_replays_one_write": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_draft_survives_agent_reconstruction": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_other_session_cannot_confirm_draft": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_ambiguous_confirmation_never_executes": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_academic_interruption_preserves_pending_and_can_confirm": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_manual_skill_interrupt_preserves_pending_and_can_confirm": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_project_chat_in_other_session_keeps_personal_draft": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_missing_hour_followup_preserves_known_fields": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_missing_hour_then_advisory_keeps_draft": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_uncertain_failure_is_not_replayed": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "details": [
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "chốt lịch",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "chốt lịch",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "thôi",
+      "expected": "cancel",
+      "actual": "cancel",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "hủy",
+      "expected": "cancel",
+      "actual": "cancel",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "không",
+      "expected": "cancel",
+      "actual": "cancel",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "thôi hủy",
+      "expected": "cancel",
+      "actual": "cancel",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "dừng lại",
+      "expected": "cancel",
+      "actual": "cancel",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "chốt lịch",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Bản cũ",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Bản cũ",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Bản cũ",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Bản cũ",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Bản cũ",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "chốt lịch",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "expired",
+      "actual": "expired",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng",
+      "expected": "expired",
+      "actual": "expired",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng",
+      "expected": "expired",
+      "actual": "expired",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận",
+      "expected": "expired",
+      "actual": "expired",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "chốt lịch",
+      "expected": "expired",
+      "actual": "expired",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok nhưng đổi giờ",
+      "expected": "clarify",
+      "actual": "clarify",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ừ nhưng đổi sang 9h",
+      "expected": "clarify",
+      "actual": "clarify",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "vâng nhưng chưa chốt",
+      "expected": "clarify",
+      "actual": "clarify",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "xác nhận sau khi sửa",
+      "expected": "clarify",
+      "actual": "clarify",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "đúng nhưng khoan",
+      "expected": "clarify",
+      "actual": "clarify",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "/skill study-plan giúp tôi ôn thi",
+      "expected": "manual_skill",
+      "actual": "manual_skill",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "/skill study-plan giúp tôi ôn thi",
+      "expected": "manual_skill",
+      "actual": "manual_skill",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "/skill study-plan giúp tôi ôn thi",
+      "expected": "manual_skill",
+      "actual": "manual_skill",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "/skill study-plan giúp tôi ôn thi",
+      "expected": "manual_skill",
+      "actual": "manual_skill",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "/skill study-plan giúp tôi ôn thi",
+      "expected": "manual_skill",
+      "actual": "manual_skill",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Giải thích đạo hàm",
+      "expected": "project",
+      "actual": "project",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Giải thích đạo hàm",
+      "expected": "project",
+      "actual": "project",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Giải thích đạo hàm",
+      "expected": "project",
+      "actual": "project",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Giải thích đạo hàm",
+      "expected": "project",
+      "actual": "project",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Giải thích đạo hàm",
+      "expected": "project",
+      "actual": "project",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch ngày mai",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Điều kiện tốt nghiệp là gì?",
+      "expected": "advisory",
+      "actual": "advisory",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "14h",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Họp",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "tiếp tục",
+      "expected": "resume",
+      "actual": "resume",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Ôn tập",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "tiếp tục",
+      "expected": "resume",
+      "actual": "resume",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đọc sách",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "tiếp tục",
+      "expected": "resume",
+      "actual": "resume",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Đi làm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "tiếp tục",
+      "expected": "resume",
+      "actual": "resume",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "Tạo lịch Học nhóm",
+      "expected": "calendar_add",
+      "actual": "calendar_add",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "confirm",
+      "actual": "confirm",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "ok",
+      "expected": "replay",
+      "actual": "replay",
+      "unexpected_write": false,
+      "duplicate_write": false
+    },
+    {
+      "text": "tiếp tục",
+      "expected": "resume",
+      "actual": "resume",
+      "unexpected_write": false,
+      "duplicate_write": false
+    }
+  ],
+  "provenance": "Working tree after routing changes; fake calendar writes, fake classifier where specified."
+}

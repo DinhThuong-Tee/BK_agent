@@ -1,0 +1,23 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/trien-khai-chuc-nang-%22tra-cu-diem-ky-moi-nhat%22-de-phuc-vu-cong-tac-phuc-tra-34476-post-lG15xVKBv3CY4N39v6ee",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "9f97d4d61ace90de392ffe060c2211702906ddf2f6a6fc26979ac5298e662041",
+  "bytes": 14644,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "https://ctt-daotao.hust.edu.vn/",
+      "href": "https://ctt-daotao.hust.edu.vn/"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=34476",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 34476 trên e.hust.edu.vn («Triển khai chức năng \"Tra cứ điểm kỳ mới nhất\" để phục vụ công tác phúc tra»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.88"
+  }
+}

@@ -1,0 +1,402 @@
+# OCR thô Tesseract 5.5 (vie, psm 6, 300 dpi) — chưa soát; bản đã soát nằm ở data/corpus_updates/qd1791-2021/qd1791-2021.ocr.txt
+
+===== PDF page 1 =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM
+TRƯỜNG ĐH BÁCH KHOA HÀ NỘI Độc lập - Tự do - Hạnh phúc
+Số: 1791/QĐÐ-ĐHBK-ĐT Hà Nội, ngày 06 tháng 8 năm 2021
+QUYÉT ĐỊNH
+Về việc ban hành Quy định tổ chức thi theo phương thức trực tuyến
+của trường Đại học Bách khoa Hà Nội
+HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Căn cứ Luật Giáo dục đại học ngày 18/06/2012 và Luật sửa đổi, bồ sung một số điều của
+Luật Giáo dục đại học ngày 19/11/2016;
+sa Ộ Căn cứ Quy chế Tổ chức và hoại động của Trường Đại học Bách khoa Hà Nội do Hội
+đông trường ban hành tại văn bản sô 16/QC-ĐHBK ngày 07/9/2020;
+Căn cứ Quy định về lô chức và quản lý đào tạo của Trường Đại học Bách khoa Hà Nội
+ban hành theo Quyêt định sô 22/QĐÐ-ĐHBK-ĐT ngày 19/10/2018 của Hiệu trưởng Trường Đại
+| học Bách khoa Hà Nội;
+Căn cứ Quy chế đào tạo chính quy ban hành theo Quyết định số 66/QĐÐ-ĐÐĐHBK-ĐT ngày
+04/12/2018 của Hiệu trưởng Trường Đại học Bách khoa Hà Nội,
+Căn cứ Quy định ứng dụng công nghệ thông tin trong quản lý, tổ chức đào tạo qua mạng
+ban hành theo Thông tư 12/2016/TT-BGDĐT ngày 22/4/2016 của Bộ trưởng Bộ Giáo đục &
+Đào tạo;
+Căn cứ Qui chế đào tạo trình độ đại học ban hành theo Ti hông t†ư số 08/2021/TT-BGDĐT
+: ngày 18/3/2021 của Bộ trưởng Bộ Giáo dục & Đào tạo;
+Theo đè nghị của Trưởng phòng Đào tạo.
+QUYÉT ĐỊNH:
+Điều 1. Ban hành kèm theo Quyết định này Quy định tổ chức thi theo phương thức trực
+tuyên của trường Đại học Bách khoa Hà Nội.
+Điều 2. Quyết định này có hiệu lực kể từ ngày ký.
+Các Ông/Bà Trưởng phòng Đào tạo, Trưởng các khoa/viện, Trung tâm Ngôn ngữ và hỗ
+trợ trao đôi học thuật, các đơn vị có liên quan, các sinh viên, học viên cao học và nghiên cứu sinh
+: của Trường chịu trách nhiệm thi hành Quyêt định này.
+- Lưu ĐT. o
+Í_ ĐẠI HỌC l) /
+(9 BÁCH KHOA \ 7
+BGS#1 S«Ñguyên Phong Điện
+
+===== PDF page 2 =====
+BỘ GIÁO DỤC VÀ ĐÀO TẠO CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+TRƯỜNG ĐH BÁCH KHOA HÀ NỘI Độc lập - Tự đo — Hạnh phúc
+- QUY ĐỊNH
+Vệ (ô chức thỉ (heo phương thức trực tuyến
+(Ban hành theo Quyêt định sô 1791/QĐ-ĐHBK-ĐT ngày 06 tháng 8 năm 2021 của Hiệu
+trưởng Trường Đại học Bách khoa Hà Nội)
+
+Điều 1. Phạm vi điều chỉnh
+
+Văn bản này quy định về tổ chức kiểm tra đánh giá theo phương thức trực tuyến
+qua mạng internet đôi với thi kêt thúc học phân trong chương trình đào tạo; thi/kiểm tra
+ngoại ngữ đề phân loại trình độ và phân lớp học; thi đánh giá năng lực ngoại ngữ theo số
+tín chỉ tích lũy và chuân ngoại ngữ đâu ra đối với sinh viên, học viên sau đại học (sau đây
+gọi chung là sinh viên) tại Trường Đại học Bách khoa Hà Nội (sau đây gọi tắt là Trường).
+
+Điều 2. Hệ thống thi trực tuyến
+
+(` Thi trực tuyến được thực hiện trên ứng dụng Microsoft Teams (MS Teams), hệ
+
+` thông Learning Management 5ystem (LMS) kêt hợp với phân mềm Safe Exam Browser
+(SEB) và các phân mêm tô chức thi khác do Hiệu trưởng quyết định (sau đây gọi chung
+là hệ thông thị trực tuyên).
+
+Điều 3. Các hình thức thi trực tuyến
+
+1. Các hình thức thi trực tuyến được áp dụng tại Trường bao gồm: tự luận với đề
+thi dạng mở, trắc nghiệm khách quan, vân đáp trực tuyến, hoặc phối hợp các hình thức
+trên.
+
+a) Thị tự luận với đề thi đạng mở là hình thức giao câu hỏi mở, đánh giá năng lực
+vận dụng kiên thức, tư duy, quan điêm của sinh viên để giải quyết vẫn đề. Sinh viên làm
+bài thị tự luận việt fay trên giây và nộp bài bắng cách chụp ảnh bài thi và gửi file định
+dạng JPG, PNG hoặc PDF qua hệ thông thi trực tuyên.
+
+b) Thi có nội dung vấn đáp là hình thức giao câu hỏi cho sinh viên ngay tại buổi
+thi hoặc sinh viên chuân bị bài tập lớn/tiêu luận, nộp trước trên hệ thông. Việc đánh giá
+
+„ sinh viên có phân hỏi đáp, trả lời các câu hỏi trực tiếp từ giảng viên thông qua hệ thống
+k thi trực tuyên.
+
+c) Thi trắc nghiệm khách quan là hình thức cho câu hỏi, sinh viên lựa chọn các
+phương án đúng trong các phương án trả lời sẵn, cho phép để thi có thể có một số lượng
+câu hỏi dạng tự luận.
+
+2. Thi trực tuyến phải đảm bảo công bằng, khách quan và nhất quán về phương
+thức đánh giá kêt quả học tập của sinh viên. Toàn bộ quá trình tiếp nhận đẻ thi, làm bài,
+nộp bài, hỏi-đáp được hỗ trợ và giám sát thông qua công cụ hỗ trợ trực tuyến.
+
+3. Căn cứ đề cương chỉ tiết học phân, bộ môn hoặc nhóm chuyên môn phụ trách
+giảng dạy xác định hình thức thi trực tuyên và đăng ký hình thức thi trực tuyến của học
+phân trên hệ thông quản lý đào tạo của Trường. Mỗi học phần trong một học kỳ chỉ lựa
+chọn một hình thức thi trực tuyên.
+
+a) Ưu tiên tổ chức thi theo hình thức trắc nghiệm khách quan đối với học phần có
+nhiêu lớp học phân, sô lượng sinh viên lớn.
+
+|
+
+===== PDF page 3 =====
+b) Ưu tiên tổ chức thi theo hình thức vấn đáp hoặc kết hợp giữa tự luận và vấn đáp
+đôi với học phân có quy mô lớp nhỏ.
+
+4. Thi/kiểm tra ngoại ngữ để phân lớp học theo trình độ, thi đánh giá năng lực
+ngoại ngữ theo sô tín chỉ tích lũy và chuân ngoại ngữ đầu ra được thực hiện theo hình
+thức trắc nghiệm khách quan, hoặc có thê kết hợp giữa trắc nghiệm, tự luận và vấn đáp.
+
+Điều 4. Các yêu cầu đối với người dự thi
+
+1. Để đáp ứng yêu cầu triển khai thi trực tuyến, sinh viên phải có máy tính kết nối
+Internet với tín hiệu, băng thông ôn định; thiệt bị camera giám sát trong toàn bộ quá trình
+làm bài thị; thiệt bị loa/fai nghe và micro đê liên lạc và trả lời câu hỏi khi thi vấn đáp. Đối
+với thi đánh giá chuân ngoại ngữ đầu ra, sinh viên phải có thêm thiết bị camera thứ hai
+phục vụ cho việc giám sát thi.
+
+2. Bồ trí khu vực yên tĩnh, đảm bảo đủ ánh sáng, không có người xung quanh,
+trang phục nghiêm túc đề dự thi.
+
+3. Đăng nhập vào phần mềm thi/phòng thì trực tuyến bằng tài khoản của trường
+câp và xuât trình thẻ sinh viên và/hoặc chứng minh nhân dân, căn cước công dân.
+
+ữ 4. Đảm bảo duy trì liên lạc, kết nỗi video (hình ảnh trên camera, âm thanh) liên tục
+
+` với phòng thi trực tuyên trong suôt quá trình thi; chỉ sử đụng micro khi có yêu cầu; không
+rời khỏi vị trí làm bài thi, khung hình giám sát của camera trong suốt quá trình thi. Khi
+cân liên lạc, sinh viên bật tín hiệu giơ tay hoặc giơ tay trước camera và thực hiện theo các
+chỉ dân của cán bộ coi thi.
+
+5. Không sử dụng điện thoại đi động hay bất kỳ phương tiện nào khác để quay,
+chụp, lưu trữ, phát tán các thông tin liên quan tới đê thi, bài thi và/hoặc các hành động
+nhăm can thiệp vào phân mêm, hệ thông làm thay đổi dữ liệu, kết quả bài thị.
+
+6. Với hình thức thi tự luận, sinh viên làm bài trên giấy, ghi đầy đủ thông tin cá
+nhân và mã sô để. Sinh viên nộp bài băng cách chụp ánh rõ nét và tải (upload) lên hệ
+thông. Thời gian cho phép chụp ảnh và nộp bài tôi đa là 10 phút sau hết giờ làm bài thi.
+Quá thời gian trên, bài thi sẽ không được công nhận.
+
+7. Sinh viên có hành vi gian lận thi sẽ bị xử lý kỷ luật theo các quy định hiện hành
+của Bộ Giáo dục và Đào tạo.
+
+. Điều 5. Đề thi
+
+C 1. Trưởng bộ môn/nhóm chuyên môn chịu trách nhiệm tổ chức biên soạn đề thi,
+xây dựng ngân hàng câu hỏi, cầu trúc đề thi phù hợp với các học phần được giao phụ
+trách giảng dạy.
+
+2. Đề thi đảm bảo tính khoa học, chặt chẽ, chính xác, phân loại được học lực của
+sinh viên và phù hợp với thời gian thi cho mỗi học phân. Nội dung để thi đảm bảo đánh
+giá đúng theo chuân đầu ra và đề cương giảng dạy của học phân. Đề thi phải có đáp án và
+thang điêm cho từng câu hỏi.
+
+3. Đối với các học phần có số lượng sinh viên từ 30 trở lên, số lượng đề thi với
+môi hình thức thi như sau:
+
+a) Thi tự luận với đề thi dạng mở: tối thiểu 05 để thi cho 1 kíp thi.
+
+b) Thi trắc nghiệm khách quan: tối thiểu 05 đề gốc hoặc có ngân hàng câu hỏi thị;
+đề thi của môi sinh viên được trộn theo các thứ tự khác nhau từ các đề gôc hoặc được tạo
+ra ngầu nhiên từ ngân hàng câu hỏi.
+
+2
+
+===== PDF page 4 =====
+c) Thi vấn đáp: tối thiểu 30 đề/học phần
+d) Bài tập lớn/tiểu luận: tối đa 5 sinh viên/một đề.
+4. Đối với các học phần có số lượng sinh viên dưới 30, số lượng đề thi do trưởng
+bộ môn/nhóm chuyên môn quyết định.
+cu Đề thi ngoại ngữ được tạo ra từ ngân hàng đề thi/ngân hàng câu hỏi, đáp ứng
+yêu câu tại khoản 2 điêu 3 của Quy định này.
+Điều 6. Kế hoạch tổ chức thi
+1. Phòng Đào tạo xây dựng kế hoạch thi trực tuyến của học kỳ, bao gồm khung
+thời gian tô chức thi và nhập điềm.
+2. Phòng Đào tạo lập lịch thi chỉ tiết đối với các học phần được tổ chức thi theo
+hình thức tự luận (đê thi dạng mỏ), thi trắc nghiệm khách quan; thi ngoại ngữ.
+3. Căn cứ kế hoạch thi trực tuyến, bộ môn hoặc giảng viên lập lịch thi học phần
+theo hình thức vân đáp.
+4. Lịch thi phải được thông báo kịp thời tới sinh viên để có kế hoạch ôn tập và
+“Œ tham gia thi, đên các khoa/viện và giảng viên và các đơn vị liên quan đê chuân bị, hỗ trợ
+X kỹ thuật, đảm bảo hạ tâng cơ sở và thanh tra, giám sát quá trình thi.
+Điều 7. Thời gian làm bài thi
+1. Thời gian thi tự luận với đề thi dạng mở trong khoảng 60 phút đến 120 phút;
+2. Thời gian thi trắc nghiệm: 40 phút đến 70 phút căn cứ yêu cầu của học phần;
+3. Thời gian thi vấn đáp tối thiểu từ 7 đến 10 phút/sinh viên (hỏi-đáp);
+4. Thời hạn nộp bài tập lớn/tiểu luận để đánh giá kết hợp với thi vấn đáp: muộn
+nhât là 3 ngày trước lịch thi học phân;
+5. Đối với các học phần đặc thù, Hiệu trưởng quyết định về hình thức và thời gian
+thi trên cơ sở đề xuât của phòng Đào tạo.
+Điều 8. Quy trình tổ chức thi, chấm thi và lưu trữ dữ liệu, minh chứng
+1. Quy trình tô chức thi đối với các hình thức thi trực tuyến được quy định tại Phụ
+lục đính kèm Quy định này.
+( 2. Sau khi kết thúc kíp thi theo hình thức tự luận, giảng viên (người được trưởng
+` bộ môn/nhóm chuyên môn giao nhiệm vụ) in toàn bộ bài thi trên hệ thông thi trực tuyên
+và cho vào túi đựng bài thi, điện đây đủ thông tin đề bộ môn/nhóm chuyên môn tổ chức
+châm thi.
+3. Giảng viên chấm thi vấn đáp công bố kết quả thị cho sinh viên ngay sau khi
+hoàn thành kíp thi của học phân.
+4. Sau khi kết thúc kíp thi theo hình thức trắc nghiệm khách quan, giảng viên
+(người được trưởng bộ môn/nhóm chuyên môn giao nhiệm vụ) truy cập vào hệ thông thi
+trực tuyên đê thực hiện việc châm bài và xuât kết quả điểm thi ra file đữ liệu điểm.
+5. Việc nhập điểm thi lên hệ thống quản lý đào tạo được thực hiện theo quy định
+hiện hành của Trường.
+3
+
+===== PDF page 5 =====
+6. Bài thi tự luận, bài tập lớn, tiêu luận của sinh viên được lưu trữ dưới dạng file
+đữ liệu tại bộ môn. Bài thi trắc nghiệm được lưu trữ trên hệ thông máy chủ của Trường.
+Thời hạn lưu trữ dữ liệu bằng thời hạn lưu trữ bài thi trên giây theo quy định của Trường.
+
+7. Các bản phi âm, ghi hình được lưu trữ trên hệ thống máy chủ của Trường. Thời
+hạn lưu trữ tối thiểu là 1 năm kê từ ngày công bô kêt quả thi.
+
+Điều 9. Điều khoản thực hiện
+
+l 1. Việc áp dụng phương thức thi trực tuyến để thay thế cho phương thức thi trực
+tiếp tại phòng thi do Hiệu trưởng quyết định, căn cứ tình hình thực tÊ.
+
+2. Quy định này có hiệu lực áp dụng kể từ ngày ký ban hành.
+
+KTEHIỆU TRƯỞNG
+
+9” “PhốiÌ£U TRƯỞNG È
+o/ TRƯỜNG `S©À
+Íx[ ĐẠI HỌC bì
+\ o\ BÁCH KHOA /'
+( - HÀ NỘI Z⁄Â
+
+` :
+
+>bGŠ:Tế. Nguyễn Phong Điền
+4
+
+===== PDF page 6 =====
+PHỤ LỤC
+Quy trình tổ chức thi (trực tuyến
+A. Quy trình thi tự luận với đề thi đạng mở
+1. Yêu cầu:
+Ö_8) Cán bộ coi thi (CBCT) và sinh viên phải có mặt trong phòng thi trực tuyến ít
+nhật 15 phút trước khi bắt đâu buôi thi đề kiểm tra điều kiện kỹ thuật.
+
+-. Ð) Trong thời gian 05 phút trước khi tính giờ làm bài, CBCT nhắc sinh viên đọc
+
+đề, kiêm tra sai sót đê thi và thông báo cho CBCT nêu có sai sót để xử lý.
+c) Đảm bảo ít nhất 01 CBCT giám sát 01 phòng thi trực tuyến.
+đ) Sinh viên bật camera trong toàn bộ thời gian có mặt tại phòng thi.
+đ) CBCT phải theo dõi, giám sát trong suốt quá trình làm bài của sinh viên.
+e) CBCT phải thực hiện ghi hình và âm thanh trong toàn bộ thời gian kể từ khi
+sinh viên có mặt tại phòng thi trực tuyên cho đên khi kết thúc thi.
+2. Quy trình coi thi:
+C a) Bước 1: CBCT và sinh viên có mặt trong phòng thi trực tuyến.
+` b) Bước 2: CBCT kiểm tra điều kiện kỹ thuật của sinh viên dự thi.
+©) Bước 3: CBCT bật chức năng ghi (recording) của MS Teams, thực hiện điểm
+danh, kiêm tra thẻ và thông tin cá nhân, phô biến quy chê thị, thời gian thi.
+
+__ đ) Bước 4: CBCT giao đề thi cho sinh viên 05 phút trước giờ thị và nhắc sinh viên
+kiêm tra đê thi và thông báo ngay cho CBCT nêu đề thi có sai sót do lỗi chê bản. CBCT
+không giải thích nội dung đê thi.
+
+đ) Bước 5: CBCT nhắc sinh viên khi sắp hết giờ làm bài (trước 05 phúp).
+
+____®) Bước 6: Hết giờ thị, sinh viên chụp ảnh bài thi đã viết tay, gửi nộp bài thi lên hệ
+thông thị trực tuyên. CBCT kiêm tra, lưu dữ liệu bài thi nhận được và báo cáo trưởng bộ
+môn các trường hợp không nộp bài.
+
+ø) Bước 7: Sau khi ghi nhận sinh viên đã nộp bài, CBCT yêu cầu tất cả sinh viên
+rời khỏi phòng thi, dừng chức năng recording và kết thúc thi.
+B. Quy trình thi có nội dung vẫn đáp
+" 1. Yêu cầu:
+k a) Đảm bảo ít nhất 02 giảng viên khi thực hiện thi vấn đáp, thực hiện nhiệm vụ là
+CBCT và người hỏi thị.
+„ b) CBCT và sinh viên phải có mặt trong phòng thi trực tuyến ít nhất 15 phút trước
+khi bắt đâu buôi thi đê kiêm tra điều kiện kỹ thuật.
+c) Sinh viên bật camera trong toàn bộ thời gian có mặt tại phòng thi.
+d) CBCT phải theo dõi, giám sát trong suốt quá trình sinh viên chuẩn bị câu trả
+lời.
+đ) CBCT phải thực hiện ghi hình và âm thanh trong toàn bộ thời gian kể từ khi
+sinh viên có mặt tại phòng thi trực tuyên cho đền khi kết thúc thi.
+* CBCT là cán bộ của trường làm nhiệm vụ coi thi, chấm thi hoặc giảng viên do khoa/viện phụ trách học
+phân mời tham gia. CBCT phải được tập huân nghiệp vụ coi thi và sử dụng phần mềm.
+5
+
+===== PDF page 7 =====
+2. Quy trình coi thi:
+
+8) Bước 1: CBCT và sinh viên có mặt trong phòng thi trực tuyến.
+
+b) Bước 2: CBCT bật chức năng ghi (recording) của MS Teams, mời tất cả sinh
+viên vào phòng thi đề phô biên phương thức thi và thời gian thi cho sinh viên.
+
+c) Bước 3: Yêu cầu tất cả sinh viên thoát khỏi phòng thi và nhắc sinh viên sẵn
+sàng vào thị khi được gọi tên.
+
+d) Bước 4: CBCT gọi lần lượt theo thứ tự trong danh sách sinh viên vào phòng thi
+(thực hiện chức năng mời vào phòng thi trực tuyên), kiểm tra thẻ và thông tin cá nhân.
+
+đ) Bước 5: CBCT chuyển cho sinh viên đề thi. Sinh viên chuẩn bị trong khoảng
+thời gian từ 10-15 phút, việt tay những ý chính để trả lời câu hỏi, chụp ảnh và nộp bài
+chuẩn bị cho CBCT trên hệ thống. Sau khi nhận được bài chuẩn bị của sinh viên, CBCT
+đặt các câu hỏi để làm rõ, đánh giá và châm điểm. CBCT có thê tạo một phòng thị đề
+giao đề thị, cho sinh viên chuân bị và một phòng thi khác đề thực hiện vân đáp. TẤt cả
+các phòng thị đều có CBCT và thực hiện toàn bộ việc ghi hình ảnh và âm thanh.
+
+Sau khi kết thúc vấn đáp một sinh viên, CBCT yêu cầu sinh viên rời khỏi phòng
+thi và gọi sinh viên tiêp theo.
+
+Œ ©) Bước 6: CBCT thực hiện cho đến khi hoàn thành buổi thi. CBCT kiểm tra, lưu
+` đữ liệu bài chuân bị do sinh viên nộp trên hệ thông phân mềm; ghi lại và báo cáo trưởng
+bộ môn các trường hợp không nộp bài, không dự thi.
+
+ø) Bước 7: CBCT dừng chức năng recording và kết thúc thi.
+
+C. Quy trình thi trắc nghiệm
+
+1. Yêu cầu:
+
+a) Phòng Đào tạo khởi tạo và đưa thông tin về kíp thi, mã lớp thi, môn thị, giảng
+viên phụ trách lên hệ thông thi trực tuyến.
+
+b) Giảng viên được phân công tạo phòng coi thi trên MS Teams với quy mô tối đa
+49 sinh viên/phòng thi, gửi file danh sách dự thi lên MS Teams để người dự thi biết thông
+tin về phòng coi thi.
+
+c©) CBCT và sinh viên phải có mặt trong phòng coi thi trực tuyến ít nhất 30 phút
+trước khi bắt đầu buôi thi đề kiêm tra điêu kiện kỹ thuật.
+
+đ) Đảm bảo ít nhất 01 CBCT giám sát 01 phòng coi thi trực tuyến.
+
+F đ) Sinh viên bật camera trong toàn bộ thời gian có mặt tại phòng coi thi.
+Ñ e) Sinh viên phải thực hiện cài đặt phần mềm thi trắc nghiệm trước khi thi.
+
+ø) CBCT phải theo dõi, giám sát trong suốt quá trình làm bài của sinh viên.
+
+h) CBCT phải thực hiện ghi hình và âm thanh trong toàn bộ thời gian kế từ khi
+sinh viên có mặt tại phòng coi thi trực tuyên cho đến khi kết thúc thi.
+
+2. Quy trình coi thị:
+
+8) Bước 1: CBCT và sinh viên có mặt trong phòng coi thi trực tuyến.
+
+__ b) Bước 2: CBCT kiểm tra điều kiện kỹ thuật của sinh viên dự thi. CBCT chọn
+chê độ Large galery trên MS Teams đề quan sát đủ 7x7 ô hình ảnh trên một màn hình.
+
+c) Bước 3: CBCT bật chức năng ghi (recording) của MS Teams, nhắc sinh viên về
+mã và tên học phân sắp thị, thời gian thi, thực hiện điểm danh, kiêm tra thẻ và thông tin
+sinh viên, phô biên quy chê thị, lưu ý sinh viên không rời vị trí thi trong suốt quá trình
+thi, không tự ý thoát khỏi phân mềm thị, tắt tât cả những phân mêm không liên quan đên
+quá trình thi trắc nghiệm, chỉ đề MS Teams chạy trong suốt quá trình thi.
+
+6
+
+===== PDF page 8 =====
+đ) Bước 4: CBCT cung cấp mật khẩu của bài thi cho sinh viên.
+
+đ) Bước 5: Sinh viên đăng nhập bằng Tài khoản Office 365 (email và mật khẩu
+email), chờ đên giờ làm bài chính thức, tự mở bài thi và làm bài.
+
+e) Bước 6: CBCT nhắc sinh viên khi sắp hết giờ làm bài (trước 05 phút).
+
+_ø) Bước 7: Hết giờ thi, sinh viên nộp bài và đóng/thoát khỏi phần mềm thi. CBCT
+yêu câu tât cả sinh viên rời khỏi phòng coi thi trên MS Teams, dừng chức năng recording
+và kêt thúc thi. CBCT báo cáo Trưởng Bộ môn/nhóm chuyên môn các trường hợp vắng
+thi.
+
+D. Quy trình thi ngoại ngữ theo hình thức trắc nghiệm
+
+1. Yêu cầu:
+
+a) Trung tâm CLA lập danh sách thi (tối đa 40 thí sinh/phòng thì); công bố thời
+gian thị, ca thị của thí sinh và các hướng dân thi trên website của đơn vị; khởi tạo các
+phòng thi trực tuyên tương ứng (MS Teams) trước khi thi.
+
+b) Mỗi phòng coi thi phải có tối thiểu 02 CBCT; có thể bố trí thêm 01 kỹ thuật
+viên hồ trợ (nêu cân).
+
+- c) CBCT và thí sinh phải có mặt trong phòng coi thi trực tuyến ít nhất 30 phút
+í trước thời điểm bắt đầu làm bài đê kiêm tra các điêu kiện kỹ thuật và làm thủ tục dự thi.
+` 8 CBCT phải theo dõi, giám sát thí sinh và các hoạt động của phòng coi thi trong
+suốt ca thi; phải thực hiện ghi hình và ghi âm hoạt động của phòng coi thi trong suốt ca
+thị; phải báo cáo kịp thời các sự cô, các vi phạm quy chế (nếu có).
+
+„ đ) Thí sinh dự thi phải tự chuẩn bị, đáp ứng các điều kiện kỹ thuật (phần cứng,
+phân mêm) theo thông báo thi và phải bật camera đề CBCT có thể giám sát trong suốt
+thời gian thi.
+
+2. Quy trình coi thi:
+
+8) Bước 1: CBCT và thí sinh có mặt trong phòng thi trực tuyến theo lịch đã công
+bô.
+
+b) Bước 2: CBCT kiểm tra điều kiện kỹ thuật của thí viên và bật chức năng ghi
+(recording) của phòng coi thi trực tuyến.
+
+__©) Bước 3: CBCT làm thủ tục dự thi cho thí sinh: điểm danh, kiểm tra thẻ và đối
+chiêu với danh sách thi, phô biên quy chê thi và hướng dẫn làm bài thi.
+
+: đ) Bước 4: Thí sinh đăng nhập bằng Tài khoản Office 365 (email và mật khẩu
+ì email); chờ đên giờ làm bài chính thức và tự mở bài thi.
+: đ) Bước 5: CBCT nhắc thí sinh khi sắp hết giờ làm bài (trước 05 phút).
+
+e) Bước 6: Hết giờ thị, thí sinh nộp bài và thoát khỏi phần mềm thi.
+
+8) Bước 7: CBCT yêu cầu tất cả thí sinh rời khỏi phòng thi trực tuyến; dừng chức
+năng recording; báo cáo Hội đông thi về các trường hợp vắng thị, gặp sự cô kỹ thuật, vi
+phạm quy định thi, nộp biên bản coi thi và kết thúc kíp thi.
+
+7

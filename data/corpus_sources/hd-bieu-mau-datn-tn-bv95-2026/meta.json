@@ -1,0 +1,35 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/bieu-mau-ve-xet-nhan-do-an-(khoa-luan)-tot-nghiep-xet-tot-nghiep-ra-truong-95-post-pAVBWm8oB5iYynq8ArAj",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "bf4a86459a4b846b89cd5d77a50b855a418df42c584ba5e76c53f3ba4e6692d4",
+  "bytes": 14839,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "Mẫu đơn thắc mắc xét Tốt nghiệp xem tại đây (cập nhật ngày 18/05)",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/DATN-TN/MAU-DON-THAC-MAC-TN-18052021.doc"
+    },
+    {
+      "text": "Mẫu đơn thắc mắc xét nhận ĐATN",
+      "href": "https://ctt.hust.edu.vn/Upload/DTDH/files/Bi%E1%BB%83u%20m%E1%BA%ABu/%C4%90ATN%20-%20TN/08_%20%C4%90%C6%A1n%20th%E1%BA%AFc%20m%E1%BA%AFc%20%C4%90ATN.doc"
+    },
+    {
+      "text": "Mẫu đơn xin xét nhận Đồ án tốt nghiệp",
+      "href": "https://ctt.hust.edu.vn/Upload/DTDH/files/Bi%E1%BB%83u%20m%E1%BA%ABu/%C4%90ATN%20-%20TN/maudonxetDATN.doc"
+    },
+    {
+      "text": "Mẫu đơn xin xét tốt nghiệp ra trường",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/DATN-TN/mau_t-sv-03_don_de_nghi_xet_cong_nhan_tot_nghiep(NEW).doc"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=95",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 95 trên e.hust.edu.vn («Biểu mẫu về xét nhận Đồ án (Khóa luận) tốt nghiệp, xét tốt nghiệp ra trường»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.34"
+  }
+}

@@ -1,0 +1,124 @@
+"""One BK-Agent at a time: a named Windows mutex, and a second launch brings the first window forward."""
+from __future__ import annotations
+
+import ctypes
+import sys
+from ctypes import wintypes
+
+MUTEX_NAME = "Local\\BK-Agent.Desktop"
+ERROR_ALREADY_EXISTS = 183
+SW_RESTORE, SW_SHOW = 9, 5
+# pywebview's WinForms window; filtering on it keeps an Explorer window on the T:\BK-Agent folder (same title) out.
+WINDOW_CLASS_PREFIX = "WindowsForms10."
+
+
+class SingleInstance:
+    """Holds the mutex while alive. ``acquired`` is False when another BK-Agent already owns it."""
+
+    def __init__(self, name: str = MUTEX_NAME):
+        self.handle = None
+        self.acquired = True
+        if sys.platform != "win32":
+            return
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateMutexW.restype = wintypes.HANDLE
+        kernel32.CreateMutexW.argtypes = (wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR)
+        self.handle = kernel32.CreateMutexW(None, False, name)
+        self.acquired = bool(self.handle) and ctypes.get_last_error() != ERROR_ALREADY_EXISTS
+        if self.handle and not self.acquired:
+            self.release()
+
+    def release(self) -> None:
+        if self.handle:
+            ctypes.WinDLL("kernel32").CloseHandle(wintypes.HANDLE(self.handle))
+            self.handle = None
+
+
+def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX) -> int | None:
+    """The top-level window called exactly ``title`` whose class starts with ``class_prefix``."""
+    if sys.platform != "win32":
+        return None
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    found: list[int] = []
+    callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def visit(hwnd, _lparam):
+        text, klass = ctypes.create_unicode_buffer(256), ctypes.create_unicode_buffer(256)
+        user32.GetWindowTextW(hwnd, text, 256)
+        user32.GetClassNameW(hwnd, klass, 256)
+        if text.value == title and klass.value.startswith(class_prefix):
+            found.append(hwnd)
+            return False
+        return True
+
+    user32.EnumWindows(callback_type(visit), 0)
+    return found[0] if found else None
+
+
+def bring_forward(title: str) -> bool:
+    """Restore and focus the running BK-Agent window; False when it cannot be found (still starting up)."""
+    hwnd = find_window(title)
+    if not hwnd:
+        return False
+    user32 = ctypes.WinDLL("user32")
+    user32.ShowWindow(wintypes.HWND(hwnd), SW_RESTORE if user32.IsIconic(wintypes.HWND(hwnd)) else SW_SHOW)
+    user32.SetForegroundWindow(wintypes.HWND(hwnd))
+    return True
+
+
+SHOW_EVENT_NAME = r"Local\BK-Agent.Show"
+EVENT_MODIFY_STATE = 0x0002
+WAIT_OBJECT_0 = 0
+
+
+class ShowSignal:
+    """A named Windows event: a second launch sets it, the running app shows its window (also from the tray).
+
+    ``listen`` runs ``on_signal`` on a daemon thread each time the event is set; ``close`` ends it."""
+
+    def __init__(self, name: str = SHOW_EVENT_NAME):
+        self.name = name
+        self.handle = None
+        self._closed = False
+        if sys.platform == "win32":
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.CreateEventW.restype = wintypes.HANDLE
+            kernel32.CreateEventW.argtypes = (wintypes.LPVOID, wintypes.BOOL, wintypes.BOOL, wintypes.LPCWSTR)
+            self.handle = kernel32.CreateEventW(None, False, False, name)  # auto-reset, not set
+
+    def listen(self, on_signal, poll_ms: int = 500):
+        import threading
+
+        def run():
+            kernel32 = ctypes.WinDLL("kernel32")
+            kernel32.WaitForSingleObject.restype = wintypes.DWORD
+            kernel32.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+            while not self._closed and self.handle:
+                if kernel32.WaitForSingleObject(self.handle, poll_ms) == WAIT_OBJECT_0 and not self._closed:
+                    on_signal()
+        thread = threading.Thread(target=run, name="bk-agent-show-signal", daemon=True)
+        thread.start()
+        return thread
+
+    def close(self) -> None:
+        self._closed = True
+        if self.handle:
+            ctypes.WinDLL("kernel32").CloseHandle(wintypes.HANDLE(self.handle))
+            self.handle = None
+
+
+def signal_running(name: str = SHOW_EVENT_NAME) -> bool:
+    """From a second launch: ask the running BK-Agent to show its window. False when no app listens."""
+    if sys.platform != "win32":
+        return False
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.OpenEventW.restype = wintypes.HANDLE
+    kernel32.OpenEventW.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.LPCWSTR)
+    kernel32.SetEvent.argtypes = (wintypes.HANDLE,)
+    handle = kernel32.OpenEventW(EVENT_MODIFY_STATE, False, name)
+    if not handle:
+        return False
+    try:
+        return bool(kernel32.SetEvent(handle))
+    finally:
+        kernel32.CloseHandle(wintypes.HANDLE(handle))

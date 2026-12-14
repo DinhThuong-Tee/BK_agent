@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/01_3%20HD%20hoc%20chuyen%20tiep%20ky%20su%20180%20TC_Final.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/huong-dan-hoc-tap-chuong-trinh-dao-tao-ky-su-chuyen-sau-dac-thu-180tc-41372-post-E4DGZJGbJEs82b6woAa7",
+  "retrieved_on": "2026-11-14",
+  "sha256": "c57bd9f54a568fe47a15cd95789a98a989ba16411943354c251562ec1b650816",
+  "bytes": 200479,
+  "content_type": "application/pdf",
+  "pages": 2,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/01_3%20HD%20hoc%20chuyen%20tiep%20ky%20su%20180%20TC_Final.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=41372",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Hướng dẫn học tập chương trình đào tạo kỹ sư chuyên sâu đặc thù 180TC» trên e.hust.edu.vn"
+  }
+}

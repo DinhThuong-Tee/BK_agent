@@ -1,0 +1,5 @@
+title: Lịch cá nhân
+description: Tạo, đọc, sửa, xóa và nhắc lịch cá nhân ngay trong chat; yêu cầu xác nhận trước khi lưu.
+external: false
+skill: personal-calendar
+builtin: true

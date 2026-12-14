@@ -1,0 +1,48 @@
+{
+  "url": "https://sem.hust.edu.vn/chuong-trinh-cu-nhan-quan-ly-nang-luong",
+  "linked_from": null,
+  "retrieved_on": "2026-11-25",
+  "content_type": "application/pdf",
+  "files": {
+    "em1_k70.pdf": {
+      "programme": "EM1",
+      "url": "https://drive.google.com/file/d/1ztiwfk05AylnNrd-QqPUte4UFJft_QFg/view",
+      "linked_from": "https://sem.hust.edu.vn/chuong-trinh-cu-nhan-quan-ly-nang-luong",
+      "cohort": "K70",
+      "sha256": "ce1f89e240112828ec8fee1201831f520a931f818635a441e2c8cabcddb8e5e4",
+      "pages": 1
+    },
+    "em3_k70.pdf": {
+      "programme": "EM3",
+      "url": "https://drive.google.com/file/d/1TM3JONudz9zJsJYE62foFpmksI30m65R/view",
+      "linked_from": "https://sem.hust.edu.vn/chuong-trinh-tich-hop-quan-tri-kinh-doanh",
+      "cohort": "K70",
+      "sha256": "2408fab242cb7dd0a1fe8ddedd0cdee14e43110f98812566b23bd57393d468e2",
+      "pages": 1
+    },
+    "em5_k70.pdf": {
+      "programme": "EM5",
+      "url": "https://drive.google.com/file/d/1nUlTf2dfdmOpHFAOKPc_Lr81hilOAFY1/view",
+      "linked_from": "https://sem.hust.edu.vn/chuong-trinh-cu-nhan-tai-chinh-ngan-hang",
+      "cohort": "từ K70",
+      "sha256": "2714c9cd07656b3d3161c6187dc1bddffcc94fd669036ea0e11b24b6adb6cf40",
+      "pages": 1
+    },
+    "em-e14_k70.pdf": {
+      "programme": "EM-E14",
+      "url": "https://drive.google.com/file/d/1myFgQG-Dtoo8DCLyvlsxvk_PSh27K70r/view",
+      "linked_from": "https://sem.hust.edu.vn/chuong-trinh-tien-tien-logistics-va-quan-ly-chuoi-cung-ung",
+      "cohort": "K70",
+      "sha256": "6b95bdc6ffb24a3dd394a02b9afe13e564f93b91ff5c552888b67be6311354e1",
+      "pages": 1
+    },
+    "em-e17_k71.pdf": {
+      "programme": "EM-E17",
+      "url": "https://drive.google.com/file/d/153LiRDYeuVPWSdmNiVnz8SQsXlt5c5lr/view",
+      "linked_from": "https://sem.hust.edu.vn/chuong-trinh-tien-tien-ke-toan",
+      "cohort": "từ K71",
+      "sha256": "62cd6dbea024798839a26656c068e4c5a3ad5f60130d889a4341a7420799c474",
+      "pages": 1
+    }
+  }
+}

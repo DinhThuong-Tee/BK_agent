@@ -1,0 +1,25 @@
+{
+  "url": "https://drive.google.com/file/d/1-8jXP7H6J4Rgya4MDknTEynVIr1Oar-A/view",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung",
+  "retrieved_on": "2026-11-14",
+  "sha256": "425b12cfbefffd4aea03d484b44dcdb15f96f36a3e91e4cd545dca1b3ef5d1a5",
+  "bytes": 2338151,
+  "content_type": "application/pdf",
+  "pages": 16,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [
+    "D:20261001081159Z",
+    "D:20261002010345Z",
+    "D:20261002083931+07'00'",
+    "D:20261002083932+07'00'",
+    "D:20261002083932+07'00'",
+    "D:20261002083946+07'00'",
+    "D:20261002083951+07'00'",
+    "D:20261002083933+07'00'",
+    "D:20261002083933+07'00'",
+    "D:20261002083934+07'00'",
+    "D:20261002083946+07'00'",
+    "D:20261002083951+07'00'"
+  ],
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo"
+}

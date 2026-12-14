@@ -1,0 +1,1915 @@
+# Tòa và mốc cho skill Chỉ đường, dựng bằng scripts/wayfinding_build.py từ OSM (© OpenStreetMap contributors).
+# Sửa tay được (giữ nguyên khi dựng lại): name, code, aliases, levels, reviewed, note, hidden, campus; entrances khi có
+# entrances_manual: true (lối vào đặt ở trang duyệt, scripts/wayfinding_review.py).
+# Mốc không có trong OSM: thêm mục có osm: "manual:<tên>" (giữ nguyên khi dựng lại).
+# OSM base: 2026-12-02T12:48:58Z
+places:
+- osm: w824889324
+  name: Ký túc xá A2
+  code: A2
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.002889
+  lon: 105.848898
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824889325
+  name: Ký túc xá A3
+  code: A3
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.00322
+  lon: 105.848588
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w184021007
+  name: Nhà B1
+  code: B1
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.004509
+  lon: 105.846613
+  entrances:
+  - lat: 21.004596
+    lon: 105.846438
+    kind: secondary
+    osm: n11185061831
+  - lat: 21.004566
+    lon: 105.846604
+    kind: main
+    osm: n1944623874
+  - lat: 21.004269
+    lon: 105.846666
+    kind: 'yes'
+    osm: n11830396518
+  units:
+  - Trường Công nghệ Thông tin và Truyền thông
+  reviewed: false
+- osm: w158465661
+  name: Ký túc xá B10
+  code: B10
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.005286
+  lon: 105.847503
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465679
+  name: B13
+  code: B13
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006581
+  lon: 105.847618
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1267842585
+  name: B13b
+  code: B13B
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006734
+  lon: 105.847632
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465669
+  name: Ký túc xá B3
+  code: B3
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.005614
+  lon: 105.847602
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w821304203
+  name: Nhà B4
+  code: B4
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.005976
+  lon: 105.848062
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465676
+  name: Ký túc xá B5
+  code: B5
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.006415
+  lon: 105.846893
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w821304204
+  name: Ký túc xá B5b
+  code: B5B
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006574
+  lon: 105.846899
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465674
+  name: Ký túc xá B6
+  code: B6
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006463
+  lon: 105.846131
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465670
+  name: Ký túc xá B7
+  code: B7
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.006047
+  lon: 105.846107
+  entrances: []
+  units:
+  - Khoa Giáo dục Quốc phòng & An ninh
+  reviewed: false
+- osm: w755376850
+  name: Ký túc xá B7bis
+  code: B7bis
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005665
+  lon: 105.846091
+  entrances: []
+  units:
+  - Khoa Việt Nam học và Tiếng Việt, Trường Đại học Khoa học Xã hội và Nhân văn
+  reviewed: false
+- osm: w158465662
+  name: Ký túc xá B8
+  code: B8
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005248
+  lon: 105.846083
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465681
+  name: B9
+  code: B9
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.006026
+  lon: 105.846888
+  entrances: []
+  units:
+  - Văn phòng Quản lý Ký túc xá Bách khoa
+  reviewed: false
+- osm: w158465672
+  name: C1
+  code: C1
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.007025
+  lon: 105.843172
+  entrances:
+  - lat: 21.006961
+    lon: 105.843397
+    kind: secondary
+    osm: n11104946570
+  - lat: 21.006931
+    lon: 105.843109
+    kind: main
+    osm: n11101880556
+  - lat: 21.006968
+    lon: 105.842803
+    kind: secondary
+    osm: n11104946572
+  units:
+  - Ban Công tác Sinh viên
+  - Ban Đào tạo
+  reviewed: false
+- osm: w158465677
+  name: C10
+  code: C10
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005451
+  lon: 105.844048
+  entrances:
+  - lat: 21.00539
+    lon: 105.844184
+    kind: 'yes'
+    osm: n11181560942
+  - lat: 21.005393
+    lon: 105.843915
+    kind: 'yes'
+    osm: n11181560960
+  - lat: 21.005373
+    lon: 105.843721
+    kind: 'yes'
+    osm: n11181558228
+  units:
+  - Khoa Vật lý kỹ thuật
+  - Trường Vật liệu
+  reviewed: false
+- osm: w821304201
+  name: C10b
+  code: C10B
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005393
+  lon: 105.844489
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w821292438
+  name: C15
+  code: C15
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006037
+  lon: 105.84541
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465666
+  name: C2
+  code: C2
+  aliases: []
+  kind: building
+  campus: true
+  levels: 2
+  lat: 21.006403
+  lon: 105.842319
+  entrances:
+  - lat: 21.006443
+    lon: 105.842153
+    kind: 'yes'
+    osm: n11185061827
+  - lat: 21.006235
+    lon: 105.84248
+    kind: 'yes'
+    osm: n11185061826
+  - lat: 21.006458
+    lon: 105.842484
+    kind: 'yes'
+    osm: n11101880568
+  units:
+  - Đoàn Thanh niên Đại học Bách khoa Hà Nội
+  reviewed: false
+- osm: w183422691
+  name: C3
+  code: C3
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.006566
+  lon: 105.843989
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w770336405
+  name: C3b
+  code: C3B
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006634
+  lon: 105.844841
+  entrances: []
+  units:
+  - Trung tâm Khảo thí ngoại ngữ và Trao đổi văn hóa
+  reviewed: false
+- osm: w183423456
+  name: C4
+  code: C4
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.006177
+  lon: 105.844045
+  entrances: []
+  units:
+  - Trường Hóa và Khoa học sự sống
+  reviewed: false
+- osm: w860063993
+  name: C4b
+  code: C4B
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006367
+  lon: 105.844297
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w183423457
+  name: C5
+  code: C5
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.005772
+  lon: 105.844029
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w183423460
+  name: C6
+  code: C6
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.006188
+  lon: 105.845022
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1184245749
+  name: C7
+  code: C7
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.005589
+  lon: 105.845073
+  entrances:
+  - lat: 21.005751
+    lon: 105.845106
+    kind: 'yes'
+    osm: n11198039447
+  - lat: 21.005429
+    lon: 105.845102
+    kind: 'yes'
+    osm: n11198039455
+  - lat: 21.005173
+    lon: 105.845114
+    kind: 'yes'
+    osm: n11189685808
+  units:
+  - Khoa Khoa học và Công nghệ giáo dục
+  - Khoa Lý luận Chính trị
+  - Khoa Ngoại ngữ
+  - Trường Cơ khí
+  - Trường Điện - Điện tử
+  reviewed: false
+- osm: w158465683
+  name: C9
+  code: C9
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005829
+  lon: 105.842171
+  entrances:
+  - lat: 21.005772
+    lon: 105.842445
+    kind: 'yes'
+    osm: n11770725987
+  units:
+  - Khoa Toán – Tin
+  - Trường Kinh tế
+  reviewed: false
+- osm: w824879676
+  name: D2A
+  code: D2A
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.004854
+  lon: 105.842547
+  entrances: []
+  units:
+  - Nhà hàng Hải Yến Bách Khoa
+  reviewed: false
+- osm: w824879681
+  name: D2B
+  code: D2B
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.004781
+  lon: 105.842888
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w136174988
+  name: D3
+  code: D3
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.004762
+  lon: 105.845002
+  entrances:
+  - lat: 21.004678
+    lon: 105.844747
+    kind: 'yes'
+    osm: n11185061819
+  - lat: 21.004693
+    lon: 105.844982
+    kind: 'yes'
+    osm: n11185061818
+  - lat: 21.00485
+    lon: 105.845295
+    kind: 'yes'
+    osm: n11185061821
+  - lat: 21.00482
+    lon: 105.844983
+    kind: 'yes'
+    osm: n11185061815
+  - lat: 21.004843
+    lon: 105.844774
+    kind: 'yes'
+    osm: n11185061820
+  units:
+  - Skyline Vmac
+  reviewed: false
+- osm: w184021008
+  name: D3-5
+  code: D3-5
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.004533
+  lon: 105.84528
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824879679
+  name: D4
+  code: D4
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.004228
+  lon: 105.842111
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1206671083
+  name: D5
+  code: D5
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.004348
+  lon: 105.844937
+  entrances:
+  - lat: 21.004404
+    lon: 105.844974
+    kind: 'yes'
+    osm: n11185061817
+  - lat: 21.004436
+    lon: 105.84474
+    kind: 'yes'
+    osm: n11185061816
+  units: []
+  reviewed: false
+  note: OSM ghi building=yes; agent đánh dấu thuộc trường, cần chủ dự án xác nhận
+- osm: w158465678
+  name: D6
+  code: D6
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.004322
+  lon: 105.842705
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465671
+  name: D7
+  code: D7
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.004083
+  lon: 105.844895
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465668
+  name: D8
+  code: D8
+  aliases: []
+  kind: building
+  campus: true
+  levels: 11
+  lat: 21.003954
+  lon: 105.842666
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1518312981
+  name: D9
+  code: D9
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.003809
+  lon: 105.844157
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465684
+  name: Nhà TC
+  code: TC
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.002763
+  lon: 105.846449
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824879678
+  name: HUST Digital Hub
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 2
+  lat: 21.004712
+  lon: 105.843296
+  entrances: []
+  units:
+  - Trung tâm Sáng tạo và Khởi nghiệp Sinh viên
+  reviewed: false
+- osm: w183423627
+  name: HiTech
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 5
+  lat: 21.006928
+  lon: 105.844148
+  entrances: []
+  units:
+  - Ban Tuyển sinh – Hướng nghiệp
+  reviewed: false
+- osm: w821304202
+  name: ITIMS
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.005513
+  lon: 105.843553
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w787639814
+  name: Nhà Cựu sinh viên Bách khoa
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 2
+  lat: 21.004696
+  lon: 105.8435
+  entrances:
+  - lat: 21.004768
+    lon: 105.843509
+    kind: main
+    osm: n11185061823
+  units: []
+  reviewed: false
+- osm: w1211287037
+  name: Nhà Trung tâm Phục vụ Tổng hợp Bách khoa
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 3
+  lat: 21.005204
+  lon: 105.846898
+  entrances: []
+  units:
+  - Sacombank
+  - Siêu thị mini Nam Phong
+  - Vinaphone
+  - Văn phòng Trung tâm Phục vụ Bách khoa
+  reviewed: false
+- osm: w136174987
+  name: Nhà thi đấu Bách Khoa
+  code: null
+  aliases:
+  - nhà thi đấu
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.003204
+  lon: 105.846825
+  entrances: []
+  units:
+  - Khoa Giáo dục Thể chất
+  reviewed: false
+- osm: w1213647549
+  name: Phòng thí nghiệm Kỹ thuật in
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 1
+  lat: 21.003212
+  lon: 105.846267
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465680
+  name: Thư viện Tạ Quang Bửu
+  code: null
+  aliases:
+  - thư viện
+  - thư viện TQB
+  - TQB
+  kind: building
+  campus: true
+  levels: 10
+  lat: 21.004424
+  lon: 105.844131
+  entrances:
+  - lat: 21.004668
+    lon: 105.844156
+    kind: main
+    osm: n11179121115
+  - lat: 21.004373
+    lon: 105.844532
+    kind: secondary
+    osm: n11770725980
+  - lat: 21.004208
+    lon: 105.84414
+    kind: secondary
+    osm: n11185061822
+  - lat: 21.004381
+    lon: 105.843738
+    kind: secondary
+    osm: n11770725981
+  units:
+  - Skyline Vmac
+  - Trung tâm Truyền thông và Tri thức số
+  reviewed: false
+- osm: w824879677
+  name: Trung tâm Việt Đức
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: 4
+  lat: 21.004717
+  lon: 105.843163
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w158465659
+  name: Trung tâm liên hợp thực hành công nghệ
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.00401
+  lon: 105.849016
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1219506445
+  name: Trung tâm đào tạo thực hành ĐTVT
+  code: null
+  aliases: []
+  kind: building
+  campus: true
+  levels: null
+  lat: 21.005775
+  lon: 105.847501
+  entrances: []
+  units: []
+  reviewed: false
+- osm: manual:cong-parabol
+  name: Cổng Parabol
+  code: null
+  aliases:
+  - cổng Parabol
+  - cổng Giải Phóng
+  - cổng 17 Giải Phóng
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.00506
+  lon: 105.841615
+  entrances: []
+  units: []
+  reviewed: true
+  note: Hai nút cổng OSM n7966635637, n11179121096; tên Parabol theo tên điểm buýt «Cổng Parabol Đại học Bách Khoa» trong
+    OSM
+- osm: manual:cong-tran-dai-nghia
+  name: Cổng Trần Đại Nghĩa
+  code: null
+  aliases:
+  - cổng Trần Đại Nghĩa
+  - cổng TĐN
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.005053
+  lon: 105.84568
+  entrances:
+  - lat: 21.00503
+    lon: 105.845509
+  - lat: 21.005076
+    lon: 105.845852
+  units: []
+  reviewed: true
+  note: Chủ dự án gộp hai cổng «phía C1, C2» và «phía D3, thư viện» thành một (2026-12-02); điểm giữa hai cụm nút cổng OSM
+    n11180381340, n11180381341, n11183802118 và n10126209534, n10126209670, n10126209676
+- osm: manual:cong-ktx-b3-b10
+  name: Cổng ký túc xá B3-B10
+  code: null
+  aliases:
+  - cổng KTX B3-B10
+  - cổng KTX B3
+  - cổng KTX B10
+  - cổng ký túc xá B3
+  - cổng ký túc xá B10
+  - cổng B3
+  - cổng B10
+  - cổng Tạ Quang Bửu
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.005498
+  lon: 105.847247
+  entrances: []
+  units: []
+  reviewed: true
+  note: Nút cổng OSM n6658352103 trên phố Tạ Quang Bửu, giữa B3 và B10; chủ dự án xác nhận là cổng KTX B3-B10 (2026-12-02).
+    Bốn nút cổng khác dọc phố (n6657913066, n6658352106, n6658027043, n11299745418) chưa có tên, vẫn đi qua được trong đồ
+    thị
+- osm: manual:cong-be-boi-bach-khoa
+  name: Cổng bể bơi Bách Khoa
+  code: null
+  aliases:
+  - cổng bể bơi
+  - cổng ngõ 40
+  - cổng ngõ 40 Tạ Quang Bửu
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.003788
+  lon: 105.846914
+  entrances: []
+  units: []
+  reviewed: true
+  note: Nút cổng OSM n12045346396, n12045346401 ở ngõ 40 Tạ Quang Bửu, cách Bể bơi Bách Khoa (w36732332) khoảng 47 m; chủ
+    dự án xác nhận tên (2026-12-02)
+- osm: manual:cong-dai-co-viet
+  name: Cổng Đại Cồ Việt
+  code: null
+  aliases:
+  - cổng chính
+  - cổng số 1 Đại Cồ Việt
+  kind: gate_group
+  campus: true
+  levels: null
+  lat: 21.007451
+  lon: 105.843109
+  entrances:
+  - lat: 21.007432
+    lon: 105.842649
+  - lat: 21.007471
+    lon: 105.84357
+  units: []
+  reviewed: true
+  note: 'Chủ dự án xác nhận phố Đại Cồ Việt có hai cổng (2026-12-02). Mục chung cho câu không nói rõ cổng nào («từ cổng Đại
+    Cồ Việt»): đi từ cổng nào cho tuyến ngắn hơn; không vẽ, không dùng cho «qua cổng»'
+- osm: manual:cong-dai-co-viet-c2
+  name: Cổng Đại Cồ Việt (phía C2)
+  code: null
+  aliases:
+  - cổng Đại Cồ Việt phía C2
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.007432
+  lon: 105.842649
+  entrances: []
+  units: []
+  reviewed: false
+  note: Nút cổng OSM n7984241342, trước C1 lệch về phía C2. Chủ dự án xác nhận có hai cổng; tên «phía C2» là tên tạm, chờ
+    xác nhận
+- osm: manual:cong-dai-co-viet-hitech
+  name: Cổng Đại Cồ Việt (phía HiTech)
+  code: null
+  aliases:
+  - cổng Đại Cồ Việt phía HiTech
+  kind: gate
+  campus: true
+  levels: null
+  lat: 21.007471
+  lon: 105.84357
+  entrances: []
+  units: []
+  reviewed: false
+  note: Nút cổng OSM n7984241345, trước C1 lệch về phía HiTech. Chủ dự án xác nhận có hai cổng; tên «phía HiTech» là tên tạm,
+    chờ xác nhận
+- osm: w136161119
+  name: Hồ Tiền
+  code: null
+  aliases: []
+  kind: landmark
+  campus: true
+  levels: null
+  lat: 21.004102
+  lon: 105.843352
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824886235
+  name: Nhà A
+  code: A
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001937
+  lon: 105.848779
+  entrances: []
+  units: []
+  reviewed: false
+  note: OSM ghi building=university nhưng nằm ở khu dân cư phía đông nam sân vận động, không thuộc khuôn viên HUST; cần chủ
+    dự án xác nhận
+- osm: w860064001
+  name: A1
+  code: A1
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.002565
+  lon: 105.849224
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w708574183
+  name: Nhà A17
+  code: A17
+  aliases: []
+  kind: building
+  campus: false
+  levels: 6
+  lat: 21.003848
+  lon: 105.847678
+  entrances: []
+  units:
+  - BIDV
+  - Bưu cục Bách Khoa
+  - Nhà sách Bách Khoa
+  - VietinBank
+  reviewed: false
+- osm: w824886237
+  name: Nhà B
+  code: B
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001169
+  lon: 105.847866
+  entrances: []
+  units: []
+  reviewed: false
+  note: OSM ghi building=university nhưng nằm ở khu dân cư phía đông nam sân vận động, không thuộc khuôn viên HUST; cần chủ
+    dự án xác nhận
+- osm: w824889323
+  name: Nhà E
+  code: E
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.003694
+  lon: 105.848219
+  entrances: []
+  units: []
+  reviewed: false
+  note: OSM ghi building=university nhưng nằm ở khu dân cư phía đông nam sân vận động, không thuộc khuôn viên HUST; cần chủ
+    dự án xác nhận
+- osm: w860067449
+  name: E1
+  code: E1
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.002245
+  lon: 105.849516
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067448
+  name: E2
+  code: E2
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.002764
+  lon: 105.849764
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067447
+  name: E3
+  code: E3
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.003218
+  lon: 105.849439
+  entrances: []
+  units:
+  - WinMart+
+  reviewed: false
+- osm: w860064005
+  name: E4
+  code: E4
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.003524
+  lon: 105.849645
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067450
+  name: E5
+  code: E5
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.00176
+  lon: 105.849699
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067451
+  name: E6
+  code: E6
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.00135
+  lon: 105.849581
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067452
+  name: E7
+  code: E7
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001659
+  lon: 105.849193
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824886236
+  name: K1
+  code: K1
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001549
+  lon: 105.848314
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860091288
+  name: K10a
+  code: K10A
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000763
+  lon: 105.84692
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860091289
+  name: K10b
+  code: K10B
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001095
+  lon: 105.847332
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860091291
+  name: K11a
+  code: K11A
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000431
+  lon: 105.845916
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860091290
+  name: K11b
+  code: K11B
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000385
+  lon: 105.846526
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w892230833
+  name: K12
+  code: K12
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000893
+  lon: 105.84564
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1297262166
+  name: K14
+  code: K14
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001354
+  lon: 105.84563
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w892230831
+  name: K16
+  code: K16
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000988
+  lon: 105.846034
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w892230832
+  name: K17
+  code: K17
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.0007
+  lon: 105.846036
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1297262169
+  name: K18
+  code: K18
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000665
+  lon: 105.846502
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067456
+  name: K2
+  code: K2
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001095
+  lon: 105.848976
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067457
+  name: K3
+  code: K3
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000886
+  lon: 105.849172
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067458
+  name: K4
+  code: K4
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000944
+  lon: 105.848056
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067459
+  name: K5
+  code: K5
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000702
+  lon: 105.848195
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067460
+  name: K6
+  code: K6
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000492
+  lon: 105.848383
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067461
+  name: K7
+  code: K7
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000399
+  lon: 105.847868
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067462
+  name: K8
+  code: K8
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000546
+  lon: 105.847589
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860067463
+  name: K9
+  code: K9
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000622
+  lon: 105.847242
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w210720732
+  name: Z10
+  code: Z10
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.00702
+  lon: 105.84838
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w210720584
+  name: Z7
+  code: Z7
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.007788
+  lon: 105.848557
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w210720516
+  name: Z8
+  code: Z8
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.007501
+  lon: 105.84855
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w210721329
+  name: Z9
+  code: Z9
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.007272
+  lon: 105.848586
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1206943180
+  name: ADCBook
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.004662
+  lon: 105.845824
+  entrances: []
+  units: []
+  reviewed: false
+- osm: r22228340
+  name: Bộ Giáo dục và Đào tạo
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.007428
+  lon: 105.847884
+  entrances: []
+  units:
+  - Vietcombank
+  reviewed: false
+- osm: w839899594
+  name: Chung cư 4A Tạ Quang Bửu
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 25
+  lat: 21.007667
+  lon: 105.84715
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w839899595
+  name: Chung cư 8C Tạ Quang Bửu
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 16
+  lat: 21.007042
+  lon: 105.847141
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1267845405
+  name: Công an phường Bạch Mai (Cơ sở 3)
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.000899
+  lon: 105.848554
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1219506439
+  name: Căng tin B5-9
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 1
+  lat: 21.00624
+  lon: 105.84712
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w708521401
+  name: Highlands Coffee
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.004859
+  lon: 105.84589
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w825567108
+  name: Hội trường B6
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 1
+  lat: 21.006236
+  lon: 105.846144
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824889326
+  name: Nhà khách Bách Khoa
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.004093
+  lon: 105.847907
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1272194478
+  name: Nhà tôn
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 1
+  lat: 21.006376
+  lon: 105.847944
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w824889327
+  name: Nhà ăn A1-5
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.004387
+  lon: 105.8476
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1454386012
+  name: Nhà ở 1 - stories 5
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.003895
+  lon: 105.850731
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w377690687
+  name: Thang Long Tech co., Ltd
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 2
+  lat: 21.003531
+  lon: 105.848126
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w840583729
+  name: Trường Tiểu học Tô Hoàng
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.007922
+  lon: 105.849275
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w840613319
+  name: UBND phường Bách Khoa
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.001867
+  lon: 105.846623
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w708533144
+  name: WinMart+
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.002066
+  lon: 105.84641
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1458203540
+  name: college5_BachKhoaHaNoi stories 3
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 3
+  lat: 21.002508
+  lon: 105.846897
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1451587784
+  name: Điểm trạm Y tế Bách Khoa
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.003208
+  lon: 105.848965
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1557811373
+  name: Đình Đại
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: null
+  lat: 21.004576
+  lon: 105.850389
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w839899592
+  name: Đảng uỷ - HĐND - UBND phường Bạch Mai
+  code: null
+  aliases: []
+  kind: building
+  campus: false
+  levels: 4
+  lat: 21.007978
+  lon: 105.848699
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738814459
+  name: 120 Đại Cồ Việt
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.008156
+  lon: 105.845529
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n446044147
+  name: 215 Bạch Mai
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.004656
+  lon: 105.851185
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738814302
+  name: 216-218 Bạch Mai
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.004035
+  lon: 105.850973
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738813467
+  name: 60 Lê Thanh Nghị
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.003419
+  lon: 105.848464
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738813696
+  name: 65 Đại Cồ Việt
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.00791
+  lon: 105.84673
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738813884
+  name: B13 Ký túc xá Bách Khoa
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.006193
+  lon: 105.847306
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n10036774718
+  name: Cổng Parabol Đại học Bách Khoa (cột trước)
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.004506
+  lon: 105.841557
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8895558432
+  name: Gần cổng Parabol ĐH Bách Khoa - 17 Giải Phóng (cột sau)
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.00495
+  lon: 105.841572
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8919736461
+  name: Ký túc xá Đại học Xây dựng
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 20.999692
+  lon: 105.84532
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738815106
+  name: Qua viện tin học Pháp ngữ 20m - Lê Thanh Nghị
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.002872
+  lon: 105.847499
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8766627165
+  name: Sân vận động Bách Khoa - Lê Thanh Nghị
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.002835
+  lon: 105.847614
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8919736462
+  name: Tường rào Đại học KTQD - Trần Đại Nghĩa
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 20.99993
+  lon: 105.845425
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8766627164
+  name: Đại học Bách Khoa
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.006728
+  lon: 105.845035
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n738815089
+  name: Đối diện 58 Lê Thanh Nghị (Qua Ngã 4 Lê Thanh Nghị - Tạ Quang Bửu)
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.00332
+  lon: 105.848621
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8822946815
+  name: Đối diện B13 Ký Túc Xá Bách Khoa
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.006465
+  lon: 105.847234
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n13636478744
+  name: Đối diện cổng Parabol ĐH Bách Khoa (cột trước)
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.005214
+  lon: 105.841189
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n8895558438
+  name: Đối diện cổng Parabol Đại học Bách Khoa (cột sau)
+  code: null
+  aliases: []
+  kind: bus_stop
+  campus: false
+  levels: null
+  lat: 21.004979
+  lon: 105.841196
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w36732332
+  name: Bể bơi Bách Khoa
+  code: null
+  aliases:
+  - bể bơi
+  - bể bơi BK
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.003468
+  lon: 105.847212
+  entrances: []
+  units: []
+  reviewed: false
+- osm: n10720585225
+  name: Chợ Bách Khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.001662
+  lon: 105.845399
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w785554942
+  name: Sân bóng rổ KTX Bách Khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.005832
+  lon: 105.846192
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w947595779
+  name: Sân vận động Bách Khoa
+  code: null
+  aliases:
+  - sân vận động
+  - SVĐ Bách Khoa
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.002206
+  lon: 105.847839
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1219506444
+  name: Trung tâm Y tế Bách khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.005891
+  lon: 105.847529
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1278051289
+  name: Trường Mầm non Bách Khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.001328
+  lon: 105.848646
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w840613326
+  name: Trường Mẫu giáo Bách Khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.002963
+  lon: 105.845025
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w840613321
+  name: Trường Tiểu học Lê Văn Tám
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.003032
+  lon: 105.845457
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w858190902
+  name: Trường Tiểu học Tô Hoàng
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.007962
+  lon: 105.849271
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w1082236842
+  name: Trường Trung học cơ sở & Trung học phổ thông Tạ Quang Bửu
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.002655
+  lon: 105.846544
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w860064004
+  name: Trường Trung học cơ sở Ngô Gia Tự
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.002052
+  lon: 105.850063
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w858190901
+  name: Trường Trung học cơ sở Tô Hoàng
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.00819
+  lon: 105.849691
+  entrances: []
+  units: []
+  reviewed: false
+- osm: w858177153
+  name: Đài phun nước Bách Khoa
+  code: null
+  aliases: []
+  kind: landmark
+  campus: false
+  levels: null
+  lat: 21.006238
+  lon: 105.843129
+  entrances: []
+  units: []
+  reviewed: false

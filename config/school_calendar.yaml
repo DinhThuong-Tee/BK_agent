@@ -1,0 +1,18 @@
+# Lịch năm học HUST: thứ Hai của tuần 1 và các ngày nghỉ lễ, đọc bởi app/core/school_calendar.py.
+# Tuần trong thời khóa biểu (cột «Tuần», ví dụ 2-9,11-18) là tuần của năm học, đếm từ tuần 1.
+# Chỉ chép từ văn bản chính thức đã đối chiếu; không suy đoán năm học chưa có văn bản.
+years:
+  - name: "2026-2027"
+    # Phụ lục Khung kế hoạch năm học 2026-2027 (hd-khung-ke-hoach-nam-hoc-2026, đối chiếu 2026-11-14):
+    # «| 1 | 31/8/26 | Năm học mới 2026-2027 |»; tuần 1 năm học 2027-2028 (dự kiến) là 23/8/27, tức tuần 52.
+    source: hd-khung-ke-hoach-nam-hoc-2026
+    week_one: 2026-08-31
+    weeks: 51
+    # Bảng «Các ngày nghỉ lễ năm học 2026-2027» của cùng phụ lục.
+    holidays:
+      - {from: 2026-09-02, name: Quốc khánh}
+      - {from: 2026-11-24, name: Ngày Văn hóa Việt Nam}
+      - {from: 2027-01-01, name: Tết Dương lịch}
+      - {from: 2027-02-01, to: 2027-02-14, name: Tết Nguyên đán}
+      - {from: 2027-04-26, name: Giỗ tổ Hùng Vương}
+      - {from: 2027-04-30, to: 2027-05-01, name: GP miền Nam và QT lao động}

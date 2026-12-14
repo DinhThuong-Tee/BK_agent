@@ -1,0 +1,1659 @@
+===== PH1 programme https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-vat-ly-ky-thuat-ma-tuyen-sinh-ph1.html =====
+CHƯƠNG TRÌNH ĐÀO TẠO
+VẬT LÝ KỸ THUẬT
+Chương trình đào tạo ĐH ngành Vật lý kỹ thuật (VLKT) với mục đích trang bị cho sinh viên khả năng thiết kế, đề xuất và triển khai các giải pháp kỹ thuật cũng như kỹ năng phân tích và giải quyết vấn đề thực tiễn thông qua các khối kiến thức cơ bản về toán học và vật lý; các kiến thức của ngành học với những định hướng như: Vật liệu và linh kiện điện tử – Công nghệ nano, Năng lượng mặt trời; Quang học – Quang điện tử; Vật lý tin học và lập trình ứng dụng…
+MÃ XÉT TUYỂN:
+PH1
+TỔ HỢP MÔN XÉT TUYỂN:
+A00; A01; K00
+MÃ XÉT TUYỂN:
+PH1
+TỔ HỢP MÔN XÉT TUYỂN:
+A00; A01; K00
+CHỈ TIÊU TUYỂN SINH:
+200
+ĐIỂM TRÚNG TUYỂN CÁC NĂM TRƯỚC:
+THPT
+ĐGTD
+25.64
+(2021)
+23.29
+(2022)
+24.28
+54.68
+(2023)
+Đào tạo nhân lực chất lượng cao cho ngành Vật lý kỹ thuật theo một trong ba định hướng: Vật liệu điện tử và công nghệ nano; Quang học và quang điện tử; Vật lý tin học và lập trình ứng dụng. Sinh viên sau khi tốt nghiệp có kiến thức cốt lõi ngành, có khả năng vận dụng kiến thức chuyên sâu để phân tích thiết kế, xây dựng và phát triển các giải pháp công nghệ, cũng như các hệ thống và dây chuyền thông minh.
+Chuẩn đầu ra
+CTĐT Vật lý kỹ thuật
+Sau khi tốt nghiệp, Kỹ sư Vật lý Kỹ thuật của Trường ĐHBK Hà Nội phải có được:
+1 Kiến thức cơ sở về toán và khoa học rộng và vững chắc để thích ứng tốt với những công việc về khoa học kỹ thuật, chú trọng khả năng áp dụng kiến thức cơ sở và cốt lõi của ngành Vật lý kỹ thuật, sử dụng các công cụ hiện đại để thu thập, phân tích dữ liệu, tham gia thiết kế và đánh giá các giải pháp kỹ thuật, vận hành các dây chuyền sản xuất có ứng dụng kỹ thuật và công nghệ cao
+1.1 Khả năng hiểu biết và áp dụng kiến thức cơ sở toán, vật lý và hiểu biết cơ bản về hóa học, công nghệ thông tin;
+1.2 Khả năng hiểu biết và áp dụng kiến thức cơ sở của ngành học để xác định, phân tích và giải quyết các vấn đề về vật lý và kỹ thuật;
+1.3 Khả năng áp dụng kiến thức cốt lõi của ngành học Vật lý kỹ thuật và các công cụ hiện đại để thu thập, phân tích dữ liệu, tham gia thiết kế và đánh giá các giải pháp kỹ thuật, vận hành các dây chuyền sản xuất có ứng dụng kỹ thuật và công nghệ cao;
+1.4 Có khả năng áp dụng các kiến thức cốt lõi của ngành học Vật lý kỹ thuật để thực hiện, phân tích và giải quyết một vấn đề cụ thể
+Có kỹ năng chuyên nghiệp và phẩm chất cá nhân cần thiết, khả năng tự học và nâng cao trình độ để thành công trong nghề nghiệp
+2.1 Có khả năng lập luận phân tích, phát hiện và giải quyết vấn đề kỹ thuật
+2.2 Có khả năng hiểu biết, để tư duy một cách hệ thống
+2.3 Tính năng động, nghiêm túc và kiên trì
+2.4 Khả năng thử nghiệm, nghiên cứu và khám phá tri thức
+2.5 Đạo đức và trách nhiệm nghề nghiệp.
+2.6 Hiểu biết các vấn đề đương đại và ý thức học suốt đời.
+Có kỹ năng xã hội cần thiết, khả năng sử dụng ngoại ngữ để làm việc hiệu quả trong nhóm và trong môi trường quốc tế
+3.1 Kỹ năng hợp tác, tổ chức và làm việc theo nhóm
+3.2 Kỹ năng giao tiếp hiệu quả thông qua viết, thuyết trình, thảo luận, sử dụng hiệu quả các công cụ và phương tiện hiện đại.
+3.3 Kỹ năng sử dụng tiếng Anh hiệu quả trong công việc, đạt điểm TOEIC 500 trở lên.
+Có năng lực tham gia thiết kế, khả năng hình thành ý tưởng để thiết kế, xây dựng, đưa ra giải pháp kỹ thuật trong nghiên cứu và sản xuất
+4.1 Nhận thức về mối liên hệ mật thiết và ảnh hướng của giải pháp kỹ thuật với các yếu tố kinh tế, xã hội và môi trường trong thế giới toàn cầu hóa
+4.2 Năng lực nhận biết vấn đề và hình thành ý tưởng giải pháp kỹ thuật, khả năng tham gia xây dựng dự án
+4.3 Năng lực tham gia thiết kế hệ thống/quá trình/sản phẩm/giải pháp kỹ thuật
+4.4 Năng lực tham gia thực thi/chế tạo/triển khai hệ thống/quá trình/sản phẩm/giải pháp kỹ thuật.
+CƠ HỘI HỌC BỔNG VÀ HỖ TRỢ HỌC TẬP
+Học bổng và hỗ trợ tài chính
+Bên cạnh nguồn học bổng và hỗ trợ tài chính của Trường ĐHBK Hà Nội, sinh viên theo học ngành VLKT có cơ hội nhận:
+100 triệu đồng học bổng dành cho sinh viên có hoàn cảnh khó khăn, sinh viên có thành tích xuất sắc trong học tập và nghiên cứu khoa học.
+Sinh viên được hỗ trợ và tạo điều kiện để có thể xin học bổng từ các quỹ học bổng quốc tế và cơ hội đi trao đổi và thực tập ở nước ngoài.
+Ngoài ra, sinh viên có khả năng giảng dạy và nghiên cứu tốt có thể tham gia làm trợ giảng (Teaching Assistant – TA, hỗ trợ các thầy cô giảng dạy), hay trợ lý nghiên cứu (Research Assistant – RA, hỗ trợ và cùng làm nghiên cứu với các thầy cô tại hệ thống các phòng thí nghiệm của Viện), kèm theo Chứng nhận chính thức của Viện để sau này các em có điều kiện thuận lợi xin học bổng du học. Hiện tại, Viện là đơn vị duy nhất triển khai các chương trình này trong Trường.
+Học tích hợp cử nhân – thạc sỹ: sinh viên có cơ hội được nhận học bổng miễn giảm học phí của Nhà trường, học bổng hỗ trợ đào tạo sau đại học của các tập đoàn, tổng công ty trong và ngoài nước.
+Học bổng trao đổi sinh viên và cơ hội thực tập
+Sinh viên có cơ hội tham gia các chương trình trao đổi học tập, nghiên cứu hoặc học chuyển tiếp tại các trường đối tác danh tiếng tại các nước tiên tiến như: Đức, Pháp, Mỹ, Singapore, Nhật Bản, Hàn Quốc,…
+Ngoài ra, trong quá trình học sinh viện được thực tập trải nghiệm môi trường làm việc thực tế tại các doanh nghiệp đối tác của Viện.
+THỜI GIAN ĐÀO TẠO
+ĐÀO TẠO CỬ NHÂN
+(4 năm)
+Cử nhân định hướng các lĩnh vực: Vật liệu điện tử và CN nano; Quang học – Quang điện tử; Vật lý tin học – lập trình ứng dụng; Phân tích – đo lường vật lý.
+ĐÀO TẠO
+KỸ SƯ CHUYÊN SÂU ĐẶC THÙ
+(5,5 năm)
+Ba chuyên ngành: Vật liệu điện tử và Công nghệ nano; Quang học và Quang điện tử; Vật lý tin học và lập trình ứng dụng.
+ĐÀO TẠO TÍCH HỢP
+CỬ NHÂN – THẠC SĨ
+(5,5 năm)
+Cử nhân – Thạc sĩ Vật lý kỹ thuật;
+Cử nhân – Thạc sĩ Vật lý lý thuyết.
+KIẾN THỨC ĐÀO TẠO
+Kiến thức
+Có kiến thức cơ sở về toán và khoa học rộng, vững chắc để thích ứng tốt với những công việc về khoa học kỹ thuật
+Chú trọng khả năng áp dụng kiến thức cơ sở và cốt lõi của ngành VLKT
+Sử dụng các công cụ hiện đại để thu thập, phân tích dữ liệu, tham gia thiết kế và đánh giá các giải pháp kỹ thuật, vận hành các dây chuyền sản xuất có ứng dụng kỹ thuật và công nghệ cao.
+Kỹ năng
+Kỹ năng chuyên nghiệp và phẩm chất cá nhân cần thiết, khả năng tự học và nâng cao trình độ để thành công trong nghề nghiệp;
+Kỹ năng xã hội cần thiết, khả năng sử dụng ngoại ngữ để làm việc hiệu quả trong nhóm và môi trường quốc tế;
+Năng lực tham gia thiết kế, khả năng hình thành ý tưởng để thiết kế, xây dựng, đưa ra giải pháp kỹ thuật trong nghiên cứu và sản xuất.
+Ngoại ngữ
+Sử dụng hiệu quả ngôn ngữ Tiếng Anh trong giao tiếp và công việc, đạt điểm TOEIC từ 500 trở lên
+Chi tiết khối kiến thức tại đây:
+Giới thiệu PH1
+,
+Khung CTĐT
+CƠ HỘI VIỆC LÀM
+Các vị trí việc làm tiêu biểu:
+Kỹ sư nghiên cứu và phát triển sản phẩm (Kỹ sư R&D), kỹ sư vận hành trong các tập đoàn, công ty sản xuất sử dụng công nghệ cao như Tổng công ty công nghiệp công nghệ cao Viettel, VinES, Rạng Đông, Samsung, LG, Seoul Semiconductor, BoViet, Jinko Solar…;
+Kỹ sư phân tích, kiểm soát chất lượng (QC), kỹ sư đảm bảo chất lượng (QA) trong các tập đoàn, công ty sản xuất sử dụng công nghệ cao như Tổng công ty công nghiệp công nghệ cao Viettel, VinES, Rạng Đông, Samsung, LG, Seoul Semiconductor, BoViet, Jinko Solar…;
+Giảng viên, chuyên gia nghiên cứu ở các Đại học và Viện nghiên cứu trọng điểm trong nước và quốc tế;
+Khởi nghiệp trong lĩnh vực thiết bị, hệ thống thông minh ứng dụng các công nghệ mới trong lĩnh vực vật lý kỹ thuật (vật lý hiện đại, công nghệ nano,…);
+Kỹ sư phần mềm tại các công ty phần mềm (với các bạn tốt nghiệp chuyên ngành Vật lý tin học)
+100% sinh viên có việc làm sau 01 năm tốt nghiệp với mức lương trung bình từ
+11-15 triệu đồng/tháng
+SINH VIÊN TIÊU BIỂU
+Bà Đinh Hoài Giang
+Tổng Giám đốc & Chủ tịch HĐQT CTCP Secoin
+Anh Cao Xuân Dục
+Kỹ sư phát triển
+Tổng công ty Công nghiệp CNC Viettel.
+Anh Nguyễn Tuấn Nam
+Kỹ sư sản xuất, công ty Towerjazz Panasonic Semiconductor Co.
+===== PH2 programme https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-dao-tao-ky-thuat-hat-nhan-ph2.html =====
+CHƯƠNG TRÌNH ĐÀO TẠO
+KỸ THUẬT HẠT NHÂN
+ĐHBK Hà Nội là cơ sở đào tạo hàng đầu về Kỹ thuật Hạt nhân tại Việt nam từ năm 1970. Mục tiêu của chương trình là đào tạo nhân lực có trình độ cao trong vận hành, nghiên cứu, thiết kế và phát triển các hệ thống thiết bị Hạt nhân tiên tiến với kỹ năng làm việc trong nhóm đa ngành và môi trường quốc tế.
+MÃ XÉT TUYỂN:
+PH2
+TỔ HỢP MÔN XÉT TUYỂN:
+A00; A01; K00
+MÃ XÉT TUYỂN:
+PH2
+TỔ HỢP MÔN XÉT TUYỂN:
+A00; A01; K00
+CHỈ TIÊU TUYỂN SINH:
+40
+ĐIỂM TRÚNG TUYỂN CÁC NĂM TRƯỚC:
+THPT
+ĐGTD
+24.48
+(2021)
+23.29
+(2022)
+22.31
+52.56
+(2023)
+Đào tạo nhân lực chất lượng cao trong lĩnh vực Kỹ thuật Hạt nhân:
+Kiểm tra không phá hủy mẫu trong công nghiệp dầu khí, xây dựng, năng lượng, giao thông,…; Đo đạc bức xạ, phân tích môi trường; Liều lượng và an toàn bức xạ trong Y tế; Chiếu bức xạ bảo quản thực phẩm; Thiết kế, lắp ráp và vận hành thiết bị đo đạc bức xạ ứng dụng trong công nghiệp, nông nghiệp và Y tế; Năng lượng hạt nhân: tính toán lò phản ứng hạt nhân, thủy nhiệt và an toàn hạt nhân
+CƠ HỘI HỌC BỔNG VÀ HỖ TRỢ HỌC TẬP
+Học bổng và hỗ trợ tài chính
+Bên cạnh nguồn học bổng và hỗ trợ tài chính của Trường, sinh viên ngành Kỹ thuật Hạt nhân có cơ hội được trao:
+Học bổng cho sinh viên xuất sắc do các công ty Nhật Bản tài trợ
+Học tích hợp cử nhân – thạc sỹ: sinh viên có cơ hội được nhận học bổng miễn giảm học phí của Nhà trường, học bổng hỗ trợ đào tạo sau đại học của các tập đoàn, tổng công ty trong và ngoài nước.
+Học bổng trao đổi sinh viên và cơ hội thực tập
+3-5 suất tham quan 1 tuần tại các Tập đoàn công nghiệp Hạt nhân Nhật Bản
+Có cơ hội tham gia chương trình trao đổi sinh viên SAKURA tại Nhật Bản
+Học Thạc sỹ kết hợp (1 năm tại Đại học Nagaoka) với nhiều học bổng hỗ trợ
+Sinh viên có cơ hội tham gia các chương trình trao đổi học tập, nghiên cứu hoặc học chuyển tiếp tại các trường đối tác danh tiếng tại Nhật Bản, Hàn Quốc, .v.v
+Ngoài ra, trong quá trình học sinh viện được thực tập trải nghiệm môi trường làm việc thực tế tại các tập đoàn, doanh nghiệp, viện nghiên cứu đối tác của Viện.
+THỜI GIAN ĐÀO TẠO
+ĐÀO TẠO CỬ NHÂN
+(4 năm)
+Theo 2 định hướng:
+KT Hạt nhân Ứng dụng
+Vật lý Y học Bức xạ
+ĐÀO TẠO
+KỸ SƯ CHUYÊN SÂU ĐẶC THÙ
+(5,5 năm)
+Theo 2 định hướng:
+KT Hạt nhân Ứng dụng
+Vật lý Y học Bức xạ
+ĐÀO TẠO TÍCH HỢP
+CỬ NHÂN – THẠC SĨ
+(5,5 năm)
+Theo 2 định hướng:
+KT Hạt nhân Ứng dụng
+Vật lý Y học Bức xạ
+KIẾN THỨC ĐÀO TẠO
+Kiến thức
+Có kiến thức cơ sở về toán và khoa học vững chắc để thích ứng tốt với những công việc về công nghệ – kỹ thuật, chú trọng khả năng áp dụng kiến thức cơ sở và cốt lõi của ngành Kỹ thuật hạt nhân, sử dụng các công cụ hiện đại để thu thập, phân tích dữ liệu, tham gia thiết kế và đánh giá các giải pháp kỹ thuật, vận hành các hệ thiết bị ứng dụng kỹ thuật và công nghệ cao.
+Kỹ năng
+Có kỹ năng chuyên nghiệp cần thiết, có khả năng tự học và nâng cao trình độ để thành công trong nghề nghiệp;
+Có kỹ năng xã hội cần thiết, kỹ năng mềm để làm việc hiệu quả trong nhóm và trong môi trường quốc tế;
+Có năng lực tham gia thiết kế, khả năng hình thành ý tưởng để thiết kế, xây dựng, đưa ra giải pháp kỹ thuật trong vận hành và nghiên cứu.
+Ngoại ngữ
+Sử dụng tiếng Anh hiệu quả trong giao tiếp và công việc, đạt điểm TOEIC 500 trở lên.
+Chi tiết khối kiến thức tại đây:
+Giới thiệu PH2
+,
+Khung CTĐT
+CƠ HỘI VIỆC LÀM
+Các vị trí việc làm tiêu biểu:
+Cán bộ kỹ thuật tại các cơ sở công nghiệp sử dụng kỹ thuật hạt nhân, đo lường và phân tích bức xạ, kiểm tra không phá hủy, đo mức bằng phóng xạ, … (Tổng công ty lắp máy LILAMA, Trung tâm đánh giá không phá hủy, công ty dịch vụ kỹ thuật hang không, .v.v.)
+Cán bộ, giảng viên, nhà khoa học tại các viện nghiên cứu, trường đại học trong và ngoài nước có sử dụng nguồn phóng xạ, máy gia tốc, lò phản ứng hạt nhân (Viện Năng lượng Nguyên tử Việt Nam, Viện Nghiên cứu Hạt nhân Đà Lạt, Viện Khoa học Kỹ thuật Hạt nhân, Trung tâm Chiếu xạ)
+Cán bộ kỹ thuật các doanh nghiệp, công ty tư vấn – dịch vụ – chuyển giao công nghệ
+Cán bộ quản lý và nghiên cứu tại các cơ quan liên quan đến bức xạ hạt nhân (Cục An toàn bức xạ hạt nhân, Cục Năng lượng nguyên tử, Sở khoa học công nghệ các tỉnh thành)
+Làm việc tại bệnh viện và các cơ sở y tế với vai trò là kỹ sư y vật lý
+Hầu hết có việc làm sau 1 năm tốt nghiệp với mức lương phổ biến từ 6 – 10 triệu đồng/tháng.
+CỰU SINH VIÊN & VỊ TRÍ VIỆC LÀM TIÊU BIỂU
+ThS. Tạ Thị Vân Anh
+Tổng Giám đốc
+Công ty Phần mềm CNTT ứng dụng trong Y tế – ISOFH
+ThS. Trần Bá Bách
+Kỹ sư trưởng
+Bệnh viện Vinmec
+ThS. Lưu Nam Hải
+Thanh sát viên
+Cơ quan Năng lượng Nguyên tử Quốc tế IAEA
+PGS.TS. Nguyễn Tuấn Khải
+Cục trưởng
+Cục An toàn Bức xạ và Hạt nhân
+PGS.TS. Vương Hữu Tấn
+Chủ tịch
+Hội Năng lượng Nguyên tử Việt Nam
+TS. Trần Ngọc Toàn
+Chủ tịch
+Hội Vật lý Y khoa Việt Nam
+TS. Lê Trường Sơn
+Nghiên cứu viên
+PTN Đo đạc Vật lý
+Viện Tiêu chuẩn Đo lường Mỹ (NIST)
+TS. Phan Sơn Hải
+Viện trưởng
+Viện Nghiên cứu Hạt nhân Đà Lạt
+ThS. Nguyễn An Trung
+Giám đốc
+Trung tâm Hỗ trợ Kỹ thuật An toàn Bức xạ và Ứng phó sự cố (VARANS)
+ThS. Nguyễn Công Chiến
+System Design Section
+Medical & Advanced Equipment Unit
+Sumitomo Heavy Industries, Ltd, Japan
+TS. Hồ Hải Quân
+Nghiên cứu viên
+Viện Năng lượng Nguyên tử Nhật Bản (JAEA)
+KS. Lê Minh Tiến
+Chuyên gia NDT bậc III
+Cty CP Lắp máy & TN Cơ điện EMETC
+KS. Vũ Quang Hưng
+Chuyên gia NDT bậc III
+Cty CP Lắp máy & TN Cơ điện EMETC
+ThS. Trần Đăng Mạnh
+Trưởng phòng
+Phòng Hỗ trợ Kỹ thuật
+Trung tâm đánh giá không phá huỷ NDE (VINATOM)
+TS. Phạm Như Việt Hà
+Giám đốc
+Trung tâm Năng lượng Hạt nhân
+Viện Khoa học Kỹ thuật Hạt nhân (VINATOM)
+KS. Cao Văn Hiệp
+Nghiên cứu viên
+Viện Hoá Học Môi trường Quân sự, Bộ Quốc Phòng
+ThS. Mai Thái Học
+Kỹ sư Y Vật lý
+Trung tâm Y học Hạt nhân và Ung bướu
+Bệnh viện Bạch Mai
+ThS. Nguyễn Thị Thanh Hồng
+Kỹ sư Y Vật lý
+Khoa Y học Hạt nhân
+Bệnh viện 103
+===== PH3 programme https://sep.hust.edu.vn/dao-tao/he-dai-hoc/chuong-trinh-dao-tao-dai-hoc-vat-ly-y-khoa-ph3.html =====
+CHƯƠNG TRÌNH ĐÀO TẠO
+VẬT LÝ Y KHOA
+Vật lý Y khoa (Medical Physics) là ngành thuộc lĩnh vực khoa học ứng dụng, áp dụng các kiến thức, quy luật và hiện tượng vật lý cũng như các giải pháp kỹ thuật, công nghệ vào sinh học và y tế với mục đích chăm sóc sức khỏe cộng đồng. Ngành Vật lý Y khoa tập trung nghiên cứu giải quyết các vấn đề liên quan đến áp dụng Bức xạ Ion hóa trong chẩn đoán và điều trị bệnh, đặc biệt là ung thư. Sinh viên tốt nghiệp ngành Vật lý Y khoa sẽ có cơ hội trở thành một bộ phận của đội ngũ y khoa, làm việc trong môi trường Bệnh viện và các cơ sở liên quan đến Y tế và lĩnh vực khoa học sức khỏe.
+MÃ XÉT TUYỂN:
+PH3
+TỔ HỢP MÔN XÉT TUYỂN:
+A00; A01; A02; K00
+CHỈ TIÊU TUYỂN SINH:
+60
+ĐIỂM TRÚNG TUYỂN CÁC NĂM TRƯỚC:
+THPT
+ĐGTD
+25.36
+(2021)
+23.29
+(2022)
+24.02
+53.02
+(2023)
+Vật lý Y khoa (Medical Physics) chính thức được tổ chức ISCO (International Standard Classification of Occupation) công nhận đưa vào danh mục nghề nghiệp từ năm 2011. Các kỹ sư Vật lý Y khoa, thường gọi là Kỹ sư Y Vật lý (Medical Physicist) làm việc trong các lĩnh vực khác nhau của quản lý chăm sóc sức khỏe, cung cấp dịch vụ, cũng như thực hiện các nghiên cứu và phát triển trong y tế; góp phần duy trì và cải thiện chất lượng, an toàn và hiệu quả của các dịch vụ chăm sóc sức khỏe thông qua các hoạt động hướng tới bệnh nhân trong trường hợp yêu cầu có hành động và tham vấn của chuyên gia. Như vậy,  Vật lý Y khoa là cầu nối giữa Vật lý và Y tế, giữa bác sỹ và công nghệ; các kỹ sư Y Vật lý giữ vai trò quan trọng trong 3 lĩnh vực chính như:
+Chẩn
+đoán
+hình
+ảnh
+(Diagnostic and Interventional Radiology)
+Kiểm tra, đảm bảo chất lượng (QA/QC) các thiết bị ghi hình chẩn đoán như X-Quang, CT, IMR, siêu âm. Đảm bảo an toàn bức xạ cho bệnh nhân và nhân viên y tế, kiểm soát liều bức xạ đối với các bệnh nhân, phụ nữ mang thai, liều thai nhi và đối với các kỹ thuật chụp can thiệp, chụp CT và các kỹ thuật chụp khác.
+Xạ
+trị
+(Radiation Oncology)
+Phối hợp cùng các bác sĩ, lập kế hoạch điều trị cho bệnh nhân ung thư. Kiểm tra,  đảm bảo chất lượng (QA/QC) đối với các máy gia tốc và các thiết bị xạ trị, thiết lập  các đặc tính chùm tia bức xạ chuẩn liều  bức xạ để điều trị bệnh ung thư. Đảm bảo tính  chính xác và an toàn của quá trình điều trị
+Y
+học
+hạt
+nhân
+(Nuclear Medicine)
+Kiểm tra chất lượng hình ảnh. Kiểm tra, đảm bảo chất lượng (QA/QC) các thiết bị ghi hình chẩn đoán y học hạt nhân như PET, SPECT, PET/CT, SPECT/CT, sử dụng dược chất phóng xạ. Chuẩn liều, đánh giá liều bệnh nhân.
+CƠ HỘI HỌC BỔNG VÀ HỖ TRỢ HỌC TẬP
+Học bổng và hỗ trợ tài chính
+Bên cạnh nguồn học bổng và hỗ trợ tài chính của Trường ĐHBK Hà Nội, sinh viên theo học ngành Vật lý Y khoa có cơ hội nhận:
+Học bổng dành cho sinh viên có hoàn cảnh khó khăn, sinh viên có thành tích xuất sắc trong học tập và nghiên cứu khoa học.
+Sinh viên được hỗ trợ và tạo điều kiện để có thể xin học bổng từ các quỹ học bổng quốc tế và cơ hội đi trao đổi và thực tập ở nước ngoài.
+Ngoài ra, sinh viên có khả năng giảng dạy và nghiên cứu tốt có thể tham gia làm trợ giảng (Teaching Assistant – TA, hỗ trợ các thầy cô giảng dạy), hay trợ lý nghiên cứu (Research Assistant – RA, hỗ trợ và cùng làm nghiên cứu với các thầy cô tại hệ thống các phòng thí nghiệm của Viện), kèm theo Chứng nhận chính thức của Viện để sau này các em có điều kiện thuận lợi xin học bổng du học. Hiện tại, Viện là đơn vị duy nhất triển khai các chương trình này trong Trường.
+Học bổng trao đổi sinh viên và cơ hội thực tập
+Sinh viên có cơ hội tham gia các chương trình trao đổi học tập, nghiên cứu hoặc học chuyển tiếp tại các trường đối tác danh tiếng tại Nhật Bản, Hàn Quốc, .v.v
+Ngoài ra, trong quá trình học sinh viện được thực tập trải nghiệm môi trường làm việc thực tế tại các tập đoàn, doanh nghiệp, viện nghiên cứu đối tác của Viện.
+THỜI GIAN ĐÀO TẠO
+ĐÀO TẠO CỬ NHÂN
+(4 năm)
+Cử nhân Vật lý Y khoa
+KIẾN THỨC ĐÀO TẠO
+Kiến thức:
+Kiến thức cơ sở về toán và khoa học vững chắc để thích ứng tốt với những công việc về công nghệ – kỹ thuật, chú trọng khả năng áp dụng kiến thức cơ sở và cốt lõi của ngành Vật lý Y khoa, sử dụng các công cụ hiện đại để thu thập, phân tích dữ liệu, tham gia thiết kế và đánh giá các giải pháp kỹ thuật, vận hành các hệ thiết bị ứng dụng kỹ thuật và công nghệ cao.
+Kiến thức về cơ sở ngành và chuyên ngành Vật lý Y khoa như cơ sở vật lý y học bức xạ, sinh học bức xạ, ghi đo bức xạ, liều lượng học, an toàn bức xạ, chẩn đoán hình ảnh, xạ trị, y học hạt nhân…
+Kỹ năng:
+Có kỹ năng chuyên nghiệp cần thiết, có khả năng tự học và nâng cao trình độ để thành công trong nghề nghiệp;
+Có kỹ năng xã hội cần thiết, kỹ năng mềm để làm việc hiệu quả trong nhóm và trong môi trường quốc tế;
+Có năng lực tham gia thiết kế, khả năng hình thành ý tưởng để thiết kế, xây dựng, đưa ra giải pháp kỹ thuật trong vận hành và nghiên cứu.
+Ngoại ngữ:
+Sử dụng tiếng Anh hiệu quả trong giao tiếp và công việc, đạt điểm TOEIC 500 trở lên.
+Chi tiết khối kiến thức tại đây:
+Khung CTĐT
+CƠ HỘI VIỆC LÀM
+Các vị trí làm việc tiêu biểu:
+Kỹ sư Y Vật lý tại bệnh viện, trung tâm y tế, các khoa Xạ trị ung bướu, Xạ hình chẩn đoán hình ảnh, Y học hạt nhân, X-quang; (BV K, BV TƯQĐ 108, BV Ung bướu HN, BV E, BV Việt Nhật, BV Bạch Mai, BV Hợp lực, BV VinMec, BV Thu Cúc, BV các Tỉnh, Huyện …v.v)
+Cán bộ kỹ thuật Các doanh nghiệp, công ty tư vấn – dịch vụ – chuyển giao công nghệ liên quan đến kỹ thuật X-quang, kỹ thuật xạ trị, y học hạt nhân;
+Cán bộ kỹ thuật tham gia hoạt động bảo trì, bảo dưỡng và sửa chữa các linh kiện, máy móc đảm bảo hoạt động ổn định của hệ thống thiết bị y tế (Elekta, Varian)
+Cán bộ, giảng viên, nhà khoa học tại các viện nghiên cứu, trường đại học trong và ngoài nước về lĩnh vực Vật lý Y khoa
+Cán bộ nghiên cứu, quản lý tại các cơ quan, tổ chức liên quan đến Vật lý y khoa và lĩnh vực khoa học sức khỏe
+100% sinh viên có cơ hội việc làm sau 01 năm tốt nghiệp với mức lương từ
+8-10 triệu đồng/tháng.
+===== PH1 curriculum https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-vat-ly-ky-thuat.html =====
+Khung chương trình tổng quan từ K70
+Khung chương trình tổng quan K69
+Khối kiến thức
+(Professional component)
+Tín chỉ
+(Credit)
+Ghi chú
+(Note)
+Giáo dục đại cương
+(General Education)
+51
+Toán và khoa học cơ bản
+(Mathematics and basic sciences)
+32
+Thiết kế phù hợp theo nhóm ngành đào tạo
+(Major oriented)
+Lý luận chính trị
+Pháp luật đại cương
+(Law and politics)
+13
+Theo quy định của Bộ GD&ĐT
+(in accordance with regulations of Vietnam Ministry of Education and Training)
+GDTC/GD QP-AN
+(Physical Education/ Military Education)
+Military Education is for Vietnamese student only.
+–
+Tiếng Anh
+(English)
+8
+Gồm 2 học phần Tiếng Anh cơ bản
+(02 basic English courses)
+Giáo dục chuyên nghiệp
+(
+Professional Education
+)
+81
+Cơ sở và cốt lõi ngành
+(Basic and Core of Engineering)
+48
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+(consist of at least 1÷3 projects)
+Kiến thức bổ trợ
+(Soft skills)
+9
+Gồm hai phần kiến thức bắt buộc:
+Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ năng khác (6TC);
+Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+Social/Start-up/other skill (6 credits);
+Technical Writing and Presentation (3 credits).
+Tự chọn theo môđun
+(Elective Module)
+16
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+Elective module provides specialized knowledge oriented towards different concentrations.
+Thực tập kỹ thuật
+(Engineering Practicum)
+2
+Thực hiện từ trình độ năm thứ ba
+(scheduled for third year or above)
+Đồ án tốt nghiệp cử nhân
+(Bachelor Thesis)
+6
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và phù hợp với nội dung thực tập tốt nghiệp.
+(Topic must be relevant to major and knowledge gained during engineering practicum).
+Tổng cộng
+(
+Total
+)
+126 tín chỉ + 8 tín chỉ ngoại ngữ
+Khung CTĐT chi tiết:
+TT
+MÃ SỐ
+TÊN HỌC PHẦN
+KHỐI LƯỢNG
+(TC)
+KỲ HỌC
+1
+2
+3
+4
+5
+6
+7
+8
+Giáo dục thể chất (Physical Education)
+5
+1
+PE1014
+Lý luận thể dục thể thao
+(Sport Theory)
+1(0-0-2-0)
+0
+2
+Tự chọn trong danh mục
+Tự chọn thể dục 1
+(Elective course 1)
+1(0-0-2-0)
+0
+3
+Tự chọn thể dục 2
+(Elective course 2)
+1(0-0-2-0)
+0
+4
+Tự chọn thể dục 3
+(Elective course 3)
+1(0-0-2-0)
+0
+5
+Tự chọn thể dục 4
+(Elective course 4)
+1(0-0-2-0)
+0
+Giáo dục Quốc phòng – An ninh (Military Education) (165 tiết)
+6
+MIL1210
+Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam
+(Vietnam Communist Party’s Direction on the National Defense)
+0(3-0-0-6)
+0
+7
+MIL1220
+Công tác quốc phòng và an ninh
+(Introduction to the National Defense)
+0(3-0-0-6)
+0
+8
+MIL1230
+Quân sự chung
+(General Military Education)
+0(1-0-1-4)
+0
+9
+MIL1240
+Kỹ thuật chiến đấu bộ binh và chiến thuật
+(Infantry combat techniques and tactics)
+0(0-0-4-8)
+0
+Tiếng Anh
+8
+10
+FL1131
+Tiếng Anh cơ sở I
+(General English I)
+4(2-4-0-8)
+0
+11
+FL1132
+Tiếng Anh cơ sở II
+(General English II)
+4(2-4-0-8)
+4
+12
+FL1133
+Tiếng Anh cơ sở III
+(General English III)
+4(2-4-0-8)
+4
+Lý luận chính trị + Pháp luật đại cương
+13
+13
+SSH1111
+Triết học Mác-Lênin
+(Philosophy of Marxism and Leninism)
+3(2-1-0-6)
+3
+14
+SSH1121
+Kinh tế chính trị Mác-Lênin
+(Political Economics of Marxism and Leninism)
+2(2-0-0-4)
+2
+15
+SSH1131
+Chủ nghĩa xã hội khoa học
+(Scientific Socialism)
+2(2-0-0-4)
+2
+16
+SSH1141
+Lịch sử Đảng cộng sản Việt Nam
+(History of Vietnamese Communist Party)
+2(2-0-0-4)
+2
+17
+SSH1151
+Tư tưởng Hồ Chí Minh
+(Ho Chi Minh Ideology)
+2(2-0-0-4)
+2
+18
+EM1170
+Pháp luật đại cương
+(Introduction to the Legal Environment)
+2(2-0-0-4)
+2
+Khối kiến thức Toán và Khoa học cơ bản
+32
+19
+MI1111
+Giải tích I
+(Calculus I)
+4(3-2-0-8)
+4
+20
+MI1121
+Giải tích II
+(Calculus II)
+3(2-2-0-6)
+3
+21
+MI1131
+Giải tích III
+(Calculus III)
+3(2-2-0-6)
+3
+22
+MI1141
+Đại số
+(Algebra)
+4(3-2-0-8)
+4
+23
+MI2021
+Xác suất thống kê
+(Probability and statistics)
+2(2-0-0-4)
+2
+24
+PH1110
+Vật lý đại cương I
+(Physics I)
+3(2-1-1-6)
+3
+25
+PH1120
+Vật lý đại cương II
+(Physics II)
+3(2-1-1-6)
+3
+26
+IT1110
+Tin học đại cương
+(Introduction to Informatics)
+4(3-1-1-8)
+4
+27
+PH1130
+Vật lý đại cương III
+(Physics III)
+3(2-1-1-6)
+3
+28
+CH1017
+Hóa học
+(Chemistry)
+3(2-1-1-6)
+3
+Cơ sở và cốt lõi ngành
+48
+29
+PH2010
+Nhập môn Vật lý kỹ thuật
+(Introduction to Engineering Physics)
+3(2-0-2-6)
+3
+30
+EE2012
+Kỹ thuật điện
+(Fundamentals of Electrical Engineering)
+2(2-1-0-4)
+2
+31
+ME2115
+Vẽ kỹ thuật trên máy tính
+(Technical drawing on computers)
+2(2-1-0-4)
+2
+32
+PH3011
+Phương pháp tính toán cho vật lý
+(Computational Methods for Physics)
+3(3-0-0-6)
+3
+33
+ET2010
+Kỹ thuật điện tử
+(Fundamentals of Electronic Engineering)
+3(3-0-1-6)
+3
+34
+PH2021
+Đồ án môn học I (Project I )
+3(0-0-6-6)
+3
+35
+PH3351
+Khoa học máy tính cho Vật lý kỹ thuật
+(Computer Science for Engineering Physics)
+3(2-1-1-6)
+3
+36
+PH3060
+Cơ học lượng tử
+(Quantum Mechanics)
+3(3-0-0-6)
+3
+37
+PH3030
+Trường điện từ
+(Electromagnetic Field Theory)
+3(3-0-0-6)
+3
+38
+PH3400
+Cơ sở quang học, quang ĐT
+(Introduction to optics and optoelectronic)
+3(2-1-1-6)
+3
+39
+PH3110
+Vật lý chất rắn
+(Solid State Physics)
+3(3-0-0-6)
+3
+40
+PH3120
+Vật lý thống kê
+(Statistical Physics)
+3(3-0-0-6)
+3
+41
+PH3491
+Phương pháp phân tích và đo lường vật lý
+(Physical method for materials characterization and measurement)
+3(2-1-1-6)
+3
+42
+PH3471
+Cơ sở vật lý và công nghệ nano
+(Fundamentals of Nanophysics and Nanotechnology)
+2(2-0-1-4)
+2
+43
+PH2022
+Đồ án môn học II
+(Project II)
+3(0-0-6-6)
+3
+44
+PH3190
+Vật lý và linh kiện bán dẫn
+(Semiconductor Physics and Devices)
+3(2-1-1-6)
+3
+45
+PH3410
+Hệ thống nhúng và ứng dụng
+(Embedded systems and applications)
+3(2-1-1-6)
+3
+Kiến thức bổ trợ (Soft skills)
+9
+46
+EM1010
+Quản trị học đại cương
+(Introduction to Management)
+2(2-1-0-4)
+47
+EM1180
+Văn hóa kinh doanh và tinh thần khởi nghiệp
+(Business Culture and Entrepreneurship)
+2(2-1-0-4)
+48
+ED3280
+Tâm lý học ứng dụng
+(Applied Psychology)
+2(1-2-0-4)
+49
+ED3220
+Kỹ năng mềm
+(Soft Skills)
+2(1-2-0-4)
+50
+ET3262
+Tư duy công nghệ và thiết kế kỹ thuật
+(Technology and Technical Design Thinking)
+2(1-2-0-4)
+51
+ME3123
+Thiết kế mỹ thuật công nghiệp
+(Industrial Design)
+2(1-2-0-4)
+52
+ME3124
+Thiết kế quảng bá sản phẩm
+(Product Promotion Design)
+2(1-2-0-4)
+53
+CH2021
+Đổi mới sáng tạo và khởi nghiệp
+(Innovation and Entrepreneurship)
+2(2-1-0-4)
+54
+PH2020
+Technical Writing and Presentation
+(HP bắt buộc)
+3(3-0-0-6)
+3
+Tự chọn theo định hướng ứng dụng (chọn 1/3 mô đun)
+(Elective Module)
+10
+Mô đun 1: Quang học và quang điện tử (Optics and Optoelectronics)
+10
+55
+PH3450
+Công nghệ chiếu sáng rắn
+(Solid-state Lighting)
+2(2-0-1-4)
+2
+56
+PH4661
+Vật lý laser
+(Laser Physics)
+3(2-1-1-6)
+3
+57
+PH4340
+Linh kiện quang điện tử và ứng dụng
+(Optoelectronic devices and applications)
+2(2-0-1-4)
+2
+58
+PH3371
+Pin mặt trời
+(Photovoltaic Science and Technology)
+3(2-1-1-6)
+3
+Mô đun 2: Vật lý và công nghệ bán dẫn (Semiconductor Physics and Technology)
+10
+59
+PH3600
+Vật lý và công nghệ vật liệu điện tử
+(Physics and Technology of Electronic Materials)
+3(2-1-1-6)
+3
+60
+PH4071
+Công nghệ vi điện tử (Microelectronic Technology)
+3(2-1-1-6)
+3
+61
+PH3610
+Mô phỏng quá trình và linh kiện bán dẫn
+(Semiconductor Devices & Process Simulation)
+2(2-0-1-4)
+2
+62
+PH3082
+Cảm biến và đo lường
+(Sensors and Measurement)
+2(2-0-1-4)
+2
+Mô đun 3: Vật lý tin học và ứng dụng (Computational Physics and Applications)
+10
+63
+PH3620
+Lập trình ứng dụng trên nền IoT
+(IoT-based Programming Applications)
+2(2-0-1-4)
+2
+64
+PH3630
+Phân tích và khai thác dữ liệu
+(Data Analytics and Data Mining)
+3(3-0-0-6)
+3
+65
+PH3640
+Robot và tự động hóa
+(Robotics and Automation)
+3(2-1-1-6)
+3
+66
+PH3650
+Mô hình hóa và mô phỏng vật lý
+(Modelling and Physics Simulation)
+2(2-0-1-4)
+2
+Mô đun Tự chọn chung (6 TC)
+(Elective course)
+6
+67
+PH3071
+Vật lý và kỹ thuật chân không
+(Vacuum Physics and Technique)
+2(2-0-1-4)
+2
+68
+PH4722
+Quy hoạch thực nghiệm vật lý
+(Design of Physical Experiments)
+2(2-1-0-4)
+2
+69
+PH4490
+Kỹ thuật xử lý ảnh và ứng dụng
+(Image processing and applications)
+2(2-0-1-4)
+2
+70
+PH3660
+Điều khiển hệ thống công nghiệp
+(Industrial System Controller)
+2(2-0-1-4)
+2
+71
+PH4671
+Thiết kế hệ thống chiếu sáng
+(Lighting system design)
+2(2-0-1-4)
+2
+72
+PH3440
+Vật liệu tích trữ và biến đổi năng lượng
+(Materials in Energy Conversion and Storage)
+2(2-0-1-4)
+2
+Thực tập kỹ thuật và Đồ án tốt nghiệp Cử nhân
+(Engineering Practicum and Bachelor Thesis)
+8
+73
+PH4000
+Thực tập kỹ thuật
+(Engineering Practicum)
+2(0-0-4-4)
+2
+74
+PH4900
+Đồ án tốt nghiệp cử nhân
+(Bachelor Thesis)
+6(0-0-12-12)
+6
+Đồ án nghiên cứu Cử nhân
+(Research based thesis)
+(dành cho SV học theo CTĐT tích hợp Cử nhân – Thạc sĩ)
+75
+PH4009
+Đồ án nghiên cứu Cử nhân (Vật lý kỹ thuật)
+(Bachelor of Science Research Project)
+8(0-0-16-32)
+8
+TỔNG CỘNG
+126 tín chỉ + 8 tín chỉ (Ngoại ngữ)
+===== PH2 curriculum https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-ky-thuat-hat-nhan.html =====
+Khung chương trình tổng quan
+Khối kiến thức
+(Professional component)
+Tín chỉ
+(Credit)
+Ghi chú
+(Note)
+Giáo dục đại cương
+(General Education)
+50
+Toán và khoa học cơ bản
+(Mathematics and basic sciences)
+32
+Thiết kế phù hợp theo nhóm ngành đào tạo
+(Major oriented)
+Lý luận chính trị
+Pháp luật đại cương
+(Law and politics)
+12
+Theo quy định của Bộ GD&ĐT
+(in accordance with regulations of Vietnam Ministry of Education and Training)
+GDTC/GD QP-AN
+(Physical Education/ Military Education)
+Military Education is for Vietnamese student only.
+–
+Tiếng Anh
+(English)
+6
+Gồm 2 học phần Tiếng Anh cơ bản
+(02 basic English courses)
+Giáo dục chuyên nghiệp
+(
+Professional Education
+)
+82
+Cơ sở và cốt lõi ngành
+(Basic and Core of Engineering)
+49
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+(consist of at least 1÷3 projects)
+Kiến thức bổ trợ
+(Soft skills)
+9
+Gồm hai phần kiến thức bắt buộc:
+Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ năng khác (6TC);
+Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+Social/Start-up/other skill (6 credits);
+Technical Writing and Presentation (3 credits).
+Tự chọn theo môđun
+(Elective Module)
+16
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+Elective module provides specialized knowledge oriented towards different concentrations.
+Thực tập kỹ thuật
+(Engineering Practicum)
+2
+Thực hiện từ trình độ năm thứ ba
+(scheduled for third year or above)
+Đồ án tốt nghiệp cử nhân
+(Bachelor Thesis)
+6
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và phù hợp với nội dung thực tập tốt nghiệp.
+(Topic must be relevant to major and knowledge gained during engineering practicum).
+Tổng cộng
+(
+Total
+)
+132 tín chỉ
+(
+132 credits)
+Khung CTĐT chi tiết
+TT
+MÃ SỐ
+TÊN HỌC PHẦN
+KHỐI LƯỢNG
+KỲ HỌC THEO KẾ HOẠCH CHUẨN
+1
+2
+3
+4
+5
+6
+7
+8
+Lý luận chính trị + Pháp luật đại cương
+12 TC
+1
+SSH1110
+Những NLCB của CN Mác-Lênin I
+2(2-1-0-4)
+2
+2
+SSH1120
+Những NLCB của CN Mác-Lênin II
+3(3-0-0-6)
+3
+3
+SSH1050
+Tư tưởng Hồ Chí Minh
+2(2-0-0-4)
+2
+4
+SSH1130
+Đường lối CM của Đảng CSVN
+3(3-0-0-6)
+3
+5
+EM1170
+Pháp luật đại cương
+2(2-0-0-4)
+2
+Ngoại ngữ
+6 TC
+6
+FL1100
+Tiếng Anh I
+3(0-6-0-6)
+3
+7
+FL1200
+Tiếng Anh II
+3(0-6-0-6)
+3
+Khối kiến thức Toán và Khoa học cơ bản
+32 TC
+8
+MI1111
+Giải tích I
+4(3-2-0-8)
+4
+9
+MI1121
+Giải tích II
+3(2-2-0-6)
+3
+10
+MI1131
+Giải tích III
+3(2-2-0-6)
+3
+11
+MI1141
+Đại số
+4(3-2-0-8)
+4
+12
+MI2021
+Xác suất thống kê
+2(2-0-0-4)
+2
+13
+PH1110
+Vật lý đại cương I
+3(2-1-1-6)
+3
+14
+PH1120
+Vật lý đại cương II
+3(2-1-1-6)
+3
+15
+IT1110
+Tin học đại cương
+4(3-1-1-8)
+4
+16
+PH1130
+Vật lý đại cương III
+3(2-1-1-6)
+3
+17
+ME2015
+Đồ họa kỹ thuật cơ bản
+3(3-1-0-6)
+3
+Cơ sở và cốt lõi ngành
+49 TC
+18
+NE2000
+Nhập môn ngành KTHN
+3(2-0-2-6)
+3
+19
+PH3015
+Toán cho kỹ thuật hạt nhân
+2(2-0-0-4)
+2
+20
+PH3060
+Cơ học lượng tử
+3(2-2-0-6)
+3
+21
+NE3015
+Vật lý hạt nhân
+3(2-1-1-6)
+3
+22
+NE3016
+Tương tác bức xạ với vật chất
+2(1-1-1-4)
+2
+23
+NE3017
+Phương pháp Monte Carlo trong kỹ thuật hạt nhân
+2(1-2-0-4)
+2
+24
+NE3025
+Đầu dò bức xạ
+3(2-1-1-6)
+3
+25
+NE3026
+Đo đạc thực nghiệm hạt nhân
+3(2-1-1-6)
+3
+26
+NE3027
+PP tính toán số và lập trình ứng dụng
+3(2-2-0-6)
+3
+27
+NE3035
+Liều lượng học và an toàn bức xạ
+2(2-0-0-4)
+2
+28
+NE3036
+Che chắn bức xạ
+3(2-1-1-6)
+3
+29
+NE3037
+Cơ sở máy gia tốc
+2(2-0-0-4)
+2
+30
+NE3038
+Kỹ thuật phân tích hạt nhân
+3(2-1-1-6)
+3
+31
+NE3041
+Kỹ thuật điện tử
+2(2-0-1-4)
+3
+32
+NE3042
+Điện tử số hạt nhân
+3(2-0-2-6)
+3
+33
+NE3043
+Thiết bị hạt nhân
+3(2-1-1-6)
+3
+34
+NE3051
+Thực tập cơ sở
+2(0-0-4-4)
+2
+35
+NE3052
+Thực tập kỹ thuật hạt nhân
+4(0-0-8-8)
+4
+Kiến thức bổ trợ xã hội
+(chọn ít nhất 9 TC)
+9 TC
+36
+EM1010
+Quản trị học đại cương
+2(2-1-0-4)
+2
+2
+2
+37
+EM1180
+Văn hóa kinh doanh và tinh thần khởi nghiệp
+2(2-1-0-4)
+38
+ED3280
+Tâm lý học ứng dụng
+2(1-2-0-4)
+39
+ED3220
+Kỹ năng mềm
+2(1-2-0-4)
+40
+ET3262
+Tư duy công nghệ và thiết kế kỹ thuật
+2(1-2-0-4)
+41
+TEX3123
+Thiết kế mỹ thuật công nghiệp
+2(1-2-0-4)
+42
+PH2020
+Technical Writing and Presentation
+3(3-0-0-6)
+3
+Tự chọn theo định hướng ứng dụng (chọn 1/2 mô đun, 16 TC/mô đun)
+16 TC
+Mô đun 1: Kỹ thuật hạt nhân ứng dụng trong công nghiệp
+43
+NE4302
+Truyền nhiệt và nhiệt động học kỹ thuật
+3(2-2-0-6)
+3
+44
+NE4303
+Vật lý lò phản ứng hạt nhân
+3(2-2-0-6)
+3
+45
+NE4304
+Thủy nhiệt hạt nhân
+3(2-2-0-6)
+3
+46
+NE4305
+Cơ sở ứng dụng bức xạ
+2(2-0-0-4)
+2
+47
+NE4306
+Kiểm tra không phá mẫu NDT
+3(2-1-1-6)
+3
+48
+NE4301
+Cơ sở vật lý môi trường
+2(2-0-0-4)
+2
+Mô đun 2: Vật lý Y học Bức xạ
+49
+NE4401
+Giải phẫu học sinh lý đại cương
+3(3-0-0-6)
+3
+50
+NE4402
+Sinh học bức xạ
+2(2-0-0-4)
+2
+51
+NE4403
+Vật lý hình ảnh y học
+2(2-0-0-4)
+2
+52
+NE4404
+Điện quang y tế đại cương
+3(2-0-2-6)
+3
+53
+NE4405
+Xạ trị ung thư đại cương
+3(2-0-2-6)
+3
+54
+NE4406
+Y học hạt nhân đại cương
+3(3-0-0-6)
+3
+Thực tập kỹ thuật và đồ án tốt nghiệp Cử nhân
+8 TC
+55
+NE3053
+Thực tập kỹ thuật
+2(0-0-4-4)
+2
+56
+NE4903
+Đồ án tốt nghiệp cử nhân
+6(0-0-12-12)
+6
+TỔNG CỘNG:
+132
+18
+17
+16
+15
+17
+18
+17
+14
+===== PH3 curriculum https://sep.hust.edu.vn/dao-tao/khung-ctdt/cu-nhan-vat-ly-y-khoa.html =====
+Khung chương trình tổng quan
+Khối kiến thức
+(Professional component)
+Tín chỉ
+(Credit)
+Ghi chú
+(Note)
+Giáo dục đại cương
+(General Education)
+51
+Toán và khoa học cơ bản
+(Mathematics and basic sciences)
+32
+Thiết kế phù hợp theo nhóm ngành đào tạo
+(Major oriented)
+Lý luận chính trị
+Pháp luật đại cương
+(Law and politics)
+12
+Theo quy định của Bộ GD&ĐT
+(in accordance with regulations of Vietnam Ministry of Education and Training)
+GDTC/GD QP-AN
+(Physical Education/ Military Education)
+Military Education is for Vietnamese student only.
+–
+Tiếng Anh
+(English)
+6
+Gồm 2 học phần Tiếng Anh cơ bản
+(02 basic English courses)
+Giáo dục chuyên nghiệp
+(
+Professional Education
+)
+82
+Cơ sở và cốt lõi ngành
+(Basic and Core of Engineering)
+49
+Bao gồm từ 1÷3 đồ án thiết kế, chế tạo/triển khai.
+(consist of at least 1÷3 projects)
+Kiến thức bổ trợ
+(Soft skills)
+9
+Gồm hai phần kiến thức bắt buộc:
+Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ năng khác (6TC);
+Technical Writing and Presentation (3TC).
+Include of 02 compulsory modules:
+Social/Start-up/other skill (6 credits);
+Technical Writing and Presentation (3 credits).
+Tự chọn theo môđun
+(Elective Module)
+16
+Khối kiến thức Tự chọn theo môđun tạo điều kiện cho sinh viên học tiếp cận theo một lĩnh vực ứng dụng.
+Elective module provides specialized knowledge oriented towards different concentrations.
+Thực tập kỹ thuật
+(Engineering Practicum)
+2
+Thực hiện từ trình độ năm thứ ba
+(scheduled for third year or above)
+Đồ án tốt nghiệp cử nhân
+(Bachelor Thesis)
+6
+Đề tài tốt nghiệp gắn liền với lĩnh vực ứng dụng và phù hợp với nội dung thực tập tốt nghiệp.
+(Topic must be relevant to major and knowledge gained during engineering practicum).
+Tổng cộng
+(
+Total
+)
+133 tín chỉ
+(
+133 credits)
+Khung CTĐT chi tiết
+TT
+MÃ SỐ
+TÊN HỌC PHẦN
+KHỐI LƯỢNG
+KỲ HỌC THEO KẾ HOẠCH CHUẨN
+1
+2
+3
+4
+5
+6
+7
+8
+Lý luận chính trị + Pháp luật đại cương
+12 TC
+1
+SSH1111
+Triết học Mác – Lê Nin
+3(3-0-0-6)
+3
+2
+SSH1121
+Kinh tế chính trị Mác – Lê Nin
+2(2-0-0-4)
+2
+3
+SSH1131
+Chủ nghĩa xã hội khoa học
+2(2-0-0-4)
+2
+4
+SSH1141
+Lịch sử Đảng Cộng sản Việt Nam
+2(2-0-0-4)
+2
+5
+SSH1151
+Tư tưởng Hồ Chí Minh
+2(2-0-0-4)
+2
+6
+EM1170
+Pháp luật đại cương
+2(2-0-0-4)
+2
+Ngoại ngữ
+6 TC
+7
+FL1128
+Tiếng Anh tăng cường
+3(0-6-0-6)
+8
+FL1129
+Tiếng Anh cơ sở 1
+3(0-6-0-6)
+3
+9
+FL1130
+Tiếng Anh cơ sở 2
+3(0-6-0-6)
+3
+Khối kiến thức Toán và Khoa học cơ bản
+32 TC
+10
+MI1111
+Giải tích I
+4(3-2-0-8)
+4
+11
+MI1121
+Giải tích II
+3(2-2-0-6)
+3
+12
+MI1131
+Giải tích III
+3(2-2-0-6)
+3
+13
+MI1141
+Đại số
+4(3-2-0-8)
+4
+14
+MI2021
+Xác suất thống kê
+2(2-0-0-4)
+2
+15
+PH1110
+Vật lý đại cương I
+3(2-1-1-6)
+3
+16
+PH1120
+Vật lý đại cương II
+3(2-1-1-6)
+3
+17
+IT1110
+Tin học đại cương
+4(3-1-1-8)
+4
+18
+PH1130
+Vật lý đại cương III
+3(2-1-1-6)
+3
+19
+ME2011
+Đồ họa kỹ thuật cơ bản
+3(3-1-0-6)
+3
+Cơ sở và cốt lõi ngành
+49 TC
+20
+NE2001
+Nhập môn ngành Vật lý Y khoa
+3(2-0-2-6)
+3
+21
+PH3010
+Phương pháp Toán cho Vật lý
+3(2-2-0-6)
+3
+22
+PH3060
+Cơ học lượng tử
+3(2-2-0-6)
+3
+23
+PH3460
+Lập trình ứng dụng
+3(2-1-1-6)
+3
+24
+NE4401
+Giải phẫu sinh lý học đại cương
+3(3-0-0-6)
+3
+25
+NE3006
+Phương pháp tính toán trong VLYK
+3(2-2-0-6)
+3
+26
+NE3015
+Vật lý hạt nhân
+3(2-1-1-6)
+3
+27
+NE3016
+Tương tác bức xạ với vật chất
+2(1-1-1-4
+2
+28
+NE3025
+Đầu dò bức xạ
+3(2-1-1-6)
+3
+29
+NE3044
+Điện tử hạt nhân
+3(2-1-1-6)
+3
+30
+NE4402
+Sinh học bức xạ
+2(2-0-0-4)
+2
+31
+NE3033
+Liều lượng và bảo vệ an toàn bức xạ
+3(2-1-1-6)
+3
+32
+NE3045
+Phương pháp thực nghiệm hạt nhân
+3(2-2-0-6)
+3
+33
+NE4404
+Điện quang y tế đại cương
+3(2-0-2-6)
+3
+34
+NE4405
+Xạ trị ung thư đại cương
+3(2-0-2-6)
+3
+35
+NE4406
+Y học hạt nhân đại cương
+3(3-0-0-6)
+3
+36
+NE3054
+Thực tập cơ sở VLYK
+3(0-0-6-6)
+3
+Kiến thức bổ trợ xã hội
+(chọn ít nhất 9 TC)
+9 TC
+37
+EM1010
+Quản trị học đại cương
+2(2-1-0-4)
+2
+2
+2
+38
+EM1180
+Văn hóa kinh doanh và tinh thần khởi nghiệp
+2(2-1-0-4)
+39
+ED3280
+Tâm lý học ứng dụng
+2(1-2-0-4)
+40
+ED3220
+Kỹ năng mềm
+2(1-2-0-4)
+41
+ET3262
+Tư duy công nghệ và thiết kế kỹ thuật
+2(1-2-0-4)
+42
+TEX3123
+Thiết kế mỹ thuật công nghiệp
+2(1-2-0-4)
+43
+PH2020
+Technical Writing and Presentation
+3(3-0-0-6)
+3
+Tự chọn theo định hướng ứng dụng (chọn 2/4 mô đun, 8 TC/mô đun)
+16 TC
+Mô đun 1.1: Chẩn đoán hình ảnh và điện quang y tế
+44
+NE4411
+Kiểm soát liều lượng bức xạ trong chụp ảnh điện quang y tế
+2(2-0-0-4)
+2
+45
+NE4412
+Kỹ thuật chụp và chẩn đoán hình ảnh điện quang y tế
+3(2-2-0-6)
+3
+46
+NE4413
+Xử lý ảnh điện quang y tế
+3(2-2-0-6)
+3
+Mô đun 1.2: Xạ trị
+47
+NE4421
+Thiết bị xạ trị
+2(2-0-0-4)
+2
+48
+NE4422
+Phương pháp đo đạc và chuẩn liều chùm tia xạ trị
+3(2-2-0-6)
+3
+49
+NE4423
+Lập và đánh giá chất lượng kế hoạch xạ trị
+3(2-2-0-6)
+3
+Mô đun 1.3: Y học Hạt nhân
+50
+NE4431
+Dược chất phóng xạ
+2(2-0-0-4)
+2
+51
+NE4432
+Thiết bị ghi nhận hình ảnh Y học Hạt nhân
+3(2-2-0-6)
+3
+52
+NE4433
+Kiểm soát chất lượng thiết bị, liều bệnh nhân và an toàn bức xạ trong Y học Hạt nhân
+3(3-0-0-6)
+3
+Mô đun 1.4: Vật lý Y sinh và Ứng dụng
+53
+PH4370
+Vật lý nano y sinh
+2(2-0-1-4)
+2
+54
+NE4441
+Trí tuệ nhân tạo trong y tế
+2(2-0-0-4)
+2
+55
+NE4442
+Vật liệu y sinh
+2(2-0-0-4)
+2
+56
+NE4443
+Hệ thống thông tin y tế
+2(2-0-0-4)
+2
+Thực tập kỹ thuật và đồ án tốt nghiệp Cử nhân
+8 TC
+57
+NE4500
+Thực tập kỹ thuật
+2(0-0-4-4)
+2
+58
+NE4510
+Đồ án tốt nghiệp cử nhân
+6(0-0-12-12)
+6
+TỔNG CỘNG:
+133
+17
+18
+19
+17
+16
+17
+16
+13

@@ -1,0 +1,85 @@
+{
+  "old_to_source_id": [
+    [
+      "data\\corpus_updates\\dang_ky_20262.md",
+      "tb-dangky-20262"
+    ],
+    [
+      "data\\corpus_updates\\datn_soict.md",
+      "hd-datn-soict-2025"
+    ],
+    [
+      "data\\corpus_updates\\hoc_phi_20261.md",
+      "tb-hocphi-20261"
+    ],
+    [
+      "data\\corpus_updates\\lcht2025_14_ky_luat.md",
+      "qd12333-2025"
+    ],
+    [
+      "data\\corpus_updates\\ngoai_ngu_2026.md",
+      "hd-ngoaingu-2026"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_01_quy_che.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_02_dang_ky_hoc.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_03_diem_va_danh_gia.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_04_phuc_khao.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_05_bao_luu_thoi_hoc.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_06_datn_tot_nghiep.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_07_chuong_trinh.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_11_hoc_phi.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\qd5445_14_ky_luat.md",
+      "qd5445-2025"
+    ],
+    [
+      "data\\corpus_updates\\thu_vien_111.md",
+      "hd-thuvien-2026"
+    ],
+    [
+      "data\\corpus_updates\\zz_ngoai_ngu_k70_qd10728.md",
+      "qd10728-2025"
+    ],
+    [
+      "data\\corpus_updates\\zz_z_hoc_phi_2026_qd12006.md",
+      "qd12006-2026"
+    ],
+    [
+      "data\\corpus_updates\\zz_zz_kscs_qd7737.md",
+      "qd7737-2024"
+    ]
+  ],
+  "pdf_directories": {
+    "qcdt_2025_5445": "qd5445-2025",
+    "lcht_2025": "qd12333-2025",
+    "ngoai_ngu_k70": "qd10728-2025",
+    "ngoai_ngu_k71": "ngoai-ngu-k71-chua-so",
+    "hoc_phi_2026_12006": "qd12006-2026",
+    "kscs_7737": "qd7737-2024",
+    "hbkkht_2022": "qd3258-2022"
+  }
+}

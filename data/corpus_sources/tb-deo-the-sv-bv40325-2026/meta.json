@@ -1,0 +1,18 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/thong-bao-ve-viec-thuc-hien-deo-the-sinh-vien-40325-post-LBLw2GmEJMH9GxRZey7w",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "2709673bf7b2b3e4b9d8884d0a2699df30fc9a51a8cf3cf2388f0e51e7fb8a17",
+  "bytes": 16915,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=40325",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 40325 trên e.hust.edu.vn («Thông báo về việc thực hiện đeo thẻ sinh viên»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.98"
+  }
+}

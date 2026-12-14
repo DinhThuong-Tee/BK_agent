@@ -1,0 +1,60 @@
+{
+  "url": "https://soict.hust.edu.vn/chuong-trinh-dao-tao-cong-nghe-thong-tin-ky-thuat-may-tinh-it2.html",
+  "linked_from": null,
+  "retrieved_on": "2026-11-25",
+  "content_type": "application/pdf+text/html",
+  "files": {
+    "it2_ctdt_2017.pdf": {
+      "programme": "IT2",
+      "url": "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Computer-Engineering-program.pdf",
+      "linked_from": "https://soict.hust.edu.vn/chuong-trinh-dao-tao-cong-nghe-thong-tin-ky-thuat-may-tinh-it2.html",
+      "title": "bản cũ: Chương trình giáo dục đại học 2017, cử nhân Kỹ thuật máy tính",
+      "sha256": "96d4c52b466e12873ae231cb3041e7acb3adffe82cea9cf44c63a7a4381229a4",
+      "pages": 58,
+      "use_pages": [
+        [
+          8,
+          11
+        ]
+      ],
+      "stop_group": null
+    },
+    "it-e6_ctdt_2020.pdf": {
+      "programme": "IT-E6",
+      "url": "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Hedspi-program.pdf",
+      "linked_from": "https://soict.hust.edu.vn/chuong-trinh-ky-su-cong-nghe-thong-tin-viet-nam-nhat-ban-hedspi.html",
+      "title": "bản cũ: Chương trình giáo dục đại học 2020, CNTT Việt - Nhật",
+      "sha256": "bc0540aca6e05da77259ce1c3e0887bc9d39c92aba5970e325541348504033aa",
+      "pages": 66,
+      "use_pages": [
+        [
+          10,
+          16
+        ]
+      ],
+      "stop_group": null
+    },
+    "ms5_ctdt_2020.pdf": {
+      "programme": "MS5",
+      "url": "https://smse.hust.edu.vn/uploads/smse/dao-tao/2023_07/ctdt-cu-nhan-thac-si-kh-kt-in_song-ngu.03.03.2022.pdf",
+      "linked_from": "https://smse.hust.edu.vn/vi/dao-tao/dao-tao-dai-hoc/chuong-trinh-ky-thuat-in-6.html",
+      "title": "bản cũ: Chương trình đào tạo tích hợp cử nhân - thạc sĩ Kỹ thuật In 2020 (file 03.03.2022)",
+      "sha256": "8031a03d8c13b8cfb5f7fc47ea6cefe8d3de553243ad4aaa58bc39b6745c02ec",
+      "pages": 92,
+      "use_pages": [
+        [
+          11,
+          18
+        ]
+      ],
+      "stop_group": "D\\. Kiến thức ngành rộng"
+    }
+  },
+  "pages": {
+    "fl2.html": {
+      "programme": "FL2",
+      "url": "https://sofl.hust.edu.vn/nganh-fl2",
+      "sha256": "f06d63e3d35b4f3b3c6904118a5075f41aa2008f16e0e95f2a6a349a4ffee461"
+    }
+  }
+}

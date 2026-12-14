@@ -1,0 +1,18 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/mot-so-luu-y-khi-sinh-vien-dang-ky-datn-38038-post-O94BxVGBAGsYWlpKrRar",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "f361e33caf69a86b36f16db588cad49ebf4af297b779be0642c0cc83342e9373",
+  "bytes": 771494,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [],
+  "embedded_images": 1,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=38038",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 38038 trên e.hust.edu.vn («Một số lưu ý khi sinh viên đăng ký ĐATN»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.0"
+  }
+}

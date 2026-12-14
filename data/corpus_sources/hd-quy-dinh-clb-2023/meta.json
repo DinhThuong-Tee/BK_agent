@@ -1,0 +1,18 @@
+{
+  "url": "https://drive.google.com/file/d/1XjlCGBOtz1Vr9-pSbLPYDDdbE9kT0j-U/view",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/107/huong-dan-trien-khai-cac-van-de-lien-quan-den-clb-sinh-vien",
+  "retrieved_on": "2026-11-14",
+  "sha256": "738b205f692f59e6b17baba2cfe38f294bb5a360b36588baf236650db011fc3c",
+  "bytes": 828805,
+  "content_type": "application/pdf",
+  "pages": 10,
+  "pdf_kind": "text",
+  "signature_m_pages_1_2": [
+    "D:20230725152259+07'00'",
+    "D:20230725153616+07'00'",
+    "D:20230726075758+07'00'",
+    "D:20230726075759+07'00'",
+    "D:20230726075800+07'00'"
+  ],
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo"
+}

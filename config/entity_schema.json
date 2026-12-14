@@ -1,0 +1,149 @@
+{
+  "version": "hust-corpus-v4",
+  "types": {
+    "VanBan": {
+      "definition": "Quy chế, quyết định, hướng dẫn hoặc thông báo có tên và phạm vi xác định.",
+      "identity": "Tên + số quyết định/năm/đợt nếu có; không gộp hai phiên bản."
+    },
+    "ToChuc": {
+      "definition": "Trường, ban, phòng, khoa, trung tâm, doanh nghiệp hoặc tổ chức có tên.",
+      "identity": "Tên chính thức/viết tắt chuẩn; không dùng loại này cho website hay phần mềm."
+    },
+    "HeThong": {
+      "definition": "Hệ thống/cổng/phần mềm có tên như CTT-SIS, QLĐT, iCTSV, LMS, OPAC.",
+      "identity": "Tên sản phẩm/hệ thống; tách khỏi đơn vị vận hành."
+    },
+    "ChuongTrinh": {
+      "definition": "Chương trình đào tạo hoặc chương trình trao đổi cụ thể.",
+      "identity": "Ưu tiên mã CTĐT + khóa/phiên bản khi được nguồn nêu rõ."
+    },
+    "KhoaTuyenSinh": {
+      "definition": "Khóa tuyển sinh được nhắc trực tiếp như K70, K71.",
+      "identity": "Kxx; không suy ra năm nhập học hoặc chuẩn áp dụng từ mã khóa."
+    },
+    "HocPhan": {
+      "definition": "Học phần có mã hoặc tên chính thức, bao gồm thực tập và ĐATN khi là học phần.",
+      "identity": "Mã học phần, giữ hậu tố E; tên và thuộc tính trong mô tả; không suy ra tín chỉ chung cho mọi CTĐT."
+    },
+    "ThuTuc": {
+      "definition": "Quy trình/hành động hành chính có mục đích: đăng ký, hậu kiểm, phúc khảo, mượn trả...",
+      "identity": "Tên thủ tục + đơn vị/chương trình/đợt nếu cần phân biệt."
+    },
+    "HocBong": {
+      "definition": "Học bổng được nêu tên hoặc một đợt học bổng cụ thể.",
+      "identity": "Tên + kỳ/đợt; không gộp điều kiện khác nhau của hai đợt."
+    },
+    "ChungChi": {
+      "definition": "Loại chứng chỉ hoặc kết quả kiểm tra có tên như IELTS, TOEIC, VSTEP.",
+      "identity": "Tên + kỹ năng/phiên bản nếu nêu rõ; ngưỡng điểm đặt ở điều kiện có phạm vi."
+    },
+    "DieuKien": {
+      "definition": "Điều kiện, hạn mức hoặc biểu thức điều kiện cụ thể để thực hiện một việc.",
+      "identity": "Đối tượng/thủ tục + phạm vi + điều kiện; không đặt tên node chỉ là '30 TC', '2.0' hoặc '50%'."
+    },
+    "MocThoiGian": {
+      "definition": "Mốc, khoảng thời gian, học kỳ hoặc hạn xử lý có ngữ cảnh.",
+      "identity": "Tên thủ tục/đợt + ngày/kỳ/thời hạn; phân biệt lịch sử với đang mở."
+    },
+    "DiaDiem": {
+      "definition": "Địa điểm, phòng hoặc tòa nhà được nêu trực tiếp.",
+      "identity": "Phòng/tòa + đơn vị khi biết; không suy ra địa điểm từ tên file."
+    },
+    "Nguoi": {
+      "definition": "Người có họ tên được nêu trực tiếp và có vai trò liên quan.",
+      "identity": "Họ tên; giữ vai trò và thời điểm nguồn trong mô tả; không biến 'đầu mối' vô danh thành người."
+    }
+  },
+  "relations": {
+    "BAN_HANH": "Tổ chức ban hành văn bản.",
+    "QUAN_LY": "Đơn vị quản lý chương trình, học phần, dịch vụ hoặc hệ thống.",
+    "THUOC": "Thành phần thuộc tổ chức/chương trình/nhóm được nguồn xác định.",
+    "QUY_DINH": "Văn bản quy định thủ tục, điều kiện hoặc thời hạn.",
+    "AP_DUNG_CHO": "Văn bản/thủ tục/học bổng áp dụng cho khóa hoặc chương trình cụ thể.",
+    "YEU_CAU": "Một việc yêu cầu điều kiện/chứng chỉ; giữ AND/OR và loại học phần điều kiện trong mô tả.",
+    "THUC_HIEN_TREN": "Thủ tục thực hiện trên hệ thống.",
+    "TIEP_NHAN": "Đơn vị/người tiếp nhận một thủ tục hoặc hồ sơ.",
+    "CO_THOI_HAN": "Thủ tục/đợt có mốc hoặc khoảng thời gian.",
+    "DIEN_RA_TAI": "Thủ tục/dịch vụ được thực hiện tại địa điểm.",
+    "HO_TRO": "Đơn vị/chương trình hỗ trợ đối tượng hoặc thủ tục được nêu.",
+    "THAY_THE": "Văn bản/học phần thay thế đối tượng khác khi nguồn khẳng định rõ."
+  },
+  "aliases": {
+    "HUST": [
+      "Đại học Bách khoa Hà Nội",
+      "ĐHBK Hà Nội",
+      "Đại học Bách khoa Hà Nội (HUST)",
+      "Đại học Bách khoa Hà Nội (ĐHBK)"
+    ],
+    "SOICT": [
+      "Trường Công nghệ Thông tin và Truyền thông",
+      "Trường CNTT&TT",
+      "Viện Công nghệ Thông tin và Truyền thông",
+      "Viện CNTT&TT",
+      "Trường Công nghệ Thông tin và Truyền thông (SOICT)"
+    ],
+    "BAN CÔNG TÁC SINH VIÊN": [
+      "Ban CTSV",
+      "CTSV HUST",
+      "Phòng CTSV",
+      "Phòng Công tác Sinh viên",
+      "CTSV"
+    ],
+    "BAN ĐÀO TẠO": [
+      "Ban ĐT",
+      "Phòng Đào tạo",
+      "Phòng Đào tạo Đại học",
+      "BAN_DAO_TAO"
+    ],
+    "FAMI": [
+      "Viện Toán ứng dụng và Tin học",
+      "Khoa Toán - Tin",
+      "Khoa Toán – Tin",
+      "Khoa Toán-Tin",
+      "Khoa Toán - Tin (FAMI)"
+    ],
+    "ICTSV": [
+      "iCTSV"
+    ],
+    "CTT-SIS": [
+      "ctt-sis.hust.edu.vn",
+      "CTT-SIS (CTT-SIS)",
+      "CTT-SIS (ctt-sis.hust.edu.vn)"
+    ],
+    "K68": [
+      "Khóa 68"
+    ],
+    "K69": [
+      "Khóa 69"
+    ],
+    "K70": [
+      "Khóa 70"
+    ]
+  },
+  "constraints": [
+    "Không tạo thực thể từ source_id, tên file, trạng thái kiểm chứng, placeholder hoặc chỉ dẫn cho chatbot.",
+    "Không nhập chung quy định khác khóa, năm, kỳ, đợt hoặc điều khoản chuyển tiếp.",
+    "THAM_KHAO là mức kiểm chứng, không phải quy định đã được xác nhận hiện hành.",
+    "Không tự suy ra quan hệ tiên quyết từ thứ tự lộ trình học hoặc đồng xuất hiện.",
+    "Chỉ hợp nhất bí danh khi đoạn nguồn xác định cùng một đối tượng; không gộp iCTSV vào Ban CTSV."
+  ],
+  "alias_evidence": {
+    "BAN ĐÀO TẠO": "Trang cũ ghi 'Phòng Đào tạo 202A-C1'; bảng thủ tục Ban Đào tạo 2026 ghi 'Ban Đào tạo 202A-C1' (cùng địa điểm, đơn vị đổi tên).",
+    "SOICT": "Bìa các quyển CTĐT SoICT: 'VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG / SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY'.",
+    "FAMI": "fami.hust.edu.vn ghi '© Khoa Toán - Tin'; đề cương FAMI ghi 'Đơn vị phụ trách: Khoa Toán - Tin' và 'Viện Toán ứng dụng và Tin học'.",
+    "BAN CÔNG TÁC SINH VIÊN": "Thông báo đeo thẻ (2023) ghi 'Phòng Công tác Sinh viên'; các bài 2026 ghi 'Ban Công tác Sinh viên'."
+  },
+  "do_not_merge": [
+    [
+      "CTT-SIS (ctt-sis.hust.edu.vn)",
+      "ctt-daotao.hust.edu.vn",
+      "QLĐT (qldt.hust.edu.vn) / eHUST",
+      "Cổng thông tin sinh viên ctt.hust.edu.vn",
+      "sv-ctt.hust.edu.vn"
+    ],
+    [
+      "iCTSV",
+      "BAN CÔNG TÁC SINH VIÊN"
+    ]
+  ]
+}

@@ -1,0 +1,2429 @@
+===== programme-ee1 https://seee.hust.edu.vn/vi/dao-tao/ee1/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE1
+Kỹ thuật Điện
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE1 Đại học Kỹ thuật Điện
+Electrical Engineering
+Chương trình đào tạo kỹ sư tập trung vào hai lĩnh vực cốt lõi là Hệ thống điện và Thiết bị điện. Người học được trang bị kiến thức nền tảng và chuyên sâu về nguồn điện, lưới điện, nhà máy điện, máy điện, thiết bị điện, năng lượng tái tạo và tự động hóa trong hệ thống điện. Chương trình giúp người học hình thành và phát triển năng lực thiết kế, vận hành, bảo trì, quản lý kỹ thuật và ứng dụng các công nghệ hiện đại đối với hệ thống điện và thiết bị điện. Sau khi tốt nghiệp, kỹ sư có thể làm việc tại các đơn vị điện lực, doanh nghiệp sản xuất thiết bị điện, nhà máy công nghiệp, công ty tư vấn kỹ thuật và các tổ chức hoạt động trong lĩnh vực năng lượng.
+Kiểm định AUN-QA
+03/05/2025 – 02/05/2030
+Bắt đầu đào tạo1957
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Áp dụng các kiến thức về toán học, vật lý, khoa học xã hội và kinh tế để giải quyết các vấn đề kỹ thuật trong ngành Kỹ thuật điện
+Apply knowledge of mathematics, physics, social sciences and economics to solve engineering problems in electrical engineering
+PLO 02
+Áp dụng các kiến thức cơ sở ngành về kỹ thuật điện, điều khiển và tự động hóa để phân tích và thiết kế các hệ thống kỹ thuật điện
+Apply fundamental knowledge of electrical engineering, control and automation to analyze and design electrical engineering systems
+PLO 03
+Tham gia thiết kế, triển khai và phát triển các hệ thống điện, thiết bị điện và giải pháp kỹ thuật điện
+Participate in the design, implementation and development of electrical systems, electrical equipment and engineering solutions
+PLO 04
+Vận hành, bảo trì và khai thác hiệu quả các hệ thống kỹ thuật điện trong thực tiễn
+Operate, maintain and effectively utilize electrical engineering systems in practice
+PLO 05
+Nhận dạng, phân tích và giải quyết các vấn đề kỹ thuật trong lĩnh vực kỹ thuật điện
+Identify, analyze and solve technical problems in the field of electrical engineering
+PLO 06
+Thiết kế, thực hiện và phân tích các thí nghiệm kỹ thuật trong ngành kỹ thuật điện
+Design, conduct and analyze engineering experiments in the field of electrical engineering
+PLO 07
+Làm việc trong các nhóm đa ngành và giao tiếp hiệu quả qua văn bản, thuyết trình và thảo luận
+Work in multidisciplinary teams and communicate effectively through writing, presentations and discussions
+PLO 08
+Thể hiện khả năng tự phát triển bản thân, cập nhật kiến thức và kỹ năng mới, đồng thời có ý thức học tập suốt đời
+Demonstrate the ability for self-development, update knowledge and skills, and maintain lifelong learning awareness
+PLO 09
+Hiểu và tuân thủ các nguyên tắc đạo đức nghề nghiệp, bảo vệ môi trường và trách nhiệm xã hội trong công việc
+Understand and comply with professional ethics, environmental protection and social responsibility in the workplace
+PLO 10
+Nhận thức được mối liên kết giữa các giải pháp kỹ thuật với các yếu tố kinh tế, xã hội và môi trường trong bối cảnh toàn cầu hóa
+Recognize the interconnection between engineering solutions and economic, social and environmental factors in the context of globalization
+PLO 11
+Tham gia vào quá trình nghiên cứu khoa học, từ việc phát hiện vấn đề đến việc đề xuất và thực hiện các giải pháp nghiên cứu trong lĩnh vực kỹ thuật điện
+Engage in scientific research, from problem identification to proposing and implementing research solutions in electrical engineering
+PLO 12
+Viết báo cáo khoa học, đảm bảo tính chính xác, tính khoa học và khả năng truyền tải nội dung tới nhiều đối tượng khác nhau
+Write scientific reports ensuring accuracy, scientific rigor and effective communication to various audiences
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) Introduction to Informatics | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) Calculus II | | | | | | | | |
+| MI2020 | Xác suất thống kê 3(2-2-0-6) Probability and Statistics | | | | | | | | |
+| PH1110 | Vật lý đại cương I 3(2-1-1-6) Physics I | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) Calculus III | | | | | | | | |
+| MI2110 | Phương pháp tính và MATLAB 3(2-0-2-6) Numerical methods and MATLAB | | | | | | | | |
+| PH1120 | Vật lý đại cương II 3(2-1-1-6) Physics II | | | | | | | | |
+| PH1131 | Vật lý đại cương III 2(2-0-1-4) Physics III | | | | | | | | |
+Cơ sở và cốt lõi ngành 47 TC 18 HP · 47 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE1024 | Nhập môn ngành Điện 2(1-1-1-4) Introduction to Electrical Engineering | | | | | | | | |
+| ME2020 | Vẽ kỹ thuâṭ 2(1-1-0-4) Technical drawings | | | | | | | | |
+| EE2021 | Lý thuyết mạch điện I 3(2-1-1-6) Electrical circuits I | | | | | | | | |
+| EE3041 | An toàn điện 2(2-1-0-4) | | | | | | | | |
+| EE2022 | Lý thuyết mạch điện II 3(2-1-1-6) Electrical circuits II | | | | | | | | |
+| EE2111 | Điện tử tương tự và số 4(3-1-1-8) Analogue and digital electronics | | | | | | | | |
+| EE3140 | Máy điện I 3(3-0-1-6) Electric Machine 1 | | | | | | | | |
+| EE3290 | Cơ sở điều khiển tự động 3(3-1-0-6) | | | | | | | | |
+| EE3425 | Hệ thống cung cấp điện 3(3-0-1-6) Power Distribution System | | | | | | | | |
+| EE3482 | Vật liệu điện 3(3-0-1-6) Electrical Materials | | | | | | | | |
+| EE3101 | Các nguồn năng lượng tái tạo 2(2-0-0-4) Renewable Energy Sources | | | | | | | | |
+| EE3112 | Kỹ thuật đo lường 2(2-0-1-4) | | | | | | | | |
+| EE3245 | Thiết bị đóng cắt và bảo vệ 3(2-1-1-6) Switchgear and Protective Devices | | | | | | | | |
+| EE3410 | Điện tử công suất 3(3-0-1-6) Power Electronics | | | | | | | | |
+| EE3810 | Đồ án I 2(0-4-0-8) Project I | | | | | | | | |
+| EM3661 | Kinh tế năng lượng 2(2-1-0-4) Energy Economics | | | | | | | | |
+| EE3600 | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Measurement and Control Systems | | | | | | | | |
+| EE3820 | Đồ án II 2(0-4-0-8) Project II | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Thiết bị điệnMô đun 2: Hệ thống điện
+Tổng 23 tín chỉ · 9 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4205 | Máy điện trong thiết bị tự động và điều khiển 2(2-1-0-4) Electric machines in control and automation systems | | | | | | | | |
+| EE4600 | Hiệu quả năng lượng 2(2-1-0-4) ENERGY EFFICIENCY | | | | | | | | |
+| EE3427 | Hệ thống điện tòa nhà 3(3-1-0-6) Building electrical systems | | | | | | | | |
+| EE3428 | Hệ thống BMS cho tòa nhà 3(3-0-0-6) Building Management Systems | | | | | | | | |
+| EE4220 | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE4571 | Giám sát, chuẩn đoán sự cố trong TBĐ 2(2-1-0-4) Monitoring and Diagnostic of Electrical Equipment | | | | | | | | |
+| EE3070 | Điều khiển máy điện 3(3-0-1-6) Control of Electrical Machines | | | | | | | | |
+| EE4082 | Kỹ thuật chiếu sáng 3(3-1-0-6) Lighting Techniques | | | | | | | | |
+| EE4561 | Thiết kế máy điện công nghiệp 2(2-1-0-4) Industrial Electrical Machine Design | | | | | | | | |
+Tổng 23 tín chỉ · 10 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4010 | Lưới điện 3(3-1-0-8) Electrical Power Networks | | | | | | | | |
+| EE4020 | Ngắn mạch trong hệ thống điện 3(3-1-0-6) Short Circuit Analysis | | | | | | | | |
+| EE4041 | TN Hệ thống điện II 1(0-0-2-2) Power System Lab II (Protection & Control, Power Plant & Substation) | | | | | | | | |
+| EE4051 | TN Hệ thống điện I 1(0-0-2-2) Power System Lab I | | | | | | | | |
+| EE4052 | Kỹ thuật điện cao áp 3(3-1-0-6) High Voltage Engineering | | | | | | | | |
+| EE4032 | Nhà máy điện và trạm biến áp 3(3-1-0-6) Power Plant and Transformer Station | | | | | | | | |
+| EE4042 | Rơ le bảo vệ 3(3-1-0-6) Protective Relaying for Power Systems | | | | | | | | |
+| EE4016 | Tự động hóa hệ thống điện 2(2-1-0-4) | | | | | | | | |
+| EE4128 | Tối ưu hoá chế độ hệ thống điện 2(2-1-0-4) Power system optimization | | | | | | | | |
+| EE4125 | Chuyên đề hệ thống điện 2(2-1-0-4) | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3910 | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| EE4900 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+| EE4920 | Đồ án nghiên cứu Cử nhân (Kỹ thuật điện) 8(0-0-16-32) Bachelor of Science Research Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EE2023 | Technical Writing and Presentation 3(2-2-0-6) | | | | | | | | |
+Ngoại ngữ 5 HP · 20 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1131 | Tiếng Anh cơ sở 1 4(2-4-0-8) General English 1 | | | | | | | | |
+| FL1132 | Tiếng Anh cơ sở 2 4(2-4-0-8) General English 2 | | | | | | | | |
+| FL1133 | Tiếng Anh cơ sở 3 4(2-4-0-8) General English 3 | | | | | | | | |
+| FL1134 | Tiếng Anh cơ sở 4 4(2-4-0-8) English Discoveries 4 | | | | | | | | |
+| FL1135 | Tiếng Anh cơ sở 5 4(2-4-0-8) English Discoveries 5 | | | | | | | | |
+Giáo dục thể chất 2 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-ee2 https://seee.hust.edu.vn/vi/dao-tao/ee2/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE2
+Kỹ thuật Điều khiển và Tự động hóa
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE2 Đại học Tự động hóa
+Bachelor Program in Control Engineering and Automation
+Chương trình đào tạo kỹ sư về kỹ thuật điều khiển và tự động hóa, bao gồm lý thuyết điều khiển, robot, điện tử công suất và truyền động điện. Mục tiêu là giúp người học làm chủ thiết kế, lập trình và vận hành các hệ thống tự động trong công nghiệp. Người tốt nghiệp đáp ứng nhu cầu nhân lực cho sản xuất tự động, robot, ô tô điện và nhà máy thông minh.
+Kiểm định AUN-QA
+03/05/2025 – 02/05/2030
+Bắt đầu đào tạo1976
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 10
+PLO 01
+Áp dụng kiến thức toán học, khoa học tự nhiên và kinh tế để phân tích và giải quyết các vấn đề trong lĩnh vực kỹ thuật điều khiển và tự động hóa.
+Apply mathematical, natural science, and economic knowledge to analyze and solve problems in the field of control and automation engineering.
+PLO 02
+Áp dụng các kiến thức cơ sở ngành kỹ thuật điện, điện tử, đo lường, điều khiển vào việc phân tích và thiết kế các hệ thống tự động.
+Apply fundamental knowledge in electrical, electronics, instrumentation, and control engineering to analyze and design automatic systems.
+PLO 03
+Thiết kế thiết bị, quy trình vận hành cho các hệ thống tự động đơn giản, đảm bảo tính khả thi, hiệu quả và phù hợp với các yêu cầu kỹ thuật, an toàn và thực tế.
+Design devices and operating processes for simple automatic systems, ensuring feasibility, efficiency, and compliance with technical, safety, and practical requirements.
+PLO 04
+Mô hình hóa và phân tích các hệ thống tự động đơn giản để đạt hiệu quả hoạt động.
+Model and analyze simple automatic systems to achieve operational efficiency.
+PLO 05
+Sử dụng thành thạo phần mềm chuyên dụng và công cụ kỹ thuật trong lĩnh vực kỹ thuật điều khiển và tự động hóa để hỗ trợ giải quyết các bài toán kỹ thuật.
+Proficiently use specialized software and technical tools in control and automation engineering to support solving engineering problems.
+PLO 06
+Xử lý dữ liệu đo đạc và thống kê liên quan đến các hệ thống điều khiển tự động bằng cách sử dụng các công cụ và phương pháp hiện đại để tối ưu hóa quy trình và cải tiến hệ thống.
+Process measurement and statistical data related to automatic control systems using modern tools and methods to optimize processes and improve systems.
+PLO 07
+Phát triển kỹ năng tư duy phản biện, sáng tạo và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Develop critical thinking, creative thinking, and lifelong learning skills to adapt to technological changes.
+PLO 08
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và ngoại ngữ trong giao tiếp nghề nghiệp.
+Work effectively in multidisciplinary teams and international environments, utilizing communication and foreign language skills in professional interactions.
+PLO 09
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành kỹ thuật điều khiển và tự động hóa.
+Demonstrate social responsibility, professional ethics, and adherence to standards and regulations in control and automation engineering.
+PLO 10
+Phân tích, lập kế hoạch và triển khai các dự án nghiên cứu kỹ thuật đơn giản, áp dụng và tích hợp kiến thức từ nhiều lĩnh vực khác nhau.
+Analyze, plan, and implement simple engineering research projects by applying and integrating knowledge from various fields.
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) Introduction to Informatics | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) Calculus II | | | | | | | | |
+| MI2020 | Xác suất thống kê 3(2-2-0-6) Probability and Statistics | | | | | | | | |
+| PH1110 | Vật lý đại cương I 3(2-1-1-6) Physics I | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) Calculus III | | | | | | | | |
+| MI2110 | Phương pháp tính và MATLAB 3(2-0-2-6) Numerical methods and MATLAB | | | | | | | | |
+| PH1120 | Vật lý đại cương II 3(2-1-1-6) Physics II | | | | | | | | |
+| PH1131 | Vật lý đại cương III 2(2-0-1-4) Physics III | | | | | | | | |
+Cơ sở và cốt lõi ngành 47 TC 17 HP · 47 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE1026 | Nhập môn ngành Kỹ thuật điều khiển và Tự động hóa 2(1-1-1-4) Introduction to Control Engineering and Automation | | | | | | | | |
+| EE2000 | Tín hiệu và hệ thống 3(3-0-1-6) Signals and Systems | | | | | | | | |
+| EE2021 | Lý thuyết mạch điện I 3(2-1-1-6) Electrical circuits I | | | | | | | | |
+| EE2031 | Trường điện từ 3(3-0-1-6) Electromagnetics | | | | | | | | |
+| EE2022 | Lý thuyết mạch điện II 3(2-1-1-6) Electrical circuits II | | | | | | | | |
+| EE2110 | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| EE3140 | Máy điện I 3(3-0-1-6) Electric Machine 1 | | | | | | | | |
+| EE3288 | Lý thuyết điều khiển tuyến tính 3(3-1-0-6) Linear Control Theory | | | | | | | | |
+| EE3410 | Điện tử công suất 3(3-0-1-6) Power Electronics | | | | | | | | |
+| EE2130 | Thiết kế hệ thống số 3(3-0-1-6) Digital System Design | | | | | | | | |
+| EE3110 | Kỹ thuật đo lường 3(3-0-1-6) Measurement and Instrumentation Principles | | | | | | | | |
+| EE3491 | Kỹ thuật lập trình 2(2-1-0-4) Techniques of programming | | | | | | | | |
+| EE3510 | Truyền động điện 3(3-0-1-6) Electrical Drives | | | | | | | | |
+| EE3816 | Đồ án I 2(0-0-4-4) Project I | | | | | | | | |
+| EE3480 | Vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| EE3826 | Đồ án II 2(0-0-4-4) Project 2 | | | | | | | | |
+| EE3426 | Hệ thống cung cấp điện (BTL) 3(3-1-0-6) Power Distribution System | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Tự động hóa công nghiệpMô đun 2: Điều khiển tự độngMô đun 3: Đo lường và tin học công nghiệp
+Tổng 23 tín chỉ · 9 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4220 | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE3550 | Điều khiển quá trình 3(3-0-1-6) Process Control | | | | | | | | |
+| EE3600 | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Measurement and Control Systems | | | | | | | | |
+| EE4335 | Trí tuệ nhân tạo trong hệ thống tự động hóa 2(2-1-0-4) | | | | | | | | |
+| EE4331 | Điều khiển Điện tử công suất 3(3-1-0-6) Power electronics control | | | | | | | | |
+| EE4332 | Thiết kế truyền động điện 3(3-1-0-6) Electric drives design | | | | | | | | |
+| EE4334 | Hệ thống sản xuất tích hợp máy tính (CIM) 2(2-0-1-4) Computer Integrated Manufacturing system | | | | | | | | |
+| EE4343 | Robot và phương tiện tự hành 2(2-1-0-4) | | | | | | | | |
+| EE4333 | Phần tử bán dẫn công suất và ứng dụng 2(2-1-0-4) | | | | | | | | |
+Tổng 23 tín chỉ · 9 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4220 | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE3550 | Điều khiển quá trình 3(3-0-1-6) Process Control | | | | | | | | |
+| EE3600 | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Measurement and Control Systems | | | | | | | | |
+| EE4335 | Trí tuệ nhân tạo trong hệ thống tự động hóa 2(2-1-0-4) | | | | | | | | |
+| EE4401 | Thiết kế hệ điều khiển nhúng 3(2-2-0-6) Embedded Control System Design | | | | | | | | |
+| EE4430 | Mô hình hóa và mô phỏng hệ thống điều khiển 2(2-1-0-4) Modeling and simulation of control systems | | | | | | | | |
+| EE4435 | Hệ thống điều khiển số 3(3-0-1-6) Digital Control Systems | | | | | | | | |
+| EE4343 | Robot và phương tiện tự hành 2(2-1-0-4) | | | | | | | | |
+| EE4166 | Điều khiển hệ thống năng lượng tái tạo 2(2-1-0-4) | | | | | | | | |
+Tổng 23 tín chỉ · 9 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4220 | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE3550 | Điều khiển quá trình 3(3-0-1-6) Process Control | | | | | | | | |
+| EE3600 | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Measurement and Control Systems | | | | | | | | |
+| EE4335 | Trí tuệ nhân tạo trong hệ thống tự động hóa 2(2-1-0-4) | | | | | | | | |
+| EE4251 | Thiết kế hệ thống nhúng 3(3-1-0-6) Embedded System Design | | | | | | | | |
+| EE4502 | Kỹ thuật cảm biến 3(3-0-1-6) Sensors and Transducers | | | | | | | | |
+| EE4552 | Mạng cảm biến không dây 2(2-1-0-4) Wireless sensor network | | | | | | | | |
+| EE4343 | Robot và phương tiện tự hành 2(2-1-0-4) | | | | | | | | |
+| EE4532 | Công nghệ chế tạo và kiểm soát chất lượng hệ thống vi cơ điện 2(2-1-0-4) | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 2 HP · 8 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3916 | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| EE4906 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor’s Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE2023 | Kỹ năng viết và thuyết trình kỹ thuật 3(2-2-0-6) Technical Writing and Presentation | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+Ngoại ngữ 5 HP · 20 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1131 | Tiếng Anh cơ sở 1 4(2-4-0-8) General English 1 | | | | | | | | |
+| FL1132 | Tiếng Anh cơ sở 2 4(2-4-0-8) General English 2 | | | | | | | | |
+| FL1133 | Tiếng Anh cơ sở 3 4(2-4-0-8) General English 3 | | | | | | | | |
+| FL1134 | Tiếng Anh cơ sở 4 4(2-4-0-8) English Discoveries 4 | | | | | | | | |
+| FL1135 | Tiếng Anh cơ sở 5 4(2-4-0-8) English Discoveries 5 | | | | | | | | |
+Giáo dục thể chất 5 TC 1 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-ee-e8 https://seee.hust.edu.vn/vi/dao-tao/ee-e8/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE-E8
+Kỹ thuật Điều khiển - Tự động hóa
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE-E8 Đại học Tự động hóa
+Advanced Program in Control Engineering and Automation
+Chương trình tiên tiến (tiếng Anh) về kỹ thuật điều khiển và tự động hóa, đạt kiểm định quốc tế ASIIN. Mục tiêu là đào tạo kỹ sư có chuyên môn và ngoại ngữ tốt, làm chủ công nghệ điều khiển, robot và tự động hóa hiện đại. Chương trình bám chuẩn quốc tế, tạo lợi thế làm việc trong môi trường toàn cầu.
+Kiểm định ASIIN
+24/03/2023 – 30/09/2028
+Bắt đầu đào tạo2008
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Hiểu rõ và vận dụng hiệu quả kiến thức toán học, khoa học tự nhiên và kinh tế để phân tích và giải quyết các vấn đề phức tạp trong lĩnh vực kỹ thuật điều khiển và tự động hóa.
+Clearly understand and effectively apply mathematical, natural science, and economic knowledge to analyze and solve complex problems in the field of control and automation engineering.
+PLO 02
+Ứng dụng linh hoạt các kiến thức nền tảng về kỹ thuật điện, điện tử, đo lường và điều khiển vào việc phân tích, thiết kế và tối ưu hóa các hệ thống tự động.
+Flexibly apply foundational knowledge in electrical, electronics, instrumentation, and control engineering to analyze, design, and optimize automatic systems.
+PLO 03
+Thiết kế, đánh giá và cải tiến thiết bị, quy trình vận hành cho các hệ thống tự động hiện đại, đảm bảo tính khả thi, hiệu suất và an toàn theo tiêu chuẩn quốc tế.
+Design, evaluate, and improve equipment and operational processes for modern automatic systems, ensuring feasibility, performance, and safety according to international standards.
+PLO 04
+Mô hình hóa, phân tích và đề xuất giải pháp tối ưu cho các hệ thống tự động thông minh, dựa trên công nghệ tiên tiến và dữ liệu lớn.
+Model, analyze, and propose optimal solutions for intelligent automatic systems based on advanced technology and big data.
+PLO 05
+Sử dụng thành thạo phần mềm chuyên dụng và công cụ kỹ thuật hiện đại, kết hợp ngoại ngữ để khai thác tài liệu và công nghệ mới trong lĩnh vực kỹ thuật điều khiển và tự động hóa.
+Proficiently use specialized software and modern technical tools, combined with foreign languages, to access new literature and technologies in control and automation engineering.
+PLO 06
+Phân tích, xử lý và trực quan hóa dữ liệu đo lường, áp dụng công nghệ số và trí tuệ nhân tạo để nâng cao hiệu suất hệ thống tự động.
+Analyze, process, and visualize measurement data, applying digital technology and artificial intelligence to enhance the performance of automatic systems.
+PLO 07
+Có kỹ năng giao tiếp và thuyết trình chuyên nghiệp, sử dụng ngoại ngữ tiếng Anh trong giao tiếp xã hội và trong thực hành chuyên môn cho các kỹ năng nghe nói đọc viết tương đương thấp nhất đạt mức tối thiểu TOEIC 600 (cho 4 kỹ năng).
+Possess professional communication and presentation skills, using English in social and professional contexts with a minimum level equivalent to TOEIC 600 (for all four skills).
+PLO 08
+Phát triển tư duy phản biện, sáng tạo và khả năng tự học suốt đời, chủ động tiếp thu và ứng dụng các công nghệ tiên tiến trên thế giới.
+Develop critical thinking, creativity, and lifelong self-learning abilities, proactively adopting and applying advanced technologies worldwide.
+PLO 09
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng thành thạo ngoại ngữ trong giao tiếp, trình bày và báo cáo kỹ thuật.
+Work effectively in multidisciplinary teams and international environments, proficiently using foreign languages for communication, presentations, and technical reporting.
+PLO 10
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy định, tiêu chuẩn kỹ thuật quốc tế trong lĩnh vực điều khiển và tự động hóa.
+Demonstrate social responsibility, professional ethics, and compliance with international technical standards in control and automation engineering.
+PLO 11
+Xây dựng, triển khai và quản lý các dự án nghiên cứu khoa học, đổi mới sáng tạo, ứng dụng công nghệ hiện đại để giải quyết các thách thức trong kỹ thuật điều khiển và tự động hóa.
+Develop, implement, and manage scientific research projects and innovation initiatives, applying modern technology to address challenges in control and automation engineering.
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 31 TC 9 HP · 31 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1016 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1036 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| IT1016 | Tin học đại cương 3(2-1-2-6) Introduction to Computer Science | | | | | | | | |
+| MI1026 | Giải tích II 4(3-2-0-8) Calculus II | | | | | | | | |
+| MI1046 | Phương trình vi phân và chuỗi 3(2-2-0-6) Differential Equations and Series | | | | | | | | |
+| PH1016 | Vật lý đại cương I 4(2-2-1-8) Physics I | | | | | | | | |
+| MI2036 | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) Probability, Statistics and Random Signals | | | | | | | | |
+| MI2044 | Phương pháp tính 2(2-1-0-4) Numerical methods | | | | | | | | |
+| PH1026 | Vật lý đại cương II 4(3-2-1-8) Physics II | | | | | | | | |
+Cơ sở và cốt lõi ngành 47 TC 17 HP · 47 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE1026E | Nhập môn ngành Kỹ thuật điều khiển và Tự động hóa 2(1-1-1-4) Introduction to Control Engineering and Automation | | | | | | | | |
+| EE2001E | Tín hiệu và hệ thống 3(3-0-1-6) Signals and Systems | | | | | | | | |
+| EE2021E | Lý thuyết mạch điện I 3(2-1-1-6) Electrical circuits I | | | | | | | | |
+| EE3030E | Nguyên lý trường điện từ 3(3-0-1-6) Electromagnetic Fields Theory | | | | | | | | |
+| EE2110E | Thiết kế điện tử 3(3-0-1-6) Electronic Design | | | | | | | | |
+| EE3140E | Máy điện 3(3-0-1-6) Basic Electrical Machine | | | | | | | | |
+| EE3288E | Lý thuyết điều khiển tuyến tính 3(3-1-0-6) Linear Control Theory | | | | | | | | |
+| EE3410E | Điện tử công suất 3(3-0-1-6) Power Electronics | | | | | | | | |
+| EE2130E | Thiết kế hệ thống số 3(3-0-1-6) Digital system Design | | | | | | | | |
+| EE3110E | Kỹ thuật đo lường 3(3-0-1-6) Sensors and Instrumenttation | | | | | | | | |
+| EE3491E | Kỹ thuật lập trình 2(2-1-0-4) Techniques of programming | | | | | | | | |
+| EE2022E | Lý thuyết mạch điện II 3(3-0-1-6) Electrical circuits II | | | | | | | | |
+| EE3816E | Đồ án I 2(0-0-4-4) Project I | | | | | | | | |
+| EE3480E | Vi xử lý và kiến trúc máy tính 3(3-0-1-6) Microprocessor and Computer Architecture | | | | | | | | |
+| EE3510E | Truyền động điện 3(3-0-1-6) Electrical Drives | | | | | | | | |
+| EE3826E | Đồ án II 2(0-0-4-4) Project 2 | | | | | | | | |
+| EE3424E | Hệ thống cung cấp điện 3(3-1-0-6) Power Distribution System | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Định hướng chuyên sâu / Mô đun (24 TC)
+Tổng 24 tín chỉ · 9 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4221E | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE3550E | Điều khiển quá trình 3(3-1-0-6) Process Control | | | | | | | | |
+| EE4435E | Hệ thống điều khiển số 3(3-1-0-6) Digital Control Systems | | | | | | | | |
+| EE4335E | Trí tuệ nhân tạo trong hệ thống tự động hóa 2(2-1-0-4) | | | | | | | | |
+| EE3601E | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Instrumentation and Control System | | | | | | | | |
+| EE4251E | Thiết kế hệ thống nhúng 3(3-1-0-6) Embedded System Design | | | | | | | | |
+| EE4331E | Điều khiển Điện tử công suất 3(3-1-0-6) Power electronics control | | | | | | | | |
+| EE4343E | Robot và phương tiện tự hành 2(2-1-0-4) | | | | | | | | |
+| EE4166E | Điều khiển hệ thống năng lượng tái tạo 2(2-1-0-4) | | | | | | | | |
+Thực tập & tốt nghiệp 16 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3916E | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| EE4906E | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor’s Project | | | | | | | | |
+| EE4922E | Đồ án nghiên cứu Cử nhân (CTTT ĐKTĐH) 8(0-0-16-32) Bachelor's Research Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE2023 | Technical Writing and Presentation 3(2-2-0-6) | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) Innovation and Entrepreneurship | | | | | | | | |
+| ED3220E | Kỹ năng mềm 2(1-2-0-4) Soft Skills | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) Applied Psychology | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) Introduction to Management | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) Business culture and entrepreneurship | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) Industrial Design | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) Product Promotion Design | | | | | | | | |
+Ngoại ngữ 18 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1120 | IELTS Listening 1 | | | | | | | | |
+| FL1121 | IELTS Speaking 1 | | | | | | | | |
+| FL1122 | IELTS Reading 1 | | | | | | | | |
+| FL1123 | IELTS Writing 1 | | | | | | | | |
+| FL1124 | IELTS Listening 2 | | | | | | | | |
+| FL1125 | IELTS Speaking 2 | | | | | | | | |
+| FL1126 | IELTS Reading 2 | | | | | | | | |
+| FL1127 | IELTS Writing 2 | | | | | | | | |
+| FL1141 | Practical Grammar for Writing | | | | | | | | |
+| FL1142 | Communication Skills 1 | | | | | | | | |
+| FL1143 | Working with texts 1 | | | | | | | | |
+| FL1144 | Listening | | | | | | | | |
+| FL1145 | Speaking | | | | | | | | |
+| FL1146 | Reading | | | | | | | | |
+| FL1147 | Writing | | | | | | | | |
+| FL1148 | Foundation Writing | | | | | | | | |
+| FL1149 | Communication Skills 2 | | | | | | | | |
+| FL1150 | Working with texts 2 | | | | | | | | |
+Giáo dục thể chất 5 TC 1 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận thể dục thể thao | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng CSVN National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-ee-e18 https://seee.hust.edu.vn/vi/dao-tao/ee-e18/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE-E18
+Hệ thống Điện và Năng lượng tái tạo
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE-E18 Đại học Kỹ thuật Điện
+Power Systems and Renewable Energy
+Chương trình tiên tiến (giảng dạy bằng tiếng Anh) về hệ thống điện và năng lượng tái tạo, tích hợp cử nhân – thạc sĩ. Mục tiêu là đào tạo nhân lực chất lượng cao có khả năng thiết kế, mô phỏng và vận hành hệ thống điện hiện đại, năng lượng tái tạo và lưới điện thông minh. Chương trình hướng tới hội nhập quốc tế, mở ra cơ hội làm việc và nghiên cứu trong và ngoài nước.
+Bắt đầu đào tạo2021
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Áp dụng kiến thức cơ bản về toán học, vật lý, và khoa học kỹ thuật để phân tích và giải quyết các bài toán trong hệ thống điện và năng lượng tái tạo
+Apply fundamental knowledge of mathematics, physics, and engineering sciences to analyze and solve problems in power systems and renewable energy
+PLO 02
+Phân tích, đánh giá hiệu quả vận hành của hệ thống điện và đề xuất các giải pháp tối ưu hóa hiệu suất năng lượng
+Analyze and evaluate the operational efficiency of power systems and propose solutions to optimize energy performance
+PLO 03
+Thiết kế các hệ thống điện, bao gồm lưới điện thông minh, hệ thống năng lượng tái tạo và các giải pháp lưu trữ năng lượng
+Design power systems, including smart grids, renewable energy systems, and energy storage solutions
+PLO 04
+Mô phỏng và đánh giá hiệu suất của hệ thống điện và năng lượng tái tạo bằng các công cụ chuyên dụng và phần mềm mô phỏng kỹ thuật
+Simulate and evaluate the performance of power systems and renewable energy systems using specialized tools and engineering simulation software
+PLO 05
+Vận hành an toàn và thực hiện bảo trì cơ bản trong các hệ thống điện và các công trình năng lượng tái tạo, đồng thời nhận diện và đề xuất giải pháp đối với các sự cố kỹ thuật thường gặp
+Safely operate and perform basic maintenance in power systems and renewable energy facilities, and identify and propose solutions to common technical issues
+PLO 06
+Sử dụng thành thạo các công cụ kỹ thuật, phần mềm mô phỏng và ngôn ngữ lập trình liên quan đến lĩnh vực hệ thống điện và năng lượng tái tạo
+Proficiently use technical tools, simulation software, and programming languages related to power systems and renewable energy
+PLO 07
+Đánh giá tác động môi trường và đề xuất các giải pháp phát triển bền vững trong khai thác và sử dụng năng lượng tái tạo
+Assess environmental impacts and propose sustainable development solutions in the exploitation and use of renewable energy
+PLO 08
+Sử dụng hiệu quả tiếng Anh trong giao tiếp chuyên môn, nghiên cứu khoa học và làm việc trong môi trường quốc tế (tương đương IELTS 5.5 trở lên)
+Effectively use English in professional communication, scientific research, and international working environments (equivalent to IELTS 5.5 or above)
+PLO 09
+Phát triển kỹ năng làm việc nhóm, kỹ năng lãnh đạo và tư duy hệ thống để giải quyết các vấn đề phức tạp trong lĩnh vực hệ thống điện
+Develop teamwork skills, leadership abilities, and systems thinking to solve complex problems in the field of power systems
+PLO 10
+Trình bày, viết báo cáo kỹ thuật và báo cáo nghiên cứu một cách chuyên nghiệp, rõ ràng và logic
+Present and write technical and research reports in a professional, clear, and logical manner
+PLO 11
+Tuân thủ đạo đức nghề nghiệp, các quy định pháp luật trong lĩnh vực năng lượng, đảm bảo an toàn lao động và trách nhiệm với cộng đồng
+Comply with professional ethics and legal regulations in the energy sector, ensuring occupational safety and social responsibility
+PLO 12
+Thể hiện tư duy phản biện và sáng tạo trong việc nghiên cứu, ứng dụng công nghệ mới để giải quyết các thách thức năng lượng hiện đại
+Demonstrate critical and creative thinking in researching and applying new technologies to address modern energy challenges
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Bậc cử nhân · kỳ 1–8
+Toán và Khoa học cơ bản 29 TC 8 HP · 29 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1016 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1036 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| IT1016 | Tin học đại cương 3(2-1-2-6) Introduction to Computer Science | | | | | | | | |
+| MI1026 | Giải tích II 4(3-2-0-8) Calculus II | | | | | | | | |
+| MI2036 | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) Probability, Statistics and Random Signals | | | | | | | | |
+| PH1016 | Vật lý đại cương I 4(2-2-1-8) Physics I | | | | | | | | |
+| MI1046 | Phương trình vi phân và chuỗi 3(2-2-0-6) Differential Equations and Series | | | | | | | | |
+| PH1026 | Vật lý đại cương II 4(3-2-1-8) Physics II | | | | | | | | |
+Cơ sở và cốt lõi ngành 48 TC 17 HP · 48 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE1024E | Nhập môn kỹ thuật ngành điện 2(1-1-1-4) Introduction to Electrical Engineering | | | | | | | | |
+| EE3706 | Mạch tuyến tính 1 3(3-1-0-6) Linear Circuits 1 | | | | | | | | |
+| EE3020E | Mạch tuyến tính II 3(3-1-0-6) Network Analysis II | | | | | | | | |
+| EE2001E | Tín hiệu và hệ thống 3(3-0-1-6) Signals and Systems | | | | | | | | |
+| EE2110E | Thiết kế điện tử 3(3-0-1-6) Electronic Design | | | | | | | | |
+| EE3101E | Các nguồn năng lượng tái tạo 3(3-1-0-6) Renewable Energy Sources | | | | | | | | |
+| EE3140E | Máy điện 3(3-0-1-6) Basic Electrical Machine | | | | | | | | |
+| EE3490E | Kỹ thuật lập trình 3(2-2-0-6) Programming Techniques | | | | | | | | |
+| EE3810E | Đồ án I 2(0-0-4-4) Project 1 | | | | | | | | |
+| EE4010E | Phân tích Hệ thống điện 3(3-1-1-6) Power system analysis | | | | | | | | |
+| EE2130E | Thiết kế hệ thống số 3(3-0-1-6) Digital system Design | | | | | | | | |
+| EE3110E | Kỹ thuật đo lường 3(3-0-1-6) Sensors and Instrumenttation | | | | | | | | |
+| EE3288E | Lý thuyết điều khiển tuyến tính 3(3-1-0-6) Linear Control Theory | | | | | | | | |
+| EE3600E | Hệ thống truyền thông công nghiệp 3(3-0-1-6) Industrial communication systems | | | | | | | | |
+| EE3821E | Đồ án II 2(0-0-4-4) Project II | | | | | | | | |
+| EE4020E | Ngắn mạch trong hệ thống điện 3(3-1-0-6) Power System Short Circuit Analysis | | | | | | | | |
+| EE3410E | Điện tử công suất 3(3-0-1-6) Power Electronics | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Chuyên ngành (28 TC)
+Tổng 28 tín chỉ · 10 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3426E | Lưới điện phân phối 2(2-1-0-4) Power Distribution System | | | | | | | | |
+| EE4460E | Vận hành hệ thống điện và thị trường điện 3(3-1-0-6) | | | | | | | | |
+| EE4032E | Nhà máy điện và trạm biến áp 3(3-1-0-6) Power plants and substations | | | | | | | | |
+| EE4040E | Bảo vệ và điều khiển hệ thống điện 3(3-1-1-6) Power System Protection and Control | | | | | | | | |
+| EE4052E | Kỹ thuật điện cao áp 3(3-1-0-6) High Voltage Engineering | | | | | | | | |
+| EE4116E | Tự động hóa hệ thống điện 3(3-1-0-6) Power System Automation | | | | | | | | |
+| EE4461E | Tích hợp các nguồn năng lượng mới 3(3-1-0-6) | | | | | | | | |
+| EE4466E | Lưới điện thông minh và microgrid 3(3-1-0-6) Smart grids | | | | | | | | |
+| EE4600E | Hiệu quả năng lượng 2(2-1-0-4) ENERGY EFFICIENCY | | | | | | | | |
+| EE5155E | Khoa học dữ liệu ứng dụng trong năng lượng 3(3-1-0-6) Data science applications in energy | | | | | | | | |
+Thực tập & tốt nghiệp 16 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3910E | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| EE4900E | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor thesis | | | | | | | | |
+| EE4920E | Đồ án nghiên cứu Cử nhân (CTTT Hệ thống điện) 8(0-0-16-32) Bachelor graduate thesis | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 6 TC 8 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp (tự chọn) 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+Ngoại ngữ 12 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1211 | Listening 1 | | | | | | | | |
+| FL1212 | Speaking 1 | | | | | | | | |
+| FL1213 | Reading 1 | | | | | | | | |
+| FL1214 | Writing 1 | | | | | | | | |
+| FL1221 | Listening 2 | | | | | | | | |
+| FL1222 | Speaking 2 | | | | | | | | |
+| FL1223 | Reading 2 | | | | | | | | |
+| FL1224 | Writing 2 | | | | | | | | |
+| FL1231 | Listening 3 | | | | | | | | |
+| FL1232 | Speaking 3 | | | | | | | | |
+| FL1233 | Reading 3 | | | | | | | | |
+| FL1234 | Writing 3 | | | | | | | | |
+Giáo dục thể chất 5 TC 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+Bậc Kỹ sư / Thạc sĩ · kỳ 9–11
+Kiến thức chung 1 HP · 3 TC
+| Mã | Học phần | 9 | 10 | 11 |
+|---|---|---|---|---|
+| SS6013 | Triết học 3(3-0-0-6) Philosophy | | | |
+Luận văn tốt nghiệp 1 HP · 15 TC
+| Mã | Học phần | 9 | 10 | 11 |
+|---|---|---|---|---|
+| LV6001 | Luận văn tốt nghiệp 15(0-0-0-30) Graduate thesis | | | |
+Chuyên ngành (chọn 1 mô đun)
+Kiến thức ngành mở rộngMô đun hệ thống điệnMô đun hệ thống điện
+Tổng 12 tín chỉ · 2 học phần
+| Mã | Học phần | 9 | 10 | 11 |
+|---|---|---|---|---|
+| DX6000 | Đồ án đề xuất (dành cho SV không học chương trình tích hợp) 6(0-0-12-12) Proposed project (for non-integrated students) | | | |
+| EExxxx | Bổ sung 6 TC từ khối tự chọn cử nhân 6(6) Additional 6 credits from bachelor elective modules | | | |
+Tổng 15 tín chỉ · 5 học phần
+| Mã | Học phần | 9 | 10 | 11 |
+|---|---|---|---|---|
+| EE6056E | Tối ưu hóa chế độ hệ thống điện 3(3-1-0-6) Power system optimization | | | |
+| EE6141E | Thị trường điện 3(3-1-0-6) Electricity market | | | |
+| EE6301E | Hệ thống truyền tải điện xoay chiều linh hoạt (FACTS) 3(2.5-1-0-6) Flexible AC Transmission systems | | | |
+| EE6010E | Seminar 1 3(0-0-6-6) Seminar I | | | |
+| EE6020E | Seminar 2 3(0-0-6-6) Seminar II | | | |
+Tổng 16 tín chỉ · 8 học phần
+| Mã | Học phần | 9 | 10 | 11 |
+|---|---|---|---|---|
+| EE6181E | Chất lượng điện năng trong hệ thống điện 2(2-0-0-4) Power quality | | | |
+| EE6036E | Ổn định của HTĐ 2(2-1-0-4) Power systems stability | | | |
+| EE6133E | Bảo vệ hệ thống điện nâng cao 2(2-1-0-4) Advanced power system protection | | | |
+| EE6313E | Phân tích độ tin cậy hệ thống điện 2(2-1-0-4) Power system reliability analysis | | | |
+| EE6037E | Nhà máy thủy điện 2(2-0-0-4) Hydro power plants | | | |
+| EE6460E | Tích hợp các nguồn năng lượng mới 2(2-1-0-4) Integration of Renewable Energy Sources | | | |
+| EE6232E | SCADA trong hệ thống điện 2(2-0-0-4) SCADA in power systems | | | |
+| EE6466E | Lưới điện thông minh 2(2-1-0-4) Smart grids | | | |
+
+===== programme-ee-ep https://seee.hust.edu.vn/vi/dao-tao/ee-ep/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE-EP
+Tin học công nghiệp và Tự động hóa
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE-EP Đại học Tự động hóa
+PFIEV Program in Industrial Informatics and Automation
+Chương trình kỹ sư chất lượng cao PFIEV hợp tác Việt – Pháp về tin học công nghiệp và tự động hóa, đạt kiểm định CTI (Pháp). Mục tiêu là đào tạo kỹ sư có tư duy hệ thống, năng lực thiết kế và tích hợp giải pháp tự động hóa, tin học công nghiệp. Bằng kỹ sư được công nhận tại châu Âu, mở rộng cơ hội nghề nghiệp quốc tế.
+Kiểm định CTI
+01/09/2022 – 31/08/2028
+Bắt đầu đào tạo2007
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Nắm vững và áp dụng kiến thức toán học, khoa học tự nhiên và kinh tế để phân tích, mô phỏng và giải quyết các vấn đề phức tạp trong lĩnh vực kỹ thuật điều khiển và tự động hóa theo tiêu chuẩn quốc tế.
+Master and apply mathematics, natural sciences, and economics to analyze, simulate, and solve complex problems in control and automation engineering according to international standards.
+PLO 02
+Thành thạo và ứng dụng linh hoạt các nguyên lý kỹ thuật điện, điện tử, đo lường, điều khiển để thiết kế và tối ưu hóa hệ thống tự động phức tạp.
+Proficiently and flexibly apply principles of electrical, electronics, instrumentation, and control engineering to design and optimize complex automatic systems.
+PLO 03
+Thiết kế, đánh giá và tối ưu hóa hệ thống tự động thông minh, đảm bảo tính khả thi, hiệu suất và an toàn theo các tiêu chuẩn kỹ thuật của châu Âu và quốc tế.
+Design, evaluate, and optimize intelligent automatic systems, ensuring feasibility, performance, and safety in accordance with European and international technical standards.
+PLO 04
+Mô hình hóa, phân tích và phát triển giải pháp kỹ thuật sáng tạo cho các hệ thống tự động trong môi trường công nghiệp 4.0, ứng dụng dữ liệu lớn (Big Data) và trí tuệ nhân tạo (AI).
+Model, analyze, and develop innovative engineering solutions for automatic systems in Industry 4.0 environments, applying big data and artificial intelligence (AI).
+PLO 05
+Sử dụng thành thạo phần mềm chuyên dụng, công cụ kỹ thuật hiện đại, kết hợp kiến thức đa lĩnh vực để phát triển và tối ưu hóa hệ thống điều khiển tự động.
+Proficiently use specialized software and modern technical tools, integrating multidisciplinary knowledge to develop and optimize automatic control systems.
+PLO 06
+Xử lý và phân tích dữ liệu đo lường, sử dụng các phương pháp tiên tiến như học máy và điều khiển để nâng cao hiệu suất hệ thống tự động theo chuẩn kỹ sư châu Âu.
+Process and analyze measurement data using advanced methods such as machine learning and control techniques to enhance the performance of automatic systems according to European engineering standards.
+PLO 07
+Sử dụng thành thạo các phần mềm chuyên ngành tiên tiến, tích hợp công nghệ mô phỏng và phân tích hệ thống tự động trong môi trường kỹ thuật đa quốc gia.
+Proficiently use advanced specialized software, integrating simulation and system analysis technologies in a multinational engineering environment.
+PLO 08
+Phát triển tư duy phản biện, sáng tạo và tinh thần học tập suốt đời, chủ động cập nhật công nghệ mới để dẫn đầu trong lĩnh vực điều khiển và tự động hóa.
+Develop critical thinking, creativity, and a lifelong learning mindset, proactively updating new technologies to lead in the field of control and automation.
+PLO 09
+Làm việc hiệu quả trong môi trường đa văn hóa và quốc tế, sử dụng thành thạo tiếng Anh và tiếng Pháp để giao tiếp, trình bày và thuyết trình chuyên môn trong các hội thảo, dự án hợp tác công nghệ toàn cầu.
+Work effectively in multicultural and international environments, proficiently using English and French for communication, presentations, and technical reporting in global technology collaborations.
+PLO 10
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ nghiêm ngặt các quy định, tiêu chuẩn kỹ thuật châu Âu và quốc tế trong ngành điều khiển và tự động hóa.
+Demonstrate social responsibility, professional ethics, and strict adherence to European and international technical standards in control and automation engineering.
+PLO 11
+Lập kế hoạch, triển khai và quản lý các dự án nghiên cứu khoa học tiên tiến, đổi mới công nghệ, có khả năng hợp tác với các tổ chức nghiên cứu và doanh nghiệp hàng đầu tại châu Âu.
+Plan, implement, and manage advanced scientific research projects and technological innovations, with the ability to collaborate with leading research organizations and enterprises in Europe.
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| IT1014 | Tin học đại cương 3(2-1-2-6) Introduction to Computer Science | | | | | | | | |
+| MI1111 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) Calculus II | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) Calculus III | | | | | | | | |
+| PH1014 | Vật lý I 4(3-2-1-8) Physics I | | | | | | | | |
+| EE4253 | Cơ sở dữ liệu 2(2-1-0-4) Database | | | | | | | | |
+| MI2034 | Xác suất thống kê 3(3-1-0-6) Probability and Statistics | | | | | | | | |
+| PH1024 | Vật lý II 4(3-2-1-8) Physics II | | | | | | | | |
+| MI2044 | Phương pháp tính 2(2-1-0-4) Numerical methods | | | | | | | | |
+Cơ sở và cốt lõi ngành 47 TC 17 HP · 47 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE1026 | Nhập môn ngành Kỹ thuật điều khiển và Tự động hóa 2(1-1-1-4) Introduction to Control Engineering and Automation | | | | | | | | |
+| EE3617 | Mạch và năng lượng điện 3(2-1-1-4) Electrical Power and Circuits | | | | | | | | |
+| EE3618 | Biến đổi tín hiệu và ứng dụng 3(3-1-0-6) Signal Transformation and Applications | | | | | | | | |
+| EE2031 | Trường điện từ 3(3-0-1-6) Electromagnetics | | | | | | | | |
+| EE2110 | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| EE3140 | Máy điện I 3(3-0-1-6) Electric Machine 1 | | | | | | | | |
+| EE3286 | Lý thuyết điều khiển 4(3-1-1-6) Control Theory | | | | | | | | |
+| EE3491 | Kỹ thuật lập trình 2(2-1-0-4) Techniques of programming | | | | | | | | |
+| AC2050 | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structure and Algorithm | | | | | | | | |
+| EE2130 | Thiết kế hệ thống số 3(3-0-1-6) Digital System Design | | | | | | | | |
+| EE3110 | Kỹ thuật đo lường 3(3-0-1-6) Measurement and Instrumentation Principles | | | | | | | | |
+| EE3410 | Điện tử công suất 3(3-0-1-6) Power Electronics | | | | | | | | |
+| EE3480 | Vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| EE3510 | Truyền động điện 3(3-0-1-6) Electrical Drives | | | | | | | | |
+| EE3816 | Đồ án I 2(0-0-4-4) Project I | | | | | | | | |
+| EE3426 | Hệ thống cung cấp điện (BTL) 3(3-1-0-6) Power Distribution System | | | | | | | | |
+| EE3826 | Đồ án II 2(0-0-4-4) Project 2 | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Chuyên ngành (17 TC)
+Tổng 17 tín chỉ · 6 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE4220 | Điều khiển logic và PLC 3(3-0-1-6) Logic Control and PLC | | | | | | | | |
+| EE3550 | Điều khiển quá trình 3(3-0-1-6) Process Control | | | | | | | | |
+| EE3600 | Hệ thống đo và điều khiển công nghiệp 3(3-0-1-6) Industrial Measurement and Control Systems | | | | | | | | |
+| EE3628 | Cảm biến và thiết bị đo 3(3-0-1-6) Sensors and Measuring Instruments | | | | | | | | |
+| EE4251 | Thiết kế hệ thống nhúng 3(3-1-0-6) Embedded System Design | | | | | | | | |
+| EE4343 | Robot và phương tiện tự hành 2(2-1-0-4) | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 2 HP · 8 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EE3916 | Thực tập kỹ thuật 2(0-0-6-4) Engineering Practicum | | | | | | | | |
+| EE4906 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor’s Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1807 | Tiếng Pháp học thuật và hội nhập nghề nghiệp (bắt buộc) 3(2-2-0-6) Technical Writing and Presentation (French) | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp (tự chọn) 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+Ngoại ngữ 6 TC 6 HP · 6 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1801 | Tiếng Pháp PFIEV 1 | | | | | | | | |
+| FL1802 | Tiếng Pháp PFIEV 2 French PFIEV 2 | | | | | | | | |
+| FL1803 | Tiếng Pháp PFIEV 3 French PFIEV 3 | | | | | | | | |
+| FL1804 | Tiếng Pháp PFIEV 4 French PFIEV 4 | | | | | | | | |
+| FL1805 | Tiếng Pháp PFIEV 5 3(1-4-0-6) French PFIEV 5 | | | | | | | | |
+| FL1806 | Tiếng Pháp PFIEV 6 3(3-1-0-6) French PFIEV 6 | | | | | | | | |
+Giáo dục thể chất 5 TC 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-ee-tn https://seee.hust.edu.vn/vi/dao-tao/ee-tn/ =====
+Trang chủ
+Đào tạo
+Chương trình
+EE-TN
+Chương trình tài năng Tự động hóa
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+EE-TN Đại học Tự động hóa
+Control and Automation Engineering
+Chương trình tài năng về kỹ thuật điều khiển và tự động hóa, tuyển chọn và đào tạo nâng cao cho sinh viên xuất sắc. Mục tiêu là phát triển đội ngũ chuyên gia, nhà nghiên cứu đầu ngành về điều khiển, tự động hóa và hệ thống thông minh. Người học được tăng cường nghiên cứu, dự án thực tế và định hướng học tiếp sau đại học.
+Bắt đầu đào tạo2009
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Hiểu sâu và vận dụng linh hoạt kiến thức toán học, khoa học tự nhiên và kinh tế để phân tích, giải quyết sáng tạo các vấn đề phức tạp trong lĩnh vực kỹ thuật điều khiển và tự động hóa.
+Deeply understand and flexibly apply mathematics, natural sciences, and economics to creatively analyze and solve complex problems in the field of control and automation engineering.
+PLO 02
+Làm chủ các nguyên lý và phương pháp tiên tiến trong kỹ thuật điện, điện tử, đo lường và điều khiển để phân tích, thiết kế và tối ưu hóa hệ thống tự động.
+Master advanced principles and methods in electrical, electronics, instrumentation, and control engineering to analyze, design, and optimize automatic systems.
+PLO 03
+Thiết kế và tối ưu hóa các thiết bị, quy trình vận hành cho các hệ thống tự động phức tạp, đảm bảo tính khả thi, hiệu quả, an toàn và bền vững.
+Design and optimize devices and operational processes for complex automatic systems, ensuring feasibility, efficiency, safety, and sustainability.
+PLO 04
+Mô hình hóa, phân tích và đánh giá hiệu suất của các hệ thống tự động tiên tiến, đề xuất giải pháp cải tiến dựa trên dữ liệu và công nghệ mới.
+Model, analyze, and evaluate the performance of advanced automatic systems, proposing improvement solutions based on data and new technologies.
+PLO 05
+Thành thạo các phần mềm chuyên dụng và công cụ kỹ thuật hiện đại trong kỹ thuật điều khiển và tự động hóa, có khả năng tùy chỉnh và phát triển các công cụ hỗ trợ chuyên sâu.
+Be proficient in specialized software and modern technical tools in control and automation engineering, with the ability to customize and develop advanced support tools.
+PLO 06
+Sử dụng thành thạo các phần mềm chuyên ngành nâng cao và lập trình kỹ thuật để mô phỏng, phân tích và thiết kế hệ thống điều khiển và tự động hóa.
+Proficiently use advanced specialized software and engineering programming to simulate, analyze, and design control and automation systems.
+PLO 07
+Xử lý dữ liệu đo đạc, thống kê và áp dụng công nghệ học máy, trí tuệ nhân tạo trong điều khiển và tối ưu hóa hệ thống tự động.
+Process measurement and statistical data and apply machine learning and artificial intelligence technologies in control and optimization of automatic systems.
+PLO 08
+Phát triển tư duy phản biện, sáng tạo và kỹ năng học tập suốt đời để thích ứng và dẫn dắt các xu hướng công nghệ trong lĩnh vực tự động hóa.
+Develop critical thinking, creativity, and lifelong learning skills to adapt to and lead technological trends in the field of automation.
+PLO 09
+Làm việc hiệu quả trong nhóm đa ngành, môi trường quốc tế, có khả năng lãnh đạo và giao tiếp chuyên nghiệp bằng ngoại ngữ.
+Work effectively in multidisciplinary teams and international environments, demonstrating leadership and professional communication skills in foreign languages.
+PLO 10
+Có khả năng làm việc nhóm và lãnh đạo nhóm hiệu quả, có khả năng quản lý thời gian và tổ chức công việc, thể hiện khả năng thích ứng và học hỏi liên tục.
+Exhibit effective teamwork and leadership, with strong time management and organizational skills, demonstrating adaptability and continuous learning.
+PLO 11
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và cam kết tuân thủ các tiêu chuẩn kỹ thuật, pháp lý trong lĩnh vực điều khiển và tự động hóa.
+Demonstrate social responsibility, professional ethics, and a commitment to adhere to technical and legal standards in the field of control and automation.
+PLO 12
+Phát triển ý tưởng, lập kế hoạch và triển khai các nghiên cứu kỹ thuật tiên tiến, tích hợp kiến thức liên ngành để đổi mới công nghệ và sáng tạo sản phẩm trong lĩnh vực điều khiển và tự động hóa.
+Develop ideas, plan, and implement advanced engineering research, integrating interdisciplinary knowledge to innovate technology and create products in the field of control and autom
+Khối kiến thức & học phần
+Khung chương trình (khối kiến thức, học phần theo kỳ) đang được cập nhật.
+
+===== programme-et1 https://seee.hust.edu.vn/vi/dao-tao/et1/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET1
+Kỹ thuật Điện tử - Viễn thông
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET1 Đại học Điện tử Viễn thông
+Electronics and Telecommunications Engineering
+Chương trình đào tạo kỹ sư điện tử – viễn thông với nền tảng rộng về vi mạch, hệ thống nhúng, mạng và truyền thông vô tuyến, xử lý tín hiệu. Mục tiêu là trang bị năng lực thiết kế phần cứng, phần mềm và hệ thống cho các ứng dụng điện tử, viễn thông và công nghệ thông tin. Người tốt nghiệp chọn một trong năm chuyên ngành định hướng và làm việc trong công nghiệp bán dẫn, viễn thông, IoT và phần mềm nhúng.
+Kiểm định AUN-QA
+23/10/2022 – 22/10/2027
+Bắt đầu đào tạo1976
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành để mô tả các vấn đề kỹ thuật trong lĩnh vực Điện tử - Viễn thông, CNTT.
+Apply foundational knowledge of mathematics, natural sciences, social sciences, and fundamental engineering to describe technical problems in the fields of Electronics and Telecommunications, Information technology.
+PLO 02
+Phân tích các thành phần trong hệ thống mạng truyền thông và mạng máy tính.
+Analyze components in Telecommunications systems and computer networks.
+PLO 03
+Triển khai và Đánh giá các phần mềm đáp ứng yêu cầu kỹ thuật của hệ thống Điện tử – Viễn thông, CNTT
+Implement and Evaluate software to meet engineering requirements of Electronics and Telecommunication, Information technology Systems.
+PLO 04
+Triển khai và Đánh giá hiệu năng và tính phù hợp của mạch điện tử, vi mạch bán dẫn và máy tính nhúng cơ bản để giải quyết các bài toán kỹ thuật trong lĩnh vực Điện tử – Viễn thông.
+Implement and Evaluate the performance and suitability of electronic circuits, semiconductor IC, and basic embedded computers to solve technical problems in the field of Electronics and Telecommunications.
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống Điện tử – Viễn thông, CNTT.
+Proficiently use simulation and technical analysis tools to support the design, testing and improvement of Electronics and Telecommunications, Information Technology systems.
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình, thiết bị hàn mạch, thiết bị đo lường để phát triển các ứng dụng Điện tử - Viễn thông, CNTT.
+Proficiently use specialized programming languages to develop applications in Electronics and Telecommunications, Information Technology.
+PLO 07
+Thể hiện kỹ năng tư duy phản biện, sáng tạo, và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Demonstrate critical thinking, creativity, and lifelong learning skills to adapt to technological changes.
+PLO 08
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và ngoại ngữ trong giao tiếp nghề nghiệp.
+Effectively Work in interdisciplinary teams and international environments, using communication and foreign language skills in professional contexts.
+PLO 09
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành Điện tử - Viễn thông, CNTT
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in Electronics and Telecommunications, Information technology.
+PLO 10
+Tham gia thiết kế và triển khai các chủ đề nghiên cứu cấp ĐỒ ÁN để tìm giải pháp cho các vấn dề kỹ thuật trong lĩnh vực Điện tử - Viễn thông, CNTT
+Participate in designing and implementing research topics at the PROJECT level to find solutions to technical problems in Electronics and Telecommunications, Information techology
+PLO 11
+Áp dụng thành thạo các công cụ và công nghệ số, bao gồm trí tuệ nhân tạo, để thu thập và phân tích dữ liệu, giải quyết vấn đề, sáng tạo nội dung, giao tiếp và hợp tác hiệu quả trong môi trường làm việc số, một cách an toàn và có trách nhiệm
+Proficiently apply digital tools and technologies, including artificial intelligence, to collect and analyze data, solve problems, create content, communicate and collaborate effectively in a digital working environment, in a safe and responsible manner
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) | | | | | | | | |
+| PH1111 | Vật lý đại cương I 2(2-0-1-4) | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) | | | | | | | | |
+| MI2036 | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) | | | | | | | | |
+| PH1122 | Vật lý đại cương II 4(3-1-1-8) | | | | | | | | |
+| PH3330 | Vật lý điện tử 3(3-0-0-6) | | | | | | | | |
+| MI2010 | Phương pháp 2(2-0-0-4) | | | | | | | | |
+Cơ sở và cốt lõi ngành 49 TC 20 HP · 49 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2000 | Nhập môn kỹ thuật điện tử-viễn thông 2(2-0-1-4) Introduction to Electronics and Telecommunication Engineering | | | | | | | | |
+| ET2031 | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2100 | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structure and Algorithms | | | | | | | | |
+| ET2060 | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET2040 | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| ET2050 | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET3231 | Điện tử tương tự 3(3-0-1-6) | | | | | | | | |
+| ET3220 | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET2072 | Lý thuyết thông tin 2(2-0-1-4) Information Theory | | | | | | | | |
+| ET2080 | Cơ sở kỹ thuật đo lường 2(2-0-1-4) Fundamentals of Measurement | | | | | | | | |
+| ET2021 | Thực tập cơ bản 2(0-0-4-4) Basic Practicum | | | | | | | | |
+| ET4712 | Lập trình ứng dụng 2(2-1-0-4) | | | | | | | | |
+| ET3290 | Đồ án thiết kế I 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET4010 | Đồ án thiết kế II 2(0-0-4-4) | | | | | | | | |
+| ET3300 | Kỹ thuật vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| ET3242 | Mạch điện tử thông tin 2(2-0-1-4) | | | | | | | | |
+| ET4020 | Xử lý tín hiệu số 3(3-0-1-6) Digital Signal Processing | | | | | | | | |
+| ET3250 | Thông tin số 3(3-0-1-6) Digital Communications | | | | | | | | |
+| ET3210 | Trường điện từ 3(3-0-1-6) Electromagnetic Fields | | | | | | | | |
+| ET3280 | Anten và truyền sóng 2(2-0-1-4) Antenna and Wave Transmission | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Kỹ thuật máy tính nhúngMô đun 2: Truyền thông vô tuyếnMô đun 3: Mạng thông tinMô đun 4: Kỹ thuật đa phương tiệnMô đun 5: Thiết kế vi mạch
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4291 | Hệ điều hành 3(3-1-0-6) Operating Systems | | | | | | | | |
+| ET4070 | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET4361 | Hệ thống nhúng và thiết kế giao tiếp nhúng 3(2-1-1-6) Embedded system and interface | | | | | | | | |
+| ET3161 | Phân tích thiết kế hệ thống phần mềm 3(3-1-0-6) | | | | | | | | |
+| ET4230 | Mạng máy 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4040 | Kiến trúc máy 3(3-0-1-6) Computer Architectures | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3312 | Mã hóa bảo mật và ứng dụng 3(3-1-0-6) | | | | | | | | |
+| ET3180 | Thông tin vô tuyến 3(3-0-1-6) Wireless Communications | | | | | | | | |
+| ET4770 | Lập trình xử lý tín hiệu trên hệ thống nhúng 3(2-1-1-6) | | | | | | | | |
+| ET4093 | Thiết kế hệ thống tần số vô tuyến 3(3-1-0-6) | | | | | | | | |
+| ET4331 | Thông tin di động 3(3-1-0-6) | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4231 | Mạng máy tính và Io 3(3-0-1-6) IoT Oriented Computer Neworks | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4070 | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET4291 | Hệ điều hành 3(3-1-0-6) Operating Systems | | | | | | | | |
+| ET3312 | Mã hóa bảo mật và ứng dụng 3(3-1-0-6) | | | | | | | | |
+| ET4331 | Thông tin di động 3(3-1-0-6) | | | | | | | | |
+| ET4230 | Mạng máy 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4660 | Lập trình hệ thống 3(3-1-0-6) | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4070 | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET3312 | Mã hóa bảo mật và ứng dụng 3(3-1-0-6) | | | | | | | | |
+| ET4263 | Nén và mã hóa dữ liệu đa phương tiện 3(3-1-0-6) | | | | | | | | |
+| ET4230 | Mạng máy 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4364 | Hệ thống nhúng đa phương tiện 3(2-1-1-4) | | | | | | | | |
+| ET4768 | Truyền thông đa phương tiện 3(3-0-0-6) | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4358 | Cơ sở công nghệ vi điện tử 3(3-0-1-6) | | | | | | | | |
+| ET4040 | Kiến trúc máy 3(3-0-1-6) Computer Architectures | | | | | | | | |
+| ET4361 | Hệ thống nhúng và thiết kế giao tiếp nhúng 3(2-1-1-6) Embedded system and interface | | | | | | | | |
+| ET4340 | Thiết kế VLSI 3(3-1-0-6) | | | | | | | | |
+| ET4033 | Thiết kế IC tương tự 3(3-1-0-6) Analog IC Design | | | | | | | | |
+| ET4034 | Thiết kế, tổng hợp hệ thống số 3(3-1-0-6) Digital System Design and Synthesis | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270 | Thực tập kỹ thuật 2(0-0-4-4) | | | | | | | | |
+| ET4900 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+| ET4920 | Đồ án nghiên cứu Cử nhân (KT Điện tử - Viễn thông) 8(0-0-16-32) Bachelor of Science Research Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa 2(2-0-0-4) | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ET2022 | Technical Writing and Presentation 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+Ngoại ngữ 5 HP · 20 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1131 | Tiếng Anh cơ sở 1 4(2-4-0-8) | | | | | | | | |
+| FL1132 | Tiếng Anh cơ sở 2 4(2-4-0-8) | | | | | | | | |
+| FL1133 | Tiếng Anh cơ sở 3 4(2-4-0-8) | | | | | | | | |
+| FL1134 | Tiếng Anh cơ sở 4 4(2-4-0-8) | | | | | | | | |
+| FL1135 | Tiếng Anh cơ sở 5 4(2-4-0-8) | | | | | | | | |
+Giáo dục thể chất 1 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 1 PExxxx Tự chọn học tích lũy 4 TC 0 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh | | | | | | | | |
+| MIL1230 | Quân sự chung | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật | | | | | | | | |
+
+===== programme-et2 https://seee.hust.edu.vn/vi/dao-tao/et2/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET2
+Kỹ thuật Y sinh
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET2 Đại học Điện tử Viễn thông
+Biomedical Engineering
+Chương trình đào tạo kỹ sư kỹ thuật y sinh, kết hợp kỹ thuật điện tử với y học. Mục tiêu là trang bị năng lực thiết kế, vận hành và bảo trì thiết bị điện tử y sinh, xử lý tín hiệu và hình ảnh y sinh, tin học y sinh. Người tốt nghiệp đáp ứng nhu cầu nhân lực cho bệnh viện, công ty thiết bị y tế và nghiên cứu công nghệ chăm sóc sức khỏe.
+Bắt đầu đào tạo2022
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Mô tả các vấn đề kỹ thuật trong lĩnh vực kỹ thuật y sinh bằng cách áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành
+Describe technical issues in biomedical engineering and IT by applying foundational knowledge of mathematics, natural sciences, social sciences, and core engineering
+PLO 02
+Phân tích các vấn đề cơ bản trong ngành Kỹ thuật Y sinh bằng cách áp dụng các nguyên lý kỹ thuật điện tử, công nghệ thông tin và khoa học y sinh
+Analyze fundamental issues in biomedical engineering by applying principles of electronics, information technology, and biomedical sciences
+PLO 03
+Triển khai các phần mềm chuyên ngành và các giải pháp đáp ứng yêu cầu kỹ thuật của hệ thống kỹ thuật y sinh trong y tế và trong sinh học
+Implement specialized software and solutions to meet technical requirements of biomedical engineering systems and IT in healthcare and biology
+PLO 04
+Thiết kế các giải pháp đáp ứng các nhu cầu cụ thể về chăm sóc sức khoẻ cộng đồng, an toàn, cũng như các yếu tố văn hóa, xã hội và môi trường
+Design solutions to meet specific needs in community healthcare, safety, and cultural, social, and environmental factors
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống kỹ thuật y sinh
+Proficiently use simulation and technical analysis tools to support the design, testing, and improvement of biomedical engineering and IT systems
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình chuyên ngành để phát triển ứng dụng kỹ thuật điện tử, kỹ thuật y sinh, công nghệ thông tin trong y sinh học
+Proficiently use specialized programming languages to develop applications in electronics, biomedical engineering, and biomedical IT
+PLO 07
+Sử dụng thành thạo thiết bị hàn mạch, đo lường và lắp ráp mạch điện tử theo quy trình kỹ thuật
+Proficiently use soldering, measurement, and electronic circuit assembly tools following technical procedures
+PLO 08
+Sử dụng thành thạo quy trình quản lý, sản xuất, kiểm tra thiết bị hệ thống kỹ thuật y sinh
+Proficiently use management, production, and inspection processes for biomedical engineering and IT systems
+PLO 09
+Phát triển kỹ năng tư duy phản biện, sáng tạo và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ
+Develop critical thinking, creativity, and lifelong learning skills to adapt to technological changes
+PLO 10
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và ngoại ngữ trong giao tiếp nghề nghiệp
+Work effectively in multidisciplinary teams and international environments, using communication and foreign language skills in professional interactions
+PLO 11
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành Kỹ thuật Y sinh
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in biomedical engineering
+PLO 12
+Thiết kế và triển khai các đồ án nghiên cứu kỹ thuật, kết hợp kiến thức đa ngành và bối cảnh toàn cầu hóa để tìm giải pháp cho các thách thức kỹ thuật
+Design and implement technical research projects, integrating multidisciplinary knowledge and globalization context to find solutions to engineering challenges
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| PH1111 | Vật lý đại cương I 2(2-0-1-4) Physics I | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) Calculus II | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| PH1122 | Vật lý đại cương II 4(3-1-1-8) Physics II | | | | | | | | |
+| CH1018 | Hoá học 2(2-1-0-4) Chemistry | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) Introduction to Informatics | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) Calculus III | | | | | | | | |
+| MI2020 | Xác suất thống kê 3(2-2-0-6) Probability and Statistics | | | | | | | | |
+| BF1601 | Sinh học đại cương 3(2-1-1-6) Introductory Biology | | | | | | | | |
+Cơ sở và cốt lõi ngành 49 TC 21 HP · 49 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET1017 | Nhập môn kỹ thuật y sinh 2(2-1-0-4) Introduction to Biomedical Engineering | | | | | | | | |
+| ET2031 | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2050 | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET4457 | Giải phẫu và sinh lý 3(3-1-0-6) Anatomy and Physiology | | | | | | | | |
+| ET2061 | Tín hiệu và hệ thống y sinh 3(3-1-0-6) Biomedical Signals and System | | | | | | | | |
+| ET2041 | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| ET3231 | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| ET3047 | Cơ sinh 2(2-0-1-4) | | | | | | | | |
+| BF2601 | Hóa sinh y sinh 3(2-1-1-6) Biomedical Biochemistry | | | | | | | | |
+| ET3176 | Thiết kế kỹ thuật y sinh I 1(0-0-2-2) Biomedical Engineering Design 1 | | | | | | | | |
+| ET4111 | Kỹ thuật đo lường y sinh 3(3-0-1-6) Biomedical Measurement | | | | | | | | |
+| ET3303 | Điện tử số và kỹ thuật vi xử lý 3(3-0-1-6) | | | | | | | | |
+| ET3167 | Cấu trúc dữ liệu y sinh 2(2-1-0-4) Biomedical data structures | | | | | | | | |
+| BF3601 | Sinh học tế bào và miễn dịch học 3(2-1-1-6) Cell Biology and Immunology | | | | | | | | |
+| ET3178 | Thiết kế kỹ thuật y sinh II 1(0-0-2-2) Biomedical Engineering Design II | | | | | | | | |
+| ET3168 | Phương pháp thống kê dữ liệu y sinh 3(3-1-0-6) Statistical methods for biomedical engineering | | | | | | | | |
+| ET4100 | Cơ sở điện sinh học 2(2-0-1-4) Bioelectricity Fundamentals | | | | | | | | |
+| ET4551 | An toàn trong kỹ thuật y sinh 2(2-1-0-4) Safety in Biomedical Engineering | | | | | | | | |
+| BF3602 | Sinh học phân tử 3(2-1-1-6) Molecular Biology | | | | | | | | |
+| ET4216 | Thiết kế Kỹ thuật y sinh III 1(0-0-2-2) Biomedical Engineering Design III | | | | | | | | |
+| ET4218 | Thiết kế Kỹ thuật y sinh IV 1(0-0-2-2) Biomedical Engineering Design IV | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Thiết bị và hình ảnh y sinhMô đun 2: Tin học y sinhMô đun 3: Tế bào và sinh học tái tạoMô đun 4: Phân tích y sinh và chẩn đoán phân tử
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4480 | Công nghệ chẩn đoán hình ảnh I 3(3-1-0-6) Medical Imaging Technology I | | | | | | | | |
+| ET4121 | Thiết bị điện tử y sinh I 3(3-0-1-6) Biomedical Instrumentation I | | | | | | | | |
+| ET4471 | Mạch xử lý tín hiệu y sinh 3(2-1-1-6) Biomedical Signal Processing Circuits | | | | | | | | |
+| ET4500 | Xử lý ảnh y tế 3(3-0-1-6) Medical Image Proccesing | | | | | | | | |
+| ET4235 | IoT trong y tế 3(3-1-0-6) Internet of Medical Things | | | | | | | | |
+| ET4361 | Hệ thống nhúng và thiết kế giao tiếp nhúng 3(2-1-1-6) Embedded system and interface | | | | | | | | |
+| ET4713 | Lập trình ứng dụng y sinh 3(3-1-0-6) | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4248 | Học máy trong y tế 3(3-1-0-6) Machine Learning for Biomedical Applications | | | | | | | | |
+| ET4570 | Xử lý tín hiệu y sinh số 3(3-0-1-6) Biomedical Signal Processing | | | | | | | | |
+| ET4650 | Thông tin y tế 3(3-1-0-6) Medical Information | | | | | | | | |
+| ET4596 | Tin sinh học 3(3-1-0-6) Introduction to Bioinformatics | | | | | | | | |
+| ET4235 | IoT trong y tế 3(3-1-0-6) Internet of Medical Things | | | | | | | | |
+| ET4503 | Nhập môn y tế số 3(3-0-0-6) | | | | | | | | |
+| ET4713 | Lập trình ứng dụng y sinh 3(3-1-0-6) | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| BF4601 | Công nghệ tế bào và mô 3(2-1-0.5-6) Cell and tissue engineering | | | | | | | | |
+| BF4602 | Phát triển sinh phẩm y tế 3(2-1-0.5-6) Biomedical Product Development | | | | | | | | |
+| BF4603 | Ứng dụng của vật liệu sinh học trong chữa trị bệnh 3(2-2-0-6) Biomaterials for Clinical application | | | | | | | | |
+| BF4608 | Quản lý chất lượng trong KTYS 3(3-0-0-6) Quality management in Biomedical Engineering | | | | | | | | |
+| ET4121 | Thiết bị điện tử y sinh I 3(3-0-1-6) Biomedical Instrumentation I | | | | | | | | |
+| ET4503 | Nhập môn y tế số 3(3-0-0-6) | | | | | | | | |
+| BF4611 | Dược phẩm sinh học 3(2-1-0.5-6) | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| BF4604 | Kỹ thuật phân tích y sinh 3(2-1-0.5-6) Biomedical analytical techniques | | | | | | | | |
+| BF4605 | Kỹ thuật chẩn đoán phân tử 3(2-1-0.5-6) Molecular Diagnostics | | | | | | | | |
+| BF4606 | Kỹ thuật miễn dịch và enzyme 3(2-1-0.5-6) Immunological and enzymatic diagnostic techniques | | | | | | | | |
+| BF4607 | Phát triển sinh phẩm chẩn đoán 3(2-1-0.5-6) Diagnostic Kit Development | | | | | | | | |
+| BF4608 | Quản lý chất lượng trong KTYS 3(3-0-0-6) Quality management in Biomedical Engineering | | | | | | | | |
+| BF4612 | Cảm biến sinh học cho chẩn đoán phân tử 3(2-1-0.5-6) | | | | | | | | |
+| ET4503 | Nhập môn y tế số 3(3-0-0-6) | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3271 | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| ET4901 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Thesis | | | | | | | | |
+| ET4924 | Đồ án nghiên cứu Cử nhân (dành cho SV học tích hợp CN-ThS) 8(0-0-16-32) Bachelor Research-based Thesis | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) tự chọn) 2 | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ET2022 | Technical Writing and Presentation 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+Ngoại ngữ 5 HP · 20 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1131 | Tiếng Anh cơ sở 1 4(2-4-0-8) General English 1 | | | | | | | | |
+| FL1132 | Tiếng Anh cơ sở 2 4(2-4-0-8) General English 2 | | | | | | | | |
+| FL1133 | Tiếng Anh cơ sở 3 4(2-4-0-8) General English 3 | | | | | | | | |
+| FL1134 | Tiếng Anh cơ sở 4 4(2-4-0-8) English Discoveries 4 | | | | | | | | |
+| FL1135 | Tiếng Anh cơ sở 5 4(2-4-0-8) English Discoveries 5 | | | | | | | | |
+Giáo dục thể chất 5 TC 1 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-et-e4 https://seee.hust.edu.vn/vi/dao-tao/et-e4/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-E4
+Kỹ thuật Điện tử - Viễn thông
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-E4 Đại học Điện tử Viễn thông
+Electronics and Telecommunications
+ET-E4 đạt kiểm định quốc tế ASIIN. Chương trình đào tạo trang bị cho sinh viên nền tảng kiến thức cơ sở vững chắc và cập nhật, với lộ trình học tập hợp lý, để sinh viên tốt nghiệp có thể làm được các công việc liên quan đến hạ tầng thông tin và truyền thông, hệ thống mạng thông tin di động 5G/6G, IoT, hệ thống thông tin ngân hàng, tổ chức lớn với các vai trò chính trong thiết kế, xây dựng, vận hành hệ thống, hay phát triển phần mềm ứng dụng quản lý thông tin, ứng dụng trí tuệ nhân tạo tối ưu và tự động hóa hệ thống, đảm bảo an toàn thông tin và bảo mật dữ liệu. ET-E4 được giảng dạy bằng tiếng Anh, đảm bảo sinh viên có tiếng Anh chuyên ngành và tiếng Anh giao tiếp thành thạo, và kỹ năng làm việc chuyên nghiệp trong môi trường quốc tế, đa văn hóa.
+Kiểm định ASIIN
+24/03/2023 – 30/09/2028
+Bắt đầu đào tạo2008
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành để mô tả các vấn đề kỹ thuật trong lĩnh vực Điện tử – Viễn thông, CNTT
+Apply foundational knowledge of mathematics, natural sciences, social sciences, and fundamental engineering to describe technical problems in the fields of electronics – telecommunications and information technology
+PLO 02
+Triển khai và đánh giá các thành phần trong hệ thống mạng truyền thông và mạng máy tính.
+Implement and Evaluate components in Telecommunications systems and Computer networks
+PLO 03
+Triển khai và đánh giá các phần mềm đáp ứng yêu cầu kỹ thuật của hệ thống Điện tử – Viễn thông, CNTT
+Implement and evaluate software to meet engineering requirements of Electronics-Telecommunication, Information Technology systems.
+PLO 04
+Phân tích và Áp dụng mạch điện tử và máy tính nhúng cơ bản để giải quyết các bài toán kỹ thuật trong lĩnh vực điện tử – viễn thông.
+Analyze and apply electronic circuits and basic embedded computers to solve technical problems in the field of Electronics and Telecommunications.
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống Điện tử – Viễn thông, CNTT
+Proficiently use simulation and technical analysis tools to support the design, testing and improvement of Electronics - Telecommunications, Information Technology systems.
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình, thiết bị đo lường điện tử để phát triển các ứng dụng kỹ thuật Điện tử – Viễn thông, CNTT.
+Proficiently use specialized programming languages, electronic measurement equipments to develop applications in Electronics -Telecommunications, Information Technology systems.
+PLO 07
+Thể hiện kỹ năng tư duy phản biện, sáng tạo, và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Demonstrate critical thinking, creativity, and lifelong learning skills to adapt to technological changes.
+PLO 08
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, và vận dụng linh hoạt các kỹ năng giao tiếp và ngoại ngữ tiếng Anh trong giao tiếp nghề nghiệp.
+Effectively work in interdisciplinary teams and international environments, and flexibly apply using communication and English language skills in professional contexts.
+PLO 09
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong lĩnh vực Điện tử – Viễn thông, CNTT.
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in Electronics and Telecommunications, Information Technology systems.
+PLO 10
+Tham gia thiết kế và triển khai các chủ đề nghiên cứu cấp ĐỒ ÁN để tìm giải pháp cho các vấn dề kỹ thuật trong lĩnh vực Điện tử – Viễn thông, CNTT
+Participate in designing and implementing research topics at the PROJECT level to find solutions to technical problems in Electronics and Telecommunications, Information Technology systems.
+PLO 11
+Áp dụng thành thạo các công cụ và công nghệ số, bao gồm trí tuệ nhân tạo, để thu thập và phân tích dữ liệu, giải quyết vấn đề, sáng tạo nội dung, giao tiếp và hợp tác hiệu quả trong môi trường làm việc số, một cách an toàn và có trách nhiệm.
+Proficiently apply digital tools and technologies, including artificial intelligence, to collect and analyze data, solve problems, create content, communicate and collaborate effectively in a digital working environment, in a safe and responsible manner.
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 31 TC 9 HP · 31 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1016 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1036 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| MI1026 | Giải tích II 4(3-2-0-8) Calculus II | | | | | | | | |
+| MI2036 | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) Probability, Statistics and Random Signals | | | | | | | | |
+| PH1016 | Vật lý đại cương I 4(2-2-1-8) Physics I | | | | | | | | |
+| MI1046 | Phương trình vi phân và chuỗi 3(2-2-0-6) Differential Equations and Series | | | | | | | | |
+| PH1026 | Vật lý đại cương II 4(3-1-1-8) Physics II | | | | | | | | |
+| ET2050E | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET2072E | Lý thuyết thông tin 2(2-0-1-4) Information Theory | | | | | | | | |
+Cơ sở và cốt lõi ngành 51 TC 20 HP · 51 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2004E | Nhập môn kỹ thuật điện tử-viễn thông 2(2-0-1-4) Introduction to Electronics and Telecommunication Engineering | | | | | | | | |
+| ET2031E | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2105E | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structures and Algorithms | | | | | | | | |
+| ET2041E | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| ET2060E | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET3231E | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| ET3221E | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET3251E | Thông tin số 3(3-0-1-6) Digital Communications | | | | | | | | |
+| ET4071E | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET3291E | Đồ án thiết kế I 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET2021 | Thực tập cơ bản 2(0-0-4-4) Basic Practicum | | | | | | | | |
+| ET3161E | Phân tích thiết kế hệ thống phần mềm 3(3-1-0-6) Software Analysis and Design | | | | | | | | |
+| ET2080E | Cơ sở kỹ thuật đo lường 2(2-0-1-4) Fundamentals of electronic measurement | | | | | | | | |
+| ET3301E | Kỹ thuật vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| ET4011E | Đồ án thiết kế II 2(0-0-4-4) Design Project II | | | | | | | | |
+| ET4230E | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4290E | Hệ điều hành 2(2-1-0-4) Operating systems | | | | | | | | |
+| ET3210E | Trường điện từ 3(3-0-1-6) Electromagnetic field theory | | | | | | | | |
+| ET4712E | Lập trình ứng dụng 2(2-1-0-4) Applied Programming | | | | | | | | |
+| AC3120E | Học máy cơ bản 3(3-1-0-6) Fundementals of Machine learning | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Mạng thông tin (Communication Networks)Mô đun 2: Thông tin vô tuyến (Wireless Communications)
+Tổng 14 tín chỉ · 5 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4670E | Công nghệ và các giao thức IoT 3(3-0-1-6) IoT technologies and protocols | | | | | | | | |
+| ET4331E | Thông tin di động 3(3-1-0-6) Mobile Communications | | | | | | | | |
+| ET3312E | Mã hóa bảo mật và ứng dụng 3(3-1-0-6) Cryptography and Application | | | | | | | | |
+| ET4542E | An ninh mạng 2(2-1-0-4) Network Security | | | | | | | | |
+| ET4660E | Lập trình hệ thống 3(3-1-0-6) System Programming | | | | | | | | |
+Tổng 14 tín chỉ · 5 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3180E | Thông tin vô tuyến 3(3-0-1-6) Wireless Communications | | | | | | | | |
+| ET4331E | Thông tin di động 3(3-1-0-6) Mobile Communications | | | | | | | | |
+| ET3280E | Anten và truyền sóng 3(3-1-0-4) Antenna and Wave Transmission | | | | | | | | |
+| ET4020E | Xử lý số tín hiệu 3(3-0-1-6) Digital Signal Processing | | | | | | | | |
+| ET3241E | Mạch điện tử thông tin 2(2-0-1-4) Radio Electronic Circuits | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270E | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| ET4900E | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+| ET4921E | Đồ án nghiên cứu Cử nhân 8(0-0-16-32) Bachelor of Science Research Project) TỔNG SỐ TÍN CHỈ 126 TOTAL CREDIT (không bao gồm tín chỉ các học phần ngoại (do not including credit ngữ) of foreign language courses | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1111 | Triết học Mác – Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+Kiến thức bổ trợ 9 TC 8 HP · 17 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) Innovation and Entrepreneurship | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) Soft Skills | | | | | | | | |
+| ET2022 | Technical Writing and Presentation 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) Introduction to Management | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) Business Culture and Entrepreneurship | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) Industrial Design | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) Product Promotion Design | | | | | | | | |
+
+===== programme-et-e5 https://seee.hust.edu.vn/vi/dao-tao/et-e5/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-E5
+Kỹ thuật Y sinh
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-E5 Đại học Điện tử Viễn thông
+Biomedical Engineering
+Chương trình tiên tiến (tiếng Anh) về kỹ thuật y sinh, đạt kiểm định AUN-QA. Mục tiêu là đào tạo kỹ sư y sinh chất lượng cao, làm chủ thiết bị, tín hiệu và hình ảnh y sinh phục vụ chẩn đoán và điều trị. Chương trình hướng tới hội nhập quốc tế trong lĩnh vực công nghệ y tế.
+Kiểm định AUN-QA
+27/08/2023 – 26/08/2028
+Bắt đầu đào tạo2008
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Mô tả các vấn đề kỹ thuật trong lĩnh vực kỹ thuật điện tử y sinh bằng cách áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành
+Describe technical issues in biomedical electronics engineering and IT by applying foundational knowledge of mathematics, natural sciences, social sciences, and core engineering
+PLO 02
+Phân tích các vấn đề cơ bản trong lĩnh vực kỹ thuật điện tử y sinh bằng cách áp dụng các nguyên lý kỹ thuật điện tử, công nghệ thông tin và khoa học y sinh
+Analyze fundamental issues in biomedical electronics engineering by applying principles of electronics, information technology, and biomedical sciences
+PLO 03
+Triển khai các phần mềm chuyên ngành và các giải pháp đáp ứng yêu cầu kỹ thuật của hệ thống kỹ thuật y sinh, công nghệ thông tin trong y tế
+Implement specialized software and solutions to meet technical requirements of biomedical engineering systems and IT in healthcare
+PLO 04
+Thiết kế kỹ thuật để tạo ra các giải pháp đáp ứng các nhu cầu cụ thể về chăm sóc sức khoẻ cộng đồng, an toàn, cũng như các yếu tố văn hóa, xã hội và môi trường
+Design solutions to meet specific needs in community healthcare, safety, and cultural, social, and environmental factors
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống điện tử, kỹ thuật y sinh
+Proficiently use simulation and technical analysis tools to support the design, testing, and improvement of electronic, biomedical engineering, and IT systems
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình chuyên ngành để phát triển ứng dụng kỹ thuật điện tử, kỹ thuật y sinh
+Proficiently use specialized programming languages to develop applications in electronics, biomedical engineering, and IT
+PLO 07
+Sử dụng thành thạo thiết bị hàn mạch, đo lường và lắp ráp mạch điện tử theo quy trình kỹ thuật
+Proficiently use soldering, measurement, and electronic circuit assembly tools following technical procedures
+PLO 08
+Sử dụng thành thạo quy trình quản lý, sản xuất, kiểm tra thiết bị hệ thống kỹ thuật y sinh
+Proficiently use management, production, and inspection processes for biomedical engineering and IT systems
+PLO 09
+Phát triển kỹ năng tư duy phản biện, sáng tạo, và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ
+Develop critical thinking, creativity, and lifelong learning skills to adapt to technological changes
+PLO 10
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng thành thạo ngoại ngữ trong giao tiếp, trình bày và báo cáo kỹ thuật
+Work effectively in multidisciplinary teams and international environments, proficiently using foreign languages for communication, presentations, and technical reporting
+PLO 11
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành Kỹ thuật Y sinh
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in biomedical electronics engineering
+PLO 12
+Thiết kế và triển khai các đồ án nghiên cứu kỹ thuật, kết hợp kiến thức đa ngành và bối cảnh toàn cầu hóa để tìm giải pháp cho các thách thức kỹ thuật
+Design and implement technical research projects, integrating multidisciplinary knowledge and globalization context to find solutions to engineering challenges
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 9 HP · 35 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1016 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| CH1016 | Hoá học đại cương 4(3-2-1-8) General Chemistry | | | | | | | | |
+| MI1026 | Giải tích II 4(3-2-0-8) Calculus II | | | | | | | | |
+| MI1036 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| PH1016 | Vật lý đại cương I 4(2-2-1-8) Physics I | | | | | | | | |
+| MI1046 | Phương trình vi phân và chuỗi 3(2-2-0-6) Differential Equations and Series | | | | | | | | |
+| PH1026 | Vật lý đại cương II 4(3-2-1-8) Physics II | | | | | | | | |
+| BF1016 | Sinh học đại cương 4(3-1-0,5-8) General Biology | | | | | | | | |
+| MI2026 | Xác suất thống kê 4(3-2-0-8) Probability and Statistics | | | | | | | | |
+Cơ sở và cốt lõi ngành 6 TC 31 HP · 83 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET1016E | Nhập môn kỹ thuật y sinh 2(2-1-0-4) Introduction to Biomedical Engineering | | | | | | | | |
+| ET2030E | Ngôn ngữ lập trình 3(3-1-0-6) Programming Language | | | | | | | | |
+| ET2060E | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET2050E | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET2041E | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| FL3576 | Kỹ năng giao tiếp cơ bản 2(2-1-0-4) Basic Communication Skills | | | | | | | | |
+| ET2022 | Technical Writing and Presentation 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+| ET3231E | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| ET3221E | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET3046E | Cơ sinh 3(2-1-1-6) Biomechanics | | | | | | | | |
+| ET3176E | Thiết kế kỹ thuật y sinh I 1(0-0-2-2) BME Design I | | | | | | | | |
+| ET4111E | Kỹ thuật đo lường y sinh 3(3-0-1-6) Biomedical Measurement | | | | | | | | |
+| ET3302E | Kỹ thuật vi xử lý 3(3-1-0-6) Microprocessors | | | | | | | | |
+| ET4456E | Giải phẫu và sinh lý 3(3-1-0-6) Anatomy and Physiology | | | | | | | | |
+| ET4100E | Cơ sở điện sinh học 2(2-0-1-4) Bioelectricity Fundamentals | | | | | | | | |
+| ET3178E | Thiết kế kỹ thuật y sinh II 1(0-0-2-2) BME Design II | | | | | | | | |
+| ET4570E | Xử lý tín hiệu y sinh số 3(3-0-1-6) Biomedical Signal Analysis | | | | | | | | |
+| ET4230E | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4248E | Học máy trong y tế 3(3-1-0-6) Machine Learning for Biomedical Applications | | | | | | | | |
+| ET3168E | Phương pháp thống kê dữ liệu y sinh 3(3-1-0-6) Statistical methods for biomedical data | | | | | | | | |
+| ET4216E | Thiết kế kỹ thuật y sinh III 1(0-0-2-2) BME Design III | | | | | | | | |
+| ET4218E | Thiết kế kỹ thuật y sinh IV 1(0-0-2-2) BME Design IV | | | | | | | | |
+| ET4480E | Công nghệ chẩn đoán hình ảnh I 3(3-1-0-6) Diagnostic Imaging Technology I | | | | | | | | |
+| ET4120E | Thiết bị điện tử y sinh I 2(2-0-1-4) Biomedical Electronic Instrumentation I | | | | | | | | |
+| ET4471E | Mạch xử lý tín hiệu y sinh 3(2-1-1-6) Biomedical Signal Processing Circuits | | | | | | | | |
+| ET4500E | Xử lý ảnh y tế 3(3-0-1-6) Medical Image Analysis | | | | | | | | |
+| ET4550E | An toàn bức xạ và an toàn điện trong y tế 2(2-1-0-4) Radiation and Electrical Safety in Medicine | | | | | | | | |
+| ET4235E | IoT trong y tế 3(3-1-0-6) Internet of Medical Things | | | | | | | | |
+| ET4596E | Tin sinh học 3(3-1-0-6) Bioinformatics | | | | | | | | |
+| ET4265E | Kỹ thuật thần kinh 3(3-1-0-6) Introduction to Neural Engineering | | | | | | | | |
+| ET4900E | Đồ án tốt nghiệp cử nhân 6(0-0-12-24) Bachelor Final Project | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 2 HP · 10 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270E | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| ET4920E | Đồ án nghiên cứu Cử nhân (CTTT KT y sinh) 8(0-0-16-32) Bachelor Research-based Thesis | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+Kiến thức bổ trợ 8 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ME3123 | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) Industrial Design | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng 2(1-2-0-4) Applied Psychology | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ED3220 | Kỹ năng mềm 2(1-2-0-2) Soft Skills | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp 2(2-1-0-4) Business culture and entrepreneurship | | | | | | | | |
+| EM1010 | Quản trị học đại cương 2(2-1-0-4) Introduction to Management | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm 2(1-2-0-4) Product Promotion Design | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) Innovation and Entrepreneurship | | | | | | | | |
+Ngoại ngữ 18 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1120 | IELTS Listening 1 | | | | | | | | |
+| FL1121 | IELTS Speaking 1 | | | | | | | | |
+| FL1122 | IELTS Reading 1 | | | | | | | | |
+| FL1123 | IELTS Writing 1 | | | | | | | | |
+| FL1124 | IELTS Listening 2 | | | | | | | | |
+| FL1125 | IELTS Speaking 2 | | | | | | | | |
+| FL1126 | IELTS Reading 2 | | | | | | | | |
+| FL1127 | IELTS Writing 2 | | | | | | | | |
+| FL1141 | Practical Grammar for Writing | | | | | | | | |
+| FL1142 | Communication Skills 1 | | | | | | | | |
+| FL1143 | Working with texts 1 | | | | | | | | |
+| FL1144 | Listening | | | | | | | | |
+| FL1145 | Speaking | | | | | | | | |
+| FL1146 | Reading | | | | | | | | |
+| FL1147 | Writing | | | | | | | | |
+| FL1148 | Foundation Writing | | | | | | | | |
+| FL1149 | Communication Skills 2 | | | | | | | | |
+| FL1150 | Working with texts 2 | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+
+===== programme-et-e9 https://seee.hust.edu.vn/vi/dao-tao/et-e9/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-E9
+Hệ thống nhúng thông minh và IoT
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-E9 Đại học Điện tử Viễn thông
+Smart Embedded System & IoT
+Chương trình tiên tiến về hệ thống nhúng thông minh và Internet vạn vật (IoT) tăng cường tiếng Nhật. Mục tiêu là đào tạo kỹ sư thiết kế phần cứng – phần mềm nhúng, hệ thống IoT và ứng dụng trí tuệ nhân tạo trên thiết bị. Người tốt nghiệp sẵn sàng cho các ngành công nghệ nhúng, IoT, thiết bị thông minh và bán dẫn. Với lợi thế tiếng Nhật, sinh viên có nhiều cơ hội làm việc và du học tại Nhật Bản.
+Kiểm định AUN-QA
+04/01/2025 – 03/01/2030
+Bắt đầu đào tạo2019
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Mô tả các vấn đề kỹ thuật trong lĩnh vực điện tử -viễn thông bằng cách áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành.
+Describe engineering problems in electronics and telecommunications by applying foundational knowledge of mathematics, natural sciences, social sciences, and fundamental engineering.
+PLO 02
+Phân tích các vấn đề cơ bản trong lĩnh vực hệ thống nhúng thông minh và IoT bằng cách áp dụng các nguyên lý kỹ thuật điện tử - viễn thông, công nghệ thông tin.
+Analyze fundamental problems in smart embedded systems and IoT by applying principles of electronics and telecommunications engineering and information technology.
+PLO 03
+Triển khai các phần mềm chuyên ngành và các giải pháp đáp ứng yêu cầu kỹ thuật của lĩnh vực hệ thống nhúng thông minh và IoT.
+Deploy specialized software and solutions that meet the engineering requirements of smart embedded systems and IoT.
+PLO 04
+Thiết kế phần cứng, mạch điện tử, hệ thống nhúng và vi mạch bán dẫn cơ bản cho để giải quyết các bài toán kỹ thuật trong lĩnh vực hệ thống nhúng thông minh và IoT.
+Design hardware, electronic circuits, embedded systems, and basic semiconductor ICs to solve engineering problems in smart embedded systems and IoT.
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống nhúng thông minh và IoT.
+Proficiently use simulation and technical analysis tools to support the design, testing, and improvement of smart embedded systems and IoT.
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình chuyên ngành để phát triển ứng dụng hệ thống nhúng thông minh và IoT.
+Proficiently use specialized programming languages to develop smart embedded system and IoT applications.
+PLO 07
+Sử dụng thành thạo thiết bị hàn mạch, đo lường và lắp ráp mạch điện tử theo quy trình kỹ thuật.
+Proficiently use soldering, measurement, and electronic circuit assembly equipment in accordance with technical procedures.
+PLO 08
+Sử dụng thành thạo quy trình quản lý, sản xuất, kiểm tra thiết bị hệ thống nhúng thông minh và IoT.
+Proficiently apply management, production, and inspection processes for smart embedded system and IoT devices.
+PLO 09
+Phát triển kỹ năng tư duy phản biện, sáng tạo và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Develop critical thinking, creativity, and lifelong learning skills to adapt to technological changes.
+PLO 10
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và ngoại ngữ tiếng Nhật trong giao tiếp nghề nghiệp.
+Work effectively in multidisciplinary teams and international environments, using communication skills and Japanese in professional communication.
+PLO 11
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong lĩnh vực điện tử - viễn thông.
+Demonstrate social responsibility, professional ethics, and compliance with regulations and standards in electronics and telecommunications.
+PLO 12
+Thiết kế và triển khai các đồ án nghiên cứu kỹ thuật, kết hợp kiến thức đa ngành và bối cảnh toàn cầu hóa để tìm giải pháp cho các thách thức kỹ thuật.
+Design and implement engineering research projects, integrating multidisciplinary knowledge and the global context to find solutions to engineering challenges.
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 27 TC 9 HP · 27 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| PH1111 | Vật lý đại cương I 2(2-0-1-4) Physics I | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) Introduction to Informatics | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) Calculus II | | | | | | | | |
+| PH1121 | Vật lý đại cương II 2(2-0-1-4) | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) Calculus III | | | | | | | | |
+| MI2010 | Phương pháp tính 2(2-0-0-4) | | | | | | | | |
+| MI2020 | Xác suất thống kê 3(2-2-0-6) Probability and Statistics | | | | | | | | |
+Cơ sở và cốt lõi ngành 49 TC 19 HP · 49 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2000 | Nhập môn kỹ thuật điện tử-viễn thông 2(2-0-1-4) Introduction to Electronics and Telecommunication Engineering | | | | | | | | |
+| ET2021 | Thực tập cơ bản 2(0-0-4-4) Basic Practicum | | | | | | | | |
+| ET2042 | Linh kiện điện tử 2(2-0-1-4) | | | | | | | | |
+| ET2050 | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET2060 | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET2072 | Lý thuyết thông tin 2(2-0-1-4) Information Theory | | | | | | | | |
+| ET2100 | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structure and Algorithms | | | | | | | | |
+| ET3220 | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET2031 | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2082 | Đo lường điện tử 3(3-0-1-6) | | | | | | | | |
+| ET3231 | Điện tử tương tự 3(3-0-1-6) Analog Electronics | | | | | | | | |
+| ET3300 | Kỹ thuật vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| ET4321 | Nguyên lý siêu cao tần 3(3-0-1-6) Principle of microwave engineering | | | | | | | | |
+| ET4231 | Mạng máy tính và IoT 3(3-0-1-6) IoT Oriented Computer Neworks | | | | | | | | |
+| ET4292 | Hệ điều hành nhúng 3(2-1-1-6) Embedded opreating systemss | | | | | | | | |
+| ET4361 | Hệ thống nhúng và thiết kế giao tiếp nhúng 3(2-1-1-6) Embedded system and interface | | | | | | | | |
+| ET3291 | Đồ án thiết kế phần mềm nhúng 2(0-0-4-4) | | | | | | | | |
+| ET4012 | Đồ án thiết kế thiết bị nhúng 2(0-0-4-4) | | | | | | | | |
+| ET4794 | Đồ án thiết kế hệ thống 3(0-0-6-6) System Design Project | | | | | | | | |
+Chuyên ngành tự chọn 15 TC 7 HP · 21 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3161 | Phân tích thiết kế hệ thống phần mềm 3(3-1-0-6) | | | | | | | | |
+| ET4040 | Kiến trúc máy tính 3(3-0-1-6) Computer Architectures | | | | | | | | |
+| ET4060 | Phân tích và thiết kế hướng đối tượng 3(3-1-0-6) Object-Oriented Analysis and Design | | | | | | | | |
+| ET4034 | Thiết kế, tổng hợp hệ thống số 3(3-1-0-6) Digital System Design and Synthesis | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4340 | Thiết kế VLSI 3(3-1-0-6) | | | | | | | | |
+| ET4033 | Thiết kế IC tương tự 3(3-1-0-6) Analog IC Design | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 2 HP · 8 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270 | Thực tập kỹ thuật 2(0-0-4-4) Technical Internship | | | | | | | | |
+| ET4900 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2022 | Technical Writing and Presentation (bắt buộc) 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| ED3220 | Kỹ năng mềm (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| EM1010 | Quản trị học đại cương (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm (tự chọn) 2(1-2-0-4) | | | | | | | | |
+Ngoại ngữ 11 TC 7 HP · 11 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| JP1111 | Tiếng Nhật 1 | | | | | | | | |
+| JP1121 | Tiếng Nhật 2 | | | | | | | | |
+| JP1134 | Tiếng Nhật 3 | | | | | | | | |
+| JP2113 | Tiếng Nhật 4 | | | | | | | | |
+| JP2123 | Tiếng Nhật 5 4(0-8-0-8) | | | | | | | | |
+| JP2124 | Tiếng Nhật 6 4(0-8-0-8) | | | | | | | | |
+| JP2125 | Tiếng Nhật 7 3(0-6-0-6) | | | | | | | | |
+Giáo dục thể chất 5 TC 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh | | | | | | | | |
+| MIL1230 | Quân sự chung | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật | | | | | | | | |
+
+===== programme-et-e16 https://seee.hust.edu.vn/vi/dao-tao/et-e16/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-E16
+Truyền thông số và Kỹ thuật đa phương tiện
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-E16 Đại học Điện tử Viễn thông
+Multimedia Engineering
+Chương trình tiên tiến về truyền thông số, kỹ thuật đa phương tiện và trí tuệ nhân tạo. Mục tiêu là đào tạo kỹ sư làm chủ công nghệ xử lý tín hiệu, truyền thông, đa phương tiện và ứng dụng AI trên thiết bị. Chương trình hướng tới các lĩnh vực công nghệ nội dung số, truyền thông và giải trí hiện đại.
+Bắt đầu đào tạo2021
+Thời gian4 năm/year
+Tổng tín chỉ132 TC
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành để mô tả các vấn đề kỹ thuật trong lĩnh vực Điện tử, CNTT và Truyền thông.
+Apply foundational knowledge of mathematics, natural sciences, social sciences, and discipline-specific fundamentals to describe technical problems in the fields of Electronics, Information and Communication Technology.
+PLO 02
+Phân tích các thành phần và chức năng trong hệ thống xử lý, phân tích và truyền thông dữ liệu đa phương tiện
+Analyze components and functions of multimedia systems in data processing, analyzing, and communications.
+PLO 03
+Triển khai và đánh giá các giải pháp xử lý dữ liệu và ứng dụng trong lĩnh vực đa phương tiện, đáp ứng yêu cầu kỹ thuật của Điện tử, CNTT và Truyền thông
+Implement and evaluate data processing solutions and multimedia applications that meet technical requirements in Electronics, Information and Communication Technology.
+PLO 04
+Triển khai và đánh giá hiệu năng và tính phù hợp của hệ thống truyền thông dữ liệu đa phương tiện cơ bản trong lĩnh vực Điện tử, CNTT và Truyền thông.
+Implement and evaluate the performance and suitability of basic multimedia data communication systems in the fields of Electronics, Information and Communications Technology.
+PLO 05
+Sử dụng thành thạo công cụ xử lý tín hiệu đa phương tiện, công cụ thiết kế giao diện người dùng, ngôn ngữ và công cụ lập trình chuyên ngành để phát triển ứng dụng đa phương tiện, đáp ứng nhu cầu kỹ thuật của Điện tử, CNTT và Truyền thông
+Proficiently use multimedia signal processing tools, user interface design tools , domain-specific programming languages and tools to develop multimedia applications that meet technical requirements in Electronics, Information and Communications Technology
+PLO 06
+Sử dụng thành thạo nền tảng trí tuệ nhân tạo phổ biến để phân tích dữ liệu, và hỗ trợ sáng tạo nội dung số đa phương tiện
+Proficiently use popular artificial intelligence platforms to analyze data and support the creation of digital multimedia content.
+PLO 07
+Thể hiện kỹ năng tư duy phản biện, sáng tạo, và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Demonstrate critical thinking, creativity, and lifelong learning skills to adapt to technological changes.
+PLO 08
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, và vận dụng linh hoạt các kỹ năng giao tiếp và ngoại ngữ tiếng Anh trong giao tiếp nghề nghiệp.
+Effectively work in interdisciplinary teams and international environments, and flexibly apply using communication and English language skills in professional contexts.
+PLO 09
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành Điện tử, CNTT và Truyền thông
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in Electronics, Information and Communications Technology.
+PLO 10
+Tham gia thiết kế và triển khai các chủ đề nghiên cứu cấp ĐỒ ÁN để tìm giải pháp cho các vấn dề kỹ thuật trong lĩnh vực Truyền thông số và kỹ thuật Đa phương tiện
+Participate in designing and implementing research topics at the PROJECT level to find solutions to technical problems in Digital Communications and Multimedia Engineering.
+PLO 11
+Áp dụng thành thạo các công cụ và công nghệ số, bao gồm trí tuệ nhân tạo, để thu thập và phân tích dữ liệu, giải quyết vấn đề, sáng tạo nội dung, giao tiếp và hợp tác hiệu quả trong môi trường làm việc số, một cách an toàn và có trách nhiệm
+Proficiently apply digital tools and technologies, including artificial intelligence, to collect and analyze data, solve problems, create content, communicate and collaborate effectively in a digital working environment, in a safe and responsible manner
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 31 TC 9 HP · 31 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1016 | Giải tích I 4(3-2-0-8) Calculus I | | | | | | | | |
+| MI1036 | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| ET2072E | Lý thuyết thông tin 2(2-0-1-4) Information Theory | | | | | | | | |
+| MI1026 | Giải tích II 4(3-2-0-8) Calculus II | | | | | | | | |
+| MI1046 | Phương trình vi phân và chuỗi 3(2-2-0-6) Differential Equations and Series | | | | | | | | |
+| PH1016 | Vật lý đại cương I 4(2-2-1-8) Physics I | | | | | | | | |
+| ET2060E | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| MI2036 | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) Probability, Statistics and Random Signals | | | | | | | | |
+| PH1026 | Vật lý đại cương II 4(3-2-1-8) Physics II | | | | | | | | |
+Cơ sở và cốt lõi ngành 49 TC 21 HP · 49 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2001E | Nhập môn truyền thông số và KT đa phương tiện 2(2-0-1-4) Introduction to Digital Communications and Multimedia Engineering | | | | | | | | |
+| ET2031E | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2101E | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data structures and Algorithms | | | | | | | | |
+| AC2040E | Cở sở dữ liệu 2(2-1-0-4) Databases | | | | | | | | |
+| AC3010E | Phân tích và thiết kế hệ thống 2(2-1-0-4) System Analysis and Design | | | | | | | | |
+| ET3221E | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET3302E | Kỹ thuật vi xử lý 3(3-1-0-6) Microprocessors | | | | | | | | |
+| ET4020E | Xử lý số tín hiệu 3(3-0-1-6) Digital Signal Processing | | | | | | | | |
+| ET4262E | Nén và mã hóa dữ liệu đa phương tiện 2(2-1-0-4) Multimedia data compression and coding | | | | | | | | |
+| ET4730E | Đồ họa máy tính 2(2-1-0-4) Computer graphics | | | | | | | | |
+| AC3110E | Xử lý ngôn ngữ tự nhiên 2(2-1-0-4) Natural Language Processing | | | | | | | | |
+| AC3120E | Học máy cơ bản 3(3-1-0-6) Fundementals of Machine learning | | | | | | | | |
+| ET4071E | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET4291E | Hệ điều hành 3(2-1-1-6) Operating system | | | | | | | | |
+| ET4591E | Xử lý ảnh số 2(2-1-0-4) Digital Image processing | | | | | | | | |
+| ET4720E | Xử lý tín hiệu âm thanh 2(2-1-0-4) Audio signal processing | | | | | | | | |
+| ET4041E | Kiến trúc máy tính 2(2-0-1-4) Computer Architecture | | | | | | | | |
+| ET4230E | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4430E | Lập trình nâng cao 2(2-1-0-4) Advanced Programing | | | | | | | | |
+| ET3291E | Đồ án thiết kế I 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET4011E | Đồ án thiết kế II 2(0-0-4-4) Design Project II | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1 (chọn 22/25 TC)
+Tổng 22 tín chỉ · 11 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| AC4110E | Phân tích và trực quan hóa dữ liệu 2(2-1-0-4) Data analysis and visualization | | | | | | | | |
+| AC4120E | Kỹ xảo điện ảnh 2(2-1-0-4) Visual Effects | | | | | | | | |
+| AC4130E | Lập trình game 2(2-1-0-4) Game Programming | | | | | | | | |
+| ET4370E | Kỹ thuật truyền hình 2(2-0-1-4) Television technology | | | | | | | | |
+| ET4768E | Truyền thông đa phương tiện 3(3-0-0-6) | | | | | | | | |
+| AC4140E | Lập trình web và ứng dụng di động 3(3-0-1-6) Web and mobile application | | | | | | | | |
+| AC4150E | Tương tác người - máy 2(2-1-0-4) Human machine interaction | | | | | | | | |
+| ET3292E | Đồ án nghiên cứu Đa phương tiện 2(0-0-4-4) | | | | | | | | |
+| ET4362E | Hệ thống nhúng đa phương tiện 3(2-1-1-4) Multimedia Embedded Systems | | | | | | | | |
+| ET4740E | Thực tại ảo và thực tại tăng cường 2(2-1-0-4) ET4740E - | | | | | | | | |
+| ET4750E | Kỹ thuật lập trình nội dung số 2(2-1-0-4) Digital multimedia production and presentation engineering | | | | | | | | |
+Thực tập & tốt nghiệp 16 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270E | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| ET4900E | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+| ET4923E | Đồ án nghiên cứu Cử nhân (dành cho SV học tích hợp CN-ThS) 8(0-0-16-32) | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+Kiến thức bổ trợ 9 TC 10 HP · 21 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2022 | Technical Writing and Presentation (bắt buộc) 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220 | Kỹ năng mềm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ED3220E | Kỹ năng mềm (tự chọn) 2(1-2-0-4) Soft Skills | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| EM1010 | Quản trị học đại cương (tự chọn) 2(2-1-0-4) tự chọn) 2 | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp (tự chọn) 2(2-1-0-4) tự 2 chọn | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm (tự chọn) 2(1-2-0-4) tự chọn) 2 | | | | | | | | |
+Ngoại ngữ 12 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1211 | Listening 1 | | | | | | | | |
+| FL1212 | Speaking 1 | | | | | | | | |
+| FL1213 | Reading 1 | | | | | | | | |
+| FL1214 | Writing 1 | | | | | | | | |
+| FL1221 | Listening 2 | | | | | | | | |
+| FL1222 | Speaking 2 | | | | | | | | |
+| FL1223 | Reading 2 | | | | | | | | |
+| FL1224 | Writing 2 | | | | | | | | |
+| FL1231 | Listening 3 | | | | | | | | |
+| FL1232 | Speaking 3 | | | | | | | | |
+| FL1233 | Reading 3 | | | | | | | | |
+| FL1234 | Writing 3 | | | | | | | | |
+Giáo dục thể chất 5 TC 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT 0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2) PExxxx 0(0-2-0-2 | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam National defense and security policy of the CPV | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh National defense and security work | | | | | | | | |
+| MIL1230 | Quân sự chung General Military Education | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-et-luh https://seee.hust.edu.vn/vi/dao-tao/et-luh/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-LUH
+Điện tử - Viễn thông - ĐH Leibniz Hannover
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-LUH Đại học Điện tử Viễn thông
+Chương trình liên kết quốc tế với Đại học Leibniz Hannover (CHLB Đức) ngành điện tử – viễn thông. Mục tiêu là đào tạo kỹ sư theo chuẩn Đức, có chuyên môn vững và năng lực hội nhập quốc tế. Người học có cơ hội học tập, chuyển tiếp và làm việc tại Đức và châu Âu.
+Kiểm định ASIIN
+24/03/2023 – 30/09/2028
+Chuẩn đầu ra chương trình (PLO) 11
+PLO 01
+Áp dụng kiến thức nền tảng về toán học, khoa học tự nhiên, khoa học xã hội và cơ sở ngành để mô tả các vấn đề kỹ thuật trong lĩnh vực Điện tử – Viễn thông, CNTT
+Apply foundational knowledge of mathematics, natural sciences, social sciences, and fundamental engineering to describe technical problems in the fields of electronics – telecommunications and information technology
+PLO 02
+Phân tích các thành phần trong hệ thống mạng truyền thông và mạng máy tính.
+Analyze components in Telecommunications systems and computer networks.
+PLO 03
+Triển khai và đánh giá các phần mềm đáp ứng yêu cầu kỹ thuật của hệ thống Điện tử – Viễn thông, CNTT
+Implement and evaluate software to meet engineering requirements of Electronics-Telecommunication, Information Technology systems.
+PLO 04
+Phân tích và áp dụng mạch điện tử và máy tính nhúng cơ bản để giải quyết các bài toán kỹ thuật trong lĩnh vực điện tử – viễn thông.
+Analyze and apply electronic circuits and basic embedded computers to solve technical problems in the field of Electronics and Telecommunications.
+PLO 05
+Sử dụng thành thạo công cụ mô phỏng và phân tích kỹ thuật để hỗ trợ thiết kế, kiểm thử và cải tiến hệ thống Điện tử – Viễn thông, CNTT
+Proficiently use simulation and technical analysis tools to support the design, testing and improvement of Electronics - Telecommunications, IT systems
+PLO 06
+Sử dụng thành thạo các ngôn ngữ lập trình, thiết bị hàn mạch, thiết bị đo lường để phát triển các ứng dụng kỹ thuật Điện tử - Viễn thông, CNTT.
+Proficiently use specialized programming languages to develop applications in Electronics, Telecommunications, and IT.
+PLO 07
+Thể hiện kỹ năng tư duy phản biện, sáng tạo, và học tập suốt đời nhằm thích ứng với các thay đổi công nghệ.
+Demonstrate critical thinking, creativity, and lifelong learning skills to adapt to technological changes.
+PLO 08
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và tiếng Đức cơ bản trong giao tiếp nghề nghiệp.
+Effectively Work in interdisciplinary teams and international environments, using communication skills and basic German language proficiency appropriately in professional contexts.
+PLO 09
+Thể hiện trách nhiệm xã hội, đạo đức nghề nghiệp và tuân thủ các quy chuẩn, tiêu chuẩn trong ngành Kỹ thuật Điện tử Viễn thông
+Demonstrate social responsibility, professional ethics, and compliance with standards and regulations in Electronics and Telecommunications engineering.
+PLO 10
+Tham gia thiết kế và triển khai các chủ đề nghiên cứu cấp ĐỒ ÁN để tìm giải pháp cho các vấn dề kỹ thuật trong lĩnh vực điện tử viễn thông
+Participate in designing and implementing research topics at the PROJECT level to find solutions to technical problems in electronics and telecommunications.
+PLO 11
+Áp dụng thành thạo các công cụ và công nghệ số, bao gồm trí tuệ nhân tạo, để thu thập và phân tích dữ liệu, giải quyết vấn đề, sáng tạo nội dung, giao tiếp và hợp tác hiệu quả trong môi trường làm việc số, một cách an toàn và có trách nhiệm
+Proficiently apply digital tools and technologies, including artificial intelligence, to collect and analyze data, solve problems, create content, communicate and collaborate effectively in a digital working environment, in a safe and responsible manner
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 33 TC 10 HP · 33 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1120Q | Giải tích II 3(2-2-0-6) Analysis II | | | | | | | | |
+| MI1130Q | Giải tích III 3(2-2-0-6) Analysis III | | | | | | | | |
+| MI2036Q | Xác suất thống kê và tín hiệu ngẫu nhiên 3(3-1-0-6) Probability, Statistics and Random Signals | | | | | | | | |
+| PH1110Q | Vật lý đại cương I 3(2-1-1-6) Physics I | | | | | | | | |
+| PH1120Q | Vật lý đại cương II 3(2-1-1-6) Physics II | | | | | | | | |
+| PH3330Q | Vật lý điện tử 3(3-0-0-6) Electronic Physics | | | | | | | | |
+| ET2040Q | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| MI1110Q | Giải tích I 4(3-2-0-8) Analysis I | | | | | | | | |
+| MI1140Q | Đại số 4(3-2-0-8) Algebra | | | | | | | | |
+| IT1110Q | Tin học đại cương 4(3-1-1-8) Introduction to Informatics | | | | | | | | |
+Cơ sở và cốt lõi ngành 48 TC 19 HP · 48 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2000Q | Nhập môn kỹ thuật Điện tử-Viễn thông 2(2-0-1-4) Introduction to Electronics and Telecommunication Engineering | | | | | | | | |
+| ET2100Q | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structure and Algorithms | | | | | | | | |
+| ET2031Q | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2070Q | Cơ sở truyền tin (Fundamentals of 2(2-0-1-4) Fundamentals of Information Transmission | | | | | | | | |
+| ET3260Q | Kỹ thuật phần mềm ứng dụng 2(2-1-0-4) Applied Software Engineering | | | | | | | | |
+| ET3280Q | Anten và truyền sóng 2(2-1-0-4) Antenna and Wave Transmission | | | | | | | | |
+| ET3290Q | Đồ án thiết kế I 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET4010Q | Đồ án thiết kế II 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET2080Q | Cơ sở kỹ thuật đo lường 2(2-0-1-4) Fundamentals of Measurement | | | | | | | | |
+| ET4070Q | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET2020Q | Thực tập cơ bản 3(0-0-6-0) Basic Practicum | | | | | | | | |
+| ET2060Q | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET3210Q | Trường điện từ 3(3-0-1-6) Electromagnetic Fields | | | | | | | | |
+| ET3220Q | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET3230Q | Điện tử tương tự I 3(3-0-1-6) Analog Electronics I | | | | | | | | |
+| ET3250Q | Thông tin số 3(3-0-1-6) Digital Communications | | | | | | | | |
+| ET2050Q | Lý thuyết mạch 3(3-0-1-6) Electrical Circuit Theory | | | | | | | | |
+| ET3300Q | Kỹ thuật vi xử lý 3(3-0-1-6) | | | | | | | | |
+| ET4020Q | Xử lý tín hiệu số 3(3-0-1-6) Digital Signal Processing | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Kỹ thuật truyền thông và Mạng máy tínhMô đun 2: Điện tử và Kỹ thuật máy tính
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3180Q | Thông tin vô tuyến 3(3-0-1-6) Wireless Communications | | | | | | | | |
+| ET3312Q | Mã hóa bảo mật và ứng dụng 3(3-1-0-6) Cryptography and Application | | | | | | | | |
+| ET4230Q | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4250Q | Hệ thống viễn thông 3(3-1-0-6) Telecommunications Systems | | | | | | | | |
+| ET4245Q | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4022Q | Đồ án chuyên ngành Điện tử - Viễn thông 3(0-0-6-6) Electronics and Telecommunications Specialization Project | | | | | | | | |
+| EE3280Q | Lý thuyết điều khiển tự động I 3(3-1-0-6) Automatic Control Theory I | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4040Q | Kiến trúc máy tính 3(3-0-1-6) | | | | | | | | |
+| ET3242Q | Mạch điện tử thông tin 3(3-0-1-6) Electronic Circuits for Communications | | | | | | | | |
+| ET4230Q | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4291Q | Hệ điều hành 3(3-1-0-6) Operating Systems | | | | | | | | |
+| ET4245Q | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4022Q | Đồ án chuyên ngành Điện tử - Viễn thông 3(0-0-6-6) Electronics and Telecommunications Specialization Project | | | | | | | | |
+| EE3280Q | Lý thuyết điều khiển tự động I 3(0-6-0-6) Automatic Control Theory I | | | | | | | | |
+Thực tập & tốt nghiệp 8 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270Q | Thực tập kỹ thuật 2(0-0-4-4) Engineering Practicum | | | | | | | | |
+| ET4900Q | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Graduation Project | | | | | | | | |
+| ET4920Q | Đồ án nghiên cứu Cử nhân 8(0-0-16-32) Bachelor of Science Research Project – Thạc sĩ) | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1121Q | Kinh tế chính trị Mác – Lênin 2(2-0-0-4) Political Economics of Marxism and Leninism | | | | | | | | |
+| SSH1131Q | Chủ nghĩa xã hội khoa học 2(2-0-0-4) Scientific Socialism | | | | | | | | |
+| SSH1141Q | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) History of Vietnamese Communist Party | | | | | | | | |
+| SSH1151Q | Tư tưởng Hồ Chí Minh 2(2-0-0-4) Ho Chi Minh Ideology | | | | | | | | |
+| EM1170Q | Pháp luật đại cương 2(2-0-0-4) Introduction to the Legal Environment | | | | | | | | |
+| SSH1111Q | Triết học Mác – Lênin 3(3-0-0-6) Philosophy of Marxism and Leninism | | | | | | | | |
+Kiến thức bổ trợ 9 TC 8 HP · 17 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2022Q | Technical Writing and Presentation 3(2-2-0-6) | | | | | | | | |
+| ME3124Q | Thiết kế quảng bá sản phẩm 2(1-2-0-4) Product Promotion Design | | | | | | | | |
+| ME3123Q | Thiết kế mỹ thuật công nghiệp 2(1-2-0-4) Industrial Design | | | | | | | | |
+| EM1010Q | Quản trị học đại cương 2(2-1-0-4) Introduction to Management | | | | | | | | |
+| EM1180Q | Văn hóa kinh doanh và tinh thần khởi 2(2-1-0-4) nghiệp Business Culture and Entrepreneurship | | | | | | | | |
+| ED3220Q | Kỹ năng mềm 2(1-2-0-2) Soft Skills | | | | | | | | |
+| CH2021Q | Đổi mới sáng tạo và khởi nghiệp 2(2-1-0-4) Innovation and Entrepreneurship | | | | | | | | |
+| ET3262Q | Tư duy công nghệ và thiết kế kỹ thuật 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+Giáo dục thể chất 1 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận thể dục thể thao | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210Q | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam Vietnam Communist Party’s direction on defense and secutity | | | | | | | | |
+| MIL1220Q | Công tác quốc phòng và an ninh Introduction to the National Defense | | | | | | | | |
+| MIL1230Q | Quân sự chung General Military Education 4 | | | | | | | | |
+| MIL1240Q | Kỹ thuật chiến đấu bộ binh và chiến thuật Infantry combat techniques and tactics | | | | | | | | |
+
+===== programme-et-tn https://seee.hust.edu.vn/vi/dao-tao/et-tn/ =====
+Trang chủ
+Đào tạo
+Chương trình
+ET-TN
+Chương trình tài năng Điện tử - Viễn thông
+Đào tạo
+Tổng quan
+Chương trình đào tạo
+Học phần
+Kiểm định chất lượng
+ET-TN Đại học Điện tử Viễn thông
+Electronics and Telecommunications Engineering
+Chương trình tài năng điện tử – viễn thông, tuyển chọn và đào tạo nâng cao cho sinh viên xuất sắc, định hướng Hệ thống nhúng trên chip và Hệ thống truyền thông vô tuyến và mạng số. Mục tiêu là phát triển chuyên gia, nhà nghiên cứu đầu ngành về thiết kế vi mạch, hệ thống nhúng và truyền thông. Người học được tăng cường nghiên cứu, dự án và định hướng học tiếp sau đại học.
+Bắt đầu đào tạo2009
+Thời gian4 năm/year
+Phiên bản2023
+Chuẩn đầu ra chương trình (PLO) 12
+PLO 01
+Mô hình hoá bài toán điện tử viễn thông, công nghệ thông tin đơn giản ở quy mô nhỏ bằng cách áp dụng các kiến thức và công cụ toán, lý, và cơ sở ngành
+Model simple electronics, telecommunications, and IT problems at a small scale using mathematical, physical, and foundational engineering tools
+PLO 02
+Tính toán các hệ thống, thiết bị điện tử viễn thông, công nghệ thông tin ở quy mô nhỏ bằng cách áp dụng kiến thức cơ sở toán, vật lý và cơ sở ngành
+Calculate small-scale electronics, telecommunications, and IT systems using foundational knowledge in mathematics, physics, and engineering
+PLO 03
+Phát triển phần mềm ứng dụng, firmware dạng sản phẩm mẫu trên các thiết bị và hệ thống Điện tử, Viễn thông, hệ thống công nghệ thông tin
+Develop application software and prototype firmware on electronics, telecommunications, and IT systems and devices
+PLO 04
+Thiết kế phần cứng, phần mềm, mạch điện tử, vi mạch bán dẫn thành một sản phẩm mẫu cho các ứng dụng điện tử viễn thông, công nghệ thông tin bằng cách áp dụng các kiến thức chuyên ngành
+Design hardware, software, electronic circuits, and semiconductor ICs into a prototype product for electronics, telecommunications, and IT applications using specialized knowledge
+PLO 05
+Thử nghiệm công cụ hỗ trợ mô phỏng, các mô-đun phần mềm chuyên dụng để phân tích, tính toán, thiết kế tích hợp thiết bị, hệ thống điện tử, viễn thông, hệ thống thông tin
+Experiment with simulation tools and specialized software modules to analyze, compute, and design integrated electronics, telecommunications, and IT systems
+PLO 06
+Thử nghiệm một số ngôn ngữ lập trình để phát triển phần mềm xử lý tín hiệu, xử lý thông tin, điều khiển trong các thiết bị hệ thống điện tử viễn thông, công nghệ hệ thống thông tin
+Experiment with some programming languages to develop software for signal processing, information processing, and control in electronic telecommunications systems and information systems technology
+PLO 07
+Phối hợp các thiết bị đo đạc, hàn mạch và phần mềm thiết kế để đánh giá chất lượng hệ thống điện tử viễn thông và công nghệ thông tin
+Coordinate measurement instruments, soldering tools, and design software to evaluate the quality of electronics, telecommunications, and IT systems
+PLO 08
+Phân tích quy trình quản lý, sản xuất, kiểm tra thiết bị hệ thống điện tử - viễn thông, công nghệ thông tin
+Analyze management, production, and inspection processes for electronics, telecommunications, and IT systems
+PLO 09
+Vận dụng tư duy phản biện, tư duy sáng tạo, phát triển kỹ năng, quản trị, quản lý và khả năng học tập suốt đời, kỹ năng làm việc nhóm, kỹ năng lãnh đạo
+Apply critical and creative thinking, and develop skills in management, lifelong learning, teamwork, and leadership
+PLO 10
+Làm việc hiệu quả trong nhóm đa ngành và môi trường quốc tế, sử dụng các kỹ năng giao tiếp và ngoại ngữ trong giao tiếp nghề nghiệp
+Work effectively in multidisciplinary teams and international environments, using communication and foreign language skills in professional interactions
+PLO 11
+Thể hiện ý thức tôn trọng các quy tắc nghề nghiệp, tuân thủ pháp luật và ý chí học tập suốt đời
+Demonstrate respect for professional ethics, legal compliance, and a strong commitment to lifelong learning
+PLO 12
+Thiết kế các dự án nghiên cứu phát triển trong lĩnh vực điện tử - viễn thông và công nghệ thông tin
+Design research and development projects in the field of electronics, telecommunications, and information technology
+Khối kiến thức & học phần
+Bấm tên khối để mở/thu gọn. Cột bên phải = học kỳ chuẩn (ô tô màu là kỳ học). Mã có liên kết dẫn tới trang học phần.
+Toán và Khoa học cơ bản 32 TC 10 HP · 32 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MI1111 | Giải tích I 4(3-2-0-8) | | | | | | | | |
+| MI1141 | Đại số 4(3-2-0-8) | | | | | | | | |
+| IT1110 | Tin học đại cương 4(3-1-1-8) | | | | | | | | |
+| MI1121 | Giải tích II 3(2-2-0-6) | | | | | | | | |
+| MI1131 | Giải tích III 3(2-2-0-6) | | | | | | | | |
+| PH1110 | Vật lý đại cương I 3(2-1-1-6) | | | | | | | | |
+| MI2020 | Xác suất thống kê 3(2-2-0-6) | | | | | | | | |
+| PH1120 | Vật lý đại cương II 3(2-1-1-6) | | | | | | | | |
+| PH3330 | Vật lý điện tử 3(3-0-0-6) | | | | | | | | |
+| MI2010 | Phương pháp tính 2(2-0-0-4) | | | | | | | | |
+Cơ sở và cốt lõi ngành 49 TC 20 HP · 49 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2000 | Nhập môn kỹ thuật điện tử-viễn thông 2(2-0-1-4) Introduction to Electronics and Telecommunication Engineering | | | | | | | | |
+| ET2031 | Kỹ thuật lập trình C/C++ 2(2-1-0-4) C/C++ Programming Language | | | | | | | | |
+| ET2040 | Cấu kiện điện tử 3(3-0-1-6) Electronic Devices | | | | | | | | |
+| ET2060 | Tín hiệu và hệ thống 3(3-1-0-6) Signals and Systems | | | | | | | | |
+| ET2100 | Cấu trúc dữ liệu và giải thuật 2(2-1-0-4) Data Structure and Algorithms | | | | | | | | |
+| ET2021 | Thực tập cơ bản 2(0-0-4-4) Basic Practicum | | | | | | | | |
+| ET2050 | Lý thuyết mạch 3(3-0-1-6) Circuit Theory | | | | | | | | |
+| ET2072 | Lý thuyết thông tin 2(2-0-1-4) Information Theory | | | | | | | | |
+| ET3220 | Điện tử số 3(3-0-1-6) Digital Electronics | | | | | | | | |
+| ET3260 | Kỹ thuật phần mềm ứng dụng 2(2-1-0-4) Applied Software Engineering | | | | | | | | |
+| ET3290 | Đồ án thiết kế I 2(0-0-4-4) Design Project I | | | | | | | | |
+| ET3210 | Trường điện từ 3(3-0-1-6) Electromagnetic Fields | | | | | | | | |
+| ET3230 | Điện tử tương tự I 3(3-0-1-6) Analog Electronics 1 | | | | | | | | |
+| ET3250 | Thông tin số 3(3-0-1-6) Digital Communications | | | | | | | | |
+| ET3300 | Kỹ thuật vi xử lý 3(3-0-1-6) Microprocessors | | | | | | | | |
+| ET4020 | Xử lý tín hiệu số 3(3-0-1-6) Digital Signal Processing | | | | | | | | |
+| ET2080 | Cơ sở kỹ thuật đo lường 2(2-0-1-4) Fundamentals of Measurement | | | | | | | | |
+| ET3241 | Điện tử tương tự II 2(2-0-1-4) Analog Electronics II | | | | | | | | |
+| ET3280 | Anten và truyền sóng 2(2-0-1-4) Antenna and Wave Transmission | | | | | | | | |
+| ET4010 | Đồ án thiết kế II 2(0-0-4-4) Design Project II | | | | | | | | |
+Chuyên ngành (chọn 1 mô đun)
+Mô đun 1: Hệ thống nhúng trên chip (21 TC)Mô đun 2: Hệ thống truyền thông vô tuyến và mạng số (21 TC)
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4040 | Kiến trúc máy tính 3(3-0-1-6) Computer Architectures | | | | | | | | |
+| ET4070 | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET4291 | Hệ điều hành 3(3-1-0-6) Operating Systems | | | | | | | | |
+| ET4034 | Thiết kế, tổng hợp hệ thống số 3(3-1-0-6) Digital System Design and Synthesis | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4361 | Hệ thống nhúng và thiết kế giao tiếp nhúng 3(2-1-1-6) Embedded system and interface | | | | | | | | |
+| ET4794 | Đồ án thiết kế hệ thống 3(0-0-6-6) System Design Project | | | | | | | | |
+Tổng 21 tín chỉ · 7 học phần
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET4040 | Kiến trúc máy tính 3(3-0-1-6) Computer Architectures | | | | | | | | |
+| ET4070 | Cơ sở truyền số liệu 3(3-0-1-6) Fundamentals of Data Communication | | | | | | | | |
+| ET4291 | Hệ điều hành 3(3-1-0-6) Operating Systems | | | | | | | | |
+| ET3180 | Thông tin vô tuyến 3(3-0-1-6) Wireless Communications | | | | | | | | |
+| ET4230 | Mạng máy tính 3(3-0-1-6) Computer Networks | | | | | | | | |
+| ET4245 | Trí tuệ nhân tạo và ứng dụng 3(3-1-0-6) AI and Applications | | | | | | | | |
+| ET4794 | Đồ án thiết kế hệ thống 3(0-0-6-6) System Design Project | | | | | | | | |
+Thực tập & tốt nghiệp 16 TC 3 HP · 16 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET3270 | Thực tập kỹ thuật 2(0-0-4-4) Technical Internship | | | | | | | | |
+| ET4900 | Đồ án tốt nghiệp cử nhân 6(0-0-12-12) Bachelor Final Project | | | | | | | | |
+| ET4920 | Đồ án nghiên cứu Cử nhân (KT Điện tử - Viễn thông) (dành cho SV học tích hợp CN-ThS) 8(0-0-16-32) Bachelor of Science Research Project | | | | | | | | |
+Khối điều kiện & bổ trợ
+Lý luận chính trị & Pháp luật 13 TC 6 HP · 13 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SSH1111 | Triết học Mác - Lênin 3(2-1-0-6) | | | | | | | | |
+| SSH1121 | Kinh tế chính trị Mác - Lênin 2(2-0-0-4) | | | | | | | | |
+| EM1170 | Pháp luật đại cương 2(2-0-0-4) | | | | | | | | |
+| SSH1131 | Chủ nghĩa xã hội khoa học 2(2-0-0-4) | | | | | | | | |
+| SSH1141 | Lịch sử Đảng cộng sản Việt Nam 2(2-0-0-4) | | | | | | | | |
+| SSH1151 | Tư tưởng Hồ Chí Minh 2(2-0-0-4) | | | | | | | | |
+Kiến thức bổ trợ 9 TC 9 HP · 19 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| ET2022 | Technical Writing and Presentation (bắt buộc) 3(2-2-0-6) Technical writing and presentation | | | | | | | | |
+| CH2021 | Đổi mới sáng tạo và khởi nghiệp (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| ED3220 | Kỹ năng mềm (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| ED3280 | Tâm lý học ứng dụng (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| EM1010 | Quản trị học đại cương (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| EM1180 | Văn hóa kinh doanh và tinh thần khởi nghiệp (tự chọn) 2(2-1-0-4) | | | | | | | | |
+| ET3262 | Tư duy công nghệ và thiết kế kỹ thuật (tự chọn) 2(1-2-0-4) Technology and technical design thinking | | | | | | | | |
+| ME3123 | Thiết kế mỹ thuật công nghiệp (tự chọn) 2(1-2-0-4) | | | | | | | | |
+| ME3124 | Thiết kế quảng bá sản phẩm (tự chọn) 2(1-2-0-4) | | | | | | | | |
+Ngoại ngữ 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| FL1131 | Tiếng Anh cơ sở 1 | | | | | | | | |
+| FL1132 | Tiếng Anh cơ sở 2 | | | | | | | | |
+| FL1133 | Tiếng Anh cơ sở 3 | | | | | | | | |
+| FL1134 | Tiếng Anh cơ sở 4 | | | | | | | | |
+| FL1135 | Tiếng Anh cơ sở 5 | | | | | | | | |
+Giáo dục thể chất 5 TC 5 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| PE1014 | Lý luận TDTT | | | | | | | | |
+| PExxxx | Tự chọn học tích lũy 4 TC | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+| PExxxx | PExxxx | | | | | | | | |
+Giáo dục Quốc phòng – An ninh 4 HP · 0 TC
+| Mã | Học phần | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| MIL1210 | Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam | | | | | | | | |
+| MIL1220 | Công tác quốc phòng và an ninh | | | | | | | | |
+| MIL1230 | Quân sự chung | | | | | | | | |
+| MIL1240 | Kỹ thuật chiến đấu bộ binh và chiến thuật | | | | | | | | |
+
+===== khoa-khoa-dien https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-dien/ =====
+Khoa Điện Thành lập 18/11/2021
+Trang chủ
+Giới thiệu
+Khoa & Trung tâm
+Khoa Điện
+Khoa Điện
+Giới thiệu
+Giới thiệu chung
+Lịch sử
+Kỷ niệm 70 năm
+Sứ mạng – Tầm nhìn
+Chiến lược phát triểnSắp có
+Cơ cấu tổ chức
+Khoa & Trung tâm
+Khoa Điện
+Khoa Tự động hóa
+Khoa Kỹ thuật truyền thông
+Khoa Điện tử
+Danh hiệu – Báo cáoSắp có
+Electrical Engineering
+Thành lập: 18/11/2021
+Giới thiệu
+Khoa Điện, Trường Điện - Điện tử là đơn vị cấp 3 thuộc Đại học Bách khoa Hà Nội, được thành lập ngày 18/11/2021 theo Quyết định của Hiệu trưởng Trường Đại học Bách khoa Hà Nội, trong lộ trình tái chuyển đổi nhà trường thành mô hình Đại học theo Luật Giáo dục mới.
+Khoa được thành lập trên cơ sở tái cấu trúc hai bộ môn: Bộ môn Hệ thống điện (đơn vị Anh hùng Lao động năm 2005) và Bộ môn Thiết bị điện - điện tử (đơn vị Anh hùng Lao động năm 1985), với nhiệm vụ quản lý và phát triển chương trình Kỹ thuật Điện (mã EE1) và chương trình tiên tiến Hệ thống điện và Năng lượng tái tạo (mã EE-E18).
+Với hai hướng chuyên môn sâu là Hệ thống điện và Thiết bị điện – điện tử, Khoa tập trung nghiên cứu và ứng dụng kiến thức về điện, điện tử ứng dụng và điện từ trường vào: các ngành nghề sản xuất, vận hành trang thiết bị phát điện, lưới điện và thiết bị phụ trợ liên kết thành hệ thống điện phức tạp được điều hành tập trung; và các ngành nghề thiết kế, bảo trì, vận hành, sản xuất, kinh doanh thiết bị điện đóng cắt, điều khiển, bảo vệ, chuyển đổi năng lượng, động cơ điện và máy phát điện.
+33Cán bộ
+~300SV nhập học/năm
+10Nhóm chuyên môn
+3Phòng thí nghiệm
+Trong đó: 7 PGS · 24 TS · 2 ThS.
+Lãnh đạo khoa
+Trưởng khoa: TS Nguyễn Vũ Thanh
+Phó trưởng khoa: PGS.TS Nguyễn Quốc Minh
+Phó trưởng khoa: TS Phùng Anh Tuấn
+Lịch sử hình thành
+1957 Thành lập Bộ môn Phát dẫn điện (tiền thân Bộ môn Hệ thống điện).
+1966 Thành lập Bộ môn Máy điện & Khí cụ điện (tiền thân Bộ môn Thiết bị điện – Điện tử).
+1968–1972 Bộ môn Hệ thống điện tách thành 02 bộ môn: Nhà máy điện – Rơ le và Mạng điện – Cao áp.
+1971 Bộ môn Hệ thống điện đón nhận Huân chương Lao động hạng Ba.
+1975 Một số thầy cô vào công tác tại miền Trung và miền Nam.
+1983 Hợp nhất thành Bộ môn Hệ thống điện; Bộ môn Máy điện & Khí cụ điện hợp nhất với Kỹ thuật Điện và nhóm Truyền động điện thành Bộ môn Thiết bị điện.
+1985 Bộ môn Thiết bị điện được Nhà nước phong tặng danh hiệu Anh hùng Lao động.
+1987 Bộ môn Thiết bị điện trở thành Khoa Thiết bị điện (cơ chế quản lý 2 cấp).
+1992 Bộ môn Hệ thống điện tham gia tư vấn kỹ thuật đường dây 500kV Bắc – Nam.
+1994 Bộ môn Hệ thống điện đón nhận Huân chương Lao động hạng Nhì.
+1995 Khoa Thiết bị điện trở lại cấp bộ môn, lấy tên Bộ môn Thiết bị điện – Điện tử (có thời điểm tới 45 cán bộ).
+1999 Bộ môn Hệ thống điện đón nhận Huân chương Lao động hạng Nhất.
+2005 Bộ môn Hệ thống điện được Nhà nước phong tặng danh hiệu Anh hùng Lao động.
+2010 Số sinh viên tốt nghiệp của Bộ môn Hệ thống điện đạt 1 vạn.
+2017 Kỷ niệm 60 năm thành lập Bộ môn Hệ thống điện.
+2021 Ngày 18/11/2021, thành lập Khoa Điện trên cơ sở tái cấu trúc hai bộ môn, theo mô hình Đại học mới.
+Chương trình đào tạo phụ trách
+EE1 Kỹ thuật Điện Chỉ tiêu: 240Xem chương trình EE-E18 Hệ thống điện và Năng lượng tái tạo Chỉ tiêu: 50Chương trình tiên tiến (tiếng Anh)Xem chương trình
+Nhóm chuyên môn (10)
+Nhóm CM Thiết bị đóng cắt và bảo vệ
+Nhóm CM Máy điện
+Nhóm CM Kỹ thuật điện
+Nhóm CM Năng lượng tái tạo
+Nhóm CM Kỹ thuật điện cao áp và vật liệu điện
+Nhóm CM Bảo vệ và Điều khiển Hệ thống điện
+Nhóm CM Cung cấp điện
+Nhóm CM Nhà máy điện
+Nhóm CM Lưới điện
+Nhóm CM Hiệu quả năng lượng
+Cán bộ của Khoa Điện 41
+ThS Đặng Chí Dũng PGS.TS Đặng Quốc Vương PGS.TS Lê Đức Tùng PGS.TS Nguyễn Đức Tuyên TS Nguyễn Hoàng Việt PGS.TS Nguyễn Quốc Minh TS Nguyễn Vũ Thanh TS Nguyễn Xuân Tùng TS Phùng Anh Tuấn TS Lã Minh Khánh ĐH PGS.TS Nguyễn Đức Huy TS Phạm Hùng Dũng PGS.TS Bùi Đức Hùng PGS.TS Bùi Minh Định PGS.TS Nguyễn Thị Hoài Thu PGS.TS Trần Văn Tớp TS Đặng Hoàng Anh TS Hoàng Anh TS Lê Thị Minh Châu KS Lê Thị Minh Liên TS Lê Việt Tiến KS Ngô Gia Phong TS Nguyễn Gia Quân TS Nguyễn Hồng Nhung TS Nguyễn Nga Việt TS Nguyễn Thanh Sơn ThS Nguyễn Thế Phong TS Nguyễn Thị Anh TS Nguyễn Trung Sơn TS Phạm Hồng Hải TS Phạm Minh Tú ThS Phạm Năng Văn TS Phạm Quang Phương TC TS Phạm Thành Chung CN Tôn Cường Quốc MH TS Trần Mạnh Hùng CN Trần Ngọc Quang TS Trần Thanh Sơn TS Triệu Việt Linh NM TS Trương Ngọc Minh TS Vũ Xuân Hùng
+
+===== khoa-khoa-dien-tu https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-dien-tu/ =====
+Khoa Điện tử Thành lập 18/11/2021
+Trang chủ
+Giới thiệu
+Khoa & Trung tâm
+Khoa Điện tử
+Khoa Điện tử
+Giới thiệu
+Giới thiệu chung
+Lịch sử
+Kỷ niệm 70 năm
+Sứ mạng – Tầm nhìn
+Chiến lược phát triểnSắp có
+Cơ cấu tổ chức
+Khoa & Trung tâm
+Khoa Điện
+Khoa Tự động hóa
+Khoa Kỹ thuật truyền thông
+Khoa Điện tử
+Danh hiệu – Báo cáoSắp có
+Electronics
+Thành lập: 18/11/2021
+Giới thiệu
+Khoa Điện tử là đơn vị chuyên môn thuộc Trường Điện - Điện tử, thành lập ngày 18/11/2021.
+Khoa quản lý chuyên môn các chương trình đào tạo và các mô-đun chuyên ngành về điện tử, máy tính nhúng, thiết kế vi mạch và kỹ thuật y sinh; đào tạo ở bậc Cử nhân, Kỹ sư, Thạc sĩ và Tiến sĩ.
+35Cán bộ
+11Nhóm chuyên môn
+Trong đó: 8 PGS · 24 TS · 3 ThS.
+Lãnh đạo khoa
+Trưởng khoa: PGS.TS Nguyễn Hữu Phát
+Phó trưởng khoa: PGS.TS Phạm Nguyễn Thanh Loan
+Phó trưởng khoa: TS Nguyễn Việt Dũng
+Chương trình đào tạo phụ trách
+ET1 Kỹ thuật Điện tử - Viễn thông Đồng phụ trách với Khoa Kỹ thuật truyền thôngXem chương trình ET-E9 Hệ thống nhúng thông minh và IoT Xem chương trình ET2 Kỹ thuật Y sinh Xem chương trình ET-E5 Kỹ thuật Y sinh (CTTT) Xem chương trình ET-TN Chương trình tài năng Điện tử - Viễn thông Đồng phụ trách với Khoa Kỹ thuật truyền thôngXem chương trình
+Nhóm chuyên môn (11)
+Nhóm CM Vi điện tử và mạch tích hợp
+Nhóm CM Tạo ảnh y sinh
+Nhóm CM Tin học y sinh
+Nhóm CM Xử lý tín hiệu và ảnh y sinh
+Nhóm CM Kỹ thuật phần mềm và ứng dụng
+Nhóm CM Điện tử tương tự
+Nhóm CM Kỹ thuật lập trìnhLập trình C/C++, cấu trúc dữ liệu, giải thuật, lập trình song song.
+Nhóm CM Xử lý tín hiệu số
+Nhóm CM Thiết bị y sinh
+Nhóm CM Điện tử số
+Nhóm CM Kỹ thuật Điện tử
+Cán bộ của Khoa Điện tử 47
+PGS.TS Nguyễn Hữu Phát TS Nguyễn Ngọc Văn VD TS Nguyễn Việt Dũng TS Phạm Mạnh Hùng PGS.TS Phạm Nguyễn Thanh Loan TS Phạm Phúc Ngọc PGS.TS Vũ Duy Hải TS Đào Việt Hùng PGS.TS Hán Trọng Thanh PGS.TS Nguyễn Đức Minh TS Nguyễn Phan Kiên PGS.TS Hoàng Mạnh Thắng PGS.TS Nguyễn Thuý Anh PGS.TS Nguyễn Tiến Dũng PGS.TS Nguyễn Tiến Hòa VK PGS.TS Nguyễn Văn Khang TC TS Bùi Tiến Cường TN TS Dương Tấn Nghĩa TS Dương Trọng Lượng ThS Đào Lê Thu Thảo TS Đặng Quang Hiếu ThS Đinh Thị Nhung HD TS Hàn Huy Dũng ThS Hoàng Quang Huy TS Lã Tài Anh TSKH Lương Thị Hồng Liên TH ThS Lưu Tùng Hải TS Nguyễn Hoàng Dũng HH TS Nguyễn Huy Hoàng ThS Nguyễn Phương Linh CN Nguyễn Phương Linh QM TS Nguyễn Quang Minh CN Nguyễn Quỳnh Hoa TS Nguyễn Thái Hà TS Nguyễn Thanh Bình TS Nguyễn Thị Kim Thoa TS Phạm Doãn Tĩnh TS Phạm Thị Nhẫn TS Tạ Thị Kim Huệ CN Tô Việt Hoàng TS Trần Anh Vũ MH TS Trần Mạnh Hoàng ThS Trần Thị Hậu QĐ TS Trịnh Quang Đức CN Trịnh Thị Mỹ Linh LC TS Võ Lê Cường ThS Vũ Song Tùng
+
+===== khoa-khoa-kttt https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-kttt/ =====
+Khoa Kỹ thuật truyền thông Thành lập 18/11/2021
+Trang chủ
+Giới thiệu
+Khoa & Trung tâm
+Khoa Kỹ thuật truyền thông
+Khoa Kỹ thuật truyền thông
+Giới thiệu
+Giới thiệu chung
+Lịch sử
+Kỷ niệm 70 năm
+Sứ mạng – Tầm nhìn
+Chiến lược phát triểnSắp có
+Cơ cấu tổ chức
+Khoa & Trung tâm
+Khoa Điện
+Khoa Tự động hóa
+Khoa Kỹ thuật truyền thông
+Khoa Điện tử
+Danh hiệu – Báo cáoSắp có
+Communication Engineering
+Thành lập: 18/11/2021
+Giới thiệu
+Khoa Kỹ thuật truyền thông được thành lập ngày 18/11/2021 theo Quyết định của Hiệu trưởng, trong quá trình tái cơ cấu tổ chức của Trường Điện - Điện tử.
+Khoa quản lý các chương trình đào tạo trong lĩnh vực truyền thông và đa phương tiện, đào tạo ở bậc Cử nhân, Thạc sĩ và Tiến sĩ.
+43Cán bộ
+10Nhóm chuyên môn
+Trong đó: 1 GS · 15 PGS · 24 TS · 3 ThS.
+Lãnh đạo khoa
+Trưởng khoa: PGS.TS Hà Duyên Trung
+Phó trưởng khoa: PGS.TS Trương Thu Hương
+Phó trưởng khoa: PGS.TS Trần Quang Vinh
+Chương trình đào tạo phụ trách
+ET1 Kỹ thuật Điện tử - Viễn thông Đồng phụ trách với Khoa Điện tửXem chương trình ET-E4 Kỹ thuật Điện tử - Viễn thông (CTTT) Xem chương trình ET-E16 Truyền thông số và Kỹ thuật đa phương tiện Xem chương trình ET-LUH Điện tử - Viễn thông - ĐH Leibniz Hannover (Đức) Xem chương trình ET-TN Chương trình tài năng Điện tử - Viễn thông Đồng phụ trách với Khoa Điện tửXem chương trình
+Nhóm chuyên môn (10)
+Nhóm CM Anten và Siêu cao tầnGiảng dạy và hướng dẫn thực hành các học phần về lý thuyết, kỹ thuật anten.
+Nhóm CM Khoa học dữ liệu và Trí tuệ nhân tạo
+Nhóm CM Lý thuyết thông tin
+Nhóm CM Mạng máy tính
+Nhóm CM Tương tác người - máyĐồ họa, thực tại ảo/tăng cường, xử lý ngôn ngữ tự nhiên.
+Nhóm CM Đa phương tiện
+Nhóm CM Điện tử Hàng không - Vũ trụ
+Nhóm CM Mạng viễn thôngThông tin di động, giao thức IoT, quy hoạch mạng.
+Nhóm CM Thông tin số
+Nhóm CM Thông tin vô tuyếnHệ thống vệ tinh, mã hóa không gian - thời gian.
+Cán bộ của Khoa Kỹ thuật truyền thông 49
+PGS.TS Hà Duyên Trung PGS.TS Lê Thị Lan PGS.TS Nguyễn Hoàng Hải PGS.TS Nguyễn Hữu Trung PGS.TS Nguyễn Tài Hưng GS.TS Nguyễn Văn Đức TS Nguyễn Xuân Dũng PGS.TS Nguyễn Xuân Quyền PGS.TS Trần Quang Vinh PGS.TS Trương Thu Hương GS.TS Vũ Văn Yêm PGS.TS Đào Trung Kiên PGS.TS Đỗ Trọng Tuấn PGS.TS Nguyễn Hữu Thanh PGS.TS Nguyễn Thành Chuyên PGS.TS Tạ Sơn Xuất PGS.TS Trần Thị Thanh Hải PGS.TS Vũ Hải CN Bùi Hạnh Trang TS Đoàn Thị Ngọc Hiền TS Đỗ Thị Ngọc Diệp TS Hoàng Phương Chi CN Lê Hải Đăng CN Ma Việt Đức TS Nguyễn Anh Quang ThS Nguyễn Bích Huyền TS Nguyễn Đình Văn HA TS Nguyễn Hồng Anh TS Nguyễn Khắc Kiểm TS Nguyễn Nam Phong TS Nguyễn Quốc Khương CN Nguyễn Thu Hương TS Nguyễn Thu Nga TS Nguyễn Tiến Dũng TĐ TS Nguyễn Tiến Đạt TS Nguyễn Trung Dũng TS Nguyễn Việt Tùng TS Nguyễn Vũ Thắng TC TS Phạm Thành Công TH CN Phạm Thanh Hải TS Phạm Văn Tiến TS Phan Xuân Vũ TS Phùng Thị Kiều Hà ThS Phương Xuân Quang NT TS Trần Ngọc Tuấn TS Trần Thị Ngọc Lan CN Trần Thị Thảo Anh ThS Trần Thị Thơm TS Vương Hoàng Nam
+
+===== khoa-khoa-tu-dong-hoa https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-tu-dong-hoa/ =====
+Khoa Tự động hóa Thành lập 18/11/2021
+Trang chủ
+Giới thiệu
+Khoa & Trung tâm
+Khoa Tự động hóa
+Khoa Tự động hóa
+Giới thiệu
+Giới thiệu chung
+Lịch sử
+Kỷ niệm 70 năm
+Sứ mạng – Tầm nhìn
+Chiến lược phát triểnSắp có
+Cơ cấu tổ chức
+Khoa & Trung tâm
+Khoa Điện
+Khoa Tự động hóa
+Khoa Kỹ thuật truyền thông
+Khoa Điện tử
+Danh hiệu – Báo cáoSắp có
+Automation Engineering
+Thành lập: 18/11/2021
+Giới thiệu
+Khoa Tự động hóa được thành lập ngày 18/11/2021, là một trong bốn khoa chuyên môn của Trường Điện - Điện tử, tái cấu trúc từ ba bộ môn trước đó.
+Khoa đào tạo và nghiên cứu trong lĩnh vực lý thuyết điều khiển, điện tử công suất, truyền động điện, cảm biến và đo lường, tự động hóa công nghiệp, PLC và điều khiển thông minh.
+65Cán bộ
+~650SV nhập học/năm
+8Nhóm chuyên môn
+Trong đó: 2 GS · 23 PGS · 25 TS.
+Lãnh đạo khoa
+Trưởng khoa: TS Phạm Việt Phương
+Phó trưởng khoa: TS Nguyễn Thu Hà
+Phó trưởng khoa: PGS.TS Dương Minh Đức
+Chương trình đào tạo phụ trách
+EE2 Kỹ thuật Điều khiển và Tự động hóa Chỉ tiêu: 500Xem chương trình EE-E8 Kỹ thuật Điều khiển - Tự động hóa (CTTT) Chỉ tiêu: 120Xem chương trình EE-EP Tin học công nghiệp và Tự động hóa (Việt - Pháp) Chỉ tiêu: 40Xem chương trình EE-TN Chương trình tài năng Tự động hóa Chỉ tiêu: 40Xem chương trình
+Nhóm chuyên môn (8)
+Nhóm CM PLC và Ứng dụng
+Nhóm CM Hệ thống Tự động hóa Công nghiệp
+Nhóm CM Cảm biến và Kỹ thuật đo lường
+Nhóm CM Truyền động điện
+Nhóm CM Điều khiển ứng dụng
+Nhóm CM Điều khiển nâng cao và Điều khiển thông minh
+Nhóm CM Cơ sở lý thuyết điều khiển tự động
+Nhóm CM Điện tử công suất
+Cán bộ của Khoa Tự động hóa 69
+PGS.TS Dương Minh Đức PGS.TS Nguyễn Hoài Nam PGS.TS Nguyễn Quốc Cường PGS.TS Nguyễn Thị Lan Hương TS Nguyễn Thu Hà PGS.TS Nguyễn Tùng Lâm TS Phạm Việt Phương PGS.TS Võ Duy Thành PGS.TS Vũ Hoàng Phương PGS.TS Cung Thành Long PGS.TS Đào Quý Thịnh PGS.TS Hoàng Sĩ Hồng PGS.TS Nguyễn Kiên Trung TS Nguyễn Việt Sơn GS.TSKH Trần Hoài Linh PGS.TS Bùi Đăng Thảnh PGS.TS Đào Phương Nam PGS.TS Lê Minh Hoàng PGS.TS Lê Minh Thùy PGS.TS Nguyễn Danh Huy HQ PGS.TS Nguyễn Hồng Quang PGS.TS Nguyễn Huy Phương PGS.TS Nguyễn Phạm Thục Anh PGS.TS Nguyễn Quang Địch TH PGS.TS Nguyễn Thanh Hường PGS.TS Phạm Văn Trường PGS.TS Trần Thị Thảo PGS.TS Vũ Thị Thúy Nga ThS Chu Đức Việt ThS Đào Đức Thịnh HV ThS Đặng Hoàng Việt ThS Đinh Thị Lan Anh MC TS Đỗ Mạnh Cường NQ TS Đỗ Ngọc Quý TS Đỗ Trọng Hiếu TS Đỗ Tuấn Anh TS Đỗ Văn Thắng TS Giáp Văn Nam TS Hoàng Đức Chính TS Hoàng Mạnh Cường TS Lê Công Cường CN Lê Hải Anh ThS Lê Phan Nhật Minh TS Nguyễn Anh Tân TS Nguyễn Bảo Huy CQ TS Nguyễn Cảnh Quang TS Nguyễn Công Phương TS Nguyễn Duy Đỉnh TS Nguyễn Duy Long TS Nguyễn Đại Dương TS Nguyễn Đình Hoà TS Nguyễn Đức Thuận TS Nguyễn Hoàng Nam ThS Nguyễn Hồng Quang TS Nguyễn Mạnh Linh ThS Nguyễn Thị Hiền ThS Nguyễn Thị Huế TS Nguyễn Thị Vân Anh TS Nguyễn Trí Cường ThS Nguyễn Tuấn Ninh CH CN Phạm Chí Hiếu TS Phạm Văn Hùng TS Phạm Văn Long TS Phạm Văn Tuynh ThS Phan Thị Huyền Châu TS Trần Thị Anh Xuân ThS Trần Văn Tuấn ThS Vũ Thụy Nguyên TS Vũ Vân Hà

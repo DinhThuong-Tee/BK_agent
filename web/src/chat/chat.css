@@ -1,0 +1,42 @@
+/* Parts the old chat page did not have: the Xác nhận/Hủy card, replayed cards and failed turns.
+   Colors come from the shared tokens (styles/theme-tokens.css), so dark mode follows. */
+.chat-confirm { margin-top:12px; padding:12px 14px; border:1px solid var(--line-strong); border-radius:10px; background:var(--card); }
+.chat-confirm.danger { border-color:var(--c-fg-b64b3a); }
+.chat-confirm-time { margin:0; color:var(--muted); font-size:13px; }
+.chat-confirm-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.chat-confirm-actions .chat-action { min-height:44px; }
+.bubble .chat-action.danger { background:var(--c-fg-b64b3a); }
+.bubble .chat-action:not(.chat-confirm-yes):is(.chat-confirm-actions *) { color:var(--ink); background:var(--hover); }
+.bubble .chat-action:disabled { opacity:.55; cursor:not-allowed; }
+.chat-confirm-note { margin:10px 0 0; color:var(--muted); font-size:12px; }
+.chat-card-replay { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:10px 0 0; color:var(--muted); font-size:13px; }
+.chat-card-replay .chat-action { margin:0; }
+/* A failed turn: a soft card with room around the text. A turn the student stopped (Dừng) is no failure: a muted
+   line, no card. «Thử lại» is a small secondary button in both, not the accent-filled action. */
+.message-error .bubble { padding:12px 16px; border:1px solid var(--c-bd-e5c78c); border-radius:12px; background:var(--c-bg-fff8e8); }
+.message-stopped .bubble { padding:0; border:0; border-radius:0; background:transparent; }
+.message-stopped .message-body p { color:var(--muted); font-size:15px; }
+.message-error .bubble .chat-action { display:inline-flex; align-items:center; margin-top:10px; padding:5px 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--card); font-size:14px; }
+.message-error .bubble .chat-action:hover:not(:disabled) { background:var(--hover); }
+.message.typing .chat-writing { margin:8px 0 0; }
+/* "Tổng quan dự án" in a project chat, on every screen size (the old .mobile-connections link never showed: W9). */
+.topbar-link { display:flex; align-items:center; margin-left:auto; padding:7px 11px; border-radius:9px; color:var(--ink); font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; }
+.topbar-link:hover { background:var(--hover); }
+
+/* W8 (WCAG AA): form fields get a border of at least 3:1 in both themes (the dark one was 1.02:1), the composer a
+   visible focus border, and touch screens 44 px targets. Text colours are fixed in the tokens (--faint, --accent,
+   dark --on-accent): see docs/improvement_progress.md, W8. */
+:root { --field-line:#8a867b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --field-line:#8c887e; } }
+:root[data-theme="dark"] { --field-line:#8c887e; }
+.chat-request-field input, .chat-request-field textarea, .chat-request-provider,
+.project-form input, .project-form textarea, .project-create-form input { border-color:var(--field-line); }
+.composer-box:focus-within { border-color:var(--accent); }
+@media (pointer: coarse) {
+  .message-tool, .composer-plus, .composer-icon, #send, .bubble .chat-action, .sidebar-toggle { min-width:44px; min-height:44px; }
+}
+.bubble .chat-action { color:var(--on-accent); }   /* was fixed white: 3.12:1 on the dark accent */
+.chat-request-field input:focus-visible, .chat-request-field textarea:focus-visible, .chat-request-provider:focus-visible,
+.project-form input:focus-visible, .project-form textarea:focus-visible, .project-create-form input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.link-host { color:var(--muted); font-size:.85em; overflow-wrap:anywhere; }
+.link-unverified { overflow-wrap:anywhere; }  /* an address not in the sources: plain text (review F026) */

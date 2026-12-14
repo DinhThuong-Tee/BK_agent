@@ -1,0 +1,80 @@
+/* Thẻ ảnh dẫn đường của /chiduong (web/src/cards/RouteMapCard.tsx). Ảnh có nền sáng trung tính nên đọc được ở cả
+   chế độ sáng và tối; khung và chữ chỉ dùng biến màu có sẵn ở cả hai chế độ. */
+.chat-route-map {
+  margin: 12px 0 0;
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+.chat-route-map-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.chat-route-map-image img,
+.chat-route-map-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chat-route-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.chat-route-map figcaption .chat-action { margin: 0; }
+.chat-route-map-missing { margin: 0; padding: 12px; color: var(--muted); }
+
+.chat-route-map-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--scrim-strong);
+  cursor: zoom-out;
+}
+.chat-route-map-zoom img {
+  width: auto;
+  max-width: min(100%, 1200px);
+  max-height: calc(100vh - 96px);
+  border-radius: 8px;
+}
+
+/* Chọn nơi đang đứng (web/src/cards/RouteOriginPicker.tsx): chấm đặt theo phần trăm trên ảnh nền chiếu thẳng. */
+.chat-route-picker-map {
+  position: relative;
+  cursor: crosshair;
+  line-height: 0;
+}
+.chat-route-picker-map:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.chat-route-picker-map img { display: block; width: 100%; height: auto; user-select: none; }
+.chat-route-picker-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+/* Cùng màu với ghim trong ảnh tuyến (render.py: start, end); ảnh nền sáng ở cả hai chế độ nên màu cố định. */
+.chat-route-picker-target { background: #cf222e; }
+.chat-route-picker-start { background: #1a7f37; }
+.chat-route-picker-buttons { display: inline-flex; flex-wrap: wrap; gap: 8px; }

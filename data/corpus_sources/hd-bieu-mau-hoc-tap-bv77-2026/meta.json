@@ -1,0 +1,47 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/bieu-mau-ve-hoc-tap-77-post-MVWXblnE79fpWL2lGZkL",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "55b2a4e7f459da605f1a573d7429d217d1bbf7860cfe1df85443e00d5bde6961",
+  "bytes": 15312,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "Mẫu đơn đề nghị điều chỉnh điểm (dành cho giảng viên) tại đây.",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/Don%20dieu%20chinh%20diem_GV.docx"
+    },
+    {
+      "text": "Mẫu đơn xin chuyển điểm tương đương tại đây.",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/huong-dan-gui-cau-hoi-toi-phong-dao-tao-cac-van-de-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Mẫu đơn xin đăng ký lớp học tại đây.",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_bieumau/Hoc_tap/maudkht.docx"
+    },
+    {
+      "text": "Mẫu đơn xin rút học phần tại đây.",
+      "href": "https://husteduvn.sharepoint.com/:w:/s/NguyenXuanTung_PDT/Eap5qh9aMf5EvZcUTeDASqQBB7FuQjnQVZXL4FFly4uv5g?e=n2hkO3"
+    },
+    {
+      "text": "Mẫu đơn xin hoãn thi tại đây.",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/huong-dan-gui-cau-hoi-toi-phong-dao-tao-cac-van-de-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Mẫu đơn xin thi bù do hoãn thi tại đây.",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/huong-dan-gui-cau-hoi-toi-phong-dao-tao-cac-van-de-ve-hoc-tap-hoc-phi"
+    },
+    {
+      "text": "Mẫu đơn xin đăng ký học tiếp lên kỹ sư (đối với sinh viên đã tốt nghiệp hệ cử nhân công nghệ) tại đây.",
+      "href": "https://sv-ctt.hust.edu.vn/#/so-tay-sv/69/huong-dan-gui-cau-hoi-toi-phong-dao-tao-cac-van-de-ve-hoc-tap-hoc-phi"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=77",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 77 trên e.hust.edu.vn («Biểu mẫu về học tập»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.51"
+  }
+}

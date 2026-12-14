@@ -1,0 +1,176 @@
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SkillsPage } from "./SkillsPage";
+
+const LIST = {
+  builtins: [
+    { id: "student-qa", name: "Hỏi đáp sinh viên", description: "Tra cứu", enabled: true, builtin: true, command: "/hoi", folder: "student_qa" },
+    { id: "personal-calendar", name: "Lịch cá nhân", description: "Lịch", enabled: true, builtin: true, command: null, folder: "personal_calendar" },
+  ],
+  skills: [{ id: "study-plan", name: "Kế hoạch ôn thi", description: "Lập kế hoạch", enabled: true }],
+  pending_versions: [{ id: "notes", name: "Ghi chú", description: "Tóm tắt", version: "1.0.0" }],
+};
+
+type Call = { url: string; init?: RequestInit };
+
+function server(routes: Record<string, () => unknown>) {
+  const calls: Call[] = [];
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const url = String(input);
+    calls.push({ url, init });
+    const key = `${init?.method ?? "GET"} ${url}`;
+    const handler = routes[key];
+    if (!handler) return new Response('{"detail": "Không có"}', { status: 404 });
+    return new Response(JSON.stringify(handler()), { status: 200 });
+  });
+  return calls;
+}
+
+afterEach(() => vi.restoreAllMocks());
+
+describe("SkillsPage", () => {
+  it("lists every built-in skill folder, then the uploaded and pending skills, and filters them", async () => {
+    server({ "GET /v1/skills": () => LIST });
+    render(<SkillsPage />);
+    expect(await screen.findByText("Hỏi đáp sinh viên")).toBeTruthy();
+    expect(screen.getByText("Lịch cá nhân")).toBeTruthy();
+    expect(screen.getByText("skills/personal_calendar/")).toBeTruthy();
+    expect(screen.getByText("Tra cứu · /hoi")).toBeTruthy();   // /hoi is the only command left
+    expect(screen.getByText("Lịch")).toBeTruthy();
+    expect(screen.getByText("Lập kế hoạch")).toBeTruthy();     // no "/skill <id>" hint any more
+    expect(screen.getByRole("link", { name: "Tải skill Kế hoạch ôn thi về (.zip)" }).getAttribute("href"))
+      .toBe("/v1/skills/installed/study-plan/download");
+    expect(screen.getAllByText("Tích hợp sẵn")).toHaveLength(2);   // one row per folder, nothing merged or hidden
+    expect(screen.getByText("Ghi chú · v1.0.0")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm skill"), { target: { value: "kế hoạch" } });
+    expect(screen.queryByText("Lịch cá nhân")).toBeNull();
+    expect(screen.getByText("Kế hoạch ôn thi")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm skill"), { target: { value: "personal_calendar" } });
+    expect(screen.getByText("Lịch cá nhân")).toBeTruthy();
+  });
+
+  it("opens a built-in skill as a folder with SKILL.md first, references/ and scripts/", async () => {
+    const calls = server({
+      "GET /v1/skills": () => LIST,
+      "GET /v1/skills/builtin/personal-calendar/files": () => ({ id: "personal-calendar", name: "Lịch cá nhân",
+        description: "Lịch", command: null, folder: "personal_calendar", files: [
+          { path: "SKILL.md", size: 120, text: true },
+          { path: "references/cau_hoi_mau.md", size: 40, text: true },
+          { path: "references/data/big.bin", size: 900000, text: false },
+          { path: "scripts/skill.py", size: 60, text: true },
+        ] }),
+      "GET /v1/skills/builtin/personal-calendar/files/scripts/skill.py": () => ({ path: "scripts/skill.py",
+        content: "SKILL = Skill(id='personal-calendar')" }),
+      "GET /v1/skills/builtin/personal-calendar/files/SKILL.md": () => ({ path: "SKILL.md",
+        content: "---\nid: personal-calendar\nname: Lịch cá nhân\n---\n# Lịch cá nhân\n\nCác bước làm lịch." }),
+      "GET /v1/skills/builtin/personal-calendar/files/references/cau_hoi_mau.md": () => ({ path: "references/cau_hoi_mau.md",
+        content: "Câu hỏi mẫu về lịch." }),
+    });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem thư mục skill Lịch cá nhân" }));
+    expect(await screen.findByText("Các bước làm lịch.")).toBeTruthy();
+    expect(screen.getByText(/id: personal-calendar/)).toBeTruthy();   // the front matter, shown as code
+    expect(screen.getByText(/· 4 tệp/)).toBeTruthy();
+    expect(screen.queryByText(/lệnh/)).toBeNull();
+    expect(screen.getByRole("link", { name: "Tải skill Lịch cá nhân về (.zip)" }).getAttribute("href"))
+      .toBe("/v1/skills/builtin/personal-calendar/download");
+    expect(screen.getByText("skills/personal_calendar/")).toBeTruthy();
+    const tree = screen.getByRole("navigation", { name: "Tệp của skill Lịch cá nhân" });
+    expect(within(tree).getAllByRole("button").map(button => button.textContent))
+      .toEqual(["≡SKILL.md", "▾references/", "▸data/", "≡cau_hoi_mau.md", "▸scripts/"]);
+    fireEvent.click(within(tree).getByRole("button", { name: "cau_hoi_mau.md" }));
+    expect(await screen.findByText("Câu hỏi mẫu về lịch.")).toBeTruthy();
+    fireEvent.click(within(tree).getByRole("button", { name: "data/" }));
+    fireEvent.click(within(tree).getByRole("button", { name: "big.bin" }));
+    expect(await screen.findByText(/không xem được ở đây/)).toBeTruthy();
+    expect(calls.some(call => call.url.endsWith("big.bin"))).toBe(false);
+    fireEvent.click(within(tree).getByRole("button", { name: "scripts/" }));   // the code folder starts closed
+    fireEvent.click(within(tree).getByRole("button", { name: "skill.py" }));
+    expect(await screen.findByText("SKILL = Skill(id='personal-calendar')")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "← Tất cả skill" }));
+    expect(await screen.findByText("Hỏi đáp sinh viên")).toBeTruthy();
+  });
+
+  it("opens an extension skill's folder from user_skills/, code included", async () => {
+    const calls = server({
+      "GET /v1/skills": () => LIST,
+      "GET /v1/skills/installed/study-plan/files": () => ({ id: "study-plan", name: "Kế hoạch ôn thi", description: "Lập kế hoạch",
+        folder: "study-plan", root: "user_skills/study-plan/", version: "1.0.0", files: [
+          { path: "examples/two-weeks.md", size: 20, text: true },
+          { path: "skill.md", size: 50, text: true },
+          { path: "skill.yaml", size: 30, text: true },
+          { path: "tools/blocks.py", size: 40, text: true },
+        ] }),
+      "GET /v1/skills/installed/study-plan/files/skill.md": () => ({ path: "skill.md", content: ["# Kế hoạch", "", "Các bước ôn."].join("\n") }),
+      "GET /v1/skills/installed/study-plan/files/tools/blocks.py": () => ({ path: "tools/blocks.py", content: "def blocks(): pass" }),
+    });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem thư mục skill Kế hoạch ôn thi" }));
+    expect(await screen.findByText("Các bước ôn.")).toBeTruthy();
+    expect(screen.getByText("user_skills/study-plan/")).toBeTruthy();
+    const tree = screen.getByRole("navigation", { name: "Tệp của skill Kế hoạch ôn thi" });
+    expect(within(tree).getAllByRole("button").map(button => button.textContent))
+      .toEqual(["≡skill.md", "▾examples/", "≡two-weeks.md", "▸tools/", "·skill.yaml"]);
+    fireEvent.click(within(tree).getByRole("button", { name: "tools/" }));
+    fireEvent.click(within(tree).getByRole("button", { name: "blocks.py" }));
+    expect(await screen.findByText("def blocks(): pass")).toBeTruthy();
+    expect(calls.some(call => call.url.includes("/builtin/"))).toBe(false);
+    const download = screen.getByRole("link", { name: "Tải skill Kế hoạch ôn thi về (.zip)" });
+    expect(download.getAttribute("href")).toBe("/v1/skills/installed/study-plan/download");
+    expect(download.getAttribute("download")).toBe("study-plan.zip");
+  });
+
+  it("shows the raw SKILL.md on «Mã nguồn»", async () => {
+    server({
+      "GET /v1/skills": () => LIST,
+      "GET /v1/skills/builtin/student-qa/files": () => ({ id: "student-qa", name: "Hỏi đáp sinh viên", description: "Tra cứu",
+        folder: "student_qa", files: [{ path: "SKILL.md", size: 10, text: true }] }),
+      "GET /v1/skills/builtin/student-qa/files/SKILL.md": () => ({ path: "SKILL.md", content: "---\nid: student-qa\n---\n**Đậm**" }),
+    });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem thư mục skill Hỏi đáp sinh viên" }));
+    expect(await screen.findByText("Đậm")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Mã nguồn" }));
+    expect(screen.getByText(/\*\*Đậm\*\*/)).toBeTruthy();
+  });
+
+  it("turns an uploaded skill off with PATCH and reloads", async () => {
+    const calls = server({ "GET /v1/skills": () => LIST, "PATCH /v1/skills/study-plan": () => ({}) });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Tắt" }));
+    await waitFor(() => expect(calls.filter(call => call.url === "/v1/skills")).toHaveLength(2));
+    const patch = calls.find(call => call.init?.method === "PATCH")!;
+    expect(JSON.parse(String(patch.init!.body))).toEqual({ enabled: false });
+  });
+
+  it("publishes a reviewed version and the buttons work again afterwards", async () => {
+    const calls = server({
+      "GET /v1/skills": () => LIST,
+      "GET /v1/skills/notes/versions/1.0.0": () => ({ manifest: { name: "Ghi chú", version: "1.0.0", description: "Tóm tắt",
+        publisher: "SV" }, content_hash: "abc", files: ["SKILL.md"], instructions: "Hướng dẫn" }),
+      "POST /v1/skills/notes/versions/1.0.0/publish": () => ({}),
+    });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem" }));
+    const publish = await screen.findByRole("button", { name: "Duyệt và bật" });
+    fireEvent.click(publish);
+    expect(await screen.findByText("Đã duyệt và bật Ghi chú v1.0.0.")).toBeTruthy();
+    expect(calls.some(call => call.url.endsWith("/publish"))).toBe(true);
+  });
+
+  it("refuses a ZIP over 2 MB before uploading", async () => {
+    const calls = server({ "GET /v1/skills": () => LIST });
+    render(<SkillsPage />);
+    await screen.findByText("Lịch cá nhân");
+    const big = new File([new Uint8Array(2 * 1024 * 1024 + 1)], "big.zip", { type: "application/zip" });
+    fireEvent.change(screen.getByLabelText("Chọn gói ZIP"), { target: { files: [big] } });
+    expect(await screen.findByText("Tệp ZIP tối đa 2 MB.")).toBeTruthy();
+    expect(calls.some(call => call.init?.method === "POST")).toBe(false);
+  });
+
+  it("shows a Vietnamese message when the list cannot load", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<SkillsPage />);
+    expect(await screen.findByText(/Không kết nối được/)).toBeTruthy();
+  });
+});

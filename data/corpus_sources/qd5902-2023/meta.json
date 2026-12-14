@@ -1,0 +1,18 @@
+{
+  "url": "https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hocphi/2022-2023/QDHP%20GDTC-tu%2020223.pdf",
+  "linked_from": "https://e.hust.edu.vn/students/news/quy-dinh-muc-hoc-phi-cac-hoc-phan-gdtc-ap-dung-tu-ky-he-20223-41375-post-9oG4bN4KNpFyJYA6xlnk",
+  "retrieved_on": "2026-11-14",
+  "sha256": "7f2f8ef2c40aa09a11a1d6b927d8cd67ea226cfee3fd3f33f7ea07db0ff8882e",
+  "bytes": 329494,
+  "content_type": "application/pdf",
+  "pages": 1,
+  "pdf_kind": "mixed_or_scan",
+  "signature_m_pages_1_2": [],
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hocphi/2022-2023/QDHP%20GDTC-tu%2020223.pdf",
+    "linked_from_before": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=41375",
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "sha256 của file tại URL mới khớp sha256 ở trên; trang dẫn tới file: «Quy định mức học phí các học phần GDTC áp dụng từ kỳ hè 20223» trên e.hust.edu.vn"
+  }
+}

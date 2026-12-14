@@ -1,0 +1,98 @@
+{
+  "url": "https://seee.hust.edu.vn/vi/dao-tao/",
+  "linked_from": null,
+  "retrieved_on": "2026-11-24",
+  "content_type": "text/html",
+  "pages": {
+    "programme-ee1": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee1/",
+      "sha256": "3843172ce283b5aea7f7f1a6e62e3e0a83cb92e83750efccc417e7e0228ef0de",
+      "bytes": 86444
+    },
+    "programme-ee2": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee2/",
+      "sha256": "a038df2f9ed7d67eb5cb19d262be48d7bc55fb8d89672c589fc30c968188e11c",
+      "bytes": 90604
+    },
+    "programme-ee-e8": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee-e8/",
+      "sha256": "802c533bbe5da274039e2dc8caba275187c76f008af29be987dd20bc2a41e500",
+      "bytes": 83218
+    },
+    "programme-ee-e18": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee-e18/",
+      "sha256": "efc3a008cbc23604ecd62b2a94cccc73fada5aea58569e2e5cc94d50c5f908ab",
+      "bytes": 94300
+    },
+    "programme-ee-ep": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee-ep/",
+      "sha256": "c60d3e299449a6b1bbe3a7ef9169c55de86451166202935a574a9c6ab2c39864",
+      "bytes": 77891
+    },
+    "programme-ee-tn": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/ee-tn/",
+      "sha256": "6bb979fcd91efccdc3f1c50322ee00c3c62f7030a2d4932714a8663b60b20b7b",
+      "bytes": 23559
+    },
+    "programme-et1": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et1/",
+      "sha256": "c2db11cbb22e936f95a720f1beb7ae9368e10463a2e5be15b4697432aaed225d",
+      "bytes": 99147
+    },
+    "programme-et2": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et2/",
+      "sha256": "48895bcef5262a8e548c7acc0174c8b8046c023c92631305a959e665ef6c8246",
+      "bytes": 95392
+    },
+    "programme-et-e4": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-e4/",
+      "sha256": "a78824ef0fc771c0fc59473ec6a2b591b085ea0757454f85cc80abf2cbe01535",
+      "bytes": 70976
+    },
+    "programme-et-e5": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-e5/",
+      "sha256": "d9660bd512f173661e35d948c6a48a182451be47cd0ce2b880ee52855855f4eb",
+      "bytes": 81623
+    },
+    "programme-et-e9": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-e9/",
+      "sha256": "393cc0cac5730ea7fb9a7f771fb32493de6f61bc06d61e47d0114304933ce26a",
+      "bytes": 77729
+    },
+    "programme-et-e16": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-e16/",
+      "sha256": "d22ccf569c6d45c11a0659a68c900970c584e6e13faaeaa190be9ac5301d9e14",
+      "bytes": 87459
+    },
+    "programme-et-luh": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-luh/",
+      "sha256": "13f16654d2af01197776616cbaf64c41f6e6e009ec07f694d84fce77e9d45b49",
+      "bytes": 77209
+    },
+    "programme-et-tn": {
+      "url": "https://seee.hust.edu.vn/vi/dao-tao/et-tn/",
+      "sha256": "b0026b040743249ec13d07d7b5fc04d68cf2ee33cb9d4f78daddb186230d3bc8",
+      "bytes": 84084
+    },
+    "khoa-khoa-dien": {
+      "url": "https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-dien/",
+      "sha256": "9317e7c8825701b20c5a66787b23c71b5f609c51f7d8e38b675bc705a9542c8a",
+      "bytes": 47806
+    },
+    "khoa-khoa-dien-tu": {
+      "url": "https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-dien-tu/",
+      "sha256": "28f1a0c65bfe4d0df8623b91e8ff1a7afab504a31f126d78e2a8a776ad731c97",
+      "bytes": 44875
+    },
+    "khoa-khoa-kttt": {
+      "url": "https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-kttt/",
+      "sha256": "d00ab6467b5d7462d208b172d8dadea45374d79d9c520e37ec488c7c252b9e11",
+      "bytes": 46466
+    },
+    "khoa-khoa-tu-dong-hoa": {
+      "url": "https://seee.hust.edu.vn/vi/gioi-thieu/don-vi/khoa-tu-dong-hoa/",
+      "sha256": "d7f30fb76e676b117978db0ff209597e19cdfae0d54673c655aaae66e2f8d77d",
+      "bytes": 53570
+    }
+  }
+}

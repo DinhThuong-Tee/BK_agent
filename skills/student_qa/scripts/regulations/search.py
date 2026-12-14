@@ -1,0 +1,207 @@
+"""Regulation retrieval tool; LinearRAG and GraphRAG remain internal backends."""
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import replace
+
+from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
+from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from skills.student_qa.scripts.regulations.routing import QuestionRouter
+from app.schemas import Citation, RetrievalMode, RetrievalStatus
+from app.core.pii import redact_user_text
+from app.core.routing_text import fold, rule_text
+from skills.student_qa.scripts.regulations.context_selection import RegulationSelection, select_regulation_passages
+from skills.student_qa.scripts.regulations.source_anchor import locate
+from skills.student_qa.scripts.regulations.source_labels import label
+
+
+# Students do not know the corpus codes ("THAM_KHAO", note "S011", file names); the model is told
+# what an archive note is in words it can repeat to them.
+ARCHIVE_NAME = "Tài liệu tổng hợp tham khảo (chưa đối chiếu với văn bản gốc của Trường)"
+_ARCHIVE_SCOPE = re.compile(r"Nguồn:\s*S\d{3};\s*THAM_KHAO\.?")
+# Owner-approved outside references (news, official fanpages, government texts): files "kb_<topic>__tk-<slug>_NN.md",
+# context line "Nguồn: tk-…; THAM_KHAO_NGOAI (<publisher>; truy cập <date>)." (scripts/corpus_builder_v4.py).
+EXTERNAL_NAME = "Thông tin tham khảo ngoài website chính thức của Trường (chưa đối chiếu với văn bản của Trường)"
+_EXTERNAL_SCOPE = re.compile(r"Nguồn:\s*tk-[a-z0-9-]+;\s*THAM_KHAO_NGOAI\s*\(([^)]*)\)\.?")
+
+
+def readable(text: str) -> str:
+    text = _EXTERNAL_SCOPE.sub(lambda m: f"Nguồn: {EXTERNAL_NAME}; nơi đăng: {m[1]}.", text)
+    return _ARCHIVE_SCOPE.sub(f"Nguồn: {ARCHIVE_NAME}.", text)
+
+
+GRAPH_HEADER = ("[Microsoft GraphRAG — bản tổng hợp tự động, chưa đối chiếu với văn bản gốc; chỉ dùng điều "
+                "khớp với các đoạn có nguồn ở trên]")
+_DATA_REFS = re.compile(r"\s*\[Data:[^\]]*\]")
+
+
+OFFICIAL_MINIMUM = 2     # official passages kept among the six given to the model
+OFFICIAL_SCORE_SHARE = 0.6  # ...when their BM25 score is at least this share of the best hit
+ARCHIVE_MARKER = "__thamkhao_"
+EXTERNAL_MARKER = "__tk-"
+
+
+def is_reference(source: str) -> bool:
+    """Archive notes and outside references: both give way to official passages and are labelled unchecked."""
+    return ARCHIVE_MARKER in source or EXTERNAL_MARKER in source
+
+
+def with_official_passages(selection: RegulationSelection, bm25, question: str, limit: int) -> RegulationSelection:
+    """Keep the official text next to the archive notes that summarise it.
+
+    Archive notes (THAM_KHAO) repeat a topic's words and fill all six slots: "Điều kiện bảo lưu là gì?"
+    gave only note S011 although QĐ 5445 Điều 16 ranks third in BM25. Down-weighting notes everywhere
+    cost 26 points of source hit on the labelled questions (their labels name the notes), so ranking
+    stays as is; only the lowest-ranked notes give way to relevant official passages.
+    """
+    official = [item for item in selection.context if not is_reference(item.passage.source)]
+    missing = OFFICIAL_MINIMUM - len(official)
+    if missing <= 0:
+        return selection
+    hits = bm25.search(question, 30)
+    if not hits:
+        return selection
+    floor = hits[0].score * OFFICIAL_SCORE_SHARE
+    present = {item.passage.id for item in selection.context}
+    extra = [hit for hit in hits if not is_reference(hit.passage.source) and hit.passage.id not in present
+             and hit.score >= floor][:missing]
+    if not extra:
+        return selection
+
+    def merge(items):
+        kept = list(items)
+        for new in extra:
+            archive = [index for index, item in enumerate(kept) if is_reference(item.passage.source)]
+            if len(kept) >= limit and archive:
+                kept.pop(archive[-1])           # the lowest-ranked note gives way
+            elif len(kept) >= limit:
+                break
+            kept.append(new)
+        return kept
+
+    return replace(selection, context=merge(selection.context), citations=merge(selection.citations))
+
+
+FORM_SLOTS = 2
+# "đơn" as a document; not "đơn vị" (unit), "đơn giản" (simple) or "đơn giá" (unit price). A question typed
+# with diacritics is read on its own letters, so "dồn" (to pile up) is not "đơn" (review F011); one typed
+# without them is read folded.
+_FORM_PHRASE = re.compile(r"\b(?:mau don|bieu mau|mau giay|form)\b")
+_NOT_FORM = r"(?! (?:{})\b)"
+_DON_ACCENTED = re.compile(r"\bđơn\b" + _NOT_FORM.format("vị|giản|thuần|lẻ|giá"))
+_DON_FOLDED = re.compile(r"\bdon\b" + _NOT_FORM.format("vi|gian|thuan|le|gia"))
+_FORM_TEXT = re.compile(r"mẫu đơn|biểu mẫu|tải tại đây|xem tại đây|tại đây", re.I)
+_LINK = re.compile(r"https?://")
+
+
+def wants_form(question: str) -> bool:
+    folded = rule_text(question)
+    if _FORM_PHRASE.search(folded):
+        return True
+    lowered = " ".join(unicodedata.normalize("NFC", question.lower()).split())
+    if fold(lowered) != lowered:  # typed with diacritics
+        return bool(_DON_ACCENTED.search(lowered))
+    return bool(_DON_FOLDED.search(folded))
+
+
+def with_form_passages(selection: RegulationSelection, bm25, question: str, limit: int) -> RegulationSelection:
+    """Put the best passages that name a form and carry its link first.
+
+    "Bạn có đơn bảo lưu không" otherwise retrieves only the archive notes, which say "bảo lưu" often
+    but give no form; the forms sit in the Ban Đào tạo table ("23. Xin nghỉ học dài hạn (bảo lưu)…
+    Tải tại đây") and the CTT forms pages.
+    """
+    forms = []
+    for hit in bm25.search(f"{question} mẫu đơn biểu mẫu", 300):
+        if _FORM_TEXT.search(hit.passage.text) and _LINK.search(hit.passage.text):
+            forms.append(hit)
+            if len(forms) == FORM_SLOTS:
+                break
+    if not forms:
+        return selection
+    ids = {item.passage.id for item in forms}
+    context = forms + [item for item in selection.context if item.passage.id not in ids][:max(0, limit - len(forms))]
+    citations = forms + [item for item in selection.citations if item.passage.id not in ids][:max(0, limit - len(forms))]
+    return replace(selection, context=context, citations=citations)
+
+
+class RegulationsSearchTool:
+    """Return retrieved evidence with provenance; answer generation stays outside the tool."""
+
+    def __init__(self, linear: LinearGraphRetriever, graph: MicrosoftGraphRAGAdapter,
+                 router: QuestionRouter | None = None, top_k: int = 6, *,
+                 bm25: LinearGraphRetriever | None = None,
+                 context_variant: str = "off", hybrid_enabled: bool = False) -> None:
+        self.linear = linear
+        self.graph = graph
+        self.router = router or QuestionRouter()
+        self.top_k = top_k
+        self.bm25 = bm25 or linear
+        self.context_variant = context_variant
+        self.hybrid_enabled = hybrid_enabled
+
+    def search(self, request: RegulationSearchInput) -> RegulationSearchResult:
+        # A question typed without diacritics gets them back first, so BM25, the vectors and
+        # GraphRAG all see the words the regulations use.
+        restore = getattr(self.bm25, "restore_diacritics", None)
+        query = restore(request.query) if restore else request.query
+        plan = self.router.plan(query, request.mode)
+        use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
+        use_graph = plan.mode in {RetrievalMode.GRAPH, RetrievalMode.HYBRID}
+        selection = select_regulation_passages(
+            query, self.linear, self.bm25, self.top_k,
+            variant=self.context_variant, hybrid_enabled=self.hybrid_enabled,
+        ) if use_linear else None
+        if selection:
+            selection = with_official_passages(selection, self.bm25, query, self.top_k)
+        if selection and wants_form(query):
+            selection = with_form_passages(selection, self.bm25, query, self.top_k)
+        linear_results = selection.context if selection else []
+        if use_linear and not linear_results:
+            # GraphRAG only adds to cited passages: without one, its unchecked summary would be the whole answer
+            # (a greeting or emoji matched no word and was answered from it with no citation, skills review #1).
+            use_graph = False
+            graph_context, graph_status = None, "Không gọi GraphRAG vì không có đoạn văn bản nào khớp câu hỏi."
+        else:
+            names = getattr(self.bm25, "public_names", lambda text: [])(query)  # "Trần Đại Nghĩa" is a scholarship (#7)
+            graph_context, graph_status = self.graph.query(redact_user_text(query, keep=names)) if use_graph else (None, "GraphRAG không được dùng cho câu hỏi này.")
+        if graph_context:
+            # The CLI returns free text without a verifiable source passage.
+            graph_status = "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+        def header(item):
+            # "Trang:" is the page the passage comes from, so a form is answered with the page that
+            # lists it (see skills/student_qa/scripts/links.py::page_links), not a bare file download.
+            if ARCHIVE_MARKER in item.passage.source:
+                return f"[Nguồn: {ARCHIVE_NAME} | {item.passage.section}]"
+            page = label(item.passage.source, item.passage.text).url
+            if EXTERNAL_MARKER in item.passage.source:
+                return f"[Nguồn: {EXTERNAL_NAME} | {item.passage.section}" + (f" | Trang: {page}]" if page else "]")
+            return f"[Nguồn: {item.passage.source} | {item.passage.section}" + (f" | Trang: {page}]" if page else "]")
+
+        evidence = "\n\n".join(f"{header(item)}\n{readable(item.passage.text)}" for item in linear_results)
+        if graph_context:
+            # Labelled as unchecked and without its "[Data: …]" record ids, so the answer model does not treat it
+            # as a source of the regulations or copy the ids (review F128).
+            evidence = f"{evidence}\n\n{GRAPH_HEADER}\n{_DATA_REFS.sub('', graph_context).strip()}".strip()
+        citations = []
+        for item in (selection.citations if selection else []):
+            source = label(item.passage.source, item.passage.text)
+            anchor = locate(source.source_id, source.url, item.passage.text) if source.verified else None
+            citations.append(Citation(
+                id=item.passage.id, source=item.passage.source, section=item.passage.section,
+                excerpt=item.passage.text[:280].replace("\n", " "), score=item.score,
+                retriever="hybrid" if item.score_kind == "rrf" else "linear",
+                source_id=source.source_id, title=source.title, url=source.url, verified=source.verified,
+                anchor_url=anchor.url if anchor else None, page=anchor.page if anchor else None,
+            ))
+        return RegulationSearchResult(
+            query=request.query,
+            citations=citations,
+            context=evidence,
+            retrieval=RetrievalStatus(
+                linear=bool(linear_results), graph=bool(graph_context), graph_message=graph_status,
+                selected_mode=plan.mode, selection_reason=plan.reason,
+            ),
+        )

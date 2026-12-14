@@ -1,0 +1,113 @@
+// One turn of the conversation. Assistant answers render their markdown, sources, cards and the copy / read-aloud
+// row; a failed turn stays on screen with "Thử lại" (plan items W3 and W6).
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import type { ChatAnswer, ChatBody, TurnStep } from "../api/chat";
+import { ActionCard } from "../cards/registry";
+import type { CardContext } from "../cards/types";
+import { linkPolicy, Markdown, NO_LINKS } from "./Markdown";
+import { Sources } from "./Sources";
+import { SavedSteps, StepList } from "./Steps";
+
+export type Turn =
+  | { id: string; role: "user"; text: string }
+  | { id: string; role: "assistant"; text: string; payload?: ChatAnswer; live: boolean }
+  | { id: string; role: "error"; text: string; retry?: ChatBody; stopped?: boolean }  // stopped: the student's Dừng, not a failure
+  | { id: string; role: "typing"; text: string; draft?: string; steps?: TurnStep[]; stopping?: boolean };
+
+export const STATUSES: Record<string, string> = {
+  done: "Đã hoàn tất", partial: "Đã xử lý một phần", needs_information: "Chờ bạn bổ sung", authentication_required: "Chờ xác thực",
+  setup_required: "Cần thiết lập kết nối", configuration_required: "Chưa cấu hình thao tác cổng trường",
+  unavailable: "Chưa thực hiện được", interrupted: "Cần kiểm tra lại tiến trình", waiting: "Đang chờ",
+  awaiting_confirmation: "Chờ bạn chốt bảng lịch", stopped: "Đã dừng",
+};
+
+const ICONS = {
+  copy: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" /><path d="M13.5 6.5V5A1.5 1.5 0 0 0 12 3.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5" /></svg>,
+  done: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>,
+  speak: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5Z" /><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.3 6.3 0 0 1 0 9" /></svg>,
+};
+
+function MessageTools({ text, meta }: { text: string; meta: string }) {
+  const [copied, setCopied] = useState<"" | "done" | "blocked">("");
+  const timer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied("done"); } catch { setCopied("blocked"); }
+    timer.current = window.setTimeout(() => setCopied(""), 1600);
+  };
+  const speak = () => {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    const utterance = new SpeechSynthesisUtterance(text.replace(/[*`#|]/g, ""));
+    utterance.lang = "vi-VN";
+    speechSynthesis.speak(utterance);
+  };
+  const copyLabel = copied === "done" ? "Đã sao chép" : copied === "blocked" ? "Trình duyệt chặn sao chép" : "Sao chép";
+  return (
+    <div className="message-actions">
+      <button type="button" className="message-tool" title={copyLabel} aria-label={copyLabel} onClick={copy}>
+        {copied === "done" ? ICONS.done : ICONS.copy}
+      </button>
+      {"speechSynthesis" in window && (
+        <button type="button" className="message-tool" data-tool="speak" title="Đọc to" aria-label="Đọc to" onClick={speak}>{ICONS.speak}</button>
+      )}
+      <span className="meta">{meta}</span>
+    </div>
+  );
+}
+
+function Frame({ role, className = "", children }: { role: "user" | "assistant"; className?: string; children: ReactNode }) {
+  return (
+    <article className={`message ${role} ${className}`.trim()}>
+      <div className="avatar">{role === "user" ? "Bạn" : "BK"}</div>
+      <div className="bubble">{children}</div>
+    </article>
+  );
+}
+
+// Memoised: while an answer streams in, only the turn being written renders again, not the whole history.
+export const Message = memo(function Message({ turn, ctx, onRetry }: {
+  turn: Turn; ctx: Omit<CardContext, "live">; onRetry: (body: ChatBody, turnId: string) => void;
+}) {
+  switch (turn.role) {
+    case "user":
+      return <Frame role="user"><div className="message-body"><p>{turn.text}</p></div></Frame>;
+    case "typing":
+      return (
+        <Frame role="assistant" className="typing">
+          {turn.steps?.length ? <StepList steps={turn.steps} /> : null}
+          {turn.draft
+            ? <><div className="message-body"><Markdown text={turn.draft} links={NO_LINKS} /></div><p className="meta chat-writing">Đang viết câu trả lời…</p></>
+            : !turn.steps?.length && <div className="message-body"><p className="chat-thinking">{turn.text}</p></div>}
+          {/* Dừng is the composer's send button while a turn runs (Composer onStop), and Esc. */}
+          {turn.stopping && <p className="meta chat-stopping" role="status">Đang dừng ở bước kế tiếp… Việc đang ghi ra ngoài (nếu có) sẽ làm xong rồi mới dừng.</p>}
+        </Frame>
+      );
+    case "error":
+      return (
+        <Frame role="assistant" className={turn.stopped ? "message-error message-stopped" : "message-error"}>
+          <div className="message-body" role={turn.stopped ? "status" : "alert"}><p>{turn.text}</p></div>
+          {turn.retry && (
+            <button type="button" className="chat-action" disabled={ctx.busy} onClick={() => onRetry(turn.retry!, turn.id)}>Thử lại</button>
+          )}
+        </Frame>
+      );
+    case "assistant": {
+      const payload = turn.payload;
+      const cardCtx = { ...ctx, live: turn.live };
+      // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
+      return (
+        <Frame role="assistant" className={payload?.generated_by === "model-error" ? "message-error" : ""}>
+          <div className="message-body"><Markdown text={turn.text} links={linkPolicy(payload)} /></div>
+          {payload && <>
+            {payload.steps?.length ? <SavedSteps steps={payload.steps} /> : null}
+            <Sources citations={payload.citations ?? []} />
+            {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
+            {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}
+            {/* The answering source (payload.answered_by) is not shown under the answer (owner, 2026-11-30). */}
+            <MessageTools text={turn.text} meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
+          </>}
+        </Frame>
+      );
+    }
+  }
+});

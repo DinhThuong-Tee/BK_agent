@@ -1,0 +1,1976 @@
+schema_version: 1
+requirements:
+- id: fee-table-2026
+  title: Bảng mức tiền học phí QĐ 12006 năm học 2026–2027
+  topics:
+  - 11_hoc_phi
+  priority: P0
+  status: imported
+  source_id: qd12006-2026
+  reason: Phụ lục I–II đã đối chiếu ảnh PDF trang 3–7; xem data/corpus_sources/qd12006-2026/verify.md
+- id: foreign-appendix-i-k70
+  title: Phụ lục I QĐ 10728 về ngoại ngữ K70
+  topics:
+  - 09_ngoai_ngu
+  priority: P0
+  status: imported
+  source_id: qd10728-2025
+  reason: Phụ lục I có 30 dòng, đã so 90 ô với ảnh PDF trang 5.
+- id: foreign-k71
+  title: Quy định ngoại ngữ K71 và phụ lục
+  topics:
+  - 09_ngoai_ngu
+  priority: P0
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: Đã nhập toàn văn 23 trang từ PDF ký số, gồm Quy định Điều 1–7 và Phụ lục I–VIII; đối chiếu 737 ô bảng với ảnh.
+- id: training-2023
+  title: Quy chế đào tạo 2023 cho khóa còn áp dụng
+  topics:
+  - 01_quy_che
+  priority: P0
+  status: not_applicable
+  source_id: qd4600-2023
+  reason: QĐ 5445 Điều 48 thay thế QĐ 4600 cho tất cả các khóa từ HK1 2025-2026, không còn khóa nào áp dụng. Đã đối chiếu toàn văn (data/corpus_sources/qd4600-2023/verify.md) nhưng không index vì các Điều gần trùng chữ đẩy quy chế hiện hành khỏi top-5.
+- id: student-affairs-2026
+  title: Quy chế công tác sinh viên 2026
+  topics:
+  - 14_ky_luat
+  priority: P0
+  status: imported
+  source_id: qd10370-2026
+  reason: Toàn văn 24 trang, Điều 1–52; số QĐ lấy từ căn cứ của hai văn bản ký số CTSV 2026.
+- id: discipline-frame
+  title: Khung hình thức kỷ luật sinh viên
+  topics:
+  - 14_ky_luat
+  priority: P0
+  status: imported
+  source_id: hd-khung-ky-luat-2026
+  reason: Bảng 4 nhóm, 31 hành vi, 217 ô đối chiếu ảnh PDF.
+- id: conduct-score
+  title: Quy định và khung điểm rèn luyện
+  topics:
+  - 13_ren_luyen
+  priority: P0
+  status: imported
+  source_id: hd-ren-luyen-2026
+  reason: Điều 1–15 và Phụ lục 1 khung điểm 77 dòng, 308 ô đối chiếu ảnh PDF.
+- id: scholarship-kkht
+  title: Quy định học bổng khuyến khích học tập
+  topics:
+  - 12_hoc_bong
+  priority: P0
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: Toàn văn Quy định KKHT 2023 Điều 1–7 từ OneDrive HUST do sổ tay CTSV dẫn; coi là hiện hành theo quyết định 14/11/2026 (sổ tay CTSV vẫn dẫn).
+- id: fee-relief
+  title: Miễn giảm học phí và hỗ trợ chi phí học tập
+  topics:
+  - 11_hoc_phi
+  priority: P0
+  status: imported
+  source_id: hd-mien-giam-hoc-phi-2025
+  reason: Toàn văn 19 trang (Quyết định, Điều 1–13, Phụ lục I–IV mẫu đơn), Phụ lục V 152 dòng số tín chỉ học phí đối chiếu ảnh.
+- id: credit-recognition
+  title: Quy định công nhận tín chỉ và chuyển đổi học phần
+  topics:
+  - 01_quy_che
+  - 07_chuong_trinh
+  priority: P0
+  status: imported
+  source_id: qd1933-2021
+  reason: OCR bản scan 7 trang đã soát tay theo ảnh (Điều 1–5, Phụ lục I chép tay từ ảnh); coi là hiện hành theo quyết định 14/11/2026 (sổ tay CTSV vẫn dẫn).
+- id: foreign-k68-k65
+  title: Quy định ngoại ngữ K68 và K65
+  topics:
+  - 09_ngoai_ngu
+  priority: P1
+  status: imported
+  source_id: hd-ngoaingu-k68-2024
+  reason: K68 nhập đủ Điều 1–7 và Phụ lục 1–9 (hd-ngoaingu-k68-2024). K65 (qd119-2021) nhập Quyết định và Điều 1–7; Phụ lục 1–9 đã chép tay từ ảnh (25 bảng) nhưng để ở data/corpus_review, không index (notes/can-quyet-dinh.md mục 13).
+- id: scholarship-tdn
+  title: Học bổng Trần Đại Nghĩa
+  topics:
+  - 12_hoc_bong
+  priority: P1
+  status: imported
+  source_id: hd-hoc-bong-tdn-2026
+  reason: Toàn văn Quy định 2026 (Điều 1–15) gồm học bổng Trần Đại Nghĩa, hỗ trợ rủi ro đột xuất và hỗ trợ lãi suất vay vốn; áp dụng từ HK1 2026-2027.
+- id: online-exam
+  title: Quy định tổ chức thi trực tuyến
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P1
+  status: imported
+  source_id: qd1791-2021
+  reason: OCR bản scan 8 trang, đã so ảnh cả 8 trang (Điều 1–9, Phụ lục quy trình A–D); coi là hiện hành theo quyết định 14/11/2026 (sổ tay CTSV vẫn dẫn).
+- id: online-teaching
+  title: Quy định dạy học trực tuyến
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P1
+  status: imported
+  source_id: qd1515-2021
+  reason: OCR bản scan 7 trang, so ảnh trang 2, 3, 6, 7 (Điều 1–9, Phụ lục 1–3); coi là hiện hành theo quyết định 14/11/2026 (sổ tay CTSV vẫn dẫn).
+- id: external-internship
+  title: Hướng dẫn thực tập ngoài Đại học
+  topics:
+  - 24_thuc_tap
+  priority: P1
+  status: imported
+  source_id: qd5980-2023
+  reason: OCR bản scan 4 trang đã soát theo ảnh (5980/QĐ-ĐHBK ngày 24/7/2023); hiệu lực 2026 chưa xác nhận.
+- id: credential-confirmation
+  title: Xác nhận văn bằng, chứng chỉ và kết quả học tập
+  topics:
+  - 16_ho_so_giay_to
+  priority: P1
+  status: imported
+  source_id: qd6100-2023
+  reason: OCR bản scan 4 trang đã soát theo ảnh (6100/QĐ-ĐHBK ngày 27/7/2023); hiệu lực 2026 chưa xác nhận.
+- id: ects
+  title: Hướng dẫn quy đổi tín chỉ ECTS
+  topics:
+  - 07_chuong_trinh
+  priority: P1
+  status: imported
+  source_id: qd7323-2023
+  reason: OCR bản scan 4 trang đã soát theo ảnh (7323/QĐ-ĐHBK ngày 21/8/2023); hiệu lực 2026 chưa xác nhận.
+- id: kscs-credit
+  title: Công nhận học phần chương trình KSCS
+  topics:
+  - 07_chuong_trinh
+  priority: P1
+  status: imported
+  source_id: hd-cong-nhan-hp-kscs-2025
+  reason: Trang 1 text và phần hướng dẫn trong ảnh chụp màn hình trang 2–4 (chép tay, không chép dữ liệu SV mẫu).
+- id: thesis-registration
+  title: Đăng ký đồ án tốt nghiệp
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P1
+  status: imported
+  source_id: hd-luu-y-dang-ky-datn-bv38038-2026
+  reason: "Trang CTT bài viết 38038 (không ghi ngày; một ảnh infographic chép tay: 3 phương án ở năm thứ 4 và 42 mã học phần Đồ án nghiên cứu Cử nhân, dùng tên đơn vị \"Viện\", học phí thạc sĩ năm học 2020-2021), validity chua_xac_nhan_hieu_luc (notes/can-quyet-dinh.md mục 14). Điều kiện ĐATN hiện hành: QĐ 5445/2025 và hd-datn-soict-2025."
+- id: graduation-check
+  title: Kiểm tra điều kiện tốt nghiệp
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P1
+  status: imported
+  source_id: hd-kiem-tra-dieu-kien-tn-bv3179-2026
+  reason: "Trang CTT bài viết 3179 (không ghi ngày; hướng dẫn trên cổng ctt-daotao.hust.edu.vn), nhập với validity chua_xac_nhan_hieu_luc theo quyết định 14/11/2026 (notes/can-quyet-dinh.md mục 14)."
+- id: grade-correction
+  title: Đính chính và sửa sai điểm thi
+  topics:
+  - 04_phuc_khao
+  priority: P1
+  status: imported
+  source_id: hd-dinh-chinh-diem-thi-bv44-2026
+  reason: "Trang CTT bài viết 44 (không ghi ngày; quy trình cho giáo viên/đơn vị, kèm link 2 mẫu .docx), nhập với validity chua_xac_nhan_hieu_luc (mục 14)."
+- id: degree-copy
+  title: Cấp bản sao văn bằng
+  topics:
+  - 16_ho_so_giay_to
+  priority: P1
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Bảng thủ tục Ban Đào tạo (sổ tay CTSV, 17/10/2026) dòng 38 \"Cấp bản sao văn bằng\" (nơi nộp, email) và mẫu đơn dòng này dẫn tới (hd-mau-don-ban-sao-van-bang-2026: giấy tờ nộp kèm, người được yêu cầu/nhận thay; không nêu thời gian xử lý). Trang CTT cũ bài viết 43 chuyển sang corpus_review (notes/can-quyet-dinh.md mục 20)."
+- id: degree-collection
+  title: Nhận bằng tốt nghiệp
+  topics:
+  - 16_ho_so_giay_to
+  priority: P1
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Bảng thủ tục Ban Đào tạo dòng 35 \"Nhận bằng tốt nghiệp\" (người khác nhận thay cần giấy ủy quyền có xác nhận phường/xã) và hd-tra-ho-so-ra-truong-2026. Trang CTT cũ bài viết 42, 35517, 35518 chuyển sang corpus_review (mục 20)."
+- id: gdqp
+  title: Miễn, hoãn và học bù GDQP-AN
+  topics:
+  - 32_gdqp_gdtc
+  priority: P1
+  status: imported
+  source_id: hd-ttlt18-gdqp-an-2015
+  reason: "Thông tư liên tịch 18/2015/TTLT-BGDĐT-BLĐTBXH (Điều 4: miễn học, miễn thi, tạm hoãn; khoản 5: học lại sau tạm hoãn), sổ tay CTSV dẫn tới; kèm tb-danh-gia-gdqp-2023 (đánh giá ĐẠT từ D+). Chưa thấy hướng dẫn thủ tục riêng của HUST (hồ sơ, nơi nộp); hiệu lực 2026 chưa xác nhận."
+- id: gdtc-fee
+  title: Mức học phí GDTC
+  topics:
+  - 32_gdqp_gdtc
+  - 11_hoc_phi
+  priority: P1
+  status: imported
+  source_id: qd5902-2023
+  reason: OCR bản scan 1 trang đã soát theo ảnh (5902/QĐ-ĐHBK ngày 21/7/2023); hiệu lực 2026 chưa xác nhận.
+- id: foreign-student
+  title: Quản lý, hỗ trợ sinh viên nước ngoài
+  topics:
+  - 26_trao_doi_quoc_te
+  priority: P1
+  status: imported
+  source_id: hd-luu-hoc-sinh-2025
+  reason: Toàn văn Quy định quản lý và hỗ trợ lưu học sinh 2025 (Điều 1–15), thay QĐ 5777/2023.
+- id: forms
+  title: Danh mục biểu mẫu sinh viên
+  topics:
+  - 16_ho_so_giay_to
+  priority: P1
+  status: imported
+  source_id: hd-bieu-mau-hoc-tap-bv77-2026
+  reason: "Danh sách tên biểu mẫu và link trên các trang CTT bài viết 77 (học tập), 96 (nghỉ học, thôi học, chuyển trường), 95 (ĐATN, tốt nghiệp); không ghi ngày, validity chua_xac_nhan_hieu_luc; không nhập nội dung file biểu mẫu."
+- id: inventory-001
+  title: '[ĐTĐH] Quyết định mức học phí các chương trình đào tạo đại học chính quy,
+    KSCS, ĐT thường xuyên và Sau đại học năm học 2026-2027'
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: null
+  url: https://e.hust.edu.vn/students/news/quyet-dinh-muc-hoc-phi-cac-chuong-trinh-dao-tao-dai-hoc-chinh-quy-kscs-dt-thuong-xuyen-va-sau-dai-hoc-nam-hoc-2026-2027-51639-post-6qGz3Bk4bbtMxOr68ExR
+  decision_number: 12006/QĐ-ĐHBK (tên PDF)
+  year: 2026, 2027
+- id: inventory-002
+  title: '[ĐTĐH] Quy định về ngoại ngữ đối với sinh viên đại học hình thức chính quy
+    năm 2026 (K71)'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Cùng văn bản với nguồn đã nhập (quy định ngoại ngữ K71)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-ngoai-ngu-doi-voi-sinh-vien-dai-hoc-hinh-thuc-chinh-quy-nam-2026-(k71)-51634-post-eGVW1ap8AZT3BNl1VzBw
+  decision_number: chưa nêu
+  year: '2026'
+- id: inventory-003
+  title: '[ĐTĐH] Quy định về ngoại ngữ từ khóa K70'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: qd10728-2025
+  reason: null
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-ngoai-ngu-tu-khoa-k70-44574-post-mk1vMY9LjYTjzoelZ74B
+  decision_number: 10728/QĐ-ĐHBK
+  year: '2025'
+- id: inventory-004
+  title: '[ĐTĐH] Quy định mức học phí các chương trình đào tạo đại học CQ, KSCS, VLVH,
+    SĐH năm học 2025-2026'
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-muc-hoc-phi-cac-chuong-trinh-dao-tao-dai-hoc-cq-kscs-vlvh-sdh-nam-hoc-2025-2026-44562-post-VGEnxJaEGatjzE7yZRG1
+  decision_number: chưa nêu
+  year: 2025, 2026
+- id: inventory-005
+  title: '[ĐTĐH] ACADEMIC REGULATIONS 2025'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Bản tiếng Anh của Quy chế đào tạo 2025; bản tiếng Việt QĐ 5445 đã nhập."
+  url: https://e.hust.edu.vn/students/news/academic-regulations-2025-44547-post-zLGj3kZGLZs7qZjpKMAj
+  decision_number: chưa nêu
+  year: '2025'
+- id: inventory-006
+  title: '[ĐTĐH] Quy chế đào tạo năm 2025 (Academic Regulations)'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: null
+  url: https://e.hust.edu.vn/students/news/quy-che-dao-tao-nam-2025-(academic-regulations)-44533-post-1KXLnYOKqqIE82YNO5lZ
+  decision_number: 5445/QĐ-ĐHBK
+  year: '2025'
+- id: inventory-007
+  title: '[ĐTĐH] Hướng dẫn công nhận học phần vào Chương trình đào tạo KSCS'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-cong-nhan-hp-kscs-2025
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/huong-dan-cong-nhan-hoc-phan-vao-chuong-trinh-dao-tao-kscs-44490-post-KZRXoJ7XBVi9ln0wbX8V
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-008
+  title: '[ĐTĐH] QĐ công nhận trúng tuyển vào học CTĐT KSCS đợt học kỳ 1 năm học 2024-2025
+    (20241)'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định công nhận trúng tuyển KSCS đợt 20241: danh sách cá nhân theo đợt, không phải quy định."
+  url: https://e.hust.edu.vn/students/news/qd-cong-nhan-trung-tuyen-vao-hoc-ctdt-kscs-dot-hoc-ky-1-nam-hoc-2024-2025-(20241)-43474-post-RGEKvXNKDJF96wxMaoj7
+  decision_number: chưa nêu
+  year: 2024, 2025
+- id: inventory-009
+  title: '[ĐTĐH] Thông báo về mức học phí đối với các chương trình đào tạo năm học
+    2024-2025'
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/thong-bao-ve-muc-hoc-phi-doi-voi-cac-chuong-trinh-dao-tao-nam-hoc-2024-2025-43466-post-XwE3KJ63Y8CRwvWo6EJ1
+  decision_number: chưa nêu
+  year: 2024, 2025
+- id: inventory-010
+  title: '[ĐTĐH] Quy định về đào tạo Kỹ sư chuyên sâu 180 TC'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd7737-2024
+  reason: null
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-dao-tao-ky-su-chuyen-sau-180-tc-43448-post-6qGz3BwWmGuMxOr68EvJ
+  decision_number: 7737/QĐ-ĐHBK
+  year: '2024'
+- id: inventory-011
+  title: '[ĐTĐH] Quy định về ngoại ngữ từ K68 trở đi'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k68-2024
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-ngoai-ngu-tu-k68-tro-di-43411-post-E4DGZJZ8K9H82b6woARq
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-012
+  title: '[ĐTĐH] Quy định mức học phí các chương trình đào tạo đại học, sau đại học
+    đối với học kỳ 2 năm học 2023-2024 (20232)'
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-muc-hoc-phi-cac-chuong-trinh-dao-tao-dai-hoc-sau-dai-hoc-doi-voi-hoc-ky-2-nam-hoc-2023-2024-(20232)-43405-post-RGEKvXv8zwc96wxMaoAD
+  decision_number: chưa nêu
+  year: 2023, 2024
+- id: inventory-013
+  title: '[ĐTĐH] Hướng dẫn quy đổi tương đương tín chỉ học tập Đại học Bách Khoa Hà
+    Nội sang hệ thống chuyển đổi và tích lũy tín chỉ Châu Âu (ECTS)'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd7323-2023
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/huong-dan-quy-doi-tuong-duong-tin-chi-hoc-tap-dai-hoc-bach-khoa-ha-noi-sang-he-thong-chuyen-doi-va-tich-luy-tin-chi-chau-au-(ects)-43401-post-Dn2EaJEoOyuBkD06w4N3
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-014
+  title: '[ĐTĐH] Hướng dẫn triển khai thủ tục hành chính về xác nhận Văn bằng, chứng
+    chỉ, kết quả học tập.'
+  topics:
+  - 09_ngoai_ngu
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: qd6100-2023
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/huong-dan-trien-khai-thu-tuc-hanh-chinh-ve-xac-nhan-van-bang-chung-chi-ket-qua-hoc-tap-43400-post-ARjnaJnBONsYbM7zW3pO
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-015
+  title: '[ĐTĐH] Hướng dẫn triển khai công tác thực tập tại các cơ sở ngoài Đại học'
+  topics:
+  - 24_thuc_tap
+  priority: P2
+  status: imported
+  source_id: qd5980-2023
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/huong-dan-trien-khai-cong-tac-thuc-tap-tai-cac-co-so-ngoai-dai-hoc-43399-post-kGVv5nvzMAfWpKqGRx6D
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-016
+  title: '[ĐTĐH] Quy định mức học phí học kỳ 1 năm học 2023-2024'
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-muc-hoc-phi-hoc-ky-1-nam-hoc-2023-2024-41378-post-8AGn3Vn4VmsA5Nvb0E6x
+  decision_number: chưa nêu
+  year: 2023, 2024
+- id: inventory-017
+  title: '[ĐTĐH] Quy định mức học phí các học phần GDTC áp dụng từ kỳ hè 20223'
+  topics:
+  - 11_hoc_phi
+  - 32_gdqp_gdtc
+  priority: P2
+  status: imported
+  source_id: qd5902-2023
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-muc-hoc-phi-cac-hoc-phan-gdtc-ap-dung-tu-ky-he-20223-41375-post-9oG4bN4KNpFyJYA6xlnk
+  decision_number: chưa nêu
+  year: '2022'
+- id: inventory-018
+  title: '[ĐTĐH] Thông báo điều chỉnh cách đánh giá kết quả học tập các học phần thuộc
+    khối kiến thức Giáo dục quốc phòng và an ninh'
+  topics:
+  - 32_gdqp_gdtc
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: tb-danh-gia-gdqp-2023
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 41370)."
+  url: https://e.hust.edu.vn/students/news/thong-bao-dieu-chinh-cach-danh-gia-ket-qua-hoc-tap-cac-hoc-phan-thuoc-khoi-kien-thuc-giao-duc-quoc-phong-va-an-ninh-41370-post-RGEKvXK9XpS96wxMao5a
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-019
+  title: '[CTSV] KẾ HOẠCH TỔ CHỨC LỄ TỐT NGHIỆP ĐỢT THÁNG 5/2023'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/ke-hoach-to-chuc-le-tot-nghiep-dot-thang-52023-40330-post-1KXLnYk1oZSE82YNOxnp
+  decision_number: chưa nêu
+  year: '2023'
+- id: inventory-020
+  title: '[CTSV] Thông báo về việc thực hiện đeo thẻ sinh viên'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: tb-deo-the-sv-bv40325-2026
+  reason: "Trang CTT bài viết 40325 (không ghi ngày; mốc 01/05/2023), validity chua_xac_nhan_hieu_luc."
+  url: https://e.hust.edu.vn/students/news/thong-bao-ve-viec-thuc-hien-deo-the-sinh-vien-40325-post-LBLw2GmEJMH9GxRZey7w
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-021
+  title: '[CTSV] Thông báo về việc tổ chức khám sức khoẻ cho Sinh viên K66'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-ve-viec-to-chuc-kham-suc-khoe-cho-sinh-vien-k66-40296-post-O94Bxyz51xuYWlpKrR0V
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-022
+  title: '[ĐTĐH] Quy định bổ sung danh mục quy đổi tương đương các chứng chỉ tiếng
+    Anh'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: qd5743-2022
+  reason: "QĐ 5743/QĐ-ĐHBK 21/12/2022 (bổ sung VSTEP, K65–K67) và câu APTIS trên trang dẫn; bảng phụ lục để ở corpus_review."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-bo-sung-danh-muc-quy-doi-tuong-duong-cac-chung-chi-tieng-anh-40291-post-nqVaW7OA2WfbD5LVzMx5
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-023
+  title: '[CTSV] Quy định về việc xét cấp học bổng khuyến khích học tập tại Trường
+    Đại học Bách khoa Hà Nội áp dụng từ Học kỳ 1 năm học 2022-2023'
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy định KKHT 2022 (qd3258-2022) đã bị Quy định KKHT 2023 (hd-hoc-bong-kkht-2023) thay thế."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-xet-cap-hoc-bong-khuyen-khich-hoc-tap-tai-truong-dai-hoc-bach-khoa-ha-noi-ap-dung-tu-hoc-ky-1-nam-hoc-2022-2023-39240-post-xvGkelX0Z7HWbRL0nDKl
+  decision_number: chưa nêu
+  year: 2022, 2023
+- id: inventory-024
+  title: '[ĐTĐH] QUY CHẾ ĐÀO TẠO NĂM 2021'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy chế đào tạo 2021 đã được thay bằng Quy chế đào tạo 2025 (QĐ 5445, nguồn qd5445-2025)."
+  url: https://e.hust.edu.vn/students/news/quy-che-dao-tao-nam-2021-39145-post-nqVaW7RVknhbD5LVzMrx
+  decision_number: chưa nêu
+  year: '2021'
+- id: inventory-025
+  title: '[ĐTĐH] Quy định tổ chức dạy - học trên nền tảng công nghệ kết nối và trực
+    tuyến'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd1515-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-to-chuc-day---hoc-tren-nen-tang-cong-nghe-ket-noi-va-truc-tuyen-38103-post-6qGz36ZqpAUMxOr68qr4
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-026
+  title: '[ĐTĐH] Quy định tổ chức thi theo phương thức trực tuyến'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd1791-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-to-chuc-thi-theo-phuong-thuc-truc-tuyen-38102-post-8AGn3q9AN2HA5Nvb0VvV
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-027
+  title: '[ĐTĐH] Quy định công nhận tín chỉ và chuyển đổi kết quả học phần tương đương'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd1933-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-cong-nhan-tin-chi-va-chuyen-doi-ket-qua-hoc-phan-tuong-duong-38101-post-MVWXbZNVn9ipb6RjA7RX
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-028
+  title: '[CTSV] Quy định về việc quản lý, hỗ trợ sinh viên nước ngoài học tập tại
+    Trường ĐHBKHN'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-luu-hoc-sinh-2025
+  reason: "Quy định quản lý, hỗ trợ sinh viên nước ngoài: bản 2025 đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-quan-ly-ho-tro-sinh-vien-nuoc-ngoai-hoc-tap-tai-truong-dhbkhn-38081-post-Dn2EaLNYY2tBkD06wbkv
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-029
+  title: '[ĐTĐH] Hướng dẫn gửi câu hỏi tới Phòng Đào tạo (các vấn đề về học tập, học
+    phí)'
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Trang CTT bài viết 10149 chỉ dẫn tới sổ tay sinh viên mục 69 (Hướng dẫn gửi câu hỏi tới Phòng Đào tạo), đã nhập qua API sổ tay CTSV thành hd-thu-tuc-ban-dao-tao-2026."
+  url: https://e.hust.edu.vn/students/news/huong-dan-gui-cau-hoi-toi-phong-dao-tao-(cac-van-de-ve-hoc-tap-hoc-phi)-10149-post-XwE3Kwxo8DTRlBa2AlVZ
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-030
+  title: '[CTSV] Quy định về việc quản lý và xét, cấp học bổng Trần Đại Nghĩa cho
+    sinh viên Trường ĐHBKHN'
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-tdn-2026
+  reason: "Quy định học bổng Trần Đại Nghĩa: bản 2026 đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-quan-ly-va-xet-cap-hoc-bong-tran-dai-nghia-cho-sinh-vien-truong-dhbkhn-38078-post-kGVv5pZ77VhWpKqGR1pk
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-031
+  title: '[ĐTĐH] Hướng dẫn cài đặt phần mềm SEB (Safe Exam Browser) để kiểm tra và
+    thi online'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 21a (14/11/2026): hướng dẫn cài SEB thi trắc nghiệm online năm 2021 (Yammer hustexam2021, file cấu hình SharePoint cá nhân) — văn bản cũ, không nhập."
+  url: https://e.hust.edu.vn/students/news/huong-dan-cai-dat-phan-mem-seb-(safe-exam-browser)-de-kiem-tra-va-thi-online-38055-post-E4DGZW977Ds82b6woqo8
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-032
+  title: '[ĐTĐH] Một số lưu ý khi sinh viên đăng ký ĐATN'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-luu-y-dang-ky-datn-bv38038-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 38038)."
+  url: https://e.hust.edu.vn/students/news/mot-so-luu-y-khi-sinh-vien-dang-ky-datn-38038-post-O94BxVGBAGsYWlpKrRar
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-033
+  title: '[ĐTĐH] Quy định về mức học phí đào tạo năm học 2020-2021'
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-muc-hoc-phi-dao-tao-nam-hoc-2020-2021-36860-post-nqVaW9LAoXFbD5LVzMRY
+  decision_number: chưa nêu
+  year: 2020, 2021
+- id: inventory-034
+  title: '[CTSV] Giấy thanh toán ra trường'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-thanh-toan-ra-truong-2026
+  reason: "Quy trình thanh toán ra trường có trong bài sổ tay CTSV (2026); biểu mẫu .doc trên CTT bài viết 38009 không nhập nội dung."
+  url: https://e.hust.edu.vn/students/news/giay-thanh-toan-ra-truong-38009-post-qoXbMkjEpaID5EGJYp20
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-035
+  title: '[ĐTĐH] Quy định về phân loại trình độ đầu vào và chương trình học, chuẩn
+    ngoại ngữ đối với sinh viên hệ đại học chính quy từ năm 2020'
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd119-2021
+  reason: "Cùng văn bản với nguồn đã nhập (QĐ 119/2021; phụ lục để ở corpus_review)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-phan-loai-trinh-do-dau-vao-va-chuong-trinh-hoc-chuan-ngoai-ngu-doi-voi-sinh-vien-he-dai-hoc-chinh-quy-tu-nam-2020-38018-post-1KXLn63aJvsE82YNOxRb
+  decision_number: chưa nêu
+  year: '2020'
+- id: inventory-036
+  title: '[ĐTĐH] Biểu mẫu xin nghỉ, xin thôi học, xin tiếp nhận trở lại, chuyển trường'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: hd-bieu-mau-nghi-hoc-bv96-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 96)."
+  url: https://e.hust.edu.vn/students/news/bieu-mau-xin-nghi-xin-thoi-hoc-xin-tiep-nhan-tro-lai-chuyen-truong-96-post-9oG4b0V74rcyevaKBzB3
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-037
+  title: '[ĐTSĐH] Quy định xét duyệt và cấp kinh phí hỗ trợ nghiên cứu cho học viên
+    cao học và nghiên cứu sinh'
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: Tên văn bản chỉ nêu đối tượng sau đại học; Quy chế đào tạo QĐ 5445 Điều
+    1 tách bậc đào tạo, Điều 47–48 không mở rộng đối tượng sang sinh viên đại học.
+    Vẫn giữ trong danh mục nguồn.
+  url: https://e.hust.edu.vn/students/news/quy-dinh-xet-duyet-va-cap-kinh-phi-ho-tro-nghien-cuu-cho-hoc-vien-cao-hoc-va-nghien-cuu-sinh-36944-post-ZGEZeDX9Yvt0VOKE3nlO
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-038
+  title: '[CTSV] Quy định về việc xét cấp học bổng khuyến khích học tập tại Trường
+    Đại học Bách khoa Hà Nội'
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Quy định KKHT: bản 2023 đã nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-xet-cap-hoc-bong-khuyen-khich-hoc-tap-tai-truong-dai-hoc-bach-khoa-ha-noi-36935-post-zLGj3aJxo3H7qZjpKOyk
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-039
+  title: '[CTSV] Công văn, tài liệu, biểu mẫu SHCD giữa khóa năm học 2020-2021'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/cong-van-tai-lieu-bieu-mau-shcd-giua-khoa-nam-hoc-2020-2021-36895-post-1KXLn6w1VYhE82YNOxG8
+  decision_number: chưa nêu
+  year: 2020, 2021
+- id: inventory-040
+  title: '[CTSV] Công văn sinh hoạt công dân cho sinh viên cuối khóa năm học 2020-2021'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/cong-van-sinh-hoat-cong-dan-cho-sinh-vien-cuoi-khoa-nam-hoc-2020-2021-36887-post-ARjnaxWomJHYbM7zWLBE
+  decision_number: chưa nêu
+  year: 2020, 2021
+- id: inventory-041
+  title: '[ĐTĐH] Biểu mẫu về học tập'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: hd-bieu-mau-hoc-tap-bv77-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 77)."
+  url: https://e.hust.edu.vn/students/news/bieu-mau-ve-hoc-tap-77-post-MVWXblnE79fpWL2lGZkL
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-042
+  title: '[ĐTĐH] Hướng dẫn thủ tục xin nhận bằng hoặc xin giấy chứng nhận tốt nghiệp
+    thay bằng bị mất'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Nội dung nhận bằng nay theo bảng thủ tục Ban Đào tạo 2026; trang CTT bài viết 35518 ở corpus_review (mục 20)."
+  url: https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-xin-nhan-bang-hoac-xin-giay-chung-nhan-tot-nghiep-thay-bang-bi-mat-35518-post-eGVW1YYjXaI3BNl1V5Ej
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-043
+  title: '[ĐTĐH] Thông báo về việc tiếp nhận du học sinh và sinh viên quốc tế không
+    tiếp tục học tập ở nước ngoài do dịch COVID-19'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-ve-viec-tiep-nhan-du-hoc-sinh-va-sinh-vien-quoc-te-khong-tiep-tuc-hoc-tap-o-nuoc-ngoai-do-dich-covid-19-35799-post-9oG4bjeWqrtyJYA6x9EB
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-044
+  title: '[ĐTĐH] Hướng dẫn thủ tục chuyển trường dành cho du học sinh và sinh viên
+    quốc tế'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-chuyen-truong-du-hoc-sinh-bv35798-2026
+  reason: "Trang CTT bài viết 35798 (không ghi ngày, chưa xác nhận hiệu lực); PDF liên kết trùng nội dung."
+  url: https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-chuyen-truong-danh-cho-du-hoc-sinh-va-sinh-vien-quoc-te-35798-post-G7znk4mlrYhWqv6Z5ny3
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-045
+  title: '[ĐTĐH] Biểu mẫu về xét nhận Đồ án (Khóa luận) tốt nghiệp, xét tốt nghiệp
+    ra trường'
+  topics:
+  - 06_datn_tot_nghiep
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: hd-bieu-mau-datn-tn-bv95-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 95)."
+  url: https://e.hust.edu.vn/students/news/bieu-mau-ve-xet-nhan-do-an-(khoa-luan)-tot-nghiep-xet-tot-nghiep-ra-truong-95-post-pAVBWm8oB5iYynq8ArAj
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-046
+  title: '[ĐTĐH] Hướng dẫn đăng ký lớp cho sinh viên hệ đào tạo quốc tế SIE'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Trang CTT bài viết 35630 chỉ có tiêu đề, không có nội dung hay liên kết (kiểm tra 14/11/2026)."
+  url: https://e.hust.edu.vn/students/news/huong-dan-dang-ky-lop-cho-sinh-vien-he-dao-tao-quoc-te-sie-35630-post-vaGe3281EWiqWV42Rkqz
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-047
+  title: '[CTSV] Công văn, tài liệu, biểu mẫu SHCD giữa khóa năm học 2019-2020'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/cong-van-tai-lieu-bieu-mau-shcd-giua-khoa-nam-hoc-2019-2020-35501-post-6qGz366eOBIMxOr68b8r
+  decision_number: chưa nêu
+  year: 2019, 2020
+- id: inventory-048
+  title: '[ĐTĐH] Quy định về học phí của các khóa năm học 2019-2020'
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Học phí năm học cũ, đã được thay bằng QĐ 12006/QĐ-ĐHBK (học phí năm học 2026–2027, nguồn qd12006-2026)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-hoc-phi-cua-cac-khoa-nam-hoc-2019-2020-35427-post-ojVMxbjyE1fyX23AGJak
+  decision_number: chưa nêu
+  year: 2019, 2020
+- id: inventory-049
+  title: '[ĐTĐH] Quy định về phương thức kiểm tra phân loại trình độ và nguyên tắc
+    phân lớp TA cho SV K64 và Chương trình tiên tiến, quốc tế'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-phuong-thuc-kiem-tra-phan-loai-trinh-do-va-nguyen-tac-phan-lop-ta-cho-sv-k64-va-chuong-trinh-tien-tien-quoc-te-35494-post-YGe3Y22NXKIawVR6717v
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-050
+  title: '[ĐTĐH] Quy định về chuẩn tiếng anh theo trình độ và chuẩn tiếng anh đầu
+    ra đối với sinh viên đại học hệ chính quy chuẩn khóa K63, K64'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-chuan-tieng-anh-theo-trinh-do-va-chuan-tieng-anh-dau-ra-doi-voi-sinh-vien-dai-hoc-he-chinh-quy-chuan-khoa-k63-k64-35493-post-WXEeVAApnJuEGRW2JpJ8
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-051
+  title: '[ĐTĐH] Quy định chuẩn ngoại ngữ đầu ra đối với các chương trình đặc biệt
+    và chất lượng cao'
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 21a (14/11/2026): chuẩn ngoại ngữ đầu ra chương trình đặc biệt/CLC theo QĐ 38/QĐ-ĐHBK-ĐTĐH ngày 06/3/2017 — văn bản cũ; kho có chuẩn ngoại ngữ K65, K68, K71."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-chuan-ngoai-ngu-dau-ra-doi-voi-cac-chuong-trinh-dac-biet-va-chat-luong-cao-35495-post-3KGOp66e0EUeoR2W3k3E
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-052
+  title: '[ĐTĐH] Triển khai chức năng "Tra cứ điểm kỳ mới nhất" để phục vụ công tác
+    phúc tra'
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: tb-tra-cuu-diem-ky-moi-nhat-bv34476-2026
+  reason: "Trang CTT bài viết 34476 (không ghi ngày, chưa xác nhận hiệu lực); cổng ctt-daotao.hust.edu.vn vẫn hoạt động ngày 14/11/2026. Phúc khảo hiện hành theo QĐ 5445."
+  url: https://e.hust.edu.vn/students/news/trien-khai-chuc-nang-%22tra-cu-diem-ky-moi-nhat%22-de-phuc-vu-cong-tac-phuc-tra-34476-post-lG15xVKBv3CY4N39v6ee
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-053
+  title: '[CTSV] Quy định về mức học bổng tài năng và hỗ trợ học tập năm học 2018-2019'
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Mức học bổng năm học 2018-2019; đã có quy định học bổng KKHT 2023 và TDN 2026."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-muc-hoc-bong-tai-nang-va-ho-tro-hoc-tap-nam-hoc-2018-2019-34424-post-E4DGZW89ZDt82b6wo1GX
+  decision_number: chưa nêu
+  year: 2018, 2019
+- id: inventory-054
+  title: '[ĐTSĐH] Hướng dẫn thực hiện quy định về tổ chức và quản lý đào tạo quy chế
+    đào tạo chính quy'
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: Tên văn bản chỉ nêu đối tượng sau đại học; Quy chế đào tạo QĐ 5445 Điều
+    1 tách bậc đào tạo, Điều 47–48 không mở rộng đối tượng sang sinh viên đại học.
+    Vẫn giữ trong danh mục nguồn.
+  url: https://e.hust.edu.vn/students/news/huong-dan-thuc-hien-quy-dinh-ve-to-chuc-va-quan-ly-dao-tao-quy-che-dao-tao-chinh-quy-33406-post-E4DGZW8Re9i82b6wo1Ov
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-055
+  title: '[CTSV] Quy định về việc xét cấp học bổng cho học viên cao học khóa tuyển
+    sinh năm 2019'
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: Tên văn bản chỉ nêu đối tượng sau đại học; Quy chế đào tạo QĐ 5445 Điều
+    1 tách bậc đào tạo, Điều 47–48 không mở rộng đối tượng sang sinh viên đại học.
+    Vẫn giữ trong danh mục nguồn.
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-xet-cap-hoc-bong-cho-hoc-vien-cao-hoc-khoa-tuyen-sinh-nam-2019-33398-post-XwE3KBy6xACRwvWo6m73
+  decision_number: chưa nêu
+  year: '2019'
+- id: inventory-056
+  title: '[CTSV] Quy định về mức học bổng cao học cho khóa tuyển sinh năm 2019'
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: Tên văn bản chỉ nêu đối tượng sau đại học; Quy chế đào tạo QĐ 5445 Điều
+    1 tách bậc đào tạo, Điều 47–48 không mở rộng đối tượng sang sinh viên đại học.
+    Vẫn giữ trong danh mục nguồn.
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-muc-hoc-bong-cao-hoc-cho-khoa-tuyen-sinh-nam-2019-33397-post-0KG8b6LRO2fRx3bYJen5
+  decision_number: chưa nêu
+  year: '2019'
+- id: inventory-057
+  title: '[ĐTĐH] THÔNG BÁO VỀ VIỆC ĐIỀU CHỈNH KHUNG GIỜ LÊN LỚP'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: tb-khung-gio-len-lop-bv33321-2026
+  reason: "Trang CTT bài viết 33321: khung giờ 14 tiết theo QĐ 80/QĐ-ĐHBK-ĐT, từ kỳ 2 năm học 2018-2019; validity chua_xac_nhan_hieu_luc."
+  url: https://e.hust.edu.vn/students/news/thong-bao-ve-viec-dieu-chinh-khung-gio-len-lop-33321-post-xvGkemRvn3iWbRL0nmAx
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-058
+  title: '[ĐTĐH] Quy chế đào tạo chính quy của trường ĐHBKHN năm 2018'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy chế đào tạo 2018 đã được thay bằng Quy chế đào tạo 2025 (QĐ 5445, nguồn qd5445-2025)."
+  url: https://e.hust.edu.vn/students/news/quy-che-dao-tao-chinh-quy-cua-truong-dhbkhn-nam-2018-33265-post-mk1vMN238osjzoelZw7n
+  decision_number: chưa nêu
+  year: '2018'
+- id: inventory-059
+  title: '[ĐTĐH] Lịch phát bằng tốt nghiệp kỳ hè 20173 (đợt chính thức)'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/lich-phat-bang-tot-nghiep-ky-he-20173-(dot-chinh-thuc)-33237-post-KZRXo3Nmpou9ln0wbNG8
+  decision_number: chưa nêu
+  year: '2017'
+- id: inventory-060
+  title: '[ĐTĐH] Tính năng thông báo của cổng thông tin đào tạo'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-thu-bao-ctt-dao-tao-bv16149-2026
+  reason: "Trang CTT bài viết 16149 (không ghi ngày, chưa xác nhận hiệu lực): mục Thư báo trên ctt-daotao.hust.edu.vn."
+  url: https://e.hust.edu.vn/students/news/tinh-nang-thong-bao-cua-cong-thong-tin-dao-tao-16149-post-jeMv7ZEr1jF41DBWxva2
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-061
+  title: '[ĐTĐH] Thông báo lịch tiếp nhận trở lại học từ kỳ 2 năm 2017-2018 (20172)'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-lich-tiep-nhan-tro-lai-hoc-tu-ky-2-nam-2017-2018-(20172)-15138-post-7jGnNjLJKluM8YbmB80b
+  decision_number: chưa nêu
+  year: 2017, 2018
+- id: inventory-062
+  title: '[ĐTĐH] Biểu mẫu về giáo trình'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Biểu mẫu/quy trình dành cho giảng viên, cán bộ; không thuộc phạm vi tư vấn sinh viên."
+  url: https://e.hust.edu.vn/students/news/bieu-mau-ve-giao-trinh-97-post-1KXLnZ4xLrHE4v6zBlBa
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-063
+  title: '[ĐTĐH] Hướng dẫn thủ tục xin nhận bằng hoặc xin giấy chứng nhận tốt nghiệp
+    thay bằng bị mất'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Nội dung nhận bằng nay theo bảng thủ tục Ban Đào tạo 2026; trang CTT bài viết 35517 ở corpus_review (mục 20)."
+  url: https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-xin-nhan-bang-hoac-xin-giay-chung-nhan-tot-nghiep-thay-bang-bi-mat-35517-post-XwE3KBBV4JcRwvWo6m03
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-064
+  title: '[ĐTĐH] Quy định về chuẩn trình độ và chuẩn tiếng anh đầu ra đối với sinh
+    viên đại học hệ chính quy K62'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-chuan-trinh-do-va-chuan-tieng-anh-dau-ra-doi-voi-sinh-vien-dai-hoc-he-chinh-quy-k62-9151-post-bG97AGoJvaC2rX6OyrLx
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-065
+  title: '[ĐTĐH] Biểu mẫu về thanh toán giảng dạy, thỉnh giảng, kinh phí'
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Biểu mẫu/quy trình dành cho giảng viên, cán bộ; không thuộc phạm vi tư vấn sinh viên."
+  url: https://e.hust.edu.vn/students/news/bieu-mau-ve-thanh-toan-giang-day-thinh-giang-kinh-phi-99-post-nqVaWBwzNlUbJEN69X9b
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-066
+  title: '[ĐTĐH] Quyết định phân lớp Tiếng Anh cho SV khoá K62 và miễn tiếng anh cho
+    SV chương trình tiên tiến năm 2017-2018'
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://e.hust.edu.vn/students/news/quyet-dinh-phan-lop-tieng-anh-cho-sv-khoa-k62-va-mien-tieng-anh-cho-sv-chuong-trinh-tien-tien-nam-2017-2018-9140-post-zLGj3LMX5KC7AX31lAbb
+  decision_number: chưa nêu
+  year: 2017, 2018
+- id: inventory-067
+  title: '[ĐTĐH] Hướng dẫn đăng ký học tập'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Trang CTT bài viết 6129 chỉ có link video và link tài liệu hướng dẫn đăng ký; link tài liệu trả 404 ngày 14/11/2026. Đăng ký học tập hiện hành đã có trong các nguồn topic 02_dang_ky_hoc."
+  url: https://e.hust.edu.vn/students/news/huong-dan-dang-ky-hoc-tap-6129-post-4KG8Onxlb3cr0qYJB00O
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-068
+  title: '[ĐTĐH] Quy định về chuẩn ngoại ngữ đầu ra đối với các chương trình đặc biệt,
+    chất lượng cao'
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 21a (14/11/2026): cùng nội dung bài viết 35495 (PDF QDTA-CTDB.pdf, QĐ 38/2017) — văn bản cũ."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-chuan-ngoai-ngu-dau-ra-doi-voi-cac-chuong-trinh-dac-biet-chat-luong-cao-3191-post-mk1vMKXME3UjLROqyL6z
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-069
+  title: '[ĐTĐH] Hướng dẫn kiểm tra điều kiện tốt nghiệp'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: imported
+  source_id: hd-kiem-tra-dieu-kien-tn-bv3179-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 3179)."
+  url: https://e.hust.edu.vn/students/news/huong-dan-kiem-tra-dieu-kien-tot-nghiep-3179-post-qoXbMK9zolHDvK2NzvRz
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-070
+  title: '[ĐTĐH] Thông báo thay đổi lịch điều chỉnh đăng ký 20162 các khóa từ K60
+    trở về trước'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-thay-doi-lich-dieu-chinh-dang-ky-20162-cac-khoa-tu-k60-tro-ve-truoc-2151-post-YGe3Y09JXKSamyoeGmve
+  decision_number: chưa nêu
+  year: '2016'
+- id: inventory-071
+  title: '[ĐTSĐH] Quy định về xét tuyển đầu vào đào tạo thạc sĩ theo định hướng nghiên
+    cứu'
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: Tên văn bản chỉ nêu đối tượng sau đại học; Quy chế đào tạo QĐ 5445 Điều
+    1 tách bậc đào tạo, Điều 47–48 không mở rộng đối tượng sang sinh viên đại học.
+    Vẫn giữ trong danh mục nguồn.
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-xet-tuyen-dau-vao-dao-tao-thac-si-theo-dinh-huong-nghien-cuu-1204-post-9oG4b38JbGuyevaKBebG
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-072
+  title: '[ĐTĐH] Quy định xét tuyển và đào tạo trình độ Thạc sỹ đổi với SV tốt nghiệp
+    ĐH chương trình Kỹ sư chất lượng cao'
+  topics:
+  - 07_chuong_trinh
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 21a (14/11/2026): quy định xét tuyển thạc sĩ cho SV tốt nghiệp KSCLC năm 2016 — văn bản cũ."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-xet-tuyen-va-dao-tao-trinh-do-thac-sy-doi-voi-sv-tot-nghiep-dh-chuong-trinh-ky-su-chat-luong-cao-1141-post-JrvnAlWzGNsx209vKXMX
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-073
+  title: '[ĐTĐH] Thông báo dự kiến học bổng KKHT kỳ 20152'
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-du-kien-hoc-bong-kkht-ky-20152-1136-post-E4DGZlBAqNC8Y4Xy0xqr
+  decision_number: chưa nêu
+  year: '2015'
+- id: inventory-074
+  title: '[ĐTĐH] Thông báo kiểm tra thông tin cấp bằng kỳ 20153'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Thông báo theo đợt đã qua; không còn giá trị tra cứu cho sinh viên hiện nay."
+  url: https://e.hust.edu.vn/students/news/thong-bao-kiem-tra-thong-tin-cap-bang-ky-20153-1135-post-G7znkyvkWbuW9zL1VGnw
+  decision_number: chưa nêu
+  year: '2015'
+- id: inventory-075
+  title: '[ĐTĐH] Quy định quy đổi kết quả học tập từ thang điểm 4 sang thang điểm
+    10'
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy chế đào tạo hiện hành QĐ 5445/2025 Điều 12 khoản 7 đã quy định quy đổi điểm thang 4 sang thang 10; không nhập quy định cũ để tránh hai quy tắc."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-quy-doi-ket-qua-hoc-tap-tu-thang-diem-4-sang-thang-diem-10-74-post-NNnVxl43XBHJbjOLGYr2
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-076
+  title: '[ĐTĐH] Quy định điểm liệt đối với điểm thành phần'
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy chế đào tạo hiện hành QĐ 5445/2025 Điều 5 khoản 5 đã quy định điểm liệt (dưới 3; ĐATN/KLTN dưới 5); quy định cũ QĐ 255/2013 không nhập."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-diem-liet-doi-voi-diem-thanh-phan-73-post-ZGEZevl5mqt01GBvDW0R
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-077
+  title: '[ĐTĐH] Quy định về tiếng anh đối với sinh viên đại học chính quy năm 2014'
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy định tiếng Anh năm 2014, đã được thay bằng các quy định ngoại ngữ K65, K68, K70, K71."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-tieng-anh-doi-voi-sinh-vien-dai-hoc-chinh-quy-nam-2014-70-post-2KG3Xp6yERUYjJRMB1Yk
+  decision_number: chưa nêu
+  year: '2014'
+- id: inventory-078
+  title: '[ĐTĐH] Quy định về khung chương trình giáo dục đại học 2009'
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Khung chương trình năm 2009, đã được thay bằng các chương trình đào tạo hiện hành."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-khung-chuong-trinh-giao-duc-dai-hoc-2009-69-post-jeMv7qZDLjH4aOjJlb4X
+  decision_number: chưa nêu
+  year: '2009'
+- id: inventory-079
+  title: '[ĐTĐH] Quy trình ký hợp đồng và thẩm định nội dung giáo trình'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Biểu mẫu/quy trình dành cho giảng viên, cán bộ; không thuộc phạm vi tư vấn sinh viên."
+  url: https://e.hust.edu.vn/students/news/quy-trinh-ky-hop-dong-va-tham-dinh-noi-dung-giao-trinh-68-post-0KG8brvb7bURlvmr2OR3
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-080
+  title: '[ĐTĐH] Quy trình về việc đính chính, sửa sai điểm thi'
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: hd-dinh-chinh-diem-thi-bv44-2026
+  reason: "Cùng trang với nguồn đã nhập (ctt bài viết 44)."
+  url: https://e.hust.edu.vn/students/news/quy-trinh-ve-viec-dinh-chinh-sua-sai-diem-thi-44-post-1KXLnZBnJnUE4v6zBl3w
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-081
+  title: '[ĐTĐH] Quy định về đề nghị cấp bản sao bằng tốt nghiệp'
+  topics:
+  - 06_datn_tot_nghiep
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Bản sao văn bằng nay theo bảng thủ tục Ban Đào tạo 2026 dòng 38; trang CTT bài viết 43 ở corpus_review (mục 20)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-de-nghi-cap-ban-sao-bang-tot-nghiep-43-post-9oG4b03bwbfyevaKBz2X
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-082
+  title: '[ĐTĐH] Quy định về việc xin nhận bằng tốt nghiệp'
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Nhận bằng nay theo bảng thủ tục Ban Đào tạo 2026 dòng 35; trang CTT bài viết 42 ở corpus_review (mục 20)."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-viec-xin-nhan-bang-tot-nghiep-42-post-pAVBWmKWXWsYynq8AreB
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-083
+  title: '[ĐTĐH] Quy định về đào tạo liên thông 2012'
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 21a (14/11/2026): quy định đào tạo liên thông chính quy 2012 — văn bản cũ."
+  url: https://e.hust.edu.vn/students/news/quy-dinh-ve-dao-tao-lien-thong-2012-41-post-3KGOpVWpJpUeKGYVMZXv
+  decision_number: chưa nêu
+  year: '2012'
+- id: inventory-084
+  title: Quy chế đào tạo 2025 (và bản giới thiệu điểm mới)
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Quy chế đào tạo 2025 đã nhập (QĐ 5445)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: '2025'
+- id: inventory-085
+  title: Quy chế đào tạo 2023 (cũ)
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quy chế đào tạo 2023 (QĐ 4600) đã bị QĐ 5445/2025 thay; để ngoài chỉ mục theo quyết định 14/11/2026 (notes/can-quyet-dinh.md mục 4)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: '2023'
+- id: inventory-086
+  title: Quy định ngoại ngữ áp dụng từ K71
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-087
+  title: Quy định ngoại ngữ áp dụng từ K70
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: qd10728-2025
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-088
+  title: Quy định ngoại ngữ áp dụng từ K68
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k68-2024
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-089
+  title: Quy định ngoại ngữ áp dụng từ K65
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: qd119-2021
+  reason: "Cùng văn bản với nguồn đã nhập (phụ lục để ở corpus_review)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-090
+  title: Quy định ngoại ngữ K63–K64 chương trình chuẩn
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-091
+  title: Quy định ngoại ngữ chương trình Elitech K62–K64
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Theo tiêu đề, văn bản chỉ áp dụng cho các khóa đã ra trường (K64 trở về trước)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-092
+  title: Hướng dẫn học chuyển tiếp kỹ sư chuyên sâu đặc thù 180 TC
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-hoc-kscs-180tc-bv41372-2026
+  reason: "PDF hướng dẫn KSCS đặc thù 180 TC (không số, ngày) dẫn từ CTT bài viết 41372; validity chua_xac_nhan_hieu_luc."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-093
+  title: Quy định tổ chức dạy học trực tuyến
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd1515-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-094
+  title: Quy định tổ chức thi trực tuyến
+  topics:
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: qd1791-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-095
+  title: Quy định công nhận tín chỉ và chuyển đổi kết quả học phần tương đương
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd1933-2021
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-096
+  title: Quy chế công tác sinh viên hệ đại học chính quy
+  topics:
+  - 14_ky_luat
+  priority: P2
+  status: imported
+  source_id: qd10370-2026
+  reason: "Quy chế công tác sinh viên 2026 đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-097
+  title: Quy định học bổng khuyến khích học tập
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Quy định KKHT: bản 2023 đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-098
+  title: Quy định học bổng Trần Đại Nghĩa
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-tdn-2026
+  reason: "Quy định học bổng Trần Đại Nghĩa: bản 2026 đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-099
+  title: Quy định miễn giảm học phí, hỗ trợ chi phí học tập và hỗ trợ học tập
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: imported
+  source_id: hd-mien-giam-hoc-phi-2025
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-100
+  title: Quy định quản lý, hỗ trợ sinh viên nước ngoài
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-luu-hoc-sinh-2025
+  reason: "Cùng văn bản với nguồn đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-101
+  title: Quy định tổ chức đội tuyển Olympic môn học
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 27a (14/11/2026): link SharePoint trên sổ tay mục 68 không công khai (cannot access), không lấy được văn bản."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-102
+  title: Quy định đánh giá điểm rèn luyện sinh viên và khung điểm
+  topics:
+  - 13_ren_luyen
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: hd-ren-luyen-2026
+  reason: "Quy định đánh giá rèn luyện và khung điểm: bản 2026 đã nhập."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-103
+  title: Quy định hỗ trợ, quản lý câu lạc bộ sinh viên
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-quy-dinh-clb-2023
+  reason: "Cùng quy định CLB 2023, tải được qua link Google Drive của sổ tay CTSV mục 107 (link SharePoint ở mục 68 vẫn báo không truy cập được)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-104
+  title: Quy định miễn học GDQP-AN (Điều 4)
+  topics:
+  - 32_gdqp_gdtc
+  priority: P2
+  status: imported
+  source_id: hd-ttlt18-gdqp-an-2015
+  reason: "Cùng văn bản với nguồn đã nhập (Điều 4)."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: inventory-105
+  title: Quy định hỗ trợ sinh viên khuyết tật
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: qd6126-2023
+  reason: "QĐ 6126/QĐ-ĐHBK 28/7/2023 (bản scan 5 trang, đã soát theo ảnh) trên OneDrive HUST do sổ tay CTSV dẫn."
+  url: https://ctsv.hust.edu.vn/so-tay-sv/68/cac-quy-dinh-va-bieu-mau-thuong-dung
+  decision_number: chưa nêu
+  year: chưa nêu
+- id: integrity-qd12333
+  title: Quy định liêm chính học thuật 2025
+  topics:
+  - 14_ky_luat
+  priority: P2
+  status: imported
+  source_id: qd12333-2025
+  reason: null
+- id: review-01
+  title: S003 — Các loại Chương trình Đào tạo tại HUST / 1. Chương trình Chuẩn
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 5445 (12–24 TC/học kỳ), QĐ 12006, quy định ngoại ngữ K71."
+- id: review-02
+  title: S003 — Các loại Chương trình Đào tạo tại HUST / 2. Chương trình Elitech /
+    Tiên tiến / Tăng cường ngoại ngữ
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 12006 (học phí 2026–2027), quy định ngoại ngữ K71."
+- id: review-03
+  title: S003 — Các loại Chương trình Đào tạo tại HUST / So sánh nhanh chuẩn ngoại
+    ngữ
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71, K70, K68."
+- id: review-04
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — phần giới thiệu danh bạ cũ S008; danh bạ chính thức hd-lien-he-don-vi-2026."
+- id: review-05
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên / 1. Ban Đào tạo
+    (Nhà C1)
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-thu-tuc-ban-dao-tao-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: bảng thủ tục Ban Đào tạo 17/10/2026, liên hệ đơn vị 2026."
+- id: review-06
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên / 2. Ban Công
+    tác Sinh viên (CTSV – Nhà C1)
+  topics:
+  - 14_ky_luat
+  priority: P2
+  status: imported
+  source_id: hd-lien-he-don-vi-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: liên hệ đơn vị 2026, BHYT 2026, tư vấn tâm lý."
+- id: review-07
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên / 3. Cách tìm
+    thông tin Giảng viên (Thầy / Cô)
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — cách tìm thông tin giảng viên không có văn bản chính thức."
+- id: review-08
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên / 3. Cách tìm
+    thông tin Giảng viên (Thầy / Cô) / Gợi ý khi cần liên hệ giảng viên
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — gợi ý đoán email giảng viên không có văn bản chính thức."
+- id: review-09
+  title: S008 — Danh sách liên hệ Cán bộ & Hướng dẫn tìm Giảng viên / 4. Các đơn vị
+    khác
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: imported
+  source_id: hd-lien-he-don-vi-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: liên hệ đơn vị 2026, Trung tâm Y tế, thư viện."
+- id: review-10
+  title: S013 — FAQ Ngoại ngữ (Chuẩn đầu ra) / Chuẩn đầu ra theo chương trình (từ
+    K71)
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71."
+- id: review-11
+  title: S013 — FAQ Ngoại ngữ (Chuẩn đầu ra) / Các câu hỏi thường gặp / Tiến độ ngoại
+    ngữ theo số TC (chương trình chuẩn)
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71 (chuẩn theo tín chỉ tích lũy)."
+- id: review-12
+  title: S040 — Cảnh báo học tập & Xét tốt nghiệp / Điều kiện nhận Đồ án / Khóa luận
+    tốt nghiệp (ĐATN)
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 5445, hd-datn-soict-2025, quy định ngoại ngữ K71."
+- id: review-13
+  title: S040 — Cảnh báo học tập & Xét tốt nghiệp / Điều kiện nhận Đồ án / Khóa luận
+    tốt nghiệp (ĐATN) / Điểm ĐATN
+  topics:
+  - 06_datn_tot_nghiep
+  - 03_diem_va_danh_gia
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 5445 (cách tính điểm ĐATN)."
+- id: review-14
+  title: S040 — Cảnh báo học tập & Xét tốt nghiệp / Điều kiện nhận Đồ án / Khóa luận
+    tốt nghiệp (ĐATN) / Lưu ý
+  topics:
+  - 06_datn_tot_nghiep
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — yêu cầu viết ĐATN bằng tiếng Anh/LaTeX theo chương trình không có văn bản chính thức."
+- id: review-15
+  title: S041 — Quy định Học bổng / 1. Học bổng Khuyến khích học tập (KKHT)
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: Quy định KKHT 2023."
+- id: review-16
+  title: S041 — Quy định Học bổng / 1. Học bổng Khuyến khích học tập (KKHT) / Các
+    mức học bổng
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: Quy định KKHT 2023 (mức A = 1,5, B = 1,2 lần mức khá)."
+- id: review-17
+  title: S041 — Quy định Học bổng / 1. Học bổng Khuyến khích học tập (KKHT) / Nguyên
+    tắc xét
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: Quy định KKHT 2023 (quỹ 8% học phí)."
+- id: review-18
+  title: S041 — Quy định Học bổng / 2. Học bổng Trần Đại Nghĩa
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-tdn-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: Quy định học bổng Trần Đại Nghĩa 2026."
+- id: review-19
+  title: S041 — Quy định Học bổng / 3. Học bổng theo Nghị định 179/2026/NĐ-CP (từ
+    2026)
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — văn bản NĐ 179/2026 và danh sách chương trình không có trên *.hust.edu.vn; phần chính thức đã có: mức học bổng CTĐT tài năng (tb-xet-tuyen-tai-nang-k71-2026), tên học bổng NĐ 179 (tb-hoc-bong-tdn-20261-bv51636-2026)."
+- id: review-20
+  title: S041 — Quy định Học bổng / 6. Cập nhật xét Học bổng Trần Đại Nghĩa học kỳ
+    2026.1
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: tb-hoc-bong-tdn-20261-bv51636-2026
+  reason: "Thông báo xét học bổng Trần Đại Nghĩa học kỳ 2026.1 (CTT bài viết 51636, dẫn từ sổ tay CTSV mục 61): đối tượng 4 nhóm, mức học bổng, hồ sơ, hạn nộp 09/10/2026."
+- id: review-21
+  title: S041 — Quy định Học bổng / 7. Học bổng Chính phủ theo Nghị định 179/2026/NĐ-CP
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — như review-19."
+- id: review-22
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Mức học phí theo chương trình
+    / năm (triệu đồng/năm – ước tính)
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 12006 (mức học phí 2026–2027)."
+- id: review-23
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Mức học phí theo chương trình
+    / năm (triệu đồng/năm – ước tính) / Ví dụ mức theo TCHP (năm 2024-2025)
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 12006 (mức học phí 2026–2027)."
+- id: review-24
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Quy đổi Tín chỉ học tập (TCHT)
+    → Tín chỉ học phí (TCHP)
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 12006 Phụ lục II (quy đổi TCHT → TCHP)."
+- id: review-25
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Quy đổi Tín chỉ học tập (TCHT)
+    → Tín chỉ học phí (TCHP) / Đại học chính quy
+  topics:
+  - 11_hoc_phi
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: qd12006-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 12006 Phụ lục II (quy đổi TCHT → TCHP)."
+- id: review-26
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Hạn đóng học phí
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: imported
+  source_id: tb-hocphi-20261
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: thông báo học phí học kỳ 2026.1."
+- id: review-27
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Hoàn học phí
+  topics:
+  - 11_hoc_phi
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — tỷ lệ hoàn học phí khi rút học phần không thấy trong văn bản chính thức (QĐ 5445, QĐ 12006, sổ tay mục 69, 126)."
+- id: review-28
+  title: S042 — Quy định Học phí & Hỗ trợ tài chính / Học bổng khuyến khích học tập
+    (KKHT)
+  topics:
+  - 11_hoc_phi
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: Quy định KKHT 2023."
+- id: review-29
+  title: S044 — Quy định Ngoại ngữ (Chuẩn đầu ra) / Chuẩn đầu ra theo chương trình
+    (áp dụng từ K71 trở đi)
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71."
+- id: review-30
+  title: S044 — Quy định Ngoại ngữ (Chuẩn đầu ra) / Chuẩn đầu ra theo chương trình
+    (áp dụng từ K71 trở đi) / Lưu ý chung
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71."
+- id: review-31
+  title: S044 — Quy định Ngoại ngữ (Chuẩn đầu ra) / Tiến độ ngoại ngữ theo số tín
+    chỉ tích lũy (ví dụ chương trình chuẩn)
+  topics:
+  - 09_ngoai_ngu
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71."
+- id: review-32
+  title: S044 — Quy định Ngoại ngữ (Chuẩn đầu ra) / So sánh theo khóa
+  topics:
+  - 09_ngoai_ngu
+  priority: P2
+  status: imported
+  source_id: hd-ngoaingu-k71-2026
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: quy định ngoại ngữ K71, K70, K68 và QĐ 119/2021."
+- id: review-33
+  title: S054 — Thư viện Tạ Quang Bửu – Hướng dẫn sử dụng / Tầng 1 / Phòng mượn sách
+    tham khảo – P.102
+  topics:
+  - 01_quy_che
+  priority: P2
+  status: not_applicable
+  source_id: null
+  reason: "Quyết định mục 26a (14/11/2026): bỏ — Phòng 102 Thư viện Tạ Quang Bửu không có trong hướng dẫn thư viện chính thức (hd-thuvien-2026, sổ tay mục 64)."
+- id: review-34
+  title: S057 — Thực tập Doanh nghiệp & Đồ án / Khóa luận tốt nghiệp / 2. Đồ án /
+    Khóa luận tốt nghiệp (ĐATN) / Điều kiện nhận đồ án
+  topics:
+  - 06_datn_tot_nghiep
+  - 24_thuc_tap
+  priority: P2
+  status: imported
+  source_id: qd5445-2025
+  reason: "Mục ghi chú tham khảo cũ chuyển sang superseded (rebuild_input.REVIEWED_SUPERSEDED, 14/11/2026); nội dung chính thức: QĐ 5445, hd-datn-soict-2025, quy định ngoại ngữ K71."
+- id: topic-07_chuong_trinh
+  title: Nguồn đối chiếu cho danh mục ngành, chương trình đào tạo toàn trường
+  topics:
+  - 07_chuong_trinh
+  priority: P2
+  status: imported
+  source_id: hd-danh-muc-ctdt-2026
+  reason: "Danh mục 68 chương trình đào tạo tuyển sinh 2026 (chỉ tiêu, mã xét tuyển, phương thức, tổ hợp) từ hust.edu.vn (hd-danh-muc-ctdt-2026); khung chương trình ban đầu chỉ có SoICT, FAMI. Trường Điện - Điện tử: 14 chương trình (EE, ET) với khoa quản lý, chuẩn đầu ra và học phần theo học kỳ (hd-ctdt-seee-2026). Trường Hóa và Khoa học Sự sống: khung chương trình hiện hành của 10 chương trình CH, BF, EV (hd-ctdt-scls-2026). Trường Cơ khí: bảng khoa → 13 chương trình 2026, khung hiện hành ME1, ME-GU, TE3, TE-EP, mô tả ME2, HE1, ME-NUT (từ K69), ME-E1 (trước K70) (hd-ctdt-sme-2026). Trường Vật liệu: danh sách 6 chương trình, khung MS1, MS2, MS3, MS-E3, TX1 (chưa xác nhận hiệu lực; hd-ctdt-smse-2026). Khoa KH&CN Giáo dục: danh sách 3 chương trình, khung ED2 (từ K70), ED3 (K70), ED5 (từ K71) (hd-ctdt-fed-2026). Khoa Toán - Tin: danh sách 4 chương trình, khung MI1, MI2 (từ K70), MI-E22 (từ K71) từ bảng trên web, TROY-IT (hd-ctdt-fami-2026). Khoa Vật lý Kỹ thuật: danh sách 3 chương trình, khung PH1, PH2, PH3 từ bảng trên web (chưa xác nhận hiệu lực; hd-ctdt-sep-2026). SoICT: danh mục học phần và kế hoạch học tập chuẩn IT1 (K70), IT-E7 (bản 07/10/2026), IT-E15 (bản 11/11/2025) (hd-ctdt-soict-2026). Trường Kinh tế: kế hoạch học tập chuẩn EM1, EM3, EM5, EM-E14 (K70), EM-E17 (từ K71) (hd-ctdt-sem-2026). Bản cũ còn công khai, ghi rõ năm: IT2 (2017), IT-E6 (2020), MS5 (2020, phần cử nhân), FL2 (bảng trang ngành) (hd-ctdt-ban-cu-2026). Bảng ngành → trường/khoa cho đủ 68 chương trình, theo lịch nộp hồ sơ nhập học K71 của CTSV (hd-nganh-truong-khoa-2026)."
+- id: topic-08_tai_nang_k71
+  title: Nguồn đối chiếu cho Chương trình tài năng khóa K71
+  topics:
+  - 08_tai_nang_k71
+  priority: P2
+  status: imported
+  source_id: tb-xet-tuyen-tai-nang-k71-2026
+  reason: "Thông báo (15/08/2026) và Quy định xét tuyển chương trình tài năng tích hợp Cử nhân – Thạc sĩ K71 (sổ tay CTSV mục 139)."
+- id: topic-10_tan_sinh_vien
+  title: Nguồn đối chiếu cho Tân sinh viên và ngoại ngữ đầu vào
+  topics:
+  - 10_tan_sinh_vien
+  priority: P2
+  status: imported
+  source_id: hd-quy-dinh-thi-ta-dau-vao-k71-2026
+  reason: "Quy định thi tiếng Anh đầu vào K71 (clc.hust.edu.vn); phân loại trình độ đầu vào K71 trong hd-ngoaingu-k71-2026; BHYT K71, bảo hiểm thân thể K71. Sổ tay CTSV đợt 4 (23/11/2026): Sinh viên K71 khám sức khỏe đầu khóa ở đâu, khi nào (25/11 - 9/12/2026, tầng 1 Thư viện Tạ Quang Bửu), đăng ký lịch qua link nào, giờ các kíp và khám những gì. (tb-kham-suc-khoe-dau-khoa-2026); Tân sinh viên K71 kê khai thông tin nhập học trực tuyến thế nào, cần chuẩn bị ảnh giấy tờ gì, in Phiếu kê khai cần chữ ký/xác nhận của ai và liên hệ ai khi gặp khó khăn. (hd-ho-so-nhap-hoc-k71-2026); Hồ sơ nhập học K71 gồm những giấy tờ gì, các bước và lịch nộp theo từng chương trình ngày 25 - 28/8/2026, và nộp hồ sơ muộn hoặc bổ sung vào ngày nào, ở đâu. (tb-lich-nop-ho-so-nhap-hoc-2026); Tuần định hướng (sinh hoạt đầu khóa) K71 diễn ra khi nào, học trực tiếp/trực tuyến thế nào, nội dung từng buổi và bài kiểm tra quy chế cuối đợt (không đạt phải học lại, thi lại; điểm danh tính điểm rèn luyện). (hd-tuan-dinh-huong-k71-2026); Các mốc thời gian chính đầu khóa K71: kê khai hồ sơ, nhập học, kiểm tra tiếng Anh đầu vào, khai giảng, tuần định hướng và ngày bắt đầu học. (hd-hoat-dong-dau-khoa-k71-2026)"
+- id: topic-12_hoc_bong
+  title: Nguồn đối chiếu cho Học bổng và điều kiện theo đợt
+  topics:
+  - 12_hoc_bong
+  priority: P2
+  status: imported
+  source_id: hd-hoc-bong-kkht-2023
+  reason: "Học bổng KKHT (hd-hoc-bong-kkht-2023), học bổng Trần Đại Nghĩa và hỗ trợ (hd-hoc-bong-tdn-2026), học bổng tài năng K71 (tb-xet-tuyen-tai-nang-k71-2026)."
+- id: topic-13_ren_luyen
+  title: Nguồn đối chiếu cho Rèn luyện, minh chứng và khiếu nại
+  topics:
+  - 13_ren_luyen
+  priority: P2
+  status: imported
+  source_id: hd-ren-luyen-2026
+  reason: "Quy định đánh giá kết quả rèn luyện (hd-ren-luyen-2026, gồm minh chứng và khiếu nại) và QĐ 10370/2026."
+- id: topic-15_ke_hoach
+  title: Nguồn đối chiếu cho Kế hoạch năm học và thông báo theo học kỳ
+  topics:
+  - 15_ke_hoach
+  priority: P2
+  status: imported
+  source_id: hd-khung-ke-hoach-nam-hoc-2026
+  reason: "Phụ lục Khung kế hoạch năm học 2026-2027 (sổ tay CTSV mục 77): mốc theo tuần, lịch QPAN K71, xét tốt nghiệp, thu học phí, ngày lễ; kèm tb-dangky-20262, tb-khung-gio-len-lop-bv33321-2026."
+- id: topic-16_ho_so_giay_to
+  title: Nguồn đối chiếu cho Hồ sơ, thẻ sinh viên và giấy xác nhận
+  topics:
+  - 16_ho_so_giay_to
+  priority: P2
+  status: imported
+  source_id: hd-cap-giay-to-sv-2026
+  reason: "Sổ tay CTSV: cấp giấy tờ (2026), học bạ (2026), làm thẻ (2024), di chuyển NVQS (2025); kèm hd-thu-tuc-ban-dao-tao-2026. Sổ tay CTSV đợt 4 (23/11/2026): Link hướng dẫn các thủ tục thường gặp: đăng ký học tập, tra điểm để phúc tra, chuyển trường cho sinh viên quốc tế, kiểm tra điều kiện tốt nghiệp, bằng bị mất, bản sao bằng và giấy tờ sinh viên. (hd-thu-tuc-thuong-gap-2026) Tham khảo ngoài: tạm hoãn gọi nhập ngũ của sinh viên, giải đáp của Bộ Quốc phòng (tk-tam-hoan-nvqs-sinh-vien-2026)."
+- id: topic-17_don_vi_lien_he
+  title: Nguồn đối chiếu cho Đơn vị hỗ trợ và đầu mối liên hệ
+  topics:
+  - 17_don_vi_lien_he
+  priority: P2
+  status: imported
+  source_id: hd-lien-he-don-vi-2026
+  reason: "Bài sổ tay CTSV \"Liên hệ, giải đáp thắc mắc (làm gì? ở đâu?)\" (tạo 29/7/2026): Ban Đào tạo, Ban CTSV, cố vấn học tập các Trường/khoa. Danh bạ Văn phòng – Ban – Trung tâm trên hust.edu.vn ngày 04/11/2026: phòng, điện thoại, email, website 20 đơn vị (hd-phong-ban-trung-tam-2026)."
+- id: topic-18_he_thong_so
+  title: Nguồn đối chiếu cho Hệ thống học vụ và tài khoản số
+  topics:
+  - 18_he_thong_so
+  priority: P2
+  status: imported
+  source_id: hd-email-sinh-vien-2025
+  reason: "Sổ tay CTSV: tài khoản email @sis.hust.edu.vn (2025). Sổ tay CTSV đợt 4 (23/11/2026): Sinh viên dùng tài khoản Office 365, MS Teams, wifi HUST, email do Trường cấp (tạo mới, đổi mật khẩu) thế nào và gọi hotline nào của Trung tâm Mạng Thông tin khi gặp sự cố. (hd-office365-email-2026); Cách kiểm tra dung lượng OneDrive, dọn thùng rác và sao lưu, tải dữ liệu OneDrive về máy tính (giới hạn 10.000 mục, 20 GB mỗi lần tải). (hd-onedrive-2026)"
+- id: topic-19_nha_o
+  title: Nguồn đối chiếu cho Ký túc xá và nhà ở sinh viên
+  topics:
+  - 19_nha_o
+  priority: P2
+  status: imported
+  source_id: hd-ktx-nha-tro-2026
+  reason: "Bài sổ tay CTSV \"Đăng ký ở ký túc xá và tìm nhà trọ\" (tạo 09/8/2026). Sổ tay CTSV đợt 4 (23/11/2026): Sinh viên ở ký túc xá hoặc nơi ở mới đăng ký tạm trú tại Công an xã/phường theo hướng dẫn trên Cổng Dịch vụ công. (hd-tam-tru-tam-vang-2026); Nơi tìm chỗ ở cho sinh viên: KTX Bách khoa, nhà ở sinh viên Pháp Vân - Tứ Hiệp, kênh nhà trọ Hội Sinh viên và mục Nhà trọ trên ứng dụng iCTSV. (hd-tim-nha-tro-2026) Giới thiệu KTX trên hust.edu.vn (tiếng Anh, 2021): 4200 chỗ, 435 phòng, 8-12 người/phòng (hd-ky-tuc-xa-gioi-thieu-2021). Tham khảo ngoài: giá KTX năm 2024 theo báo (tk-gia-ktx-2024)."
+- id: topic-20_bhyt
+  title: Nguồn đối chiếu cho Bảo hiểm y tế và hỗ trợ y tế
+  topics:
+  - 20_bhyt
+  priority: P2
+  status: imported
+  source_id: hd-bhyt-2026
+  reason: "Sổ tay CTSV: BHYT 2026–2027 (hd-bhyt-2026), BHYT K71 (hd-bhyt-k71-2026), khám tại Trung tâm Y tế (hd-kham-benh-tram-y-te-2026), bảo hiểm thân thể tự nguyện K71. Trung tâm Y tế Bách khoa: dịch vụ, khám và thuốc theo đơn miễn phí (hust.edu.vn tiếng Anh, 2021; hd-trung-tam-y-te-2021)."
+- id: topic-21_tu_van_tam_ly
+  title: Nguồn đối chiếu cho Tư vấn học tập và hỗ trợ tâm lý
+  topics:
+  - 21_tu_van_tam_ly
+  priority: P2
+  status: imported
+  source_id: hd-tu-van-tam-ly-2026
+  reason: "Bài sổ tay CTSV về Phòng Tư vấn học tập & tâm lý sinh viên (tạo 29/10/2026); thêm qd6126-2023 (hỗ trợ sinh viên khuyết tật)."
+- id: topic-22_di_chuyen
+  title: Nguồn đối chiếu cho Vé xe buýt và gửi xe
+  topics:
+  - 22_di_chuyen
+  priority: P2
+  status: imported
+  source_id: hd-the-gui-xe-xe-buyt-2026
+  reason: "Sổ tay CTSV: vé xe buýt tháng và thẻ gửi xe (2026), gửi xe bằng thẻ sinh viên (2025)."
+- id: topic-23_thu_vien
+  title: Nguồn đối chiếu cho Thư viện Tạ Quang Bửu
+  topics:
+  - 23_thu_vien
+  priority: P2
+  status: imported
+  source_id: hd-thu-vien-tqb-2026
+  reason: "Trang thư viện phòng mượn 111 (hd-thuvien-2026). Sổ tay CTSV đợt 4 (23/11/2026): Giờ mở cửa Thư viện Tạ Quang Bửu, số đầu sách và thư viện số, các phòng đọc, phòng tự học và mượn giáo trình về nhà miễn phí đến 3 tháng. (hd-thu-vien-tqb-2026) Trang library.hust.edu.vn (24/11/2026): câu hỏi thường gặp, mượn về nhà (phòng 111, 102), phòng đọc tự chọn, phòng học nhóm, mượn tại chỗ, gia hạn, thanh toán ra trường, tài khoản bạn đọc, tài nguyên số, liên hệ, hotline từ 11/2026, thông báo tạm dừng tầng 4 (hd-thu-vien-*-2026, tb-thu-vien-*-2026); chưa có mức phạt trả muộn, mất sách trên trang công khai. Giờ phục vụ, nội quy, chính sách Tài nguyên số (hd-thu-vien-gio-phuc-vu-2026, hd-thu-vien-noi-quy-2026, hd-thu-vien-chinh-sach-tai-nguyen-so-2026)."
+- id: topic-24_thuc_tap
+  title: Nguồn đối chiếu cho Thực tập và công nhận học phần thực tập
+  topics:
+  - 24_thuc_tap
+  priority: P2
+  status: imported
+  source_id: qd5980-2023
+  reason: "Hướng dẫn thực tập tại cơ sở ngoài Đại học (QĐ 5980/2023): thủ tục, trao đổi thực tập nước ngoài, đánh giá học phần thực tập."
+- id: topic-25_viec_lam
+  title: Nguồn đối chiếu cho Ứng tuyển, việc làm và xác minh cơ hội
+  topics:
+  - 25_viec_lam
+  priority: P2
+  status: imported
+  source_id: hd-canh-giac-lua-dao-2026
+  reason: "Sổ tay CTSV \"Góc cảnh giác\" (2026): nhận diện, phòng tránh lừa đảo; tìm thực tập, việc làm trên work.hust.edu.vn (hd-tim-thuc-tap-viec-lam-2026). Hướng nghiệp và hỗ trợ việc làm, cổng work.hust.edu.vn (hust.edu.vn tiếng Anh, 2021; hd-ho-tro-viec-lam-2021)."
+- id: topic-26_trao_doi_quoc_te
+  title: Nguồn đối chiếu cho Trao đổi học tập và sinh viên quốc tế
+  topics:
+  - 26_trao_doi_quoc_te
+  priority: P2
+  status: imported
+  source_id: hd-luu-hoc-sinh-2025
+  reason: "Lưu học sinh (hd-luu-hoc-sinh-2025), chuyển trường cho du học sinh/sinh viên quốc tế (hd-chuyen-truong-du-hoc-sinh-bv35798-2026), trao đổi thực tập nước ngoài (QĐ 5980/2023 Mục III). Sổ tay CTSV đợt 4 (23/11/2026): Quy định quản lý, hỗ trợ sinh viên nước ngoài áp dụng cho ai (lưu học sinh Hiệp định, ngoài Hiệp định, trao đổi) và xem toàn văn quy định ở đâu. (hd-sv-nuoc-ngoai-2026)"
+- id: topic-27_nghien_cuu
+  title: Nguồn đối chiếu cho Nghiên cứu khoa học và khởi nghiệp
+  topics:
+  - 27_nghien_cuu
+  priority: P2
+  status: imported
+  source_id: qd10370-2026
+  reason: "Quy chế công tác sinh viên 2026 (QĐ 10370) Điều 14 hỗ trợ sinh viên nghiên cứu sáng tạo, Điều 15 tư vấn và hỗ trợ khởi nghiệp. Chưa tìm thấy quy định riêng về NCKH sinh viên cấp Đại học trên *.hust.edu.vn."
+- id: topic-28_hoat_dong
+  title: Nguồn đối chiếu cho Câu lạc bộ và kỹ năng sinh viên
+  topics:
+  - 28_hoat_dong
+  priority: P2
+  status: imported
+  source_id: hd-quy-dinh-clb-2023
+  reason: "Quy định hỗ trợ, quản lý hoạt động các CLB sinh viên (2023), dẫn từ sổ tay CTSV mục 107. Sổ tay CTSV đợt 4 (23/11/2026): Vai trò Ban cán sự lớp, Chi đoàn, Chi hội và cách sinh viên K71 tự ứng cử làm cán bộ lớp qua form đăng ký. (hd-ban-can-su-lop-2026); Chi bộ sinh viên tổ chức thế nào, đảng viên khoa nào sinh hoạt ở chi bộ nào, điều kiện kết nạp Đảng và các bước chuyển sinh hoạt Đảng về ĐHBK Hà Nội (Văn phòng Đảng ủy phòng 225 C1). (hd-chuyen-sinh-hoat-dang-2026); Tân sinh viên chuyển sinh hoạt Đoàn lên Đại học Bách khoa Hà Nội thế nào: giấy giới thiệu trong Sổ đoàn, chuyển trực tiếp từ THPT hay qua địa phương (mốc 31/5/2026), mất Sổ đoàn, kiểm tra và nộp Sổ đoàn cho Chi đoàn. (hd-chuyen-sinh-hoat-doan-2026) Danh sách câu lạc bộ sinh viên trên hust.edu.vn (hd-cau-lac-bo-sinh-vien-2026)."
+- id: topic-33_sau_dai_hoc
+  title: Nguồn đối chiếu cho Tuyển sinh và đào tạo sau đại học
+  topics:
+  - 33_sau_dai_hoc
+  priority: P2
+  status: imported
+  source_id: tb-tuyen-sinh-thac-si-2026
+  reason: "QĐ 5445 Điều 27–46 (thạc sĩ, tiến sĩ). Thông báo tuyển sinh thạc sĩ năm 2026 trên hust.edu.vn (tb-tuyen-sinh-thac-si-2026): điều kiện, ngoại ngữ, hồ sơ, lệ phí, mốc hồ sơ, liên hệ."
+- id: topic-29_ky_nang_hoc
+  title: Nguồn đối chiếu cho Kỹ năng học tập, tìm tài liệu và công cụ AI
+  topics:
+  - 29_ky_nang_hoc
+  priority: P2
+  status: imported
+  source_id: hd-notebooklm-hoc-tap-2026
+  reason: "Sổ tay CTSV: dùng NotebookLM để tự học, tìm hiểu quy chế (Ban Đào tạo, 2026); tìm tài liệu học tập (Thư viện Tạ Quang Bửu, NXB Bách khoa, hd-tai-lieu-hoc-tap-2026); hướng dẫn thư viện hd-thuvien-2026."
+- id: topic-30_hoc_phan_soict
+  title: Nguồn đối chiếu cho Học phần SoICT theo mã và chương trình
+  topics:
+  - 30_hoc_phan_soict
+  priority: P2
+  status: imported
+  source_id: hd-ctdt-hoc-phan-soict-2026
+  reason: "Danh mục học phần mã IT (khối lượng, kỳ học chuẩn) và mô tả tóm tắt của 7 quyển CTĐT cử nhân SoICT (KHMT, KTMT, An toàn KGS, Tài năng KHMT, Việt-Pháp, Global ICT, HEDSPI) + tổng quan DS-AI; chưa xác nhận khóa áp dụng (quyết định 24b)."
+- id: topic-31_hoc_phan_fami
+  title: Nguồn đối chiếu cho Học phần Toán Tin và đề cương FAMI
+  topics:
+  - 31_hoc_phan_fami
+  priority: P2
+  status: imported
+  source_id: hd-de-cuong-hoc-phan-fami-2025
+  reason: "Đề cương 55 học phần Toán do FAMI giảng dạy (Giải tích I–III, Đại số, XSTK, Phương pháp tính, PPT và MATLAB) theo trang fami.hust.edu.vn/de-cuong-mon-hoc: thông tin chung, mô tả, tỉ trọng đánh giá."
+- id: topic-32_gdqp_gdtc
+  title: Nguồn đối chiếu cho GDQP-AN, GDTC và hoãn thi
+  topics:
+  - 32_gdqp_gdtc
+  priority: P2
+  status: imported
+  source_id: hd-ttlt18-gdqp-an-2015
+  reason: "GDQP-AN: TTLT 18/2015 (miễn, tạm hoãn), đánh giá GDQP 2023; miễn thực hành GDQP-AN và miễn giảm nội dung GDTC cho sinh viên khuyết tật/không đủ sức khỏe (hd-ho-tro-sv-khuyet-tat-2026). Chưa có văn bản riêng về chương trình GDTC. Tham khảo ngoài: chi phí ăn ở học GDQP-AN năm 2024 theo báo (tk-chi-phi-an-o-gdqp-2024)."
+- id: course-30_hoc_phan_soict
+  title: Đề cương học phần Học phần SoICT theo mã và chương trình
+  topics:
+  - 30_hoc_phan_soict
+  priority: P2
+  status: imported
+  source_id: hd-ctdt-hoc-phan-soict-2026
+  reason: "hd-ctdt-hoc-phan-soict-2026: mô tả tóm tắt học phần mã IT theo từng quyển CTĐT."
+- id: course-31_hoc_phan_fami
+  title: Đề cương học phần Học phần Toán Tin và đề cương FAMI
+  topics:
+  - 31_hoc_phan_fami
+  priority: P2
+  status: imported
+  source_id: hd-de-cuong-hoc-phan-fami-2025
+  reason: "hd-de-cuong-hoc-phan-fami-2025: 55 đề cương (1 link MI2020 KSTN hỏng)."
+- id: outside-references-2026
+  title: Nguồn tham khảo ngoài *.hust.edu.vn (chủ dự án đồng ý 2026-11-25)
+  topics:
+  - 11_hoc_phi
+  - 14_ky_luat
+  priority: P2
+  status: imported
+  source_id: tk-vay-von-hssv-qd50-2026
+  reason: "Báo và văn bản nhà nước, nhãn THAM_KHAO, xếp sau văn bản của Trường (hệ số 0,8 BM25, 0,97 vector): QĐ 50/2026/QĐ-TTg vay vốn sinh viên (tk-vay-von-hssv-qd50-2026), lãi suất NHCSXH từ 01/12/2025 (tk-lai-suat-vay-hssv-2025), vay ngành STEM QĐ 29/2025 (tk-vay-von-stem-2025), trợ cấp xã hội VBHN 05/2021 (tk-tro-cap-xa-hoi-vbhn05-2021), Thông tư 49/2026/TT-BGDĐT về AI (tk-ai-thong-tu-49-2026)."

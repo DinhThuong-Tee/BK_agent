@@ -1,0 +1,60 @@
+{"id": "g001", "text": "Tạo cho mình một dự án mới tên là Đồ án tốt nghiệp nhé", "expect": "projects", "why": "polite command to create an in-app project"}
+{"id": "g002", "text": "mo du an Giai tich 2 cua minh ra", "expect": "projects", "why": "open project, no diacritics"}
+{"id": "g003", "text": "Liệt kê các dự án mình đang có trong app", "expect": "projects", "why": "list the user's in-app projects"}
+{"id": "g004", "text": "đổi tên dự án 'Mạng máy tính' thành 'MMT nhóm 3' giúp mk", "expect": "projects", "why": "rename project, slang abbreviation"}
+{"id": "g005", "text": "Xóa workspace Thực tập hè đi, mk ko dùng nữa", "expect": "projects", "why": "delete workspace"}
+{"id": "g006", "text": "nhờ bạn lập một project mới để mình gom tài liệu môn Xác suất thống kê được không", "expect": "projects", "why": "polite create-project request phrased with được không"}
+{"id": "g007", "text": "App đang có những skill nào vậy", "expect": "skills", "why": "list app skills, no question mark"}
+{"id": "g008", "text": "Tắt plugin dịch thuật đi giúp mình", "expect": "skills", "why": "disable a plugin"}
+{"id": "g009", "text": "bat lai skill tom tat tai lieu nhe", "expect": "skills", "why": "enable skill, no diacritics"}
+{"id": "g010", "text": "Upload giúp mình file skill cv_review.zip này vào app", "expect": "skills", "why": "upload a new skill"}
+{"id": "g011", "text": "Gỡ extension Pomodoro khỏi app hộ mình", "expect": "skills", "why": "delete an extension"}
+{"id": "g012", "text": "Google Calendar của mình đã kết nối với app chưa", "expect": "connections", "why": "connection status question"}
+{"id": "g013", "text": "ngat ket noi telegram giup minh", "expect": "connections", "why": "disconnect Telegram, no diacritics"}
+{"id": "g014", "text": "Cho mình xem danh sách các kết nối hiện tại của tài khoản", "expect": "connections", "why": "list app connections"}
+{"id": "g015", "text": "Bot Telegram còn liên kết với app không vậy", "expect": "connections", "why": "Telegram link status"}
+{"id": "g016", "text": "Huỷ liên kết Google Lịch nhé, mk đổi sang tài khoản khác", "expect": "connections", "why": "unlink Google Calendar; contains đổi"}
+{"id": "g017", "text": "tình trạng kết nối gg calendar thế nào rồi", "expect": "connections", "why": "status of calendar connection, abbreviation gg"}
+{"id": "g018", "text": "Viết giúp mình đơn xin phúc khảo bài thi cuối kỳ môn Giải tích 1", "expect": "form:grade_review", "why": "draft regrade request"}
+{"id": "g019", "text": "soan don xin bao luu ket qua hoc tap 1 ky giup minh", "expect": "form:leave", "why": "draft leave-of-absence letter, no diacritics"}
+{"id": "g020", "text": "Nhờ bạn viết email gửi thầy xin xem lại điểm giữa kỳ được không", "expect": "form:grade_review", "why": "polite request to draft grade-review email"}
+{"id": "g021", "text": "Mình cần một lá đơn xin miễn giảm học phí vì gia đình thuộc hộ nghèo, soạn hộ mk", "expect": "form:tuition", "why": "draft tuition reduction application"}
+{"id": "g022", "text": "Viết đơn xin rút học phần Vật lý đại cương 2", "expect": "form:course_withdrawal", "why": "draft course-withdrawal letter"}
+{"id": "g023", "text": "Draft giúp mình email gửi phòng đào tạo xin đăng ký học vượt lớp Lập trình C", "expect": "form:registration", "why": "draft email about course registration; contains đào tạo"}
+{"id": "g024", "text": "soạn đơn xin trở lại học sau thời gian bảo lưu", "expect": "form:return_to_study", "why": "draft return-to-study application"}
+{"id": "g025", "text": "Viết thư xin gia hạn đóng học phí kỳ này giúp mình nhé", "expect": "form:tuition", "why": "draft tuition deadline extension letter"}
+{"id": "g026", "text": "Soạn giúp mình email cảm ơn cô hướng dẫn đồ án", "expect": "form:", "why": "generic draft email, no specific form type"}
+{"id": "g027", "text": "viet don xin xac nhan sinh vien de lam ho so hoan nghia vu quan su", "expect": "form:", "why": "draft student-status certificate request, other type, no diacritics"}
+{"id": "g028", "text": "Thêm vào lịch của mình: thứ 5 tuần này 14h nộp đơn phúc khảo", "expect": "task", "why": "add calendar event whose title contains đơn phúc khảo"}
+{"id": "g029", "text": "nhắc mình 8h sáng mai gửi email cho thầy hướng dẫn", "expect": "task", "why": "set reminder whose title contains email"}
+{"id": "g030", "text": "Tạo lịch họp nhóm dự án IoT lúc 20h tối thứ 6 nhé", "expect": "task", "why": "add calendar event whose title contains dự án"}
+{"id": "g031", "text": "Đăng ký giúp mình lớp Cấu trúc dữ liệu mã 145678 trên trang đăng ký học", "expect": "task", "why": "register a course on the portal"}
+{"id": "g032", "text": "huy dang ky lop tieng anh TA2 cho minh", "expect": "task", "why": "cancel course registration, no diacritics"}
+{"id": "g033", "text": "Ghi lại điểm môn Giải tích 2 của mình là 8.5 nhé", "expect": "task", "why": "record a personal grade"}
+{"id": "g034", "text": "Cập nhật số tín chỉ tích lũy của mk thành 92", "expect": "task", "why": "update personal credits"}
+{"id": "g035", "text": "Lịch tuần sau của mình có gì", "expect": "task", "why": "read personal calendar, no question mark"}
+{"id": "g036", "text": "xoá nhắc nhở đi đá bóng tối nay hộ mình", "expect": "task", "why": "delete a reminder"}
+{"id": "g037", "text": "Dời buổi thi thử TOEIC trong lịch mk sang chủ nhật dc ko", "expect": "task", "why": "edit calendar event, slang"}
+{"id": "g038", "text": "Thêm sự kiện 'Hạn nộp đơn bảo lưu' vào Google Calendar ngày 30/11", "expect": "task", "why": "add event to calendar; title contains đơn bảo lưu, mentions Google Calendar"}
+{"id": "g039", "text": "Hôm nay trong lịch của mình có môn nào không", "expect": "task", "why": "read personal calendar for today"}
+{"id": "g040", "text": "điểm môn Hóa đại cương mình được 7, lưu vào bảng điểm giúp mk", "expect": "task", "why": "record a personal grade"}
+{"id": "g041", "text": "Phòng Đào tạo ở tòa nhà nào", "expect": "advisory", "why": "office location; đào tạo collides with tạo"}
+{"id": "g042", "text": "phong dao tao lam viec may gio", "expect": "advisory", "why": "office hours, no diacritics; dao tao/tao collision"}
+{"id": "g043", "text": "Thủ tục phúc khảo bài thi gồm những bước nào", "expect": "advisory", "why": "procedure question about regrading, not a draft request"}
+{"id": "g044", "text": "Học phí ngành CNTT kỳ này bao nhiêu một tín chỉ", "expect": "advisory", "why": "fee knowledge question"}
+{"id": "g045", "text": "Lịch sử hình thành của ĐHBK Hà Nội", "expect": "advisory", "why": "history question; lịch sử collides with lịch"}
+{"id": "g046", "text": "Trường có khóa học kỹ năng mềm nào cho sinh viên năm nhất không", "expect": "advisory", "why": "soft skills courses, not app skills"}
+{"id": "g047", "text": "wifi ký túc xá bị mất kết nối mạng thì báo ai", "expect": "advisory", "why": "network connectivity contact, not app connection"}
+{"id": "g048", "text": "Thời hạn đăng ký học phần học kỳ 20261 là khi nào", "expect": "advisory", "why": "registration deadline knowledge question"}
+{"id": "g049", "text": "Sinh viên được bảo lưu tối đa bao nhiêu kỳ", "expect": "advisory", "why": "leave-of-absence rule question"}
+{"id": "g050", "text": "Muốn làm đồ án tốt nghiệp (dự án cuối khóa) thì cần tích lũy bao nhiêu tín chỉ", "expect": "advisory", "why": "rule question that mentions dự án"}
+{"id": "g051", "text": "Muốn chuyển ngành thì cần điều kiện gì", "expect": "advisory", "why": "transfer rule; chuyển/chuyên collision"}
+{"id": "g052", "text": "Đội tuyển Olympic Toán của trường tuyển thành viên thế nào", "expect": "advisory", "why": "team recruitment info; đội/đổi collision"}
+{"id": "g053", "text": "Email của phòng Công tác sinh viên là gì", "expect": "advisory", "why": "contact lookup mentioning email, not a draft"}
+{"id": "g054", "text": "Thứ 7 thư viện Tạ Quang Bửu có mở cửa không", "expect": "advisory", "why": "facility hours; thứ/thư collision"}
+{"id": "g055", "text": "Điều kiện để được xét học bổng khuyến khích học tập là gì", "expect": "advisory", "why": "scholarship rule question"}
+{"id": "g056", "text": "mau don xin rut hoc phan lay o dau", "expect": "advisory", "why": "where to get the official form, not a draft request; no diacritics"}
+{"id": "g057", "text": "Số điện thoại của phòng Kế hoạch tài chính", "expect": "advisory", "why": "contact lookup; điện/điền collision"}
+{"id": "g058", "text": "Hướng dẫn điền tờ khai vay vốn ngân hàng chính sách cho sinh viên", "expect": "advisory", "why": "procedure for filling a loan form; điền"}
+{"id": "g059", "text": "Lịch thi cuối kỳ học kỳ này được công bố khi nào", "expect": "advisory", "why": "school exam schedule date, not personal calendar"}
+{"id": "g060", "text": "Bị cảnh báo học tập mức 2 thì có bị buộc thôi học không", "expect": "advisory", "why": "academic warning rule question"}

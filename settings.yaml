@@ -1,0 +1,154 @@
+### This config file contains required core defaults that must be set, along with a handful of common optional settings.
+### For a full list of available settings, see https://microsoft.github.io/graphrag/config/yaml/
+
+### LLM settings ###
+## There are a number of settings to tune the threading and token limits for LLM calls - check the docs.
+
+completion_models:
+  indexing_completion_model:
+    model_provider: openai
+    # 15-file samples 2026-11-25: deepseek-flash without reasoning 91% entity names verbatim in the source (qwen3.8-max 83%),
+    # 16 s per chunk (qwen 63 s); xah.io charges the per-request minimum either way.
+    model: rouyea98/deepseek-flash
+    api_base: https://api.xah.io/v1
+    auth_method: api_key
+    api_key: ${XAH_API_KEY}
+    call_args:
+      max_tokens: 16384  # course-list chunks need long JSON; provider default cut one off
+      extra_body:
+        thinking:
+          type: disabled  # 72-77% of the output was hidden reasoning, same graph quality without it
+    retry:
+      type: exponential_backoff
+  default_completion_model:
+    model_provider: openai
+    model: rouyea98/deepseek-flash  # api.xah.io; graph eval 51/53 vs 49/53 for deepseek-v4.1-flash (15/11/2026)
+    api_base: ${DEEPSEEK_BASE_URL}  # without it graphrag query sent the key to api.openai.com
+    auth_method: api_key # or azure_managed_identity
+    api_key: ${DEEPSEEK_API_KEY} # set this in the generated .env file, or remove if managed identity
+    call_args:
+      extra_body:
+        thinking:
+          type: disabled  # without it the model spends tokens and time on hidden reasoning
+    retry:
+      type: exponential_backoff
+
+embedding_models:
+  default_embedding_model:
+    model_provider: openai
+    model: haiphu95pdp/text-embedding-3-large  # mainnewnol seller left xah.io 16/11/2026; vectors match (cosine >= 0.9999)
+    api_base: https://api.xah.io/v1
+    auth_method: api_key
+    api_key: ${XAH_API_KEY}
+    retry:
+      type: exponential_backoff
+
+### Document processing settings ###
+
+input:
+  type: text # [csv, text, json, jsonl]
+  # Escape the end anchor for GraphRAG environment-variable substitution.
+  file_pattern: '.*\.md$$'
+  encoding: utf-8
+
+chunking:
+  type: tokens
+  size: 1200
+  overlap: 100
+  encoding_model: o200k_base
+
+### Storage settings ###
+## If blob storage is specified in the following four sections,
+## connection_string and container_name must be provided
+
+input_storage:
+  type: file # [file, blob, cosmosdb]
+  base_dir: "input"
+
+output_storage:
+  type: file # [file, blob, cosmosdb]
+  base_dir: "output"
+
+reporting:
+  type: file # [file, blob]
+  base_dir: "logs"
+
+cache:
+  type: json # [json, memory, sqlite, none]
+  storage:
+    type: file # [file, blob, cosmosdb]
+    base_dir: "cache"
+  # database_name: "cache.db" # Only used when type is sqlite
+
+vector_store:
+  type: lancedb
+  # Separate index for text-embedding-3-large; do not mix embedding models.
+  db_uri: output/lancedb-text-embedding-3-large
+  vector_size: 3072
+
+### Workflow settings ###
+
+embed_text:
+  embedding_model_id: default_embedding_model
+
+extract_graph:
+  completion_model_id: indexing_completion_model
+  prompt: "prompts/extract_graph.txt"
+  entity_types: [VanBan, ToChuc, HeThong, ChuongTrinh, KhoaTuyenSinh, HocPhan, ThuTuc, HocBong, ChungChi, DieuKien, MocThoiGian, DiaDiem, Nguoi]
+  max_gleanings: 1
+
+summarize_descriptions:
+  completion_model_id: indexing_completion_model
+  prompt: "prompts/summarize_descriptions.txt"
+  max_length: 500
+
+extract_graph_nlp:
+  text_analyzer:
+    extractor_type: regex_english # [regex_english, syntactic_parser, cfg]
+
+cluster_graph:
+  max_cluster_size: 10
+
+extract_claims:
+  enabled: false
+  completion_model_id: indexing_completion_model
+  prompt: "prompts/extract_claims.txt"
+  description: "Any claims or facts that could be relevant to information discovery."
+  max_gleanings: 1
+
+community_reports:
+  completion_model_id: indexing_completion_model
+  graph_prompt: "prompts/hust_community_report.txt"
+  text_prompt: "prompts/hust_community_report.txt"
+  max_length: 2000
+  max_input_length: 8000
+
+snapshots:
+  graphml: false
+  embeddings: false
+
+### Query settings ###
+## The prompt locations are required here, but each search method has a number of optional knobs that can be tuned.
+## See the config docs: https://microsoft.github.io/graphrag/config/yaml/#query
+
+local_search:
+  completion_model_id: default_completion_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/local_search_system_prompt.txt"
+
+global_search:
+  completion_model_id: default_completion_model
+  map_prompt: "prompts/global_search_map_system_prompt.txt"
+  reduce_prompt: "prompts/global_search_reduce_system_prompt.txt"
+  knowledge_prompt: "prompts/global_search_knowledge_system_prompt.txt"
+
+drift_search:
+  completion_model_id: default_completion_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/drift_search_system_prompt.txt"
+  reduce_prompt: "prompts/drift_search_reduce_prompt.txt"
+
+basic_search:
+  completion_model_id: default_completion_model
+  embedding_model_id: default_embedding_model
+  prompt: "prompts/basic_search_system_prompt.txt"

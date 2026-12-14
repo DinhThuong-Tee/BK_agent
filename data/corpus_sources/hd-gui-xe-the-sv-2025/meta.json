@@ -1,0 +1,19 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/131/su-dung-the-sinh-vien-de-gui-xe-dap-xe-may",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "5febdeb66a44d668842a9d69e85bdeada800a01398a0a794d5a5a4684a754ef0",
+  "bytes": 3944,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 131,
+  "title": "Sử dụng thẻ sinh viên để gửi xe đạp, xe máy",
+  "time_create": "2025-09-15 11:21:53",
+  "links": [
+    {
+      "text": "Mã QR",
+      "href": "https://drive.google.com/file/d/1ptsLix9J_HnG5YC1PWNMp0dVkkk2nv65/view?usp=sharing"
+    }
+  ],
+  "embedded_images": 0
+}

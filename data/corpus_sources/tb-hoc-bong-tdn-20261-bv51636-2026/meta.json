@@ -1,0 +1,27 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/ve-viec-xet-cap-hoc-bong-tran-dai-nghia-hoc-ky-i-nam-hoc-2026-2027-51636-post-2KG3X74Y1pIYqwnzxDq8",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "f81e841c3a0f3f892211223f2804c971eb9829d7cfafe63ee4fd0ca62f69ae93",
+  "bytes": 21881,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "Tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyễn Việt Tiến/files/Mẫu đơn học bổng TĐN.docx"
+    },
+    {
+      "text": "https://qldt.hust.edu.vn/",
+      "href": "https://qldt.hust.edu.vn/"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=51636",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 51636 trên e.hust.edu.vn («Về việc xét, cấp học bổng Trần Đại Nghĩa học kỳ I năm học 2026-2027»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.92"
+  }
+}

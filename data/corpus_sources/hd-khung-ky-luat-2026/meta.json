@@ -1,0 +1,20 @@
+{
+  "url": "https://drive.google.com/file/d/1AoQBJmOPzb47O6tVG-JFVYlCkdOtdC1u/view",
+  "linked_from": "https://ctsv.hust.edu.vn/so-tay-sv/141/quy-che-cong-tac-sinh-vien-2026",
+  "linked_from_api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "retrieved_on": "2026-11-14",
+  "sha256": "0745b2c6fbe476cc873137322addce3e1734beca9ccd2ceeba2be137f3d4c298",
+  "bytes": 722721,
+  "pages": 6,
+  "pdf_kind": "text",
+  "decision_number_note": "Trang đầu PDF công bố để trống số QĐ; source_id không dùng số suy ra từ văn bản khác.",
+  "signature_m_page_1": [
+    "D:20260827090639Z",
+    "D:20260827135839Z",
+    "D:20260828081303+07'00'",
+    "D:20260828081303+07'00'",
+    "D:20260828081304+07'00'",
+    "D:20260828081305+07'00'",
+    "D:20260828081306+07'00'"
+  ]
+}

@@ -1,0 +1,80 @@
+{"id": "h001", "text": "Tạo dự án mới tên Đồ án tốt nghiệp giúp mình nhé", "expect": "projects", "why": "polite command to create a study project"}
+{"id": "h002", "text": "mo du an Giai tich 2", "expect": "projects", "why": "open a project, no diacritics"}
+{"id": "h003", "text": "Liệt kê các dự án học tập của tôi", "expect": "projects", "why": "list own projects"}
+{"id": "h004", "text": "Đổi tên dự án 'Lập trình C' thành 'Kỹ thuật lập trình' được không", "expect": "projects", "why": "rename project, polite, no question mark"}
+{"id": "h005", "text": "xoa project OOP cu di", "expect": "projects", "why": "delete project, no diacritics, English word"}
+{"id": "h006", "text": "Cho mình xem danh sách project đang có", "expect": "projects", "why": "list projects using English word"}
+{"id": "h007", "text": "Tạo một không gian học tập mới cho môn Vật lý đại cương", "expect": "projects", "why": "create study workspace without saying 'dự án'"}
+{"id": "h008", "text": "doi ten du an Mang may tinh thanh Mang may tinh 2026", "expect": "projects", "why": "rename project; 'doi' collides with đội/đổi"}
+{"id": "h009", "text": "Liệt kê các skill đang cài trong app", "expect": "skills", "why": "list skills"}
+{"id": "h010", "text": "tat skill tom tat tai lieu di", "expect": "skills", "why": "disable skill, no diacritics"}
+{"id": "h011", "text": "Bật lại plugin tra cứu điểm giúp mình", "expect": "skills", "why": "enable plugin; mentions grades but is skill management"}
+{"id": "h012", "text": "Mình muốn tải lên một skill mới", "expect": "skills", "why": "upload skill"}
+{"id": "h013", "text": "Xóa skill dịch thuật khỏi ứng dụng nhé", "expect": "skills", "why": "delete skill, polite"}
+{"id": "h014", "text": "app dang co nhung skill nao", "expect": "skills", "why": "list skills, no diacritics, no question mark"}
+{"id": "h015", "text": "Google Calendar của mình đã liên kết với app chưa vậy", "expect": "connections", "why": "connection status question"}
+{"id": "h016", "text": "ngat ket noi google calendar", "expect": "connections", "why": "disconnect calendar, no diacritics"}
+{"id": "h017", "text": "Hủy kết nối Telegram giúp mình", "expect": "connections", "why": "disconnect Telegram"}
+{"id": "h018", "text": "Liệt kê các kết nối hiện tại", "expect": "connections", "why": "list connections"}
+{"id": "h019", "text": "kiem tra trang thai ket noi telegram", "expect": "connections", "why": "status check, no diacritics"}
+{"id": "h020", "text": "App đang kết nối với những dịch vụ nào", "expect": "connections", "why": "list connections, no question mark"}
+{"id": "h021", "text": "Google Calendar còn kết nối không", "expect": "connections", "why": "status question"}
+{"id": "h022", "text": "Ngắt Telegram ra khỏi tài khoản đi", "expect": "connections", "why": "disconnect without the word 'kết nối'"}
+{"id": "h023", "text": "Viết giúp mình đơn phúc khảo điểm môn Giải tích 1", "expect": "form:grade_review", "why": "draft grade appeal"}
+{"id": "h024", "text": "soan don phuc tra diem thi cuoi ky mon Vat ly", "expect": "form:grade_review", "why": "draft grade re-check, no diacritics"}
+{"id": "h025", "text": "Nhờ bạn viết email gửi thầy xin xem lại bài thi giữa kỳ được không", "expect": "form:grade_review", "why": "polite request to draft email asking to review exam"}
+{"id": "h026", "text": "Soạn đơn xin bảo lưu kết quả học tập kỳ 2 giúp mình", "expect": "form:leave", "why": "draft deferment application"}
+{"id": "h027", "text": "viet don xin thoi hoc", "expect": "form:dropout", "why": "draft withdrawal, no diacritics"}
+{"id": "h028", "text": "Mình cần một lá đơn xin trở lại học sau khi bảo lưu, viết hộ nhé", "expect": "form:return_to_study", "why": "draft return-to-study application"}
+{"id": "h029", "text": "Soạn đơn xin miễn giảm học phí cho sinh viên hộ nghèo", "expect": "form:tuition", "why": "draft tuition reduction request"}
+{"id": "h030", "text": "viet giup email gui phong tai chinh xin gia han nop hoc phi", "expect": "form:tuition", "why": "draft email about tuition extension, no diacritics"}
+{"id": "h031", "text": "Viết đơn xin rút học phần IT3080 kỳ này", "expect": "form:course_withdrawal", "why": "draft course withdrawal request"}
+{"id": "h032", "text": "soan email xin dang ky them lop ngoai ke hoach", "expect": "form:registration", "why": "draft email requesting extra class registration"}
+{"id": "h033", "text": "Soạn giúp mình email gửi thầy hướng dẫn hỏi lịch gặp làm đồ án", "expect": "form:", "why": "generic email to supervisor"}
+{"id": "h034", "text": "Viết thư cảm ơn gửi thầy giáo sau khi bảo vệ xong", "expect": "form:", "why": "generic letter; 'thư' vs 'thứ'"}
+{"id": "h035", "text": "Thêm lịch họp nhóm đồ án vào thứ 4 lúc 14h nhé", "expect": "task", "why": "add calendar event, polite"}
+{"id": "h036", "text": "nhac minh nop don phuc khao truoc 20/11", "expect": "task", "why": "reminder whose title mentions đơn phúc khảo, not a draft"}
+{"id": "h037", "text": "Tạo nhắc nhở: gửi email cho thầy Hùng lúc 8h sáng mai", "expect": "task", "why": "reminder whose title contains 'email'"}
+{"id": "h038", "text": "Đặt lịch 'Họp dự án nghiên cứu khoa học' chiều thứ 6", "expect": "task", "why": "event title contains 'dự án'"}
+{"id": "h039", "text": "xoa lich hoc tieng anh toi thu 3", "expect": "task", "why": "delete calendar event, no diacritics; thu = thứ"}
+{"id": "h040", "text": "Đăng ký giúp mình lớp 147823 môn Cấu trúc dữ liệu", "expect": "task", "why": "register class on portal"}
+{"id": "h041", "text": "Hủy đăng ký học phần MI1121 cho tôi", "expect": "task", "why": "cancel course registration"}
+{"id": "h042", "text": "Lưu điểm môn Giải tích 2 của mình là 8.5", "expect": "task", "why": "record grade"}
+{"id": "h043", "text": "ghi nhan tin chi: mon triet hoc 3 tin, diem B+", "expect": "task", "why": "record credits and grade, no diacritics"}
+{"id": "h044", "text": "Kết nối Telegram cho mình với", "expect": "task", "why": "connect Telegram is a task"}
+{"id": "h045", "text": "Hôm nay mình có lịch gì không", "expect": "task", "why": "read personal calendar, no question mark"}
+{"id": "h046", "text": "Dời lịch họp CLB sang 19h tối thứ 7 giúp mình", "expect": "task", "why": "edit calendar event"}
+{"id": "h047", "text": "Xem các nhắc nhở tuần này của mình", "expect": "task", "why": "read reminders"}
+{"id": "h048", "text": "Thêm sự kiện 'Nộp đơn xin học bổng' vào ngày 25/11", "expect": "task", "why": "event title contains đơn/học bổng, not a draft"}
+{"id": "h049", "text": "tao lich on thi giai tich luc 20h toi nay", "expect": "task", "why": "create calendar event, no diacritics; tao vs đào tạo"}
+{"id": "h050", "text": "Đặt nhắc nhở đóng học phí trước ngày 30 nhé", "expect": "task", "why": "reminder about tuition, not tuition question"}
+{"id": "h051", "text": "Xóa nhắc nhở 'gửi email cô Lan' đi", "expect": "task", "why": "delete reminder whose title contains email"}
+{"id": "h052", "text": "Cập nhật điểm Vật lý 1 thành A giúp mình", "expect": "task", "why": "edit recorded grade"}
+{"id": "h053", "text": "Cách viết đơn xin bảo lưu như thế nào", "expect": "advisory", "why": "how-to question about a form, not a draft request"}
+{"id": "h054", "text": "Xem lịch thi ở đâu", "expect": "advisory", "why": "where to see exam schedule"}
+{"id": "h055", "text": "ktx co dieu hoa khong", "expect": "advisory", "why": "dorm facility question, no diacritics"}
+{"id": "h056", "text": "Phòng Đào tạo ở tòa nào", "expect": "advisory", "why": "office location; 'Đào tạo' contains 'tạo'"}
+{"id": "h057", "text": "phong dao tao lam viec gio nao", "expect": "advisory", "why": "office hours; 'dao tao' vs 'tao' without accents"}
+{"id": "h058", "text": "thu tuc phuc khao diem mat bao lau", "expect": "advisory", "why": "procedure duration, mentions phúc khảo as topic"}
+{"id": "h059", "text": "Học phí một tín chỉ năm nay bao nhiêu", "expect": "advisory", "why": "fee question"}
+{"id": "h060", "text": "Điều kiện để chuyển ngành là gì", "expect": "advisory", "why": "rules for changing major"}
+{"id": "h061", "text": "chuyen nganh khoa hoc may tinh hoc nhung mon gi", "expect": "advisory", "why": "curriculum; 'chuyen' collides with chuyển"}
+{"id": "h062", "text": "Lịch sử hình thành của Đại học Bách khoa Hà Nội", "expect": "advisory", "why": "'lịch sử' is history, not calendar"}
+{"id": "h063", "text": "Thời hạn đăng ký học phần kỳ 20252 là khi nào", "expect": "advisory", "why": "registration deadline question, not a register command"}
+{"id": "h064", "text": "Rút học phần sau thời hạn có bị tính điểm F không", "expect": "advisory", "why": "rule question about withdrawal"}
+{"id": "h065", "text": "Đội tuyển Olympic Toán của trường tuyển thành viên khi nào", "expect": "advisory", "why": "'đội' not 'đổi'"}
+{"id": "h066", "text": "Chứng chỉ kỹ năng mềm có bắt buộc để tốt nghiệp không", "expect": "advisory", "why": "'kỹ năng' is soft skills, not app skills"}
+{"id": "h067", "text": "Sinh viên có được làm dự án nghiên cứu khoa học từ năm nhất không", "expect": "advisory", "why": "'dự án' as topic, not project management"}
+{"id": "h068", "text": "Cho mình xin số điện thoại phòng Công tác sinh viên", "expect": "advisory", "why": "contact info, polite phrasing; điện vs điền"}
+{"id": "h069", "text": "điền thông tin vào mẫu đơn miễn giảm học phí như thế nào", "expect": "advisory", "why": "how-to fill form, not draft request"}
+{"id": "h070", "text": "Tiền điện ở ký túc xá tính thế nào", "expect": "advisory", "why": "dorm electricity fee"}
+{"id": "h071", "text": "Thứ 7 thư viện Tạ Quang Bửu có mở cửa không", "expect": "advisory", "why": "library hours; thứ/thư both present"}
+{"id": "h072", "text": "Làm sao để kết nối wifi của trường", "expect": "advisory", "why": "'kết nối' about campus wifi, not app connections"}
+{"id": "h073", "text": "Hồ sơ xin học bổng khuyến khích học tập gồm những gì", "expect": "advisory", "why": "scholarship requirements"}
+{"id": "h074", "text": "Sinh viên nợ học phí có được đăng ký học kỳ sau không", "expect": "advisory", "why": "rule question mentioning debt and registration"}
+{"id": "h075", "text": "Điểm rèn luyện dưới 50 thì bị xử lý ra sao", "expect": "advisory", "why": "rule question"}
+{"id": "h076", "text": "Bảo lưu tối đa được mấy học kỳ", "expect": "advisory", "why": "deferment rule"}
+{"id": "h077", "text": "Mẫu đơn xin thôi học lấy ở đâu", "expect": "advisory", "why": "where to get form, not draft request"}
+{"id": "h078", "text": "Lịch học kỳ hè năm nay bắt đầu khi nào", "expect": "advisory", "why": "academic calendar date, not personal calendar"}
+{"id": "h079", "text": "Trường có kênh Telegram chính thức để thông báo không", "expect": "advisory", "why": "Telegram as topic, not app connection"}
+{"id": "h080", "text": "Đổi lớp sau khi đăng ký xong thì làm thế nào", "expect": "advisory", "why": "procedure question about changing class"}

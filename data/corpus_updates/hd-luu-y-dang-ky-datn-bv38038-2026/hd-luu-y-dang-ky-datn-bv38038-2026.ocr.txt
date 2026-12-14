@@ -1,0 +1,86 @@
+# OCR đã soát — hd-luu-y-dang-ky-datn-bv38038-2026 (ctt.hust.edu.vn bài viết 38038 "Một số lưu ý khi sinh viên đăng ký ĐATN")
+# Trang web chỉ chứa MỘT ảnh PNG nhúng (base64, 1076x3327 px), lưu ở data/corpus_sources/<id>/pages/image-1.png (gitignored).
+# Không dùng OCR: toàn bộ chữ trong ảnh được CHÉP TAY khi xem ảnh (phóng to 1,5 lần phần bảng). "Trang 1" = ảnh đó.
+# Ảnh gồm: sơ đồ 3 phương án (3 cột), khối "Một số lưu ý", bảng "DANH MỤC MÃ HỌC PHẦN ĐỒ ÁN NGHIÊN CỨU CỬ NHÂN (8 TC)" 42 dòng và dòng "Chú ý".
+# Sơ đồ được chép thành bảng: mỗi cột một phương án, mỗi dòng một khung của sơ đồ theo thứ tự từ trên xuống; mũi tên giữa các khung bỏ đi.
+# Trong ô nhiều gạch đầu dòng, dấu ";" thay cho xuống dòng. "—" = phương án đó không có khung/dòng tương ứng trong ảnh.
+# Các khối được đánh dấu bằng dòng "@@ <tên khối>" để importer cắt.
+
+===== PDF page 1 =====
+[đã chép tay từ ảnh trang 1]
+@@ so-do-dang-ky
+Sinh viên năm thứ 4 có các phương án lựa chọn tiếp tục học tập hoặc tốt nghiệp.
+| Khung trong sơ đồ | Mong muốn Tốt nghiệp Cử nhân | Mong muốn học Chương trình tích hợp Cử nhân - Thạc sĩ khoa học | Mong muốn Tốt nghiệp Kỹ sư (Đối với các CTĐT có bậc kỹ sư) |
+|---|---|---|---|
+| Điều kiện khi đăng ký | — | Cần xem xét và tự kiểm tra điều kiện khi đăng ký: CPA >=2.5; Học đúng theo chương trình học tập chuẩn và không nợ học phần.; Đạt tối thiểu TOEIC 500 | — |
+| Cần đăng ký | Thực tập kỹ thuật (2TC); Đồ án tốt nghiệp cử nhân (6TC) | Đồ án nghiên cứu cử nhân (8 TC) (Học phần này đã bao gồm thời lượng tương đương 2TC dành cho Thực tập kỹ thuật và 6TC Đồ án tốt nghiệp cử nhân) | Tiếp tục đăng ký các học phần CTĐT ở bậc kỹ sư; Hoàn thành học phần Thực tập kỹ thuật (2TC); Hoàn thành học phần Thực tập tốt nghiệp kỹ sư (3TC); Hoàn thành học phần Đồ án tốt nghiệp kỹ sư (9TC) |
+| Tốt nghiệp đại học | Tốt nghiệp Cử nhân | Sau khi Hoàn thành các học phần chương trình cử nhân; Bảo vệ Đồ án nghiên cứu cử nhân (8TC) sinh viên được cấp bằng Cử nhân (khi đạt chuẩn đầu ra ngoại ngữ) và xét tuyển thẳng lên học Thạc sĩ | Tốt nghiệp Kỹ sư |
+| Vào thạc sĩ | Tham gia thi/xét tuyển (có điều kiện) | — | Tham gia thi/xét tuyển (có điều kiện) |
+@@ so-do-thac-si
+| Chương trình Thạc sỹ | Sau Tốt nghiệp Cử nhân | Sau chương trình tích hợp Cử nhân - Thạc sĩ khoa học | Sau Tốt nghiệp Kỹ sư |
+|---|---|---|---|
+| Thời gian học | 2 năm | 1.5 năm | 1-1.5 năm |
+| Tổng số tín chỉ của CTĐT | 60TC | 60 TC | 60 TC |
+| Số tín chỉ được công nhận từ bậc đại học | (cử nhân): 06TC | (cử nhân): 12 TC | (kỹ sư): 15 TC |
+| Số tín chỉ cần học (bao gồm cả 15TC luận văn thạc sĩ) | 54 TC | 48 TC | 45 TC |
+| Học bổng | — | hỗ trợ nghiên cứu các mức 50% và 100% học phí theo mức điểm CPA | — |
+| Tích lũy học phần Thạc sĩ | — | Được phép tích lũy các học phần Thạc sĩ trong cùng kỳ làm ĐA nghiên cứu (tối đa 8 TC) | — |
+| Kết quả | Tốt nghiệp cấp bằng Thạc sĩ | Tốt nghiệp cấp bằng Thạc sĩ khoa học | Tốt nghiệp cấp bằng Thạc sĩ |
+| Tổng thời gian học | 6 năm | 5.5 năm | 6 năm |
+@@ luu-y
+Một số lưu ý:
+- Mức học phí chương trình thạc sĩ (năm học 2020-2021):
++ 720,000 đ/1 tín chỉ học phí với khối ngành kỹ thuật công nghệ
++ 780,000 đ/1 tín chỉ học phí với khối ngành kinh tế.
+- Hỗ trợ nghiên cứu (hỗ trợ tính theo mức học phí sinh viên phải đóng cho cả chương trình thạc sĩ).:
++ Sinh viên nếu đạt CPA tốt nghiệp bậc cử nhân đạt từ 2.8 trở lên được nhận kinh phí hỗ trợ nghiên cứu 50%;
++ Sinh viên nếu đạt CPA tốt nghiệp bậc cử nhân đạt từ 3.2 trở lên được nhận hỗ trợ nghiên cứu 100%
+- Một số chương trình đào tạo không đào tạo bậc kỹ sư (ngành Sư phạm kỹ thuật, Hóa học, khối ngành Kinh tế, Ngoại ngữ,….): sinh viên học các chương trình này sẽ tốt nghiệp ở bậc Cử nhân và có thể chọn học tích hợp lên bậc Thạc sĩ theo chương trình được thiết kế.
+@@ danh-muc-ma
+DANH MỤC MÃ HỌC PHẦN ĐỒ ÁN NGHIÊN CỨU CỬ NHÂN (8 TC)
+| STT | Viện | Mã học phần | Tên học phần | Khối lượng |
+|---|---|---|---|---|
+| 1 | Viện Công nghệ Sinh học và công nghệ Thực phẩm | BF4792 | Đồ án nghiên cứu Cử nhân (Kỹ thuật sinh học) | 8(0-0-16-32) |
+| 2 | Viện Công nghệ Sinh học và công nghệ Thực phẩm | BF4992 | Đồ án nghiên cứu Cử nhân (Kỹ thuật thực phẩm) | 8(0-0-16-32) |
+| 3 | Viện Công nghệ Sinh học và công nghệ Thực phẩm | BF4992E | Đồ án nghiên cứu Cử nhân (CTTT Kỹ thuật thực phẩm) | 8(0-0-16-32) |
+| 4 | Viện Kỹ thuật Hoá học | CH4903 | Đồ án nghiên cứu Cử nhân (Hóa học) | 8(0-0-16-32) |
+| 5 | Viện Kỹ thuật Hoá học | CH4904 | Đồ án nghiên cứu Cử nhân (Kỹ thuật hóa học) | 8(0-0-16-32) |
+| 6 | Viện Kỹ thuật Hoá học | CH4905 | Đồ án nghiên cứu Cử nhân (Kỹ thuật in) | 8(0-0-16-32) |
+| 7 | Viện Điện | EE4920 | Đồ án nghiên cứu Cử nhân (Kỹ thuật điện) | 8(0-0-16-32) |
+| 8 | Viện Điện | EE4920E | Đồ án nghiên cứu Cử nhân (CTTT Hệ thống điện) | 8(0-0-16-32) |
+| 9 | Viện Điện | EE4921 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Điều khiển và Tự động hóa) | 8(0-0-16-32) |
+| 10 | Viện Điện | EE4922 | Đồ án nghiên cứu Cử nhân (CTTN ĐKTĐ) | 8(0-0-16-32) |
+| 11 | Viện Điện | EE4922E | Đồ án nghiên cứu Cử nhân (CTTT ĐKTĐH) | 8(0-0-16-32) |
+| 12 | Viện Kinh tế & Quản lý | EM4353 | Đồ án nghiên cứu Cử nhân (Quản trị kinh doanh) | 8(0-0-16-32) |
+| 13 | Viện Kinh tế & Quản lý | EM4353E | Đồ án nghiên cứu Cử nhân (CTTT Phân tích kinh doanh) | 8(0-0-16-32) |
+| 14 | Viện Kinh tế & Quản lý | EM4452E | Đồ án nghiên cứu Cử nhân (Logistic và Quản lý chuỗi cung ứng) | 8(0-0-16-32) |
+| 15 | Viện Kinh tế & Quản lý | EM4652 | Đồ án nghiên cứu Cử nhân (Quản lý công nghiệp) | 8(0-0-16-32) |
+| 16 | Viện Điện tử - Viễn thông | ET4920 | Đồ án nghiên cứu Cử nhân (KT Điện tử - Viễn thông) | 8(0-0-16-32) |
+| 17 | Viện Điện tử - Viễn thông | ET4920E | Đồ án nghiên cứu Cử nhân (CTTT Kỹ thuật y sinh) | 8(0-0-16-32) |
+| 18 | Viện Điện tử - Viễn thông | ET4921E | Đồ án nghiên cứu Cử nhân (CTTT ĐTVT) | 8(0-0-16-32) |
+| 19 | Viện Điện tử - Viễn thông | ET4922 | Đồ án nghiên cứu Cử nhân (CTTN Điện tử truyền thông) | 8(0-0-16-32) |
+| 20 | Viện Khoa học và Công nghệ Môi trường | EV4902 | Đồ án nghiên cứu Cử nhân (Kỹ thuật môi trường) | 8(0-0-16-32) |
+| 21 | Viện Khoa học và Công nghệ Nhiệt Lạnh | HE4490 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Nhiệt) | 8(0-0-16-32) |
+| 22 | Viện Công nghệ Thông tin và Truyền thông | IT4993 | Đồ án nghiên cứu Cử nhân (CTTN CNTT) | 8(0-0-16-32) |
+| 23 | Viện Công nghệ Thông tin và Truyền thông | IT4998 | Đồ án nghiên cứu Cử nhân (Khoa học máy tính) | 8(0-0-16-32) |
+| 24 | Viện Công nghệ Thông tin và Truyền thông | IT4998E | Đồ án nghiên cứu Cử nhân (Khoa học dữ liệu và Trí tuệ nhân tạo) | 8(0-0-16-32) |
+| 25 | Viện Công nghệ Thông tin và Truyền thông | IT4999 | Đồ án nghiên cứu Cử nhân (Kỹ thuật máy tính) | 8(0-0-16-32) |
+| 26 | Viện Cơ khí | ME4994 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Cơ khí) | 8(0-0-16-32) |
+| 27 | Viện Cơ khí | ME4995 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Cơ điện tử) | 8(0-0-16-32) |
+| 28 | Viện Cơ khí | ME4995E | Đồ án nghiên cứu Cử nhân (CTTT Cơ điện tử) | 8(0-0-16-32) |
+| 29 | Viện Cơ khí | ME4996 | Đồ án nghiên cứu Cử nhân (CTTN Cơ điện tử) | 8(0-0-16-32) |
+| 30 | Viện Toán ứng dụng và Tin học | MI4901 | Đồ án nghiên cứu Cử nhân (Toán Tin) | 8(0-0-16-32) |
+| 31 | Viện Toán ứng dụng và Tin học | MI4902 | Đồ án nghiên cứu Cử nhân (CTTN Toán Tin) | 8(0-0-16-32) |
+| 32 | Viện Khoa học và Kỹ thuật Vật liệu | MSE4989 | Đồ án nghiên cứu Cử nhân (Kỹ thuật vật liệu) | 8(0-0-16-32) |
+| 33 | Viện Khoa học và Kỹ thuật Vật liệu | MSE4989E | Đồ án nghiên cứu Cử nhân (CTTT KHVL) | 8(0-0-16-32) |
+| 34 | Viện Vật lý kỹ thuật | NE4009 | Đồ án nghiên cứu Cử nhân ( Kỹ thuật hạt nhân) | 8(0-0-16-32) |
+| 35 | Viện Vật lý kỹ thuật | PH4009 | Đồ án nghiên cứu Cử nhân (Vật lý kỹ thuật) | 8(0-0-16-32) |
+| 36 | Viện Vật lý kỹ thuật | PH4019 | Đồ án nghiên cứu Cử nhân (Vật lý lý thuyết và Vật lý toán) | 8(0-0-16-32) |
+| 37 | Viện Cơ khí Động lực | TE4992 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Ô tô) | 8(0-0-16-32) |
+| 38 | Viện Cơ khí Động lực | TE4992E | Đồ án nghiên cứu Cử nhân (CTTT Kỹ thuật Ô tô) | 8(0-0-16-32) |
+| 39 | Viện Cơ khí Động lực | TE4996 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Hàng không) | 8(0-0-16-32) |
+| 40 | Viện Cơ khí Động lực | TE4997 | Đồ án nghiên cứu Cử nhân (KT Cơ khí động lực) | 8(0-0-16-32) |
+| 41 | Viện Dệt may - Da giầy và Thời trang | TEX4961 | Đồ án nghiên cứu Cử nhân (Kỹ thuật Dệt) | 8(0-0-16-32) |
+| 42 | Viện Dệt may - Da giầy và Thời trang | TEX4962 | Đồ án nghiên cứu Cử nhân (Công nghệ May) | 8(0-0-16-32) |
+Chú ý: Sinh viên đăng ký đúng mã học phần theo chương trình đào tạo trên cổng thông tin đào tạo ctt-daotao.hust.edu.vn
+(Đăng nhập ctt-daotao.hust.edu.vn → Chương trình đào tạo → Tìm mã HP theo đúng chương trình của mình

@@ -1,0 +1,136 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
+
+# How much text one place keeps, in characters (one constant per kind, not a number at each call site):
+# a message or answer kept in a turn's history or handed to a model/router, a script's output shown in the chat;
+TURN_TEXT_LIMIT = 3000
+# the text read from an attached file or an image (OCR) that goes into a question.
+DOCUMENT_TEXT_LIMIT = 30000
+
+
+@dataclass(frozen=True, slots=True)
+class AppSettings:
+    root: Path = ROOT
+    input_dir: Path = ROOT / "input"
+    output_dir: Path = ROOT / "output"
+    deepseek_model: str = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
+    deepseek_base_url: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+    linear_top_k: int = int(os.getenv("LINEARRAG_TOP_K", "6"))
+    # BM25 + local E5 vectors fused by RRF (variant A3: the same six passages for context and citations).
+    # Always on: there is deliberately no environment switch. The index rebuilds itself when input/
+    # changes; only offline comparison scripts construct AppSettings with these overridden.
+    embedding_hybrid_enabled: bool = True
+    regulations_context_variant: str = "a3"
+    embedding_rrf_k: int = int(os.getenv("REGULATIONS_EMBEDDING_RRF_K", "60"))
+    embedding_index_path: Path = ROOT / ".cache" / "embeddings" / "regulations.npz"
+    embedding_model_dir: Path = (ROOT / ".cache" / "embeddings" / "models" /
+                                 "multilingual-e5-small" / "614241f622f53c4eeff9890bdc4f31cfecc418b3" / "onnx")
+    graph_enabled: bool = os.getenv("GRAPHRAG_ENABLED", "true").lower() == "true"
+    agent_orchestrator_enabled: bool = os.getenv("AGENT_ORCHESTRATOR_ENABLED", "false").lower() == "true"
+    # The agent loop as the chat's main path (docs/agent_main_path_plan.md 5e). On by default since 5g (owner,
+    # 2026-12-08); AGENT_MAIN_PATH=false goes back to the old chain (keyword routes, intent model, skill selector).
+    agent_main_path: bool = os.getenv("AGENT_MAIN_PATH", "true").lower() == "true"
+    # The main path's limits per turn (plan 5d); the calendar loop without the flag keeps 6 steps / 90 s.
+    agent_max_steps: int = max(1, min(20, int(os.getenv("AGENT_MAX_STEPS", "8"))))
+    agent_max_seconds: int = max(30, min(600, int(os.getenv("AGENT_MAX_SECONDS", "120"))))
+    # Tokens one main-path turn's decisions may use (plan D5): a turn measured on 2026-12-04 used about 10,000 a
+    # decision, so 100,000 leaves the 8 steps room and stops a run that loops on long observations.
+    agent_max_tokens: int = max(10_000, min(1_000_000, int(os.getenv("AGENT_MAX_TOKENS", "100000"))))
+    # After a turn, the memory compacts a long conversation and every few turns reviews what to remember, each in a
+    # background thread with one model call (docs/memory.md). Tests turn it off and run it themselves.
+    memory_background: bool = os.getenv("MEMORY_BACKGROUND", "true").lower() == "true"
+    telegram_delivery_visibility_enabled: bool = os.getenv("TELEGRAM_DELIVERY_VISIBILITY_ENABLED", "false").lower() == "true"
+    # Sending student emails through the student's own Gmail account (two steps, student confirms).
+    # Off by default; also needs a provider client file and a connected account (see docs/student_mail.md).
+    student_mail_send_enabled: bool = os.getenv("STUDENT_MAIL_SEND_ENABLED", "false").lower() == "true"
+    # Extra recipient domains besides the addresses in the procedures table, e.g. "hust.edu.vn". Exact domain
+    # match only (no subdomains). Empty by default: only addresses listed in the table can receive mail.
+
+    @property
+    def deepseek_api_key(self) -> str | None:
+        return os.getenv("DEEPSEEK_API_KEY")
+
+    @property
+    def intent_model(self) -> str:
+        return os.getenv('INTENT_MODEL') or self.deepseek_model
+
+    @property
+    def intent_base_url(self) -> str:
+        return os.getenv('INTENT_BASE_URL') or self.deepseek_base_url
+
+    @property
+    def intent_api_key(self) -> str | None:
+        explicit = os.getenv('INTENT_API_KEY')
+        if explicit:
+            return explicit
+        if self.intent_base_url.rstrip('/') != self.deepseek_base_url.rstrip('/'):
+            return None  # Never send the previous provider's key to a new endpoint.
+        return self.deepseek_api_key
+
+    @property
+    def intent_fallback_models(self) -> list[str]:
+        return list(dict.fromkeys(model.strip() for model in os.getenv('INTENT_FALLBACK_MODELS', '').split(',') if model.strip()))[:2]
+
+    @property
+    def intent_timeout_seconds(self) -> float:
+        try:
+            return max(3, min(45, float(os.getenv('INTENT_TIMEOUT_SECONDS', '20'))))
+        except ValueError:
+            return 20
+
+    @property
+    def intent_local_fast_path(self) -> bool:
+        return os.getenv('INTENT_LOCAL_FAST_PATH', 'false').lower() == 'true'
+
+    @property
+    def advisory_model(self) -> str:
+        return os.getenv('ADVISORY_MODEL') or self.deepseek_model
+
+    @property
+    def advisory_fallback_models(self) -> list[str]:
+        # Tried in order when the advisory model errors or answers empty (one reseller can lose
+        # its channels, as key.tongkhoapi.com did on 15/11/2026).
+        models = (m.strip() for m in os.getenv('ADVISORY_FALLBACK_MODELS', '').split(','))
+        return [m for m in dict.fromkeys(models) if m and m != self.advisory_model][:2]
+
+    @property
+    def advisory_timeout_seconds(self) -> float:
+        # Writing a grounded answer takes longer than classifying an intent; keep its own budget.
+        try:
+            return max(10, min(180, float(os.getenv('ADVISORY_TIMEOUT_SECONDS', '60'))))
+        except ValueError:
+            return 60
+
+    @property
+    def advisory_max_tokens(self) -> int:
+        # The proxy ignores thinking=disabled; at 1600 the model can spend the whole budget
+        # on reasoning and return no answer. The holdout run used 4000 with no empty replies.
+        try:
+            return max(1600, min(8000, int(os.getenv('ADVISORY_MAX_TOKENS', '4000'))))
+        except ValueError:
+            return 4000
+
+    @property
+    def intent_disable_thinking(self) -> bool:
+        return os.getenv('INTENT_DISABLE_THINKING', 'true').lower() == 'true'
+
+    @property
+    def langfuse_enabled(self) -> bool:
+        return os.getenv('LANGFUSE_ENABLED', 'false').lower() == 'true'
+
+
+def is_deepseek(model: str) -> bool:
+    """DeepSeek models take thinking=disabled; resellers prefix ids ("rouyea98/deepseek-flash")."""
+    return model.rsplit("/", 1)[-1].lower().startswith("deepseek")
+
+
+settings = AppSettings()

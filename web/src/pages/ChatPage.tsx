@@ -1,0 +1,437 @@
+// The chat page (port of the old app/web/index.html + chat.js). Differences from the old page:
+// - history is replayed without network calls: form and manager cards wait for "Mở lại", and only the
+//   conversation's current draft gets Xác nhận/Hủy buttons (plan items W2, W4);
+// - a typed question carries the current draft only, never one shown earlier (W2);
+// - errors are Vietnamese and a failed turn keeps a "Thử lại" button that resends the same request_id (W3, W6);
+// - switching or starting a conversation happens in place.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  deleteQuestion, deleteSession, health, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat, streamChat,
+  uploadAttachment,
+  type ChatAnswer, type ChatBody, type HistoryEntry, type Session, type TurnStep,
+} from "../api/chat";
+import { getProject, type Project } from "../api/projects";
+import type { CardContext } from "../cards/types";
+import { Composer, type ComposerHandle } from "../chat/Composer";
+import { Message, type Turn } from "../chat/Message";
+import { ModelHint } from "../chat/ModelHint";
+import { AUTO, ModelPicker, type ModelChoices } from "../chat/ModelPicker";
+import { api } from "../api/client";
+import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestion } from "../chat/session";
+import { DeliveryReview, TelegramDialog, telegramStatus, type TelegramStatus } from "../chat/Telegram";
+import { Icons } from "../layout/icons";
+import { Shell } from "../layout/Shell";
+
+const THINKING = "Đang suy nghĩ…";
+const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lịch cá nhân của tôi tuần này", "Soạn đơn xin phúc tra điểm"];
+const BOT_TOKEN = /\b[0-9]{5,20}:[A-Za-z0-9_-]{20,100}\b/;
+const PASSWORD = /(?:mật khẩu|mat khau|password|passwd)\s*[:=]/i;
+const MAIL_RESULT: Record<string, string> = {
+  connected: "Đã kết nối tài khoản email. Mở lại mẫu đơn/email để xem trước và gửi; thư chỉ được gửi khi bạn bấm «Xác nhận gửi».",
+  denied: "Bạn đã không cấp quyền; BK-Copilot chưa kết nối tài khoản email.",
+  failed: "Chưa kết nối được tài khoản email. Hãy thử lại hoặc dùng nút mở ứng dụng email.",
+};
+const RECENT = 8;
+
+/** The draft an answer leaves waiting (its Xác nhận/Hủy or reminder), or null. */
+export function draftOf(answer: ChatAnswer | undefined): string | null {
+  const action = (answer?.actions ?? []).find(item => item.type === "confirm_draft" || item.type === "pending_draft");
+  return action && "draft_id" in action ? action.draft_id : null;
+}
+
+function historyTurns(entries: HistoryEntry[]): Turn[] {
+  return entries.map((entry, index) => entry.role === "user"
+    ? { id: `h${index}`, role: "user", text: entry.text }
+    : { id: `h${index}`, role: "assistant", text: entry.text, payload: entry.payload, live: false });
+}
+
+export function ChatPage() {
+  const projectId = useMemo(() => new URLSearchParams(window.location.search).get("project_id"), []);
+  // ?session_id= carries the conversation to another address of the app (localhost → 127.0.0.1 for Google sign-in),
+  // whose browser storage does not have it.
+  // ?new=1 (the desktop window's first page, owner 2026-12-02) opens a new conversation.
+  const [sessionId, setSessionId] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const carried = params.get("session_id");
+    if (carried) return chooseSession(projectId, carried);
+    return params.get("new") === "1" ? chooseSession(projectId, null) : currentSession(projectId);
+  });
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [liveDraftId, setLiveDraftId] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sessions, setSessions] = useState<Session[] | null>(null);
+  const [sessionsError, setSessionsError] = useState("");
+  const [sessionsNext, setSessionsNext] = useState<number | null>(null);  // offset of the next page, null: none
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [project, setProject] = useState<Project | null>(null);
+  const [healthText, setHealthText] = useState<{ text: string; error?: boolean }>({ text: "Đang kiểm tra hệ thống…" });
+  const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
+  const [telegramOpen, setTelegramOpen] = useState(false);
+  const [titleMenu, setTitleMenu] = useState(false);
+  const [copyLabel, setCopyLabel] = useState("Sao chép cuộc trò chuyện");
+  const [announcement, setAnnouncement] = useState("");
+  const busyRef = useRef(false);
+  const waiting = useRef<AbortController | null>(null);  // aborts the stream (an upload, or a Dừng the server missed)
+  const stopCurrent = useRef<(() => void) | null>(null);  // Dừng / Esc for the turn that is running
+  const resumeAfterTelegram = useRef(false);
+  const sessionRef = useRef(sessionId);
+  const draftRef = useRef(liveDraftId);
+  const counter = useRef(0);
+  const messages = useRef<HTMLDivElement>(null);
+  const composer = useRef<ComposerHandle>(null);
+  const started = useRef(false);
+  const touched = useRef(false);  // something was shown in this conversation before its history arrived
+  const [modelChoices, setModelChoices] = useState<ModelChoices | null>(null);
+  const [model, setModel] = useState(AUTO);  // this conversation's model (chat/ModelPicker.tsx)
+  const modelRef = useRef(model);
+  const pickerShown = Boolean(modelChoices?.active && modelChoices.models.length);
+  const pickerRef = useRef(pickerShown);  // ask() is memoised: it reads the picker through refs
+  modelRef.current = model;
+  pickerRef.current = pickerShown;
+  sessionRef.current = sessionId;
+  draftRef.current = liveDraftId;
+
+  const nextId = () => `t${++counter.current}`;
+  const push = (...added: Turn[]) => { touched.current = true; setTurns(current => [...current, ...added]); };
+  const notice = useCallback((text: string) => {
+    touched.current = true;
+    setTurns(current => [...current, { id: `t${++counter.current}`, role: "assistant", text, live: true }]);
+  }, []);
+
+  // The first page (50, newest activity first); older ones come with "Xem thêm".
+  const refreshSessions = useCallback(() => listSessionPage(projectId)
+    .then(page => { setSessions(page.sessions); setSessionsNext(page.nextOffset); setSessionsError(""); })
+    .catch(error => setSessionsError((error as Error).message)), [projectId]);
+  const loadMoreSessions = () => {
+    if (sessionsNext === null || loadingMore) return;
+    setLoadingMore(true);
+    listSessionPage(projectId, sessionsNext)
+      .then(page => { setSessions(current => mergeSessions(current ?? [], page.sessions)); setSessionsNext(page.nextOffset); })
+      .catch(error => notice(`Chưa tải thêm được cuộc trò chuyện: ${(error as Error).message}`))
+      .finally(() => setLoadingMore(false));
+  };
+  const refreshTelegram = useCallback(async () => {
+    const status = await telegramStatus();
+    setTelegram(status);
+    return status;
+  }, []);
+
+  const ask = useCallback(async (question: string, options: {
+    file?: File | null; replay?: ChatBody; control?: Pick<ChatBody, "control" | "draft_id" | "draft_hash" | "mcp_call">;
+    /** Show the question even though it is a replay (the conversation's history does not have it). */
+    echo?: boolean;
+  } = {}): Promise<boolean> => {
+    if (busyRef.current) return false;
+    const { file = null, replay, control, echo = false } = options;
+    if (!replay && !control) {
+      if (BOT_TOKEN.test(question)) {
+        notice("Token bot được chủ ứng dụng cấu hình trong .env, không gửi trong chat. Người dùng chỉ kết nối Telegram User ID.");
+        resumeAfterTelegram.current = false;
+        setTelegramOpen(true);
+        return false;
+      }
+      if (PASSWORD.test(question)) {
+        notice("Hãy nhập mật khẩu trực tiếp trong cửa sổ đăng nhập, thay vì tin nhắn hội thoại.");
+        return false;
+      }
+    }
+    busyRef.current = true;
+    setBusy(true);
+    setTitleMenu(false);
+    const session = sessionRef.current;
+    const typing = nextId();
+    if (!replay || echo) push({ id: nextId(), role: "user", text: question + (file ? `\n[Tệp: ${file.name}]` : "") });
+    // "Đang suy nghĩ…" until the first step arrives; each step then shows as it starts, named by the server from what
+    // this turn does ("Tra cứu quy chế sinh viên: “…”"), not a fixed sentence (owner, 2026-11-30).
+    push({ id: typing, role: "typing", text: file ? "Đang đọc nội dung ảnh/tệp…" : THINKING });
+    const setTyping = (text: string) => setTurns(current => current.map(turn => (turn.id === typing ? { ...turn, text } : turn)));
+    const setDraft = (draft: string) => setTurns(current => current.map(turn => (turn.id === typing ? { ...turn, draft } : turn)));
+    const onStep = (step: TurnStep) => setTurns(current => current.map(turn =>
+      (turn.id === typing && turn.role === "typing" ? { ...turn, steps: mergeStep(turn.steps ?? [], step) } : turn)));
+    const draft = draftRef.current;
+    const body: ChatBody = replay ?? {
+      question, session_id: session, request_id: newId(),
+      ...(projectId ? { project_id: projectId } : {}),
+      ...(control ?? (draft ? { draft_id: draft } : {})),
+      ...(pickerRef.current ? { model: modelRef.current } : {}),  // the picker's choice, saved by the server
+    };
+    let uploaded = false;
+    const controller = new AbortController();  // made before the upload, so Dừng also stops an upload
+    waiting.current = controller;
+    let stopping = false;
+    // Dừng asks the server to stop at its next safe point (nothing written yet); the turn then answers "stopped".
+    // When the server is not running it (an upload still going, or it already finished) the wait is aborted instead.
+    stopCurrent.current = () => {
+      if (stopping) return;
+      stopping = true;
+      setTurns(current => current.map(turn => (turn.id === typing ? { ...turn, stopping: true } : turn)));
+      stopChat(body.request_id).then(running => { if (!running) controller.abort(); }).catch(() => controller.abort());
+    };
+    try {
+      if (file && !replay) {
+        const result = await uploadAttachment(file, session, projectId, question => window.confirm(question), controller.signal);
+        body.attachment_id = result.attachment_id;
+        uploaded = true;
+        setTyping(result.saved_to_project ? `Đã thêm ${file.name} vào tài liệu dự án. Đang trả lời câu hỏi…`
+          : THINKING);
+      }
+      pendingRequest.save(projectId, body);
+      const answer = await streamChat(body, { onStatus: setTyping, onText: setDraft, onStep }, controller.signal);
+      pendingRequest.clear(projectId);
+      if (sessionRef.current !== session) return uploaded;  // the student moved to another conversation meanwhile
+      if (answer.task_status === "stopped") {
+        // Nothing was done or saved, and the open draft stays live. No «Thử lại» (owner, 2026-12-03): the student
+        // stopped it, and sends again when they want to.
+        setTurns(current => current.filter(turn => turn.id !== typing)
+          .concat({ id: nextId(), role: "error", text: answer.answer, stopped: true }));
+        return uploaded;
+      }
+      setTurns(current => current.filter(turn => turn.id !== typing)
+        .concat({ id: nextId(), role: "assistant", text: answer.answer, payload: answer, live: true }));
+      setLiveDraftId(draftOf(answer));
+      setAnnouncement(answer.answer);
+      refreshSessions();
+    } catch (error) {
+      pendingRequest.clear(projectId);
+      const sent = uploaded || !file;  // an upload that failed keeps the file in the box instead of a retry
+      const stopped = (error as Error).message === STOPPED || controller.signal.aborted;
+      const message = stopped && !sent ? "Đã dừng tải tệp lên; tệp và câu hỏi vẫn nằm trong ô soạn tin."
+        : stopped
+        ? "Đã dừng chờ. BK-Agent có thể vẫn đang xử lý; nếu xong, câu trả lời có trong cuộc trò chuyện này khi bạn mở lại."
+        : `${(error as Error).message}${sent ? " Bấm “Thử lại” (yêu cầu không bị làm hai lần) hoặc nhắn “tiếp tục” để kiểm tra." : ""}`;
+      setTurns(current => current.filter(turn => turn.id !== typing).concat({
+        id: nextId(), role: "error", retry: sent && !stopped ? body : undefined, text: message, stopped,
+      }));
+    } finally {
+      waiting.current = null;
+      stopCurrent.current = null;
+      busyRef.current = false;
+      setBusy(false);
+      composer.current?.focus();
+    }
+    return uploaded;
+  }, [notice, projectId, refreshSessions]);
+
+  // Load the conversation; on the first load also act on what brought the student here (OAuth return, a request
+  // interrupted by a reload, the question typed on the project page).
+  useEffect(() => {  // the models the picker lists, and this conversation's saved choice
+    let current = true;
+    setModel(AUTO);
+    api<ModelChoices>(`/v1/models/choices?session_id=${encodeURIComponent(sessionId)}`)
+      .then(value => { if (current) { setModelChoices(value); setModel(value.chosen ?? AUTO); } })
+      .catch(() => { if (current) setModelChoices(null); });
+    return () => { current = false; };
+  }, [sessionId]);
+  useEffect(() => {
+    let current = true;
+    setTurns([]);
+    touched.current = false;
+    setLiveDraftId(null);
+    let loaded: HistoryEntry[] = [];
+    loadHistory(sessionId, projectId).then(data => {
+      if (!current) return;
+      loaded = data.messages;
+      // History that arrives after the student already sent something goes before it, never over it.
+      const earlier = historyTurns(data.messages);
+      setTurns(shown => [...earlier, ...shown]);
+      if (!touched.current) setLiveDraftId(data.pending?.draft_id ?? null);
+    }).catch(() => { /* a new or unknown conversation starts empty */ }).finally(() => {
+      if (!current || started.current) return;
+      started.current = true;
+      const params = new URLSearchParams(window.location.search);
+      const google = params.get("google");
+      const mail = params.get("mail");
+      if ([...params.keys()].some(key => key !== "project_id")) {
+        window.history.replaceState(null, "", window.location.pathname + (projectId ? `?project_id=${encodeURIComponent(projectId)}` : ""));
+      }
+      if (mail) notice(MAIL_RESULT[mail] ?? MAIL_RESULT.failed);
+      if (params.get("connect") === "telegram") { resumeAfterTelegram.current = false; setTelegramOpen(true); }
+      const interrupted = pendingRequest.take(projectId);
+      const launch = takeLaunchQuestion(projectId) ?? (projectId ? params.get("question") : null);
+      if (google === "connected") ask("Tiếp tục công việc đang chờ");
+      else if (google) notice("Chưa kết nối được Google Calendar. Bạn có thể nhắn “kết nối Google” để thử lại.");
+      else if (interrupted && interrupted.session_id === sessionId) {
+        // A reload during the answer: the history may already end with it (then nothing is resent), or may not have
+        // the question yet (then it is shown again above the answer).
+        const lastAsked = loaded.map(entry => entry.role).lastIndexOf("user");
+        const sameQuestion = lastAsked >= 0 && loaded[lastAsked].text.trim() === interrupted.question.trim();
+        if (sameQuestion && loaded.slice(lastAsked + 1).some(entry => entry.role === "assistant")) pendingRequest.clear(projectId);
+        else ask(interrupted.question, { replay: interrupted, echo: !sameQuestion });
+      }
+      else if (launch) ask(launch);
+    });
+    return () => { current = false; };
+  }, [sessionId, projectId, ask, notice]);
+
+  useEffect(() => {
+    refreshSessions();
+    health().then(data => setHealthText({ text: `Đang kết nối · ${data.documents} đoạn tài liệu` }))
+      .catch(() => setHealthText({ text: "Không kết nối được ứng dụng local", error: true }));
+    refreshTelegram().catch(() => setTelegram(null));
+    if (projectId) {
+      getProject(projectId).then(value => { setProject(value); document.title = `${value.name} | BK-Copilot`; })
+        .catch(() => notice("Không tìm thấy dự án học tập."));
+    }
+  }, [projectId, refreshSessions, refreshTelegram, notice]);
+
+  useEffect(() => {
+    const node = messages.current;
+    if (node) node.scrollTop = node.scrollHeight;
+  }, [turns]);
+  useEffect(() => {
+    if (!titleMenu) return;
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !(event.target as Element).closest?.(".chat-title-wrap")) setTitleMenu(false);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
+  }, [titleMenu]);
+
+  const switchTo = useCallback((id: string | null) => {
+    if (busyRef.current || id === sessionRef.current) return;
+    setSessionId(chooseSession(projectId, id));
+  }, [projectId]);
+
+  // After a delete (here or in the search dialog): the open conversation that was deleted gives way to a new one.
+  const afterDelete = useCallback((id: string) => {
+    setSessions(current => current?.filter(item => item.id !== id) ?? current);
+    if (id === sessionRef.current) setSessionId(chooseSession(projectId, null));
+    refreshSessions();
+  }, [projectId, refreshSessions]);
+
+  const removeSession = async (item: Session) => {
+    if (busyRef.current || !window.confirm(deleteQuestion(item.title, projectId))) return;
+    try {
+      await deleteSession(item.id, projectId);
+    } catch (error) {
+      notice(`Chưa xóa được cuộc trò chuyện “${item.title}”: ${(error as Error).message}`);
+      return;
+    }
+    afterDelete(item.id);
+  };
+
+  const ctx: Omit<CardContext, "live"> = useMemo(() => ({
+    liveDraftId, busy, sessionId,
+    control: (control, draft, label) => ask(label, { control: { control, draft_id: draft.draft_id, draft_hash: draft.draft_hash ?? undefined } }),
+    answerCall: (answer, label) => ask(label, { control: { mcp_call: answer } }),
+    ask: question => { ask(question); },
+    openTelegram: resume => { resumeAfterTelegram.current = resume; setTelegramOpen(true); },
+  }), [ask, busy, liveDraftId, sessionId]);
+
+  const stop = useCallback(() => stopCurrent.current?.(), []);
+  useEffect(() => {  // Esc stops the running turn (the title menu's own Esc only closes the menu)
+    if (!busy) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector("dialog[open]")) stop();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [busy, stop]);
+  const retry = useCallback((body: ChatBody, turnId: string) => {
+    setTurns(current => current.filter(item => item.id !== turnId));
+    ask(body.question, { replay: body });
+  }, [ask]);
+
+  const copyTranscript = async () => {
+    const text = turns.filter(turn => turn.role === "user" || turn.role === "assistant")
+      .map(turn => `${turn.role === "user" ? "Bạn" : "BK-Copilot"}: ${turn.text}`).join("\n\n");
+    try { await navigator.clipboard.writeText(text); setCopyLabel("Đã sao chép"); } catch { setCopyLabel("Trình duyệt chặn sao chép"); }
+    window.setTimeout(() => { setCopyLabel("Sao chép cuộc trò chuyện"); setTitleMenu(false); }, 1200);
+  };
+
+  const title = project?.name ?? sessions?.find(item => item.id === sessionId)?.title ?? "Cuộc trò chuyện mới";
+  const asked = turns.some(turn => turn.role === "user");
+  const shown = showAll ? sessions ?? [] : (sessions ?? []).slice(0, RECENT);
+
+  const sidebar = <>
+    <section className="conversation-history" aria-label="Các cuộc trò chuyện cũ">
+      <h2>{showAll ? "Lịch sử" : "Gần đây"}</h2>
+      <div className="conversation-list">
+        {sessions === null ? (sessionsError ? <p className="conversation-empty">{sessionsError}</p> : null)
+          : !sessions.length ? <p className="conversation-empty">Chưa có cuộc trò chuyện nào</p>
+          : <>
+            {showAll && <button type="button" className="conversation-history-toggle" onClick={() => setShowAll(false)}>← Thu gọn</button>}
+            {shown.map(item => (
+              <div key={item.id} className="conversation-row">
+                <button type="button" title={item.title} disabled={busy && item.id !== sessionId}
+                        className={`conversation-item${item.id === sessionId ? " active" : ""}`}
+                        aria-current={item.id === sessionId ? "true" : undefined} onClick={() => switchTo(item.id)}>{item.title}</button>
+                <button type="button" className="conversation-delete" title="Xóa cuộc trò chuyện"
+                        aria-label={`Xóa cuộc trò chuyện ${item.title}`} disabled={busy}
+                        onClick={() => { void removeSession(item); }}>{Icons.trash}</button>
+              </div>
+            ))}
+            {!showAll && (sessions.length > RECENT || sessionsNext !== null) &&
+              <button type="button" className="conversation-history-toggle" onClick={() => setShowAll(true)}>Xem tất cả</button>}
+            {showAll && sessionsNext !== null &&
+              <button type="button" className="conversation-history-toggle" disabled={loadingMore} onClick={loadMoreSessions}>
+                {loadingMore ? "Đang tải…" : "Xem thêm"}</button>}
+          </>}
+      </div>
+    </section>
+    <section className="sidebar-note">
+      <p>{project ? `${project.subject || "Dự án học tập"} · ${project.student_goal || "Chưa đặt mục tiêu"}`
+        : "Ra lệnh trong chat để quản lý lịch cá nhân, nhận nhắc qua Telegram, chuẩn bị đăng ký HUST hoặc tra cứu tài liệu."}</p>
+      <span className={`status${healthText.error ? " error" : ""}`}>{healthText.text}</span>
+    </section>
+  </>;
+
+  return (
+    <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar} status={healthText.text}
+           onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete}>
+      <section className={`chat-panel${projectId ? " in-project" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
+        <header className="topbar">
+          <div className="chat-title-wrap">
+            <h1 className="chat-title">
+              <button type="button" aria-haspopup="menu" aria-expanded={titleMenu} aria-controls="chat-title-menu"
+                      onClick={() => setTitleMenu(value => !value)}>
+                <span>{title}</span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
+              </button>
+            </h1>
+            <div id="chat-title-menu" className="title-menu" role="menu" aria-label="Tùy chọn cuộc trò chuyện" hidden={!titleMenu}>
+              <button type="button" role="menuitem" onClick={copyTranscript}><span>{copyLabel}</span></button>
+              <button type="button" role="menuitem" onClick={() => { setTitleMenu(false); switchTo(null); }}><span>Cuộc trò chuyện mới</span></button>
+            </div>
+          </div>
+          {projectId && <a className="topbar-link" href={`/projects/${encodeURIComponent(projectId)}`}>Tổng quan dự án</a>}
+        </header>
+        {telegram?.delivery_review && <DeliveryReview review={telegram.delivery_review} onChange={refreshTelegram} />}
+        <div ref={messages} className="messages">
+          {!turns.length && !projectId && <ModelHint />}
+          {!turns.length && (
+            <article className="message assistant welcome">
+              <div className="avatar">BK</div>
+              <div className="bubble">
+                {projectId ? <p>Cùng học trong dự án này nhé. Bạn muốn bắt đầu từ đâu?</p> : <>
+                  <p>Xin chào! Mình có thể giúp gì cho bạn hôm nay?</p>
+                  <p>Hỏi học vụ, tạo lịch cá nhân, soạn đơn/email hoặc gửi tài liệu để cùng bắt đầu.</p>
+                  <div className="suggestions">
+                    {SUGGESTIONS.map(text => <button key={text} type="button" disabled={busy} onClick={() => { void ask(text); }}>{text}</button>)}
+                  </div>
+                </>}
+              </div>
+            </article>
+          )}
+          {turns.map(turn => <Message key={turn.id} turn={turn} ctx={ctx} onRetry={retry} />)}
+        </div>
+        {/* Only the newest answer is read aloud by screen readers, not the whole history again (plan item W8). */}
+        <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
+        <Composer ref={composer} projectId={projectId} busy={busy} onNotice={notice} onStop={stop}
+                  placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…" : asked ? "Trả lời BK-Copilot…" : "Bạn cần giúp gì hôm nay?"}
+                  onSend={(question, file) => ask(question, { file })}
+                  modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
+      </section>
+      <TelegramDialog open={telegramOpen} status={telegram} refresh={refreshTelegram}
+                      onClose={() => setTelegramOpen(false)}
+                      onPaired={() => {
+                        if (!resumeAfterTelegram.current) return;
+                        resumeAfterTelegram.current = false;
+                        setTelegramOpen(false);
+                        ask("Tiếp tục");
+                      }} />
+    </Shell>
+  );
+}

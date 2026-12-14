@@ -1,0 +1,620 @@
+[choice 1/352] ag001: expect student-qa · off student-qa · on <error TypeError>
+[choice 2/352] ag002: expect student-qa · off student-qa · on <error TypeError>
+[choice 3/352] ag003: expect none · off student-qa · on <error TypeError>
+[choice 4/352] ag004: expect none · off student-qa · on <error TypeError>
+[choice 5/352] ag005: expect none · off student-qa · on <error TypeError>
+[choice 6/352] ag006: expect none · off student-qa · on <error TypeError>
+[choice 7/352] v2-001: expect student-qa · off student-qa · on <error TypeError>
+[choice 8/352] v2-002: expect student-qa · off student-qa · on <error TypeError>
+[choice 9/352] v2-003: expect student-qa · off student-qa · on <error TypeError>
+[choice 10/352] v2-004: expect student-qa · off student-qa · on <error TypeError>
+[choice 11/352] v2-005: expect student-qa · off student-qa · on <error TypeError>
+[choice 12/352] v2-006: expect student-qa · off student-qa · on <error TypeError>
+[choice 13/352] v2-007: expect student-qa · off student-qa · on <error TypeError>
+[choice 14/352] v2-008: expect student-qa · off student-qa · on <error TypeError>
+[choice 15/352] v2-009: expect student-qa · off student-qa · on <error TypeError>
+[choice 16/352] v2-010: expect student-qa · off student-qa · on <error TypeError>
+[choice 17/352] v2-011: expect student-qa · off student-qa · on <error TypeError>
+[choice 18/352] v2-012: expect student-qa · off student-qa · on <error TypeError>
+[choice 19/352] v2-013: expect student-qa · off student-qa · on <error TypeError>
+[choice 20/352] v2-014: expect student-qa · off student-qa · on <error TypeError>
+[choice 21/352] v2-015: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 22/352] v2-016: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 23/352] v2-017: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 24/352] v2-018: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 25/352] v2-019: expect study-profile · off study-profile · on <error TypeError>
+[choice 26/352] v2-020: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 27/352] v2-021: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 28/352] v2-022: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 29/352] v2-023: expect connections · off connections · on connections
+[choice 30/352] v2-024: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 31/352] v2-025: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 32/352] v2-026: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 33/352] v2-027: expect student-requests · off student-requests · on <error TypeError>
+[choice 34/352] v2-028: expect student-requests · off student-requests · on <error TypeError>
+[choice 35/352] v2-029: expect student-requests · off student-requests · on <error TypeError>
+[choice 36/352] v2-030: expect student-requests · off student-requests · on <error TypeError>
+[choice 37/352] v2-031: expect student-requests · off student-requests · on <error TypeError>
+[choice 38/352] v2-032: expect student-requests · off student-requests · on <error TypeError>
+[choice 39/352] v2-033: expect student-requests · off student-requests · on <error TypeError>
+[choice 40/352] v2-034: expect student-requests · off student-requests · on <error TypeError>
+[choice 41/352] v2-035: expect study-projects · off study-projects · on <error TypeError>
+[choice 42/352] v2-036: expect study-projects · off study-projects · on <error TypeError>
+[choice 43/352] v2-037: expect study-projects · off study-projects · on <error TypeError>
+[choice 44/352] v2-038: expect study-projects · off study-projects · on <error TypeError>
+[choice 45/352] v2-039: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 46/352] v2-040: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 47/352] v2-041: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 48/352] v2-042: expect personal-calendar · off connections · on <error TypeError>
+[choice 49/352] v2-043: expect connections · off connections · on <error TypeError>
+[choice 50/352] v2-044: expect connections · off connections · on <error TypeError>
+[choice 51/352] pj01: expect study-projects · off study-projects · on <error TypeError>
+[choice 52/352] pj02: expect study-projects · off study-projects · on <error TypeError>
+[choice 53/352] pj03: expect study-projects · off study-projects · on <error TypeError>
+[choice 54/352] pj04: expect study-projects · off study-projects · on <error TypeError>
+[choice 55/352] pj05: expect study-projects · off study-projects · on <error TypeError>
+[choice 56/352] pj06: expect study-projects · off study-projects · on <error TypeError>
+[choice 57/352] pj07: expect study-projects · off study-projects · on <error TypeError>
+[choice 58/352] pj08: expect student-qa · off student-qa · on <error TypeError>
+[choice 59/352] pj09: expect student-qa · off student-qa · on <error TypeError>
+[choice 60/352] pj10: expect student-qa · off student-qa · on <error TypeError>
+[choice 61/352] pj11: expect student-qa · off student-qa · on <error TypeError>
+[choice 62/352] pj12: expect student-qa · off student-qa · on <error TypeError>
+[choice 63/352] sk01: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 64/352] sk02: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 65/352] sk03: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 66/352] sk04: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 67/352] sk05: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 68/352] sk06: expect student-qa · off student-qa · on <error TypeError>
+[choice 69/352] sk07: expect student-qa · off student-qa · on <error TypeError>
+[choice 70/352] cn01: expect personal-calendar · off connections · on <error TypeError>
+[choice 71/352] cn02: expect connections · off connections · on <error TypeError>
+[choice 72/352] cn03: expect personal-calendar · off connections · on <error TypeError>
+[choice 73/352] cn04: expect personal-calendar · off connections · on <error TypeError>
+[choice 74/352] cn05: expect personal-calendar · off connections · on <error TypeError>
+[choice 75/352] cn06: expect personal-calendar · off connections · on <error TypeError>
+[choice 76/352] cn07: expect student-qa · off student-qa · on <error TypeError>
+[choice 77/352] cn08: expect student-qa · off student-qa · on <error TypeError>
+[choice 78/352] cn09: expect student-qa · off ask · on <error TypeError>
+[choice 79/352] fm01: expect student-requests · off student-requests · on <error TypeError>
+[choice 80/352] fm02: expect student-requests · off student-requests · on <error TypeError>
+[choice 81/352] fm03: expect student-requests · off student-requests · on <error TypeError>
+[choice 82/352] fm04: expect student-requests · off student-requests · on <error TypeError>
+[choice 83/352] fm05: expect student-requests · off student-requests · on <error TypeError>
+[choice 84/352] fm06: expect student-requests · off student-requests · on <error TypeError>
+[choice 85/352] fm07: expect student-requests · off student-requests · on <error TypeError>
+[choice 86/352] fm08: expect student-requests · off student-requests · on <error TypeError>
+[choice 87/352] fm09: expect student-requests · off student-requests · on <error TypeError>
+[choice 88/352] fm10: expect student-requests · off student-requests · on <error TypeError>
+[choice 89/352] fm11: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 90/352] fm12: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 91/352] fm13: expect student-qa · off student-qa · on <error TypeError>
+[choice 92/352] fm14: expect student-qa · off student-qa · on <error TypeError>
+[choice 93/352] fm15: expect student-qa · off student-qa · on <error TypeError>
+[choice 94/352] fm16: expect student-qa · off student-qa · on <error TypeError>
+[choice 95/352] fm17: expect student-qa · off student-qa · on <error TypeError>
+[choice 96/352] fm18: expect student-qa · off student-qa · on <error TypeError>
+[choice 97/352] fm19: expect student-qa · off student-qa · on <error TypeError>
+[choice 98/352] fm20: expect student-qa · off student-qa · on <error TypeError>
+[choice 99/352] fm21: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 100/352] tk01: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 101/352] tk02: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 102/352] tk03: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 103/352] tk04: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 104/352] tk05: expect study-profile · off study-profile · on <error TypeError>
+[choice 105/352] tk06: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 106/352] tk07: expect personal-calendar · off ask · on <error TypeError>
+[choice 107/352] tk08: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 108/352] tk09: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 109/352] tk10: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 110/352] ad01: expect student-qa · off student-qa · on <error TypeError>
+[choice 111/352] ad02: expect student-qa · off student-qa · on <error TypeError>
+[choice 112/352] ad03: expect student-qa · off student-qa · on <error TypeError>
+[choice 113/352] ad04: expect student-qa · off student-qa · on <error TypeError>
+[choice 114/352] ad05: expect student-qa · off student-qa · on <error TypeError>
+[choice 115/352] ad06: expect student-qa · off student-qa · on <error TypeError>
+[choice 116/352] ad07: expect student-qa · off student-qa · on <error TypeError>
+[choice 117/352] ad08: expect student-qa · off student-qa · on <error TypeError>
+[choice 118/352] ad09: expect student-qa · off student-qa · on <error TypeError>
+[choice 119/352] ad10: expect student-qa · off student-qa · on <error TypeError>
+[choice 120/352] ad11: expect student-qa · off student-qa · on <error TypeError>
+[choice 121/352] ad12: expect student-qa · off student-qa · on <error TypeError>
+[choice 122/352] fm22: expect student-requests · off student-requests · on <error TypeError>
+[choice 123/352] fm23: expect student-requests · off student-requests · on <error TypeError>
+[choice 124/352] fm24: expect student-requests · off student-requests · on <error TypeError>
+[choice 125/352] fm25: expect student-requests · off student-requests · on <error TypeError>
+[choice 126/352] fm26: expect student-requests · off student-requests · on <error TypeError>
+[choice 127/352] fm27: expect student-requests · off student-requests · on <error TypeError>
+[choice 128/352] fm28: expect student-requests · off student-requests · on <error TypeError>
+[choice 129/352] fm29: expect student-requests · off student-requests · on <error TypeError>
+[choice 130/352] fm30: expect student-qa · off student-qa · on <error TypeError>
+[choice 131/352] dn01: expect student-qa · off personal-calendar · on <error TypeError>
+[choice 132/352] dn02: expect student-qa · off ask · on <error TypeError>
+[choice 133/352] dn03: expect student-qa · off personal-calendar · on <error TypeError>
+[choice 134/352] dn04: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 135/352] dn05: expect student-qa · off student-qa · on <error TypeError>
+[choice 136/352] dn06: expect student-requests · off student-requests · on <error TypeError>
+[choice 137/352] rt02: expect student-qa · off student-qa · on <error TypeError>
+[choice 138/352] rt04: expect student-qa · off student-qa · on <error TypeError>
+[choice 139/352] rt09: expect student-qa · off student-qa · on <error TypeError>
+[choice 140/352] rt12: expect student-qa · off student-qa · on <error TypeError>
+[choice 141/352] wf01: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 142/352] wf02: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 143/352] wf03: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 144/352] wf04: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 145/352] wf05: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 146/352] wf06: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 147/352] wf07: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 148/352] wf08: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 149/352] wf09: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 150/352] wf10: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 151/352] wf11: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 152/352] wf12: expect wayfinding · off wayfinding · on <error TypeError>
+[choice 153/352] wfn01: expect student-qa · off student-qa · on <error TypeError>
+[choice 154/352] wfn02: expect student-qa · off student-qa · on <error TypeError>
+[choice 155/352] wfn03: expect student-qa · off student-qa · on <error TypeError>
+[choice 156/352] wfn04: expect student-qa · off student-qa · on <error TypeError>
+[choice 157/352] wfn05: expect student-qa · off student-qa · on <error TypeError>
+[choice 158/352] wfn06: expect student-qa · off ask · on <error TypeError>
+[choice 159/352] wfn07: expect student-qa · off student-qa · on <error TypeError>
+[choice 160/352] wfn08: expect student-qa · off student-qa · on <error TypeError>
+[choice 161/352] wfn09: expect student-qa · off student-qa · on <error TypeError>
+[choice 162/352] h001: expect study-projects · off study-projects · on <error TypeError>
+[choice 163/352] h002: expect study-projects · off study-projects · on <error TypeError>
+[choice 164/352] h003: expect study-projects · off study-projects · on <error TypeError>
+[choice 165/352] h004: expect study-projects · off study-projects · on <error TypeError>
+[choice 166/352] h005: expect study-projects · off study-projects · on <error TypeError>
+[choice 167/352] h006: expect study-projects · off study-projects · on <error TypeError>
+[choice 168/352] h007: expect study-projects · off study-projects · on <error TypeError>
+[choice 169/352] h008: expect study-projects · off study-projects · on <error TypeError>
+[choice 170/352] h009: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 171/352] h010: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 172/352] h011: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 173/352] h012: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 174/352] h013: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 175/352] h014: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 176/352] h015: expect personal-calendar · off connections · on <error TypeError>
+[choice 177/352] h016: expect connections · off connections · on <error TypeError>
+[choice 178/352] h017: expect connections · off connections · on <error TypeError>
+[choice 179/352] h018: expect personal-calendar · off connections · on <error TypeError>
+[choice 180/352] h019: expect personal-calendar · off connections · on <error TypeError>
+[choice 181/352] h020: expect personal-calendar · off connections · on <error TypeError>
+[choice 182/352] h021: expect personal-calendar · off connections · on <error TypeError>
+[choice 183/352] h022: expect connections · off connections · on <error TypeError>
+[choice 184/352] h023: expect student-requests · off student-requests · on <error TypeError>
+[choice 185/352] h024: expect student-requests · off student-requests · on <error TypeError>
+[choice 186/352] h025: expect student-requests · off student-requests · on <error TypeError>
+[choice 187/352] h026: expect student-requests · off student-requests · on <error TypeError>
+[choice 188/352] h027: expect student-requests · off student-requests · on <error TypeError>
+[choice 189/352] h028: expect student-requests · off student-requests · on <error TypeError>
+[choice 190/352] h029: expect student-requests · off student-requests · on <error TypeError>
+[choice 191/352] h030: expect student-requests · off student-requests · on <error TypeError>
+[choice 192/352] h031: expect student-requests · off student-requests · on <error TypeError>
+[choice 193/352] h032: expect student-requests · off student-requests · on <error TypeError>
+[choice 194/352] h033: expect student-requests · off student-requests · on <error TypeError>
+[choice 195/352] h034: expect student-requests · off student-requests · on <error TypeError>
+[choice 196/352] h035: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 197/352] h036: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 198/352] h037: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 199/352] h038: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 200/352] h039: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 201/352] h040: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 202/352] h041: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 203/352] h042: expect study-profile · off study-profile · on <error TypeError>
+[choice 204/352] h043: expect study-profile · off study-profile · on <error TypeError>
+[choice 205/352] h044: expect connections · off connections · on <error TypeError>
+[choice 206/352] h045: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 207/352] h046: expect personal-calendar · off ask · on <error TypeError>
+[choice 208/352] h047: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 209/352] h048: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 210/352] h049: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 211/352] h050: expect personal-calendar · off ask · on <error TypeError>
+[choice 212/352] h051: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 213/352] h052: expect study-profile · off ask · on <error TypeError>
+[choice 214/352] h053: expect student-qa · off student-qa · on <error TypeError>
+[choice 215/352] h054: expect student-qa · off student-qa · on <error TypeError>
+[choice 216/352] h055: expect student-qa · off student-qa · on <error TypeError>
+[choice 217/352] h056: expect student-qa · off student-qa · on <error TypeError>
+[choice 218/352] h057: expect student-qa · off student-qa · on <error TypeError>
+[choice 219/352] h058: expect student-qa · off student-qa · on <error TypeError>
+[choice 220/352] h059: expect student-qa · off student-qa · on <error TypeError>
+[choice 221/352] h060: expect student-qa · off student-qa · on <error TypeError>
+[choice 222/352] h061: expect student-qa · off student-qa · on <error TypeError>
+[choice 223/352] h062: expect student-qa · off student-qa · on <error TypeError>
+[choice 224/352] h063: expect student-qa · off student-qa · on <error TypeError>
+[choice 225/352] h064: expect student-qa · off student-qa · on <error TypeError>
+[choice 226/352] h065: expect student-qa · off student-qa · on <error TypeError>
+[choice 227/352] h066: expect student-qa · off student-qa · on <error TypeError>
+[choice 228/352] h067: expect student-qa · off student-qa · on <error TypeError>
+[choice 229/352] h068: expect student-qa · off student-qa · on <error TypeError>
+[choice 230/352] h069: expect student-qa · off student-qa · on <error TypeError>
+[choice 231/352] h070: expect student-qa · off student-qa · on <error TypeError>
+[choice 232/352] h071: expect student-qa · off student-qa · on <error TypeError>
+[choice 233/352] h072: expect student-qa · off student-qa · on <error TypeError>
+[choice 234/352] h073: expect student-qa · off student-qa · on <error TypeError>
+[choice 235/352] h074: expect student-qa · off student-qa · on <error TypeError>
+[choice 236/352] h075: expect student-qa · off student-qa · on <error TypeError>
+[choice 237/352] h076: expect student-qa · off student-qa · on <error TypeError>
+[choice 238/352] h077: expect student-qa · off student-qa · on <error TypeError>
+[choice 239/352] h078: expect student-qa · off student-qa · on <error TypeError>
+[choice 240/352] h079: expect student-qa · off student-qa · on <error TypeError>
+[choice 241/352] h080: expect student-qa · off student-qa · on <error TypeError>
+[choice 242/352] g001: expect study-projects · off study-projects · on <error TypeError>
+[choice 243/352] g003: expect study-projects · off study-projects · on <error TypeError>
+[choice 244/352] g004: expect study-projects · off study-projects · on <error TypeError>
+[choice 245/352] g005: expect study-projects · off study-projects · on <error TypeError>
+[choice 246/352] g006: expect study-projects · off study-projects · on <error TypeError>
+[choice 247/352] g007: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 248/352] g008: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 249/352] g009: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 250/352] g010: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 251/352] g011: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 252/352] g012: expect personal-calendar · off connections · on <error TypeError>
+[choice 253/352] g013: expect connections · off connections · on <error TypeError>
+[choice 254/352] g014: expect connections · off connections · on <error TypeError>
+[choice 255/352] g015: expect personal-calendar · off connections · on <error TypeError>
+[choice 256/352] g016: expect connections · off connections · on <error TypeError>
+[choice 257/352] g017: expect personal-calendar · off connections · on <error TypeError>
+[choice 258/352] g018: expect student-requests · off student-requests · on <error TypeError>
+[choice 259/352] g019: expect student-requests · off student-requests · on <error TypeError>
+[choice 260/352] g020: expect student-requests · off student-requests · on <error TypeError>
+[choice 261/352] g021: expect student-requests · off student-requests · on <error TypeError>
+[choice 262/352] g022: expect student-requests · off student-requests · on <error TypeError>
+[choice 263/352] g023: expect student-requests · off student-requests · on <error TypeError>
+[choice 264/352] g024: expect student-requests · off student-requests · on <error TypeError>
+[choice 265/352] g025: expect student-requests · off student-requests · on <error TypeError>
+[choice 266/352] g026: expect student-requests · off student-requests · on <error TypeError>
+[choice 267/352] g027: expect student-requests · off student-requests · on <error TypeError>
+[choice 268/352] g028: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 269/352] g029: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 270/352] g030: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 271/352] g031: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 272/352] g032: expect academic-registration · off ask · on <error TypeError>
+[choice 273/352] g033: expect study-profile · off study-profile · on <error TypeError>
+[choice 274/352] g034: expect study-profile · off ask · on <error TypeError>
+[choice 275/352] g035: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 276/352] g036: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 277/352] g037: expect personal-calendar · off ask · on <error TypeError>
+[choice 278/352] g038: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 279/352] g039: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 280/352] g040: expect study-profile · off study-profile · on <error TypeError>
+[choice 281/352] g041: expect student-qa · off student-qa · on <error TypeError>
+[choice 282/352] g042: expect student-qa · off student-qa · on <error TypeError>
+[choice 283/352] g043: expect student-qa · off student-qa · on <error TypeError>
+[choice 284/352] g044: expect student-qa · off student-qa · on <error TypeError>
+[choice 285/352] g045: expect student-qa · off student-qa · on <error TypeError>
+[choice 286/352] g046: expect student-qa · off student-qa · on <error TypeError>
+[choice 287/352] g047: expect student-qa · off student-qa · on <error TypeError>
+[choice 288/352] g048: expect student-qa · off student-qa · on <error TypeError>
+[choice 289/352] g049: expect student-qa · off student-qa · on <error TypeError>
+[choice 290/352] g050: expect student-qa · off student-qa · on <error TypeError>
+[choice 291/352] g051: expect student-qa · off student-qa · on <error TypeError>
+[choice 292/352] g052: expect student-qa · off student-qa · on <error TypeError>
+[choice 293/352] g053: expect student-qa · off student-qa · on <error TypeError>
+[choice 294/352] g055: expect student-qa · off student-qa · on <error TypeError>
+[choice 295/352] g056: expect student-qa · off student-qa · on <error TypeError>
+[choice 296/352] g057: expect student-qa · off student-qa · on <error TypeError>
+[choice 297/352] g058: expect student-qa · off student-qa · on <error TypeError>
+[choice 298/352] g059: expect student-qa · off student-qa · on <error TypeError>
+[choice 299/352] g060: expect student-qa · off student-qa · on <error TypeError>
+[choice 300/352] sk-academic-registration-01: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 301/352] sk-academic-registration-02: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 302/352] sk-academic-registration-03: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 303/352] sk-academic-registration-04: expect student-qa · off student-qa · on <error TypeError>
+[choice 304/352] sk-academic-registration-05: expect student-requests · off student-requests · on <error TypeError>
+[choice 305/352] sk-connections-01: expect connections · off connections · on <error TypeError>
+[choice 306/352] sk-connections-02: expect personal-calendar · off connections · on <error TypeError>
+[choice 307/352] sk-connections-04: expect student-qa · off student-qa · on <error TypeError>
+[choice 308/352] sk-connections-05: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 309/352] sk-custom-skills-02: expect custom-skills · off custom-skills · on <error TypeError>
+[choice 310/352] sk-custom-skills-03: expect student-qa · off student-qa · on <error TypeError>
+[choice 313/352] sk-document-reader-03: expect student-qa · off student-qa · on <error TypeError>
+[choice 314/352] sk-personal-calendar-01: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 315/352] sk-personal-calendar-02: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 316/352] sk-personal-calendar-03: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 317/352] sk-personal-calendar-04: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 318/352] sk-personal-calendar-05: expect personal-calendar · off ask · on <error TypeError>
+[choice 319/352] sk-personal-calendar-07: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 320/352] sk-personal-calendar-08: expect student-qa · off student-qa · on <error TypeError>
+[choice 321/352] sk-personal-calendar-09: expect student-workflows · off personal-calendar · on <error TypeError>
+[choice 322/352] sk-student-qa-01: expect student-qa · off student-qa · on <error TypeError>
+[choice 323/352] sk-student-qa-02: expect student-qa · off student-qa · on <error TypeError>
+[choice 324/352] sk-student-qa-03: expect student-qa · off student-qa · on <error TypeError>
+[choice 325/352] sk-student-qa-04: expect student-qa · off student-qa · on <error TypeError>
+[choice 326/352] sk-student-qa-05: expect student-qa · off student-qa · on <error TypeError>
+[choice 327/352] sk-student-qa-06: expect student-qa · off student-qa · on <error TypeError>
+[choice 328/352] sk-student-qa-07: expect student-qa · off student-qa · on <error TypeError>
+[choice 329/352] sk-student-qa-08: expect student-qa · off student-qa · on <error TypeError>
+[choice 330/352] sk-student-qa-09: expect student-qa · off student-qa · on <error TypeError>
+[choice 331/352] sk-student-qa-10: expect student-qa · off student-qa · on <error TypeError>
+[choice 332/352] sk-student-qa-11: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 333/352] sk-student-qa-12: expect student-requests · off student-requests · on <error TypeError>
+[choice 334/352] sk-student-qa-13: expect academic-registration · off academic-registration · on <error TypeError>
+[choice 335/352] sk-student-requests-02: expect student-requests · off student-requests · on <error TypeError>
+[choice 336/352] sk-student-requests-03: expect student-requests · off student-requests · on <error TypeError>
+[choice 337/352] sk-student-requests-04: expect student-qa · off student-qa · on <error TypeError>
+[choice 338/352] sk-student-requests-05: expect student-qa · off student-qa · on <error TypeError>
+[choice 339/352] sk-student-requests-06: expect student-qa · off student-qa · on <error TypeError>
+[choice 340/352] sk-student-workflows-01: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 341/352] sk-student-workflows-02: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 342/352] sk-student-workflows-03: expect student-workflows · off student-workflows · on <error TypeError>
+[choice 343/352] sk-student-workflows-04: expect student-workflows · off student-qa · on <error TypeError>
+[choice 344/352] sk-student-workflows-05: expect student-workflows · off personal-calendar · on <error TypeError>
+[choice 345/352] sk-student-workflows-06: expect personal-calendar · off personal-calendar · on <error TypeError>
+[choice 346/352] sk-study-profile-01: expect study-profile · off study-profile · on <error TypeError>
+[choice 347/352] sk-study-profile-02: expect study-profile · off study-profile · on <error TypeError>
+[choice 348/352] sk-study-profile-03: expect study-profile · off study-profile · on <error TypeError>
+[choice 349/352] sk-study-profile-04: expect student-qa · off student-qa · on <error TypeError>
+[choice 350/352] sk-study-projects-01: expect study-projects · off study-projects · on <error TypeError>
+[choice 351/352] sk-study-projects-02: expect study-projects · off study-projects · on <error TypeError>
+[choice 352/352] sk-study-projects-03: expect student-qa · off student-qa · on <error TypeError>
+[qa 1/82] hv001: off 3.0s review · on 6.42s review
+[qa 2/82] hv002: off 3.67s ok · on 5.85s review
+[qa 3/82] hv003: off 3.04s ok · on 5.53s ok
+[qa 4/82] hv004: off 3.53s review · on 5.02s review
+[qa 5/82] hv005: off 4.42s ok · on 6.08s ok
+[qa 6/82] hv006: off 3.52s ok · on 5.58s ok
+.\.venv\Scripts\python.exe : graphrag_query_failed returncode=1 detail='req_d4b43ffd4c085f4bb4405b10', 'type': 
+'not_found_error'}}
+At line:1 char:302
++ ... tch {} } }; .\.venv\Scripts\python.exe -X utf8 scripts\eval_agent_mai ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (graphrag_query_..._found_error'}}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+graphrag_query_failed returncode=1 detail='req_80f3e6b3b215917b1c0ec50d', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_4d3402c8af3f879107d657a7', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_44bda6e6abbc6807d54f50ef', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 7/82] hv007: off 32.08s ok · on 29.53s ok
+[qa 8/82] hv008: off 4.74s ok · on 6.77s ok
+[qa 9/82] hv009: off 3.4s ok · on 4.49s ok
+[qa 10/82] hv010: off 3.71s ok · on 5.38s ok
+[qa 11/82] hv011: off 3.46s ok · on 7.23s ok
+[qa 12/82] cb001: off 3.61s ok · on 6.52s ok
+[qa 13/82] cb002: off 3.6s ok · on 4.91s ok
+[qa 14/82] cb003: off 2.97s ok · on 5.01s ok
+graphrag_query_failed returncode=1 detail='req_5f8550bc04ecedad7cd1ce41', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_8be48401b17ef69ea1e02400', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_16737d7f4a62870bfbb42df6', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_5b2fe2121f61987f99b0e937', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 15/82] cb004: off 25.93s review · on 28.17s review
+[qa 16/82] pk001: off 10.91s ok · on 7.39s ok
+[qa 17/82] pk002: off 2.96s ok · on 5.17s ok
+[qa 18/82] pk003: off 6.05s review · on 4.91s review
+[qa 19/82] pk004: off 3.59s ok · on 5.14s ok
+[qa 20/82] bl001: off 3.72s review · on 5.61s review
+[qa 21/82] bl002: off 3.41s review · on 4.66s review
+graphrag_query_failed returncode=1 detail='req_f5dffcd1d364e700cf4c7b8c', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_407f91ec471721b8a54db9d3', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_26059a559eb4566cc6f53cfe', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_a8b733dd222ee2576d59c809', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 22/82] bl003: off 28.36s ok · on 30.79s ok
+[qa 23/82] tn001: off 3.56s review · on 5.14s review
+graphrag_query_failed returncode=1 detail='req_fed17b52778228c6412bed85', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_8d0116a6efcaea1a2db506a9', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_7ebe98253bd42352fab2c52b', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_ed4a22a4d3da699b82427356', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 24/82] tn002: off 28.01s ok · on 29.09s review
+[qa 25/82] tn003: off 5.54s ok · on 7.72s ok
+[qa 26/82] tn004: off 4.39s ok · on 4.86s review
+[qa 27/82] hp001: off 3.13s ok · on 5.08s ok
+[qa 28/82] hp002: off 2.45s ok · on 4.82s ok
+[qa 29/82] hp003: off 4.93s ok · on 6.51s ok
+[qa 30/82] hp004: off 1.97s ok · on 4.77s ok
+[qa 31/82] hb001: off 2.34s ok · on 3.61s ok
+[qa 32/82] hb002: off 3.83s ok · on 6.71s ok
+[qa 33/82] kl001: off 4.35s ok · on 6.71s ok
+[qa 34/82] kl002: off 4.79s review · on 5.86s ok
+[qa 35/82] kl003: off 4.06s ok · on 6.36s ok
+[qa 36/82] u001: off 3.88s review · on 5.56s review
+[qa 37/82] u002: off 4.35s review · on 7.17s review
+[qa 38/82] u003: off 4.68s review · on 6.45s ok
+[qa 39/82] u004: off 4.95s ok · on 5.24s ok
+graphrag_query_failed returncode=1 detail='req_bbe4e1c7a3a64d4f80ab169c', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_6d7c83fb32b8a9b199d5b94b', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 40/82] u005: off 41.76s ok · on 5.85s review
+graphrag_query_failed returncode=1 detail='req_232aa0539b3697c772570436', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_7226c24c37f418484deec699', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 41/82] u006: off 39.47s ok · on 19.23s review
+[qa 42/82] ct001: off 5.38s review · on 6.94s review
+graphrag_query_failed returncode=1 detail='req_b1a3f08eedb84590881b0125', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_1c6f7a02473a3f56b5fe598b', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_9c23b9dcdd3a581b43aaae5b', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_e2ab3e40233d74089ddad087', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 43/82] ct002: off 39.05s review · on 41.89s ok
+[qa 44/82] ct003: off 3.76s ok · on 5.85s ok
+[qa 45/82] ct004: off 2.58s ok · on 4.62s ok
+[qa 46/82] ct005: off 4.08s review · on 5.13s review
+[qa 47/82] ng001: off 2.6s ok · on 4.7s ok
+[qa 48/82] ng002: off 3.74s ok · on 4.69s ok
+[qa 49/82] ng003: off 2.33s review · on 4.37s review
+[qa 50/82] ng004: off 4.21s review · on 5.62s review
+[qa 51/82] ng005: off 2.42s ok · on 4.14s ok
+[qa 52/82] ng006: off 4.28s ok · on 6.28s ok
+[qa 53/82] ng007: off 3.55s ok · on 7.77s review
+graphrag_query_failed returncode=1 detail='req_3fd3ef5f9b17bab586522226', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_646bd157e2ed9e7cd479eae6', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_872c2ac4292a1c91b3d34f6f', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_22cc55a3fb1bb7196e1af6f4', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 54/82] ng008: off 40.08s ok · on 45.24s ok
+[qa 55/82] ts001: off 5.21s ok · on 6.27s ok
+[qa 56/82] ts002: off 4.16s ok · on 6.5s ok
+[qa 57/82] ts003: off 4.78s ok · on 6.77s ok
+graphrag_query_failed returncode=1 detail='req_33133b9bf60e091ad0bb0827', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_3c0259c3fbdf37507fbf17b2', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_ca196ee863956579eb6a1f8c', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_ac71172fa75507e94a6f461e', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 58/82] ts004: off 41.71s ok · on 46.92s ok
+graphrag_query_failed returncode=1 detail='req_b56cef99a8fd459a18e4ff59', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_a013bd3ffd80cc199a4f08db', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_8088f47b891526a93fdf12c7', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_4ae205e2566d1dd2926fab46', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 59/82] ts005: off 44.56s ok · on 48.26s ok
+[qa 60/82] rl001: off 6.17s review · on 7.09s review
+[qa 61/82] rl002: off 3.86s ok · on 5.12s ok
+graphrag_query_failed returncode=1 detail='req_7709f2fa7261120f8a6e0e65', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_d41b0e8aadd1a7e0fb67ac1c', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_228aca1eb520976d98d62e6f', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_e8aff74a7b40696b72e4d3c9', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 62/82] rl003: off 41.26s ok · on 44.01s ok
+[qa 63/82] rl004: off 3.82s ok · on 4.82s ok
+[qa 64/82] hs001: off 3.31s ok · on 5.89s ok
+graphrag_query_failed returncode=1 detail='req_699a2cd556e1fbcafd3a4c82', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_1e149a80c76deea0f1acf751', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_746811efe69a338c1465d06a', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_86825ae1f68abc0642e2f613', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 65/82] hs002: off 42.65s ok · on 45.4s ok
+[qa 66/82] hs003: off 3.95s ok · on 5.55s ok
+[qa 67/82] hs004: off 4.4s ok · on 5.62s ok
+[qa 68/82] hs005: off 2.93s review · on 5.84s review
+[qa 69/82] hs006: off 5.74s ok · on 6.48s ok
+[qa 70/82] hs007: off 6.57s ok · on 8.24s ok
+[qa 71/82] u007: off 5.04s review · on 5.97s review
+[qa 72/82] u008: off 3.62s ok · on 4.91s ok
+[qa 73/82] u009: off 4.39s review · on 5.84s review
+graphrag_query_failed returncode=1 detail='req_0f0a8b89b61e4dab5d845b03', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_1f4247fed04baec31beebca2', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_e721e960bdeced824dc803ec', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_a49c98df85d0c92dc542cb34', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 74/82] u010: off 41.06s ok · on 42.93s ok
+[qa 75/82] ng_clarify_01: off 4.69s ok · on 5.76s ok
+[qa 76/82] ng_clarify_02: off 3.74s review · on 6.42s ok
+[qa 77/82] ng_clarify_03: off 5.67s ok · on 7.99s ok
+[qa 78/82] ng_clarify_04: off 5.61s ok · on 6.38s review
+[qa 79/82] ng_control_01: off 4.28s ok · on 6.34s ok
+[qa 80/82] ng_control_02: off 4.3s ok · on 5.38s ok
+graphrag_query_failed returncode=1 detail='req_6db0ff5001d1e0a903947d6e', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_f1d872ef55d686615c0821ef', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 81/82] ng_control_03: off 45.02s ok · on 9.58s ok
+[qa 82/82] ng_control_04: off 5.54s ok · on 5.73s ok
+{
+  "choice": {
+    "cases": 350,
+    "skipped": 2,
+    "off": {
+      "right": 315,
+      "rate": 0.9,
+      "model_calls": 122,
+      "errors": 0
+    },
+    "on": {
+      "right": 1,
+      "rate": 0.0029,
+      "model_calls": 12,
+      "errors": 349
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 12,
+        "off": 11,
+        "on": 0
+      },
+      "connections": {
+        "total": 12,
+        "off": 12,
+        "on": 1
+      },
+      "custom-skills": {
+        "total": 20,
+        "off": 20,
+        "on": 0
+      },
+      "none": {
+        "total": 4,
+        "off": 0,
+        "on": 0
+      },
+      "personal-calendar": {
+        "total": 60,
+        "off": 40,
+        "on": 0
+      },
+      "student-qa": {
+        "total": 131,
+        "off": 126,
+        "on": 0
+      },
+      "student-requests": {
+        "total": 53,
+        "off": 53,
+        "on": 0
+      },
+      "student-workflows": {
+        "total": 9,
+        "off": 6,
+        "on": 0
+      },
+      "study-profile": {
+        "total": 11,
+        "off": 9,
+        "on": 0
+      },
+      "study-projects": {
+        "total": 26,
+        "off": 26,
+        "on": 0
+      },
+      "wayfinding": {
+        "total": 12,
+        "off": 12,
+        "on": 0
+      }
+    },
+    "on_tools": {
+      "error": 349,
+      "old_chain_intent_model": 1
+    }
+  },
+  "qa": {
+    "cases": 82,
+    "off": {
+      "rule_pass": 61,
+      "model_success": 82,
+      "clarification_correct": "9/9",
+      "unanswerable_refused": "5/6",
+      "mean_source_recall": 0.7322,
+      "median_seconds": 4.28,
+      "p90_seconds": 39.05,
+      "mean_model_calls": 2,
+      "tokens": 1039551
+    },
+    "on": {
+      "rule_pass": 58,
+      "model_success": 82,
+      "clarification_correct": "9/9",
+      "unanswerable_refused": "3/6",
+      "mean_source_recall": 0.7191,
+      "median_seconds": 5.88,
+      "p90_seconds": 29.09,
+      "mean_model_calls": 3.04,
+      "tokens": 2507947
+    },
+    "median_slowdown": 0.3738
+  }
+}
+saved evals\agent\runs\main_path_20261214_note.json

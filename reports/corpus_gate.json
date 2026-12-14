@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "requirements": {
+    "imported": 136,
+    "not_applicable": 58
+  },
+  "priorities": {
+    "P0": 10,
+    "P1": 17,
+    "P2": 167
+  },
+  "questions": 194,
+  "files": 2341,
+  "indexed_source_ids": 187,
+  "unchecked_gap_questions": [],
+  "errors": []
+}

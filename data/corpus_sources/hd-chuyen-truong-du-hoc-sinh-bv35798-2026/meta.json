@@ -1,0 +1,27 @@
+{
+  "url": "https://e.hust.edu.vn/students/news/huong-dan-thu-tuc-chuyen-truong-danh-cho-du-hoc-sinh-va-sinh-vien-quoc-te-35798-post-G7znk4mlrYhWqv6Z5ny3",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "4e29aa7893671b32fb71be7a8681b96f795ab09236b578e609282ddbbba26875",
+  "bytes": 17875,
+  "content_type": "text/html",
+  "posted_on": null,
+  "links": [
+    {
+      "text": "dt@hust.edu.vn",
+      "href": "mailto:dt@hust.edu.vn"
+    },
+    {
+      "text": "Tải file hướng dẫn tại đây",
+      "href": "https://ctt.hust.edu.vn/Upload/Nguyen Quoc Dat/files/DTDH_huongdan/HD%20chuyen%20truong%20SV%20hoc%20nuoc%20ngoai%20ve%20VN.pdf"
+    }
+  ],
+  "embedded_images": 0,
+  "url_moved": {
+    "from": "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35798",
+    "linked_from_before": null,
+    "checked_on": "2026-12-03",
+    "reason": "ctt.hust.edu.vn ngừng hoạt động (chuyển sang e.hust.edu.vn)",
+    "check": "bài cùng mã 35798 trên e.hust.edu.vn («Hướng dẫn thủ tục chuyển trường dành cho du học sinh và sinh viên quốc tế»); tỉ lệ cụm 3 từ của extracted.txt có trong bài mới: 0.95"
+  }
+}

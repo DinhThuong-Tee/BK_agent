@@ -1,0 +1,204 @@
+"""The contract every built-in skill declares in its own ``skills/<folder>/scripts/skill.py`` as ``SKILL``.
+
+``skills/registry.py`` collects the declarations; nothing else needs editing to add a skill. A skill is
+plain data plus references to its own code:
+- ``id`` and ``handler``; the words (``name``, ``description`` and ``intent_lines``) are not written
+  here but in the front matter of the skill's ``SKILL.md``, which the registry reads into these fields;
+- ``routes``: keyword matchers that claim a chat message before the intent model (see ``Stage``);
+- ``actions``: the intent model's ``action`` values it owns (their prompt lines are in SKILL.md);
+- ``requires``: other skill IDs whose code it uses (checked by tests/structure/test_architecture_imports.py);
+- ``agent_tools``: tools the agent loop (app/core/agent/) offers its model: they read, or make a draft (``AgentTool``).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import IntEnum
+from types import MappingProxyType
+from datetime import datetime
+from typing import Any, Callable, Mapping
+
+from pydantic import BaseModel, ConfigDict
+
+
+class ToolArguments(BaseModel):
+    """The arguments of an agent tool: the model's JSON, checked before the tool runs; unknown keys are refused."""
+    model_config = ConfigDict(extra='forbid')
+
+
+@dataclass(frozen=True, slots=True)
+class ToolContext:
+    """What a tool with ``uses_context`` gets besides its arguments: the turn's time; ``scratch``, the run's own
+    dict that is kept between its steps (and across "tiếp tục"): the slots ``find_free_slots`` found are there for
+    ``draft_calendar``, and a tool keeps only its own keys in it; ``goal``, the student's own words for the run (its
+    goal and the latest follow-up), for a tool that hands them on unchanged (``use_user_skill``)."""
+    now: datetime
+    scratch: dict
+    goal: str = ''
+
+
+class ToolRetry(Exception):
+    """The tool refused what the model chose (a slot that is not in the latest result, Google not readable): the
+    message goes into the model's observations and the run goes on. Nothing was written."""
+
+
+class ToolStop(Exception):
+    """The tool cannot go on this turn (the calendar changed under the draft): the message is the answer, and the
+    run waits for the student. Nothing was written."""
+
+
+@dataclass(frozen=True, slots=True)
+class Draft:
+    """What a drafting tool returns, and the run ends on:
+    - ``intent``: what the TaskAgent drafts and shows in its card «Cho phép một lần» (a calendar_add, a
+      class_register …), checked again before anything is done;
+    - or ``response``: a card the skill shows itself (the form card of student-requests, which the student fills and
+      which sends only through «Xác nhận gửi»);
+    - ``record``: what the run's trace keeps of it (the chosen slots, a count), without the student's other data."""
+    intent: Any
+    record: dict
+    response: Any = None
+
+
+@dataclass(frozen=True, slots=True)
+class AgentTool:
+    """A tool a skill offers the agent loop (docs/agent_main_path_plan.md 5b, 5d).
+
+    ``run(arguments)``, or ``run(arguments, context)`` with ``uses_context``, never writes outside the app, so the loop
+    may stop between steps and run a step again. It reads and returns data for the model, or, with ``drafts``, returns
+    a ``Draft``: the loop ends there and the TaskAgent shows the draft, which goes through «Cho phép một lần» ->
+    re-check -> receipt like a typed request. Sending mail is never a tool (mail_send.py prepare -> confirm only).
+    - ``arguments``: a ``ToolArguments`` subclass; its JSON schema is what the model sees;
+    - ``title(arguments)``: the step's line in the chat, from the arguments the model chose (app/core/progress.py);
+    - ``found(result)``: the step's detail: counts and document names only, never the student's own data;
+    - ``render(result)``: the text shown when the loop finishes with this result (not used for a draft);
+    - ``main_path_only``: offered only while ``AGENT_MAIN_PATH`` is on (plan 5e), so today's loop is unchanged;
+    - ``answer(goal, arguments, attachment)``: on the main path, when the loop finishes after this tool, the skill
+      writes the answer itself (a ChatResponse) instead of the agent model: the regulations answer keeps its own
+      grounded writer and its sources (plan 5d). ``attachment`` is the text read from the file the chat holds ('' when
+      none), data for the answer only. None: the agent model writes it from ``render`` of the results.
+    ``run`` may raise ``ToolRetry`` or ``ToolStop``; any other error stops the run as unavailable.
+    """
+    name: str
+    description: str
+    arguments: type[ToolArguments]
+    run: Callable[..., Any]
+    title: Callable[[dict], str]
+    found: Callable[[dict], str] = lambda result: ''
+    render: Callable[[dict], str] = lambda result: ''
+    main_path_only: bool = False
+    answer: Callable[[str, dict, str], Any] | None = None
+    uses_context: bool = False
+    drafts: bool = False
+
+
+class Stage(IntEnum):
+    """When a route is tried for a chat message. Lower stages win; ``order`` breaks ties inside a stage.
+
+    Only ``KEYWORD`` routes are run today (app/core/chat/api.py); the other stages name the fixed pipeline
+    steps, and registry.validate() refuses a skill route declared at them rather than silently skipping it.
+    """
+    EXPLICIT = 10      # "/skill …"
+    SCOPE = 20         # project chat
+    PENDING = 30       # a task is waiting for this session
+    KEYWORD = 40       # keyword matchers in front of the intent model
+    TASK = 50          # the intent model and TaskAgent
+    CLASSIFIED = 60    # user skills picked by the selector model
+    ORCHESTRATOR = 70  # DeepAgents (off by default)
+    FALLBACK = 90      # regulations Q&A
+
+
+@dataclass(frozen=True, slots=True)
+class Turn:
+    """One chat message as routes see it."""
+    question: str
+    session_id: str | None = None
+    project_id: str | None = None
+    has_attachment: bool = False
+    # The last regulations question in this chat (TaskAgent.advisory_topic): "Soạn đơn luôn" after "Muốn bảo lưu
+    # thì cần giấy tờ gì?" picks its template from it (handoff student-qa → student-requests, T-X-01).
+    advisory_topic: str | None = None
+    # The sources that regulations answer cited (TaskAgent.advisory_sources, Citation dicts): the form card names
+    # them, so the student sees which rule the application rests on.
+    advisory_sources: tuple = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Match:
+    """A route claiming a message. ``label`` is what scripts/eval_routing_keywords.py reports for it."""
+    skill_id: str
+    label: str
+    data: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
+
+
+@dataclass(frozen=True, slots=True)
+class Route:
+    stage: Stage
+    order: int
+    match: Callable[[Turn], Match | None]
+    respond: Callable[[Turn, Match], Any]  # returns a ChatResponse; required: chat_api calls it directly
+
+
+@dataclass(frozen=True, slots=True)
+class TaskAction:
+    """A value of the intent model's ``action`` this skill owns.
+
+    ``order`` places it in the prompt's JSON enum. ``method`` is the TaskAgent method that runs it (provided by a
+    skill's ``agent_mixin``); None means an engine verb (confirm, resume, cancel, …). ``opens_task=False`` runs it
+    without opening a pending draft (reading, connecting).
+    """
+    name: str
+    order: int
+    method: str | None = None
+    opens_task: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class IntentLine:
+    """One line of the intent prompt's "Các action:" block; ``order`` places it among all skills' lines."""
+    order: int
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Skill:
+    id: str
+    handler: str                      # catalogue label of the code path ("task-agent", "retrieval", …)
+    # Filled by the registry from the skill's SKILL.md front matter.
+    name: str = ""
+    description: str = ""
+    version: str = "1.0.0"
+    routes: tuple[Route, ...] = ()
+    actions: tuple[TaskAction, ...] = ()
+    intent_lines: tuple[IntentLine, ...] = ()
+    agent_mixin: type | None = None   # TaskAgent methods and hooks this skill adds (see app/core/tasks/task_agent.py)
+    agent_tools: tuple[AgentTool, ...] = ()
+    # The skill's reusable read code as an HTTP API: each one is served at POST /v1/tools/<id>/<name> (its arguments are
+    # the JSON body) and wrapped by an MCP tool in mcp_servers/<folder>/tools/<name>.yaml (docs/mcp_servers.md). Never a
+    # drafting tool (registry.validate): a draft ends in a chat card the student confirms, which an API cannot show.
+    api_tools: tuple[AgentTool, ...] = ()
+    # Drafting tools also offered as MCP write tools (docs/mcp_plan.md M3): POST /v1/drafts/<id>/<name> drafts in a
+    # hidden chat session, and the draft runs only after «Cho phép một lần» on the MCP page, through the same
+    # confirmation as the chat card. Each must draft a TaskAgent intent (``Draft.intent``), never a card of its own;
+    # mail never (CLAUDE.md).
+    draft_api_tools: tuple[AgentTool, ...] = ()
+    requires: tuple[str, ...] = ()
+    # False: never picked by the intent model: reached by its fixed command (and its own keyword routes, if any),
+    # and left out of the intent prompt's "Các skill" block, so adding the skill leaves the golden prompt unchanged
+    # until a paid eval adds it (OpenClaw disable-model-invocation).
+    model_invocable: bool = True
+
+    @property
+    def summary(self) -> str:
+        """The description's first line: one sentence saying what the skill does (the rest says when to use it)."""
+        return self.description.strip().split("\n", 1)[0]
+
+    @property
+    def not_for(self) -> str:
+        """The description's «Không dùng khi:» list (its "- …" lines, each naming the right skill), or ""."""
+        _, found, rest = self.description.partition("\nKhông dùng khi:")
+        return "\n".join(line.strip() for line in rest.strip().splitlines() if line.strip()) if found else ""
+
+    def catalogue_entry(self) -> dict[str, object]:
+        """What the Skills page shows (the handler label stays server-side)."""
+        return {"id": self.id, "version": self.version, "name": self.name, "description": self.summary,
+                "activation": [], "enabled": True, "builtin": True}

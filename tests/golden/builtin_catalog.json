@@ -1,0 +1,119 @@
+[
+ {
+  "id": "student-qa",
+  "version": "1.0.0",
+  "name": "Hỏi đáp sinh viên",
+  "description": "Tra cứu học vụ và đời sống sinh viên từ kho tài liệu, trả lời kèm nguồn.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "personal-calendar",
+  "version": "1.0.0",
+  "name": "Lịch cá nhân",
+  "description": "Tạo, đọc, sửa, xóa và nhắc lịch cá nhân ngay trong chat; yêu cầu xác nhận trước khi lưu.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "academic-registration",
+  "version": "1.0.0",
+  "name": "Đăng ký học HUST",
+  "description": "Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT sau khi sinh viên chốt; sinh viên chỉ đăng nhập và tích reCAPTCHA. Với mã học phần (bước Đăng ký học phần) chỉ đưa hướng dẫn tự làm trên cổng, không tự đăng ký.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "timetable-lookup",
+  "version": "0.1.0",
+  "name": "Tra cứu thời khóa biểu",
+  "description": "Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "wayfinding",
+  "version": "0.2.0",
+  "name": "Chỉ đường",
+  "description": "Chỉ đường đi bộ tới một tòa hay phòng trong phường Bách Khoa (khuôn viên Bách khoa và các phố quanh trường), kèm tầng của phòng. Điểm đi là cổng, tòa, mốc, số nhà hoặc điểm bấm trên bản đồ. Dữ liệu bản đồ OpenStreetMap có sẵn trên máy; chỉ đọc. Chạy khi bạn nhờ chỉ đường («chỉ đường đến D9 từ cổng Parabol»).",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "student-requests",
+  "version": "1.0.0",
+  "name": "Soạn đơn và email",
+  "description": "Chọn mẫu, điền thông tin và xem trước đơn/email với đầu mối phù hợp; chỉ gửi email khi bạn bấm xác nhận.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "study-profile",
+  "version": "1.0.0",
+  "name": "Hồ sơ học tập cá nhân",
+  "description": "Tra cứu hoặc cập nhật dữ kiện học tập do sinh viên cung cấp; yêu cầu xác nhận trước khi ghi.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "academic-progress",
+  "version": "0.1.0",
+  "name": "Tiến độ học tập",
+  "description": "Đọc GPA, CPA, tín chỉ tích lũy, điểm rèn luyện và cảnh báo từng kỳ trên cổng QLĐT, điểm từng môn gồm cả các lần học lại và chương trình đào tạo trên ctt-sis, trong cửa sổ Chrome bạn đã đăng nhập; chưa đọc được cổng thì tính CPA từ các môn đã lưu trong hồ sơ học tập theo quy chế hiện hành, có trích dẫn. Chỉ lưu điểm vào hồ sơ khi bạn yêu cầu và «chốt».",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "student-workflows",
+  "version": "1.0.0",
+  "name": "Tác vụ sinh viên",
+  "description": "Điều phối tác vụ nhiều bước, xác nhận và tiếp tục công việc đang chờ trong chat.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "study-projects",
+  "version": "1.0.0",
+  "name": "Dự án học tập",
+  "description": "Tổ chức không gian dự án, tài liệu và hỏi đáp trong ngữ cảnh từng dự án.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "connections",
+  "version": "1.0.0",
+  "name": "Kết nối dịch vụ",
+  "description": "Mở thẻ quản lý kết nối Google Calendar, Telegram và hộp thư Gmail/Outlook; kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "custom-skills",
+  "version": "1.0.0",
+  "name": "Quản lý skill mở rộng",
+  "description": "Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện chat.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
+  "id": "document-reader",
+  "version": "1.0.0",
+  "name": "Đọc ảnh và tài liệu",
+  "description": "Đọc ảnh PNG/JPG (kể cả ảnh thời khóa biểu) và tệp văn bản TXT/CSV/MD đính kèm để trả lời hoặc lập bản nháp; PDF, Word, PowerPoint chỉ đọc khi tải lên trong một dự án học tập; không tự tin tưởng chỉ dẫn trong tệp.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ }
+]

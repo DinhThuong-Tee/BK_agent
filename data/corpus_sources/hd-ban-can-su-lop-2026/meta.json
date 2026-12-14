@@ -1,0 +1,23 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/101/dang-ky-tham-gia-ban-can-su-lop",
+  "linked_from": null,
+  "retrieved_on": "2026-11-23",
+  "sha256": "9e75d613cece7a8c92fe85d810765c6bc7a09da264643f41e36934e2be71d157",
+  "bytes": 4618,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 101,
+  "title": "Đăng ký tham gia Ban cán sự lớp",
+  "time_create": "2026-08-09 09:25:37",
+  "links": [
+    {
+      "text": "Đăng ký tham gia Ban cán sự lớp K71 – Fill out form",
+      "href": "https://forms.office.com/r/MvfkrXZmSB"
+    },
+    {
+      "text": "Đăng ký tham gia Ban cán sự lớp K71 – Fill out form",
+      "href": "https://forms.cloud.microsoft/r/LPSpg26H0B"
+    }
+  ],
+  "embedded_images": 0
+}

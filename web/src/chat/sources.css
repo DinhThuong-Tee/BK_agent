@@ -1,0 +1,33 @@
+/* The «Nguồn» list's buttons and the source panel (Sources.tsx, SourcePanel.tsx). --source-mark is the highlight of
+   the cited passage, set here for light and for both dark selectors of styles/theme-tokens.css. */
+:root { --source-mark:#fbe7b5; --source-mark-line:#d9a520; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --source-mark:#4a3d1c; --source-mark-line:#c9a13c; }
+}
+:root[data-theme="dark"] { --source-mark:#4a3d1c; --source-mark-line:#c9a13c; }
+
+.sources button.source-open { padding:0; border:0; background:none; font:inherit; font-weight:600; color:var(--ink); text-align:left; cursor:pointer; }
+.sources button.source-open:hover { text-decoration:underline; }
+.source-original { margin-left:6px; color:var(--muted); text-decoration:none; }
+.source-original:hover { color:var(--accent); }
+.sources .source-sections { display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:3px; white-space:normal; }
+.source-section { max-width:100%; overflow:hidden; padding:1px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:transparent; font:inherit; font-size:12px; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+.source-section:hover { border-color:var(--line-strong, var(--line)); color:var(--ink); background:var(--hover); }
+.sources button:focus-visible, .source-original:focus-visible, .source-panel :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+.source-panel-scrim { position:fixed; inset:0; z-index:60; display:flex; justify-content:flex-end; background:var(--scrim, transparent); }
+.source-panel { display:flex; flex-direction:column; width:min(620px, 100vw); height:100%; border-left:1px solid var(--line); color:var(--ink); background:var(--card); box-shadow:var(--menu-shadow, none); font-family:var(--sans); }
+.source-panel-head { display:flex; align-items:flex-start; gap:10px; padding:14px 16px; border-bottom:1px solid var(--line); }
+.source-panel-title { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; font-size:14px; line-height:1.4; }
+.source-panel-title .source-meta { margin-left:0; }
+.source-panel-original { flex:none; padding:4px 10px; border:1px solid var(--line); border-radius:8px; color:var(--ink-2); font-size:13px; text-decoration:none; white-space:nowrap; }
+.source-panel-original:hover { border-color:var(--accent); color:var(--accent); }
+.source-panel-close { flex:none; width:30px; height:30px; padding:0; border:0; border-radius:8px; color:var(--muted); background:transparent; font-size:20px; line-height:1; cursor:pointer; }
+.source-panel-close:hover { color:var(--ink); background:var(--hover); }
+.source-panel-body { flex:1; overflow-y:auto; padding:8px 18px 24px; font-size:14px; line-height:1.6; }
+.source-panel-note { color:var(--muted); font-size:13px; }
+.source-passage { margin:10px 0; padding:6px 12px; border-left:3px solid transparent; border-radius:6px; }
+.source-passage h4 { margin:4px 0 6px; font-size:13.5px; color:var(--ink-2); }
+.source-passage p { margin:6px 0; }
+.source-passage-focus { border-left-color:var(--source-mark-line); background:var(--source-mark); scroll-margin:24px; }
+.source-passage a { color:var(--accent); overflow-wrap:anywhere; }

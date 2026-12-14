@@ -1,0 +1,23 @@
+description: 'Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương
+  án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Chỉ đọc: không tạo bản nháp, không
+  mở cổng QLĐT.'
+method: POST
+endpoint: /v1/tools/academic-registration/plan_classes
+params:
+- name: course_codes
+  type: array
+  required: true
+  description: Mã học phần, ví dụ IT3080, MI1114
+  items: string
+- name: semester
+  type: string
+  required: false
+  description: Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất
+- name: cohort
+  type: string
+  required: false
+  description: Khóa của sinh viên để ưu tiên lớp ghi khóa đó, ví dụ "K68"
+- name: wishes
+  type: string
+  required: false
+  description: Nguyện vọng giờ học bằng lời, ví dụ "tránh sáng thứ 7, học buổi chiều"

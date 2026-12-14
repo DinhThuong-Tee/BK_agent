@@ -1,0 +1,107 @@
+{
+  "url": "https://soict.hust.edu.vn/category/dao-tao/he-dai-hoc",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "586042419182f1701804603fda6eca9d9369881ad2802791a4b0972e3d8606bf",
+  "bytes": 114636,
+  "content_type": "text/html",
+  "books": {
+    "it1": {
+      "programme": "Cử nhân Khoa học máy tính (IT1)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-khoa-hoc-may-tinh-ma-tuyen-sinh-it1.html",
+      "page_modified": "2026-11-13T07:46:41+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/CTDT-CN.KHMT-K70-V2025.03.28.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/CTDT-CN.KHMT-K70-V2025.03.28.pdf",
+      "pages": 66,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017 UNDERGRADUATE PROGRAM 2017 CỬ NHÂN KHOA HỌC MÁY TÍNH BACHELOR IN COMPUTER SCIENCE",
+      "sha256": "ac3155d0287281dda5019b6d3181a9623902e052897da21c19de5b8658b94069"
+    },
+    "it2": {
+      "programme": "Cử nhân Kỹ thuật máy tính (IT2)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-dao-tao-cong-nghe-thong-tin-ky-thuat-may-tinh-it2.html",
+      "page_modified": "2026-11-13T08:53:50+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Computer-Engineering-program.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Computer-Engineering-program.pdf",
+      "pages": 58,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017 UNDERGRADUATE PROGRAM 2017 CỬ NHÂN KỸ THUẬT MÁY TÍNH BACHELOR IN COMPUTER ENGINEERING",
+      "sha256": "96d4c52b466e12873ae231cb3041e7acb3adffe82cea9cf44c63a7a4381229a4"
+    },
+    "e10": {
+      "programme": "Cử nhân Khoa học dữ liệu và Trí tuệ nhân tạo (IT-E10)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-cu-nhan-khoa-hoc-du-lieu-va-tri-tue-nhan-tao-dsai-it-e10.html",
+      "page_modified": "2026-11-11T02:01:04+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/Thông-tin-chương-trình-DS-AI_2025_vn.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/Thông-tin-chương-trình-DS-AI_2025_vn.pdf",
+      "pages": 1,
+      "cover": "THÔNG TIN TỔNG QUAN CHƯƠNG TRÌNH ĐÀO TẠO CỬ NHÂN KHOA HỌC DỮ LIỆU Khối kiến thức Tín chỉ Mô tả Giáo dục đại cương 51 Toán và khoa học cơ bản 32 Gồm các học phần như Toán, Vật lý, Nhập môn CNTT và truyền thông, Tối ưu Lý luận chính trị 13 Theo quy định của Bộ GD&ĐT Pháp luật đại cương Giáo dục thể chất/ Giáo dục - quốc phòng an ninh Tiếng Anh 6 Theo chương trình HUST start và được tính tích lũy 6 tín chỉ. Theo quy định 119/QĐ-ĐHBK-ĐT, sinh viên có chứng chỉ tiếng Anh quốc tế IELTS 5.5 trở lên sẽ được miễn các học phần tiếng Anh cơ bản. Giáo dục chuyên nghiệp 81 Cơ sở và cốt lõi ngành 49 Bao gồm: - Các học phần cung cấp kiến thức cơ sở, nền tảng cho ngành: Nhập môn Trí tuệ nhân tạo, Học máy, Nhập môn Khoa học dữ liệu, Học sâu, Xử lý ngôn ngữ tự nhiên, Thị giác máy tính… - Các học phần đồ án môn học (projects) cho phép sinh viên áp dụng các kiến thức tổng hợp và hướng tới đồ án tốt nghiệp Kiến thức bổ trợ 9 Gồm hai phần kiến thức bắt buộc: - Kiến thức bổ trợ về xã hội, khởi nghiệp và các kỹ năng khác (6TC); - Technical Writing and Presentation (3TC). Kiến thức chuyên ngành 15 Bao gồm: - Các học phần cung cấp kiến thức chuyên ngành như Xử lý dữ liệu lớn Thực tập kỹ thuật 2 Thực hiện từ trình độ năm thứ ba, thực hiện tại doanh nghiệp Đồ án tốt nghiệp cử nhân 6 Tổng cộng 132 tín chỉ",
+      "sha256": "12f501ea42bc8ce4c92443508309063f4bf64d0413af071987c9396e6a7cb269"
+    },
+    "e15": {
+      "programme": "Cử nhân An toàn không gian số – Cyber Security (IT-E15)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-elitech-an-toan-khong-gian-so-cyber-security-it-e15.html",
+      "page_modified": "2026-11-13T09:02:53+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/07.-CNTT-Chuong-trinh-dao-tao-An-toan-Khong-gian-so-Cyber-Security_v11112025_Cu_Nhan.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/07.-CNTT-Chuong-trinh-dao-tao-An-toan-Khong-gian-so-Cyber-Security_v11112025_Cu_Nhan.pdf",
+      "pages": 52,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC UNDERGRADUATE PROGRAM CỬ NHÂN AN TOÀN KHÔNG GIAN SỐ BACHELOR OF CYBER SECURITY",
+      "sha256": "6f3f7aaeb68f9ae87e1c53c88e3d446a340edd0290b93b68515e64b864ece74a"
+    },
+    "tn": {
+      "programme": "Cử nhân Tài năng Khoa học máy tính (ELITECH)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-dao-tao-elitech-tai-nang-khoa-hoc-may-tinh.html",
+      "page_modified": "2025-03-31T07:30:47+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/CTDT-CNKT-TaiNang-2025.03.30.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/CTDT-CNKT-TaiNang-2025.03.30.pdf",
+      "pages": 51,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2017 UNDERGRADUATE PROGRAM 2017 CỬ NHÂN TÀI NĂNG KHOA HỌC MÁY TÍNH BACHELOR TALENT OF SCIENCE IN COMPUTER SCIENCE",
+      "sha256": "af6357178cedc528723901978e20ece2b6291da9ca9eb97ec0c4b43755e3e570"
+    },
+    "vp": {
+      "programme": "Cử nhân Công nghệ thông tin Việt-Pháp (ELITECH)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-elitech-cong-nghe-thong-tin-viet-phap.html",
+      "page_modified": "2026-11-13T09:16:25+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/Quyen_CTDT_CNTT_VietPhap-v9-20251230_UPDATE-LOG_k70.pdf",
+        "https://soict.hust.edu.vn/wp-content/uploads/Quyen_CTDT_CNTT_VietPhap-v9-20251230_UPDATE-LOG_k70-1.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/Quyen_CTDT_CNTT_VietPhap-v9-20251230_UPDATE-LOG_k70.pdf",
+      "pages": 75,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020 UNDERGRADUATE PROGRAM 2020 CỬ NHÂN CÔNG NGHỆ THÔNG TIN VIỆT - PHÁP BACHELOR IN VIETNAM-FRANCE INFORMATION TECHNOLOGY",
+      "sha256": "229ef6c1508bd196dd6d6fa9099b884e02984d81950d6a3d44bdc3b4cb902bb2"
+    },
+    "gict": {
+      "programme": "Công nghệ thông tin Global ICT",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-ky-su-cong-nghe-thong-tin-toan-cau-global-ict.html",
+      "page_modified": "2026-11-13T09:08:06+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Global-ICT-program.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Global-ICT-program.pdf",
+      "pages": 54,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020 UNDERGRADUATE PROGRAM 2020 CNTT Chương trình Global ICT BACHELOR IN Information Technology Global ICT program",
+      "sha256": "536213e7718cf402b2f655f02f19d6270c26ba4bea0d3bce94e7aa0146298dc1"
+    },
+    "hedspi": {
+      "programme": "Công nghệ thông tin Việt Nam - Nhật Bản (HEDSPI)",
+      "page": "https://soict.hust.edu.vn/chuong-trinh-ky-su-cong-nghe-thong-tin-viet-nam-nhat-ban-hedspi.html",
+      "page_modified": "2026-11-13T09:26:02+00:00",
+      "pdf_links": [
+        "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Hedspi-program.pdf"
+      ],
+      "pdf": "https://soict.hust.edu.vn/wp-content/uploads/Bachelor-Hedspi-program.pdf",
+      "pages": 66,
+      "cover": "TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI VIỆN CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY SCHOOL OF INFORMATION AND COMMUNICATION TECHNOLOGY CHƯƠNG TRÌNH GIÁO DỤC ĐẠI HỌC 2020 UNDERGRADUATE PROGRAM 2020 CNTT Việt-Nhật BACHELOR IN Vietnam – Japan Information Technology Program (HEDSPI)",
+      "sha256": "bc0540aca6e05da77259ce1c3e0887bc9d39c92aba5970e325541348504033aa"
+    }
+  }
+}

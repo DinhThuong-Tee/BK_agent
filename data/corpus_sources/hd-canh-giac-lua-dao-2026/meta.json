@@ -1,0 +1,47 @@
+{
+  "url": "https://ctsv.hust.edu.vn/so-tay-sv/128/goc-canh-giac",
+  "linked_from": null,
+  "retrieved_on": "2026-11-14",
+  "sha256": "8f38d63a4a1600137a1b9dcb1b1f0c54d6a105674f7b07f9dc2a4711d75248f4",
+  "bytes": 13570,
+  "content_type": "text/html",
+  "api": "https://ctsv.hust.edu.vn/api-t/HWAdmin/GetWebTitleInfo",
+  "document_id": 128,
+  "title": "Góc cảnh giác",
+  "time_create": "2026-08-11 09:30:56",
+  "links": [
+    {
+      "text": "nhaphoc@hust.edu.vn;",
+      "href": "mailto:nhaphoc@hust.edu.vn;"
+    },
+    {
+      "text": "ctsv@hust.edu.vn;",
+      "href": "mailto:ctsv@hust.edu.vn;"
+    },
+    {
+      "text": "ts@hust.edu.vn ;..",
+      "href": "mailto:ts@hust.edu.vn;.."
+    },
+    {
+      "text": "www.work.hust.edu.vn",
+      "href": "http://www.work.hust.edu.vn"
+    },
+    {
+      "text": "www.nhaphoc.hust.edu.vn",
+      "href": "http://www.nhaphoc.hust.edu.vn"
+    },
+    {
+      "text": "www.ctsv.hust.edu.vn",
+      "href": "http://www.ctsv.hust.edu.vn"
+    },
+    {
+      "text": "https://www.facebook.com/ctsvdhbkhn",
+      "href": "https://www.facebook.com/ctsvdhbkhn"
+    },
+    {
+      "text": "thông tin liên hệ của các đơn vị bạn xem tại đây",
+      "href": "https://www.hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html"
+    }
+  ],
+  "embedded_images": 0
+}
