@@ -76,13 +76,13 @@ describe("ChatPage model picker", () => {
     typeAndSend("Điều kiện tốt nghiệp?");
     await answered("Đã trả lời");
     expect(posts[0].model).toBe("m-xah");
-    expect(screen.queryByText("BK-Copilot · Tự động")).toBeNull();
+    expect(screen.queryByText("BK-Agent · Tự động")).toBeNull();
   });
 
   it("keeps the old line and sends no model when no model is on", async () => {
     const { posts } = server(() => new Response(JSON.stringify(answer("Đã trả lời"))), HISTORY, { ...CHOICES, models: [], chosen: null });
     render(<ChatPage />);
-    expect(await screen.findByText("BK-Copilot · Tự động")).toBeTruthy();
+    expect(await screen.findByText("BK-Agent · Tự động")).toBeTruthy();
     typeAndSend("Điều kiện tốt nghiệp?");
     await answered("Đã trả lời");
     expect("model" in posts[0]).toBe(false);

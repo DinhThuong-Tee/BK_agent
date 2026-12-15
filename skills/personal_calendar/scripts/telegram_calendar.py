@@ -126,7 +126,7 @@ def api(token, method, data=None):
         code = payload.get("error_code", response.status_code)
         message = "Telegram từ chối yêu cầu. Kiểm tra token, bấm Start và bỏ chặn bot."
         if code == 409:
-            message = "Bot đang có webhook hoặc được ứng dụng khác sử dụng. Hãy dùng một bot riêng cho BK-Copilot."
+            message = "Bot đang có webhook hoặc được ứng dụng khác sử dụng. Hãy dùng một bot riêng cho BK-Agent."
         if code in PERMANENT_REFUSALS:
             raise TelegramFailure(PERMANENT_REFUSALS[code], permanent=True)
         raise TelegramFailure(message, retry_after=max(30, payload.get("parameters", {}).get("retry_after", 60)))

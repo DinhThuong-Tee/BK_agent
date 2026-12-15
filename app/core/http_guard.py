@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from fastapi import HTTPException, Request
 
-REFUSED = "Chỉ thao tác từ ứng dụng BK-Copilot trên máy này."
+REFUSED = "Chỉ thao tác từ ứng dụng BK-Agent trên máy này."
 # Host names the server answers to (TrustedHostMiddleware in app/main.py). The Origin checks below only guard
 # writes; without a Host check a DNS-rebinding page (evil.example re-resolved to 127.0.0.1) could read every GET
 # (chat history, Telegram ID, mailbox address). "testserver" is Starlette TestClient's default host: a web page

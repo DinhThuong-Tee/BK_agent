@@ -42,7 +42,7 @@ function NotFound() {
           <div className="connections-heading">
             <div>
               <h1>Không tìm thấy trang</h1>
-              <p>Địa chỉ này không có trong BK-Copilot. <a href="/">Quay về trò chuyện</a>.</p>
+              <p>Địa chỉ này không có trong BK-Agent. <a href="/">Quay về trò chuyện</a>.</p>
             </div>
           </div>
         </div>

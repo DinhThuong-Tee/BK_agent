@@ -16,7 +16,7 @@ export function requestPlace(item: Template & Partial<Draft>): string {
   if (item.kind === "in_person") return item.submit_at ?? "";
   if (item.kind === "guide") return item.procedure_note ?? "";  // the table's own wording: "Nộp đơn trực tiếp tại …"
   if (item.kind === "form") return `Nơi nộp: ${item.recipient_name ?? ""}`;
-  if (item.recipient_missing) return `Bảng thủ tục chưa ghi địa chỉ email cho «${item.procedure ?? item.title}»; BK-Copilot không tự điền địa chỉ.`;
+  if (item.recipient_missing) return `Bảng thủ tục chưa ghi địa chỉ email cho «${item.procedure ?? item.title}»; BK-Agent không tự điền địa chỉ.`;
   return `Người nhận: ${item.recipient_name ?? ""}${item.recipient_email ? ` · ${item.recipient_email}` : ""}`;
 }
 
@@ -51,7 +51,7 @@ function DraftPreview({ item, values, result, onEdit, onStatus, sessionId }: {
         ? <a className="chat-action" href={download} download="ban-nhap-don.txt">Tải bản nháp đơn</a>
         : <>
           <a className="chat-action" href={mailtoHref(result.to ?? "", result.subject ?? "", result.body)}
-             onClick={() => onStatus("BK-Copilot chưa gửi email. Hãy kiểm tra và tự gửi trong ứng dụng email.")}>Mở ứng dụng email</a>
+             onClick={() => onStatus("BK-Agent chưa gửi email. Hãy kiểm tra và tự gửi trong ứng dụng email.")}>Mở ứng dụng email</a>
           {result.to && <MailSendBox templateId={item.id} fields={values} onStatus={onStatus} sessionId={sessionId} />}
         </>}
       <button type="button" className="chat-action" onClick={onEdit}>Sửa nội dung</button>

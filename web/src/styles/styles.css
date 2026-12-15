@@ -646,7 +646,7 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
 .bk-select-text small { display:block; margin-top:2px; color:var(--muted); font-size:12px; font-weight:400; }
 @media (prefers-reduced-motion: reduce) { .bk-select-button, .bk-select-button svg { transition:none; } }
 
-/* The chat's model picker (chat/ModelPicker.tsx), in place of the composer's "BK-Copilot · Tự động" line. */
+/* The chat's model picker (chat/ModelPicker.tsx), in place of the composer's "BK-Agent · Tự động" line. */
 .composer-model { margin-left:auto; max-width:min(260px, 45vw); }
 .composer-model .bk-select-button { min-height:30px; padding:0 6px 0 10px; border-color:transparent; color:var(--muted); background:transparent; font-size:12.5px; }
 .composer-model .bk-select-button:hover:not(:disabled), .composer-model .bk-select-button[aria-expanded="true"] { color:var(--ink); background:var(--hover); border-color:transparent; box-shadow:none; }

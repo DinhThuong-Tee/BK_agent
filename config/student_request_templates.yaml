@@ -146,7 +146,7 @@ templates:
     submission: guide
     notice: >-
       Theo bảng thủ tục của Ban Đào tạo, thắc mắc về học bổng khuyến khích học tập được gửi qua trang hỏi đáp
-      ghi trong bảng (nút phía trên), không gửi email cho Ban Đào tạo. BK-Copilot không soạn email cho mục này.
+      ghi trong bảng (nút phía trên), không gửi email cho Ban Đào tạo. BK-Agent không soạn email cho mục này.
     keywords: ['hoc bong']
 
   - id: registration

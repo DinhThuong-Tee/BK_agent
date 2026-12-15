@@ -27,7 +27,7 @@ describe("PersonalizationPage", () => {
   it("saves the name, style and wishes, and shows the name on the account chip", async () => {
     const calls = server();
     render(<PersonalizationPage />);
-    const name = await screen.findByLabelText("BK-Copilot nên gọi bạn là gì?");
+    const name = await screen.findByLabelText("BK-Agent nên gọi bạn là gì?");
     expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true);
     fireEvent.change(name, { target: { value: "Hoàng" } });
     fireEvent.change(screen.getByLabelText("Khóa"), { target: { value: "K68" } });

@@ -152,7 +152,7 @@ def build_draft(template_id: str, raw_fields: dict[str, str]) -> dict[str, Any]:
     if template["recipient_missing"]:
         source = template["source"]
         raise HTTPException(422, f"Bảng thủ tục của {procedures.OFFICE} chưa ghi địa chỉ email cho «{template['procedure']}». "
-                                 f"BK-Copilot không tự điền địa chỉ; xem «{source['title']}» ({source['url']}).")
+                                 f"BK-Agent không tự điền địa chỉ; xem «{source['title']}» ({source['url']}).")
 
     fields = {key: _clean(value)[:4000] for key, value in raw_fields.items()}
     allowed = {entry["name"] for entry in template["fields"]}

@@ -27,7 +27,7 @@ export function ProjectHomePage() {
     const value = await getProject(projectId);
     setProject(value);
     setInstructions(value.custom_instructions || "");
-    document.title = `${value.name} | BK-Copilot`;
+    document.title = `${value.name} | BK-Agent`;
   }, [projectId]);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export function ProjectHomePage() {
               <form className="project-start-form" onSubmit={start}>
                 <label className="sr-only" htmlFor="project-question">Bắt đầu trò chuyện trong dự án</label>
                 <textarea id="project-question" rows={2} maxLength={30000} value={question} onKeyDown={onKey}
-                          placeholder="Hỏi về tài liệu hoặc bắt đầu học cùng BK-Copilot…" onChange={event => setQuestion(event.target.value)} />
+                          placeholder="Hỏi về tài liệu hoặc bắt đầu học cùng BK-Agent…" onChange={event => setQuestion(event.target.value)} />
                 <div className="project-start-toolbar"><span>Trò chuyện trong dự án</span>
                   <button type="submit" aria-label="Bắt đầu trò chuyện">↑</button></div>
               </form>

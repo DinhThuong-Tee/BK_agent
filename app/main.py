@@ -56,7 +56,7 @@ async def lifespan(app):
         await run_in_threadpool(tracing.flush)  # the last turns' traces, before the process ends
 
 
-app = FastAPI(title="BK-Copilot API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="BK-Agent API", version="0.2.0", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(TRUSTED_HOSTS))  # blocks DNS rebinding (F002)
 app.include_router(google_calendar_router)
 app.include_router(oauth_handoff.router)

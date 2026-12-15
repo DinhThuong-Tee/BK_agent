@@ -4,7 +4,7 @@ name: Quản lý skill mở rộng
 description: |
   Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện chat.
   Dùng khi:
-  - liệt kê, bật, tắt, xóa hoặc tải lên gói skill của chính BK-Copilot (trang Skills)
+  - liệt kê, bật, tắt, xóa hoặc tải lên gói skill của chính BK-Agent (trang Skills)
   - nhờ dùng một skill mở rộng đã cài, theo tên hoặc ID
   Không dùng khi:
   - nói về kỹ năng mềm, kỹ năng cứng, “skill” học tập hay câu lạc bộ kỹ năng → Hỏi đáp sinh viên

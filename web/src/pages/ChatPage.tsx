@@ -28,7 +28,7 @@ const BOT_TOKEN = /\b[0-9]{5,20}:[A-Za-z0-9_-]{20,100}\b/;
 const PASSWORD = /(?:mật khẩu|mat khau|password|passwd)\s*[:=]/i;
 const MAIL_RESULT: Record<string, string> = {
   connected: "Đã kết nối tài khoản email. Mở lại mẫu đơn/email để xem trước và gửi; thư chỉ được gửi khi bạn bấm «Xác nhận gửi».",
-  denied: "Bạn đã không cấp quyền; BK-Copilot chưa kết nối tài khoản email.",
+  denied: "Bạn đã không cấp quyền; BK-Agent chưa kết nối tài khoản email.",
   failed: "Chưa kết nối được tài khoản email. Hãy thử lại hoặc dùng nút mở ứng dụng email.",
 };
 const RECENT = 8;
@@ -270,7 +270,7 @@ export function ChatPage() {
       .catch(() => setHealthText({ text: "Không kết nối được ứng dụng local", error: true }));
     refreshTelegram().catch(() => setTelegram(null));
     if (projectId) {
-      getProject(projectId).then(value => { setProject(value); document.title = `${value.name} | BK-Copilot`; })
+      getProject(projectId).then(value => { setProject(value); document.title = `${value.name} | BK-Agent`; })
         .catch(() => notice("Không tìm thấy dự án học tập."));
     }
   }, [projectId, refreshSessions, refreshTelegram, notice]);
@@ -336,7 +336,7 @@ export function ChatPage() {
 
   const copyTranscript = async () => {
     const text = turns.filter(turn => turn.role === "user" || turn.role === "assistant")
-      .map(turn => `${turn.role === "user" ? "Bạn" : "BK-Copilot"}: ${turn.text}`).join("\n\n");
+      .map(turn => `${turn.role === "user" ? "Bạn" : "BK-Agent"}: ${turn.text}`).join("\n\n");
     try { await navigator.clipboard.writeText(text); setCopyLabel("Đã sao chép"); } catch { setCopyLabel("Trình duyệt chặn sao chép"); }
     window.setTimeout(() => { setCopyLabel("Sao chép cuộc trò chuyện"); setTitleMenu(false); }, 1200);
   };
@@ -420,7 +420,7 @@ export function ChatPage() {
         {/* Only the newest answer is read aloud by screen readers, not the whole history again (plan item W8). */}
         <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
         <Composer ref={composer} projectId={projectId} busy={busy} onNotice={notice} onStop={stop}
-                  placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…" : asked ? "Trả lời BK-Copilot…" : "Bạn cần giúp gì hôm nay?"}
+                  placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…" : asked ? "Trả lời BK-Agent…" : "Bạn cần giúp gì hôm nay?"}
                   onSend={(question, file) => ask(question, { file })}
                   modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
       </section>

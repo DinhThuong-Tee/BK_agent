@@ -230,7 +230,7 @@ def test_notification(request: Request):
     require_local_json(request)
     config = telegram_calendar.credentials()
     try:
-        telegram_calendar.api(config['token'], 'sendMessage', {"chat_id": config['chat_id'], "text": "BK-Copilot đã kết nối. Bạn sẽ nhận nhắc lịch cá nhân tại cuộc trò chuyện này."})
+        telegram_calendar.api(config['token'], 'sendMessage', {"chat_id": config['chat_id'], "text": "BK-Agent đã kết nối. Bạn sẽ nhận nhắc lịch cá nhân tại cuộc trò chuyện này."})
     except telegram_calendar.TelegramFailure as exc:
         raise HTTPException(502, str(exc)) from None
     return {"sent": True}

@@ -7,7 +7,7 @@ export class ApiError extends Error {
   }
 }
 
-export const NETWORK = "Không kết nối được tới BK-Copilot trên máy. Kiểm tra ứng dụng còn chạy rồi thử lại.";
+export const NETWORK = "Không kết nối được tới BK-Agent trên máy. Kiểm tra ứng dụng còn chạy rồi thử lại.";
 const BY_STATUS: Record<number, string> = {
   404: "Không tìm thấy dữ liệu phù hợp.",
   409: "Dữ liệu đã thay đổi hoặc đang được xử lý ở nơi khác. Hãy tải lại rồi thử lại.",

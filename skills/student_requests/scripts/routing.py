@@ -41,7 +41,7 @@ def respond(turn: Turn, found: Match):
     # The sentence follows how the template is handed in (T-REQ-14: a guide-only card promised an email).
     closing = {
         "email": "Điền mẫu ngay trong cuộc trò chuyện; mình sẽ tạo bản xem trước để bạn kiểm tra. "
-                 "BK-Copilot chỉ gửi email khi bạn bấm «Xác nhận gửi».",
+                 "BK-Agent chỉ gửi email khi bạn bấm «Xác nhận gửi».",
         "in_person": "Điền mẫu để có đơn hoàn chỉnh; bạn in, ký và nộp trực tiếp ở nơi ghi trên thẻ.",
         "form": "Điền mẫu để có nội dung đơn; thẻ có link mẫu chính thức và nơi nộp.",
         "guide": "Việc này không cần soạn đơn hay email: thẻ ghi nơi hỏi, giấy tờ cần chuẩn bị và link chính thức.",

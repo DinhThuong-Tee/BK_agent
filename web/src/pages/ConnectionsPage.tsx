@@ -120,7 +120,7 @@ export function ConnectionsPage() {
         <div className="connections-content">
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Trình kết nối</h1>
-            <p>Kết nối những công cụ bạn sử dụng với BK-Copilot.</p>
+            <p>Kết nối những công cụ bạn sử dụng với BK-Agent.</p>
           </div></div>
           <div className="connections-toolbar">
             <div className="tabs" role="tablist" aria-label="Danh sách kết nối" onKeyDown={onTabKey}>

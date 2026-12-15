@@ -1,4 +1,4 @@
-// «Bộ nhớ» (docs/memory.md; app/core/memory/routes.py): what BK-Copilot remembered across conversations (USER.md /
+// «Bộ nhớ» (docs/memory.md; app/core/memory/routes.py): what BK-Agent remembered across conversations (USER.md /
 // MEMORY.md on this machine), each project's own notes (read only in that project's chats), the switch, and the
 // changes a background review proposes. Each change saves at once.
 import { useEffect, useState } from "react";
@@ -13,8 +13,8 @@ export interface MemoryState {
 }
 
 const TITLES: Record<Target, [string, string]> = {
-  user: ["Về bạn", "Điều BK-Copilot biết về bạn: tên gọi, khóa, ngành, mục tiêu, cách bạn muốn được trả lời."],
-  memory: ["Ghi chú của BK-Copilot", "Việc bạn đã làm, điều bạn quan tâm và quy ước lâu dài, theo chủ đề."],
+  user: ["Về bạn", "Điều BK-Agent biết về bạn: tên gọi, khóa, ngành, mục tiêu, cách bạn muốn được trả lời."],
+  memory: ["Ghi chú của BK-Agent", "Việc bạn đã làm, điều bạn quan tâm và quy ước lâu dài, theo chủ đề."],
 };
 const PROJECT_NOTE = "Chỉ dùng khi chat trong dự án này; cuộc trò chuyện khác không đọc.";
 
@@ -79,13 +79,13 @@ export function MemorySection() {
   return (
     <section className="model-card" aria-labelledby="memory-title">
       <h2 id="memory-title">Bộ nhớ</h2>
-      <p className="model-small">BK-Copilot tự ghi lại điều bền vững bạn kể (tên, khóa, mục tiêu…) và dùng từ cuộc trò chuyện
+      <p className="model-small">BK-Agent tự ghi lại điều bền vững bạn kể (tên, khóa, mục tiêu…) và dùng từ cuộc trò chuyện
         sau. Mọi điều đã ghi đều hiện ở đây để bạn sửa hoặc xóa. Chỉ lưu trên máy này; không lưu mật khẩu hay mã OTP.</p>
       <label className="model-check">
         <input type="checkbox" checked={state.enabled}
                onChange={event => void send("/v1/memory/settings", "PUT",
                  { enabled: event.target.checked, review_every: state.review_every })} />
-        <span>Bật bộ nhớ<small>Tắt thì BK-Copilot không đọc và không ghi bộ nhớ.</small></span>
+        <span>Bật bộ nhớ<small>Tắt thì BK-Agent không đọc và không ghi bộ nhớ.</small></span>
       </label>
       <label className="model-check">
         <input type="checkbox" checked={state.review_every > 0} disabled={!state.enabled}

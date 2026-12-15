@@ -50,7 +50,7 @@ export function PersonalizationPage() {
     setMessage("");
     try {
       take(await api<State>("/v1/personalization", { method: "PUT", body: JSON.stringify(form) }));
-      setMessage("Đã lưu. Từ tin nhắn tiếp theo, BK-Copilot sẽ trả lời theo cài đặt này.");
+      setMessage("Đã lưu. Từ tin nhắn tiếp theo, BK-Agent sẽ trả lời theo cài đặt này.");
     } catch (error) {
       setMessage((error as Error).message);
     } finally {
@@ -65,14 +65,14 @@ export function PersonalizationPage() {
         <div className="connections-content model-settings personal-settings">
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Cá nhân hóa</h1>
-            <p>Cho BK-Copilot biết về bạn và cách bạn muốn được trả lời. Chỉ lưu trên máy này; các quy tắc an toàn và
+            <p>Cho BK-Agent biết về bạn và cách bạn muốn được trả lời. Chỉ lưu trên máy này; các quy tắc an toàn và
               việc trích nguồn quy chế vẫn giữ nguyên.</p>
           </div></div>
           {state === null ? <p className="empty-state">{message || "Đang tải…"}</p> : (<>
             <form onSubmit={event => { event.preventDefault(); void save(); }}>
               <section className="model-card" aria-labelledby="you-title">
                 <h2 id="you-title">Về bạn</h2>
-                <label className="model-field">BK-Copilot nên gọi bạn là gì?
+                <label className="model-field">BK-Agent nên gọi bạn là gì?
                   <input value={form.name} onChange={field("name")} maxLength={state.limits.name} placeholder="Ví dụ: Hoàng" autoComplete="off" />
                 </label>
                 <div className="personal-row">
@@ -84,7 +84,7 @@ export function PersonalizationPage() {
                             options={(Object.keys(state.levels) as Level[]).map(level => ({ value: level, label: state.levels[level] }))} />
                   </div>
                 </div>
-                <p className="model-small">Khi câu hỏi không nêu khóa, BK-Copilot ưu tiên quy định áp dụng cho khóa và bậc học của bạn.</p>
+                <p className="model-small">Khi câu hỏi không nêu khóa, BK-Agent ưu tiên quy định áp dụng cho khóa và bậc học của bạn.</p>
                 <label className="model-field">Giới thiệu ngắn về bạn
                   <small>Ngành, chương trình, mục tiêu…</small>
                   <textarea rows={4} value={form.about} onChange={field("about")} maxLength={state.limits.about}
@@ -104,7 +104,7 @@ export function PersonalizationPage() {
                     </label>
                   ))}
                 </div>
-                <label className="model-field">Chỉ dẫn thêm cho BK-Copilot
+                <label className="model-field">Chỉ dẫn thêm cho BK-Agent
                   <small>Ví dụ: luôn tóm tắt bằng một câu ở cuối; ưu tiên ví dụ với học phần ngành mình.</small>
                   <textarea rows={5} value={form.instructions} onChange={field("instructions")} maxLength={state.limits.instructions} />
                   <small className="personal-count">{form.instructions.length}/{state.limits.instructions}</small>

@@ -41,7 +41,7 @@ export const Composer = forwardRef<ComposerHandle, {
   onNotice: (text: string) => void;
   /** While a turn runs, the send button becomes Dừng (Esc) and calls this. */
   onStop?: () => void;
-  /** The model picker (chat/ModelPicker.tsx), in place of the "BK-Copilot · Tự động" line. */
+  /** The model picker (chat/ModelPicker.tsx), in place of the "BK-Agent · Tự động" line. */
   modelPicker?: ReactNode;
 }>(function Composer({ projectId, busy, placeholder, onSend, onNotice, onStop, modelPicker }, ref) {
   const [text, setText] = useState("");
@@ -210,8 +210,8 @@ export const Composer = forwardRef<ComposerHandle, {
                 disabled={busy} onClick={() => picker.current?.click()}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15.5 9.5-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.2 1.2 0 0 1-1.7-1.7l5.4-5.4" /></svg>
         </button>
-        <p className="composer-note">BK-Copilot có thể nhầm. Hãy kiểm tra nguồn trích dẫn trước khi làm thủ tục.</p>
-        {modelPicker ?? <span className="composer-hint" title="Hệ thống tự chọn cách tra cứu phù hợp">{inProject ? "Trợ lý học tập trong dự án" : "BK-Copilot · Tự động"}</span>}
+        <p className="composer-note">BK-Agent có thể nhầm. Hãy kiểm tra nguồn trích dẫn trước khi làm thủ tục.</p>
+        {modelPicker ?? <span className="composer-hint" title="Hệ thống tự chọn cách tra cứu phù hợp">{inProject ? "Trợ lý học tập trong dự án" : "BK-Agent · Tự động"}</span>}
       </div>
       <span className="sr-only" role="status">{announce}</span>
     </form>

@@ -23,7 +23,7 @@ def client_page(status_code: int = 200) -> Response:
     """
     index = DIST_DIR / "index.html"
     if not index.is_file():
-        return HTMLResponse(f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>BK-Copilot</title>'
+        return HTMLResponse(f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>BK-Agent</title>'
                             f'<p>{NOT_BUILT}</p></html>', status_code=503, headers={"Cache-Control": "no-cache"})
     return FileResponse(index, status_code=status_code, headers={"Cache-Control": "no-cache"})
 

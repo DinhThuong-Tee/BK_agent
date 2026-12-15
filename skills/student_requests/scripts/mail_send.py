@@ -345,7 +345,7 @@ def prepare(request: PrepareRequest) -> dict:
     if draft["kind"] != "email" or not draft["to"]:
         raise HTTPException(422, "Thủ tục này không nộp qua email; hãy làm theo hướng dẫn trên thẻ.")
     if not matches_recipient(draft["to"], recipient_allowlist()):
-        raise HTTPException(403, "Người nhận không có trong bảng thủ tục của Ban Đào tạo; BK-Copilot không gửi thư này.")
+        raise HTTPException(403, "Người nhận không có trong bảng thủ tục của Ban Đào tạo; BK-Agent không gửi thư này.")
     mail = Outgoing(sender=state["account"], to=draft["to"], subject=draft["subject"], body=draft["body"],
                     attachments=_attachments(request.attachments))
     return _store_plan(provider, mail, f"Gửi 1 thư tới 1 người nhận (nội bộ HUST): {mail.to}")
@@ -478,7 +478,7 @@ def _check_limits(digest: str, now: float, wall: float) -> None:
     _load_sent()
     _prune_sent(wall)
     if digest in sent_digests:
-        raise HTTPException(409, "Thư giống hệt đã được gửi trong 24 giờ qua; BK-Copilot không gửi lại.")
+        raise HTTPException(409, "Thư giống hệt đã được gửi trong 24 giờ qua; BK-Agent không gửi lại.")
 
 
 @router.post("/confirm", dependencies=[Depends(require_local_json)])

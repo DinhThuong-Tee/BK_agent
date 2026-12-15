@@ -41,7 +41,7 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
       <div className="chat-request-send">
         <strong>Gửi bằng tài khoản email của bạn</strong>
         <p>{configured.length
-          ? "Chưa kết nối tài khoản email. Sau khi đồng ý trên trang của Google, bạn sẽ quay lại trang chat; BK-Copilot chỉ xin quyền gửi thư, không đọc hộp thư."
+          ? "Chưa kết nối tài khoản email. Sau khi đồng ý trên trang của Google, bạn sẽ quay lại trang chat; BK-Agent chỉ xin quyền gửi thư, không đọc hộp thư."
           : "Chưa thiết lập Gmail trên máy này."}</p>
         {!configured.length && <a className="chat-action" href="/connections">Thiết lập trong Trình kết nối</a>}
         {configured.map(item => (

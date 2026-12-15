@@ -250,7 +250,7 @@ def disconnect(request: Request):
 def event_body(event: dict) -> dict:
     body = {
         "summary": event["title"], "location": event["room"], "status": event["status"],
-        "description": f"BK-Copilot · {event['category']} · {'Dự kiến' if event['status'] == 'tentative' else 'Đã xác nhận'}" + ("\n" + event["notes"] if event.get("notes") else ""),
+        "description": f"BK-Agent · {event['category']} · {'Dự kiến' if event['status'] == 'tentative' else 'Đã xác nhận'}" + ("\n" + event["notes"] if event.get("notes") else ""),
         "start": {"dateTime": f"{event['day']}T{event['start']}{LOCAL_UTC_OFFSET}", "timeZone": LOCAL_TZ_NAME},
         "end": {"dateTime": f"{event.get('end_day', event['day'])}T{event['end']}{LOCAL_UTC_OFFSET}", "timeZone": LOCAL_TZ_NAME},
         "reminders": {"useDefault": False, "overrides": [{"method": method, "minutes": event["reminder_minutes"]} for method in dict.fromkeys(event.get("reminder_methods", ["popup"]))]},
@@ -459,6 +459,6 @@ def resolve_private_events(events: list[dict]) -> list[dict]:
             check_read(response)
             remote = response.json()
             if remote.get("extendedProperties", {}).get("private", {}).get("student_rag_id") != event["id"]:
-                raise HTTPException(409, "Lịch tương ứng không có dấu xác nhận thuộc BK-Copilot; chưa xóa.")
+                raise HTTPException(409, "Lịch tương ứng không có dấu xác nhận thuộc BK-Agent; chưa xóa.")
             resolved.append({"id": remote_id, "title": event["title"], "etag": remote.get("etag")})
     return resolved

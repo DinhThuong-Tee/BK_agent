@@ -154,7 +154,7 @@ async def upload_skill(request: Request):
             raise HTTPException(413, "Tệp ZIP tối đa 2 MB.")
     manifest, files = skill_state.parse_skill(bytes(data))
     if manifest.id in skill_state.reserved_skill_ids() or skill_state.is_bundled(manifest.id):
-        raise HTTPException(422, "ID này được BK-Copilot dành riêng cho skill tích hợp.")
+        raise HTTPException(422, "ID này được BK-Agent dành riêng cho skill tích hợp.")
     skill_state.SKILL_ROOT.mkdir(parents=True, exist_ok=True)
     with skill_state.connection() as conn:
         skill_state.sync_folders(conn)

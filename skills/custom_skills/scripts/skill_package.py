@@ -220,7 +220,7 @@ def parse_skill(data: bytes) -> tuple[SkillManifest, dict[str, bytes]]:
             raise ValueError("skill.yaml phải là object YAML.")
         manifest = SkillManifest.model_validate(raw)
         if manifest.id in _reserved_ids():
-            raise ValueError("ID này được BK-Copilot dành riêng cho skill tích hợp.")
+            raise ValueError("ID này được BK-Agent dành riêng cho skill tích hợp.")
         instructions = files[next(iter(main))].decode("utf-8-sig").strip()
         if not instructions or len(instructions) > 16000:
             raise ValueError("Tệp hướng dẫn không được rỗng hoặc vượt 16.000 ký tự.")
