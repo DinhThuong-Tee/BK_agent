@@ -20,10 +20,17 @@ long start and what changes most comes last:
 
 Patch points: tests replace ``prompt_builder.SOUL_FILE``, ``personalization.prompt_block`` and
 ``memory_store.format_for_system_prompt``; this module looks them up through their modules on every call.
+
+Within one agent run (``turn_cache``, opened by ``runtime.run``) the ``stable`` tier, the decision's system message
+and the tool catalogue are built once and reused by every decision and by the answer (2026-12-16): the same bytes
+each time, so the provider's prefix cache serves them, and no tool schema is rebuilt per step. The ``volatile`` tier
+is built on every call (a memory write in the run shows from the next step). Outside a run nothing is kept.
 """
 from __future__ import annotations
 
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime
 
 from app.core.agent import mcp_tools
@@ -33,6 +40,29 @@ from app.core.clock import LOCAL_TZ
 from app.core.memory import recall as memory_recall
 from app.core.memory import store as memory_store
 from app.core.persona import personalization
+
+
+_turn_parts: ContextVar[dict | None] = ContextVar('system_prompt_turn_parts', default=None)
+
+
+@contextmanager
+def turn_cache():
+    """Keep the parts that do not change within one agent run (module docstring) until the block ends."""
+    token = _turn_parts.set({})
+    try:
+        yield
+    finally:
+        _turn_parts.reset(token)
+
+
+def _kept(key: str, build):
+    """``build()`` once per run inside ``turn_cache``, on every call outside it."""
+    cache = _turn_parts.get()
+    if cache is None:
+        return build()
+    if key not in cache:
+        cache[key] = build()
+    return cache[key]
 
 
 def _join_tier(parts: list[str | None]) -> str:
@@ -81,16 +111,21 @@ def _timestamp_line(now: datetime) -> str:
     return f"Hôm nay là {now.strftime('%d/%m/%Y')} (giờ Việt Nam, UTC+7)."
 
 
+def _stable_tier() -> str:
+    stable_parts, _soul_loaded = _identity_parts()
+    stable_parts.extend(_guidance_parts())
+    return _join_tier(stable_parts)
+
+
 def build_system_prompt_parts(system_message: str | None = None, now: datetime | None = None,
                               valid_tool_names=None) -> dict[str, str]:
     """The system prompt as three ordered tiers: ``stable``, ``context`` and ``volatile`` (module docstring)."""
     now = now or datetime.now(LOCAL_TZ)
-    stable_parts, _soul_loaded = _identity_parts()
-    stable_parts.extend(_guidance_parts())
+    stable = _kept('stable', _stable_tier)
     context_parts = [_system_message_part(system_message)]
     volatile_parts = [_skills_prompt(valid_tool_names), *_memory_parts(), _timestamp_line(now),
                       _environment_part(valid_tool_names, now)]
-    return {"stable": _join_tier(stable_parts), "context": _join_tier(context_parts),
+    return {"stable": stable, "context": _join_tier(context_parts),
             "volatile": _join_tier(volatile_parts)}
 
 
@@ -125,10 +160,15 @@ def _compact_schema(schema):
     return out
 
 
+def _catalog() -> dict:
+    """The loop's tool catalogue (``agent_tools.catalog``), once per run inside ``turn_cache``."""
+    return _kept('catalog', agent_tools.catalog)
+
+
 def format_tools_for_system_message() -> str:
     """The tool catalogue: one line per tool with its compacted arguments schema."""
     lines = []
-    for name, entry in agent_tools.catalog().items():
+    for name, entry in _catalog().items():
         schema = json.dumps(_compact_schema(entry['parameters']), ensure_ascii=False, separators=(',', ':'),
                             sort_keys=True)
         ends = ' Kết thúc lượt.' if entry['terminal'] else ''
@@ -144,4 +184,5 @@ def build_decision_system_message() -> str:
 
 def build_decision_prompt(now: datetime | None = None) -> str:
     """The whole system prompt of one decision of the agent loop on the main path."""
-    return build_system_prompt(build_decision_system_message(), now, valid_tool_names=set(agent_tools.catalog()))
+    message = _kept('decision', build_decision_system_message)
+    return build_system_prompt(message, now, valid_tool_names=set(_catalog()))

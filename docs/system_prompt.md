@@ -46,7 +46,7 @@ Ngày 08/12/2026 chủ dự án yêu cầu dùng **cấu trúc và tên file, t�
 
 Không làm theo Hermes:
 - **File ngữ cảnh theo thư mục làm việc** (`AGENTS.md`, `HERMES.md`, `CLAUDE.md`, `.cursorrules`; `build_context_files_prompt`). Hermes là agent viết code nên đọc chúng từ thư mục đang làm việc. BK-Agent không có thư mục làm việc, nên phần này sẽ là code chết.
-- **Prompt dựng một lần mỗi phiên rồi lưu lại** (`_cached_system_prompt`). Ở đây prompt dựng lại mỗi lần gọi từ cùng dữ liệu, nên trong một ngày, một cuộc trò chuyện thì ra cùng một chữ.
+- **Prompt dựng một lần mỗi phiên rồi lưu lại** (`_cached_system_prompt`). Ở đây prompt dựng lại mỗi lần gọi từ cùng dữ liệu, nên trong một ngày, một cuộc trò chuyện thì ra cùng một chữ. Riêng trong một lượt của vòng agent (`system_prompt.turn_cache`, mở ở `runtime.run`; 2026-12-16), tầng `stable`, system message quyết định và danh mục tool dựng một lần rồi dùng lại cho mọi bước quyết định và câu trả lời; tầng `volatile` vẫn dựng mỗi lần gọi (bộ nhớ ghi giữa lượt hiện từ bước sau). Chữ prompt không đổi (golden giữ nguyên).
 - Những phần chỉ BK-Agent có thì giữ: `LEGACY`, `CALENDAR_RULES`, `PROTOCOL` (trong `prompt_builder.py`), `build_decision_system_message()` (system message của vòng agent: giao thức và danh mục tool), `build_decision_prompt()` (cả prompt một bước quyết định), `skills_summary_text()` (danh sách kỹ năng một dòng mỗi skill).
 
 ## Cấu trúc prompt
@@ -67,7 +67,7 @@ Không làm theo Hermes:
 | 10 | volatile | Ngày hôm nay | Một dòng, chỉ có ngày (`_timestamp_line`) | Chỉ có ngày, không có giờ, để prompt giữ nguyên cả ngày (như Hermes). |
 | 11 | volatile | Ngày (chỉ vòng agent) | Các ngày từ hôm nay tới Chủ nhật tuần sau kèm thứ (`build_environment_hints`) | Như khối môi trường chạy của Hermes: đứng cuối cùng. Model đọc «thứ 6», «thứ 5 tuần sau» ở đây thay vì tự tính. |
 
-Tầng `stable` giống nhau ở mọi lần gọi cho tới khi `SOUL.md`, `persona.yaml` hay một skill đổi. Tầng `context` là quy tắc của nơi gọi, cố định với mỗi loại lời gọi. Tầng `volatile` gom mọi thứ có thể đổi: skill cài thêm, Cá nhân hóa, bộ nhớ (đổi giữa các cuộc trò chuyện) và ngày. Nhờ vậy, nguồn nào có cache prompt thì dùng lại được phần đầu (khoảng 4.000 ký tự).
+Tầng `stable` giống nhau ở mọi lần gọi cho tới khi `SOUL.md`, `persona.yaml` hay một skill đổi. Tầng `context` là quy tắc của nơi gọi, cố định với mỗi loại lời gọi. Tầng `volatile` gom mọi thứ có thể đổi: skill cài thêm, Cá nhân hóa, bộ nhớ (đổi giữa các cuộc trò chuyện) và ngày. Nhờ vậy, nguồn nào có cache prompt thì dùng lại được phần đầu (khoảng 4.000 ký tự). Tin nhắn user của bước quyết định cũng xếp khóa từ phần giữ nguyên cả lượt (`now`, `goal`, `recent`, `summary`, `tasks`, `earlier_reads`) tới phần mỗi bước thêm (`observations`, rồi `remaining_steps` cuối cùng), để bước sau bắt đầu bằng đúng tin nhắn của bước trước (`runtime._main_context`). Đo offline: `scripts/measure_agent_turn_cost.py`.
 
 Hướng dẫn viết prompt của Anthropic (docs.claude.com, mục prompt engineering): giao vai trò rõ, nói cho model biết bối cảnh, chia phần có tiêu đề, nói nên làm gì thay vì chỉ cấm, và nêu định dạng câu trả lời. Ở đây dùng tiêu đề Markdown (`# …`) thay cho thẻ XML, vì prompt còn đi tới Gemini, Groq, OpenRouter và Ollama, không chỉ Claude.
 

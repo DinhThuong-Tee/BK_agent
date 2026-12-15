@@ -207,7 +207,8 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
     try:
         with tracing.observe('agent-run', as_type='agent', input=tracing.content({'goal': user_text or intent.query}),
                              metadata={'action': intent.action, 'max_steps': limits()[0]}) as run_trace:
-            result = _run(agent, intent, state, session, now, user_text, image_text)
+            with system_prompt.turn_cache():  # the prompt's stable part once per run (agent/system_prompt.py)
+                result = _run(agent, intent, state, session, now, user_text, image_text)
             run_trace.update(output=tracing.content(result.answer),
                              metadata={'status': (state.get('agent_run') or {}).get('status'),
                                        'tokens': (state.get('agent_run') or {}).get('tokens'),
@@ -310,6 +311,41 @@ def _answered_call(work, now, views, persist):
     persist()
 
 
+def _calendar_context(work, state, image_text, remaining_steps, now) -> dict:
+    """The calendar loop's context (AGENT_MAIN_PATH off), as it always was."""
+    return {'now': now.isoformat(), 'goal': work['goal'], 'followup': work.get('followup'),
+            'recent': state.get('history', [])[-8:], 'tasks': task_memory.context(state),
+            'ocr_data_only': image_text[:10000], 'catalog': agent_tools.catalog(),
+            'skills': agent_tools.skill_index(),
+            'observations': observations(work['trace']), 'remaining_steps': remaining_steps}
+
+
+def _turn_data(state, now) -> dict:
+    """The main path's data that stays the same for the whole run: the conversation from its transcript
+    (app/core/memory/context.py: the summary of the older turns and the recent ones; the chat state's short history
+    when there is no transcript, no session or PostgreSQL) and the earlier questions' reads (agent/read_cache.py)."""
+    conversation = memory_context.for_prompt()
+    return {'now': now.isoformat(), 'recent': conversation.get('recent') or state.get('history', [])[-8:],
+            'summary': conversation.get('summary'), 'earlier_reads': read_cache.for_prompt(state, now)}
+
+
+def _main_context(work, state, image_text, turn, remaining_steps) -> dict:
+    """One decision's context on the main path. The skills and the catalogue are in the system prompt
+    (agent/system_prompt.py). The keys run from what stays the same for the whole run to what each step changes
+    (observations grow at their end, remaining_steps last), so a decision's message begins with the previous one's
+    and the provider's prefix cache serves it (2026-12-16). An earlier read this run made again is one line there:
+    its result is in observations."""
+    context = {'now': turn['now'], 'goal': work['goal'], 'followup': work.get('followup'), 'recent': turn['recent']}
+    if turn['summary']:
+        context['summary'] = turn['summary']
+    context.update(tasks=task_memory.context(state), ocr_data_only=image_text[:10000])
+    earlier = read_cache.repeated_in(turn['earlier_reads'], work['trace'])
+    if earlier:
+        context['earlier_reads'] = earlier
+    context.update(observations=observations(work['trace']), remaining_steps=remaining_steps)
+    return context
+
+
 def _loop(agent, work, state, session, now, image_text, started, persist, seen, views, tool_trace):
     """The steps of ``_run``: decide, check, run one tool; ``tool_trace[0]`` is the step's tool in the trace."""
     from app.core.tasks.task_agent import reply
@@ -318,6 +354,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
     max_tokens = token_limit()
     tokens = 0  # this turn's decisions; a "tiếp tục" turn starts again from 0
     finish_now = False  # the previous read was marked last: finish without asking the model again
+    # Main path: what does not change while the run goes on is read once (the conversation's transcript and the
+    # earlier questions' reads: nothing in a run writes either); the steps only add observations.
+    turn = _turn_data(state, now) if agent_tools.main_path() else {}
     for step in range(max_steps):
         tool_trace[0].end()
         progress.checkpoint()  # between steps only: every tool here reads or drafts, none writes outside
@@ -330,23 +369,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return reply(f'Đã dừng vì lượt này đã dùng hết giới hạn {max_tokens:,} token cho các bước suy luận'.replace(',', '.')
                          + ', để tránh chi phí ngoài dự kiến. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý '
                          'phần còn lại.', 'waiting')
-        context = {'now': now.isoformat(), 'goal': work['goal'], 'followup': work.get('followup'),
-                   'recent': state.get('history', [])[-8:], 'tasks': task_memory.context(state),
-                   'ocr_data_only': image_text[:10000], 'catalog': agent_tools.catalog(),
-                   'skills': agent_tools.skill_index(),
-                   'observations': observations(work['trace']), 'remaining_steps': max_steps - step}
-        if agent_tools.main_path():  # the skills and the catalogue are in the system prompt (agent/system_prompt.py)
-            del context['catalog'], context['skills']
-            # The conversation from its transcript (app/core/memory/context.py): the summary of the older turns and
-            # the recent ones; the chat state's short history when there is no transcript (no session, PostgreSQL).
-            conversation = memory_context.for_prompt()
-            if conversation.get('recent'):
-                context['recent'] = conversation['recent']
-            if conversation.get('summary'):
-                context['summary'] = conversation['summary']
-            earlier = read_cache.for_prompt(state, now)
-            if earlier:
-                context['earlier_reads'] = earlier
+        context = (None if finish_now else  # no model call, so no context to build
+                   _main_context(work, state, image_text, turn, max_steps - step) if agent_tools.main_path()
+                   else _calendar_context(work, state, image_text, max_steps - step, now))
         try:
             decision = (Decision(tool='finish') if finish_now else
                         progress.interruptible(lambda: decide(context, min(settings.intent_timeout_seconds, remaining))))

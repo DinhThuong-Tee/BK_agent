@@ -8,7 +8,8 @@ than ``READ_CACHE_MINUTES``; 0 minutes turns the cache off.
 
 Two uses, main path only (the calendar loop without AGENT_MAIN_PATH is unchanged):
 - ``earlier_reads`` in the decision context and ``earlier_results`` for the answer model: a question that follows up
-  on, or asks again about, what was read can be answered from it without reading again;
+  on, or asks again about, what was read can be answered from it without reading again. ``for_prompt`` is put
+  together once per run (runtime._turn_data) and ``repeated_in`` shortens a read the run made again;
 - ``reusable``: a tool marked ``AgentTool.reusable`` (data that does not change within the hour, such as the
   regulations corpus) called again with the same arguments gets the kept result instead of running again.
 Only reads are kept: never a draft, a memory write, a skill_view, an error or a call the student allowed first.
@@ -123,6 +124,20 @@ def for_prompt(state: dict, now: datetime) -> list[dict]:
                     'result_summary': ' '.join(filter(None, [summary, OMITTED]))}
         shown.append(item)
     return shown[::-1]
+
+
+REPEATED = 'Lượt này đã đọc lại đúng lời gọi này; kết quả ở observations.'
+
+
+def repeated_in(earlier: list[dict], trace: list[dict]) -> list[dict]:
+    """``earlier_reads`` (``for_prompt``) for one decision of a run: an earlier read that this run made again, with the
+    same tool and arguments and a result (a ``reusable`` call gets the kept result), keeps only its goal, time and call,
+    since the same result is in ``observations``: the model is not sent it twice (2026-12-16)."""
+    again = {_signature(item.get('tool'), item.get('arguments')) for item in trace if 'result' in item}
+    if not again:
+        return earlier
+    return [{**{key: entry[key] for key in ('goal', 'at', 'tool', 'arguments')}, 'result_summary': REPEATED}
+            if _signature(entry['tool'], entry['arguments']) in again else entry for entry in earlier]
 
 
 def for_answer(state: dict, now: datetime) -> list[str]:

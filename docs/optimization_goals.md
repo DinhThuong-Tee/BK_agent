@@ -21,7 +21,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 |---|---|---|---|---|
 | 1 | Dọn cây làm việc thành commit theo chủ đề | `/goal` | không | chưa |
 | 2 | Thử đăng ký học phần trên ctt-sis thật | tin nhắn thường, trong đợt đăng ký | không | chưa |
-| 3a | Giảm chi phí mỗi lượt của vòng agent (đo offline) | `/goal` | không | chưa |
+| 3a | Giảm chi phí mỗi lượt của vòng agent (đo offline) | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 3b | Đo độ trễ vòng agent bằng model thật | tin nhắn thường | **có** | chưa |
 | 4 | Gỡ chuỗi cũ sau khi agent là đường chính | tin nhắn thường | **có** (eval) | chưa |
 | 5 | Tăng tốc bộ test | `/goal` | không | chưa |
