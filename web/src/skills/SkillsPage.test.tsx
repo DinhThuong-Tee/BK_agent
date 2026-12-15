@@ -37,7 +37,7 @@ describe("SkillsPage", () => {
     expect(screen.getByText("skills/personal_calendar/")).toBeTruthy();
     expect(screen.getByText("Tra cứu · /hoi")).toBeTruthy();   // /hoi is the only command left
     expect(screen.getByText("Lịch")).toBeTruthy();
-    expect(screen.getByText("Lập kế hoạch")).toBeTruthy();     // no "/skill <id>" hint any more
+    expect(screen.getByText("Lập kế hoạch")).toBeTruthy();     // no hint to call a skill by id any more
     expect(screen.getByRole("link", { name: "Tải skill Kế hoạch ôn thi về (.zip)" }).getAttribute("href"))
       .toBe("/v1/skills/installed/study-plan/download");
     expect(document.querySelectorAll(".skill-builtin-list .skill-row")).toHaveLength(2);   // one row per folder, nothing merged or hidden

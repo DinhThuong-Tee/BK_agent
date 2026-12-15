@@ -83,9 +83,10 @@ phù hợp rõ ràng. Nếu không rõ hoặc model định tuyến không sẵn
 tiếp tục luồng chatbot/GraphRAG. Các tác vụ cần xác nhận vẫn đi qua Agent hiện
 có trước khi định tuyến skill.
 
-Lệnh `/skill study-plan lập kế hoạch ôn thi 2 tuần` gọi trực tiếp skill được
-chỉ định, bỏ qua bước lựa chọn tự động. Skill không tồn tại hoặc đã tắt sẽ được
-thông báo rõ ràng. Sau khi chọn, ứng dụng mới đọc `skill.md` và chỉ nạp tài
+Trên đường chính, sinh viên nhờ bằng lời (ví dụ “dùng skill study-plan lập kế
+hoạch ôn thi 2 tuần”); vòng agent xem danh sách skill mở rộng đang bật
+(`list_user_skills`) rồi gọi `use_user_skill` với skill hợp mô tả. Không có lệnh
+gọi skill theo ID trong chat. Sau khi chọn, ứng dụng mới đọc `skill.md` và chỉ nạp tài
 liệu phụ có từ khoá `references[].when` khớp câu hỏi. Những file không khai
 báo trong `references` được lưu nhưng không đưa vào prompt. Nhật ký lựa chọn,
 tệp đã nạp và kết quả thực thi nằm tại `logs/skills.log` (không ghi nội dung
@@ -100,7 +101,7 @@ sau giải nén. Đường dẫn tuyệt đối, `..`, symlink, tệp mã hoá h
 các thư mục cho phép bị từ chối.
 
 Gói mới bắt đầu ở trạng thái `pending_review`; nó chưa được router chọn và
-`/skill` chưa thể gọi nó. Người dùng xem nội dung hướng dẫn, publisher/hash và
+vòng agent chưa thể gọi nó. Người dùng xem nội dung hướng dẫn, publisher/hash và
 danh sách tệp trong chat hoặc trang Skills, rồi bấm **Duyệt và bật** để publish.
 Mỗi `skill_id` có phiên bản SemVer tăng dần; bản cũ được lưu ở
 `user_skills/<id>/versions/<version>/` và giữ để rollback. Bản chờ có thể bị từ chối

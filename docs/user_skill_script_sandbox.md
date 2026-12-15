@@ -87,7 +87,7 @@ scripts:
 
 ### 6.2 Luồng một lần chạy
 
-1. Skill người dùng đang được dùng cho lượt chat (đường `skill_router` hiện có, hoặc `/skill <id> …`). Model của
+1. Skill người dùng đang được dùng cho lượt chat (đường `skill_router` hiện có, hoặc tool `use_user_skill` của vòng agent). Model của
    skill trả JSON `{"run_script": "<name>", "input": {…}}` thay vì câu trả lời cuối.
 2. App kiểm tên script có trong manifest đã duyệt, kiểm `input` theo `input_schema` (tối đa 16 KB).
 3. **Card duyệt** trong chat: tên skill, tên và mô tả script, hash ngắn, toàn văn `input`, giới hạn thời gian. Hai nút
@@ -138,6 +138,6 @@ Mặc định script chỉ nhận `input` mà model của skill viết ra và si
 1. Chọn phương án A (WebAssembly, chỉ thư viện chuẩn), hay chấp nhận B/C/D?
 2. Thêm phụ thuộc: gói `wasmtime` và tệp `python.wasm` (khoảng vài chục MB) vào bản cài app. Đồng ý không?
 3. Giới hạn mặc định: 10 s (tối đa 30 s), 256 MB RAM, 64 KB đầu ra. Có muốn khác không?
-4. Script chỉ chạy khi skill được gọi bằng `/skill <id>`, hay cả khi bộ chọn skill tự chọn skill đó? (Dù cách nào, mỗi lần
+4. Script chỉ chạy khi sinh viên nhờ đích danh skill đó, hay cả khi bộ chọn skill tự chọn skill đó? (Dù cách nào, mỗi lần
    chạy vẫn hỏi duyệt.)
 5. Giai đoạn đầu không cho script nhận dữ liệu cá nhân đã lưu (mục 6.4). Đồng ý không?

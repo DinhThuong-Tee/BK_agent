@@ -19,7 +19,7 @@ Skill chỉ đọc dữ liệu, không ghi gì ra ngoài, nên không có bướ
 3. **Số nhà → tọa độ:** làm offline, không gửi địa chỉ ra ngoài. Tra số nhà có trong OSM; không có thì nội suy theo hai số nhà gần nhất cùng phố hoặc ngõ (cùng chẵn/lẻ). Không có cả tên phố thì hỏi lại. Nominatim dùng chính dữ liệu OSM này nên không chính xác hơn, mà lại đưa địa chỉ của sinh viên ra khỏi máy.
 4. **Trong tòa nhà:** chỉ ghi tầng và phòng, không có chỉ dẫn trong nhà.
 5. Câu «X ở đâu?» vẫn do Hỏi đáp trả lời. Không tính giờ mở cổng.
-6. Không đi qua mô hình hiểu ý định (không đổi golden prompt, không cần eval trả phí). Skill được gọi bằng lệnh `/chiduong` và route từ khóa.
+6. Không đi qua mô hình hiểu ý định (không đổi golden prompt, không cần eval trả phí). Skill được gọi khi sinh viên hỏi đường bằng lời (route từ khóa, vòng agent).
 
 Chốt thêm sau W5 (chủ dự án, 2026-12-02, theo đề xuất):
 
@@ -64,7 +64,7 @@ Ghi nhận khi làm W4, W5 (2026-12-02):
 
 - Route từ khóa (`routing.py`, thứ tự 60, sau mọi route có sẵn) chỉ nhận câu có ý nhờ chỉ đường («chỉ đường», «đường (đi) đến», «đi đến … thế nào», «làm sao để đến», «từ A đi sang B», «đi bộ từ A tới B») **và** đích là mốc của trường, cổng hay mốc có tên. «X ở đâu?» không bao giờ khớp (quyết định 5). Registry trước đây cấm skill `model_invocable=False` có route từ khóa; luật được nới cho route từ khóa (là code, không phải model), vẫn cấm action và dòng prompt.
 - «lớp tiếp theo» đọc lịch đã lưu trên máy (TKB đã nhập, lịch cá nhân): buổi sớm nhất có ghi phòng, bắt đầu từ 10 phút trước, trong 7 ngày. Skill khai báo `requires=('study-profile', 'personal-calendar')`.
-- 2026-12-08: «giữa các lớp» (`transfers.py`): cặp buổi học liền nhau ở hai tòa mà đi bộ lâu hơn giờ nghỉ; báo khi lịch học đã lưu đổi trong cuộc trò chuyện (`task_transfers.py`, hook `turn_notices`) và theo lệnh `/chiduong giữa các lớp`. Lớp đã đăng ký đưa vào lịch nay mang phòng (`room`).
+- 2026-12-08: «giữa các lớp» (`transfers.py`): cặp buổi học liền nhau ở hai tòa mà đi bộ lâu hơn giờ nghỉ; báo khi lịch học đã lưu đổi trong cuộc trò chuyện (`task_transfers.py`, hook `turn_notices`) và khi sinh viên hỏi «chỉ đường giữa các lớp». Lớp đã đăng ký đưa vào lịch nay mang phòng (`room`).
 - Không làm tool `find_route` cho vòng agent (quyết định 7): tool đổi danh sách công cụ mà model thấy, tức là đi qua model.
 - Ảnh trong `data/wayfinding/out/` giữ 200 ảnh mới nhất (`render.KEEP_IMAGES`), ảnh cũ hơn bị xóa sau mỗi lần vẽ.
 
@@ -79,7 +79,7 @@ Duyệt mốc của trường (2026-12-02):
 | Bước | Việc |
 |---|---|
 | W0 | Thu dữ liệu: trích OSM, dựng `places.yaml`, đồ thị, nền, số nhà. Chủ dự án duyệt vị trí tòa |
-| W1 | `skills/wayfinding/scripts/`: parser mã phòng, gazetteer, Dijkstra tới lối vào gần nhất, chỉ dẫn bằng chữ; lệnh `/chiduong` |
+| W1 | `skills/wayfinding/scripts/`: parser mã phòng, gazetteer, Dijkstra tới lối vào gần nhất, chỉ dẫn bằng chữ; lệnh chỉ đường (nay đã bỏ, hỏi bằng lời) |
 | W2 | Vẽ ảnh bằng Pillow, `GET /v1/wayfinding/image/{id}`, `ChatAction` `route_map`, card `RouteMapCard.tsx` |
 | W3 | Điểm đi bằng số nhà (tra và nội suy), ghim trên ảnh nền offline, nút «Vị trí của tôi» |
 | W4 | Route từ khóa và ca eval trong `evals/routing/`, mục `wayfinding` trong `skills.yaml`, golden catalog |

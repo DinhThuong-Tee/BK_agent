@@ -45,8 +45,8 @@ Ký hiệu:
 | `wayfinding` | `find_place` (tòa, phòng → vị trí, tầng, cổng gần nhất) | Đ | `places.find`, `directions.where` | api_tools |
 | `wayfinding` | `get_directions` (đường đi bằng chữ + link Google Maps, không ảnh) | Đ | `directions.answer` | api_tools |
 | `wayfinding` | `next_class` (buổi học sắp tới có phòng) | Đ | `next_class.find` | api_tools |
-| `timetable_lookup` | `classes_on` (hôm nay / mai / tuần N / dd/mm, như `/homnay`) | Đ | `saved_days.answer` | api_tools |
-| `timetable_lookup` | `compare_timetable` (lớp đã lưu lệch file TKB, như `/tkb đối chiếu`) | Đ | `compare.answer` | api_tools |
+| `timetable_lookup` | `classes_on` (hôm nay / mai / tuần N / dd/mm, như khi hỏi «hôm nay học gì») | Đ | `saved_days.answer` | api_tools |
+| `timetable_lookup` | `compare_timetable` (lớp đã lưu lệch file TKB, như khi nhờ đối chiếu TKB) | Đ | `compare.answer` | api_tools |
 | `personal_calendar` | `export_ics` (tệp .ics các lớp) | Đ | `GET /v1/calendar/classes.ics` | YAML |
 | `study_profile` | `check_registration` (tiên quyết, điểm, trần tín chỉ của danh sách môn) | Đ | `course_checks.academic_check` | api_tools |
 | `study_profile` | `upcoming_deadlines` (hạn trong 3 ngày tới) | Đ | `profile_query.upcoming_deadline_edges` | api_tools |
@@ -140,7 +140,7 @@ MCP» đúng nghĩa thì:
 
 - **resource:** mỗi server mở `SKILL.md` và `references/*.md` của skill (`resources/list`, `resources/read`). Agent ngoài
   đọc được cách dùng mà không cần repo.
-- **prompt:** lệnh cố định (`/tkb`, `/tiendo`, `/chiduong`…) thành MCP prompt có tham số.
+- **prompt:** lệnh cố định (nay chỉ còn `/hoi`) thành MCP prompt có tham số.
 
 ## 7. Lộ trình
 

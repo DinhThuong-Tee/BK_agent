@@ -165,8 +165,8 @@ thực.
   2026-12-11), client MCP thì không bao giờ nhận mã. URI
   `bk-agent://skill/<id>/<path>`; chỉ đọc được tệp của chính skill đó.
 - **Prompt** (đợt M5): `mcp_servers/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
-  Chỉ còn `student_qa/prompts/hoi.yaml`: `/hoi` là lệnh cố định duy nhất (chủ dự án, 2026-12-11, bỏ các prompt
-  `/tiendo`, `/tkb`, `/homnay`, `/chiduong`, `/lich`, `/dangky`, `/huylop`, `/don`, `/trogiup`). Chữ của prompt chỉ agent
+  Chỉ còn `student_qa/prompts/hoi.yaml`: `/hoi` là lệnh cố định duy nhất (chủ dự án, 2026-12-11, bỏ prompt của
+  các lệnh `/` khác, bỏ cùng ngày). Chữ của prompt chỉ agent
   gọi đúng tool MCP; test giữ mọi tool được nhắc là tool có thật.
 - Resource và prompt là tài liệu, không có dữ liệu của sinh viên, nên phục vụ cả khi «Cho agent ngoài gọi» tắt.
 - App tự viết phần giao thức, không dùng gói `mcp`, nên không thêm phụ thuộc.

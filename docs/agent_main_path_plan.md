@@ -171,7 +171,7 @@ cho tới hết giai đoạn 6.
 - Test: chạy bộ test chat hiện có ở cả hai chế độ cờ. Test mới cho "câu quy chế → `skill_view(student-qa)` →
   `search_regulations` → trả lời có nguồn" bằng model giả.
 - **Đã làm (2026-12-03):**
-  - `app/core/chat/main_path.py`: khi bật cờ, sau mật khẩu, lệnh `/`, `/skill`, dự án và chào hỏi, tin nhắn có
+  - `app/core/chat/main_path.py`: khi bật cờ, sau mật khẩu, lệnh `/hoi`, dự án và chào hỏi, tin nhắn có
     `session_id` + `request_id` đi qua `FORCED_INTENT` + `TaskAgent.handle` vào vòng agent. Receipt, đính kèm, lịch sử
     và hạn bản nháp giữ như cũ; không gọi mô hình ý định.
   - Ý định của lượt dựng bằng code (`turn_intent`): "tiếp tục" → resume; "chốt"/"hủy" khi có bản nháp → confirm/cancel;

@@ -30,7 +30,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 8 | Migration cho một kho SQLite | `/goal` | không | chưa |
 | 9 | Hợp nhất manifest corpus | `/goal` | không | chưa |
 | 10 | Hiệu năng giao diện web | `/goal` | không | chưa |
-| 11 | Dọn tài liệu còn nhắc lệnh `/` đã bỏ | `/goal` | không | chưa |
+| 11 | Dọn tài liệu còn nhắc lệnh `/` đã bỏ | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 12 | Dọn ảnh bản đồ chỉ đường cũ | `/goal` | không | chưa |
 | 13 | Dọn dữ liệu tạm khác trong `data/` | `/goal` | không | chưa |
 | 14 | Lấp các lỗ che PII đã biết | `/goal` | không | chưa |
@@ -115,7 +115,7 @@ Goal: Bước 5 còn việc "xóa chuỗi cũ". Lập danh sách code chỉ ch�
 ### 11. Dọn tài liệu còn nhắc lệnh `/` đã bỏ
 
 ```
-/goal Tìm trong docs/ (trừ docs/archive/, docs/task_briefs/), skills/*/SKILL.md, skills/*/references/ và web/src mọi chỗ còn nhắc các lệnh đã bỏ ngày 2026-12-11 (/lich, /dangky, /huylop, /tkb, /homnay, /chiduong, /tiendo, /don, /ketnoi, /model, /trogiup, /skill), sửa thành cách nhờ bằng lời hoặc trang của app; chỉ /hoi còn là lệnh. Thêm test trong tests/structure báo lỗi khi tài liệu hiện hành nhắc lại các lệnh đó. Xong khi: test mới pass, toàn bộ pytest pass, golden không đổi (nếu một thay đổi buộc phải đổi golden thì bỏ qua chỗ đó và ghi vào tracker).
+/goal Tìm trong docs/ (trừ docs/archive/, docs/task_briefs/), skills/*/SKILL.md, skills/*/references/ và web/src mọi chỗ còn nhắc các lệnh đã bỏ ngày 2026-12-11 (mọi lệnh / trừ /hoi; danh sách ở tests/structure/test_removed_commands.py), sửa thành cách nhờ bằng lời hoặc trang của app; chỉ /hoi còn là lệnh. Thêm test trong tests/structure báo lỗi khi tài liệu hiện hành nhắc lại các lệnh đó. Xong khi: test mới pass, toàn bộ pytest pass, golden không đổi (nếu một thay đổi buộc phải đổi golden thì bỏ qua chỗ đó và ghi vào tracker).
 ```
 
 ### 12. Dọn ảnh bản đồ chỉ đường cũ

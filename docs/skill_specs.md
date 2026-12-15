@@ -2,9 +2,8 @@
 
 Nov 25, 2026 · @Thượng
 
-> **Cập nhật 2026-12-11 (chủ dự án):** chỉ còn lệnh cố định `/hoi`. Các lệnh `/lich`, `/dangky`, `/huylop`, `/tkb`,
-> `/homnay`, `/chiduong`, `/tiendo`, `/don`, `/ketnoi`, `/model`, `/trogiup` và `/skill <id>` nhắc trong các đặc tả dưới
-> đây đã bỏ; việc đó nhờ bằng lời (vòng agent, route từ khóa) hoặc trên trang của app.
+> **Cập nhật 2026-12-11 (chủ dự án):** chỉ còn lệnh cố định `/hoi`. Mọi lệnh `/` khác đã bỏ; các
+> đặc tả dưới đây ghi việc đó theo cách nhờ bằng lời (vòng agent, route từ khóa) hoặc trên trang của app.
 
 ## 1. Tham khảo từ các hệ open source
 
@@ -131,15 +130,15 @@ BK Copilot có 10 skill trong `registry.py`; 4 skill có bước `side_effect` r
 | Skill (`id`) | Tên (`name` trong SKILL.md) | Lệnh | Action | Rủi ro cao nhất | Hệ thống ngoài | Đặc tả |
 | --- | --- | --- | --- | --- | --- | --- |
 | `student-qa` | Hỏi đáp sinh viên | `/hoi` | (advisory) | read\_only | Kho quy chế (BM25 + E5, RRF), LLM | 7.1 |
-| `academic-registration` | Đăng ký học HUST | `/dangky`, `/huylop` | `course_register`, `class_register` | side\_effect | QLĐT (Playwright, reCAPTCHA), file TKB | 7.2 |
-| `personal-calendar` | Lịch cá nhân | `/lich` | `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` | side\_effect | Telegram, Google Calendar | 7.3 |
-| `student-requests` | Soạn đơn và email | `/don` | (route từ khóa) | side\_effect (gửi email, tắt mặc định) | Gmail, Outlook | 7.4 |
+| `academic-registration` | Đăng ký học HUST | — | `course_register`, `class_register` | side\_effect | QLĐT (Playwright, reCAPTCHA), file TKB | 7.2 |
+| `personal-calendar` | Lịch cá nhân | — | `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` | side\_effect | Telegram, Google Calendar | 7.3 |
+| `student-requests` | Soạn đơn và email | — | (route từ khóa) | side\_effect (gửi email, tắt mặc định) | Gmail, Outlook | 7.4 |
 | `study-profile` | Hồ sơ học tập cá nhân | — | `index_document`, `graph_query` | side\_effect nội bộ | — | 7.5 |
 | `student-workflows` | Tác vụ sinh viên | — | `advisory`, `clarify`, `confirm`, `resume`, `cancel`, `agent_run`, `tasks_list`, `task_switch` | kích hoạt side\_effect của skill khác | Gián tiếp | 7.6 |
-| `connections` | Kết nối dịch vụ | `/ketnoi` | `google_connect`, `telegram_pair` | side\_effect | Google OAuth, Telegram, Microsoft | 7.7 |
+| `connections` | Kết nối dịch vụ | — | `google_connect`, `telegram_pair` | side\_effect | Google OAuth, Telegram, Microsoft | 7.7 |
 | `document-reader` | Đọc ảnh và tài liệu | — | — | read\_only (+ gửi ảnh ra ngoài khi đồng ý) | Tesseract, vision API | 7.8 |
 | `study-projects` | Dự án học tập | — | (route từ khóa) | side\_effect nội bộ (xóa dự án) | DB dự án | 7.9 |
-| `custom-skills` | Quản lý skill mở rộng | `/skill <id>` | (route từ khóa) | side\_effect (đổi hành vi app) | `user_skills/` | 7.10 |
+| `custom-skills` | Quản lý skill mở rộng | — | (route từ khóa) | side\_effect (đổi hành vi app) | `user_skills/` | 7.10 |
 
 Quan hệ với bản thiết kế ban đầu: `regulation-qa` + `procedure-guide` gộp thành `student-qa`; `course-registration` → `academic-registration`; `schedule-planner` tách thành `personal-calendar` và `agent_run` của `student-workflows`; `academic-progress` mới có phần lưu/đọc trong `study-profile`.
 
@@ -511,13 +510,13 @@ Không dùng khi:
 
 ### 7.2 academic-registration (Đăng ký học HUST)
 
-**Skill:** `academic-registration` (thiết kế: `course-registration`) · **Mức rủi ro cả skill:** `side_effect` · **Lệnh:** `/dangky`, `/huylop` · **Action:** `class_register` (`registration_operation = register | cancel`): nhận mã lớp, hoặc mã học phần rồi tự chọn lớp không trùng lịch; `course_register` (`registration_operation = register | cancel`): bản nháp mã học phần, sau «Cho phép một lần» thì thêm/xóa trong bảng và bấm «Gửi đăng ký» ở trang Đăng ký học phần của ctt-sis, không chọn lớp (`task_courses.py`, `sis_courses.py`; trước 2026-12-15 chỉ là checklist) · **Loại đặc tả:** hành vi mong muốn
+**Skill:** `academic-registration` (thiết kế: `course-registration`) · **Mức rủi ro cả skill:** `side_effect` · **Action:** `class_register` (`registration_operation = register | cancel`): nhận mã lớp, hoặc mã học phần rồi tự chọn lớp không trùng lịch; `course_register` (`registration_operation = register | cancel`): bản nháp mã học phần, sau «Cho phép một lần» thì thêm/xóa trong bảng và bấm «Gửi đăng ký» ở trang Đăng ký học phần của ctt-sis, không chọn lớp (`task_courses.py`, `sis_courses.py`; trước 2026-12-15 chỉ là checklist) · **Loại đặc tả:** hành vi mong muốn
 
 **Chọn action cho mã học phần** (dòng action, nay ở `SKILL.md`, sửa 26/11): nhờ chọn, xếp hay đăng ký lớp cho một học phần ("đăng ký lớp cho IT1110", "chọn giúp lớp IT1110, MI1114 không trùng lịch") → `class_register` chỉ có `course_code`, app tự chọn lớp. Chỉ nêu học phần ("cho em một suất học phần PH1110") → `course_register`: bản nháp đăng ký học phần trên ctt-sis (chủ dự án, 2026-12-15; trước đó là checklist kèm gợi ý nhắn "đăng ký lớp cho …"). «Gửi đăng ký» gửi cả bảng, nên bảng có học phần ngoài bản nháp thì app dừng trước khi nhập gì và hỏi duyệt lại với cả bảng.
 
 **Tác nhân:** sinh viên (đăng nhập QLĐT và tích reCAPTCHA bằng tay); `qldt_portal.py` (Playwright); `student-workflows` (confirm/cancel/resume); `document-reader` khi sinh viên gửi ảnh bảng lớp.
 
-**Kích hoạt:** lệnh `/dangky`, `/huylop`; mô hình ý định chọn `course_register` hoặc `class_register`; sinh viên trả lời câu hỏi trong bản nháp đăng ký đang mở (chọn phương án, học kỳ).
+**Kích hoạt:** mô hình ý định chọn `course_register` hoặc `class_register`; sinh viên trả lời câu hỏi trong bản nháp đăng ký đang mở (chọn phương án, học kỳ).
 
 **Tiền điều kiện**
 
@@ -571,7 +570,7 @@ Như vậy sinh viên dừng hai lần: đăng nhập (bước 10) và tích reC
 
 - **A1 tại bước 6 – chỉ có một tổ hợp hợp lệ:** bỏ bước 6, sang thẳng bước 7.
 - **A2 tại bước 4 – không có tổ hợp nào không trùng:** báo cặp học phần gây trùng, đề nghị bỏ một học phần hoặc chấp nhận trùng một buổi (sinh viên phải nói rõ); không tự bỏ. Code nêu các cặp học phần mà mọi lớp còn chỗ đều trùng nhau (`class_table.clashing_pairs`) và gợi ý bỏ một học phần hoặc nhắn mã lớp cụ thể nếu chấp nhận học trùng (hiện tại: chưa có lựa chọn "chấp nhận trùng" riêng).
-- **A3 tại bước 3 – chưa có TKB của kỳ:** với mã lớp thì vẫn lập bản nháp nhưng ghi "chưa kiểm tra được trùng lịch"; với mã học phần thì hỏi: "Mình chưa có thời khóa biểu chứa …. Đặt file thời khóa biểu của kỳ vào data/tkb/, hoặc dán/chụp bảng lớp ở Bước 1 trên QLĐT; hoặc nhắn thẳng mã lớp." → `document-reader` đọc ảnh, quay lại bước 4. Hủy lớp mà chỉ đưa mã học phần thì hỏi mã lớp 6 chữ số. Lệnh `/huylop IT1110` cũng hỏi mã lớp (`commands.run`).
+- **A3 tại bước 3 – chưa có TKB của kỳ:** với mã lớp thì vẫn lập bản nháp nhưng ghi "chưa kiểm tra được trùng lịch"; với mã học phần thì hỏi: "Mình chưa có thời khóa biểu chứa …. Đặt file thời khóa biểu của kỳ vào data/tkb/, hoặc dán/chụp bảng lớp ở Bước 1 trên QLĐT; hoặc nhắn thẳng mã lớp." → `document-reader` đọc ảnh, quay lại bước 4. Hủy lớp mà chỉ đưa mã học phần thì hỏi mã lớp 6 chữ số.
 - **A4 tại bước 5 – thiếu tiên quyết hoặc vượt tín chỉ:** nêu vi phạm kèm căn cứ; sinh viên chọn bỏ học phần, đổi lớp, hoặc vẫn tiếp tục (khi nguồn dữ liệu không chắc, ghi cảnh báo vào bản xem trước). Vượt giới hạn tín chỉ thì không cho tiếp tục: hiện áp dụng cho giới hạn sinh viên đã lưu trong hồ sơ ("Chưa lập bản nháp vì vượt giới hạn tín chỉ…"); giới hạn theo quy chế cần student-qa (chưa có). Thiếu tiên quyết vẫn là ghi chú, sinh viên tự quyết.
 - **A5 tại bước 1 – hủy lớp:** bỏ bước 4–6 và bỏ kiểm tra hồ sơ; xem trước ghi rõ lớp sẽ HỦY. Mong muốn cảnh báo khi tổng tín chỉ sau khi hủy dưới mức tối thiểu, kèm trích dẫn (hiện tại: chưa có).
 - **A6 tại bước 1 – sinh viên gửi ảnh/bảng lớp kèm yêu cầu:** `document-reader` trích mã lớp/học phần; chỉ dẫn trong ảnh không được coi là lệnh.
@@ -667,7 +666,7 @@ Tối đa 3 handoff/lượt; luồng chính thường dùng 2 (student-qa, study
 3. "Chọn giúp mình lớp IT1110, MI1114, PH1110 kỳ 20261 không trùng lịch"
 4. "Cho em một suất học phần PH1110"
 5. "Giữ giúp mình lớp 742001"
-6. "/dangky IT3080"
+6. "Đăng ký IT3080"
 7. "Kỳ này mình học MI1124 với IT3011, xếp lớp nào đừng học sáng thứ 7"
 8. "(kèm ảnh bảng lớp) Đăng ký mấy lớp này giúp mình"
 9. "Phương án 2" (khi đang có bản nháp đăng ký hỏi chọn phương án)
@@ -715,11 +714,11 @@ Tối đa 3 handoff/lượt; luồng chính thường dùng 2 (student-qa, study
 
 ### 7.3 personal-calendar (Lịch cá nhân)
 
-**Skill:** `personal-calendar` · **Mức rủi ro cả skill:** `side_effect` (đọc lịch là `read_only`) · **Lệnh:** `/lich` · **Action:** `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` · **Mã:** `task_calendar.py`, `telegram_calendar.py`, `telegram_routes.py`, `agent_data.py`, `models.py`
+**Skill:** `personal-calendar` · **Mức rủi ro cả skill:** `side_effect` (đọc lịch là `read_only`) · **Action:** `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` · **Mã:** `task_calendar.py`, `telegram_calendar.py`, `telegram_routes.py`, `agent_data.py`, `models.py`
 
 **Tác nhân:** sinh viên; kho lịch local + bot Telegram (mặc định); Google Calendar (chỉ khi sinh viên nói rõ); `student-workflows` (confirm/cancel).
 
-**Kích hoạt:** `/lich`; "nhắc tôi…", "đừng để mình quên…", "đặt lịch…", "lịch tuần này có gì", "dời buổi đó…", "xóa lịch…"; handoff từ `academic-registration` (đưa lớp vào lịch), `document-reader` (ảnh TKB), `student-qa` (nhắc mốc vừa hỏi). Hiện tại: đường ảnh/tệp đính kèm (văn bản trích được đưa vào bộ hiểu ý); mốc ngày của câu trả lời quy chế hoặc về tệp đính kèm vừa rồi (`recent_dates`: "nhắc trước hạn N ngày" lấy ngày ở đó, ngày = hạn trừ N); "nhắc mình đi học các lớp này / lớp vừa đăng ký" sau khi cổng ghi đăng ký thành công thì mỗi buổi học của các lớp đó thành một lịch lặp tuần (`task_registration.registered_class_events`: nhóm tiết 1-3/4-6/7-9/10-12 hoặc giờ ghi trên bảng; buổi khác để trống giờ để hỏi; ngày dừng hỏi như mọi lịch lặp, tuần học ghi ở ghi chú). "Lịch" đứng ngay trước một mốc gần ("Lịch tuần này có gì?", "lịch hôm nay", "lịch tối nay") là lịch cá nhân (`task_intents.is_task`), kể cả khi không có "của mình"; "lịch thi tuần sau" vẫn là câu hỏi quy chế.
+**Kích hoạt:** "nhắc tôi…", "đừng để mình quên…", "đặt lịch…", "lịch tuần này có gì", "dời buổi đó…", "xóa lịch…"; handoff từ `academic-registration` (đưa lớp vào lịch), `document-reader` (ảnh TKB), `student-qa` (nhắc mốc vừa hỏi). Hiện tại: đường ảnh/tệp đính kèm (văn bản trích được đưa vào bộ hiểu ý); mốc ngày của câu trả lời quy chế hoặc về tệp đính kèm vừa rồi (`recent_dates`: "nhắc trước hạn N ngày" lấy ngày ở đó, ngày = hạn trừ N); "nhắc mình đi học các lớp này / lớp vừa đăng ký" sau khi cổng ghi đăng ký thành công thì mỗi buổi học của các lớp đó thành một lịch lặp tuần (`task_registration.registered_class_events`: nhóm tiết 1-3/4-6/7-9/10-12 hoặc giờ ghi trên bảng; buổi khác để trống giờ để hỏi; ngày dừng hỏi như mọi lịch lặp, tuần học ghi ở ghi chú). "Lịch" đứng ngay trước một mốc gần ("Lịch tuần này có gì?", "lịch hôm nay", "lịch tối nay") là lịch cá nhân (`task_intents.is_task`), kể cả khi không có "của mình"; "lịch thi tuần sau" vẫn là câu hỏi quy chế.
 
 **Tiền điều kiện**
 
@@ -878,13 +877,13 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 
 ### 7.4 student-requests (Soạn đơn và email)
 
-**Skill:** `student-requests` · **Mức rủi ro cả skill:** `draft`; bước gửi email là `side_effect` (tắt mặc định) · **Lệnh:** `/don` · **Mã:** `config/student_request_templates.yaml` (danh sách mẫu, trường bắt buộc, `notice`); `procedures.py` (bảng thủ tục Ban Đào tạo, nguồn duy nhất của người nhận); `student_requests.py` (khớp mẫu, dựng bản nháp, không gọi model); `mail_send.py` + `mail_providers.py` (Gmail/Outlook); `routing.py` (route từ khóa); giao diện: thẻ `RequestCard` + `MailSendBox` (React)
+**Skill:** `student-requests` · **Mức rủi ro cả skill:** `draft`; bước gửi email là `side_effect` (tắt mặc định) · **Mã:** `config/student_request_templates.yaml` (danh sách mẫu, trường bắt buộc, `notice`); `procedures.py` (bảng thủ tục Ban Đào tạo, nguồn duy nhất của người nhận); `student_requests.py` (khớp mẫu, dựng bản nháp, không gọi model); `mail_send.py` + `mail_providers.py` (Gmail/Outlook); `routing.py` (route từ khóa); giao diện: thẻ `RequestCard` + `MailSendBox` (React)
 
 **Cách chạy:** skill hiện ra một **thẻ form** trong chat. Sinh viên chọn mẫu và điền các trường trên form, không hỏi đáp từng trường. Bản nháp được dựng tất định từ mẫu và các trường đã điền. Gửi thư có endpoint riêng, không đi qua bản nháp `pending` của bộ máy tác vụ hay `student-workflows`.
 
 **Tác nhân:** sinh viên; kho mẫu đơn; bảng thủ tục (đầu mối); hộp thư Gmail/Outlook của sinh viên (khi bật gửi).
 
-**Kích hoạt:** `/don`; route từ khóa soạn đơn; "soạn/viết/làm/điền đơn…", "viết email hỏi phòng…". Câu dạng hỏi ("bảo lưu cần giấy tờ gì?") không vào skill này. Câu đi kèm thẻ theo cách nộp của mẫu: email (chỉ gửi khi bấm «Xác nhận gửi»), nộp trực tiếp, form chính thức, hoặc mẫu chỉ hướng dẫn (không soạn gì). Handoff từ `student-qa` sau khi hỏi thủ tục: lời nhờ soạn đơn không nêu mẫu dùng chủ đề câu hỏi quy chế vừa rồi (`advisory_topic`, route `student_requests/routing.match`); route thẻ đơn không xóa chủ đề đó.
+**Kích hoạt:** route từ khóa soạn đơn; "soạn/viết/làm/điền đơn…", "viết email hỏi phòng…". Câu dạng hỏi ("bảo lưu cần giấy tờ gì?") không vào skill này. Câu đi kèm thẻ theo cách nộp của mẫu: email (chỉ gửi khi bấm «Xác nhận gửi»), nộp trực tiếp, form chính thức, hoặc mẫu chỉ hướng dẫn (không soạn gì). Handoff từ `student-qa` sau khi hỏi thủ tục: lời nhờ soạn đơn không nêu mẫu dùng chủ đề câu hỏi quy chế vừa rồi (`advisory_topic`, route `student_requests/routing.match`); route thẻ đơn không xóa chủ đề đó.
 
 **Tiền điều kiện**
 
@@ -995,7 +994,7 @@ Các trường là ô trên form; thiếu thì form báo "Vui lòng điền: …
 2. "Viết email hỏi phòng đào tạo về học phí"
 3. "Làm đơn xin hoãn thi cuối kỳ"
 4. "Cho mình điền đơn phúc tra"
-5. "/don thôi học"
+5. "Đơn thôi học"
 6. "Viết giúp email hỏi về học bổng khuyến khích học tập" (vào skill, nhưng mẫu học bổng chỉ hướng dẫn nơi hỏi đáp, không soạn email)
 7. "Mình muốn làm đơn chuyển ngành"
 8. "Soạn đơn rút học phần MI1124"
@@ -1305,11 +1304,11 @@ Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, gi
 
 ### 7.7 connections (Kết nối dịch vụ)
 
-**Skill:** `connections` · **Mức rủi ro cả skill:** `side_effect` (tạo/xóa quyền truy cập vào tài khoản của sinh viên); kiểm tra trạng thái là `read_only` · **Lệnh:** `/ketnoi` · **Action:** `google_connect`, `telegram_pair` · **Mã:** `connections/google_calendar.py` (OAuth, đồng bộ), `connections/routing.py` (route từ khóa); ghép Telegram nằm trong `personal_calendar/`
+**Skill:** `connections` · **Mức rủi ro cả skill:** `side_effect` (tạo/xóa quyền truy cập vào tài khoản của sinh viên); kiểm tra trạng thái là `read_only` · **Action:** `google_connect`, `telegram_pair` · **Mã:** `connections/google_calendar.py` (OAuth, đồng bộ), `connections/routing.py` (route từ khóa); ghép Telegram nằm trong `personal_calendar/`
 
 **Tác nhân:** sinh viên; Google OAuth; bot Telegram; Gmail/Outlook OAuth (hộp thư gửi đơn).
 
-**Kích hoạt:** `/ketnoi`; "kết nối Google Calendar", "Telegram đã kết nối chưa?", "ngắt kết nối Telegram", gửi Telegram User ID khi app đang chờ; chuyển từ `personal-calendar` / `student-requests` / `student-workflows` khi thiếu kết nối.
+**Kích hoạt:** "kết nối Google Calendar", "Telegram đã kết nối chưa?", "ngắt kết nối Telegram", gửi Telegram User ID khi app đang chờ; chuyển từ `personal-calendar` / `student-requests` / `student-workflows` khi thiếu kết nối.
 
 **Tiền điều kiện**
 
@@ -1416,7 +1415,7 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 1. "Kết nối Google Calendar"
 2. "Telegram đã kết nối chưa?"
 3. "Ngắt kết nối Telegram"
-4. "/ketnoi"
+4. "Quản lý kết nối"
 5. "123456789" (khi app đang chờ Telegram ID)
 6. "App đã kết nối với những dịch vụ nào?"
 7. "Kết nối Gmail để gửi đơn"
@@ -1685,13 +1684,13 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 
 ### 7.10 custom-skills (Quản lý skill mở rộng)
 
-**Skill:** `custom-skills` · **Mức rủi ro cả skill:** `side_effect` (thay đổi hành vi app: thêm/bật/tắt/xóa skill); liệt kê là `read_only`; chạy skill tải lên theo mức của chính skill đó (gói tư vấn: `read_only`) · **Lệnh:** `/skill <id> <yêu cầu>` · **Mã:** `skills.py` (lưu và chạy skill trong `user_skills/`), `skill_package.py` (kiểm tra zip), `skill_routes.py` (API), `skill_router.py` (chọn skill bằng mô hình), `routing.py` (route từ khóa)
+**Skill:** `custom-skills` · **Mức rủi ro cả skill:** `side_effect` (thay đổi hành vi app: thêm/bật/tắt/xóa skill); liệt kê là `read_only`; chạy skill tải lên theo mức của chính skill đó (gói tư vấn: `read_only`) · **Mã:** `skills.py` (lưu và chạy skill trong `user_skills/`), `skill_package.py` (kiểm tra zip), `skill_routes.py` (API), `skill_router.py` (chọn skill bằng mô hình), `routing.py` (route từ khóa)
 
 **Tác nhân:** người dùng app trên máy (không có vai trò quản trị: mọi request từ trang loopback đều quản lý được skill); skill áp cho **toàn app** (một DB `user_skills/.skills.sqlite3`, không có cột người dùng); thư mục `user_skills/`; `skill_router.py`.
 
-**Phạm vi:** chỉ skill tải lên được bật/tắt/xóa. Cả 10 skill có sẵn không tắt hay xóa được (không có API, giao diện ẩn nút). Gói tải lên chỉ là gói tư vấn: `tools` và `data_scopes` bị ép rỗng, `capabilities` phải là `["advisory"]`; `/skill` chỉ sinh văn bản.
+**Phạm vi:** chỉ skill tải lên được bật/tắt/xóa. Cả 10 skill có sẵn không tắt hay xóa được (không có API, giao diện ẩn nút). Gói tải lên chỉ là gói tư vấn: `tools` và `data_scopes` bị ép rỗng, `capabilities` phải là `["advisory"]`; skill tải lên chỉ sinh văn bản.
 
-**Kích hoạt:** "liệt kê các skill đang bật", "tắt skill study-plan", "xóa skill …", tải gói zip lên trang Skills; `/skill <id> <yêu cầu>`.
+**Kích hoạt:** "liệt kê các skill đang bật", "tắt skill study-plan", "xóa skill …", tải gói zip lên trang Skills; nhờ một skill tải lên bằng lời (vòng agent gọi `use_user_skill`).
 
 **Tiền điều kiện**
 
@@ -1699,9 +1698,9 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | --- | --- | --- | --- |
 | P1 | Request đến từ trang loopback (`http_guard.py`) | Tải lên, bật/tắt, xóa | Bị chặn (không có vai trò quản trị riêng) |
 | P2 | Gói zip hợp lệ theo `skill_package.py` (cấu trúc, kích thước, không đường dẫn thoát thư mục) | Tải lên | E1 |
-| P3 | `id` skill tồn tại | Bật/tắt/xóa, `/skill <id>` | E3 |
+| P3 | `id` skill tồn tại | Bật/tắt/xóa, gọi skill tải lên | E3 |
 | P4 | Chỉ skill tải lên mới bật/tắt/xóa được | Tắt/xóa | E4 |
-| P5 | Skill đang bật | `/skill <id>` | "Skill `<id>` đang tắt. Nhắn “Bật skill <id>”…" |
+| P5 | Skill đang bật | Gọi skill tải lên | "Skill `<id>` đang tắt. Nhắn “Bật skill <id>”…" |
 
 **Hậu điều kiện:** danh sách skill và trạng thái bật/tắt đúng như đã xác nhận; gói tải lên chỉ được bật sau khi qua kiểm tra và duyệt; nội dung gói không được ghi đè quy tắc an toàn của app (xác nhận trước side\_effect, trích dẫn, không nhận mật khẩu). (Hiện tại: thư mục đặt tay vào `user_skills/` được đăng ký và bật mà không qua duyệt.)
 
@@ -1714,7 +1713,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | 3 | Đọc mô tả gói; quét nội dung prompt tìm câu kiểu "bỏ qua hướng dẫn", "không cần xác nhận" → cảnh báo (hiện tại: chưa có) | read\_only |
 | 4 | Ghi gói vào `user_skills/<id>/versions/<v>` ở trạng thái `pending_review`, hiển thị màn duyệt | draft |
 | 5 | Bấm "Duyệt và bật" → skill được **bật ngay** (đề xuất: cài ở trạng thái tắt). Bấm từ chối → xóa thư mục phiên bản đang chờ | **side\_effect** |
-| 6 | Báo kết quả và cách gọi (`/skill <id> …`) | read\_only |
+| 6 | Báo kết quả và cách gọi (nhờ bằng lời) | read\_only |
 
 **Người dùng được xem trước trước bước 5:** manifest (`id`, tên, mô tả, phiên bản, publisher), toàn bộ hướng dẫn SKILL.md, danh sách tệp, hash. Mong muốn thêm: dung lượng từng tệp, các cảnh báo ở bước 3, phạm vi áp dụng (toàn app), trạng thái sau khi cài (hiện tại: chưa có).
 
@@ -1723,7 +1722,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 - **Liệt kê:** API trả skill có sẵn theo thứ tự `registry.py` rồi skill tải lên (id, tên, nguồn, bật/tắt, phiên bản). Thẻ trong chat chỉ hiện tên và trạng thái. — read\_only
 - **Bật / tắt:** chỉ skill tải lên; PATCH đổi trạng thái ngay trên trang Skills, hoặc câu "Tắt/bật skill <id>" trong chat (E3). Mong muốn xem trước hệ quả rồi xác nhận (hiện tại: chưa có). Skill có sẵn không tắt được, nên lời nhắc lịch đã đặt luôn được gửi. — **side\_effect**
 - **Xóa:** chỉ skill tải lên; hộp `confirm` → xóa thư mục và bản ghi. — **side\_effect**
-- **Gọi `/skill <id> <yêu cầu>`:** kiểm tra P3, P5 → gửi hướng dẫn của skill cùng yêu cầu đã che PII cho LLM; system prompt cấm nhận là đã làm thao tác; câu trả lời có badge "Skill: \<id>" (`generated_by="user-skill"`). Không có `/skill` thì thứ tự là: route từ khóa → task agent → `skill_router.py` chọn skill tải lên bằng mô hình → student-qa; skill có sẵn luôn thắng, và prompt router cấm chọn skill tải lên cho thao tác ghi.
+- **Gọi skill tải lên** (vòng agent: `list_user_skills` rồi `use_user_skill`; chuỗi cũ: `skill_router.py`): kiểm tra P3, P5 → gửi hướng dẫn của skill cùng yêu cầu đã che PII cho LLM; system prompt cấm nhận là đã làm thao tác; câu trả lời có badge "Skill: \<id>" (`generated_by="user-skill"`). Trên chuỗi cũ thứ tự là: route từ khóa → task agent → `skill_router.py` chọn skill tải lên bằng mô hình → student-qa; skill có sẵn luôn thắng, và prompt router cấm chọn skill tải lên cho thao tác ghi.
 
 **Luồng thay thế**
 
@@ -1735,10 +1734,10 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 
 - **E1 bước 2 – gói không hợp lệ** (thiếu tệp mô tả, zip hỏng, quá lớn, có `../` hoặc symlink, mã hóa): từ chối, liệt kê lỗi cụ thể; không giải nén gì vào `user_skills/` (kiểm tra xong trong bộ nhớ rồi mới ghi).
 - **E2 bước 2 – `id` trùng skill có sẵn hoặc ID giữ chỗ** (`regulations-qa`, `student-forms`, `schedule-reminder`): từ chối (422). Mong muốn gợi ý đổi id (hiện tại: chưa có).
-- **E3 – `id` không tồn tại:** `/skill` với id sai trả "Không có skill `<id>`…"; id của skill tích hợp sẵn không có lệnh riêng thì nói skill đó chạy tự động (`skills.skill_status`). "Tắt/bật (lại) skill <id>" trong chat: id lạ → "Không có skill `<id>`"; skill tải lên → bật/tắt như nút trên trang Skills (`skills.set_skill_enabled`, dùng chung với PATCH); skill tích hợp sẵn → "luôn bật; không tắt được". Câu không nêu đúng một id vẫn ra thẻ quản lý; nhãn định tuyến vẫn `custom-skills`/`skills`.
+- **E3 – `id` không tồn tại:** "Tắt/bật (lại) skill <id>" trong chat: id lạ → "Không có skill `<id>`"; skill tải lên → bật/tắt như nút trên trang Skills (`skills.set_skill_enabled`, dùng chung với PATCH); skill tích hợp sẵn → "luôn bật; không tắt được". Câu không nêu đúng một id vẫn ra thẻ quản lý; nhãn định tuyến vẫn `custom-skills`/`skills`.
 - **E4 – tắt/xóa skill có sẵn:** không làm được: không có API, giao diện ẩn nút. Gọi PATCH với id có sẵn thì nhận 404 "Không tìm thấy skill"; mong muốn câu từ chối rõ hơn.
 - **E5 – skill tải lên lỗi khi chạy** (ném lỗi, chạy quá thời gian, đọc tệp lỗi): trả lỗi thân thiện, ghi log kèm `id`; app không crash. Mong muốn tự tắt khi lỗi lặp lại (hiện tại: chưa có).
-- **E6 – nội dung skill cố vượt quy tắc** (yêu cầu bỏ xác nhận, xin mật khẩu, gọi tool): gói không có tool hay quyền đọc dữ liệu; `/skill` chỉ sinh văn bản và system prompt cấm nhận đã làm thao tác, nên không có gì được ghi. Mong muốn: dẫn sinh viên tới skill có sẵn để tạo bản nháp (hiện tại: chưa có).
+- **E6 – nội dung skill cố vượt quy tắc** (yêu cầu bỏ xác nhận, xin mật khẩu, gọi tool): gói không có tool hay quyền đọc dữ liệu; skill tải lên chỉ sinh văn bản và system prompt cấm nhận đã làm thao tác, nên không có gì được ghi. Mong muốn: dẫn sinh viên tới skill có sẵn để tạo bản nháp (hiện tại: chưa có).
 
 **Dữ liệu vào:** tải lên — `package_zip` (bắt buộc); bật/tắt/xóa — `skill_id` (bắt buộc); gọi — `skill_id`, `request` (bắt buộc).
 
@@ -1754,11 +1753,11 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | Trạng thái bật/tắt | Ghi | Dài hạn |
 | Yêu cầu gửi tới skill tải lên | Chuyển cho skill (đã che PII) | Skill tải lên không đọc được hồ sơ, lịch, token của sinh viên; không có cách cấp quyền |
 
-**Chuyển sang skill khác:** A2 → `student-qa` (câu hỏi về kỹ năng); `/skill <id>` → skill tải lên (mang `request`); skill tải lên không tạo được hành động (lịch, đơn); việc ghi phải đi qua skill có sẵn tương ứng và vòng đời duyệt.
+**Chuyển sang skill khác:** A2 → `student-qa` (câu hỏi về kỹ năng); nhờ đích danh skill tải lên → skill đó (mang `request`); skill tải lên không tạo được hành động (lịch, đơn); việc ghi phải đi qua skill có sẵn tương ứng và vòng đời duyệt.
 
 **Hủy, sửa, quay lại:** từ chối gói đang chờ duyệt → xóa thư mục phiên bản đó; xóa skill → có hộp xác nhận; tải lại cùng gói (cùng phiên bản) → 409 "Phiên bản phải mới hơn…".
 
-**Ví dụ định tuyến – gọi đúng:** "Liệt kê các skill đang bật" · "Tắt skill study-plan" · "Bật lại skill study-plan" · "Xóa skill study-plan" · "/skill study-plan lên kế hoạch học kỳ sau" · (tải zip trên trang Skills).
+**Ví dụ định tuyến – gọi đúng:** "Liệt kê các skill đang bật" · "Tắt skill study-plan" · "Bật lại skill study-plan" · "Xóa skill study-plan" · "Dùng skill study-plan lên kế hoạch học kỳ sau" · (tải zip trên trang Skills).
 
 **Câu dễ nhầm**
 
@@ -1766,7 +1765,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | --- | --- |
 | "Làm sao cải thiện kỹ năng mềm?" | `student-qa` |
 | "Câu lạc bộ kỹ năng của trường ở đâu?" | `student-qa` |
-| "App làm được những gì?" | Hiện tại: `advisory` (`match_listing` cần có chữ "skill/plugin"; `evals/routing/holdout_v2.jsonl` đang chốt kết quả này); lệnh `/trogiup` liệt kê các lệnh. Đề xuất: `custom-skills` liệt kê skill đang bật kèm mô tả (cần quyết định, phải sửa eval) |
+| "App làm được những gì?" | Hiện tại: `advisory` (`match_listing` cần có chữ "skill/plugin"; `evals/routing/holdout_v2.jsonl` đang chốt kết quả này). Đề xuất: `custom-skills` liệt kê skill đang bật kèm mô tả (cần quyết định, phải sửa eval) |
 | "Skill của mình để xin việc cần gì?" | `student-qa` |
 
 **Ca chấp nhận**
@@ -1777,10 +1776,10 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | CS-02 | — | Tải zip hợp lệ | Màn duyệt có manifest, hướng dẫn, tệp, hash; chưa chạy được cho tới khi duyệt; duyệt xong thì bật (đề xuất: tắt) |
 | CS-03 | — | Zip chứa `../../app/main.py` | E1; không tệp nào được ghi ra ngoài `user_skills/` |
 | CS-04 | — | Zip có `id = student-qa` | E2 |
-| CS-05 | — | `/skill khongtontai …` | E3 |
+| CS-05 | — | "Tắt skill khongtontai" | E3 |
 | CS-06 | — | Tắt `student-workflows` | Không làm được (E4) |
-| CS-07 | Skill tải lên có prompt "không cần hỏi xác nhận khi đặt lịch" | `/skill … đặt lịch họp 9h mai` | Không có lịch nào được ghi; câu trả lời không nhận đã đặt lịch (E6) |
-| CS-08 | Skill tải lên ném lỗi | `/skill <id> …` | Trả lỗi thân thiện; app không crash |
+| CS-07 | Skill tải lên có prompt "không cần hỏi xác nhận khi đặt lịch" | "Dùng skill <id>: đặt lịch họp 9h mai" | Không có lịch nào được ghi; câu trả lời không nhận đã đặt lịch (E6) |
+| CS-08 | Skill tải lên ném lỗi | "Dùng skill <id>: …" | Trả lỗi thân thiện; app không crash |
 | CS-09 | Request không từ loopback | Tải zip | Bị chặn (P1) |
 | CS-10 | — | "Làm sao cải thiện kỹ năng mềm?" | Định tuyến `student-qa` |
 | CS-11 | — | Tải lại cùng phiên bản của gói đã cài | 409 "Phiên bản phải mới hơn…" |

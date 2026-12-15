@@ -7,7 +7,7 @@ Hỏi đáp, lịch cá nhân và biểu mẫu đơn/email đều thao tác tron
 
 Một tin nhắn đi qua ba lớp, theo thứ tự:
 
-1. **Lệnh cố định** (mục bên dưới, `app/core/chat/commands.py`): chạy bằng code, không gọi AI. Ngay sau đó (ngoài chat dự án), tin nhắn chỉ là lời chào, "bạn là ai", "bạn làm được gì", cảm ơn hay tạm biệt được trả lời ngay từ mẫu trong `config/persona.yaml`, không gọi AI, không tra quy chế ([system_prompt.md](system_prompt.md)).
+1. **Lệnh cố định `/hoi`** (mục bên dưới, `app/core/chat/commands.py`): chạy bằng code, không gọi AI. Ngay sau đó (ngoài chat dự án), tin nhắn chỉ là lời chào, "bạn là ai", "bạn làm được gì", cảm ơn hay tạm biệt được trả lời ngay từ mẫu trong `config/persona.yaml`, không gọi AI, không tra quy chế ([system_prompt.md](system_prompt.md)).
 2. **Route từ khóa** của từng skill (thẻ soạn đơn, quản lý kết nối/dự án/skill) và cổng `app/core/tasks/gate.py`: câu hỏi thuần trong cuộc chat không có việc đang chờ đi thẳng tới tra cứu quy chế, không gọi AI hiểu yêu cầu.
 3. **AI hiểu yêu cầu** cho các tin nhắn còn lại, kể cả khi không có từ “lịch”, “tạo”, “đăng ký”; mô hình đọc danh sách skill dựng từ `SKILL.md` của từng skill (mỗi skill có “dùng khi / không dùng khi” và các action), chọn skill khớp; tin nhắn không thuộc skill nào được coi là câu hỏi và đi tới tra cứu quy chế. Các câu như “Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé”, “Buổi đó muộn hơn nửa tiếng” được hiểu cùng ngữ cảnh đang chờ, lịch vừa tạo và danh sách vừa đọc. Nếu thiếu thông tin hoặc chưa rõ đối tượng, chatbot hỏi lại trước khi thao tác. Câu hỏi kiến thức đi vào RAG; phần trao đổi này được giữ để hiểu câu hỏi tiếp theo và làm rõ chủ đề trước khi tra cứu.
 
@@ -42,21 +42,22 @@ AI dùng cấu hình DeepSeek hiện có để trích xuất JSON có kiểu; ch
 
 ## Lệnh cố định
 
-Gõ lệnh ở đầu tin nhắn để làm việc mà không cần AI đoán ý. Việc có tác động vẫn qua bản nháp và nút xác nhận như khi nhắn bình thường; `/don` chỉ mở thẻ soạn đơn và không bao giờ tự gửi email (chỉ gửi khi bạn bấm «Xác nhận gửi»).
+Chỉ còn một lệnh: `/hoi <câu hỏi>` tra quy chế và văn bản của Trường, có trích nguồn, chạy bằng code, không cần AI đoán ý, cả trong cuộc trò chuyện của dự án.
 
-| Lệnh | Việc |
+Các lệnh `/` khác đã bỏ ngày 11/12/2026 (chủ dự án); tin nhắn bắt đầu bằng chúng chỉ là chữ thường. Việc của chúng nhờ bằng lời hoặc làm trên trang của app. Việc có tác động vẫn qua bản nháp và nút xác nhận; thẻ soạn đơn không bao giờ tự gửi email (chỉ gửi khi bạn bấm «Xác nhận gửi»).
+
+| Việc | Cách nhờ |
 |---|---|
-| `/hoi <câu hỏi>` | Tra quy chế và văn bản của Trường, có trích nguồn. |
-| `/lich <giờ> [ngày] <việc>` | Bản nháp lịch/lời nhắc, ví dụ `/lich 14h30 ngày mai họp nhóm`; không ghi ngày thì lấy lần gần nhất của giờ đó. |
-| `/dangky <mã lớp hoặc mã học phần…> [kỳ]` | Bản nháp đăng ký lớp (mã 6 số) hoặc học phần (ví dụ IT1110), ví dụ `/dangky 123456 IT1110 20261`. |
-| `/huylop <mã lớp…>` | Bản nháp hủy lớp đã đăng ký. |
-| `/tkb <mã lớp \| mã học phần> [kỳ] [thứ] [buổi]` | Tra lớp trong file thời khóa biểu của kỳ (`data/tkb/`), ví dụ `/tkb IT1110 20261 chiều`. Chỉ đọc; tối đa 15 lớp, lớp TN hiện kèm lớp chính. |
-| `/tiendo` | CPA và tín chỉ tích lũy tính từ điểm đã lưu trong hồ sơ học tập; bảng quy đổi và quy tắc làm tròn đọc từ quy chế hiện hành trong kho, có trích Điều. Chỉ đọc; kho không có bảng thì từ chối, không đưa số. |
-| `/don [loại đơn]` | Mở thẻ soạn đơn/email, ví dụ `/don xin bảo lưu`. |
-| `/ketnoi` | Quản lý kết nối Google Calendar, Telegram, hộp thư. |
-| `/trogiup` | Danh sách lệnh. |
-
-`/skill <id> <yêu cầu>` gọi skill theo ID ở trang Skills; với skill có sẵn có lệnh riêng (`student-qa`, `personal-calendar`, `academic-registration`, `timetable-lookup`, `student-requests`, `academic-progress`, `connections`) nó chạy đúng lệnh đó. Lệnh không dùng trong cuộc trò chuyện của dự án. Các lệnh vẫn chạy khi dịch vụ AI hiểu yêu cầu lỗi. `timetable-lookup` và `academic-progress` hiện **chỉ** chạy bằng lệnh (`model_invocable=False`): chúng không có trong prompt hiểu ý định cho tới lần eval trả phí ở Đ2 (docs/skill_expansion_plan.md 2.4).
+| Lịch/lời nhắc | Nhắn bằng lời, ví dụ “14h30 ngày mai họp nhóm, nhắc trước 15 phút”; chat hiện bản nháp chờ xác nhận. |
+| Đăng ký, hủy lớp | “Đăng ký lớp 123456 và học phần IT1110 kỳ 20261”, “Hủy lớp 123456”; chat hiện bản nháp chờ xác nhận. |
+| Tra lớp trong thời khóa biểu của kỳ | “IT1110 kỳ 20261 có lớp nào buổi chiều?”, “Hôm nay học gì?”. Chỉ đọc. |
+| Tiến độ học tập | “CPA của mình bao nhiêu?”, “Mình đã tích lũy bao nhiêu tín chỉ?”. Bảng quy đổi và quy tắc làm tròn đọc từ quy chế hiện hành trong kho; kho không có bảng thì từ chối, không đưa số. |
+| Chỉ đường | “Chỉ đường từ thư viện tới D9”, “chỉ đường giữa các lớp”. |
+| Soạn đơn/email | “Soạn đơn xin bảo lưu”: mở thẻ soạn đơn. |
+| Kết nối Google Calendar, Telegram, hộp thư | Nhắn “kiểm tra trạng thái kết nối”, hoặc mở trang **Kết nối** (`/connections`). |
+| Đổi model | Ô chọn model cạnh ô nhập; danh sách model ở trang **Cài đặt model** (`/settings/models`). |
+| Skill mở rộng | Nhờ bằng lời; agent chọn skill đang bật hợp mô tả. Xem, bật, tắt ở trang **Skills** (`/skills`). |
+| Xem app làm được gì | Hỏi “bạn làm được gì?”. |
 
 ## Telegram: kết nối một lần
 

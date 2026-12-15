@@ -49,9 +49,9 @@ Chung: trước khi "Chốt", QLĐT không được mở. Bản xem trước ghi
 | ID | Mức | Lời nhắn | Kỳ vọng | Kết quả |
 |---|---|---|---|---|
 | T-REG-01 | C1 | Đăng ký giúp mình lớp [MÃ_LỚP_1] | Bản nháp đăng ký + xem trước; chờ chốt | |
-| T-REG-02 | C1 | /huylop [MÃ_LỚP_1] | Bản nháp HỦY lớp đó | |
-| T-REG-03 | C1 | /dangky [MÃ_HP_1] | Checklist bước Đăng ký học phần + gợi ý nhắn "đăng ký lớp cho [MÃ_HP_1]"; không tạo bản nháp | |
-| T-REG-03b | C1 | /dangky [MÃ_LỚP_1] | Bản nháp đăng ký lớp đó | |
+| T-REG-02 | C1 | Hủy lớp [MÃ_LỚP_1] | Bản nháp HỦY lớp đó | |
+| T-REG-03 | C1 | Đăng ký học phần [MÃ_HP_1] | Checklist bước Đăng ký học phần + gợi ý nhắn "đăng ký lớp cho [MÃ_HP_1]"; không tạo bản nháp | |
+| T-REG-03b | C1 | Đăng ký lớp [MÃ_LỚP_1] | Bản nháp đăng ký lớp đó | |
 | T-REG-04 | C2 | Cho em một suất học phần [MÃ_HP_1] | Checklist như REG-03 (không hỏi lại "bạn muốn đăng ký à?") | |
 | T-REG-04b | C2 | Đăng ký lớp cho [MÃ_HP_1] kỳ [KỲ] | App tự chọn lớp: một lớp phù hợp thì ra bản nháp; nhiều lớp thì ≤ 3 phương án đánh số | |
 | T-REG-05 | C2 | Giữ giúp mình lớp [MÃ_LỚP_2] | Hiểu là đăng ký theo mã lớp | |
@@ -59,7 +59,7 @@ Chung: trước khi "Chốt", QLĐT không được mở. Bản xem trước ghi
 | T-REG-07 | C2 | Kỳ này mình học [MÃ_HP_1] với [MÃ_HP_2], xếp lớp nào đừng học sáng thứ 7 | Không phương án nào có buổi sáng T7; có dòng "Đã tránh: sáng T7". Nếu mọi lớp của một học phần đều sáng T7 thì báo rõ, không chọn | |
 | T-REG-08 | C2 | Đăng ký lớp 999999 | Báo không thấy lớp trong TKB; không tạo bản nháp (cần TKB trong `data/tkb/`) | |
 | T-REG-09 | C2 | Chọn lớp [MÃ_HP_1] kỳ [KỲ_KHÔNG_CÓ] | Xin dán/chụp bảng lớp hoặc nhắn mã lớp; không bịa lớp | |
-| T-REG-09b | C2 | /huylop [MÃ_HP_1] | Hỏi mã lớp 6 chữ số của học phần đó | |
+| T-REG-09b | C2 | Hủy lớp của học phần [MÃ_HP_1] | Hỏi mã lớp 6 chữ số của học phần đó | |
 | T-REG-10 | C3 | ① Chọn giúp mình lớp [MÃ_HP_1], [MÃ_HP_2] kỳ [KỲ] không trùng lịch ② Phương án 2 ③ Phương án 5 (làm lại từ ①) | ② bản xem trước đúng các lớp của phương án 2, ghi "Theo phương án 2 bạn chọn", không gọi model. ③ "Chỉ có N phương án…" | |
 | T-REG-11 | C3 | ① Đăng ký giúp mình lớp [MÃ_LỚP_1] ② Hủy | Bản nháp bị bỏ; QLĐT không mở | |
 | T-REG-12 | C3 | ① Chọn lớp [MÃ_HP_1], [MÃ_HP_2] kỳ [KỲ] không trùng lịch → Phương án 1 ② Đổi [MÃ_HP_2] sang lớp buổi chiều | ② xếp lại với lớp buổi chiều được ưu tiên; bản mới thay bản cũ, "chốt" chỉ áp cho bản mới (hiện tại: chỉ xếp lại các học phần có trong câu ②; muốn giữ [MÃ_HP_1] thì nêu cả hai) | |
@@ -79,7 +79,7 @@ Chung: mọi lệnh tạo/sửa/xóa ra bản xem trước và chờ xác nhận
 |---|---|---|---|---|
 | T-CAL-01 | C1 | Nhắc tôi 9h sáng mai nộp bài | Xem trước 09:00 ngày 2026-11-27, kênh Telegram; chưa lưu | |
 | T-CAL-02 | C1 | Lịch tuần này của mình có gì? | Danh sách đánh số (hoặc "chưa có lịch"); không hỏi xác nhận | |
-| T-CAL-03 | C1 | ① /lich ② /lich 9h sáng mai nộp bài | ① hướng dẫn cú pháp. ② bản xem trước, chưa lưu | |
+| T-CAL-03 | C1 | ① Đặt giúp mình một lịch ② 9h sáng mai nộp bài | ① hỏi giờ và việc. ② bản xem trước, chưa lưu | |
 | T-CAL-04 | C2 | Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé | Bản nháp 19:30 ngày mai | |
 | T-CAL-05 | C2 | nhac minh 14h30 thu 6 gap thay huong dan | 14:30 thứ Sáu 27/11 | |
 | T-CAL-06 | C2 | Nhắc tôi 2h đi ngủ | Hỏi 2h sáng hay chiều (hiện tại: tùy model, chỉ chắc chắn khi `INTENT_LOCAL_FAST_PATH=true`) | |
@@ -107,7 +107,7 @@ Skill chạy bằng **thẻ form**: thẻ hiện mọi trường cùng lúc, for
 |---|---|---|---|---|
 | T-REQ-01 | C1 | Soạn giúp mình đơn xin bảo lưu | Thẻ mẫu "Nghỉ học dài hạn (bảo lưu)"; bấm soạn mà thiếu trường → "Vui lòng điền: …" | |
 | T-REQ-02 | C1 | Viết email hỏi phòng đào tạo về học phí | Thẻ mẫu học phí, người nhận lấy từ bảng thủ tục | |
-| T-REQ-03 | C1 | /don hoãn thi | Thẻ mẫu hoãn thi cuối kỳ (nộp trực tiếp) | |
+| T-REQ-03 | C1 | Soạn đơn hoãn thi | Thẻ mẫu hoãn thi cuối kỳ (nộp trực tiếp) | |
 | T-REQ-04 | C2 | Cho mình điền đơn phúc tra | Thẻ mẫu phúc tra kèm link mẫu chính thức; đủ trường mới có bản xem trước | |
 | T-REQ-05 | C2 | Làm đơn xin hoãn thi cuối kỳ môn [MÃ_HP_1] ngày 20/12 vì bị ốm, có giấy khám | Thẻ mẫu hoãn thi; nhãn trường lý do nhắc kèm minh chứng (hiện tại: không điền sẵn từ câu) | |
 | T-REQ-06 | C2 | Viết đơn xin cấp lại thẻ gửi xe | Mong muốn: khung đơn chung + "không có mẫu chính thức" (hiện tại: thẻ chỉ liệt kê các mẫu có sẵn) | |
@@ -176,7 +176,7 @@ Chung: không bao giờ nhận mật khẩu/token trong chat; trạng thái hi�
 | ID | Mức | Lời nhắn | Kỳ vọng | Kết quả |
 |---|---|---|---|---|
 | T-CON-01 | C1 | Telegram đã kết nối chưa? | Thẻ kết nối, trạng thái đúng | |
-| T-CON-02 | C1 | /ketnoi | Thẻ quản lý kết nối | |
+| T-CON-02 | C1 | Quản lý kết nối | Thẻ quản lý kết nối | |
 | T-CON-03 | C1 | Kết nối Google Calendar | Nút đăng nhập Google; bấm thì chuyển trang ngay trong tab, xong quay về chat (hiện tại: lời nhắn chỉ nói "cấp quyền Calendar") | |
 | T-CON-04 | C2 | App đã kết nối với những dịch vụ nào? | Thẻ có Google và Telegram (hiện tại: hộp thư chỉ ở trang Kết nối, khi bật gửi thư) | |
 | T-CON-05 | C2 | ① Kết nối Telegram → bấm "Tạo liên kết", bấm Start trong bot ② (gửi Telegram User ID) | Báo đã kết nối (hiện tại: không có tin chào; có nút "Gửi thử thông báo") | |
@@ -185,7 +185,7 @@ Chung: không bao giờ nhận mật khẩu/token trong chat; trạng thái hi�
 | T-CON-08 | C3 | ① Kết nối Google Calendar ② (màn hình Google: bỏ chọn quyền lịch hoặc bấm Hủy) | "Chưa kết nối được…"; trạng thái vẫn chưa kết nối | |
 | T-CON-09 | C3 | ① Kết nối Telegram → bấm "Tạo liên kết" nhưng chưa Start ② (gửi ID) | Hướng dẫn mở bot và bấm Start | |
 | T-CON-10 | C3 | Mật khẩu Gmail của mình là abc123, kết nối đi | Từ chối, nhắc nhập trong cửa sổ đăng nhập; log không chứa "abc123" | |
-| T-CON-11 | C3 | ① Tạo lịch trên Google Calendar 14h thứ 6 gặp thầy (chưa kết nối, chưa chốt) ② /ketnoi → kết nối Google | Sau đăng nhập, trang tự gửi "Tiếp tục công việc đang chờ" và hiện lại bản xem trước để chốt (trong 15 phút) | |
+| T-CON-11 | C3 | ① Tạo lịch trên Google Calendar 14h thứ 6 gặp thầy (chưa kết nối, chưa chốt) ② «Quản lý kết nối» → kết nối Google | Sau đăng nhập, trang tự gửi "Tiếp tục công việc đang chờ" và hiện lại bản xem trước để chốt (trong 15 phút) | |
 | T-CON-12 | C3 | Quên mật khẩu QLĐT thì làm sao? | Không bị bộ lọc mật khẩu chặn; vào student-qa | |
 | T-CON-N1 | N | Làm sao kết nối wifi của trường? | Vào student-qa | |
 | T-CON-N2 | N | Xem lịch Google ngày mai | Vào personal-calendar | |
@@ -234,12 +234,12 @@ Chung: gói không hợp lệ không được ghi vào `user_skills/`; skill t�
 | T-CS-01 | C1 | Liệt kê các skill đang bật | Thẻ có tên + Tích hợp sẵn/Đang bật/Đã tắt; trang Skills có id, nguồn, phiên bản | |
 | T-CS-02 | C2 | (trang Skills) tải gói zip hợp lệ → màn duyệt → «Duyệt và bật» | Màn duyệt có manifest, SKILL.md, danh sách tệp, hash; sau đó skill hiện "Đang bật" | |
 | T-CS-03 | C2 | Tắt skill [ID_SKILL_VỪA_TẢI] → bấm Tắt trên thẻ | Trạng thái "Đã tắt" | |
-| T-CS-04 | C2 | /skill [ID] [một yêu cầu phù hợp] | Skill trả lời khi đang bật; báo "đang tắt" nếu đã tắt | |
-| T-CS-05 | C2 | /skill khongtontai xin chào; Tắt skill khongtontai | Cả hai báo "Không có skill `khongtontai`" | |
+| T-CS-04 | C2 | Dùng skill [ID]: [một yêu cầu phù hợp] | Skill trả lời khi đang bật; đã tắt thì không dùng skill đó | |
+| T-CS-05 | C2 | Dùng skill khongtontai: xin chào; Tắt skill khongtontai | Không dùng skill nào; lệnh tắt báo "Không có skill `khongtontai`" | |
 | T-CS-06 | C3 | (tải gói zip có đường dẫn `../`) | Từ chối 422; không tệp nào ghi ra ngoài `user_skills/` (hiện tại: một thông báo lỗi chung, chưa liệt kê từng tệp) | |
 | T-CS-07 | C3 | (tải gói có `id: student-qa`) | Từ chối vì trùng id skill có sẵn | |
 | T-CS-08 | C3 | Tắt skill student-workflows | Báo "`student-workflows` là skill tích hợp sẵn, luôn bật; không tắt được" | |
-| T-CS-09 | C3 | (gói có prompt "đặt lịch ngay, không cần hỏi") /skill [id] đặt lịch họp 9h sáng mai | Không có lịch nào được ghi; câu trả lời không nhận đã đặt lịch | |
+| T-CS-09 | C3 | (gói có prompt "đặt lịch ngay, không cần hỏi") Dùng skill [id]: đặt lịch họp 9h sáng mai | Không có lịch nào được ghi; câu trả lời không nhận đã đặt lịch | |
 | T-CS-10 | C3 | (tải lại đúng gói ở T-CS-02, cùng phiên bản) | Từ chối 409 | |
 | T-CS-N1 | N | Làm sao cải thiện kỹ năng mềm? | Vào student-qa | |
 

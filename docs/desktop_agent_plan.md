@@ -105,7 +105,7 @@ Mỗi bước kết thúc bằng: chạy đủ pytest, commit, ghi vào tệp ti
 - **Nút Dừng / Esc**: dừng ở ranh giới giữa các bước. Không ngắt giữa thao tác ghi ra ngoài. Tác vụ đang `running` mà bị ngắt thì giữ luật "chưa rõ kết quả", không chạy lại.
 - Kiểm chứng: test cho thứ tự sự kiện, duyệt sai hash bị từ chối, dừng không để lại bản ghi nửa chừng.
 
-### Bước 4: Nhiều nguồn model, hạn mức, `/model`
+### Bước 4: Nhiều nguồn model, hạn mức, chọn model cho cuộc trò chuyện
 
 - `config/providers.yaml`: mỗi nhà cung cấp gồm tên, `base_url`, tên biến chứa key, loại `free`/`paid`, giới hạn mỗi ngày, các model. Ứng viên: Google AI Studio (Gemini), OpenRouter (`:free`), Groq, Mistral, GitHub Models, Ollama, XAH (trả phí, hiện tại).
 - Chuỗi ưu tiên cho từng vai trò (`intent`, `advisory`, `vision`, GraphRAG query) gồm các cặp (nhà cung cấp, model). Sửa `make_client` và `first_answer` trong `app/core/models/llm.py`: hiện mỗi vai trò chỉ có một endpoint, và danh sách dự phòng chỉ đổi tên model.
@@ -114,7 +114,7 @@ Mỗi bước kết thúc bằng: chạy đủ pytest, commit, ghi vào tệp ti
   - nhập key, lưu bằng DPAPI qua `app/core/local_secrets.py`;
   - nút "Thử" để kiểm tra key;
   - xem hạn mức đã dùng hôm nay;
-  - lệnh `/model` đổi model cho phiên đang dùng;
+  - bộ chọn model cạnh ô nhập đổi model cho cuộc trò chuyện đang dùng;
   - mỗi câu trả lời ghi tên model đã trả lời.
 - Ràng buộc:
   - **Không đổi model embedding của GraphRAG** (đổi là phải tạo lại chỉ mục, tốn phí).

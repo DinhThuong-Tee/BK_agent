@@ -40,7 +40,7 @@ tự, `runtime.used_tokens`). Chạm trần thì không hỏi model thêm bướ
 chạy lại với trần mới; câu trả lời cuối (`answer.py`) là một lần gọi nữa, giới hạn bằng `max_tokens` riêng.
 
 `AGENT_MAIN_PATH` mặc định bật từ 2026-12-08 (bước 5g); đặt `false` để quay về chuỗi cũ. Khi bật, vòng agent là đường chính của chat (`app/core/chat/main_path.py`, giai đoạn 5e): mọi tin
-nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/`, `/skill`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng
+nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/hoi`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng
 code; bản nháp đang chờ được giữ khi agent trả lời câu chen giữa. Tool `use_user_skill` chạy skill mở rộng qua
 `execute_skills`.
 Kết thúc lượt (`finish`): khi tắt cờ, app hiện kết quả các tool như cũ. Khi bật (5d, `app/core/agent/answer.py`):

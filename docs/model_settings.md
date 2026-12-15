@@ -49,7 +49,7 @@ Trang và ô chọn trong chat hiện **tên hiển thị** của model, nếu t
 
 Model được dùng là model đầu tiên đang bật theo thứ tự (`model_router.chain`):
 
-1. model chọn bằng `/model` cho cuộc trò chuyện đó (chỉ việc dùng LLM);
+1. model chọn ở bộ chọn model trong chat cho cuộc trò chuyện đó (chỉ việc dùng LLM);
 2. model của việc đó;
 3. model mặc định.
 
@@ -148,13 +148,13 @@ Muốn dùng model embedding khác thì phải dựng lại chỉ mục vector c
 - Ô liệt kê «Tự động» (dùng các model trên trang này) và **các model LLM đang bật**. Công tắc bật/tắt trên trang là điều kiện để một model hiện ra.
 - Lựa chọn thuộc về từng cuộc trò chuyện:
   - mỗi tin nhắn gửi kèm `model` (`ChatRequest.model`, là id model hoặc `auto`);
-  - server lưu lựa chọn vào trạng thái phiên (`model_choice`, cùng chỗ với `/model`, qua `chat_api.conversation_model`);
+  - server lưu lựa chọn vào trạng thái phiên (`model_choice`, qua `chat_api.conversation_model`);
   - mở lại cuộc trò chuyện thì ô hiện đúng model đã chọn (`GET /v1/models/choices?session_id=…`).
 - Cuộc trò chuyện mới bắt đầu bằng «Tự động».
 - Một model đã tắt hoặc đã xóa thì không còn trong danh sách, và cuộc trò chuyện tự quay về «Tự động».
 - Chế độ dev hoặc khi chưa có model LLM nào đang bật: ô chọn ẩn và tin nhắn không gửi kèm `model`.
 
-**Lệnh chat:** `/model` liệt kê model mỗi việc đang dùng. `/model <tên hoặc model ID>` ưu tiên một model LLM cho cuộc trò chuyện đó. `/model auto` bỏ lựa chọn đó.
+Không có lệnh chat để đổi model (lệnh này bỏ ngày 11/12/2026): chọn ở ô chọn model trong chat, hoặc xem model mỗi việc đang dùng trên trang này.
 
 **Test:**
 
