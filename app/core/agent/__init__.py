@@ -8,6 +8,7 @@
 - ``mcp_tools``: on the main path, the skills' tools by their MCP names, the MCP-only reading tools, and
   the ask-first tools of student and outside servers.
 - ``calls``: the «Cho phép một lần» card of an ask-first tool, and the student's answer to it.
+- ``read_cache``: the reads of the conversation's earlier questions, kept for its next ones.
 
 Import the module you need; this package re-exports nothing.
 """

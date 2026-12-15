@@ -45,6 +45,10 @@ class AppSettings:
     # Tokens one main-path turn's decisions may use (plan D5): a turn measured on 2026-12-04 used about 10,000 a
     # decision, so 100,000 leaves the 8 steps room and stops a run that loops on long observations.
     agent_max_tokens: int = max(10_000, min(1_000_000, int(os.getenv("AGENT_MAX_TOKENS", "100000"))))
+    # The reads of the conversation's earlier questions kept for its next ones (app/core/agent/read_cache.py; owner,
+    # 2026-12-15): those of the last READ_CACHE_TURNS questions, at most READ_CACHE_MINUTES old; 0 minutes = off.
+    read_cache_minutes: int = max(0, min(24 * 60, int(os.getenv("READ_CACHE_MINUTES", "60"))))
+    read_cache_turns: int = max(1, min(20, int(os.getenv("READ_CACHE_TURNS", "5"))))
     # After a turn, the memory compacts a long conversation and every few turns reviews what to remember, each in a
     # background thread with one model call (docs/memory.md). Tests turn it off and run it themselves.
     memory_background: bool = os.getenv("MEMORY_BACKGROUND", "true").lower() == "true"

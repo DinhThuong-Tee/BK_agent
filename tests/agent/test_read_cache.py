@@ -1,0 +1,108 @@
+"""The reads of a conversation's earlier questions, kept for its next ones (app/core/agent/read_cache.py)."""
+from __future__ import annotations
+
+import dataclasses
+from datetime import datetime, timedelta
+from uuid import uuid4
+
+import pytest
+
+from app.core.agent import read_cache
+from app.core.agent import runtime as agent_runtime
+from app.core.agent import tools as agent_tools
+from app.core.clock import LOCAL_TZ
+from skills.student_qa.scripts.runtime_service import service
+from skills.student_qa.scripts.retrieval import api as retrieval_api
+from tests.agent.test_agent_main_path import Decisions, ask, client, flag, regulations  # noqa: F401 (fixtures)
+from tests.student_qa.test_retrieval_api import searched
+
+NOW = datetime(2026, 12, 15, 9, 0, tzinfo=LOCAL_TZ)
+READ = {'tool': 'session_search', 'arguments': {'query': 'học bổng'}, 'result': {'results': [], 'count': 0}}
+
+
+def run(goal, *items, at=NOW):
+    return {'id': str(uuid4()), 'goal': goal, 'started_at': at.isoformat(), 'trace': list(items)}
+
+
+@pytest.fixture
+def main(monkeypatch):
+    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
+
+
+def test_a_runs_reads_are_kept_with_its_goal_and_time(main):
+    state = {}
+    read_cache.keep(state, run('Học bổng thế nào?', READ), NOW)
+    [entry] = read_cache.entries(state, NOW + timedelta(minutes=5))
+    assert entry['goal'] == 'Học bổng thế nào?' and entry['tool'] == 'session_search' and entry['at'] == NOW.isoformat()
+    assert read_cache.for_prompt(state, NOW)[0]['result'] == READ['result']
+
+
+def test_drafts_memory_skill_view_and_errors_are_not_kept(main):
+    state = {}
+    read_cache.keep(state, run('x',
+        {'tool': 'skill_view', 'arguments': {'skill': 'student-qa'}, 'result': {'content': 'SKILL'}},
+        {'tool': 'memory', 'arguments': {}, 'result': {'success': True}},
+        {'tool': 'draft_calendar', 'result': {'status': 'awaiting_confirmation'}},
+        {'tool': 'session_search', 'arguments': {}, 'error': 'Đầu vào không hợp lệ.'}), NOW)
+    assert read_cache.entries(state, NOW) == []
+
+
+def test_reads_expire_after_the_minutes_and_past_the_last_questions(main, monkeypatch):
+    state = {}
+    read_cache.keep(state, run('cũ', READ, at=NOW - timedelta(minutes=61)), NOW)
+    assert read_cache.entries(state, NOW) == []
+    monkeypatch.setattr(read_cache, 'settings', dataclasses.replace(read_cache.settings, read_cache_turns=2))
+    for number in range(3):
+        read = {**READ, 'arguments': {'query': f'q{number}'}}
+        read_cache.keep(state, run(f'câu {number}', read), NOW)
+    assert [entry['goal'] for entry in read_cache.entries(state, NOW)] == ['câu 1', 'câu 2']
+
+
+def test_the_same_read_again_replaces_the_older_one(main):
+    state = {}
+    read_cache.keep(state, run('lần 1', READ), NOW)
+    read_cache.keep(state, run('lần 2', READ), NOW + timedelta(minutes=1))
+    assert [entry['goal'] for entry in read_cache.entries(state, NOW + timedelta(minutes=1))] == ['lần 2']
+
+
+def test_off_at_zero_minutes_and_without_the_main_path(main, monkeypatch):
+    state = {}
+    monkeypatch.setattr(read_cache, 'settings', dataclasses.replace(read_cache.settings, read_cache_minutes=0))
+    read_cache.keep(state, run('x', READ), NOW)
+    assert read_cache.KEY not in state and read_cache.entries(state, NOW) == []
+
+
+def test_old_reads_fold_to_one_line_past_the_prompt_budget(main, monkeypatch):
+    state = {}
+    monkeypatch.setattr(read_cache, 'PROMPT_CHARS', 300)
+    big = {'tool': 'session_search', 'arguments': {'query': 'a'}, 'result': {'results': ['x' * 200], 'count': 1}}
+    read_cache.keep(state, run('cũ', big), NOW)
+    read_cache.keep(state, run('mới', {**big, 'arguments': {'query': 'b'}}), NOW)
+    older, newer = read_cache.for_prompt(state, NOW)
+    assert 'result' in newer and 'result_summary' in older and 'result' not in older
+
+
+def test_regulations_reads_are_not_given_to_the_answer_model(main):
+    state = {}
+    regulation = {'tool': 'search_regulations', 'arguments': {'query': 'học lại'},
+                  'result': {'found': True, 'passages': [], 'sources': [], 'detail': ''}}
+    read_cache.keep(state, run('Học lại?', regulation), NOW)
+    assert read_cache.entries(state, NOW) and read_cache.for_answer(state, NOW) == []
+
+
+def test_the_next_question_sees_the_reads_and_reuses_the_same_search(client, flag, monkeypatch):
+    regulations(monkeypatch)
+    calls = []
+    monkeypatch.setattr(service, 'search', lambda query, mode=None: calls.append(query) or searched())
+    session = str(uuid4())
+    monkeypatch.setattr(agent_runtime, 'decide', Decisions(('search_regulations', {'query': 'học lại'}), ('finish', {})))
+    ask(client, 'Quy định học lại thế nào?', session)
+    assert calls == ['học lại']
+    decide = Decisions(('search_regulations', {'query': 'học lại'}), ('finish', {}))
+    monkeypatch.setattr(agent_runtime, 'decide', decide)
+    result = ask(client, 'Nhắc lại giúp mình quy định học lại', session)
+    earlier = decide.contexts[0]['earlier_reads']
+    assert [item['goal'] for item in earlier] == ['Quy định học lại thế nào?'] and earlier[0]['result']['found']
+    assert calls == ['học lại']  # kept from the first question, not searched again
+    assert result['answer'] == 'Học lại theo Điều 10.' and result['citations']
+    retrieval_api._recent.clear()

@@ -325,7 +325,7 @@ def test_a_memory_write_is_no_step_in_the_chat(main_path, monkeypatch):
     monkeypatch.setattr(agent_runtime, "decide", lambda context_data, timeout: next(steps))
     monkeypatch.setattr(agent_runtime.chat_store, "put_state", lambda session, state: None)
     from app.core.tasks.helpers import reply
-    monkeypatch.setattr(agent_runtime.agent_answer, "compose", lambda goal, trace, attachment="": reply("Chào Thượng!", "done"))
+    monkeypatch.setattr(agent_runtime.agent_answer, "compose", lambda goal, trace, attachment="", **_: reply("Chào Thượng!", "done"))
     shown = []
     with progress.reporting_to(lambda kind, text: shown.append((kind, text))):
         result = agent_runtime.run(object(), Intent(action="agent_run"), {"pending": None, "history": []}, "s",

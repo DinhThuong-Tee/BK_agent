@@ -311,7 +311,7 @@ def test_a_reworded_step_is_still_a_repeat(main_path, monkeypatch):
     monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
     composed = []
     monkeypatch.setattr(agent_runtime.agent_answer, 'compose',
-                        lambda goal, trace, attachment='': composed.append(trace) or reply('Lịch IT3080', 'done'))
+                        lambda goal, trace, attachment='', **_: composed.append(trace) or reply('Lịch IT3080', 'done'))
     state = {'pending': None, 'history': []}
     result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TKB')
     # Still a repeat (the step's words are not in the signature), and the read already has its result: the answer

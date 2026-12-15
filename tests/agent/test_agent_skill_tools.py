@@ -90,7 +90,7 @@ def test_the_loop_runs_a_skill_tool_and_answers_from_its_result(main_path, monke
     from app.core.agent import answer as agent_answer
     from app.core.tasks.helpers import reply
     # The main path's answer step (tests/agent/test_agent_answer.py): here it echoes the shown results.
-    monkeypatch.setattr(agent_answer, 'write', lambda goal, results, attachment='': reply('\n'.join(results), 'done', links=[]))
+    monkeypatch.setattr(agent_answer, 'write', lambda goal, results, attachment='', **_: reply('\n'.join(results), 'done', links=[]))
     decisions = iter([agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'}),
                       agent_runtime.Decision(tool='finish')])
     monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))

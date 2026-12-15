@@ -74,4 +74,5 @@ SEARCH_REGULATIONS = AgentTool(
     found=lambda result: result.get('detail') or '',
     render=render,
     answer=answer,
+    reusable=True,  # the corpus changes only when an index is activated (app/core/agent/read_cache.py)
 )

@@ -72,7 +72,7 @@ def flag(monkeypatch):
     monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
     monkeypatch.setattr(task_intents, "extract", lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("no intent model")))
     monkeypatch.setattr(chat_api, "select_skills", lambda *args: (_ for _ in ()).throw(AssertionError("no selector")))
-    monkeypatch.setattr(agent_answer, "write", lambda goal, results, answered_above=None, attachment="":
+    monkeypatch.setattr(agent_answer, "write", lambda goal, results, answered_above=None, attachment="", **_:
                         reply("\n".join(results), "done", links=[]))
 
 

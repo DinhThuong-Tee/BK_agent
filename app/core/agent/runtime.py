@@ -15,6 +15,7 @@ from app.core import progress, tracing
 from app.core.agent import answer as agent_answer
 from app.core.agent import calls as agent_calls
 from app.core.agent import prompt_builder
+from app.core.agent import read_cache
 from app.core.agent import system_prompt
 from app.core.agent import tools as agent_tools
 from app.core.memory import context as memory_context
@@ -213,11 +214,13 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
                                        'task_status': result.task_status})
             return result
     except progress.Stopped as stopped:  # Dừng, or the model failed (router.ModelFailed is a Stopped)
-        kept = {key: state.get(key) for key in ('agent_run', 'agent_run_history', 'memory_snapshot')}
+        kept = {key: state.get(key) for key in ('agent_run', 'agent_run_history', 'memory_snapshot', read_cache.KEY)}
         state.clear()
         state.update(before)
         if kept['memory_snapshot'] is not None:  # a memory write stays done (docs/memory.md): so does its snapshot
             state['memory_snapshot'] = kept['memory_snapshot']
+        if kept[read_cache.KEY] is not None:  # the earlier questions' reads moved there at the start of this turn
+            state[read_cache.KEY] = kept[read_cache.KEY]
         work = kept['agent_run'] or {}
         if work.get('trace'):
             # The reads that finished stay with the run, so "tiếp tục" goes on from them instead of starting over;
@@ -258,8 +261,10 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
         if not keep_draft:
             task_memory.archive_pending(state)
             state['pending'] = None
-        work = {'id': str(uuid4()), 'goal': user_text or intent.query, 'trace': [], 'status': 'running', 'scratch': {}}
+        work = {'id': str(uuid4()), 'goal': user_text or intent.query, 'trace': [], 'status': 'running', 'scratch': {},
+                'started_at': now.isoformat()}
         if old:
+            read_cache.keep(state, old, now)  # its reads serve the next questions (agent/read_cache.py)
             state['agent_run_history'] = [*state.get('agent_run_history', []),
                 {key: old.get(key) for key in ('id', 'goal', 'status')}][-8:]
         state['agent_run'] = work
@@ -339,6 +344,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                 context['recent'] = conversation['recent']
             if conversation.get('summary'):
                 context['summary'] = conversation['summary']
+            earlier = read_cache.for_prompt(state, now)
+            if earlier:
+                context['earlier_reads'] = earlier
         try:
             decision = (Decision(tool='finish') if finish_now else
                         progress.interruptible(lambda: decide(context, min(settings.intent_timeout_seconds, remaining))))
@@ -393,7 +401,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
             try:
                 with progress.answer_titled(decision.step):
-                    result = agent_answer.compose(goal, work['trace'], image_text)
+                    result = agent_answer.compose(goal, work['trace'], image_text,
+                                                  earlier=read_cache.for_answer(state, now))
             except Exception as exc:  # a routed model's failure is ModelFailed (BaseException): one_turn answers it
                 work['status'] = 'interrupted'
                 work['failure_type'] = type(exc).__name__
@@ -466,9 +475,12 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             record(work, {'tool': decision.tool, 'result': {'status': result.task_status, **made.record}}, note)
             persist()
             return result
+        reused = read_cache.reusable(state, decision.tool, args.model_dump(mode='json'), now)
         try:
             # A read-only tool (run never writes outside): Dừng ends its wait at once (run() keeps the reads that finished).
-            result = progress.interruptible(lambda: agent_tools.execute_read(decision.tool, args, work, now))
+            # The same call of a reusable tool in one of the last questions: its kept result (agent/read_cache.py).
+            result = (copy.deepcopy(reused['result']) if reused is not None else
+                      progress.interruptible(lambda: agent_tools.execute_read(decision.tool, args, work, now)))
         except ToolRetry as exc:
             # The tool's own words for the model (Google not readable: read this computer, or ask); the run goes on
             # (T-WF-10, T-X-07). No upstream exception text or secret-bearing URLs enter the transcript.
@@ -485,7 +497,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         if decision.tool == 'memory' and result.get('success'):
             memory_store.refresh_snapshot(state)  # the next steps and turns see the write, not the old snapshot
         if not quiet:  # a quiet step has no line of its own: its detail would land on the step before it
-            progress.detail(found(decision.tool, result))
+            progress.detail(' · '.join(filter(None, [found(decision.tool, result),
+                                                     reused and read_cache.reused_detail(reused)])))
         tool_trace[0].update(output=tracing.content(result), metadata={'found': found(decision.tool, result)})
         record(work, {'tool': decision.tool, 'arguments': args.model_dump(mode='json'), 'result': result}, note)
         if decision.tool != 'skill_view':  # guidance for the model, not something to show the student
