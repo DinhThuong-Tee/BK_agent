@@ -1,7 +1,8 @@
 # Việc còn lại sau F4 và G
 
 Danh sách này ghi những việc chưa triển khai. Mỗi mục cần quyết định và cổng
-kiểm thử riêng; không suy ra rằng các hệ thống đích đã có trong runtime.
+kiểm thử riêng; không suy ra rằng các hệ thống đích đã có trong runtime. Các việc tối ưu viết sẵn thành câu lệnh
+`/goal` cho Claude Code nằm ở [optimization_goals.md](optimization_goals.md).
 
 | Nhóm | Việc còn lại | Trạng thái hiện tại |
 |---|---|---|
