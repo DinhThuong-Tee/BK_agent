@@ -1,7 +1,7 @@
 """Independent reads of one step run at the same time (``Decision.parallel``, runtime._read_batch; 2026-12-16).
 
-PROTOCOL does not offer ``parallel`` yet (golden tests/golden/agent_system_prompt.txt changes only after a paid eval),
-so these decisions are scripted; the loop already runs them, checks them and records them like its own reads.
+PROTOCOL offers ``parallel`` in «Các trường của JSON» (golden tests/golden/agent_system_prompt.txt); the decisions here
+are scripted, and the loop runs them, checks them and records them like its own reads.
 """
 from __future__ import annotations
 

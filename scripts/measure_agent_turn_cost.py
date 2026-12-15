@@ -1,6 +1,6 @@
 """What one turn of the agent loop costs, measured offline (no model is called, nothing is paid).
 
-Runs tests/agent/test_turn_cost.py (a fixed seven-turn conversation on the main path, fake models, isolated data by
+Runs tests/agent/test_turn_cost.py (a fixed eight-turn conversation on the main path, fake models, isolated data by
 tests/conftest.py) and prints one row per turn: model calls, prompt tokens of the agent model's calls (tiktoken
 ``o200k_base``), the tokens a provider's prefix cache can serve and the rest, tool reads, and how often the turn built
 the prompt's stable part and the earlier reads. ``--compare <report.json>`` adds the numbers of an earlier report
@@ -47,16 +47,12 @@ def cell(row: dict, old: dict | None, key: str) -> str:
 
 
 def table(rows: list[dict], older: list[dict] | None) -> str:
-    """One row per turn, then the total of the turns both runs have; a scripted turn (``Decision.parallel``, which
-    PROTOCOL does not offer yet) is shown after the total and left out of it."""
+    """One row per turn, then the total."""
     olds = {row['turn']: row for row in older or []}
-    measured = [row for row in rows if not row.get('scripted_parallel')]
-    total = {key: sum(row.get(key) or 0 for row in measured) for key, _ in COLUMNS}
-    old_total = ({key: sum(row.get(key) or 0 for row in older if not row.get('scripted_parallel'))
-                  for key, _ in COLUMNS} if older else None)
+    total = {key: sum(row.get(key) or 0 for row in rows) for key, _ in COLUMNS}
+    old_total = {key: sum(row.get(key) or 0 for row in older) for key, _ in COLUMNS} if older else None
     lines = ['| Lượt | ' + ' | '.join(title for _, title in COLUMNS) + ' |', '|---' * (len(COLUMNS) + 1) + '|']
-    scripted = [row for row in rows if row.get('scripted_parallel')]
-    for row in [*measured, {'turn': 'Tổng', **total}, *scripted]:
+    for row in [*rows, {'turn': 'Tổng', **total}]:
         old = old_total if row['turn'] == 'Tổng' else olds.get(row['turn'])
         lines.append(f"| {row['turn']} | " + ' | '.join(cell(row, old, key) for key, _ in COLUMNS) + ' |')
     return '\n'.join(lines)

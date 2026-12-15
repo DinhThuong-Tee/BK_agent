@@ -1,7 +1,6 @@
 """What one turn of the agent loop costs (AGENT_MAIN_PATH), measured offline: no model is called.
 
-A fixed conversation of seven turns, and an eighth whose decision uses ``Decision.parallel`` (scripted: PROTOCOL does not
-offer it yet) on code that has it (one session, so ``recent``, ``earlier_reads`` and the reuse of a search are real)
+A fixed conversation of eight turns (one session, so ``recent``, ``earlier_reads`` and the reuse of a search are real)
 goes through the chat pipeline with the main path on. The agent model is a fake ``OpenAI`` client that answers each
 call from a script and keeps the messages it was sent: the decisions (``runtime.decide``) and the answer the agent
 writes (``answer.write``). The regulations answer model (``_generate``) is faked too and counted as one call.
@@ -26,6 +25,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
+from app.core.agent import prompt_builder
 from app.core.agent import read_cache
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import system_prompt
@@ -51,6 +51,24 @@ CONTEXT = ''.join(f'[Nguồn: Quy chế đào tạo | Điều {10 + number}. H�
 ANSWER = 'Theo quy chế, học phần điểm F phải học lại; điểm học lại thay điểm cũ khi tính điểm tích lũy.'
 # The turn's clock and the slot ids are fixed, so two runs send the same bytes and their tokens compare exactly.
 NOW = datetime(2026, 12, 16, 9, 0, tzinfo=LOCAL_TZ)
+
+
+def offers_parallel() -> bool:
+    """Whether the decision prompt offers ``parallel`` (PROTOCOL, since 2026-12-16)."""
+    return '"parallel"' in prompt_builder.PROTOCOL
+
+
+def together(first, second) -> list[dict]:
+    """Two independent reads, then finish: in one decision (``parallel``) where PROTOCOL offers it, else one decision
+    each, as a model that follows the prompt of the code measured writes them."""
+    (tool, arguments, step), (other, other_arguments, other_step) = first, second
+    if offers_parallel():
+        return [{'step': step + ' và ' + other_step[0].lower() + other_step[1:], 'tool': tool, 'arguments': arguments,
+                 'parallel': [{'tool': other, 'arguments': other_arguments}]},
+                {'step': 'Trả lời cả hai phần', 'tool': 'finish', 'arguments': {}}]
+    return [{'step': step, 'tool': tool, 'arguments': arguments},
+            {'step': other_step, 'note': 'Đã có quy định; cần lịch', 'tool': other, 'arguments': other_arguments},
+            {'step': 'Trả lời cả hai phần', 'tool': 'finish', 'arguments': {}}]
 
 
 def turns():
@@ -79,11 +97,9 @@ def turns():
             {'step': 'Liệt kê các tối còn trống', 'tool': 'finish', 'arguments': {}}]),
         ('follow-up from earlier reads', 'Vậy tối thứ 5 tuần sau có trống không?', [
             {'step': 'Trả lời từ lịch vừa đọc', 'tool': 'finish', 'arguments': {}}]),
-        ('mixed', 'Học lại thì đăng ký thế nào, và tuần sau mình có lịch gì?', [
-            {'step': 'Tra cứu quy định học lại', 'tool': 'search_regulations', 'arguments': {'query': question}},
-            {'step': 'Đọc lịch tuần sau', 'note': 'Đã có quy định; cần lịch tuần sau', 'tool': 'read_schedule',
-             'arguments': week},
-            {'step': 'Trả lời cả hai phần', 'tool': 'finish', 'arguments': {}}]),
+        ('mixed', 'Học lại thì đăng ký thế nào, và tuần sau mình có lịch gì?',
+         together(('search_regulations', {'query': question}, 'Tra cứu quy định học lại'),
+                  ('read_schedule', week, 'Đọc lịch tuần sau'))),
         ('out of scope', 'Viết giúp mình bài luận 500 chữ về môi trường', [
             {'step': 'Nói việc này chưa làm được', 'tool': 'finish', 'arguments': {}}]),
         ('calendar draft', 'Tạo lịch họp nhóm 14h30 thứ 6 tuần sau', [
@@ -91,13 +107,9 @@ def turns():
              'arguments': {'operation': 'add', 'events': [{'title': 'Họp nhóm',
                                                            'day': (monday + timedelta(days=4)).isoformat(),
                                                            'start': '14:30', 'end': '15:30'}]}}]),
-        *([] if 'parallel' not in agent_runtime.Decision.model_fields else [
-            # Scripted: PROTOCOL does not offer ``parallel`` yet, so a model sends it only after the prompt changes.
-            ('mixed, parallel (scripted)', 'Học cải thiện thế nào, và tuần sau nữa mình có lịch gì?', [
-                {'step': 'Tra cứu học cải thiện và đọc lịch', 'tool': 'search_regulations',
-                 'arguments': {'query': 'Học cải thiện thế nào?'},
-                 'parallel': [{'tool': 'read_schedule', 'arguments': later}]},
-                {'step': 'Trả lời cả hai phần', 'tool': 'finish', 'arguments': {}}])]),
+        ('regulations and calendar', 'Học cải thiện thế nào, và tuần sau nữa mình có lịch gì?',
+         together(('search_regulations', {'query': 'Học cải thiện thế nào?'}, 'Tra cứu quy định học cải thiện'),
+                  ('read_schedule', later, 'Đọc lịch tuần sau nữa'))),
     ]
 
 
@@ -237,7 +249,7 @@ def conversation(client, flag, monkeypatch):  # noqa: F811 (fixtures)
                      'answers': sum(call['kind'] == 'answer' for call in made),
                      'regulation_answers': len(generated) - answers,
                      'tool_reads': reads.count - before[reads], 'read_waits': reads.waits(before[reads]),
-                     'scripted_parallel': name.endswith('(scripted)'), 'searches': searches.count - before[searches],
+                     'searches': searches.count - before[searches],
                      'catalog_builds': catalogs.count - before[catalogs],
                      'stable_builds': stable.count - before[stable],
                      'earlier_read_builds': earlier.count - before[earlier], 'seconds': seconds,
@@ -262,10 +274,13 @@ def test_the_conversation_runs_and_its_cost_is_reported(conversation):
     assert by_name['free evenings']['read_waits'] == 3  # skill_view, read_schedule, find_free_slots: each needs the last
 
 
-def test_a_step_with_independent_reads_waits_once(conversation):
-    [row] = [row for row in conversation if row['scripted_parallel']]
-    assert row['tool_reads'] == 2 and row['read_waits'] == 1
-    assert row['decisions'] == 2  # the reads, then finish (the mixed turn read them in two decisions)
+def test_independent_reads_wait_once_in_one_decision(conversation):
+    """A regulations question with the calendar: both reads in one decision (PROTOCOL offers ``parallel``), so the turn
+    waits for its reads once and asks the model twice (the reads, then finish) instead of three times."""
+    row = {row['turn']: row for row in conversation}['regulations and calendar']
+    assert row['tool_reads'] == 2 and row['read_waits'] == 1 and row['decisions'] == 2
+    mixed = {row['turn']: row for row in conversation}['mixed']
+    assert mixed['decisions'] == 2  # its search is kept from the first question; the calendar is read with it
 
 
 def test_the_stable_part_and_the_earlier_reads_are_built_once_per_turn(conversation):
@@ -292,10 +307,14 @@ def test_a_read_made_again_is_sent_once(conversation):
     earlier_reads entry keeps only the call (read_cache.repeated_in)."""
     [row] = [row for row in conversation if row['turn'] == 'mixed']
     first, second = [json.loads(call['user']) for call in row['calls'] if call['kind'] == 'decide'][:2]
+    # (with ``parallel`` the first decision read both, so the second is finish's)
     search = [entry for entry in first['earlier_reads'] if entry['tool'] == 'search_regulations']
     assert search and 'result' in search[0]
     again = [entry for entry in second['earlier_reads'] if entry['tool'] == 'search_regulations']
     assert again[0]['result_summary'] == read_cache.REPEATED and 'result' not in again[0]
     assert second['observations'][0]['result']['passages']
-    others = [entry for entry in second['earlier_reads'] if entry['tool'] != 'search_regulations']
-    assert others and all('result' in entry for entry in others)  # the other reads stay whole
+    read_now = {(item['tool'], json.dumps(item['arguments'], sort_keys=True)) for item in second['observations']}
+    for entry in second['earlier_reads']:  # only the calls this turn made again are folded; the others stay whole
+        again = (entry['tool'], json.dumps(entry['arguments'], sort_keys=True)) in read_now
+        assert ('result' not in entry) == again, entry['tool']
+    assert any('result' in entry for entry in second['earlier_reads'])

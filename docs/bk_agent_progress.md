@@ -57,54 +57,59 @@ Repo này (`T:\BK-Agent`) được sao từ BK-Copilot (`T:\Studen_Rag`, commit 
 
 ### Chi phí một lượt của vòng agent (goal 3a của [optimization_goals.md](optimization_goals.md), 2026-12-16)
 
-Đo offline, không gọi model nào: `scripts/measure_agent_turn_cost.py --compare <trước.json>` chạy 7 lượt của một cuộc
+Đo offline, không gọi model nào: `scripts/measure_agent_turn_cost.py --compare <trước.json>` chạy 8 lượt của một cuộc
 trò chuyện (`tests/agent/test_turn_cost.py`) qua `/v1/chat` với cờ `AGENT_MAIN_PATH` bật, model giả trả quyết định
-theo kịch bản, đồng hồ và mã slot cố định. Token đếm bằng tiktoken `o200k_base` trên system + user của mỗi lần gọi
-model agent (quyết định và câu trả lời); "cache được" là số token đầu lời gọi trùng với đầu một lời gọi trước đó trong
-cuộc trò chuyện (phần nhà cung cấp có cache prefix tính giá rẻ), "ngoài cache" là phần còn lại. "Gọi model" gồm cả
-model trả lời quy chế (giả, không đếm token). Số "trước" đo trên `094c5b1` (git stash), "sau" trên commit của việc này.
+theo kịch bản, đồng hồ và mã slot cố định. Kịch bản là điều một model làm đúng prompt của code được đo viết ra: trên
+code cũ mỗi tool đọc một quyết định; trên code mới `PROTOCOL` có `parallel`, nên hai lượt hỏi gộp (quy chế + lịch) đọc
+cả hai trong một quyết định. Token đếm bằng tiktoken `o200k_base` trên system + user của mỗi lần gọi model agent
+(quyết định và câu trả lời); "cache được" là số token đầu lời gọi trùng với đầu một lời gọi trước đó trong cuộc trò
+chuyện (phần nhà cung cấp có cache prefix tính giá rẻ), "ngoài cache" là phần còn lại. "Gọi model" gồm cả model trả
+lời quy chế (giả, không đếm token). "Chờ đọc tuần tự": số lần lượt đó chờ tool đọc nối tiếp nhau (mỗi lần đọc giả chờ
+0,05 s; các lần đọc chồng thời gian tính một lần chờ). Số "trước" đo trên `094c5b1` (worktree tạm), "sau" trên commit
+của việc này.
 
 | Lượt | Gọi model | Token prompt | Token ngoài cache | Token prefix cache được | Tool đọc chạy | Chờ đọc tuần tự | Dựng phần stable | Dựng danh mục tool | Gom earlier_reads |
 |---|---|---|---|---|---|---|---|---|---|
-| regulations | 2 → 2 | 10.219 → 10.219 | 10.219 → 10.219 | 0 → 0 | 1 → 1 | 1 → 1 | 1 → 1 | 4 → 1 | 2 → 1 |
-| regulations again | 2 → 2 | 12.443 → 12.443 | 2.264 → 2.264 | 10.179 → 10.179 | 0 → 0 | 0 → 0 | 1 → 1 | 4 → 1 | 2 → 1 |
-| free evenings | 5 → 5 | 61.152 → 61.152 | 13.684 → 7.180 | 47.468 → 53.972 | 3 → 3 | 3 → 3 | 5 → 1 | 12 → 1 | 4 → 1 |
-| follow-up from earlier reads | 2 → 2 | 16.569 → 16.569 | 4.470 → 4.470 | 12.099 → 12.099 | 0 → 0 | 0 → 0 | 2 → 1 | 3 → 1 | 1 → 1 |
-| mixed | 5 → 5 | 48.996 → 44.810 | 13.929 → 11.642 | 35.067 → 33.168 | 1 → 1 | 1 → 1 | 4 → 1 | 9 → 1 | 3 → 1 |
-| out of scope | 2 → 2 | 16.812 → 16.812 | 4.713 → 4.713 | 12.099 → 12.099 | 0 → 0 | 0 → 0 | 2 → 1 | 3 → 1 | 1 → 1 |
-| calendar draft | 1 → 1 | 14.057 → 14.057 | 3.878 → 3.878 | 10.179 → 10.179 | 0 → 0 | 0 → 0 | 1 → 1 | 3 → 1 | 1 → 1 |
-| Tổng | 19 → 19 | 180.248 → 176.062 | 53.157 → 44.366 | 127.091 → 131.696 | 5 → 5 | 5 → 5 | 16 → 7 | 38 → 7 | 14 → 7 |
-| mixed, parallel (kịch bản) | — → 4 | — → 33.988 | — → 7.548 | — → 26.440 | — → 2 | — → 1 | — → 1 | — → 1 | — → 1 |
+| regulations | 2 → 2 | 10.219 → 10.335 | 10.219 → 10.335 | 0 → 0 | 1 → 1 | 1 → 1 | 1 → 1 | 4 → 1 | 2 → 1 |
+| regulations again | 2 → 2 | 12.443 → 12.559 | 2.264 → 2.264 | 10.179 → 10.295 | 0 → 0 | 0 → 0 | 1 → 1 | 4 → 1 | 2 → 1 |
+| free evenings | 5 → 5 | 61.152 → 61.616 | 13.684 → 7.180 | 47.468 → 54.436 | 3 → 3 | 3 → 3 | 5 → 1 | 12 → 1 | 4 → 1 |
+| follow-up from earlier reads | 2 → 2 | 16.569 → 16.685 | 4.470 → 4.470 | 12.099 → 12.215 | 0 → 0 | 0 → 0 | 2 → 1 | 3 → 1 | 1 → 1 |
+| mixed | 5 → 4 | 48.994 → 31.048 | 13.927 → 8.234 | 35.067 → 22.814 | 1 → 1 | 1 → 1 | 4 → 1 | 9 → 1 | 3 → 1 |
+| out of scope | 2 → 2 | 16.812 → 16.928 | 4.713 → 4.713 | 12.099 → 12.215 | 0 → 0 | 0 → 0 | 2 → 1 | 3 → 1 | 1 → 1 |
+| calendar draft | 1 → 1 | 14.057 → 14.173 | 3.878 → 3.878 | 10.179 → 10.295 | 0 → 0 | 0 → 0 | 1 → 1 | 3 → 1 | 1 → 1 |
+| regulations and calendar | 5 → 4 | 50.451 → 34.214 | 14.594 → 7.545 | 35.857 → 26.669 | 2 → 2 | 2 → 1 | 4 → 1 | 9 → 1 | 3 → 1 |
+| Tổng | 24 → 22 | 230.697 → 197.558 | 67.749 → 48.619 | 162.948 → 148.939 | 7 → 7 | 7 → 6 | 20 → 8 | 47 → 8 | 17 → 8 |
 
-"Chờ đọc tuần tự": số lần lượt đó phải chờ tool đọc nối tiếp nhau (mỗi lần đọc giả chờ 0,05 s; các lần đọc chồng thời
-gian tính một lần chờ). Lượt cuối chỉ chạy được trên code mới và không tính vào Tổng: quyết định đầu tiên dùng trường
-`parallel` (xem dưới) để tra quy chế và đọc lịch trong cùng một bước. So với cùng việc làm tuần tự (như lượt mixed khi
-chưa có kết quả tra cũ): 2 lần chờ đọc → 1, 3 quyết định → 2 (bỏ một lần gọi model).
-
-Trung bình mỗi lượt (7 lượt đo): token prompt 25.750 → 25.152 (−2,3 %), token ngoài cache 7.594 → 6.338 (−16,5 %); lượt nhiều
-bước giảm nhiều nhất (free evenings −47,5 % ngoài cache, mixed −16,4 %). Đọc lịch máy + Google (scope=all): 2 lần chờ
-nối tiếp → chạy song song, chờ bằng lần lâu hơn (`tests/personal_calendar/test_parallel_calendar_read.py`: 0,6 s →
+Trung bình mỗi lượt (8 lượt): token prompt 28.837 → 24.695 (−14,4 %), token ngoài cache 8.469 → 6.077 (−28,2 %), gọi
+model 3,0 → 2,75. Câu `parallel` mới làm mỗi quyết định dài thêm 116 token (các lượt một bước tăng đúng chừng ấy); hai
+lượt hỏi gộp bớt một lần gọi model và lượt có hai tool đọc mới chờ đọc một lần thay vì hai. Đọc lịch máy + Google
+(scope=all) bên trong một tool cũng chạy song song (`tests/personal_calendar/test_parallel_calendar_read.py`: 0,6 s →
 0,3 s với hai nguồn giả 0,3 s).
 
 - Đã làm: (1) tầng `stable`, system message quyết định và danh mục tool dựng một lần mỗi lượt
-  (`system_prompt.turn_cache`), system prompt giống từng byte giữa các bước và với trước đây; (2) tin nhắn user của
-  bước quyết định xếp khóa từ phần cố định cả lượt tới phần mỗi bước thêm (`observations`, `remaining_steps` cuối),
-  nên `earlier_reads` (2–3,6 nghìn token) nằm trong prefix cache được thay vì sau `remaining_steps`; (3) `recent`,
-  `summary` và `earlier_reads` đọc một lần mỗi lượt; bước `finish` theo `last` không dựng ngữ cảnh; đường chính không
-  dựng `catalog`/`skills` rồi xóa nữa; (4) kết quả trong `earlier_reads` mà lượt này đọc lại đúng lời gọi đó chỉ còn
-  một dòng (`read_cache.repeated_in`), không gửi hai lần; (5) `schedule_snapshot` đọc Google trong thread song song với
+  (`system_prompt.turn_cache`), system prompt giống từng byte giữa các bước; (2) tin nhắn user của bước quyết định xếp
+  khóa từ phần cố định cả lượt tới phần mỗi bước thêm (`observations`, `remaining_steps` cuối), nên `earlier_reads`
+  (2–3,6 nghìn token) nằm trong prefix cache được thay vì sau `remaining_steps`; (3) `recent`, `summary` và
+  `earlier_reads` đọc một lần mỗi lượt; bước `finish` theo `last` không dựng ngữ cảnh; đường chính không dựng
+  `catalog`/`skills` rồi xóa nữa; (4) kết quả trong `earlier_reads` mà lượt này đọc lại đúng lời gọi đó chỉ còn một
+  dòng (`read_cache.repeated_in`), không gửi hai lần; (5) `schedule_snapshot` đọc Google trong thread song song với
   lịch trên máy; (6) tool đọc độc lập chạy song song trong một bước: `Decision.parallel` (tối đa 3 lời gọi đọc thêm
   bên cạnh `tool`), `runtime._read_batch` chạy chúng cùng lúc (mỗi lời gọi một thread với bản sao ngữ cảnh của lượt,
   Dừng cắt ngay như một tool đọc), lời gọi `reusable` đã có thì dùng lại kết quả; bản nháp, tool hỏi trước, `memory`,
   `ask`, `finish`, tool lạ hay đầu vào sai không chạy mà thành lỗi trong observations; mỗi lời gọi có dòng bước, span
-  trace và observation riêng theo thứ tự (`tests/agent/test_parallel_reads.py`). Một tool đọc đơn lẻ chạy y như cũ.
-- Không đổi: golden prompt (`agent_system_prompt.txt`, `agent_decide_prompt_legacy.txt`, `intent_system_prompt.txt`),
-  số lần gọi model, quyết định và câu trả lời; chuỗi cũ (cờ tắt) giữ nguyên ngữ cảnh và thứ tự khóa. Nội dung tin
-  nhắn user giữ nguyên trừ thứ tự khóa và mục (4).
-- Còn lại (cần đổi golden): `PROTOCOL` chưa nói cho model biết trường `parallel` (vẫn "Mỗi lần chỉ chọn MỘT bước"),
-  nên model hiện tại chưa gửi nó và số lần gọi model ở 7 lượt đo không đổi. Bật cho model = thêm một câu vào
-  `PROTOCOL` + sinh lại `tests/golden/agent_system_prompt.txt`, chỉ sau eval trả phí được duyệt
-  (`eval_agent_main_path.py --with-model`, goal 3b).
+  trace và observation riêng theo thứ tự (`tests/agent/test_parallel_reads.py`); một tool đọc đơn lẻ chạy y như cũ;
+  (7) `PROTOCOL` thêm một mục ở «Các trường của JSON» nói cho model dùng `parallel`; golden
+  `agent_system_prompt.txt` sinh lại (một dòng), `agent_decide_prompt_legacy.txt` và `intent_system_prompt.txt` không đổi.
+- Golden đổi theo lựa chọn của chủ dự án (2026-12-16: cho sửa `PROTOCOL` và chạy eval trả phí). Eval trả phí
+  `scripts/eval_agent_main_path.py --with-model --part both` (`evals/agent/runs/main_path_20261216_parallel.json`,
+  `.log`), so với lần gần nhất (`main_path_20261214_note_choice.json` cho chọn skill, `main_path_20261214_note.json` cho
+  QA; giữa hai lần còn có đợt tối ưu prompt 15/12 và các mục 1–6 ở trên): chọn skill trên đường agent 319/350 → 318/350
+  (91,1 % → 90,9 %; đường cũ 314 → 314); QA 82 câu trên đường agent: đạt luật chấm 58 → 59, từ chối đúng 3/6 → 5/6, hỏi
+  lại đúng 9/9 → 8/9 (đường cũ cũng 9/9 → 8/9, nên không do prompt), recall nguồn 0,719 → 0,724, gọi model 3,04 → 3,02
+  mỗi câu, trung vị 5,88 → 6,30 s. Không có ca chọn skill nào dùng `parallel` (mỗi ca chỉ một skill). Model báo lỗi 500
+  ba lần trong review bộ nhớ chạy nền (không phải lượt được chấm).
+- Không đổi: quyết định và câu trả lời của các lượt một bước; chuỗi cũ (cờ tắt) giữ nguyên ngữ cảnh, thứ tự khóa và
+  prompt `LEGACY`. Nội dung tin nhắn user giữ nguyên trừ thứ tự khóa và mục (4).
 
 ## Nhật ký
 

@@ -160,7 +160,8 @@ def choice_on(client, case) -> dict:
 
     def first(context, timeout, response_observer=None):
         decision = original_decide(context, timeout, response_observer=response_observer)
-        seen["decision"] = {"tool": decision.tool, "arguments": decision.arguments, "plan": decision.plan}
+        seen["decision"] = {"tool": decision.tool, "arguments": decision.arguments, "plan": decision.plan,
+                            "parallel": [read.model_dump() for read in decision.parallel]}
         # The turn ends here with a question (terminal, writes nothing outside the temporary chat): no tool runs.
         return agent_runtime.Decision(tool="ask", arguments={"question": "(eval: dừng sau quyết định đầu)"})
 
@@ -182,7 +183,8 @@ def choice_on(client, case) -> dict:
     if "decision" in seen:
         decision = seen["decision"]
         return {**row, "how": "agent_model", "tool": decision["tool"], "arguments": decision["arguments"],
-                "plan": decision["plan"], "got": tool_skill(decision["tool"], decision["arguments"])}
+                "plan": decision["plan"], "parallel": decision["parallel"],
+                "got": tool_skill(decision["tool"], decision["arguments"])}
     if seen.get("turn_intent") and seen["turn_intent"] != "agent_run":
         return {**row, "how": "code", "action": seen["turn_intent"], "got": action_skill(seen["turn_intent"])}
     if "intent_model" in seen:

@@ -162,7 +162,7 @@ class Decision(BaseModel):
     note: str = ''
     # Main path: other reads independent of ``tool`` (none needs the other's result), run at the same time as it
     # (``_read_batch``, 2026-12-16): only reading tools, never a draft, a call that asks first, memory, ask or finish.
-    # PROTOCOL does not offer it yet (its golden changes only after a paid eval), so today's model sends none.
+    # PROTOCOL offers it in «Các trường của JSON» (2026-12-16, after the paid eval the owner allowed).
     parallel: list[Read] = Field(default_factory=list, max_length=MAX_PARALLEL)
     # The tokens the call that made this decision used (``used_tokens``), for the turn's cap; 0 when no model made it.
     _tokens: int = PrivateAttr(default=0)
