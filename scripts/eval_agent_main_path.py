@@ -30,6 +30,7 @@ os.environ.pop("TELEGRAM_BOT_TOKEN", None)
 import argparse  # noqa: E402
 import dataclasses  # noqa: E402
 import json  # noqa: E402
+import math  # noqa: E402
 import statistics  # noqa: E402
 import sys  # noqa: E402
 import tempfile  # noqa: E402
@@ -96,23 +97,41 @@ def flag(on: bool):
 
 
 class Calls:
-    """Model calls and tokens of one turn, counted where every model call is recorded (tracing.record_llm)."""
+    """Model calls and tokens of one turn, counted where every model call is recorded (tracing.record_llm).
+
+    ``detail`` keeps each call as Langfuse would (goal 3b): its trace name (``agent-decide``, ``answer``…), wall
+    seconds, prompt and completion tokens, and for a decision the tool it chose. A streamed call's seconds end when
+    the stream opens, so it is marked ``stream``."""
 
     def __init__(self):
-        self.count, self.tokens, self.names = 0, 0, []
+        self.reset()
         original = tracing.record_llm
 
         def counted(model, request, call, **kwargs):
+            started = time.perf_counter()
             response = original(model, request, call, **kwargs)
+            item = {"name": tracing._call_name.get() or kwargs.get("name", "llm"),
+                    "seconds": round(time.perf_counter() - started, 2)}
             self.count += 1
             self.names.append(kwargs.get("name", "llm"))
             usage = getattr(response, "usage", None)
             self.tokens += (getattr(usage, "total_tokens", 0) or 0) if usage else 0
+            if usage:
+                item["prompt_tokens"] = getattr(usage, "prompt_tokens", 0) or 0
+                item["completion_tokens"] = getattr(usage, "completion_tokens", 0) or 0
+            if request.get("stream"):
+                item["stream"] = True
+            elif item["name"] == "agent-decide":
+                try:
+                    item["tool"] = json.loads(response.choices[0].message.content or "{}").get("tool")
+                except Exception:  # noqa: BLE001 - the app reports an odd decision itself
+                    item["tool"] = None
+            self.detail.append(item)
             return response
         self.patch = patch.object(tracing, "record_llm", counted)
 
     def reset(self):
-        self.count, self.tokens, self.names = 0, 0, []
+        self.count, self.tokens, self.names, self.detail = 0, 0, [], []
 
 
 def post(client, session, text, **extra):
@@ -283,7 +302,7 @@ def run_qa(client, cases, calls) -> dict:
                     status, body = 0, {"answer": "", "task_status": "error", "error": str(error)[:300]}
             row[name] = {**score_answer(case, body), "status_code": status,
                          "seconds": round(time.perf_counter() - started, 2), "model_calls": calls.count,
-                         "model_call_names": calls.names, "tokens": calls.tokens}
+                         "model_call_names": calls.names, "tokens": calls.tokens, "calls": calls.detail}
         rows.append(row)
         print(f"[qa {number}/{len(cases)}] {case['id']}: off {row['off']['seconds']}s "
               f"{'ok' if not row['off']['needs_human_review'] else 'review'} · on {row['on']['seconds']}s "
@@ -309,10 +328,49 @@ def summarize_qa(rows) -> dict:
                 sorted(seconds)[max(0, int(len(seconds) * 0.9) - 1)], 2),
             "mean_model_calls": round(statistics.mean(item["model_calls"] for item in part), 2),
             "tokens": sum(item["tokens"] for item in part),
+            **latency(part),
         }
     off, on = summary["off"]["median_seconds"], summary["on"]["median_seconds"]
     summary["median_slowdown"] = round(on / off - 1, 4) if off else None
     return summary
+
+
+def percentile(values, share: float) -> float | None:
+    """Nearest-rank percentile (p95 of 21 turns is the 20th slowest)."""
+    ordered = sorted(values)
+    return round(ordered[max(0, math.ceil(share * len(ordered)) - 1)], 2) if ordered else None
+
+
+def latency(part) -> dict:
+    """p50/p95 seconds, tokens per turn and where the time went, by trace name (goal 3b)."""
+    seconds = [item["seconds"] for item in part]
+    calls = [call for item in part for call in item.get("calls", [])]
+    by_name: dict = {}
+    for call in calls:
+        entry = by_name.setdefault(call["name"], {"calls": 0, "seconds": 0.0, "prompt_tokens": 0,
+                                                  "completion_tokens": 0})
+        entry["calls"] += 1
+        entry["seconds"] += call["seconds"]
+        entry["prompt_tokens"] += call.get("prompt_tokens", 0)
+        entry["completion_tokens"] += call.get("completion_tokens", 0)
+    turns = len(part) or 1
+    decided: dict = {}
+    for call in calls:
+        if call["name"] == "agent-decide":
+            decided[str(call.get("tool"))] = decided.get(str(call.get("tool")), 0) + 1
+    return {
+        "p50_seconds": percentile(seconds, 0.5), "p95_seconds": percentile(seconds, 0.95),
+        "tokens_per_turn": round(sum(item["tokens"] for item in part) / turns),
+        "prompt_tokens_per_turn": round(sum(call.get("prompt_tokens", 0) for call in calls) / turns),
+        "completion_tokens_per_turn": round(sum(call.get("completion_tokens", 0) for call in calls) / turns),
+        "per_turn_by_call": {name: {"calls": round(entry["calls"] / turns, 2),
+                                    "seconds": round(entry["seconds"] / turns, 2),
+                                    "seconds_per_call": round(entry["seconds"] / entry["calls"], 2),
+                                    "prompt_tokens": round(entry["prompt_tokens"] / turns),
+                                    "completion_tokens": round(entry["completion_tokens"] / turns)}
+                             for name, entry in sorted(by_name.items())},
+        "decided_tools": dict(sorted(decided.items(), key=lambda pair: -pair[1])),
+    }
 
 
 def load(path: Path) -> list[dict]:
@@ -324,6 +382,8 @@ def main() -> int:
     parser.add_argument("--with-model", action="store_true", help="opt in: every case calls the configured models")
     parser.add_argument("--part", choices=("choice", "qa", "both"), default="both")
     parser.add_argument("--limit", type=int, help="first N cases of each set, for a trial run")
+    parser.add_argument("--every", type=int, default=1,
+                        help="qa: every Nth question only (--every 4: 21 of the 82, the latency sample of goal 3b)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.with_model:
@@ -342,7 +402,7 @@ def main() -> int:
         if args.part in {"choice", "both"}:
             report["choice"] = run_choice(client, load(CHOICE_CASES)[:args.limit], calls)
         if args.part in {"qa", "both"}:
-            report["qa"] = run_qa(client, load(QA_CASES)[:args.limit], calls)
+            report["qa"] = run_qa(client, load(QA_CASES)[::max(1, args.every)][:args.limit], calls)
     report["finished"] = datetime.now().isoformat(timespec="seconds")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
