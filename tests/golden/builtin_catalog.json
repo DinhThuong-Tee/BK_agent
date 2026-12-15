@@ -21,7 +21,7 @@
   "id": "academic-registration",
   "version": "1.0.0",
   "name": "Đăng ký học HUST",
-  "description": "Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT sau khi sinh viên chốt; sinh viên chỉ đăng nhập và tích reCAPTCHA. Với mã học phần (bước Đăng ký học phần) chỉ đưa hướng dẫn tự làm trên cổng, không tự đăng ký.",
+  "description": "Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT, và thêm/xóa mã học phần rồi gửi ở trang Đăng ký học phần của ctt-sis, sau khi sinh viên chốt; sinh viên chỉ đăng nhập (và tích reCAPTCHA ở QLĐT).",
   "activation": [],
   "enabled": true,
   "builtin": true

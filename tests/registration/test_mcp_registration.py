@@ -1,5 +1,6 @@
 """Class registration as an MCP write tool (docs/mcp_plan.md M3): the draft waits for «Cho phép một lần» on the MCP
-page, then each stop for the student (QLĐT sign-in, reCAPTCHA) waits for «Tiếp tục» there. The portal is a stand-in."""
+page, then each stop for the student (QLĐT or ctt-sis sign-in, reCAPTCHA) waits for «Tiếp tục» there. The portal is a
+stand-in."""
 import asyncio
 import threading
 import time
@@ -104,7 +105,32 @@ def test_nobody_pressing_continue_ends_the_call_with_the_last_words(portal, monk
     assert portal.calls == ["prepare"]
 
 
-def test_course_registration_is_a_checklist_and_waits_for_nothing(portal):
+class CoursePortal:
+    """ctt-sis "Đăng ký học phần": the sign-in is asked first; the run that waits for it reads the table after
+    "Gửi đăng ký"."""
+    def __init__(self):
+        self.calls = []
+
+    def run(self, action, codes, operation, term=None, allowed=(), *wait):
+        self.calls.append((action, bool(wait)))
+        if len(self.calls) == 1:
+            return {"status": "authentication_required"}
+        return {"status": "finished", "sent": True, "term": "20262", "notices": [],
+                "rows": [{"code": code, "name": "", "status": "Đăng ký thành công", "credits": "3"} for code in codes],
+                "results": [{"code": code, "status": "in_table", "portal_status": "Đăng ký thành công"} for code in codes]}
+
+
+def test_course_registration_waits_for_the_approval_then_goes_on_after_the_sign_in(portal, monkeypatch):
+    from skills.academic_registration.scripts import task_courses
+    courses = CoursePortal()
+    monkeypatch.setattr(task_courses, "portal", courses)
+    client = TestClient(app)
     thread, out = start({"kind": "course", "items": [{"course_code": "IT3080"}]})
+    call = waiting_call()
+    assert "IT3080" in call["preview"] and "ctt-sis" in call["preview"] and courses.calls == []
+    done = press(client, call, "approve")  # no «Tiếp tục»: the run waits for the sign-in itself
+    assert done["status"] == approvals.APPROVED
     thread.join(10)
-    assert out["answer"]["result"]["isError"] is False and approvals.waiting() == [] and portal.calls == []
+    result = out["answer"]["result"]
+    assert result["isError"] is False and "IT3080: có trong bảng đăng ký" in result["content"][0]["text"]
+    assert courses.calls == [("sis_courses", False), ("sis_courses", True)] and portal.calls == []

@@ -365,17 +365,21 @@ class ConversationTaskTests(unittest.TestCase):
         self.assertIn("Bấm «Cho phép một lần» bên dưới", result.answer)
         self.assertIn("reCAPTCHA", result.answer)
 
-    def test_course_registration_is_a_checklist(self):
+    def test_course_registration_previews_before_touching_ctt_sis(self):
         result = self.ask({"action": "course_register", "registrations": [{"course_code": "it1110"}]}, "Đăng ký học phần it1110")
-        self.assertEqual(result.task_status, "done")
-        self.assertIn("IT1110", result.answer)
-        self.assertIn("Học tập → Đăng ký học phần", result.answer)
-        self.assertIsNone(chat_store.get_state(str(self.session))["pending"])
+        self.assertEqual(result.task_status, "awaiting_confirmation")
+        self.assertIn("| IT1110 |", result.answer)
+        self.assertIn("ctt-sis", result.answer)
+        self.assertIn("Bấm «Cho phép một lần» bên dưới", result.answer)
+        pending = chat_store.get_state(str(self.session))["pending"]
+        self.assertEqual(pending["selection"], [{"course_code": "IT1110"}])
+        self.assertFalse(pending.get("confirmed"))
 
-    def test_course_checklist_checks_the_profile_for_the_semester_asked(self):
+    def test_course_registration_checks_the_profile_for_the_semester_asked(self):
         result = self.ask({"action": "course_register", "registrations": [{"course_code": "it1110"}], "semester": "20261"},
                           "Đăng ký học phần it1110 kỳ 20261")
-        self.assertEqual(result.task_status, "done")
+        self.assertEqual(result.task_status, "awaiting_confirmation")
+        self.assertIn("kỳ 20261", result.answer)
         course_checks.academic_check.assert_called_with([{"course_code": "IT1110"}], "20261")  # P4: was always None
 
     def test_password_message_never_reaches_model_or_store(self):

@@ -63,7 +63,7 @@ def test_a_semester_without_a_year_is_asked_before_any_draft():  # #14
 
 def test_the_named_semester_is_the_portal_term_and_shown_in_the_preview(monkeypatch):  # #15
     monkeypatch.setattr(task_registration.timetable, "load", lambda folder=None, semester=None: ([], None))
-    monkeypatch.setattr(task_registration, "profile_notes", lambda codes, semester: [])
+    monkeypatch.setattr(task_registration, "profile_report", lambda codes, semester: ([], False))
     state = {"pending": {"id": "t"}}
     intent = Intent(action="class_register", semester="20271", registrations=[{"class_code": "174410"}])
     answer = task_registration.RegistrationTaskMixin().registration(intent, state, "s")

@@ -511,9 +511,9 @@ Không dùng khi:
 
 ### 7.2 academic-registration (Đăng ký học HUST)
 
-**Skill:** `academic-registration` (thiết kế: `course-registration`) · **Mức rủi ro cả skill:** `side_effect` · **Lệnh:** `/dangky`, `/huylop` · **Action:** `class_register` (`registration_operation = register | cancel`): nhận mã lớp, hoặc mã học phần rồi tự chọn lớp không trùng lịch; `course_register`: chỉ trả checklist và link cổng cho mã học phần, không chọn lớp (`task_registration.py`) · **Loại đặc tả:** hành vi mong muốn
+**Skill:** `academic-registration` (thiết kế: `course-registration`) · **Mức rủi ro cả skill:** `side_effect` · **Lệnh:** `/dangky`, `/huylop` · **Action:** `class_register` (`registration_operation = register | cancel`): nhận mã lớp, hoặc mã học phần rồi tự chọn lớp không trùng lịch; `course_register` (`registration_operation = register | cancel`): bản nháp mã học phần, sau «Cho phép một lần» thì thêm/xóa trong bảng và bấm «Gửi đăng ký» ở trang Đăng ký học phần của ctt-sis, không chọn lớp (`task_courses.py`, `sis_courses.py`; trước 2026-12-15 chỉ là checklist) · **Loại đặc tả:** hành vi mong muốn
 
-**Chọn action cho mã học phần** (dòng action, nay ở `SKILL.md`, sửa 26/11): nhờ chọn, xếp hay đăng ký lớp cho một học phần ("đăng ký lớp cho IT1110", "chọn giúp lớp IT1110, MI1114 không trùng lịch") → `class_register` chỉ có `course_code`, app tự chọn lớp. Chỉ nêu học phần ("cho em một suất học phần PH1110") → `course_register`, nhận checklist cho bước Đăng ký học phần, kèm gợi ý nhắn "đăng ký lớp cho …". Lệnh `/dangky IT3080` (chỉ mã học phần) cũng ra checklist.
+**Chọn action cho mã học phần** (dòng action, nay ở `SKILL.md`, sửa 26/11): nhờ chọn, xếp hay đăng ký lớp cho một học phần ("đăng ký lớp cho IT1110", "chọn giúp lớp IT1110, MI1114 không trùng lịch") → `class_register` chỉ có `course_code`, app tự chọn lớp. Chỉ nêu học phần ("cho em một suất học phần PH1110") → `course_register`: bản nháp đăng ký học phần trên ctt-sis (chủ dự án, 2026-12-15; trước đó là checklist kèm gợi ý nhắn "đăng ký lớp cho …"). «Gửi đăng ký» gửi cả bảng, nên bảng có học phần ngoài bản nháp thì app dừng trước khi nhập gì và hỏi duyệt lại với cả bảng.
 
 **Tác nhân:** sinh viên (đăng nhập QLĐT và tích reCAPTCHA bằng tay); `qldt_portal.py` (Playwright); `student-workflows` (confirm/cancel/resume); `document-reader` khi sinh viên gửi ảnh bảng lớp.
 

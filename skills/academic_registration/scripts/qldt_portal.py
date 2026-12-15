@@ -10,7 +10,8 @@ confirmation dialog, which the app never solves or bypasses.
 Read-only operations share the window and its sign-in: ``_aggregate_result`` (/tiendo) and ``_my_timetable``
 (/tkb qldt). They wait for the student to sign in and never click or type. ``_course_marks`` (/tiendo điểm) and
 ``_program`` (/tiendo chương trình) read the older site ctt-sis.hust.edu.vn, in a tab of the same window, with a sign-in
-of its own (``sis_pages.py``, inherited).
+of its own (``sis_pages.py``, inherited). ``_sis_courses`` adds or removes courses on ctt-sis "Đăng ký học phần" and
+presses "Gửi đăng ký" (``sis_courses.py``, inherited), after the student's «Cho phép một lần».
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeou
 from urllib.parse import urlsplit
 
 from app.core.settings import ROOT
+from skills.academic_registration.scripts.sis_courses import SisCoursesMixin
 from skills.academic_registration.scripts.sis_pages import SisPagesMixin
 
 START_URL = "https://qldt.hust.edu.vn/students"
@@ -70,6 +72,8 @@ SIGN_IN_WAIT = 120  # seconds a read-only operation waits for the student to sig
 
 
 READ_ONLY = {"aggregate_result", "my_timetable", "course_marks", "program"}
+# Writes on ctt-sis in a tab of their own: they leave the QLĐT tab (and a class registration waiting in it) alone.
+SIS_WRITES = {"sis_courses"}
 # A registration step that ends with nothing left open in the window for the student.
 REGISTRATION_DONE = {"finished", "confirmation_closed", "wrong_term"}
 
@@ -78,7 +82,7 @@ class PortalMismatch(Exception):
     """The page does not look like the guide at a step; nothing further is clicked."""
 
 
-class QldtPortal(SisPagesMixin):
+class QldtPortal(SisPagesMixin, SisCoursesMixin):
     def __init__(self, start_url=START_URL, profile=PROFILE, headless=False, timeout_ms=8000):
         self.start_url, self.profile, self.headless, self.timeout_ms = start_url, profile, headless, timeout_ms
         # Sync Playwright objects must stay on the thread that created them.
@@ -101,7 +105,9 @@ class QldtPortal(SisPagesMixin):
             status = (result or {}).get("status")
             return result
         finally:
-            if operation not in READ_ONLY:
+            if operation in SIS_WRITES:
+                pass
+            elif operation not in READ_ONLY:
                 self.holding = status not in REGISTRATION_DONE
             elif status != "authentication_required" and not self.holding:
                 self._drop_browser()
@@ -137,6 +143,7 @@ class QldtPortal(SisPagesMixin):
         context, playwright = self.context, self.playwright
         self.playwright = self.context = self.page = None
         self.context_closed = False
+        self.sis_tab = None
         for stop in (getattr(context, "close", None), getattr(playwright, "stop", None)):
             try:
                 if stop:
@@ -564,7 +571,7 @@ class QldtPortal(SisPagesMixin):
                 self.playwright.stop()
         self.executor.submit(shutdown).result(timeout=15)
         self.executor.shutdown(wait=False)
-        self.context = self.playwright = self.page = None
+        self.context = self.playwright = self.page = self.sis_tab = None
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="qldt-portal")
 
 

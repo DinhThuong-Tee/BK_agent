@@ -9,7 +9,7 @@ khai báo trong `Skill.agent_tools` (hợp đồng `AgentTool` trong `app/core/s
 (student-qa), `read_schedule`, `find_free_slots`, `draft_calendar` (personal-calendar, từ 5d) và `read_graph`
 (study-profile). Tool đọc đứng trước, rồi `skill_view`, tool lập nháp (`drafts=True`), `ask`, `finish`. Khi bật
 `AGENT_MAIN_PATH` có thêm hai tool lập nháp: `draft_registration` (academic-registration: bản nháp đăng ký/hủy lớp đi
-đúng `TaskAgent.registration`; học phần vẫn chỉ là danh sách việc cần làm, run kết thúc `completed`) và
+đúng `TaskAgent.registration`; học phần cũng thành bản nháp chờ «Cho phép một lần», rồi chạy ở trang Đăng ký học phần của ctt-sis) và
 `open_request_form` (student-requests: `Draft.response` là thẻ mẫu của route từ khóa; không điền hộ, không gửi). Tool có `uses_context` nhận `ToolContext`: giờ của lượt và `scratch` của run (`find_free_slots` giữ các
 khung ở đó cho `draft_calendar`). Tool lập nháp trả `Draft`; engine chạy hook `before_intent` rồi
 `TaskAgent.execute`, nên bản nháp đi đúng card «Cho phép một lần» như yêu cầu gõ tay. `ToolRetry` (Google không đọc

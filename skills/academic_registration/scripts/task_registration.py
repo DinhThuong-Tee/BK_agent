@@ -4,7 +4,7 @@ Class registration: codes (or course codes, with the semester timetable in data/
 class table) → a clash-free selection → preview and 'chốt' → the app opens QLĐT in the student's
 Chrome, ticks the classes in "Bước 1", opens the confirmation in "Bước 2" and stops at reCAPTCHA →
 the student ticks reCAPTCHA and says 'tiếp tục' → the app presses "Xác nhận" and reads "KQ đăng ký".
-Course registration ("Đăng ký học phần") is not described in the school's guide and stays a checklist.
+Course registration ("Đăng ký học phần" on ctt-sis) is ``CourseRegistrationMixin`` (task_courses.py), inherited.
 """
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ from app.core.routing_text import rule_text
 from app.core.tasks.helpers import now_local, reply
 from skills.academic_registration.scripts import class_table, timetable
 from skills.academic_registration.scripts.qldt_portal import portal
+from skills.academic_registration.scripts.task_courses import CourseRegistrationMixin
 from skills.study_profile.scripts import course_checks
 
 logger = logging.getLogger(__name__)
-PORTAL = "https://qldt.hust.edu.vn/students"
 LABELS = {"registered": "đăng ký thành công", "already_registered": "đã đăng ký thành công từ trước", "full": "hết chỗ, không đăng ký được",
           "not_submitted": "vẫn ở “Đã chọn”, chưa được gửi", "cancelled": "đã hủy", "cancel_pending": "vẫn ở “Yêu cầu hủy”, chưa được gửi",
           "not_registered": "không có trong danh sách đã đăng ký", "unknown": "chưa đọc được kết quả; xem cột “KQ đăng ký” trên cổng"}
@@ -52,11 +52,6 @@ def profile_report(codes, semester):
     if report.get("credit_limit_note"):
         notes.append("Theo hồ sơ học tập: " + report["credit_limit_note"] + ".")
     return notes, bool(report.get("credit_limit_exceeded"))
-
-
-def profile_notes(codes, semester):
-    """Notes from the study profile, as advice (the portal enforces the rules itself)."""
-    return profile_report(codes, semester)[0]
 
 
 SKIP_REASONS = {"not_found": "không tìm thấy ở Bước 1 trên cổng",
@@ -186,7 +181,7 @@ def timetable_into_profile(intent, question, image_text):
         intent.events = built + kept
 
 
-class RegistrationTaskMixin:
+class RegistrationTaskMixin(CourseRegistrationMixin):
     def before_intent(self, intent, state, question, image_text):
         """Keep the latest class table copied or photographed from QLĐT, and the cohort (K70…) it was asked for.
 
@@ -227,6 +222,8 @@ class RegistrationTaskMixin:
             return reply(f"Mình chưa xác định được học kỳ “{intent.semester}”. {SEMESTER_HINT}", "needs_information")
         task = state["pending"]
         cancel = intent.registration_operation == "cancel"
+        if intent.action == "course_register" and task.get("selection"):
+            return self.course_submission(intent, state, task)
         if intent.action == "class_register" and task.get("selection"):
             return self.class_registration(intent, state, task, class_rows(state, intent.semester or task.get("term")))
         items, invalid = [], []
@@ -244,7 +241,7 @@ class RegistrationTaskMixin:
         if invalid:
             return reply("Mã không hợp lệ: " + ", ".join(invalid) + ". Mã chỉ gồm chữ, số, dấu chấm hoặc gạch dưới.", "needs_information")
         if intent.action == "course_register":
-            return self.course_checklist(items, cancel, state, intent.semester)
+            return self.course_registration(intent, state, task, items, cancel)
         table = class_rows(state, intent.semester)
         by_class = {row["class_code"]: row for row in table}
         term_note = timetable.missing_term_note(intent.semester)
@@ -486,17 +483,3 @@ class RegistrationTaskMixin:
         parts.append(f"\nNhắn 'chốt' để mình mở cổng QLĐT trong cửa sổ Chrome và {action}. Bạn chỉ cần đăng nhập (nếu cổng hỏi) "
                      "và tích reCAPTCHA ở bước cuối; mình không tự vượt reCAPTCHA.")
         return "\n".join(parts)
-
-    @staticmethod
-    def course_checklist(items, cancel, state, semester=None):
-        """Course registration is not covered by the school's guide: a checklist only."""
-        codes = [entry["course_code"] for entry in items if entry.get("course_code")]
-        if not codes:
-            return reply("Mình cần mã học phần (ví dụ IT3083). Nếu muốn đăng ký lớp, hãy nêu mã lớp (6 chữ số).", "needs_information")
-        notes = [] if cancel else profile_notes(codes, semester)  # the semester enables the credit-limit check (P4)
-        state["pending"] = None
-        verb = "hủy" if cancel else "đăng ký"
-        lines = [f"Học phần cần {verb}: " + ", ".join(codes) + ".", *("• " + note for note in notes),
-                 f"Trên {PORTAL}: Học tập → Đăng ký học phần. Mã học phần cần đúng Chương trình đào tạo của bạn.",
-                 "Muốn mình chọn lớp và tự tích trên cổng, nhắn “đăng ký lớp cho " + ", ".join(codes) + "”."]
-        return reply("\n".join(lines))

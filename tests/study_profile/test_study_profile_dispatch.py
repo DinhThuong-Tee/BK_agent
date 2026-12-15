@@ -65,8 +65,8 @@ def test_academic_status_and_registration_checklist(tmp_path, status):
         assert status != "insufficient_data" or report["missing"]
         response = chat_once("Đăng ký học phần TARGET học kỳ 20261")
     assert {"type": "builtin_skill", "skill_id": "academic-registration"} in response["actions"]
-    # Registration is a checklist for the portal; only known failures from the profile are shown.
-    assert response["task_status"] == "done"
+    # The course draft waits for «Cho phép một lần» (ctt-sis is not opened); only known failures from the profile are shown.
+    assert response["task_status"] == "awaiting_confirmation"
     assert ("Theo hồ sơ học tập" in response["answer"]) == (status == "not_met")
 
 

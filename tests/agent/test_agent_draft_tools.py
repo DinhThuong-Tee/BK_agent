@@ -14,7 +14,7 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.task_agent import TaskAgent
-from skills.academic_registration.scripts import task_registration
+from skills.academic_registration.scripts import task_courses, task_registration
 
 NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
 
@@ -37,17 +37,16 @@ def test_the_tools_are_offered_only_on_the_main_path():
     assert agent_tools.find('draft_registration') is None and agent_tools.find('open_request_form') is None
 
 
-def test_a_course_registration_is_the_checklist_and_nothing_waits(main_path, monkeypatch):
-    # The app does not register courses on QLĐT ("Đăng ký học phần" stays a checklist): the run ends, no card waits.
+def test_a_course_registration_waits_in_the_task_agent(main_path, monkeypatch):
+    # "Đăng ký học phần" on ctt-sis is drafted like a class: ctt-sis is opened only after «Cho phép một lần».
     opened = []
-    monkeypatch.setattr(task_registration, 'portal', type('Portal', (), {'__getattr__': lambda self, name: opened.append(name)})())
+    monkeypatch.setattr(task_courses, 'portal', type('Portal', (), {'__getattr__': lambda self, name: opened.append(name)})())
     result, state = run(monkeypatch, [('draft_registration', {'kind': 'course', 'semester': '20261',
                                                               'items': [{'course_code': 'it3080'}]})])
-    assert opened == [] and state['pending'] is None
-    assert 'IT3080' in result.answer and 'Đăng ký học phần' in result.answer
-    assert state['agent_run']['status'] == 'completed' and state['agent_run']['pending_id'] is None
-    assert state['agent_run']['trace'][-1]['result'] == {'status': 'done', 'kind': 'course', 'operation': 'register',
-                                                          'semester': '20261', 'items': 1}
+    assert opened == []
+    assert state['pending']['intent']['action'] == 'course_register'
+    assert state['pending']['selection'] == [{'course_code': 'IT3080'}] and state['pending']['term'] == '20261'
+    assert 'IT3080' in result.answer and 'ctt-sis' in result.answer and result.task_status == 'awaiting_confirmation'
 
 
 def test_a_class_cancellation_waits_in_the_task_agent(main_path, monkeypatch):
