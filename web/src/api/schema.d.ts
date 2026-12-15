@@ -2049,6 +2049,11 @@ export interface components {
             /** Model */
             model?: string | null;
             mcp_call?: components["schemas"]["McpCallAnswer"] | null;
+            /**
+             * Resume
+             * @default false
+             */
+            resume: boolean;
         };
         /**
          * ChatResponseOut

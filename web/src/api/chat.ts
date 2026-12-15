@@ -23,9 +23,11 @@ export type ChatBody = {
   attachment_id?: string;
   /** The answer to the agent's waiting MCP call (an mcp_call card's button). */
   mcp_call?: McpCallAnswer;
+  /** Sent by the page to go on after a sign-in (Google, Telegram): saved hidden, never shown as a message. */
+  resume?: boolean;
 };
 export type McpCallAnswer = { call_id: string; nonce: string; allow: boolean };
-export type HistoryEntry = { role: "user" | "assistant"; text: string; payload?: ChatAnswer };
+export type HistoryEntry = { role: "user" | "assistant"; text: string; payload?: ChatAnswer; hidden?: boolean };
 export type PendingDraft = { draft_id: string; expires_at: string | null };
 export type Session = { id: string; title: string };
 

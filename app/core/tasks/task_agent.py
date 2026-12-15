@@ -450,7 +450,7 @@ class TaskAgentCore(AdvisoryMemoryMixin):
             saved = progress.with_steps(result.model_dump(mode="json"))  # the steps shown again with the history
             chat_store.put_receipt(session, request_id, fingerprint, saved)
             if RECORD_MESSAGES.get():
-                chat_store.record_exchange(session, request_id, request.question, saved)
+                chat_store.record_exchange(session, request_id, request.question, saved, hidden=request.resume)
             return result
         except Exception:
             logger.exception("task turn bookkeeping failed")

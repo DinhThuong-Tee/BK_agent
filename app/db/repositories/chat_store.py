@@ -223,13 +223,19 @@ def attachment_text(session, attachment):
 
 
 
-def record_exchange(session, request, question, response):
-    """Archive full chat turns once per request; existing short-term state stays bounded."""
+HIDDEN_PAYLOAD = json.dumps({"hidden": True})
+
+
+def record_exchange(session, request, question, response, hidden=False):
+    """Archive full chat turns once per request; existing short-term state stays bounded.
+
+    ``hidden``: the question was sent by the page (ChatRequest.resume), not typed; the history does not show it.
+    """
     if dsn := _legacy_store().postgres_url():
         from app import chat_postgres
-        return chat_postgres.record_exchange(dsn, session, request, question, response)
+        return chat_postgres.record_exchange(dsn, session, request, question, response, hidden=hidden)
     with _legacy_store().connection() as conn:
-        for role, text, payload in (("user", question, None),
+        for role, text, payload in (("user", question, HIDDEN_PAYLOAD if hidden else None),
                                     ("assistant", response["answer"], json.dumps(response, ensure_ascii=False))):
             added = conn.execute("""INSERT OR IGNORE INTO chat_messages(session, request, role, text, payload)
                 VALUES (?, ?, ?, ?, ?)""", (session, request, role, text, payload))
@@ -244,8 +250,19 @@ def transcript(session):
         return chat_postgres.transcript(dsn, session)
     with _legacy_store().connection() as conn:
         rows = conn.execute("SELECT role, text, payload FROM chat_messages WHERE session=? ORDER BY id", (session,)).fetchall()
-    return [{"role": role, "text": text, **({"payload": json.loads(payload)} if payload else {})}
-            for role, text, payload in rows]
+    return transcript_entries(rows)
+
+
+def transcript_entries(rows):
+    """(role, text, payload) rows as history entries; a hidden question is ``hidden: True`` instead of a payload."""
+    entries = []
+    for role, text, payload in rows:
+        data = json.loads(payload) if payload else None
+        if role == "user":
+            entries.append({"role": role, "text": text, **({"hidden": True} if data and data.get("hidden") else {})})
+        else:
+            entries.append({"role": role, "text": text, **({"payload": data} if data else {})})
+    return entries
 
 
 def conversation_title(text: str) -> str:

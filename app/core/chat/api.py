@@ -237,7 +237,7 @@ def model_failed(request: ChatRequest, message: str) -> ChatResponse:
         saved = turn_progress.with_steps(result.model_dump(mode="json"), final="stopped")
         session, request_id = str(request.session_id), str(request.request_id)
         chat_store.put_receipt(session, request_id, chat_store.request_fingerprint(request), saved)
-        chat_store.record_exchange(session, request_id, request.question, saved)
+        chat_store.record_exchange(session, request_id, request.question, saved, hidden=request.resume)
     return result
 
 

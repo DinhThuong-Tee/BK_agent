@@ -57,6 +57,9 @@ class ChatRequest(BaseModel):
     model: str | None = Field(default=None, max_length=80, pattern=r"^[A-Za-z0-9._-]{1,80}$")
     # The answer to the agent's waiting MCP call (an ``mcp_call`` card's button); the run goes on from it.
     mcp_call: McpCallAnswer | None = None
+    # Sent by the page itself to go on with the waiting work after a sign-in (Google, Telegram): it runs as typed
+    # "tiếp tục" but is saved hidden, so the conversation shows no message the student did not write.
+    resume: bool = False
 
 
 class Citation(BaseModel):

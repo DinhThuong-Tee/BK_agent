@@ -122,6 +122,21 @@ describe("ChatPage", () => {
     expect(posts[0]).toMatchObject({ question: "Điều kiện xét tốt nghiệp là gì?" });
   });
 
+  it("goes on after the Google sign-in without a message of its own, and hides it in the history", async () => {
+    window.history.replaceState(null, "", "/?google=connected");
+    const history = { pending: null, messages: [
+      { role: "user", text: "Tạo lịch họp" }, { role: "assistant", text: "Cần đăng nhập Google" },
+      { role: "user", text: "Tiếp tục công việc đang chờ", hidden: true }, { role: "assistant", text: "Đã làm tiếp" }] };
+    const { posts } = server(() => new Response(JSON.stringify(answer("Đã đồng bộ"))), history);
+    render(<ChatPage />);
+    await answered("Đã đồng bộ");
+    expect(posts).toHaveLength(1);
+    expect(posts[0]).toMatchObject({ question: "Tiếp tục công việc đang chờ", resume: true });
+    expect(screen.getByText("Đã làm tiếp")).toBeTruthy();
+    expect(screen.queryByText("Tiếp tục công việc đang chờ")).toBeNull();
+    window.history.replaceState(null, "", "/");
+  });
+
   it("types a question with the waiting draft, keeps a failed turn and retries the same request", async () => {
     let fail = true;
     const { posts } = server(() => (fail ? new Response("", { status: 500 }) : new Response(JSON.stringify(answer("Đã xử lý")))),

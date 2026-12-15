@@ -40,9 +40,10 @@ export function draftOf(answer: ChatAnswer | undefined): string | null {
 }
 
 function historyTurns(entries: HistoryEntry[]): Turn[] {
-  return entries.map((entry, index) => entry.role === "user"
+  // A hidden question is one the page sent itself to go on after a sign-in («resume»): only its answer shows.
+  return entries.flatMap((entry, index): Turn[] => entry.hidden ? [] : [entry.role === "user"
     ? { id: `h${index}`, role: "user", text: entry.text }
-    : { id: `h${index}`, role: "assistant", text: entry.text, payload: entry.payload, live: false });
+    : { id: `h${index}`, role: "assistant", text: entry.text, payload: entry.payload, live: false }]);
 }
 
 export function ChatPage() {
@@ -121,9 +122,12 @@ export function ChatPage() {
     file?: File | null; replay?: ChatBody; control?: Pick<ChatBody, "control" | "draft_id" | "draft_hash" | "mcp_call">;
     /** Show the question even though it is a replay (the conversation's history does not have it). */
     echo?: boolean;
+    /** Go on with the waiting work after a sign-in: no message shows, the server saves the question hidden. */
+    resume?: boolean;
   } = {}): Promise<boolean> => {
     if (busyRef.current) return false;
     const { file = null, replay, control, echo = false } = options;
+    const resume = replay ? Boolean(replay.resume) : Boolean(options.resume);
     if (!replay && !control) {
       if (BOT_TOKEN.test(question)) {
         notice("Token bot được chủ ứng dụng cấu hình trong .env, không gửi trong chat. Người dùng chỉ kết nối Telegram User ID.");
@@ -141,7 +145,7 @@ export function ChatPage() {
     setTitleMenu(false);
     const session = sessionRef.current;
     const typing = nextId();
-    if (!replay || echo) push({ id: nextId(), role: "user", text: question + (file ? `\n[Tệp: ${file.name}]` : "") });
+    if ((!replay || echo) && !resume) push({ id: nextId(), role: "user", text: question + (file ? `\n[Tệp: ${file.name}]` : "") });
     // "Đang suy nghĩ…" until the first step arrives; each step then shows as it starts, named by the server from what
     // this turn does ("Tra cứu quy chế sinh viên: “…”"), not a fixed sentence (owner, 2026-11-30).
     push({ id: typing, role: "typing", text: file ? "Đang đọc nội dung ảnh/tệp…" : THINKING });
@@ -155,6 +159,7 @@ export function ChatPage() {
       ...(projectId ? { project_id: projectId } : {}),
       ...(control ?? (draft ? { draft_id: draft } : {})),
       ...(pickerRef.current ? { model: modelRef.current } : {}),  // the picker's choice, saved by the server
+      ...(resume ? { resume: true } : {}),
     };
     let uploaded = false;
     const controller = new AbortController();  // made before the upload, so Dừng also stops an upload
@@ -249,7 +254,7 @@ export function ChatPage() {
       if (params.get("connect") === "telegram") { resumeAfterTelegram.current = false; setTelegramOpen(true); }
       const interrupted = pendingRequest.take(projectId);
       const launch = takeLaunchQuestion(projectId) ?? (projectId ? params.get("question") : null);
-      if (google === "connected") ask("Tiếp tục công việc đang chờ");
+      if (google === "connected") ask("Tiếp tục công việc đang chờ", { resume: true });
       else if (google) notice("Chưa kết nối được Google Calendar. Bạn có thể nhắn “kết nối Google” để thử lại.");
       else if (interrupted && interrupted.session_id === sessionId) {
         // A reload during the answer: the history may already end with it (then nothing is resent), or may not have
@@ -430,7 +435,7 @@ export function ChatPage() {
                         if (!resumeAfterTelegram.current) return;
                         resumeAfterTelegram.current = false;
                         setTelegramOpen(false);
-                        ask("Tiếp tục");
+                        ask("Tiếp tục", { resume: true });
                       }} />
     </Shell>
   );

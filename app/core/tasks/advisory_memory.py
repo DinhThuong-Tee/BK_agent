@@ -58,7 +58,7 @@ class AdvisoryMemoryMixin:
             fingerprint = chat_store.request_fingerprint(request)
             saved = progress.with_steps(response.model_dump(mode='json'))  # the steps shown again with the history
             chat_store.put_receipt(session, str(request.request_id), fingerprint, saved)
-            chat_store.record_exchange(session, str(request.request_id), request.question, saved)
+            chat_store.record_exchange(session, str(request.request_id), request.question, saved, hidden=request.resume)
 
     def advisory_question(self, request):
         if request.session_id:

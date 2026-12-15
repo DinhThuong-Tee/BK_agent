@@ -124,10 +124,11 @@ def attachment_text(dsn, session, attachment):
 
 
 
-def record_exchange(dsn, session, request, question, response):
+def record_exchange(dsn, session, request, question, response, hidden=False):
     with _legacy_connection(dsn) as conn:
-        conn.execute("""INSERT INTO chat_messages(session, request, role, text) VALUES (%s, %s, 'user', %s)
-            ON CONFLICT(session, request, role) DO NOTHING""", (session, request, _text(question)))
+        conn.execute("""INSERT INTO chat_messages(session, request, role, text, payload) VALUES (%s, %s, 'user', %s, %s)
+            ON CONFLICT(session, request, role) DO NOTHING""",
+            (session, request, _text(question), json.dumps({"hidden": True}) if hidden else None))
         conn.execute("""INSERT INTO chat_messages(session, request, role, text, payload)
             VALUES (%s, %s, 'assistant', %s, %s)
             ON CONFLICT(session, request, role) DO NOTHING""", (session, request, _text(response["answer"]),
@@ -138,8 +139,8 @@ def transcript(dsn, session):
     with _legacy_connection(dsn) as conn:
         rows = conn.execute("""SELECT role, text, payload FROM chat_messages
             WHERE session=%s ORDER BY id""", (session,)).fetchall()
-    return [{"role": role, "text": text, **({"payload": json.loads(payload)} if payload else {})}
-            for role, text, payload in rows]
+    from app.db.repositories.chat_store import transcript_entries  # here: chat_store imports this module lazily
+    return transcript_entries(rows)
 
 
 def conversations(dsn, limit=None, offset=0, project_id=None, standalone=False):
