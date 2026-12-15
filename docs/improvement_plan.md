@@ -1,5 +1,7 @@
 # Kế hoạch cải thiện BK-Copilot
 
+> Các lệnh `/` cũ trừ `/hoi` đã bỏ ngày 2026-12-11; trong file này chúng được ghi bằng tên mô tả («lệnh TKB», «lệnh tiến độ», «lệnh gọi skill»…).
+
 ## Context
 
 BK-Copilot hiện có 10 skill. Chúng chạy được, nhưng có ba vấn đề chung.
@@ -241,7 +243,7 @@ File mới `app/core/chat/dispatcher.py`. `chat_api.chat` chỉ còn: kiểm tra
 
 | Stage | Nội dung |
 |---|---|
-| EXPLICIT | `/skill` |
+| EXPLICIT | lệnh gọi skill |
 | SCOPE | dự án; phiên đã gắn dự án thì trả 409 |
 | PENDING | đang có tác vụ chờ |
 | KEYWORD | 4 bộ so khớp tách từ `management_skill`, đúng thứ tự cũ, cộng `requested_template` |

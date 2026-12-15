@@ -4,9 +4,8 @@ Only «/hoi <câu hỏi>» is still a command (app/core/chat/commands.py). Every
 asked for in plain words (agent loop, keyword routes) or done on the app's pages, so a doc, a SKILL.md, a reference
 or the web client that tells the student to type one of them is wrong.
 
-Scanned: docs/ (not docs/archive/ or docs/task_briefs/), skills/*/SKILL.md, skills/*/references/ and web/src.
-Left out as history, which records what was true then: the old repo's improvement_plan.md / improvement_progress.md
-and the «Nhật ký» section of the tracker (docs/bk_agent_progress.md).
+Scanned: docs/ (not docs/archive/ or docs/task_briefs/), skills/*/SKILL.md, skills/*/references/ and web/src. History
+(the tracker's «Nhật ký», the old repo's improvement_*.md) names an old command by what it did («lệnh TKB»).
 """
 import re
 from pathlib import Path
@@ -18,8 +17,6 @@ REMOVED = ("lich", "dangky", "huylop", "tkb", "homnay", "chiduong", "tiendo", "d
 # A command stands on its own: not part of a path ("data/tkb", "app/core/model"), a URL or a longer word ("/skills").
 MENTION = re.compile(r"(?<![\w./-])/(" + "|".join(REMOVED) + r")(?![\w/-]|\.\w)")
 
-HISTORY = {"docs/improvement_plan.md", "docs/improvement_progress.md"}
-TRACKER = "docs/bk_agent_progress.md"
 TEXT_SUFFIXES = {".md", ".txt", ".yaml", ".yml", ".json", ".ts", ".tsx", ".css", ".html"}
 
 
@@ -29,14 +26,7 @@ def _current_docs() -> list[Path]:
     skills = [*(ROOT / "skills").glob("*/SKILL.md"),
               *(path for path in (ROOT / "skills").glob("*/references/**/*") if path.suffix in TEXT_SUFFIXES)]
     web = [path for path in (ROOT / "web" / "src").rglob("*") if path.is_file() and path.suffix in TEXT_SUFFIXES]
-    return sorted(path for path in [*docs, *skills, *web] if path.relative_to(ROOT).as_posix() not in HISTORY)
-
-
-def _text(path: Path) -> str:
-    text = path.read_text(encoding="utf-8")
-    if path.relative_to(ROOT).as_posix() == TRACKER:
-        text = text.split("\n## Nhật ký", 1)[0]
-    return text
+    return sorted([*docs, *skills, *web])
 
 
 def test_the_pattern_finds_commands_and_skips_paths():
@@ -50,6 +40,6 @@ def test_current_docs_do_not_mention_removed_commands():
     assert any(path.name == "SKILL.md" for path in files) and any("web" in path.parts for path in files)
     offenders = [f"{path.relative_to(ROOT).as_posix()}:{number}: /{match.group(1)}"
                  for path in files
-                 for number, line in enumerate(_text(path).splitlines(), 1)
+                 for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
                  for match in MENTION.finditer(line)]
     assert offenders == [], "lệnh đã bỏ ngày 2026-12-11; chỉ /hoi còn là lệnh:\n" + "\n".join(offenders)
