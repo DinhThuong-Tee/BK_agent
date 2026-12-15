@@ -136,6 +136,75 @@ class TelegramCalendarTests(unittest.TestCase):
             self.assertFalse(private_graph.schedule())
             google.assert_not_called()
 
+    def test_delete_not_on_this_computer_looks_on_google(self):
+        # "xóa lịch đi làm trên máy và gg calendar" (2026-12-15): nothing saved here, so Google is searched; still a
+        # draft, and 'chốt' deletes on Google, not in the local calendar.
+        self.connect()
+        from skills.connections.scripts import google_calendar
+        token = Path(self.temp.name) / 'google-token.bin'
+        token.write_bytes(b'x')
+        remote = [{'id': 'g1', 'title': 'Đi làm', 'etag': 'v1', 'start': {'dateTime': '2026-10-24T08:00:00+07:00'},
+                   'end': {'dateTime': '2026-10-24T08:30:00+07:00'}}]
+        intent = {'action': 'calendar_delete', 'query': 'Đi làm', 'all_matches': True}
+        with patch.object(google_calendar, 'has_session', return_value=True), \
+                patch.object(google_calendar, 'TOKEN_FILE', token), \
+                patch.object(google_calendar, 'read_calendar', return_value=remote), \
+                patch.object(google_calendar, 'remove_calendar_events',
+                             return_value=[{'id': 'g1', 'title': 'Đi làm', 'status': 'deleted'}]) as remove:
+            result = self.ask(intent, 'xóa lịch đi làm trên máy và gg calendar')
+            self.assertEqual(result.task_status, 'awaiting_confirmation')
+            self.assertIn('khỏi Google Calendar', result.answer)
+            remove.assert_not_called()
+            result = self.ask({'action': 'confirm'}, 'Chốt')
+            self.assertEqual(result.task_status, 'done')
+            remove.assert_called_once()
+            self.assertEqual([event['id'] for event in remove.call_args.args[0]], ['g1'])
+            # Each deleted event with its date and time (owner, 2026-12-15: twenty «Đi làm» said nothing).
+            self.assertIn('• Đi làm — 2026-10-24 08:00', result.answer)
+
+    def test_one_delete_covers_this_computer_and_google(self):
+        # Owner, 2026-12-15: one draft and one 'chốt' delete the local reminder and the Google-only events of the same
+        # name; the Google copy of the local reminder is left to mirror_delete, not listed twice.
+        self.connect()
+        from skills.connections.scripts import google_calendar
+        with patch.object(google_calendar, 'has_session', return_value=False):
+            self.ask({'action': 'calendar_add', 'events': [{'title': 'Đi làm', 'day': '2026-10-24', 'start': '08:00'}]})
+            self.assertEqual(self.ask({'action': 'confirm'}, 'Chốt lịch').task_status, 'done')
+        local_id = tg.all_events()[0]['id']
+        slot = {'start': {'dateTime': '2026-10-24T08:00:00+07:00'}, 'end': {'dateTime': '2026-10-24T08:30:00+07:00'}}
+        remote = [{'id': 'copy', 'title': 'Đi làm', 'etag': 'v1', 'local_id': local_id, **slot},
+                  {'id': 'g1', 'title': 'Đi làm', 'etag': 'v1', 'local_id': None, **slot}]
+        intent = {'action': 'calendar_delete', 'query': 'Đi làm', 'all_matches': True}
+        with patch.object(google_calendar, 'has_session', return_value=True), \
+                patch.object(google_calendar, 'read_calendar', return_value=remote), \
+                patch.object(google_calendar, 'remove_calendar_events',
+                             return_value=[{'id': 'g1', 'title': 'Đi làm', 'status': 'deleted'}]) as remove:
+            result = self.ask(intent, 'xóa lịch đi làm trên máy và gg calendar')
+            self.assertEqual(result.task_status, 'awaiting_confirmation')
+            self.assertIn('hủy nhắc Telegram', result.answer)
+            self.assertIn('lịch chỉ có trên Google', result.answer)
+            remove.assert_not_called()
+            result = self.ask({'action': 'confirm'}, 'Chốt')
+            self.assertEqual(result.task_status, 'done')
+            self.assertFalse(tg.all_events())
+            self.assertEqual([event['id'] for event in remove.call_args.args[0]], ['g1'])
+            self.assertIn('Đã xóa trên Google Calendar: Đi làm — 2026-10-24 08:00.', result.answer)
+            self.assertIn('Telegram tương ứng:\n• Đi làm — 2026-10-24 08:00', result.answer)
+
+    def test_google_part_of_a_series_delete_is_one_target_per_series(self):
+        from skills.connections.scripts import google_calendar
+        slot = {'start': {'dateTime': '2026-10-24T08:00:00+07:00'}, 'end': {'dateTime': '2026-10-24T08:30:00+07:00'}}
+        remote = [{'id': f's_{day}', 'title': 'Đi làm', 'etag': 'v1', 'recurring_event_id': 's', **slot} for day in (1, 2, 3)]
+        remote.append({'id': 'other', 'title': 'Họp', 'etag': 'v1', **slot})
+        with patch.object(google_calendar, 'has_session', return_value=True), \
+                patch.object(google_calendar, 'read_calendar', return_value=remote):
+            targets, note = TaskAgent().google_only_matches(self.now, self.now, 'Đi làm', [], series=True)
+        self.assertEqual(note, '')
+        self.assertEqual([(item['id'], item['etag'], item['series']) for item in targets], [('s', None, True)])
+        with patch.object(google_calendar, 'has_session', return_value=True), \
+                patch.object(google_calendar, 'read_calendar', side_effect=google_calendar.GoogleUnreachable('x')):
+            self.assertIn('chỉ xóa trên máy', TaskAgent().google_only_matches(self.now, self.now, 'Đi làm', [])[1])
+
     def test_weekly_personal_calendar_ignores_generic_semantic_query(self):
         self.connect()
         self.now = datetime.fromisoformat('2026-11-03T07:00:00+07:00')

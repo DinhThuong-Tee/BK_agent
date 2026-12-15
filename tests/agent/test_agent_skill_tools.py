@@ -161,3 +161,30 @@ def test_a_context_tool_keeps_its_data_in_the_runs_scratch(monkeypatch):
     assert set(run['scratch']['slots']) == {slot['slot_id'] for slot in result['slots']}
     assert run['scratch']['slot_scope'] == 'local' and 'slots' not in run  # only under scratch
     assert agent_runtime.tool_title('find_free_slots', args.model_dump(mode='json')) ==         'Tìm giờ trống 04/12–04/12, buổi 60 phút (trên máy)'
+
+
+def test_read_schedule_reads_google_when_connected_even_with_scope_local(monkeypatch, tmp_path):
+    from skills.connections.scripts import google_calendar
+    from skills.personal_calendar.scripts import agent_data as calendar_data
+    from skills.personal_calendar.scripts import agent_tools as calendar_tools
+    token = tmp_path / 'token.bin'
+    monkeypatch.setattr(google_calendar, 'TOKEN_FILE', token)
+    seen = []
+    event = {'id': 'g', 'title': 'Đi làm', 'start': '2026-12-16T08:00:00+07:00', 'end': '2026-12-16T08:30:00+07:00'}
+    monkeypatch.setattr(calendar_data, 'schedule_snapshot', lambda args: seen.append(args.scope) or [event])
+    args = calendar_tools.DateRange(from_day='2026-12-15', to_day='2026-12-31')
+    # Not connected: this computer only.
+    assert 'Google' not in agent_tools.execute_read('read_schedule', args, {}, NOW)['coverage'] and seen == ['local']
+    token.write_bytes(b'x')
+    result = agent_tools.execute_read('read_schedule', args, {}, NOW)
+    assert seen[-1] == 'all' and 'lịch Google Calendar đã kết nối' in result['coverage'] and result['events'] == [event]
+    assert agent_runtime.tool_title('read_schedule', args.model_dump(mode='json')).endswith('(máy và Google)')
+
+    # Google fails: the saved calendar is still shown, with a note that Google was not read.
+    def snapshot(args):
+        if args.scope == 'all':
+            raise RuntimeError('offline')
+        return []
+    monkeypatch.setattr(calendar_data, 'schedule_snapshot', snapshot)
+    result = agent_tools.execute_read('read_schedule', args, {}, NOW)
+    assert result['events'] == [] and 'Không đọc được lịch Google' in result['coverage']

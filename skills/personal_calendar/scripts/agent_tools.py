@@ -81,8 +81,10 @@ class CalendarDraft(ToolArguments):
 
 
 def coverage(scope: str) -> str:
-    return 'Chỉ đối chiếu lịch trường/cá nhân đã lưu trên máy' + (
-        ' và lịch Google đã kết nối.' if scope == 'all' else '; chưa bao gồm lịch chưa nhập hoặc chưa đồng bộ.')
+    # Worded so the model cannot read the Google case as "this computer only" (2026-12-15).
+    if scope == 'all':
+        return 'Đã đọc cả lịch trường/cá nhân đã lưu trên máy và lịch Google Calendar đã kết nối (đọc trực tiếp từ Google).'
+    return 'Chỉ đối chiếu lịch trường/cá nhân đã lưu trên máy; chưa bao gồm lịch chưa nhập hoặc chưa đồng bộ.'
 
 
 def busy(args):
@@ -135,8 +137,21 @@ def free_slots(args, busy_intervals, now):
 
 
 def read_schedule(args: DateRange, context: ToolContext) -> dict:
-    events = busy(args)
-    return {'events': events[:MAX_EVENTS], 'truncated': len(events) > MAX_EVENTS, 'coverage': coverage(args.scope)}
+    """Reading is harmless, so Google is read whenever it is connected, even when the model left scope=local: a
+    local-only answer made the agent tell the student their Google events did not exist (2026-12-15). A Google
+    read that fails then falls back to this computer and says so; with scope=all it stays a ToolRetry."""
+    note = ''
+    if args.scope == 'local' and google_calendar.TOKEN_FILE.is_file():
+        try:
+            args = args.model_copy(update={'scope': 'all'})
+            events = agent_data.schedule_snapshot(args)
+        except Exception:
+            args = args.model_copy(update={'scope': 'local'})
+            events = busy(args)
+            note = ' Không đọc được lịch Google lúc này (mất mạng hoặc phiên hết hạn); chưa thể nói lịch Google trống.'
+    else:
+        events = busy(args)
+    return {'events': events[:MAX_EVENTS], 'truncated': len(events) > MAX_EVENTS, 'coverage': coverage(args.scope) + note}
 
 
 def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
@@ -253,13 +268,15 @@ def _day(value) -> str:
         return ''
 
 
-def _range_title(title: str, arguments: dict) -> str:
+def _range_title(title: str, arguments: dict, *, google_if_connected: bool = False) -> str:
     """"Đọc lịch 01/12–07/12 (máy và Google)", "Tìm giờ trống 01/12–07/12, buổi 90 phút (trên máy)"."""
     days = '–'.join(filter(None, (_day(arguments.get('from_day')), _day(arguments.get('to_day')))))
     if days:
         title += f' {days}'
     if arguments.get('duration_minutes'):
         title += f", buổi {arguments['duration_minutes']} phút"
+    if google_if_connected and arguments.get('scope') != 'all':
+        return title + (' (máy và Google)' if google_calendar.TOKEN_FILE.is_file() else ' (trên máy)')
     return title + (' (máy và Google)' if arguments.get('scope') == 'all' else ' (trên máy)')
 
 
@@ -291,7 +308,7 @@ READ_SCHEDULE = AgentTool(
     name='read_schedule',
     description='Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.',
     arguments=DateRange, run=read_schedule, uses_context=True,
-    title=lambda arguments: _range_title('Đọc lịch', arguments),
+    title=lambda arguments: _range_title('Đọc lịch', arguments, google_if_connected=True),
     found=lambda result: f"{len(result.get('events', []))} lịch" + (' (chỉ xem 100 mục đầu)' if result.get('truncated') else ''),
     render=render_schedule,
 )

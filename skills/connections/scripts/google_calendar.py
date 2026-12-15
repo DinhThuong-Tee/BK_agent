@@ -416,6 +416,22 @@ def read_calendar(start: datetime, end: datetime, query: str = "") -> list[dict]
             for event in items if event.get("status") != "cancelled"]
 
 
+def _unchanged_instance(session, url: str, event: dict) -> str | None:
+    """The current etag of a series occurrence whose title and times still match the snapshot, else None."""
+    current = session.get(url, timeout=20)
+    if current.status_code != 200:
+        return None
+    remote = current.json()
+    if remote.get("status") == "cancelled":
+        return None
+    def when(value):
+        return ((value or {}).get("dateTime"), (value or {}).get("date"))
+    if (remote.get("summary", "Không có tiêu đề"), when(remote.get("start")), when(remote.get("end"))) != \
+            (event.get("title"), when(event.get("start")), when(event.get("end"))):
+        return None
+    return remote.get("etag") or ""
+
+
 def remove_calendar_events(events: list[dict]) -> list[dict]:
     """Delete only IDs resolved from the actual calendar by the conversation engine.
 
@@ -433,7 +449,14 @@ def remove_calendar_events(events: list[dict]) -> list[dict]:
                 continue
             try:
                 headers = {"If-Match": event["etag"]} if event.get("etag") else {}
-                response = session.delete(f"{EVENTS_URL}/{quote(event['id'], safe='')}", headers=headers, timeout=20)
+                url = f"{EVENTS_URL}/{quote(event['id'], safe='')}"
+                response = session.delete(url, headers=headers, timeout=20)
+                if response.status_code == 412 and event.get("recurring_event_id"):
+                    # Deleting one occurrence adds an exception to its series, which gives every other occurrence
+                    # a new etag. Retry once with the fresh etag only if what the student saw is unchanged.
+                    fresh = _unchanged_instance(session, url, event)
+                    if fresh is not None:
+                        response = session.delete(url, headers={"If-Match": fresh} if fresh else {}, timeout=20)
                 if response.status_code == 412:
                     results.append({"id": event["id"], "title": event["title"], "status": "changed"})
                     continue

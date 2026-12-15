@@ -53,11 +53,13 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   (với `query` = `task_calendar.CLASS_REFRESH` thì chuyển sang `refresh_classes_from_file` của timetable-lookup,
   tool `draft_timetable_file_refresh`; sửa lịch lớp theo cách khác vẫn bị từ chối)
 - Action `calendar_list` → `TaskAgent.calendar_list`
-- Action `calendar_delete` → `TaskAgent.calendar`
+- Action `calendar_delete` → `TaskAgent.calendar` (lịch trên máy; Google đã kết nối thì cùng bản nháp xóa luôn các lịch
+  cùng tên chỉ có trên Google, một lần «chốt» cho cả hai; trên máy không có thì tìm trên Google)
 - Action `calendar_mirror` → `TaskAgent.calendar_mirror` (từ tool `mcp__personal_calendar__draft_google_copy`, hoặc khi sinh viên gõ “đưa lịch
   số N / tất cả lịch cũ lên Google”: `mirror_request` đổi lượt đó thành action này; luôn qua card «Cho phép một lần»)
 - Tool của vòng agent (`scripts/agent_tools.py`):
-  - `mcp__personal_calendar__read_schedule`: đọc lịch đã lưu trên máy; `scope=all` đọc thêm Google. Google không đọc được thì báo lại để
+  - `mcp__personal_calendar__read_schedule`: đọc lịch đã lưu trên máy, và luôn đọc thêm Google khi đã kết nối (kể cả
+    `scope=local`; lúc đó Google lỗi thì trả lịch trên máy kèm ghi chú). Với `scope=all`, Google không đọc được thì báo lại để
     đọc chỉ trên máy hoặc hỏi sinh viên kết nối lại, không bao giờ coi Google là rảnh;
   - `mcp__personal_calendar__find_free_slots`: tính giờ trống bằng code (tối đa 24 khung, chia đều các ngày), mỗi khung có `slot_id`;
   - `draft_calendar`: lập một bản nháp từ các `slot_id` vừa tính (không nhận giờ tự đặt), đọc lại lịch ngay trước

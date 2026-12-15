@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from app.core.clock import LOCAL_TZ
 from app.core.oauth import clients as oauth_clients
 from app.core.routing_text import fold
-from app.core.tasks.helpers import now_local, reply
+from app.core.tasks.helpers import event_description, now_local, reply
 from skills.connections.scripts import google_calendar
 from skills.personal_calendar.scripts import calendar_preview, telegram_calendar
 from skills.study_profile.scripts import private_graph
@@ -416,4 +416,51 @@ class GoogleMirrorMixin:
             note += self.copy_to_google(list(kept.values()), updating=True, retry=retry, overwrite=overwrite)
         if state is not None:
             note += self.keep_google_retry(state, retry) + self.keep_google_overwrite(state, overwrite)
+        return note
+
+    @staticmethod
+    def google_only_matches(begin, finish, query, local_matches, series=False):
+        """Google events named like a local delete that are not copies of it (the copy goes with mirror_delete): one
+        draft deletes on this computer and on Google (owner, 2026-12-15). Returns (targets, note); a Google that
+        cannot be read now leaves the delete local and says so. With `series`, one target per recurring series."""
+        if not query or not google_calendar.has_session():
+            return [], ''
+        try:
+            remote = google_calendar.read_calendar(begin, finish, query)
+        except Exception:
+            return [], '\nChưa đọc được Google Calendar lúc này; lần xóa này chỉ xóa trên máy.'
+        local_ids = {match.get('local_id') for match in local_matches}
+        targets = [item for item in remote if query.casefold() in item['title'].casefold()
+                   and not (item.get('local_id') and item['local_id'] in local_ids)]
+        if series:
+            one = {}
+            for item in targets:
+                key = item.get('recurring_event_id') or item['id']
+                # The series itself (no etag: the instance's etag is not the series'), named by one of its instances.
+                one.setdefault(key, {**item, 'id': key, 'etag': None, 'series': bool(item.get('recurring_event_id'))})
+            targets = list(one.values())
+        return targets, ''
+
+    def delete_google_only(self, targets):
+        """Delete the Google part of a combined draft after the local delete; returns the reply line."""
+        if not targets:
+            return ''
+        try:
+            results = google_calendar.remove_calendar_events(targets)
+        except Exception:
+            return '\nChưa xóa được trên Google Calendar (mất kết nối hoặc phiên Google hết hạn); hãy yêu cầu xóa lại sau.'
+        by_id = {target['id']: target for target in targets}
+        for item in results:
+            if item['status'] == 'deleted' and not by_id.get(item['id'], {}).get('series'):
+                self.forget_google_event(by_id.get(item['id'], {'id': item['id']}))
+        def described(item):  # with its date and time: many events share a title
+            return event_description(by_id[item['id']]) if item['id'] in by_id else item['title']
+        deleted = [described(item) for item in results if item['status'] == 'deleted']
+        changed = [described(item) for item in results if item['status'] == 'changed']
+        failed = [described(item) for item in results if item['status'] == 'failed']
+        note = ('\nĐã xóa trên Google Calendar: ' + ', '.join(deleted) + '.') if deleted else ''
+        if changed:
+            note += '\nTrên Google chưa xóa vì vừa bị sửa sau khi bạn xem: ' + ', '.join(changed) + '.'
+        if failed:
+            note += '\nTrên Google chưa xóa được: ' + ', '.join(failed) + '; hãy yêu cầu xóa lại sau.'
         return note

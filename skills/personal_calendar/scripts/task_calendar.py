@@ -205,12 +205,15 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             for item in results:
                 if item["status"] == "deleted":
                     self.forget_google_event(targets.get(item["id"], {"id": item["id"]}))
-            failed = [item["title"] for item in results if item["status"] == "failed"]
+            # Each result with its date and time, as in the draft: twenty «Đi làm» say nothing about which were deleted.
+            def described(item):
+                return event_description(targets[item["id"]]) if item["id"] in targets else item["title"]
+            failed = [described(item) for item in results if item["status"] == "failed"]
             # 412: edited on Google after it was read; the same snapshot can never be deleted, so it is not retried.
-            changed = [item["title"] for item in results if item["status"] == "changed"]
+            changed = [described(item) for item in results if item["status"] == "changed"]
             changed_note = ("\nLịch đã thay đổi trên Google sau khi bạn xem nên chưa xóa: " + ", ".join(changed)
                             + ". Hãy đọc lại lịch rồi yêu cầu xóa lại nếu vẫn muốn.") if changed else ""
-            deleted = [item["title"] for item in results if item["status"] == "deleted"]
+            deleted = [described(item) for item in results if item["status"] == "deleted"]
             if failed:
                 failed_ids = {item["id"] for item in results if item["status"] == "failed"}
                 task["delete_targets"] = [event for event in task["delete_targets"] if event["id"] in failed_ids]
@@ -464,6 +467,14 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         if not intent.query and not intent.target_index and not (intent.all_matches and intent.from_day and intent.to_day):
             return reply('Bạn muốn xóa lịch nào? Cho mình tên kèm ngày, hoặc số trong danh sách vừa đọc.', 'needs_information')
         if not matches:
+            if intent.action == 'calendar_delete' and not intent.target_index and google_calendar.has_session():
+                # Nothing on this computer, but the event may be on Google only ("xóa lịch đi làm trên máy và gg
+                # calendar", 2026-12-15): look there. It is still a draft: Google's own preview and 'chốt' follow.
+                # Saved in the draft too: 'chốt' rebuilds the intent from it and must not take this local path.
+                intent.calendar_provider = 'google'
+                state['pending']['intent']['calendar_provider'] = 'google'
+                chat_store.put_state(session, state)
+                return self.calendar(intent, state, session)
             state['pending'] = None
             return reply('Không tìm thấy lịch cá nhân phù hợp để xóa.' + NOT_FOUND_HINT)
         series = intent.delete_series
@@ -498,9 +509,16 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                            all(event.get('recurrence') for event in matches) else 'bản trên Google sẽ bị xóa')
                            + ' theo; xóa trên Google không hoàn tác được từ ứng dụng.'
                            if any(match.get('local_id') in on_google for match in matches) else '')
-            return reply('Sẽ xóa các lịch cá nhân và hủy nhắc Telegram tương ứng (nguồn: lịch cá nhân):\n' +
-                         '\n'.join(lines) + hint + google_note +
-                         "\nNhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch.", 'awaiting_confirmation')
+            # The same name on Google that is not a copy of these: deleted in the same 'chốt'.
+            extra, unread = ([], '') if intent.target_index else self.google_only_matches(begin, finish, intent.query, matches, series)
+            task['google_targets'] = extra
+            google_note += ('\nVà xóa trên Google Calendar (lịch chỉ có trên Google):\n{google}'
+                            '\nXóa trên Google không hoàn tác được từ ứng dụng.' if extra else '') + unread
+            # Titles from Google are not the student's: never clickable (links=[], #23).
+            google_note = google_note.replace('{google}', '\n'.join(
+                f"{index}. " + (f"{event['title']}: cả chuỗi lặp" if event.get('series') else event_description(event)) for index, event in enumerate(extra, 1)))
+            return reply('Sẽ xóa các lịch cá nhân và hủy nhắc Telegram tương ứng (nguồn: lịch cá nhân):\n' + '\n'.join(lines) + hint + google_note
+                         + "\nNhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch.", 'awaiting_confirmation', links=[])
         local_ids = {match.get('local_id') for match in matches}
         mirrored = {event['id']: event for event in telegram_calendar.all_events()
                     if event['id'] in local_ids and event.get('google_copy')}
@@ -515,4 +533,17 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         state['pending'] = None
         state['listed'] = []
         heading = 'Đã xóa cả chuỗi lịch lặp và hủy mọi nhắc Telegram tương ứng' if series else 'Đã xóa lịch cá nhân và hủy nhắc Telegram tương ứng'
-        return reply(heading + ':\n' + '\n'.join('• ' + item['title'] for item in results) + self.mirror_delete(mirrored, state))
+        google_only = self.delete_google_only(task.get('google_targets') or [])
+        # With the date and time of each, as in the draft. delete_events answers in the order of the matches: one per
+        # occurrence, or one per event (its first match) when the whole series goes.
+        if series:
+            firsts = {}
+            for match in matches:
+                firsts.setdefault(match.get('local_id'), match)
+            lines = [event_description(match) + ' (cả chuỗi lặp)' for match in firsts.values()]
+        else:
+            lines = [event_description(match) for match in matches]
+        if len(lines) != len(results):
+            lines = [item['title'] for item in results]
+        return reply(heading + ':\n' + '\n'.join('• ' + line for line in lines) + self.mirror_delete(mirrored, state)
+                     + google_only)

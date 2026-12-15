@@ -105,6 +105,25 @@ class GoogleConnectionTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in published], ["failed", "failed"])
         self.assertEqual(session.get.call_count, 1)
 
+    # Deleting one occurrence re-tags the whole series: the next occurrences are retried with the fresh etag
+    # when their title and times still match, and stay "changed" when the student really edited them.
+    def test_series_occurrences_retry_after_sibling_delete(self):
+        session = self.session()
+        start = {"dateTime": "2026-12-16T08:00:00+07:00"}
+        end = {"dateTime": "2026-12-16T08:30:00+07:00"}
+        events = [{"id": "s_1", "title": "Đi làm", "etag": "v1", "recurring_event_id": "s", "start": start, "end": end},
+                  {"id": "s_2", "title": "Đi làm", "etag": "v1", "recurring_event_id": "s", "start": start, "end": end},
+                  {"id": "s_3", "title": "Đi làm", "etag": "v1", "recurring_event_id": "s", "start": start, "end": end}]
+        session.delete.side_effect = [Mock(status_code=204), Mock(status_code=412), Mock(status_code=204),
+                                      Mock(status_code=412)]
+        same = {"etag": "v2", "summary": "Đi làm", "start": start, "end": end}
+        edited = {"etag": "v3", "summary": "Đi làm", "start": start, "end": {"dateTime": "2026-12-16T09:00:00+07:00"}}
+        session.get.side_effect = [Mock(status_code=200, json=Mock(return_value=same)),
+                                   Mock(status_code=200, json=Mock(return_value=edited))]
+        result = google.remove_calendar_events(events)
+        self.assertEqual([item["status"] for item in result], ["deleted", "deleted", "changed"])
+        self.assertEqual(session.delete.call_args_list[2].kwargs["headers"], {"If-Match": "v2"})
+
     def test_batch_deadline_leaves_the_rest_untried(self):
         session = self.session()
         session.delete.return_value = Mock(status_code=204)
