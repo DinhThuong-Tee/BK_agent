@@ -40,9 +40,10 @@ from app.schemas import ChatRequest
 from skills import registry
 
 PREFIX = "/v1/drafts"
-# The chat card's last line tells the student what to type ("Nhắn 'chốt lịch' để lưu …"); on the MCP page the
-# student presses «Cho phép một lần» instead, so that line is left out of the preview.
-CHAT_HINT = re.compile(r"\n+Nhắn ['‘“][^\n]*$")
+# The chat card's last line names the chat card's buttons ("Bấm «Cho phép một lần» bên dưới để lưu …",
+# confirmations.button_wording) or what to type; on the MCP page the student presses the page's own «Cho phép một
+# lần» instead, so that line is left out of the preview.
+CHAT_HINT = re.compile(r"\n+(?:Nhắn ['‘“]|Bấm «)[^\n]*$")
 router = APIRouter(tags=["skill drafts"])
 _hidden: dict[str, float] = {}  # hidden session → when its draft was made (monotonic)
 _busy: set[str] = set()  # hidden sessions whose draft runs now (confirm)

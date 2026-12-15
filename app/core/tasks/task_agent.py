@@ -421,7 +421,9 @@ class TaskAgentCore(AdvisoryMemoryMixin):
             if (state.get('pending') or {}).get('execution_state') == 'running':
                 state['pending']['execution_state'] = 'waiting'
             if result.task_status == 'awaiting_confirmation' and state.get('pending'):
-                result.actions.append(confirmations.confirm_action(state['pending'], now_local()))
+                confirm = confirmations.confirm_action(state['pending'], now_local())
+                result.actions.append(confirm)
+                result.answer = confirmations.button_wording(result.answer, confirm)
             elif state.get('pending') and (result.task_status in {'needs_information', 'authentication_required', 'setup_required', 'waiting'}
                                            or intent.action in {'tasks_list', 'calendar_list', 'graph_query'}
                                            or (intent.action == 'agent_run' and _main_path())):

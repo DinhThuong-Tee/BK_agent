@@ -250,7 +250,7 @@ def test_a_mark_other_than_the_saved_one_needs_chot_thay_the():
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         marks()
         preview = save_marks(str(uuid4()))["answer"]
-    assert "• MI1114: điểm: đã lưu C → mới B" in preview and "chốt thay thế" in preview
+    assert "• MI1114: điểm: đã lưu C → mới B" in preview and "Bấm «Chốt thay thế (một lần)» bên dưới" in preview
     assert "Thêm mới (1 môn)" in preview and "| MI1114 |" not in preview
     assert "Trang ghi 0 tín chỉ" not in preview
 

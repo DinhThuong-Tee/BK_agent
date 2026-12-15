@@ -8,6 +8,7 @@ accepted, bound to the draft ID as before. Sending email keeps its own plan + no
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 from app.agent.approvals import hash_payload
@@ -36,6 +37,28 @@ def confirm_action(pending: dict, now: datetime) -> dict:
     label = "Chốt thay thế" if conflict else ("Xác nhận xóa" if deleting else ("Xác nhận hủy lớp" if dropping else "Xác nhận"))
     return {"type": "confirm_draft", "draft_id": pending["id"], "expires_at": pending["expires_at"],
             "draft_hash": draft_hash(pending), "confirm_label": label, "danger": conflict or deleting or dropping}
+
+
+def allow_label(confirm_label: str) -> str:
+    """The card's confirm button, as web/src/cards/ConfirmCard.tsx ``allowLabel`` writes it."""
+    return "Cho phép một lần" if confirm_label == "Xác nhận" else f"{confirm_label} (một lần)"
+
+
+# Skills end a draft with what to type ("Nhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch."). In the chat the
+# draft shows buttons instead, so that sentence names the buttons; the card still says "chốt"/"hủy" can be typed.
+# Mid-sentence too ("Thay thế (cần nhắn 'chốt thay thế'):"): the verb keeps its case and a "cần" before it goes,
+# so it reads "Thay thế (bấm «Chốt thay thế (một lần)» bên dưới):", not "cần Bấm".
+TYPED_CONFIRM = re.compile(r"(?:cần\s+)?([Nn])hắn\s+[‘'“\"«]chốt[^’'”\"»\n]{0,20}[’'”\"»]")
+TYPED_CANCEL = re.compile(r"(hoặc\s+)(?:nhắn\s+)?[‘'“\"«]hủy[’'”\"»]")
+
+
+def button_wording(answer: str, action: dict) -> str:
+    """``answer`` with the typed 'chốt' / 'hủy' replaced by the confirm card's own buttons."""
+    if not TYPED_CONFIRM.search(answer):
+        return answer
+    button = f"«{allow_label(action.get('confirm_label') or 'Xác nhận')}» bên dưới"
+    answer = TYPED_CONFIRM.sub(lambda found: ("Bấm " if found.group(1) == "N" else "bấm ") + button, answer)
+    return TYPED_CANCEL.sub(r"\1«Từ chối và góp ý»", answer)
 
 
 def refusal(pending: dict, draft_id, presented_hash: str | None, now: datetime) -> tuple[str, bool] | None:

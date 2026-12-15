@@ -149,3 +149,18 @@ def test_button_fields_change_the_receipt_fingerprint_only_when_present():
     assert plain == chat_store.request_fingerprint(ChatRequest(**base, control=None))
     with pytest.raises(ValidationError):
         ChatRequest(**base, draft_hash="not-a-hash")
+
+
+def test_a_draft_names_the_card_buttons_not_typed_words():
+    deleting = confirmations.confirm_action({"id": "d1", "intent": {"action": "calendar_delete"}}, NOW)
+    text = "Sẽ xóa 2 mục.\nNhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch."
+    assert confirmations.button_wording(text, deleting) == (
+        "Sẽ xóa 2 mục.\nBấm «Xác nhận xóa (một lần)» bên dưới để xác nhận xóa, hoặc «Từ chối và góp ý» để giữ lịch.")
+    saving = confirmations.confirm_action({"id": "d2", "intent": {"action": "calendar_add"}}, NOW)
+    assert confirmations.button_wording("Bảng.\nNhắn 'chốt lịch' để lưu, hoặc gửi chỉnh sửa.", saving) == (
+        "Bảng.\nBấm «Cho phép một lần» bên dưới để lưu, hoặc gửi chỉnh sửa.")
+    assert confirmations.button_wording("Nhắn 'tiếp tục' để thử lại.", saving) == "Nhắn 'tiếp tục' để thử lại."
+    # Mid-sentence the verb stays lower case and "cần" goes: not "Thay thế (cần Bấm «…»)".
+    replacing = confirmations.confirm_action({"id": "d3", "intent": {"action": "index_document"}, "graph_conflict": [1]}, NOW)
+    assert confirmations.button_wording("Thay thế (cần nhắn 'chốt thay thế'):\n• MI1110", replacing) == (
+        "Thay thế (bấm «Chốt thay thế (một lần)» bên dưới):\n• MI1110")

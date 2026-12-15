@@ -162,7 +162,7 @@ class ConversationTaskTests(unittest.TestCase):
         preview = self.ask(changed, 'Cập nhật MI1110 đã đạt')
         self.assertEqual(preview.task_status, 'awaiting_confirmation')
         self.assertIn('passed: đã lưu False → mới True', preview.answer)
-        self.assertIn('chốt thay thế', preview.answer)
+        self.assertIn('Bấm «Chốt thay thế (một lần)» bên dưới', preview.answer)
         self.assertEqual(self.ask({'action': 'confirm'}, 'Chốt').task_status, 'needs_information')
         self.assertIs(private_graph.node('course:MI1110')['data']['passed'], False)
         self.assertEqual(self.ask({'action': 'confirm'}, 'Chốt').task_status, 'needs_information')
@@ -300,7 +300,7 @@ class ConversationTaskTests(unittest.TestCase):
             result = self.ask({"action": "calendar_delete", "query": "báo cáo"}, "Xóa lịch báo cáo")
         self.assertEqual(result.task_status, "awaiting_confirmation")
         self.assertIn("Viết báo cáo", result.answer)
-        self.assertIn("chốt", result.answer)
+        self.assertIn("Bấm «Xác nhận xóa (một lần)» bên dưới", result.answer)
         remove.assert_not_called()
 
     def test_cancelled_google_delete_keeps_the_event(self):
@@ -362,7 +362,7 @@ class ConversationTaskTests(unittest.TestCase):
         self.assertEqual(result.task_status, "awaiting_confirmation")
         self.assertIn("| 123456 | IT3083 |", result.answer)
         self.assertIn("| 654321 |", result.answer)
-        self.assertIn("Nhắn 'chốt'", result.answer)
+        self.assertIn("Bấm «Cho phép một lần» bên dưới", result.answer)
         self.assertIn("reCAPTCHA", result.answer)
 
     def test_course_registration_is_a_checklist(self):
