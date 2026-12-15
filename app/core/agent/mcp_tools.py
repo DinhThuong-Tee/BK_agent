@@ -116,8 +116,9 @@ def _tool(server: dict, tool: dict) -> AgentTool:
             raise ToolRetry(answer['text'] or 'Tool MCP báo lỗi.')
         return {'text': _text(answer['text'])}
 
+    verbatim = bool(server['skill']) and (server['skill'], name) in skill_bridge.verbatim_api_tools()
     return AgentTool(name=full_name(server['name'], name), description=tool['description'],
-                     arguments=_arguments(server['name'], tool), run=run, main_path_only=True,
+                     arguments=_arguments(server['name'], tool), run=run, main_path_only=True, verbatim=verbatim,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 

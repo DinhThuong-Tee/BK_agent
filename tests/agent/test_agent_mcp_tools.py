@@ -99,3 +99,11 @@ def test_owner_maps_both_kinds_to_their_skill(main_path):
     assert agent_tools.owner('mcp__wayfinding__next_class') == 'wayfinding'
     assert agent_tools.owner('mcp__bk_agent__school_week') is None
     assert agent_tools.owner('finish') is None
+
+
+def test_the_portal_reads_are_verbatim_and_other_mcp_only_tools_are_not(main_path):
+    tools = agent_tools.skill_tools()
+    for name in ('get_marks', 'get_gpa', 'get_program'):
+        assert tools[f'mcp__academic_progress__{name}'].verbatim, name
+    assert not tools['mcp__bk_agent__school_week'].verbatim
+    assert not tools['mcp__wayfinding__next_class'].verbatim

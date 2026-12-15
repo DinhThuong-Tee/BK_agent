@@ -68,9 +68,10 @@ def _answer(command) -> dict:
 
 
 def _api_tool(name: str, description: str, command, title: str) -> AgentTool:
+    # verbatim: the portal's tables reach the student as read (every row and number), not copied by the agent model.
     return AgentTool(name=name, description=description, arguments=NoArguments,
                      run=lambda args: _answer(command), title=lambda arguments: title,
-                     render=lambda result: result.get('text', ''))
+                     render=lambda result: result.get('text', ''), verbatim=True)
 
 
 GET_GPA = _api_tool(

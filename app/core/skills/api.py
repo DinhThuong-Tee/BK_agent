@@ -76,6 +76,10 @@ class AgentTool:
       writes the answer itself (a ChatResponse) instead of the agent model: the regulations answer keeps its own
       grounded writer and its sources (plan 5d). ``attachment`` is the text read from the file the chat holds ('' when
       none), data for the answer only. None: the agent model writes it from ``render`` of the results.
+    - ``verbatim``: on the main path, ``render`` of this read is shown to the student as it is (a table read from a
+      portal: every row, every number) and the agent model writes only what the goal asks beyond it. A model that
+      copied the ctt-sis marks dropped a column and stopped mid-row at its token limit (2026-12-15). Carried to the
+      tool's MCP-only twin (app/core/agent/mcp_tools.py) when it is a ``Skill.api_tools`` entry.
     - ``reusable``: the same call made in one of the conversation's last questions gives its kept result instead of
       running again (app/core/agent/read_cache.py): only for data that does not change within the hour (the
       regulations corpus), never for the student's calendar or marks.
@@ -90,6 +94,7 @@ class AgentTool:
     render: Callable[[dict], str] = lambda result: ''
     main_path_only: bool = False
     answer: Callable[[str, dict, str], Any] | None = None
+    verbatim: bool = False
     reusable: bool = False
     uses_context: bool = False
     drafts: bool = False

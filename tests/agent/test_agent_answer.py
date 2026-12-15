@@ -346,3 +346,71 @@ def test_the_calendar_loop_shows_no_plan(monkeypatch):
     assert all(step['kind'] != 'plan' for step in steps) and 'plan' not in state['agent_run']
     with pytest.raises(ValueError):
         agent_runtime.Decision(tool='finish', plan=['x' * 81])
+
+
+MARKS = ('| Học kỳ | Mã HP | Điểm chữ |\n|---|---|---|\n| 20231 | IT3011 | B |\n'
+         '[ctt-sis](https://ctt-sis.hust.edu.vn/marks)')
+
+
+class NoArguments(agent_answer.agent_tools.Arguments):
+    pass
+
+
+@pytest.fixture
+def marks_tool(monkeypatch):
+    """A verbatim read (like mcp__academic_progress__get_marks) next to the skills' own tools."""
+    from app.core.skills.api import AgentTool
+    tool = AgentTool(name='read_marks', description='Đọc điểm.', arguments=NoArguments,
+                     run=lambda args: {'text': MARKS}, title=lambda arguments: 'Đọc điểm',
+                     render=lambda result: result['text'], verbatim=True)
+    real = agent_tools.skill_tools
+    monkeypatch.setattr(agent_tools, 'skill_tools', lambda: {**real(), 'read_marks': tool})
+
+
+def test_a_verbatim_read_is_shown_as_read_without_the_agent_model(main_path, monkeypatch, marks_tool):
+    monkeypatch.setattr(task_intents, 'OpenAI', lambda **kwargs: pytest.fail('no answer model for a verbatim table'))
+    result, state = run(monkeypatch, ('read_marks', {}), ('finish', {}), goal='Lấy điểm trên ctt-sis')
+    assert result.answer == MARKS and result.task_status == 'done'
+    assert result.links is None  # the app's own text: its address stays clickable
+    assert state['agent_run']['status'] == 'completed'
+
+
+def test_a_verbatim_read_comes_first_and_the_model_writes_only_the_rest(main_path, monkeypatch, marks_tool):
+    timetable(monkeypatch)
+    writer = Writer(monkeypatch, text='Lớp IT3080 học thứ 3.')
+    result, _ = run(monkeypatch, ('read_marks', {}), ('read_timetable', {'query': 'IT3080'}), ('finish', {}),
+                    goal='Điểm của mình và lớp IT3080 học hôm nào?')
+    assert result.answer == MARKS + '\n\nLớp IT3080 học thứ 3.'
+    sent = json.loads(writer.sent[-1]['messages'][1]['content'])
+    assert sent['answered_above'] == MARKS and sent['results'] == ['| IT3080 | Thứ 3 |']
+    assert 'https://ctt-sis.hust.edu.vn/marks' in result.links
+
+
+def test_an_answer_cut_at_the_token_limit_says_so(main_path, monkeypatch):
+    timetable(monkeypatch)
+
+    class Completions:
+        def create(self, **kwargs):
+            message = SimpleNamespace(content='| 20231 | IT3011 | Cấu trúc dữ liệu và')
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason='length', message=message)])
+
+    monkeypatch.setattr(task_intents, 'OpenAI', lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(
+        completions=Completions())))
+    result, _ = run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}), goal='TKB lớp IT3080')
+    assert result.answer.endswith(agent_answer.CUT_OFF) and result.task_status == 'partial'
+
+
+def test_a_streamed_answer_cut_at_the_token_limit_says_so(main_path, monkeypatch):
+    timetable(monkeypatch)
+
+    class Completions:
+        def create(self, **kwargs):
+            assert kwargs.get('stream')
+            return iter([SimpleNamespace(choices=[SimpleNamespace(finish_reason=None, delta=SimpleNamespace(content='Lớp IT3080 '))]),
+                         SimpleNamespace(choices=[SimpleNamespace(finish_reason='length', delta=SimpleNamespace(content='học'))])])
+
+    monkeypatch.setattr(task_intents, 'OpenAI', lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(
+        completions=Completions())))
+    (result, _), _, _ = listened(lambda: run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}),
+                                             goal='TKB lớp IT3080'))
+    assert result.answer == 'Lớp IT3080 học' + agent_answer.CUT_OFF and result.task_status == 'partial'

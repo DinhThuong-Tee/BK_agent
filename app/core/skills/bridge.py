@@ -82,3 +82,8 @@ def agent_tools():
 def agent_tool_folders() -> dict[str, str]:
     """{agent tool name: its skill's folder}, the MCP server that may hold the tool's twin (docs/mcp_plan.md M4)."""
     return registry().agent_tool_folders()
+
+
+def verbatim_api_tools() -> frozenset[tuple[str, str]]:
+    """(skill id, tool name) of each ``Skill.api_tools`` entry whose result is shown as it is (``AgentTool.verbatim``)."""
+    return frozenset((skill.id, tool.name) for skill, tool in registry().api_tools() if tool.verbatim)
