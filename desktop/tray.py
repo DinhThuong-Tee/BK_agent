@@ -111,7 +111,7 @@ def build_icon(controller: Controller, icon_path: Path, title: str = "BK-Agent")
     import pystray
     from PIL import Image
 
-    image = Image.open(icon_path) if icon_path.is_file() else Image.new("RGBA", (64, 64), (178, 34, 34, 255))
+    image = Image.open(icon_path) if icon_path.is_file() else Image.new("RGBA", (64, 64), (29, 78, 216, 255))
     item = pystray.MenuItem
     menu = pystray.Menu(
         item("Mở BK-Agent", lambda: controller.open(), default=True),

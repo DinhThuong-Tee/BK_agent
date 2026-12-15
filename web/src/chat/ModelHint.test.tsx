@@ -49,13 +49,12 @@ describe("ModelHint", () => {
   });
 
   it("offers Thử lại after a failed install, without a confirm", async () => {
-    const confirm = vi.spyOn(window, "confirm");
     const posts = server(readiness({ ollama: { state: "missing", models: [] } }),
                          [{ phase: "failed", message: "Chưa cài được Ollama.", percent: null }]);
     render(<ModelHint />);
     fireEvent.click(await screen.findByRole("button", { name: "Thử lại" }));
     await waitFor(() => expect(posts).toEqual([{}]));
-    expect(confirm).not.toHaveBeenCalled();
+    expect(document.querySelector(".bk-confirm")).toBeNull();
   });
 
   it("points to the settings page when the default is another model that cannot answer", async () => {

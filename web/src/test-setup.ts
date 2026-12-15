@@ -1,8 +1,10 @@
 import { afterEach } from "vitest";
 import { cleanup } from "@testing-library/react";
+import { resetPopups } from "./layout/popup";
 
 afterEach(() => {
   cleanup();
+  resetPopups();
   localStorage.clear();
   delete document.documentElement.dataset.theme;
 });

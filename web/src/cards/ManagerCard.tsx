@@ -6,6 +6,7 @@ import { createProject, documentCount, listProjects, openProjectChat, type Proje
 import { loopbackChat } from "../chat/session";
 import { startOAuth, type ConnectResult } from "../desktop";
 import type { CardContext, CardProps } from "./types";
+import { askConfirm } from "../layout/popup";
 
 type SkillRow = { id: string; name: string; enabled: boolean; builtin?: boolean };
 type SkillList = { skills: SkillRow[]; builtins?: SkillRow[]; pending_versions?: { id: string; name: string; version: string }[] };
@@ -82,7 +83,7 @@ function Connections({ say, ctx }: { say: (text: string) => void; ctx: CardConte
                                                api<typeof telegram>("/v1/telegram/status").then(setTelegram)]), []);
   useEffect(() => { load().catch(error => say(error.message)); }, [load, say]);
   const disconnect = async (url: string, question: string, done: string) => {
-    if (!window.confirm(question)) return;
+    if (!await askConfirm(question, { title: "Ngắt kết nối?", confirmLabel: "Ngắt kết nối", danger: true })) return;
     try {
       const result = await api<{ message?: string }>(url, json({}));
       say(result?.message ?? done);

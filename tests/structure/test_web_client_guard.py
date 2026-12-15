@@ -2,6 +2,8 @@
 
 - Sending an email has one caller: the "Xác nhận gửi" button of MailSendBox, after the student reviewed the plan.
 - Model output is never turned into HTML: no innerHTML / dangerouslySetInnerHTML anywhere in the client.
+- No browser dialog (window.confirm / alert / prompt, titled "127.0.0.1:8000 says"): questions go through askConfirm
+  and notices through showToast (web/src/layout/popup.ts).
 - Every #id the stylesheets style exists in the markup (the port lost id="send" once, and the send button its look).
 """
 import re
@@ -21,6 +23,13 @@ def test_no_html_injection_points():
     assert SOURCES, "web/src is missing"
     offenders = [path.name for path in SOURCES
                  if "dangerouslySetInnerHTML" in (text := path.read_text(encoding="utf-8")) or ".innerHTML" in text]
+    assert offenders == []
+
+
+def test_no_browser_dialogs():
+    native = re.compile(r"(?<![\w.])(?:window\.)?(?:confirm|alert|prompt)\(")
+    offenders = sorted(path.relative_to(ROOT).as_posix() for path in SOURCES
+                       if native.search(re.sub(r"^\s*(//|\*).*$", "", path.read_text(encoding="utf-8"), flags=re.M)))
     assert offenders == []
 
 

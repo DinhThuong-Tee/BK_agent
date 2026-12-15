@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatPage, draftOf } from "./ChatPage";
 
@@ -112,14 +112,12 @@ describe("ChatPage", () => {
     expect(posts[1]).not.toHaveProperty("draft_id");  // the confirmed draft is not sent again (plan item W2)
   });
 
-  it("sends a suggestion as soon as it is pressed", async () => {
+  it("puts a suggestion in the box without sending it", async () => {
     const { posts } = server(() => new Response(JSON.stringify(answer("Đã trả lời"))), { messages: [], pending: null });
     render(<ChatPage />);
     fireEvent.click(await screen.findByRole("button", { name: "Điều kiện xét tốt nghiệp là gì?" }));
-    await answered("Đã trả lời");
-    expect(posts).toHaveLength(1);
-    expect((screen.getByLabelText("Câu hỏi") as HTMLTextAreaElement).value).toBe("");
-    expect(posts[0]).toMatchObject({ question: "Điều kiện xét tốt nghiệp là gì?" });
+    await waitFor(() => expect((screen.getByLabelText("Câu hỏi") as HTMLTextAreaElement).value).toBe("Điều kiện xét tốt nghiệp là gì?"));
+    expect(posts).toHaveLength(0);
   });
 
   it("goes on after the Google sign-in without a message of its own, and hides it in the history", async () => {
@@ -339,13 +337,39 @@ describe("ChatPage conversation list (F126)", () => {
     return calls;
   }
 
+  it("shows Google Calendar on the home status card only once connected, and still when its session expired", async () => {
+    const empty = { "/v1/chat/sessions": { sessions: [], has_more: false, next_offset: null } };
+    const cases: [object | null, string | null][] = [
+      [{ configured: true, connected: true, expired: false }, "đã kết nối"],
+      [{ configured: true, connected: false, expired: true }, "hết phiên đăng nhập"],
+      [{ configured: true, connected: false, expired: false }, null],   // never connected: no row
+      [null, null],                                                    // status unreadable: no row
+    ];
+    for (const [status, shown] of cases) {
+      const calls = listServer(status ? { ...empty, "/v1/google/status?check=true": status } : empty);
+      const { unmount } = render(<ChatPage />);
+      await waitFor(() => expect(calls).toContain("GET /v1/google/status?check=true"));
+      await screen.findByText("Telegram nhắc lịch");
+      if (shown) {
+        const row = (await screen.findByText("Google Calendar")).closest("li")!;
+        expect(row.textContent).toContain(shown);
+      } else {
+        await waitFor(() => expect(screen.getByText("Tài liệu quy chế").closest("li")!.className).toBe("good"));
+        expect(screen.queryByText("Google Calendar")).toBeNull();
+      }
+      unmount();
+      vi.restoreAllMocks();
+    }
+  });
+
   it("deletes the open conversation after a confirm, starts a new one and refreshes the list", async () => {
     const calls = listServer({ "/v1/chat/sessions": { sessions: [{ id: SESSION, title: "Học phí" }, { id: OTHER, title: "Lịch thi" }],
                                                        has_more: false, next_offset: null } });
-    const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
     render(<ChatPage />);
     fireEvent.click(await screen.findByRole("button", { name: "Xóa cuộc trò chuyện Học phí" }));
-    expect(ask.mock.calls[0][0]).toMatch(/^Xóa cuộc trò chuyện “Học phí”\?.*vĩnh viễn/);
+    const ask = await screen.findByRole("dialog", { name: "Xóa cuộc trò chuyện?" });
+    expect(ask.textContent).toMatch(/Xóa cuộc trò chuyện “Học phí”\?.*vĩnh viễn/);
+    fireEvent.click(within(ask).getByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(calls).toContain(`DELETE /v1/chat/sessions/${SESSION}`));
     await waitFor(() => expect(localStorage.getItem("chat-session-id")).not.toBe(SESSION));
     await waitFor(() => expect(calls.filter(call => call === "GET /v1/chat/sessions")).toHaveLength(2));
@@ -353,12 +377,14 @@ describe("ChatPage conversation list (F126)", () => {
 
   it("keeps the conversation when the confirm is cancelled", async () => {
     const calls = listServer({ "/v1/chat/sessions": { sessions: [{ id: OTHER, title: "Lịch thi" }], has_more: false, next_offset: null } });
-    vi.spyOn(window, "confirm").mockReturnValue(false);
     render(<ChatPage />);
     fireEvent.click(await screen.findByRole("button", { name: "Xóa cuộc trò chuyện Lịch thi" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).getByRole("button", { name: "Hủy" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).toBeNull());
     expect(calls.some(call => call.startsWith("DELETE"))).toBe(false);
     expect(localStorage.getItem("chat-session-id")).toBe(SESSION);
-    expect(screen.getByRole("button", { name: "Lịch thi" })).toBeTruthy();
+    // both the avatar menu's list and the home page's «Gần đây» still show it
+    expect(screen.getAllByRole("button", { name: "Lịch thi" })).toHaveLength(2);
   });
 
   it("loads older conversations with Xem thêm", async () => {

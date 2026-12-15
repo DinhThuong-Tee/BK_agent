@@ -24,7 +24,7 @@ function server() {
 afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 
 describe("PersonalizationPage", () => {
-  it("saves the name, style and wishes, and shows the name on the account chip", async () => {
+  it("saves the name, style and wishes, and shows the name on the avatar and in its menu", async () => {
     const calls = server();
     render(<PersonalizationPage />);
     const name = await screen.findByLabelText("BK-Agent nên gọi bạn là gì?");
@@ -39,15 +39,18 @@ describe("PersonalizationPage", () => {
     await screen.findByText(/Đã lưu/);
     expect(calls.at(-1)).toEqual({ method: "PUT", body: { name: "Hoàng", cohort: "K68", level: "dai_hoc", about: "", style: "concise", instructions: "Tóm tắt ở cuối" } });
     expect(localStorage.getItem(NAME_KEY)).toBe("Hoàng");
-    expect(document.querySelector(".account-name")?.textContent).toBe("Hoàng · HUST");
-    expect(document.querySelector(".account-avatar")?.textContent).toBe("H");
+    expect(document.querySelector(".app-menu-account strong")?.textContent).toBe("Hoàng");
+    expect(document.querySelector(".app-avatar")?.textContent).toBe("H");
     await waitFor(() => expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true));
   });
 
-  it("is linked from the account menu", async () => {
+  it("is linked from the avatar menu and the settings column", async () => {
     server();
-    render(<PersonalizationPage />);
-    expect(screen.getByRole("link", { name: "Cá nhân hóa", hidden: true }).getAttribute("href")).toBe("/settings/personal");
+    const { container } = render(<PersonalizationPage />);
+    for (const place of ["aside.app-menu", "nav.settings-nav"]) {
+      expect(within(container.querySelector<HTMLElement>(place)!).getByRole("link", { name: "Cá nhân hóa", hidden: true })
+        .getAttribute("href")).toBe("/settings/personal");
+    }
   });
 });
 

@@ -5,9 +5,12 @@
 // student's review before they are published.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, json } from "../api/client";
+import { Icons } from "../layout/icons";
 import { Shell } from "../layout/Shell";
 import { SkillFolder, downloadPath, type SkillSource } from "./SkillFolder";
+import { SkillIcon } from "./SkillIcon";
 import "./skills.css";
+import { askConfirm } from "../layout/popup";
 
 export type SkillRow = { id: string; name: string; description: string; version?: string; enabled: boolean; builtin?: boolean };
 export type BuiltinSkill = SkillRow & { command?: string | null; folder?: string };
@@ -94,7 +97,6 @@ export function SkillsPage() {
   return (
     <Shell active="/skills" className="connections-shell">
       <section className="connections-panel">
-        <header className="connections-topbar"><a href="/" className="back-link">← Trò chuyện</a><span>Không gian cá nhân</span></header>
         <div className="connections-content">
           <div className="connections-heading"><div>
             <p className="section-label">KHẢ NĂNG &amp; MỞ RỘNG</p><h1>Skills</h1>
@@ -106,7 +108,7 @@ export function SkillsPage() {
               <input type="search" placeholder="Tìm kiếm skill" aria-label="Tìm kiếm skill" value={term}
                      onChange={event => setTerm(event.target.value)} />
             </label>
-            <button className="skill-upload" type="button" disabled={busy === "upload"} onClick={() => file.current?.click()}>＋ Thêm skill</button>
+            <button className="skill-upload" type="button" disabled={busy === "upload"} onClick={() => file.current?.click()}>{Icons.upload}<span>Thêm skill</span></button>
             <input ref={file} type="file" accept=".zip,application/zip" hidden aria-label="Chọn gói ZIP"
                    onChange={event => upload(event.target.files?.[0])} />
           </div>
@@ -118,13 +120,12 @@ export function SkillsPage() {
                 <article key={skill.id} className="connection-row skill-row skill-row-open" role="button" tabIndex={0}
                          aria-label={`Xem thư mục skill ${skill.name}`} onClick={() => setOpenSkill({ id: skill.id, source: "builtin" })}
                          onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setOpenSkill({ id: skill.id, source: "builtin" }); } }}>
-                  <div className="connection-icon skill" aria-hidden="true">✧</div>
+                  <div className="connection-icon skill" aria-hidden="true"><SkillIcon folder={skill.folder} /></div>
                   <div className="connection-details">
                     <h2>{skill.name}</h2>
                     <p>{skill.description}{skill.command ? ` · ${skill.command}` : ""}</p>
                     {skill.folder && <p className="skill-folder-tag">skills/{skill.folder}/</p>}
                   </div>
-                  <span className="connection-status connected">Tích hợp sẵn</span>
                   <span className="skill-open-hint" aria-hidden="true">Xem<span className="skill-open-chevron">›</span></span>
                 </article>
               ))}
@@ -142,7 +143,7 @@ export function SkillsPage() {
                 : <>
                   {shown.skills.map(skill => (
                     <article key={skill.id} className="connection-row skill-row">
-                      <div className="connection-icon skill" aria-hidden="true">✧</div>
+                      <div className="connection-icon skill" aria-hidden="true"><SkillIcon /></div>
                       <div className="connection-details">
                         <h2>{skill.name}</h2>
                         <p>{skill.description}</p>
@@ -153,7 +154,7 @@ export function SkillsPage() {
                       <button type="button" className="connection-action" aria-label={`Xem thư mục skill ${skill.name}`}
                               onClick={() => setOpenSkill({ id: skill.id, source: "installed" })}>Xem</button>
                       <a className="connection-action skill-download" href={downloadPath("installed", skill.id)}
-                         download={`${skill.id}.zip`} aria-label={`Tải skill ${skill.name} về (.zip)`}>Tải về</a>
+                         download={`${skill.id}.zip`} aria-label={`Tải skill ${skill.name} về (.zip)`}>{Icons.download}<span>Tải về</span></a>
                       {!skill.builtin && <>
                         <button type="button" className="connection-action" disabled={busy === skill.id}
                                 onClick={() => run(skill.id, () => api(`/v1/skills/${encode(skill.id)}`,
@@ -161,7 +162,7 @@ export function SkillsPage() {
                           {skill.enabled ? "Tắt" : "Bật"}
                         </button>
                         <button type="button" className="connection-action skill-remove" disabled={busy === skill.id}
-                                onClick={() => window.confirm(`Xóa skill “${skill.name}” khỏi máy?`) &&
+                                onClick={async () => await askConfirm(`Xóa skill “${skill.name}” khỏi máy?`, { title: "Xóa skill?", confirmLabel: "Xóa", danger: true }) &&
                                   run(skill.id, () => api(`/v1/skills/${encode(skill.id)}`, { method: "DELETE" }), "Đã xóa skill.")}>
                           Xóa
                         </button>
@@ -217,7 +218,7 @@ export function SkillsPage() {
                 <button type="button" className="mbtn danger" disabled={busy === "review"}
                         onClick={async () => {
                           const { id, version, name } = review.version;
-                          if (!window.confirm(`Từ chối và xóa ${name} v${version}?`)) return;
+                          if (!await askConfirm(`Từ chối và xóa ${name} v${version}?`, { title: "Từ chối bản chờ?", confirmLabel: "Từ chối và xóa", danger: true })) return;
                           if (await run("review", () => api(`/v1/skills/${encode(id)}/versions/${encode(version)}`, { method: "DELETE" }),
                                         "Đã xóa bản skill đang chờ duyệt.")) setReview(null);
                         }}>Từ chối và xóa bản chờ</button>

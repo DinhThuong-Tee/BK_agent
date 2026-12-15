@@ -103,11 +103,11 @@ describe("ModelSettingsPage", () => {
   });
 
   it("removes a model after a confirm", async () => {
-    vi.spyOn(window, "confirm").mockReturnValue(true);
     const calls = server();
     render(<ModelSettingsPage />);
     const row = await screen.findByRole("article", { name: "deepseek-v4.1-flash" });
     fireEvent.click(within(row).getByRole("button", { name: "Xóa" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "Xóa model?" })).getByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(calls.some(call => call.url === "/v1/models/items/m-xah/remove")).toBe(true));
   });
 });

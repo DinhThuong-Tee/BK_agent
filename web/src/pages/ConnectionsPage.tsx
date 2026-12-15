@@ -5,6 +5,7 @@ import { api, json } from "../api/client";
 import { startOAuth, type ConnectResult } from "../desktop";
 import { Shell } from "../layout/Shell";
 import { MailSetup } from "./ClientSetup";
+import { askConfirm } from "../layout/popup";
 
 type Row = {
   id: string; name: string; description: string; icon: ReactNode; connected: boolean;
@@ -86,7 +87,8 @@ export function ConnectionsPage() {
           : row.kind === "google"
             ? "Ngắt kết nối Google Calendar trên máy này? Các sự kiện đã gửi lên Google vẫn được giữ lại."
             : `Ngắt kết nối ${row.name} trên máy này?`;
-        if (!window.confirm(question)) return;
+        if (!await askConfirm(question, { title: row.connected ? "Ngắt kết nối?" : "Gỡ kết nối?",
+                                           confirmLabel: row.connected ? "Ngắt kết nối" : "Gỡ", danger: true })) return;
         const result = await api<{ message?: string }>(`${base}/disconnect`, json({}));
         setMessage(row.connected ? (result?.message ?? `Đã ngắt kết nối ${row.name}.`) : `Đã gỡ ${row.name}.`);
         await load();
@@ -116,7 +118,6 @@ export function ConnectionsPage() {
   return (
     <Shell active="/connections" className="connections-shell">
       <section className="connections-panel">
-        <header className="connections-topbar"><a href="/" className="back-link">← Trò chuyện</a><span>Không gian cá nhân</span></header>
         <div className="connections-content">
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Trình kết nối</h1>

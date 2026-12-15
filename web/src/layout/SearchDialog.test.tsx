@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SearchDialog } from "./SearchDialog";
 
@@ -32,11 +32,13 @@ describe("SearchDialog delete and paging (F126)", () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => (init?.method === "DELETE"
       ? new Response('{"deleted": true, "session_id": "s1"}')
       : new Response('{"sessions": [{"id": "s1", "title": "Học phí"}, {"id": "s2", "title": "Lịch thi"}], "has_more": false}')));
-    const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
     const onDeleted = vi.fn();
     render(<SearchDialog open projectId="p1" onClose={vi.fn()} onOpen={vi.fn()} onDeleted={onDeleted} />);
     fireEvent.click(await screen.findByRole("button", { name: "Xóa cuộc trò chuyện Học phí" }));
-    expect(ask.mock.calls[0][0]).toContain("Dự án và tài liệu của dự án vẫn được giữ nguyên.");
+    const ask = await screen.findByRole("dialog", { name: "Xóa cuộc trò chuyện?" });
+    expect(ask.textContent).toContain("Dự án và tài liệu của dự án vẫn được giữ nguyên.");
+    expect(fetch).toHaveBeenCalledTimes(1);  // nothing is deleted before the answer
+    fireEvent.click(within(ask).getByRole("button", { name: "Xóa" }));
     await waitFor(() => expect(onDeleted).toHaveBeenCalledWith("s1"));
     expect(fetch).toHaveBeenCalledWith("/v1/chat/sessions/s1?project_id=p1", expect.objectContaining({ method: "DELETE" }));
     expect(screen.queryByRole("button", { name: "Học phí" })).toBeNull();
@@ -47,13 +49,14 @@ describe("SearchDialog delete and paging (F126)", () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => (init?.method === "DELETE"
       ? new Response('{"detail": "Cuộc trò chuyện đang xử lý một yêu cầu."}', { status: 409 })
       : new Response('{"sessions": [{"id": "s1", "title": "Học phí"}]}')));
-    const ask = vi.spyOn(window, "confirm").mockReturnValue(false);
     const onDeleted = vi.fn();
     render(<SearchDialog open onClose={vi.fn()} onOpen={vi.fn()} onDeleted={onDeleted} />);
     fireEvent.click(await screen.findByRole("button", { name: "Xóa cuộc trò chuyện Học phí" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).getByRole("button", { name: "Hủy" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).toBeNull());
     expect(fetch).toHaveBeenCalledTimes(1);
-    ask.mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Xóa cuộc trò chuyện Học phí" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).getByRole("button", { name: "Xóa" }));
     expect(await screen.findByText(/Chưa xóa được cuộc trò chuyện: Cuộc trò chuyện đang xử lý/)).toBeTruthy();
     expect(onDeleted).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Học phí" })).toBeTruthy();

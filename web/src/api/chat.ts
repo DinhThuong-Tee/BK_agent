@@ -150,7 +150,8 @@ export const deleteSession = (sessionId: string, projectId: string | null) =>
   api<{ deleted: boolean; session_id: string }>(
     `/v1/chat/sessions/${encodeURIComponent(sessionId)}${projectQuery(projectId)}`, { method: "DELETE" });
 
-/** The window.confirm text before deleting a conversation. */
+/** The askConfirm options and text before deleting a conversation. */
+export const DELETE_CHAT = { title: "Xóa cuộc trò chuyện?", confirmLabel: "Xóa", danger: true };
 export const deleteQuestion = (title: string, projectId: string | null) =>
   `Xóa cuộc trò chuyện “${title}”? Toàn bộ tin nhắn và nội dung tệp đã đọc trong cuộc trò chuyện này sẽ bị xóa vĩnh viễn, không thể khôi phục.`
   + (projectId ? " Dự án và tài liệu của dự án vẫn được giữ nguyên." : "");
@@ -168,7 +169,7 @@ export const REMOTE_OCR_DECLINED = "Chưa gửi ảnh ra ngoài. Bạn có thể
  * X-Allow-Remote-OCR (plan item R6).
  */
 export async function uploadAttachment(file: File, sessionId: string, projectId: string | null,
-                                       confirmRemote: (question: string) => boolean = () => false, signal?: AbortSignal) {
+                                       confirmRemote: (question: string) => boolean | Promise<boolean> = () => false, signal?: AbortSignal) {
   const type = projectId ? file.type || "application/octet-stream"
     : /^image\/(png|jpeg)$/.test(file.type) ? file.type : "text/plain";
   const send = (remote: boolean) => api<{ attachment_id: string; saved_to_project?: boolean }>(
@@ -179,7 +180,7 @@ export async function uploadAttachment(file: File, sessionId: string, projectId:
     return await send(false);
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 428) throw error;
-    if (!confirmRemote(error.message)) throw new ApiError(REMOTE_OCR_DECLINED, 428);
+    if (!await confirmRemote(error.message)) throw new ApiError(REMOTE_OCR_DECLINED, 428);
     return send(true);
   }
 }

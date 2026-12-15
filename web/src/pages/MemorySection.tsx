@@ -17,12 +17,16 @@ const TITLES: Record<Target, [string, string]> = {
   memory: ["Ghi chú của BK-Agent", "Việc bạn đã làm, điều bạn quan tâm và quy ước lâu dài, theo chủ đề."],
 };
 const PROJECT_NOTE = "Chỉ dùng khi chat trong dự án này; cuộc trò chuyện khác không đọc.";
+/** A long store shows only its newest entries until «Xem tất cả». */
+const SHOWN = 6;
 
 /** One store: its entries with «Xóa», and a box to add one. ``save`` sends the whole new list. */
 function StoreCard({ title, note, store, enabled, save }: {
   title: string; note: string; store: Store; enabled: boolean; save: (entries: string[], done: string) => Promise<void>;
 }) {
   const [draft, setDraft] = useState("");
+  const [all, setAll] = useState(false);
+  const hidden = all ? 0 : Math.max(0, store.entries.length - SHOWN);
   const add = () => {
     const text = draft.trim();
     if (text) void save([...store.entries, text], "Đã thêm vào bộ nhớ.").then(() => setDraft(""));
@@ -33,14 +37,19 @@ function StoreCard({ title, note, store, enabled, save }: {
       <p className="model-small">{note}</p>
       {store.entries.length === 0 ? <p className="model-small">Chưa có gì.</p> : (
         <ul aria-label={title}>
-          {store.entries.map(entry => (
+          {store.entries.slice(hidden).map(entry => (
             <li key={entry}>
               <span>{entry}</span>
-              <button type="button" className="mbtn" aria-label={`Xóa: ${entry}`}
+              <button type="button" className="mbtn ghost" aria-label={`Xóa: ${entry}`}
                       onClick={() => void save(store.entries.filter(item => item !== entry), "Đã xóa.")}>Xóa</button>
             </li>
           ))}
         </ul>
+      )}
+      {(hidden > 0 || all) && store.entries.length > SHOWN && (
+        <button type="button" className="memory-more" aria-expanded={all} onClick={() => setAll(value => !value)}>
+          {all ? "Thu gọn" : `Xem tất cả ${store.entries.length} mục`}
+        </button>
       )}
       <div className="memory-add">
         <input value={draft} aria-label={`Thêm vào ${title}`} placeholder="Thêm một điều cần nhớ"

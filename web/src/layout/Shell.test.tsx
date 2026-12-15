@@ -1,14 +1,30 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Shell } from "./Shell";
 
 describe("Shell", () => {
-  it("marks the active page and keeps the old class names", () => {
+  it("marks the active page in the avatar menu and keeps the page class names", () => {
     const { container } = render(<Shell active="/skills" className="connections-shell"><p>nội dung</p></Shell>);
-    expect(container.querySelector("main.shell.connections-shell > aside.sidebar")).not.toBeNull();
-    const current = screen.getByRole("link", { current: "page" });
+    expect(container.querySelector("main.shell.connections-shell > header.app-header")).not.toBeNull();
+    expect(container.querySelector("main.shell > aside.app-menu")).not.toBeNull();
+    const current = within(container.querySelector<HTMLElement>("aside.app-menu")!).getByRole("link", { current: "page" });
     expect(current.getAttribute("href")).toBe("/skills");
     expect(screen.getByText("nội dung")).toBeTruthy();
+  });
+
+  it("shows the left settings column only on a settings page", () => {
+    const { container, unmount } = render(<Shell active="/settings/models" className="connections-shell"><p>nội dung</p></Shell>);
+    const column = within(container.querySelector<HTMLElement>("nav.settings-nav")!);
+    expect(column.getAllByRole("link").map(link => link.getAttribute("href")))
+      .toEqual(["/connections", "/skills", "/mcp", "/settings/models", "/settings/personal"]);
+    expect(column.getByRole("link", { current: "page" }).textContent).toBe("Cài đặt model");
+    expect(container.querySelector(".settings-layout > nav.settings-nav + p")?.textContent).toBe("nội dung");
+    unmount();
+    for (const page of ["/", "/projects"] as const) {
+      const other = render(<Shell active={page}><p /></Shell>);
+      expect(other.container.querySelector(".settings-nav")).toBeNull();
+      other.unmount();
+    }
   });
 
   it("starts a real new conversation (the old link reopened the last chat)", () => {
@@ -30,23 +46,30 @@ describe("Shell", () => {
     expect(localStorage.getItem("bk-theme")).toBe("dark");
   });
 
-  it("collapses the desktop sidebar and remembers it", () => {
-    const { container } = render(<Shell active="/"><p /></Shell>);
-    fireEvent.click(screen.getByRole("button", { name: "Thu gọn / mở thanh bên" }));
-    expect(container.querySelector("main")!.classList.contains("sidebar-collapsed")).toBe(true);
-    expect(localStorage.getItem("bk-sidebar-collapsed")).toBe("1");
-  });
+  it("opens the menu from the avatar and closes it with Esc, a click outside or a picked link", () => {
+    const { container } = render(<Shell active="/" sidebarExtra={<p>danh sách</p>}><p>nội dung</p></Shell>);
+    const menu = container.querySelector("aside.app-menu")!;
+    const avatar = screen.getByRole("button", { name: /Mở menu/ });
+    expect(menu.hasAttribute("inert")).toBe(true);
+    expect(screen.getByText("danh sách")).toBeTruthy();
 
-  it("makes the page behind the open drawer unreachable on a narrow screen (F080)", () => {
-    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
-    const { container } = render(<Shell active="/"><p>nội dung</p></Shell>);
-    const page = screen.getByText("nội dung");
-    const sidebar = container.querySelector("aside.sidebar")!;
-    expect(sidebar.hasAttribute("inert")).toBe(true);
-    expect(page.hasAttribute("inert")).toBe(false);
-    fireEvent.click(screen.getByRole("button", { name: "Mở thanh bên" }));
-    expect(sidebar.hasAttribute("inert")).toBe(false);
-    expect(page.hasAttribute("inert")).toBe(true);
-    vi.unstubAllGlobals();
+    fireEvent.click(avatar);
+    expect(avatar.getAttribute("aria-expanded")).toBe("true");
+    expect(menu.hasAttribute("inert")).toBe(false);
+    fireEvent.click(screen.getByText("danh sách"));  // inside: stays open
+    expect(avatar.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(avatar.getAttribute("aria-expanded")).toBe("false");
+    expect(menu.hasAttribute("inert")).toBe(true);
+
+    fireEvent.click(avatar);
+    fireEvent.click(screen.getByText("nội dung"));
+    expect(avatar.getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.click(avatar);
+    const link = screen.getByRole("link", { name: "Dự án" });
+    link.addEventListener("click", event => event.preventDefault());  // jsdom does not navigate
+    fireEvent.click(link);
+    expect(avatar.getAttribute("aria-expanded")).toBe("false");
   });
 });

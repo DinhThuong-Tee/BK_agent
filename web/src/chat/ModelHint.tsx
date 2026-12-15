@@ -51,7 +51,7 @@ export function OllamaSetup({ ollama, onDone, pollMs = POLL_MS }: { ollama: Olla
   }, [poll]);
 
   const busy = job !== null && RUNNING.has(job.phase);
-  if (ollama?.state === "ready" && !busy) return <span className="model-small">Ollama đã sẵn sàng.</span>;
+  if (ollama?.state === "ready" && !busy) return <span className="model-ready">Ollama đã sẵn sàng.</span>;
   const label = setupLabel(ollama, job?.phase === "failed");
   const start = async () => {
     setError("");

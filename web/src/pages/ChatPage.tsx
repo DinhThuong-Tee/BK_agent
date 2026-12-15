@@ -6,7 +6,7 @@
 // - switching or starting a conversation happens in place.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  deleteQuestion, deleteSession, health, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat, streamChat,
+  DELETE_CHAT, deleteQuestion, deleteSession, health, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat, streamChat,
   uploadAttachment,
   type ChatAnswer, type ChatBody, type HistoryEntry, type Session, type TurnStep,
 } from "../api/chat";
@@ -21,9 +21,25 @@ import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestio
 import { DeliveryReview, TelegramDialog, telegramStatus, type TelegramStatus } from "../chat/Telegram";
 import { Icons } from "../layout/icons";
 import { Shell } from "../layout/Shell";
+import { NAME_KEY, store } from "../layout/storage";
+import { askConfirm } from "../layout/popup";
 
 const THINKING = "Đang suy nghĩ…";
 const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lịch cá nhân của tôi tuần này", "Soạn đơn xin phúc tra điểm"];
+// The home page's «Việc nhanh»: each puts the start of a request in the box (same prefixes as the composer's "+" menu).
+const QUICK_TASKS = [
+  { prompt: "Soạn đơn/email: ", title: "Soạn đơn / email", hint: "Chọn mẫu, điền thông tin và xem bản nháp trước khi gửi" },
+  { prompt: "Tạo lịch cá nhân: ", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Telegram" },
+  { prompt: "Đăng ký học phần theo mã học phần: ", title: "Đăng ký học phần", hint: "Cung cấp mã học phần và học kỳ" },
+];
+const HOME_RECENT = 4;
+const NOTICE_ICON = (
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 3.2 17.5 16H2.5Z" /><path d="M10 8.3v3.6M10 14h.01" />
+  </svg>
+);
+/** Opens the shell's conversation search, as Ctrl+K does (layout/Shell.tsx listens on the document). */
+const openSearch = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, cancelable: true }));
 const BOT_TOKEN = /\b[0-9]{5,20}:[A-Za-z0-9_-]{20,100}\b/;
 const PASSWORD = /(?:mật khẩu|mat khau|password|passwd)\s*[:=]/i;
 const MAIL_RESULT: Record<string, string> = {
@@ -66,8 +82,10 @@ export function ChatPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
-  const [healthText, setHealthText] = useState<{ text: string; error?: boolean }>({ text: "Đang kiểm tra hệ thống…" });
+  const [healthText, setHealthText] = useState<{ text: string; error?: boolean; documents?: number }>({ text: "Đang kiểm tra hệ thống…" });
   const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
+  // Google Calendar on the home card: shown once connected, and still shown when its session expired; never connected → hidden.
+  const [google, setGoogle] = useState<{ connected: boolean; expired?: boolean } | null>(null);
   const [telegramOpen, setTelegramOpen] = useState(false);
   const [titleMenu, setTitleMenu] = useState(false);
   const [copyLabel, setCopyLabel] = useState("Sao chép cuộc trò chuyện");
@@ -175,7 +193,7 @@ export function ChatPage() {
     };
     try {
       if (file && !replay) {
-        const result = await uploadAttachment(file, session, projectId, question => window.confirm(question), controller.signal);
+        const result = await uploadAttachment(file, session, projectId, question => askConfirm(question, { title: "Gửi ảnh ra ngoài?", confirmLabel: "Gửi ảnh" }), controller.signal);
         body.attachment_id = result.attachment_id;
         uploaded = true;
         setTyping(result.saved_to_project ? `Đã thêm ${file.name} vào tài liệu dự án. Đang trả lời câu hỏi…`
@@ -271,9 +289,11 @@ export function ChatPage() {
 
   useEffect(() => {
     refreshSessions();
-    health().then(data => setHealthText({ text: `Đang kết nối · ${data.documents} đoạn tài liệu` }))
+    health().then(data => setHealthText({ text: `Đang kết nối · ${data.documents} đoạn tài liệu`, documents: data.documents }))
       .catch(() => setHealthText({ text: "Không kết nối được ứng dụng local", error: true }));
     refreshTelegram().catch(() => setTelegram(null));
+    // check=true as on the connections page: an old session is refreshed now, so a dead one shows as expired.
+    api<{ connected: boolean; expired?: boolean }>("/v1/google/status?check=true").then(setGoogle).catch(() => setGoogle(null));
     if (projectId) {
       getProject(projectId).then(value => { setProject(value); document.title = `${value.name} | BK-Agent`; })
         .catch(() => notice("Không tìm thấy dự án học tập."));
@@ -307,7 +327,7 @@ export function ChatPage() {
   }, [projectId, refreshSessions]);
 
   const removeSession = async (item: Session) => {
-    if (busyRef.current || !window.confirm(deleteQuestion(item.title, projectId))) return;
+    if (busyRef.current || !await askConfirm(deleteQuestion(item.title, projectId), DELETE_CHAT)) return;
     try {
       await deleteSession(item.id, projectId);
     } catch (error) {
@@ -348,6 +368,79 @@ export function ChatPage() {
 
   const title = project?.name ?? sessions?.find(item => item.id === sessionId)?.title ?? "Cuộc trò chuyện mới";
   const asked = turns.some(turn => turn.role === "user");
+  const home = !turns.length;
+  // The given name is the last word of a Vietnamese name ("Nguyễn Văn An" → "An"), set in Cá nhân hóa.
+  const givenName = store.get(NAME_KEY, "").trim().split(/\s+/).pop() ?? "";
+  const telegramMissing = Boolean(telegram?.configured && !telegram.connected);
+
+  const homeBelow = home && !projectId && (
+    <div className="home-below">
+      <div className="suggestions" role="group" aria-label="Câu hỏi gợi ý">
+        {SUGGESTIONS.map(text => <button key={text} type="button" disabled={busy} onClick={() => composer.current?.insert(text)}>{text}</button>)}
+      </div>
+      {healthText.error ? (
+        <div className="home-notice" role="status">
+          {NOTICE_ICON}
+          <p><strong>BK-Agent để ý thấy:</strong> chưa kết nối được ứng dụng local, nên chưa tra cứu được tài liệu. Hãy mở lại app rồi tải lại trang.</p>
+          <button type="button" className="mbtn dark" onClick={() => window.location.reload()}>Tải lại trang</button>
+        </div>
+      ) : telegramMissing && (
+        <div className="home-notice" role="status">
+          {NOTICE_ICON}
+          <p><strong>BK-Agent để ý thấy:</strong> bạn chưa kết nối Telegram, nên lịch cá nhân sẽ không có tin nhắn nhắc hẹn.</p>
+          <button type="button" className="mbtn dark" onClick={() => { resumeAfterTelegram.current = false; setTelegramOpen(true); }}>Kết nối Telegram</button>
+          <a className="mbtn" href="/connections">Để sau</a>
+        </div>
+      )}
+      <div className="home-cards">
+        <section className="home-card" aria-label="Việc nhanh">
+          <h2>Việc nhanh</h2>
+          {QUICK_TASKS.map(item => (
+            <button key={item.title} type="button" className="home-task" disabled={busy} onClick={() => composer.current?.insert(item.prompt)}>
+              <strong>{item.title}</strong><span>{item.hint}</span>
+            </button>
+          ))}
+        </section>
+        <section className="home-card" aria-label="Cuộc trò chuyện gần đây">
+          <h2>Gần đây</h2>
+          {sessions?.length ? (
+            <ul className="home-recent">
+              {sessions.slice(0, HOME_RECENT).map(item => (
+                <li key={item.id}>
+                  <button type="button" title={item.title} disabled={busy} onClick={() => switchTo(item.id)}>
+                    {Icons.chat}<span>{item.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="home-empty">{sessionsError || "Chưa có cuộc trò chuyện nào. Hỏi một câu để bắt đầu."}</p>}
+          <button type="button" className="home-card-link" onClick={openSearch} aria-keyshortcuts="Control+K">
+            <span>Tìm mọi cuộc trò chuyện</span><kbd>Ctrl K</kbd></button>
+        </section>
+        <section className="home-card dark" aria-label="Tình trạng hệ thống">
+          <h2>Tình trạng hệ thống</h2>
+          <div className="home-stats">
+            <div><strong>{healthText.documents ?? "–"}</strong><span>đoạn tài liệu</span></div>
+            <div><strong>{sessions ? `${sessions.length}${sessionsNext !== null ? "+" : ""}` : "–"}</strong><span>cuộc trò chuyện</span></div>
+          </div>
+          <ul className="home-status">
+            <li className={healthText.error ? "bad" : healthText.documents ? "good" : ""}>
+              <span>Tài liệu quy chế</span><b>{healthText.error ? "mất kết nối" : healthText.documents ? "sẵn sàng" : "đang kiểm tra…"}</b>
+            </li>
+            <li className={telegram?.connected ? "good" : telegram?.configured ? "bad" : ""}>
+              <span>Telegram nhắc lịch</span><b>{telegram ? (telegram.connected ? "đã kết nối" : telegram.configured ? "chưa kết nối" : "chưa cấu hình") : "—"}</b>
+            </li>
+            {(google?.connected || google?.expired) && (
+              <li className={google.connected ? "good" : "bad"}>
+                <span>Google Calendar</span><b>{google.connected ? "đã kết nối" : "hết phiên đăng nhập"}</b>
+              </li>
+            )}
+          </ul>
+          <a className="home-card-link" href="/connections"><span>Quản lý kết nối</span><span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </div>
+  );
   const shown = showAll ? sessions ?? [] : (sessions ?? []).slice(0, RECENT);
 
   const sidebar = <>
@@ -376,17 +469,15 @@ export function ChatPage() {
           </>}
       </div>
     </section>
-    <section className="sidebar-note">
-      <p>{project ? `${project.subject || "Dự án học tập"} · ${project.student_goal || "Chưa đặt mục tiêu"}`
-        : "Ra lệnh trong chat để quản lý lịch cá nhân, nhận nhắc qua Telegram, chuẩn bị đăng ký HUST hoặc tra cứu tài liệu."}</p>
-      <span className={`status${healthText.error ? " error" : ""}`}>{healthText.text}</span>
-    </section>
+    {/* The status is shown under the student's name (Shell ``status``); a project adds its subject and goal. */}
+    {project && <p className="sidebar-note">{`${project.subject || "Dự án học tập"} · ${project.student_goal || "Chưa đặt mục tiêu"}`}</p>}
   </>;
 
   return (
-    <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar} status={healthText.text}
+    <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar}
+           status={<span className={`app-menu-health${healthText.error ? " error" : ""}`}>{healthText.text}</span>}
            onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete}>
-      <section className={`chat-panel${projectId ? " in-project" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
+      <section className={`chat-panel${projectId ? " in-project" : ""}${home ? " is-home" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
         <header className="topbar">
           <div className="chat-title-wrap">
             <h1 className="chat-title">
@@ -406,16 +497,13 @@ export function ChatPage() {
         {telegram?.delivery_review && <DeliveryReview review={telegram.delivery_review} onChange={refreshTelegram} />}
         <div ref={messages} className="messages">
           {!turns.length && !projectId && <ModelHint />}
-          {!turns.length && (
-            <article className="message assistant welcome">
+          {home && (
+            <article className={`message assistant welcome${projectId ? " in-project" : ""}`}>
               <div className="avatar">BK</div>
               <div className="bubble">
-                {projectId ? <p>Cùng học trong dự án này nhé. Bạn muốn bắt đầu từ đâu?</p> : <>
-                  <p>Xin chào! Mình có thể giúp gì cho bạn hôm nay?</p>
-                  <p>Hỏi học vụ, tạo lịch cá nhân, soạn đơn/email hoặc gửi tài liệu để cùng bắt đầu.</p>
-                  <div className="suggestions">
-                    {SUGGESTIONS.map(text => <button key={text} type="button" disabled={busy} onClick={() => { void ask(text); }}>{text}</button>)}
-                  </div>
+                {projectId ? <p className="home-greeting">Cùng học trong dự án này nhé. Bạn muốn bắt đầu từ đâu?</p> : <>
+                  <p className="home-greeting">{givenName ? `Xin chào ${givenName}, hôm nay cần gì?` : "Xin chào! Hôm nay cần gì?"}</p>
+                  <p className="home-lead">Hỏi về quy chế, hoặc nhờ làm một việc: tạo lịch, soạn đơn/email, gửi tài liệu… không cần hỏi chính xác.</p>
                 </>}
               </div>
             </article>
@@ -428,6 +516,7 @@ export function ChatPage() {
                   placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…" : asked ? "Trả lời BK-Agent…" : "Bạn cần giúp gì hôm nay?"}
                   onSend={(question, file) => ask(question, { file })}
                   modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
+        {homeBelow}
       </section>
       <TelegramDialog open={telegramOpen} status={telegram} refresh={refreshTelegram}
                       onClose={() => setTelegramOpen(false)}

@@ -5,16 +5,18 @@ import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
 import { Shell } from "../layout/Shell";
+import { Icons } from "../layout/icons";
 import { ToolEditor } from "./ToolEditor";
 import { NAME, paramLabel, type Endpoint, type PendingCall, type Server, type Tool } from "./types";
 import "./mcp.css";
+import { askConfirm } from "../layout/popup";
 
 const encode = encodeURIComponent;
 const POLL_MS = 2000;
 
 function Explainer() {
   return (
-    <details className="mcp-explainer" open>
+    <details className="mcp-explainer">
       <summary>MCP là gì?</summary>
       <ul>
         <li><b>MCP tool</b> là một lớp bọc (wrapper) quanh một API, để agent rất dễ giao tiếp: có tên, mô tả để agent
@@ -172,7 +174,7 @@ export function McpPage() {
     await load().catch(error => setMessage(error.message));
   };
   const remove = async (path: string, question: string, done: string) => {
-    if (!window.confirm(question)) return;
+    if (!await askConfirm(question, { title: "Xóa?", confirmLabel: "Xóa", danger: true })) return;
     try {
       await api(path, { method: "DELETE" });
       await saved(done);
@@ -217,7 +219,6 @@ export function McpPage() {
   return (
     <Shell active="/mcp" className="connections-shell">
       <section className="connections-panel">
-        <header className="connections-topbar"><a href="/" className="back-link">← Trò chuyện</a><span>Không gian cá nhân</span></header>
         <div className="connections-content">
           <div className="connections-heading"><div>
             <p className="section-label">CHUẨN HÓA TOOL</p><h1>MCP</h1>
@@ -227,7 +228,7 @@ export function McpPage() {
           <Approvals calls={calls} busy={busy} onStep={step} />
           <div className="connections-toolbar">
             <p className="mcp-muted">Thư mục <code>mcp_servers/</code> · {servers?.length ?? 0} server</p>
-            <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>＋ Thêm MCP server</button>
+            <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>{Icons.mcp}<span>Thêm MCP server</span></button>
           </div>
           {message && <p className="connection-message" role="status">{message}</p>}
           {editing?.kind === "server" && !editing.server &&
@@ -270,6 +271,8 @@ export function McpPage() {
                 {editing?.kind === "server" && editing.server?.name === server.name &&
                   <ServerForm server={server} onSaved={saved} onCancel={() => setEditing(null)} />}
                 {server.errors.map(error => <p key={error} className="connection-message">Tệp lỗi, tool không được phục vụ: {error}</p>)}
+                <details className="mcp-tools-wrap">
+                <summary>{server.remote_url ? server.remote_tools?.length ?? 0 : server.tools.length} tool</summary>
                 {server.remote_url ? <ul className="mcp-tools">
                   {(server.remote_tools ?? []).map(tool => (
                     <li key={tool.name} className="mcp-tool">
@@ -311,6 +314,7 @@ export function McpPage() {
                   : !server.builtin &&
                     <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool: null })}>＋ Thêm tool</button>}
                 </>}
+                </details>
               </article>
             ))}
         </div>

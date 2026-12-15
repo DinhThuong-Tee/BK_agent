@@ -8,6 +8,7 @@ import { api, json } from "../api/client";
 import { OllamaSetup, type Ollama } from "../chat/ModelHint";
 import { Select } from "../layout/Select";
 import { Shell } from "../layout/Shell";
+import { askConfirm } from "../layout/popup";
 
 export type ModelType = "llm" | "embedding" | "ocr";
 export type Options = {
@@ -269,8 +270,9 @@ export function ModelSettingsPage() {
     if (ok) setTab(draft.type);
     return ok;
   };
-  const remove = (model: Model) => {
-    if (!window.confirm(`Xóa ${label(model)}? Key đã lưu của model này cũng bị xóa.`)) return;
+  const remove = async (model: Model) => {
+    if (!await askConfirm(`Xóa ${label(model)}? Key đã lưu của model này cũng bị xóa.`,
+                          { title: "Xóa model?", confirmLabel: "Xóa", danger: true })) return;
     void write(`/v1/models/items/${model.id}/remove`, {});
   };
   const setTask = (task: Task, id: string) => {
@@ -285,7 +287,6 @@ export function ModelSettingsPage() {
   return (
     <Shell active="/settings/models" className="connections-shell">
       <section className="connections-panel">
-        <header className="connections-topbar"><a href="/" className="back-link">← Trò chuyện</a><span>Không gian cá nhân</span></header>
         <div className="connections-content model-settings">
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Cài đặt model</h1>

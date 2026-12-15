@@ -1,9 +1,10 @@
 // Conversation search (Ctrl+K): lists /v1/chat/sessions (a project's own in its chat); picking one opens it in the
 // chat page. The results are a plain list of buttons (Tab / arrow keys), not an ARIA listbox. The list comes a page
-// (50) at a time; "Xem thêm" loads the next. Each row can be deleted after a window.confirm.
+// (50) at a time; "Xem thêm" loads the next. Each row can be deleted after askConfirm (layout/popup.ts).
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
+import { DELETE_CHAT, deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
 import { Icons } from "./icons";
+import { askConfirm } from "./popup";
 
 export function SearchDialog({ open, projectId = null, onClose, onOpen, onDeleted }: {
   open: boolean; projectId?: string | null; onClose: () => void; onOpen: (id: string) => void;
@@ -37,7 +38,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
   };
 
   const remove = async (item: Session) => {
-    if (!window.confirm(deleteQuestion(item.title, projectId))) return;
+    if (!await askConfirm(deleteQuestion(item.title, projectId), DELETE_CHAT)) return;
     try {
       await deleteSession(item.id, projectId);
     } catch (cause) {

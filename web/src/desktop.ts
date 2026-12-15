@@ -8,6 +8,7 @@
  *   one-time handoff link from /connect (app/core/oauth/handoff.py); the window waits for the result.
  */
 import { api } from "./api/client";
+import { showToast } from "./layout/popup";
 
 export type DesktopApi = {
   open_external(url: string): Promise<boolean>;
@@ -52,10 +53,15 @@ async function saveLink(bridge: DesktopApi, anchor: HTMLAnchorElement): Promise<
   const name = anchor.getAttribute("download") || "";
   if (name.toLowerCase().endsWith(".zip") || response.headers.get("Content-Type")?.startsWith("application/zip")) {
     if (!bridge.save_zip) throw new Error("save_zip");
-    await bridge.save_zip(name || "skill.zip", base64(new Uint8Array(await response.arrayBuffer())));
+    saved(await bridge.save_zip(name || "skill.zip", base64(new Uint8Array(await response.arrayBuffer()))));
     return;
   }
-  await bridge.save_text(name || "ban-nhap.txt", await response.text());
+  saved(await bridge.save_text(name || "ban-nhap.txt", await response.text()));
+}
+
+/** The bridge answers the saved path, or "" when the student closed the Save dialog. */
+function saved(path: string): void {
+  if (path) showToast(`Đã lưu tệp: ${path}`, "success");
 }
 
 /** Installed once at start-up; a capturing listener so it runs before React's handlers and the default action. */
@@ -68,7 +74,7 @@ export function installDesktopLinks(doc: Document = document): void {
     const route = routeLink(anchor.href, anchor.target, anchor.hasAttribute("download"), window.location.origin);
     if (route === "default") return;
     event.preventDefault();
-    if (route === "save") void saveLink(bridge, anchor).catch(() => window.alert("Không lưu được tệp."));
+    if (route === "save") void saveLink(bridge, anchor).catch(() => showToast("Không lưu được tệp.", "error"));
     else if (route === "window") window.location.assign(anchor.href);
     else void bridge.open_external(anchor.href);
   }, true);

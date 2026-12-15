@@ -4,6 +4,7 @@
 // file of the folder, scripts/ included, for built-in and extension skills alike (owner, 2026-12-11).
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
+import { Icons } from "../layout/icons";
 import { Markdown } from "../chat/Markdown";
 import { buildTree, formatSize, isMainFile, parentsOf, splitFrontMatter, type SkillFile, type TreeNode } from "./tree";
 
@@ -125,7 +126,7 @@ export function SkillFolder({ skillId, source: kind = "builtin", onBack }: {
           <div className="skill-folder-title">
             <h2>{data.name}</h2>
             <a className="connection-action skill-download" href={downloadPath(kind, skillId)} download={`${skillId}.zip`}
-               aria-label={`Tải skill ${data.name} về (.zip)`}>Tải về</a>
+               aria-label={`Tải skill ${data.name} về (.zip)`}>{Icons.download}<span>Tải về</span></a>
           </div>
           <p>{data.description}</p>
           <p className="skill-folder-meta"><code>{data.root ?? `skills/${data.folder}/`}</code>

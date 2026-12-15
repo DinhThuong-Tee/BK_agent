@@ -61,7 +61,6 @@ export function PersonalizationPage() {
   return (
     <Shell active="/settings/personal" className="connections-shell">
       <section className="connections-panel">
-        <header className="connections-topbar"><a href="/" className="back-link">← Trò chuyện</a><span>Không gian cá nhân</span></header>
         <div className="connections-content model-settings personal-settings">
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Cá nhân hóa</h1>

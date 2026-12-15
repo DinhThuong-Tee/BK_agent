@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConnectionsPage } from "./ConnectionsPage";
 
@@ -84,7 +84,6 @@ describe("ConnectionsPage", () => {
 
   it("removes an expired mailbox from Của bạn with Gỡ", async () => {
     stubLocation();
-    vi.spyOn(window, "confirm").mockReturnValue(true);
     const calls = server({
       "GET /v1/google/status?check=true": { configured: true, connected: false },
       "GET /v1/telegram/status": { connected: false },
@@ -94,6 +93,7 @@ describe("ConnectionsPage", () => {
     });
     render(<ConnectionsPage />);
     fireEvent.click(await screen.findByRole("button", { name: "Gỡ Gmail" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "Gỡ kết nối?" })).getByRole("button", { name: "Gỡ" }));
     await waitFor(() => expect(screen.getByText("Đã gỡ Gmail.")).toBeTruthy());
     expect(calls.some(call => call.url === "/v1/student-requests/mail/gmail/disconnect")).toBe(true);
   });

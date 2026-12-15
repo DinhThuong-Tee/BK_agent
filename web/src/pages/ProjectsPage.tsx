@@ -113,7 +113,8 @@ export function ProjectsPage() {
       <section className="connections-panel">
         <div className={`connections-content project-content${editing ? " project-content--edit" : ""}`}>
           <div className="connections-heading project-index-heading">
-            <h1>Dự án</h1>
+            <div><p className="section-label">Không gian học tập</p><h1>Dự án</h1>
+              <p>Mỗi dự án gom tài liệu và cuộc trò chuyện của một môn học; BK-Agent trả lời trong ngữ cảnh dự án đó.</p></div>
             <button className="skill-upload" type="button" onClick={() => setCreating(value => !value)}>＋ Dự án mới</button>
           </div>
           <div className={`project-layout${editing ? "" : " listing-only"}`}>
