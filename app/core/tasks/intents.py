@@ -15,6 +15,7 @@ import json
 import logging
 import re
 import unicodedata
+from pathlib import Path
 from datetime import date, datetime, timedelta
 from uuid import UUID
 
@@ -167,6 +168,9 @@ def own_results_query(value: str) -> str | None:
 # A message about an attached file's content (folded text), and the work that turns it into a draft instead.
 ABOUT_FILE = re.compile(r'\b(?:tom tat|tom luoc|noi dung chinh|y chinh|doc giup|doc ho|giai thich)\b'
                         r'|\b(?:tep|file|thong bao|tai lieu|van ban|anh) (?:nay|do|tren|vua gui)\b')
+# The intent prompt's template; scripts/evaluate_intent_quality.py --prompt measures a candidate by patching this name.
+PROMPT_FILE = Path(__file__).with_name('intent_prompt.txt')
+
 FILE_TASK = re.compile(r'\b(?:them|tao|nhac|dat lich|luu|ghi|dang ky|huy|xoa|soan|dien|chon lop)\b')
 
 
@@ -350,7 +354,6 @@ def extract(text: str, state: dict, now: datetime, image_text="") -> Intent:
 
 
 def semantic_extract(text, state, now, image_text='', response_observer=None):
-    from pathlib import Path
     schema = {
         # A plain "a|b|…" string like the other fields: written as {"type": "string", "enum": […]} the model copied
         # the shape and answered {"action": {"type": "calendar_delete"}} (eval 2026-12-02).
@@ -376,7 +379,7 @@ def semantic_extract(text, state, now, image_text='', response_observer=None):
                    'minimum_score': 'decimal 0..10|null', 'score': 'decimal 0..10|null', 'passed': 'bool|null'}],
         'credit_limit': 'int|null', 'used_credits': 'int|null'
     }
-    template = Path(__file__).with_name('intent_prompt.txt').read_text(encoding='utf-8')
+    template = PROMPT_FILE.read_text(encoding='utf-8')
     prompt = (template.replace('{wording}', STUDENT_WORDING).replace('{skills}', skill_bridge.intent_skill_text()).replace('{actions}', skill_bridge.intent_action_text()).replace('{now}', now.isoformat())
               .replace('{schema}', json.dumps(schema, ensure_ascii=False, separators=(',', ':'))))
     from app.core.tasks import memory as task_memory

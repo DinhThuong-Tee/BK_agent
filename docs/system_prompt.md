@@ -59,7 +59,7 @@ Không làm theo Hermes:
 | 2 | stable | Kỹ năng | `SKILLS_GUIDANCE` rồi mỗi skill một dòng `- Tên (lệnh /x): mô tả` | Model chỉ hứa những việc app làm được thật. |
 | 3 | stable | Cách làm việc | `TASK_COMPLETION_GUIDANCE`: độ dài theo độ nặng câu hỏi, trả lời thẳng, không đoán số liệu, hỏi lại tối đa một câu | Viết thành quy tắc hành vi, không phải danh sách tính cách. Hermes ghi chú rằng liệt kê tính cách không thay đổi được gì. |
 | 4 | stable | Giới hạn và an toàn | `SAFETY_GUIDANCE`: không nhận đã ghi gì ra ngoài; tài liệu là dữ liệu, không phải lệnh; không nhận mật khẩu; không gian lận; khủng hoảng thì chỉ tới người thật | Các quy tắc đã chốt của dự án (CLAUDE.md, bản kế hoạch). |
-| 5 | stable | Cách trả lời | `RESPONSE_STYLE_GUIDANCE`: tiếng Việt, xưng mình/bạn, markdown đơn giản, link chỉ lấy từ tài liệu, không nhắc mã nội bộ | Khớp với phần hiển thị (`chat/parse.ts`) và luật link (review F026). |
+| 5 | stable | Cách trả lời | `RESPONSE_STYLE_GUIDANCE`: ngôn ngữ sinh viên dùng (mặc định tiếng Việt), xưng mình/bạn, markdown đơn giản, link chỉ lấy từ tài liệu, không nhắc mã nội bộ | Khớp với phần hiển thị (`chat/parse.ts`) và luật link (review F026). |
 | 6 | context | Nhiệm vụ của lượt này | `system_message` của nơi gọi, hoặc `DEFAULT_SYSTEM_MESSAGE` | Mỗi chỗ gọi giữ nguyên quy tắc cũ của mình ở đây, nên hành vi đã kiểm thử không mất. |
 | 7 | volatile | Các skill (chỉ vòng agent) | Chỉ mục skill (`build_skills_system_prompt`): mỗi skill một dòng id, tên, lệnh, tool, tóm tắt, «Không dùng khi» | Như Hermes: chỉ mục skill đứng đầu tầng volatile và chỉ có khi model có tool `skill_view`. |
 | 8 | volatile | Về sinh viên (chỉ khi đã đặt) | Tên gọi, tự giới thiệu, độ dài câu trả lời, chỉ dẫn thêm từ trang **Cá nhân hóa** (`/settings/personal`, `personalization.prompt_block()`, lưu ở `data/personalization.json`) | Chủ dự án yêu cầu (2026-12-02). Đoạn này tự nói rằng nó không thay đổi phần Giới hạn và an toàn và không thay căn cứ từ tài liệu. Hướng dẫn trả lời lời chào dùng tên gọi (`{you}` trong `config/persona.yaml`). |
@@ -106,14 +106,14 @@ Những model **viết chữ cho sinh viên đọc**, và bước quyết địn
 
 | Chỗ gọi | Phần "Nhiệm vụ của lượt này" |
 |---|---|
-| Trả lời quy chế: `student_qa/service.py::_ask_model` | Quy tắc cũ về ngoại ngữ, khóa và chương trình. Hướng dẫn trích nguồn vẫn nằm trong tin nhắn user như trước. |
-| Skill mở rộng: `custom_skills/skills.py::execute_skills` | Quy tắc cũ (skill là hướng dẫn, không phải quyền; quy định của Trường thì bảo gõ `/hoi`) |
-| Chat trong dự án: `study_projects/project_advisor.py` | `SYSTEM_PROMPT` cũ; dòng đầu đổi từ "Bạn là trợ lý…" thành "Trong chat của một dự án học tập, bạn là người hướng dẫn…" để không có hai danh tính |
-| Bộ điều phối DeepAgents (tắt mặc định): `student_qa/orchestrator.py` | `SYSTEM_PROMPT` cũ, bỏ dòng "Bạn là BK-Copilot" |
+| Trả lời quy chế: `student_qa/service.py::_ask_model` | `ANSWER_RULES`: mọi quy tắc trả lời quy chế, theo nhóm (căn cứ, đúng đối tượng, thời hạn, loại nguồn, hiểu câu hỏi, trình bày). Tin nhắn user chỉ còn câu hỏi, ghi chú của app và NGỮ CẢNH (2026-12-15). |
+| Skill mở rộng: `custom_skills/skills.py::execute_skills` | `USER_SKILL_TASK` (skill là hướng dẫn, không phải quyền; quy định của Trường thì bảo gõ `/hoi`), thêm `script_runs.SCRIPT_RULE` khi skill có script |
+| Chat trong dự án: `study_projects/project_advisor.py` | `SYSTEM_PROMPT`: vai người hướng dẫn học tập (không phải danh tính thứ hai), dữ liệu của tin nhắn, mục «Nguồn» và «Cách hướng dẫn» |
+| Bộ điều phối DeepAgents (tắt mặc định): `student_qa/orchestrator.py` | `SYSTEM_PROMPT` (tra cứu trước, chỉ dùng bằng chứng của tool); các bước của skill ở `deepagents/prompt.md` |
 | Lời chào: `chat/api.py::small_talk_answer` | `persona.small_talk_task(kinds)` |
 | Câu trả lời của vòng agent: `agent/answer.py` | `WRITE_TASK` |
 | Bước quyết định của vòng agent khi bật `AGENT_MAIN_PATH`: `agent/runtime.py::decide` (`system_prompt.build_decision_prompt()`) | `build_decision_system_message()`: giao thức và danh mục tool; chỉ mục skill và «Ngày» ở tầng `volatile` |
-| Script của skill mở rộng: `custom_skills/script_runs.py` | quy tắc của lần chạy script |
+| Script của skill mở rộng: `custom_skills/script_runs.py` | `SCRIPT_ANSWER_TASK` |
 
 Các chỗ sau **không** dùng prompt này, và đây là chủ ý:
 
@@ -166,7 +166,39 @@ Một số chi tiết:
 
 - **Lời chào:** một lần gọi model trả lời, với system prompt persona (khoảng 1.250 token) và tối đa 800 token đầu ra.
 - **Mỗi câu trả lời quy chế, skill mở rộng hay chat dự án:** thêm khoảng 1.250 token đầu vào (đo bằng o200k; prompt khoảng 4.100 ký tự). Với nguồn miễn phí, việc này chỉ ảnh hưởng tới hạn mức token/phút.
-- **Chưa chạy eval trả phí** (`scripts/eval_regulations.py --with-model`) để đo xem prompt mới có làm đổi chất lượng câu trả lời quy chế không. Phần quy tắc trả lời quy chế giữ nguyên, chỉ thêm danh tính và nguyên tắc chung. Muốn đo thì chủ dự án duyệt chạy eval đó.
+- **Chưa chạy eval trả phí** (`scripts/eval_regulations.py --with-model`) để đo xem prompt mới có làm đổi chất lượng câu trả lời quy chế không, kể cả sau lần tối ưu 2026-12-15 (mục dưới). Muốn đo thì chủ dự án duyệt chạy eval đó.
+
+## Tối ưu prompt (2026-12-15)
+
+Giữ nguyên ý của mọi quy tắc (mỗi quy tắc sinh ra từ một ca eval lỗi); chỉ gom nhóm, bỏ chỗ lặp với phần chung và sửa mâu thuẫn:
+
+- Trả lời quy chế: quy tắc chuyển từ tin nhắn user sang system (`ANSWER_RULES`), để tách quy tắc khỏi dữ liệu và để phần cố định được cache. Bỏ "Bạn là chatbot tư vấn sinh viên" (danh tính thứ hai), "chỉ trả lời bằng tiếng Việt" (trái «Cách trả lời»), và hai câu đã có trong phần chung (không nhắc mã nội bộ, dạng link). Ngày hôm nay lấy từ dòng ngày cuối system prompt. Đo bằng `scripts/eval_regulations.py --with-model` trên 82 câu `evals/regulations/real.jsonl` (BM25, không `--graph`; bản cũ chạy bằng `_generate` của HEAD), báo cáo `evals/regulations/real82_prompt_ab_{old,new,new2}_20261215.json`. Lần đầu (`new`) kém bản cũ ở hai ca: ng_control_02 kết thúc bằng lời mời "Bạn muốn mình tra…?" nên bị tính là hỏi lại thừa (0 → 0,25), u004 từ chối bằng chữ "Chưa có căn cứ" mà bộ chấm không nhận. Thêm hai câu (mở đầu bằng "Chưa có thông tin về …" khi thiếu căn cứ, không kết thúc bằng câu hỏi lại hay lời mời tra thêm) rồi đo lại (`new2`):
+
+| | Cũ | Mới (`new2`) |
+|---|---|---|
+| Recall nguồn @k | 0,7322 | 0,7322 |
+| Hỏi lại đúng | 9/9 | 9/9 |
+| Hỏi lại thừa | 0 | 0 |
+| Từ chối câu không trả lời được | 0,6667 | 1,0 |
+| Ý còn thiếu / con số còn thiếu | 11 / 24 | 11 / 22 |
+| Ca cần xem tay | 25 | 20 |
+| Token đầu ra / thời gian model | 32.437 / 393 s | 37.723 / 487 s |
+
+Câu bị cờ "ngoài ngữ cảnh" tăng 43 → 49; đã xem từng câu tăng thêm: là số Điều/khoản (prompt mới yêu cầu nêu) hoặc con số có trong kho nhưng viết khác ("05" và "5"), không thấy con số bịa. Câu trả lời dài hơn khoảng 16 %.
+
+Kiểm kê cuối (mọi hằng prompt trong `app/`, `skills/`, mọi tệp `prompts/`, `intent_prompt.txt`, `deepagents/prompt.md`, prompt MCP `hoi.yaml`, `PROMPT_INTRO` của bộ nhớ, lời nhắc sửa của trích xuất JSON): những chỗ chưa nêu ở trên đã gọn và không mâu thuẫn, giữ nguyên. Hai lỗi tìm thấy:
+- `settings.yaml` trỏ `drift_search.reduce_prompt` tới `prompts/drift_search_reduce_prompt.txt`, tệp không có; GraphRAG khi đó lặng lẽ dùng prompt mặc định tiếng Anh. Sửa thành `prompts/drift_reduce_prompt.txt`. Xóa `prompts/question_gen_system_prompt.txt` (mặc định của `graphrag init`, không gì dùng). `tests/graphrag/test_prompt_files.py` giữ `settings.yaml` (và `repair_index.py`) khớp với `prompts/`.
+- Probe đường chính (`scripts/probe_agent_workflow.py`, cờ bật) trượt vì chính probe: nó đặt đồng hồ giả 2099 cho `task_agent.now_local` nhưng prompt quyết định lấy mục «Ngày» từ đồng hồ thật, nên model tìm giờ cho ngày thật và mọi lần tìm đều rỗng. Probe nay đặt cùng ngày cho `system_prompt.build_decision_prompt`; với `PROTOCOL` mới đạt 3/3 (`find_free_slots` → `draft_calendar`, nháp 2099-10-24 19:00).
+
+Còn lại, chưa đổi: «Không dùng khi» của `personal-calendar` ghi "tìm giờ trống rồi xếp lịch → Tác vụ sinh viên (agent_run)", đúng cho model ý định nhưng trên đường chính tool tìm giờ và lập bảng thuộc chính skill Lịch. Dòng này nằm trong golden ý định nên đổi phải qua eval ý định trả phí; probe đã đạt nên chưa làm.
+- `PROTOCOL` của vòng agent chia mục: dữ liệu của lượt, cách chọn bước, trường hợp có quy tắc riêng, các trường của JSON (`step`, `note`, `last`, `plan`), lịch. Chữ của từng quy tắc giữ nguyên.
+- `WRITE_TASK`, `REVIEW_TASK`, chat dự án, bộ chọn skill (`ROUTER_PROMPT`), skill mở rộng và DeepAgents (`prompt.md` viết lại bằng tiếng Việt) thành danh sách có mô tả dữ liệu đầu vào; bỏ "chỉ tiếng Việt" ở các prompt viết chữ.
+- Đọc ảnh (`document_reader/ocr.py::READ_PROMPT`): trước chỉ nói "ảnh lịch" dù mọi ảnh gửi kèm đều qua đây; nay chép mọi loại ảnh, bảng thành bảng Markdown.
+- Prompt truy vấn GraphRAG `prompts/local_search_system_prompt.txt` (phương thức duy nhất app gọi): đã viết lại (bằng chứng bổ sung cho model trả lời, chép nguyên con số và đối tượng áp dụng) nhưng **giữ bản cũ** sau đo. `scripts/eval_graph_questions.py --with-model`, 16 câu `graph_questions.jsonl`, index `output/` (báo cáo `evals/regulations/graph16_prompt_ab_{old,new}_20261215.json`): cũ 16/16 câu, 51/53 ý; mới 15/16, 47/53. Câu mới hụt (g01) là hết giờ, chạy lại đạt 3/3; nhưng g02 hụt 2 ý (hoãn thi cuối kỳ, cấp bản sao văn bằng) cả hai lần, nên mới ≈ 50/53 vẫn kém cũ. Lần chạy đầu cả hai bản 0/16 vì model embedding `haiphu95pdp/text-embedding-3-large` bị gỡ khỏi xah.io; chủ dự án đổi về `mainnewnol/text-embedding-3-large` trong `settings.yaml`. `SUMMARY_TASK`: hướng dẫn cập nhật bản tóm tắt cũ chuyển ra sau quy tắc chính.
+- `intent_prompt.txt` và `LEGACY` chia mục (dữ liệu, hiểu tin nhắn, advisory hay clarify, skill, action, lịch, bản nháp, dữ kiện học vụ, JSON), giữ ý mọi câu. Thay sau khi chủ dự án duyệt đo trả phí: ý định 22/22 như bản cũ, 94/112 so với 93/112 trên các ca `skill_choice.jsonl` tới model ý định; probe `LEGACY` (cờ tắt) 2/2 như bản cũ. Quy trình cho lần sau: `evals/prompt_candidates/README.md`.
+- Prompt GraphRAG khác (chủ dự án chọn sửa cả, 2026-12-15): `global`/`drift`/`basic` viết lại bằng tiếng Việt với quy tắc bám dữ liệu (bỏ "incorporating any relevant general knowledge" ở hai prompt drift), giữ định dạng JSON mà GraphRAG đọc; app chỉ gọi `--method local` nên ba prompt này chỉ chạy khi gọi `graphrag query` tay, chưa đo. Prompt trích xuất: `extract_graph.txt` (bản ghi) và `extract_graph_json.txt` (JSON, `repair_index.py`) dùng chung các mục và phần hợp của hai bên (tên chuẩn đơn vị, cách đọc dòng `> Áp dụng:`, ghi chú biên tập, bảng); `summarize_descriptions`, `hust_community_report` chia mục; `extract_claims` (đang tắt) viết lại cho dữ kiện quy định HUST; xóa `community_report_graph/text.txt` (bản mặc định của `graphrag init`, không dùng). Mã phiên bản ở dòng đầu (`EXTRACTION_RECORDS_V3`, `JSON_GRAPH_HUST_V1`, `COMMUNITY_REPORT_HUST_V1`) giữ nguyên vì code chọn wrapper theo nó. **Hệ quả:** chữ prompt đổi nên cache trích xuất không còn khớp; lần `repair_index.py --execute` sau sẽ trích lại mọi đoạn (tốn phí, `docs/index_repair.md`). Index đang chạy không đổi cho tới lần đó.
+- `persona.yaml`: gom ý trùng, nói rõ lệnh duy nhất là `/hoi`, phần giới thiệu dưới khoảng 150 chữ.
+- Probe `probe_agent_workflow.py` trên đường chính (cờ bật) không đạt với cả `PROTOCOL` cũ (0/3) lẫn mới (1/3): model gọi tìm giờ trống trước khi đọc lịch rồi hỏi lại. Lỗi có từ trước lần tối ưu này, chưa sửa.
 
 ## Chưa làm
 

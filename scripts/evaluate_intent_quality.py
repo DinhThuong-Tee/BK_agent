@@ -9,7 +9,13 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.core.tasks import intents
 from app.core.tasks.intents import semantic_extract
+
+# --prompt <file>: measure a candidate template (evals/prompt_candidates/) instead of app/core/tasks/intent_prompt.txt;
+# the live prompt and its golden stay as they are until the owner adopts the candidate.
+if '--prompt' in sys.argv:
+    intents.PROMPT_FILE = Path(sys.argv[sys.argv.index('--prompt') + 1]).resolve()
 from app.core.settings import settings
 
 NOW = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
@@ -89,7 +95,7 @@ if __name__ == '__main__':
         cases = [case for case in CASES if case[0] in failed]
         results = [row for row in previous_report['results'] if row['passed']]
     # Every file that shapes what the model sees: the prompt, the skill action lines, student wording, redaction.
-    sources = ('app/core/tasks/intents.py', 'app/core/tasks/intent_prompt.txt', 'skills/registry.py',
+    sources = ('app/core/tasks/intents.py', str(intents.PROMPT_FILE), 'skills/registry.py',
                *sorted(str(path) for path in Path('skills').glob('*/SKILL.md')),
                *sorted(str(path) for path in Path('skills').glob('*/references/cau_hoi_mau.md')),
                'app/core/persona/student_wording.py', 'app/core/pii.py')

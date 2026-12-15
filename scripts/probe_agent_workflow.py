@@ -11,7 +11,9 @@ from uuid import uuid4
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import chat_store
+from app.core.agent import prompt_builder
 from app.core.agent import runtime as agent_runtime
+from app.core.agent import system_prompt
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.study_profile.scripts import private_graph
 from app.core.tasks.task_agent import TaskAgent
@@ -21,10 +23,15 @@ from app.schemas import ChatRequest
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live', action='store_true', help='Send fictional text to the configured intent AI provider.')
+    parser.add_argument('--prompt', type=Path,
+                        help='Probe a candidate decision prompt (evals/prompt_candidates/) instead of prompt_builder.LEGACY.')
     args = parser.parse_args()
     if not args.live:
         parser.error('--live is required; this probe calls a paid AI provider with fictional text only.')
-    now = datetime.fromisoformat('2099-10-23T12:00:00+07:00')
+    if args.prompt:
+        # runtime.decide reads prompt_builder.LEGACY on every call; the live prompt and its golden stay unchanged.
+        prompt_builder.LEGACY = args.prompt.read_text(encoding='utf-8').strip()
+    now = prompt_now = datetime.fromisoformat('2099-10-23T12:00:00+07:00')
     question = 'Ngày mai tìm một tiếng trống trong khoảng 18h đến 22h để ôn môn học giả lập ZZ101, nhắc trước 20 phút; đọc lịch trước rồi lập bảng cho tôi chốt.'
     shapes = []
     original_decide = agent_runtime.decide
@@ -39,6 +46,11 @@ def main():
             shapes.append({'format': 'not-json'})
     def decide(context, timeout):
         return original_decide(context, timeout, response_observer=observe)
+    # The main path's decision prompt carries its own «Ngày» table from the real clock: it must show the same
+    # fictional day as task_agent.now_local, or the model plans for today and every 2099 slot search is empty.
+    original_prompt = system_prompt.build_decision_prompt
+    def decision_prompt(now=None):
+        return original_prompt(now or prompt_now)
     with tempfile.TemporaryDirectory(prefix='fictional-agent-probe-') as directory:
         root = Path(directory)
         with patch.object(chat_store, 'DB_PATH', root / 'chat.db'), \
@@ -46,6 +58,7 @@ def main():
              patch.object(telegram_calendar, 'DB_PATH', root / 'calendar.db'), \
              patch('app.core.tasks.task_agent.now_local', return_value=now), \
              patch.object(agent_runtime, 'decide', side_effect=decide), \
+             patch.object(system_prompt, 'build_decision_prompt', side_effect=decision_prompt), \
              patch.object(telegram_calendar, 'save_events') as save:
             private_graph.index_event({'id': str(uuid4()), 'title': 'Fictional class ZZ999', 'day': '2099-10-24',
                                        'start': '18:00', 'end': '19:00', 'reminder_minutes': 15}, source='user-confirmed')

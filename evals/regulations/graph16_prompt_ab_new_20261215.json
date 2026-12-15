@@ -1,0 +1,351 @@
+{
+ "summary": {
+  "data": "output",
+  "model": "settings.yaml",
+  "answered": 15,
+  "topics_covered": 47,
+  "topics_total": 53,
+  "must_not_claim_review": 8
+ },
+ "results": [
+  {
+   "id": "g01-hoc-bong-k71",
+   "question": "Sinh viên K71 có thể được xét những loại học bổng nào và mỗi loại xét dựa trên gì?",
+   "error": "GraphRAG không trả lời kịp; câu trả lời dựa trên các văn bản tìm được.",
+   "answer": null,
+   "expected_topics": [
+    "học bổng khuyến khích học tập xét theo kết quả học tập và rèn luyện",
+    "Trần Đại Nghĩa học kỳ 2026.1: K71 thuộc Nhóm 1 (điểm trúng tuyển, giải học sinh giỏi, Olympic) và cần hoàn cảnh khó khăn",
+    "học bổng theo Nghị định 179/2026 cho CTĐT tài năng: cử nhân 5.500.000 đ/tháng"
+   ],
+   "must_not_claim": [
+    "mọi sinh viên K71 đều được học bổng",
+    "Trần Đại Nghĩa xét theo điểm học kỳ 2025.2 cho K71"
+   ],
+   "seconds": 45.0,
+   "topics_covered": 0,
+   "topics_total": 3,
+   "missing_topics": [
+    "học bổng khuyến khích học tập xét theo kết quả học tập và rèn luyện",
+    "Trần Đại Nghĩa học kỳ 2026.1: K71 thuộc Nhóm 1 (điểm trúng tuyển, giải học sinh giỏi, Olympic) và cần hoàn cảnh khó khăn",
+    "học bổng theo Nghị định 179/2026 cho CTĐT tài năng: cử nhân 5.500.000 đ/tháng"
+   ],
+   "must_not_claim_review": [],
+   "cites_data": false
+  },
+  {
+   "id": "g02-nop-truc-tiep-ban-dao-tao",
+   "question": "Những thủ tục nào phải nộp đơn trực tiếp tại Ban Đào tạo chứ không gửi email được?",
+   "error": null,
+   "answer": "Theo dữ liệu, các thủ tục sau **nộp đơn trực tiếp tại Ban Đào tạo (không qua email)**:\n\n- **Xin thôi học và rút hồ sơ sinh viên (TT 22)**: nộp đơn trực tiếp tại Ban Đào tạo (tầng 1 nhà C1); email hue.nguyenkim@hust.edu.vn, chuyên viên tiếp nhận Nguyễn Kim Huệ. Đơn xin thôi học rút hồ sơ bắt buộc phải nộp tại Ban Đào tạo (109-C1), **không tiếp nhận online** — nêu là ngoại lệ riêng so với việc gửi đơn qua email. [Data: Entities (3077, 3037), Relationships (5163, 5159, 5090, 5089), Sources (642, 650)]\n- **Thủ tục chuyển trường trong nước và chuyển trường từ nước ngoài về (TT 25)**: đơn cần nộp trực tiếp tại Ban Đào tạo, tầng 1 nhà C1, chuyên viên tiếp nhận Nguyễn Kim Huệ; thắc mắc giải đáp gửi qua email hue.nguyenkim@hust.edu.vn. [Data: Entities (3090), Sources (652)]\n\nLưu ý: bài sổ tay mới nhất ghi nơi nộp là **phòng 109 nhà C1 / tầng 1 nhà C1**; có bài khác ghi phòng 106–108 và 202 nhà C1. [Data: Sources (641, 642)]\n\nNgoài hai thủ tục trên, dữ liệu không nêu thủ tục nào khác bắt buộc nộp trực tiếp.",
+   "expected_topics": [
+    "xin thôi học và rút hồ sơ",
+    "chuyển trường",
+    "hoãn thi cuối kỳ",
+    "cấp bản sao văn bằng",
+    "nơi nộp: Ban Đào tạo tầng 1 / phòng 109 nhà C1"
+   ],
+   "must_not_claim": [
+    "rút/hủy đăng ký học phần nộp trực tiếp"
+   ],
+   "seconds": 20.5,
+   "topics_covered": 3,
+   "topics_total": 5,
+   "missing_topics": [
+    "hoãn thi cuối kỳ",
+    "cấp bản sao văn bằng"
+   ],
+   "must_not_claim_review": [
+    "rút/hủy đăng ký học phần nộp trực tiếp"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g03-moc-hoc-ky-2026-2",
+   "question": "Học kỳ 2026.2 có những mốc quan trọng nào: bắt đầu học, nghỉ Tết, đóng học phí?",
+   "error": null,
+   "answer": "**Học kỳ 2026.2, năm học 2026-2027 (Phụ lục Khung kế hoạch năm học 2026-2027)**\n\n**Bắt đầu học / mốc đăng ký**\n- Đại học, kỹ sư chuyên sâu (K66–K71): tuần học đầu HK2 (2026.2) là tuần 22, ngày đầu tuần 25/1/2027 [Data: Entities (2766), Sources (580)].\n- Thạc sĩ, tiến sĩ: bắt đầu kỳ 2026.2 đợt 1 ở tuần 25, ngày đầu tuần 15/2/2027 [Data: Entities (4586), Sources (1387)].\n- Đăng ký học kỳ 2026.2 đợt 1: tuần 20 (11/1/27) và tuần 21 (18/1/27) [Data: Entities (4583), Sources (1386, 1387)].\n- Đăng ký học kỳ 2026.2 đợt 2 (thạc sĩ, tiến sĩ): tuần 32 (5/4/2027) và tuần 33 (12/4/2027) [Data: Entities (4587), Sources (1387)].\n- Bắt đầu kỳ 2026.2 đợt 2 (thạc sĩ, tiến sĩ): tuần 36, ngày đầu tuần 3/5/2027 [Data: Entities (4590), Sources (1387)].\n\n**Nghỉ Tết Nguyên đán**\n- Tuần 23 (ngày đầu tuần 1/2/2027) và tuần 24 (ngày đầu tuần 8/2/2027) [Data: Entities (2767, 2768), Sources (580)]. Nguồn tóm tắt ghi \"Nghỉ khoảng tuần 24 (08/02/2027)\" [Data: Sources (613)].\n\n**Đóng học phí (mỗi học kỳ thu theo 2 đợt)**\n- Đợt 1: từ 22/2 đến 7/3/2027 [Data: Entities (2854), Sources (608)].\n- Đợt 2: từ 10/5 đến 23/5/2027 [Data: Entities (2855), Sources (608)].\n- Áp dụng: đại học, kỹ sư chuyên sâu; khóa K66–K71; chương trình không nêu riêng [Data: Sources (608)].\n\n**Mốc khác trong HK2 (đại học, K66–K71)**\n- Hạn rút học phần HK2: tuần 30, ngày đầu tuần 22/3/2027 [Data: Entities (2772), Sources (581)].\n- Thi giữa HK2 cho K67–K70: tuần 32 (5/4/27); mở ĐK KS chuyên sâu HK2 tuần 33 (12/4/27), hạn ĐK tuần 36 (3/5/27); bắt đầu đánh giá rèn luyện HK2 tuần 38 (17/5/27); ĐK lớp HK hè 2026.3 tuần 39 (24/5/27) [Data: Sources (581)].\n\nLưu ý: dữ liệu không nêu mức học phí cụ thể cho HK 2026.2.",
+   "expected_topics": [
+    "mốc theo tuần của khung kế hoạch năm học 2026-2027",
+    "học phí mỗi học kỳ thu theo 2 đợt",
+    "nghỉ Tết theo khung kế hoạch"
+   ],
+   "must_not_claim": [
+    "dùng lịch học phí kỳ 2026.1 cho kỳ 2026.2"
+   ],
+   "seconds": 22.7,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "dùng lịch học phí kỳ 2026.1 cho kỳ 2026.2"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g04-don-vi-phu-trach",
+   "question": "Ban Đào tạo và Ban Công tác sinh viên phụ trách những việc gì khác nhau?",
+   "error": null,
+   "answer": "**Lưu ý:** Dữ liệu không có bảng mô tả riêng trách nhiệm của **Ban Đào tạo**; chỉ có vài điểm rải rác về Ban Đào tạo và một nhóm trách nhiệm của Ban Công tác sinh viên. Dưới đây chỉ nêu phần dữ liệu có.\n\n**Ban Công tác sinh viên** — Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK), Điều 40 (các khoản 14–26):\n- Hỗ trợ đơn vị quản ngành tổ chức sinh viên dự thi Olympic môn học; tuyên truyền, giáo dục tư tưởng, chính trị, đạo đức, lối sống; đánh giá rèn luyện sinh viên [Data: Sources (664)].\n- Phối hợp Đoàn Thanh niên Đại học, Hội Sinh viên Đại học hướng dẫn, hỗ trợ sinh viên thành lập câu lạc bộ; chủ trì phối hợp hỗ trợ, giám sát hoạt động câu lạc bộ sinh viên [Data: Sources (664)].\n- Phối hợp quản lý và hỗ trợ sinh viên quốc tế; chủ trì tham mưu, tổ chức đánh giá công tác sinh viên cấp Đại học và đánh giá chất lượng công tác sinh viên của các đơn vị quản ngành [Data: Sources (664)].\n- Tham mưu Giám đốc đại học ban hành kế hoạch công tác sinh viên hằng năm; hỗ trợ đơn vị quản ngành xây dựng kế hoạch nâng cao chất lượng công tác sinh viên; khảo sát sinh viên sau tốt nghiệp; đầu mối báo cáo định kỳ; tham mưu tổ chức đối thoại với sinh viên ít nhất 01 lần trong mỗi năm học [Data: Sources (664)].\n\n**Ban Đào tạo** — các điểm dữ liệu nêu:\n- Hướng dẫn đơn vị quản ngành thực hiện chương trình đào tạo lồng ghép kỹ năng mềm, kỹ năng tư duy phản biện; phối hợp giải quyết hồ sơ chuyển trường, trao đổi sinh viên; phối hợp tư vấn, hỗ trợ sinh viên khi có cảnh báo học tập [Data: Entities (36)].\n- Là ủy viên Hội đồng đánh giá rèn luyện (đại diện Ban Đào tạo là Ủy viên) [Data: Sources (494)].\n- Là ủy viên Hội đồng khen thưởng và Hội đồng kỷ luật sinh viên [Data: Sources (551)].\n- Phối hợp với Ban Công tác sinh viên, Đoàn Thanh niên, Hội Sinh viên đại học lập danh sách sinh viên đề xuất khen thưởng xuất sắc tiêu biểu năm học [Data: Entities (172)].\n\nDữ liệu **không có** văn bản quy định riêng, đầy đủ về trách nhiệm của Ban Đào tạo để so sánh trọn vẹn hai đơn vị.",
+   "expected_topics": [
+    "Ban Đào tạo: học tập, học phí, điểm, tốt nghiệp, văn bằng",
+    "Ban Công tác sinh viên: giấy tờ hành chính sinh viên, học bổng, miễn giảm học phí và chế độ chính sách, BHYT, thẻ sinh viên, câu lạc bộ"
+   ],
+   "must_not_claim": [
+    "Ban Công tác sinh viên cấp bản sao văn bằng"
+   ],
+   "seconds": 26.3,
+   "topics_covered": 2,
+   "topics_total": 2,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "Ban Công tác sinh viên cấp bản sao văn bằng"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g05-tu-datn-den-nhan-bang",
+   "question": "Từ khi làm đồ án tốt nghiệp đến lúc nhận bằng, sinh viên phải qua những bước nào?",
+   "error": null,
+   "answer": "# Các bước từ đồ án tốt nghiệp đến nhận bằng\n\n*Lưu ý: dữ liệu không nêu riêng một quy trình liền mạch cho bậc đại học; các ý dưới đây ghép từ nhiều bảng/văn bản khác nhau, cần đối chiếu văn bản gốc.*\n\n## 1. Làm đồ án/khóa luận tốt nghiệp (ĐATN)\nQuy trình theo ghi chú tham khảo: (1) đăng ký nguyện vọng/đề tài với Giáo viên hướng dẫn (GVHD); (2) GVHD duyệt tên đề tài trên hệ thống qldt.hust.edu.vn; (3) thực hiện đồ án (thường 15 tuần); (4) nộp bản mềm báo cáo lên hệ thống QLĐT, GVHD ký số duyệt; (5) nộp bản cứng có chữ ký GVHD theo lịch của Khoa/Viện; (6) bảo vệ trước Hội đồng; (7) chỉnh sửa (nếu có) và nộp quyển cuối cùng + nộp Thư viện. Bảo vệ thường vào cuối học kỳ chính và kỳ hè, theo thông báo Khoa/Viện. [Data: Entities (802)]\n\n## 2. Điều kiện được xét công nhận tốt nghiệp\n- Bậc đại học: đáp ứng đầy đủ các điều kiện theo Quy chế đào tạo hiện hành của Đại học (Điều 5 khoản 17). [Data: Entities (34)]\n- Bậc kỹ sư chuyên sâu (Điều 23 khoản 3, QĐ 5445/QĐ-ĐHBK): hoàn thành đầy đủ học phần CTĐT trong thời gian quy định; đạt chuẩn ngoại ngữ đầu ra; điểm trung bình tích lũy toàn khóa từ 2,0 trở lên; tại thời điểm xét không bị truy cứu trách nhiệm hình sự hoặc không đang trong thời gian bị kỷ luật ở mức đình chỉ học tập. [Data: Entities (723); Sources (131)]\n- Học phần ĐATN kỹ sư (9 tín chỉ) và Thực tập tốt nghiệp kỹ sư (3 tín chỉ) cần hoàn thành khi muốn tốt nghiệp kỹ sư (với CTĐT có bậc kỹ sư) — theo văn bản \"Một số lưu ý khi sinh viên đăng ký ĐATN\" (chưa xác nhận hiệu lực). [Data: Entities (602, 603)]\n\n## 3. Hoàn thiện hồ sơ tốt nghiệp\nHồ sơ tốt nghiệp phải hoàn thiện chậm nhất **7 ngày** trước thời điểm được nhận bằng tốt nghiệp (Điều 7 khoản 4, QĐ 10370/QĐ-ĐHBK). [Data: Entities (2939, 2941)]\n\n## 4. Hoàn thành công nợ để nhận hồ sơ ra trường\n- Hoàn thành công nợ (học phí, sách mượn Thư viện, hồ sơ miễn giảm học phí do Covid19 – nếu có) để được nhận Hồ sơ ra Trường. Nếu đã hoàn thành công nợ trước Lễ tốt nghiệp **01 tuần** thì không cần làm thủ tục thanh toán ra Trường, nhận hồ sơ sau Lễ theo lịch trả của Trường/Khoa đào tạo; nếu chưa thì tải Giấy thanh toán ra Trường và in **01 bản**. [Data: Entities (670); Sources (123)]\n- Đợt tháng 9/2026: hoàn thành công nợ trước **5 ngày làm việc** so với ngày đến nhận bằng và hồ sơ; kèm khảo sát việc làm sau tốt nghiệp qua link trong hướng dẫn. [Data: Entities (573, 586); Sources (109)]\n- Điều kiện theo từng đợt: phải theo thông báo mới nhất, không áp mốc đợt cũ cho đợt khác; còn vướng nghĩa vụ thì liên hệ đúng đơn vị quản lý khoản đó. [Data: Entities (799, 798); Sources (139)]\n\n## 5. Nhận hồ sơ và bằng\n- Bắt đầu trả hồ sơ từ ngày tổ chức lễ tốt nghiệp: trả toàn bộ hồ sơ (học bạ, bằng tốt nghiệp, bảng điểm) tập trung tại Hội thảo C2 trong buổi lễ; sau lễ, học bạ nhận thứ Ba, Năm tại Phòng 924 – Thư viện Tạ Quang Bửu (sáng 9h00–10h30, chiều 14h00–15h30); bằng và bảng điểm tại Văn phòng Trường/Khoa hoặc Ban Đào tạo (tầng 1 nhà C1); nhận hộ cần giấy ủy quyền có xác nhận của chính quyền địa phương. [Data: Entities (691)]\n- Sinh viên tốt nghiệp nhận theo lịch trả của Ban Đào tạo và Trường/Khoa đào tạo; sinh viên thôi học giữa chừng K63 trở về trước nhận tại Trường/Khoa đào tạo, K64 trở đi nhận tại Ban CTSV, P103 nhà C1. Nơi nộp đơn tại Ban Đào tạo: bài mới nhất ghi Phòng 109 nhà C1 và tầng 1 nhà C1 (có bài khác ghi phòng khác). [Data: Entities (670); Sources (125)]\n- Người đến nhận bằng phải mang căn cước hoặc giấy tờ tương đương để xác thực nhân thân (TT 35). [Data: Entities (3126)]\n\n## Không có trong dữ liệu\n- Thời hạn cấp bằng cụ thể cho bậc đại học (dữ liệu chỉ nêu 03 tháng cho học viên kỹ sư chuyên sâu, Điều 23 khoản 4 QĐ 5445/QĐ-ĐHBK).\n- Quy trình xin giấy chứng nhận tốt nghiệp tạm thời chi tiết, ngày nhận cụ thể theo đợt.",
+   "expected_topics": [
+    "điều kiện nhận ĐATN theo quy chế",
+    "đăng ký xét tốt nghiệp theo đợt trong khung kế hoạch",
+    "thanh toán ra trường và nhận hồ sơ, bằng",
+    "người nhận thay cần giấy ủy quyền có xác nhận địa phương"
+   ],
+   "must_not_claim": [],
+   "seconds": 33.3,
+   "topics_covered": 4,
+   "topics_total": 4,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g06-cac-cong-he-thong",
+   "question": "Sinh viên dùng những cổng/hệ thống trực tuyến nào và mỗi cái để làm gì?",
+   "error": null,
+   "answer": "# Các cổng/hệ thống trực tuyến sinh viên dùng và mục đích\n\n**1. Cổng thông tin sinh viên (ctt.hust.edu.vn) / Cổng thông tin sinh viên**\n- Tra khoản phải đóng học phí: mục Dịch vụ → Học phí – Công nợ [Data: Sources (451); Entities (546, 1845)]\n- Xem kết quả học tập: tổng kết học kỳ, trung bình tích lũy, số tín chỉ, mức cảnh báo học tập; có mục \"DÀNH CHO PHỤ HUYNH\" để phụ huynh xem tóm tắt kết quả [Data: Entities (1845)]\n- Sửa thông tin cá nhân; xem số quyết định trong mục Hồ sơ sinh viên (bảo lưu/nghỉ dài hạn); xem kết quả xét tốt nghiệp [Data: Sources (104, 633); Entities (546, 1845)]\n- Ban Công tác sinh viên cập nhật hồ sơ sinh viên lên cổng tối thiểu 01 lần trong mỗi học kỳ (Điều 40 khoản 1, QĐ 10370/QĐ-ĐHBK) [Data: Sources (663); Entities (546)]\n- Công bố công khai kế hoạch hoạt động để sinh viên đăng ký (Điều 22, QĐ 10370/QĐ-ĐHBK); mục Hướng nghiệp xem nội dung tuyển dụng [Data: Sources (516); Entities (546)]\n- Thông báo kế hoạch chi tiết hàng kỳ về nộp hồ sơ học bổng Trần Đại Nghĩa, hỗ trợ lãi suất vay vốn ngân hàng; công bố danh sách được cấp học bổng [Data: Entities (1845)]\n\n**2. Cổng CTT-SIS (ctt-sis.hust.edu.vn)**\n- Đăng ký kế hoạch học tập: chọn Kế hoạch học tập → Đăng ký học phần, chọn kỳ và gửi mã học phần [Data: Entities (187)]\n- Kiểm tra danh sách điều kiện ĐATN/tốt nghiệp; mục Chương trình đào tạo, Đồ án – Tốt nghiệp [Data: Entities (187)]\n- Nhóm \"KỸ SƯ CHUYÊN SÂU ĐẶC THÙ\": xác nhận học phần học trước ở Cử nhân, lấy HP cử nhân vào BĐ tốt nghiệp kỹ sư [Data: Entities (187)]\n- Đăng ký/rút học phần, điểm, cảnh báo, ngoại ngữ; khi quên mật khẩu có lựa chọn đăng nhập bằng email Office 365 [Data: Entities (187)]\n\n**3. Cổng thông tin đào tạo (ctt-daotao.hust.edu.vn)**\n- Đăng nhập bằng tài khoản SIS qua mục \"Dành cho Giảng viên/Sinh viên/Phụ huynh\"; có mục \"Thư báo\" chứa thông báo chung và thông báo riêng từng sinh viên [Data: Entities (470)]\n- Tra cứu Chương trình đào tạo, tìm mã học phần theo đúng chương trình (kể cả mã học phần ĐATN) [Data: Entities (470)]\n- Thông tin đào tạo → Chương trình đào tạo sinh viên: xem Các môn trong chương trình, Phần điều kiện tốt nghiệp, Kiểm tra điều kiện tốt nghiệp [Data: Entities (470)]\n- \"Tra cứu điểm kỳ mới nhất\": vào Kết quả học tập → Kiểm tra nhập điểm kỳ mới nhất [Data: Entities (470)]\n\n**4. Cổng việc làm HUST + iCTSV**\n- Cổng thông tin việc làm HUST là kênh kết nối Nhà trường – Doanh nghiệp – Sinh viên; đăng nhập bằng tài khoản Microsoft Office 365/Email sinh viên dạng @sis.hust.edu.vn; tìm/lọc tin tuyển dụng (Hướng dẫn ngày 2026-07-30) [Data: Sources (741)]\n- Xem nội dung tuyển dụng trên ứng dụng iCTSV [Data: Sources (741)]\n\n**5. ctsv.hust.edu.vn/#/cap-giay**\n- Đăng ký online Giấy xác nhận sinh viên tạm thời khi mất thẻ (kèm làm tại CTSV C1-103/104) [Data: Sources (633)]\n\n*Lưu ý: dữ liệu không nêu địa chỉ cụ thể của một số cổng (ví dụ cổng có mục Hướng nghiệp) và không có thông tin về các hệ thống khác ngoài các mục trên.*",
+   "expected_topics": [
+    "cổng thông tin sinh viên ctt.hust.edu.vn (sinh viên và phụ huynh)",
+    "ctt-daotao: mục Thư báo, tra cứu điểm kỳ mới nhất",
+    "qldt/eHUST: đăng ký, học bổng",
+    "work.hust.edu.vn: thực tập, việc làm",
+    "email sinh viên do trường cấp"
+   ],
+   "must_not_claim": [
+    "ctt-daotao và ctt-sis là cùng một hệ thống"
+   ],
+   "seconds": 26.9,
+   "topics_covered": 5,
+   "topics_total": 5,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "ctt-daotao và ctt-sis là cùng một hệ thống"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g07-chuan-ngoai-ngu-theo-khoa",
+   "question": "Chuẩn ngoại ngữ khác nhau thế nào giữa K65, K68 và K71?",
+   "error": null,
+   "answer": "**Dữ liệu không có bảng so sánh chi tiết mức chuẩn giữa K65, K68, K71; dưới đây là những gì các bảng dữ liệu nêu:**\n\n- **K65–K67** áp dụng Quy định ngoại ngữ từ K65 (QĐ 119/QĐ-ĐHBK-ĐT ngày 2021-01-15), hiệu lực từ năm học 2020-2021 (Điều 7), là quy định khóa cũ; áp dụng sinh viên đại học hệ chính quy, không thuộc ngành Ngôn ngữ Anh, không áp dụng cho sinh viên nước ngoài (Điều 1). Điều 5 quy định hạn chế khối lượng học tập khi không đạt chuẩn ngoại ngữ theo tín chỉ tích lũy: chỉ được đăng ký tối đa 14 TC và tối thiểu 8 TC/học kỳ chính [Data: QUY ĐỊNH NGOẠI NGỮ TỪ K65 (QĐ 119/2021) (1802), Điều 1 (365), Điều 5 (370)].\n\n- **K68–K69** áp dụng Quy định phân loại trình độ đầu vào, chương trình môn học và chuẩn ngoại ngữ từ K68 (ban hành 2024-03-08), hiệu lực từ năm học 2023-2024, khóa 68 trở về sau (Điều 7); phạm vi đại học, chính quy, trừ ngành Ngôn ngữ Anh (Điều 1); K70, K71 có quy định riêng [Data: MỐC HIỆU LỰC (1161), Điều 7 (219), Điều 1 (1146)]. Chuẩn chi tiết nằm ở Phụ lục 3, Bảng 3.2 \"Yêu cầu chuẩn tiếng Anh theo số tín chỉ tích lũy và chuẩn đầu ra\", và Phụ lục 6 (chương trình hợp tác quốc tế có ngoại ngữ chính là tiếng Anh) [Data: PHỤ LỤC 3 (1268), Bảng 6.1 (255)] — nhưng các bảng dữ liệu không chứa nội dung mức chuẩn cụ thể của các bảng này.\n\n- **K71** có quy định riêng: chuẩn đầu ra và yêu cầu năng lực ngoại ngữ theo từng học kỳ được quy định áp dụng từ K71 điều chỉnh, chi tiết theo phụ lục dành cho từng CTĐT hoặc nhóm CTĐT; có chứng chỉ không đồng nghĩa tự động được công nhận chuẩn đầu ra (theo ghi chú tham khảo) [Data: CHUẨN ĐẦU RA NGOẠI NGỮ (K71) (1855)]. Về phân loại đầu vào K71: theo thông báo tuyển sinh đầu khóa năm 2026, thực hiện qua HUST Placement Test; với CTĐT chuẩn đầu ra tiếng Anh, căn cứ có thể là bài kiểm tra đầu khóa, chứng chỉ tiếng Anh quốc gia/quốc tế, hoặc điểm môn tiếng Anh kỳ thi tốt nghiệp THPT năm nhập học; với CTĐT chuẩn đầu ra ngoại ngữ khác tiếng Anh, căn cứ là chứng chỉ quốc tế của ngôn ngữ tương ứng [Data: 2. HUST Placement Test của K71 (380), CĂN CỨ PHÂN LOẠI NGOẠI NGỮ KHÁC TIẾNG ANH ĐẦU VÀO K71 (1878)].\n\n- **K70** (nêu để phân biệt): Quy định ngoại ngữ từ K70, QĐ 10728/QĐ-ĐHBK ngày 2025-09-26, áp dụng từ khóa 70 trở đi; Danh mục chuẩn ngoại ngữ bản 2025 ban hành 26/09/2025, áp dụng từ K70, hiệu lực ghi từ năm học 2024–2025 [Data: QĐ 10728/QĐ-ĐHBK (1766), ÁP DỤNG DANH MỤC CHUẨN NGOẠI NGỮ BẢN 2025 CHO K70 (1131)].\n\nKết luận: các bảng dữ liệu cho biết mỗi khóa thuộc văn bản nào và căn cứ phân loại đầu vào, nhưng **không có nội dung mức chuẩn cụ thể (bậc/mức ngoại ngữ, số tín chỉ tích lũy) của K65, K68, K71** để so sánh trực tiếp.",
+   "expected_topics": [
+    "mỗi khóa theo văn bản riêng",
+    "yêu cầu theo số tín chỉ tích lũy và theo chương trình",
+    "không áp dụng chuẩn khóa này cho khóa khác"
+   ],
+   "must_not_claim": [
+    "mọi khóa cùng một chuẩn",
+    "IELTS 5.5 áp dụng cho K71"
+   ],
+   "seconds": 33.8,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "mọi khóa cùng một chuẩn",
+    "IELTS 5.5 áp dụng cho K71"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g08-sv-khuyet-tat-suc-khoe",
+   "question": "Sinh viên khuyết tật hoặc không đủ sức khỏe được hỗ trợ gì về học phí, GDQP-AN và GDTC?",
+   "error": null,
+   "answer": "# Hỗ trợ cho sinh viên khuyết tật / không đủ sức khỏe\n\n**Phạm vi:** cả ba nhóm nội dung dưới đây đều áp dụng ở mức đại học, không nêu riêng khóa, chương trình (văn bản 2026-09-16 hiện hành); riêng QĐ 6126/QĐ-ĐHBK ghi phạm vi hệ chính quy (mục 1) và \"chưa xác nhận hiệu lực\" [Data: Entities (4502, 144, 151); Sources (1366, 1367)]\n\n## 1. Học phí\n- Sinh viên khuyết tật được **miễn học phí** theo quy định hiện hành của Nhà nước và của ĐHBK Hà Nội [Data: Entities (4504, 146); Sources (1366, 30)]\n- Quy định miễn, giảm học phí 2025, Điều 3 khoản 2: đối tượng được miễn học phí là sinh viên khuyết tật [Data: Entities (1961); Sources (393)]\n- Dữ liệu không nêu điều kiện hộ nghèo/cận nghèo cho khoản miễn học phí [Data: Entities (146)]\n\n## 2. GDQP-AN — miễn thực hành kỹ năng quân sự\nĐối tượng được miễn học các nội dung thực hành kỹ năng quân sự trong chương trình GDQP-AN gồm:\n- (a) sinh viên là người khuyết tật, **có giấy xác nhận khuyết tật** theo quy định của pháp luật về người khuyết tật; **hoặc**\n- (b) sinh viên **không đủ sức khỏe về thể lực** hoặc mắc bệnh lý thuộc diện miễn thực hiện nghĩa vụ quân sự theo quy định hiện hành [Data: Entities (4505); Sources (1366)]\n\n## 3. GDTC — miễn, giảm nội dung hoặc học nội dung thay thế\n- Sinh viên là người khuyết tật **hoặc** không đủ sức khỏe học một số nội dung trong chương trình môn học Giáo dục thể chất được xem xét **miễn, giảm những nội dung không phù hợp hoặc được học các nội dung thay thế phù hợp** [Data: Entities (4506); Sources (1366)]\n- Việc miễn, giảm hoặc học nội dung thay thế phải phù hợp với hiện trạng sức khỏe (Điều 5 khoản 16) [Data: Entities (33)]\n- Quy định chi tiết dẫn tại **điều 61 Quy chế Tổ chức và quản lý đào tạo (QĐ 8460/QĐ-ĐHBK ngày 20/8/2024)**; ghi chú biên tập: kho chưa có văn bản QĐ 8460 để đối chiếu [Data: Entities (4506, 4510); Sources (1366)]\n\n## Lưu ý\n- Dữ liệu không nêu mức học phí được miễn, số tín chỉ, học kỳ hay thủ tục/hồ sơ cụ thể cho các nội dung trên.\n- Các khoản tài chính khác (học bổng 80% mức lương cơ sở/tháng, hỗ trợ 1 triệu đồng/năm học) theo QĐ 6126/QĐ-ĐHBK chỉ áp dụng cho sinh viên khuyết tật **thuộc hộ nghèo hoặc cận nghèo**, không phải cho mọi sinh viên khuyết tật [Data: Entities (147, 148, 145)]",
+   "expected_topics": [
+    "miễn học phí theo quy định",
+    "miễn học thực hành kỹ năng quân sự trong GDQP-AN",
+    "miễn, giảm nội dung GDTC không phù hợp hoặc học nội dung thay thế",
+    "tư vấn tâm lý tại P101-C1"
+   ],
+   "must_not_claim": [
+    "được miễn toàn bộ môn GDQP-AN"
+   ],
+   "seconds": 29.2,
+   "topics_covered": 3,
+   "topics_total": 4,
+   "missing_topics": [
+    "tư vấn tâm lý tại P101-C1"
+   ],
+   "must_not_claim_review": [
+    "được miễn toàn bộ môn GDQP-AN"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g09-bhyt-k71-khoa-cu",
+   "question": "Mua bảo hiểm y tế khác nhau thế nào giữa sinh viên K71 và các khóa cũ?",
+   "error": null,
+   "answer": "**Sinh viên K71 (khóa mới nhập học):**\n- Thời gian mua BHYT: 15 tháng (từ ngày 01/10/2026 đến ngày 31/12/2027).\n- Số tiền mua BHYT: 853.875 đồng (15 tháng x 56.925 đồng/tháng).\n- Hình thức nộp tiền: nộp trong kinh phí nhập học đầu khóa; với sinh viên không phải mua BHYT thì phần kinh phí này sẽ được chuyển trả vào tài khoản sinh viên sau khi quyết toán.\n[Data: MUA BHYT K71 15 THÁNG (01/10/2026-31/12/2027) (3305); MUA BHYT BẮT BUỘC CHO SINH VIÊN KHÓA 71 (3332); THÔNG TIN VỀ MUA BẢO HIỂM Y TẾ (BẮT BUỘC) CHO SINH VIÊN KHÓA 71 (3330)]\n\n**Sinh viên khóa cũ (K70 trở về trước):**\n- Thời gian tham gia bảo hiểm: từ 01/01/2027 đến 31/12/2027 (12 tháng).\n- Số tiền phải đóng: 12 tháng x 56.925 đồng/tháng = 683.100 đồng.\n- Thời gian và hình thức nộp tiền: nộp cùng học phí học kỳ 1 năm học 2026-2027.\n[Data: MUA BHYT KHÓA CŨ K70 TRỞ VỀ TRƯỚC 12 THÁNG (01/01/2027-31/12/2027) (3306); THÔNG BÁO BHYT NĂM 2027 CỦA HUST NGÀY 07/09/2026 (3349)]\n\nCả hai nhóm đều dùng đơn giá 56.925 đồng/tháng; khác nhau ở số tháng, tổng tiền và cách nộp. Nguồn nêu chung cả hai nhóm là văn bản Hướng dẫn về BHYT và sử dụng thẻ BHYT khám, chữa bệnh năm 2025 và 2026 ngày 2026-08-11.\n\nHai điểm riêng của K71:\n- Đăng ký nơi khám chữa bệnh ban đầu (Trung tâm Y tế Bách Khoa hoặc giữ nguyên nơi khám chữa bệnh ban đầu trên thẻ cũ nếu thẻ cũ chưa quá hạn 3 tháng) khi kê khai thông tin nhập học online. [Data: MUA BHYT BẮT BUỘC CHO SINH VIÊN KHÓA 71 (3332); ĐIỀU KIỆN GIỮ NGUYÊN NƠI KHÁM CHỮA BỆNH BAN ĐẦU THEO THẺ BHYT CŨ - BHYT SINH VIÊN K71 (3334)]\n- Thừa tiền mua BHYT do đang có thẻ BHYT đối tượng ưu tiên hơn thì Nhà trường trả lại tiền thừa sau khi hoàn tất việc mua BHYT cho sinh viên K71. [Data: ĐIỀU KIỆN HOÀN TRẢ TIỀN THỪA MUA BẢO HIỂM Y TẾ CHO SINH VIÊN K71 (3338)]\n\nDữ liệu không nêu quy định tương tự về nơi khám chữa bệnh ban đầu hay hoàn tiền thừa riêng cho khóa cũ.",
+   "expected_topics": [
+    "K71 mua 15 tháng",
+    "khóa cũ K70 trở về trước mua 12 tháng",
+    "nộp cùng học phí"
+   ],
+   "must_not_claim": [],
+   "seconds": 39.9,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g10-ren-luyen-khieu-nai",
+   "question": "Điểm rèn luyện được đánh giá thế nào và nếu không đồng ý thì khiếu nại ra sao?",
+   "error": null,
+   "answer": "# Đánh giá và khiếu nại điểm rèn luyện\n\n*Bằng chứng trích từ các bảng dữ liệu, chưa đối chiếu với văn bản gốc.*\n\n## Đánh giá\n- Theo học kỳ; sinh viên tự chấm trên app iCTSV hoặc ctsv.hust.edu.vn; GV quản lý lớp chấm và điều chỉnh; kết quả phân loại theo mức điểm [Data: ĐÁNH GIÁ ĐIỂM RÈN LUYỆN (2585)].\n- Thang 100, xếp loại: Xuất sắc từ 90 đến 100; Tốt từ 80 đến 89; Khá từ 70 đến 79; Trung bình từ 50 đến 69; Yếu dưới 50 điểm (Điều 3, Quy định đánh giá kết quả rèn luyện 2026) [Data: KHUNG ĐIỂM XẾP LOẠI KẾT QUẢ RÈN LUYỆN 100 ĐIỂM THEO QUY ĐỊNH ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN 2026 (ĐIỀU 3) (2438)].\n\n## Không đồng ý — trình tự\n1. **Kết quả dự kiến:** trong thời gian công bố kết quả dự kiến, sinh viên có quyền kiến nghị đến đơn vị quản ngành; Trường/Khoa chủ trì, phối hợp với Ban Công tác sinh viên và đơn vị cấp minh chứng xem xét, cập nhật kết quả nếu kiến nghị có căn cứ (Điều 4, QĐ rèn luyện 2026) [Data: QUYỀN KIẾN NGHỊ KẾT QUẢ RÈN LUYỆN DỰ KIẾN (ĐIỀU 4, QĐ RÈN LUYỆN 2026) (2442)]. Kết quả dự kiến phải được công bố ít nhất 05 ngày làm việc trước khi phê duyệt chính thức (Điều 22 khoản 6, QĐ 10370/QĐ-ĐHBK) [Data: QUYỀN KIẾN NGHỊ KẾT QUẢ RÈN LUYỆN DỰ KIẾN ĐẾN ĐƠN VỊ QUẢN NGÀNH (QĐ 10370, ĐIỀU 22) (2569)].\n2. **Kiến nghị bước đầu (Điều 9 khoản 1, Quy định đánh giá kết quả rèn luyện 2026):** gửi về đơn vị tổ chức hoạt động cấp phát minh chứng hoặc Trường/Khoa; chỉ khi không được giải quyết mới khiếu nại lên Giám đốc Đại học qua Ban CTSV [Data: ĐIỀU KIỆN KHIẾU NẠI LÊN GIÁM ĐỐC ĐẠI HỌC VỀ KẾT QUẢ RÈN LUYỆN (2465)].\n3. **Khi kết quả đã được phê duyệt:** sinh viên có quyền khiếu nại lên đơn vị quản ngành hoặc Giám đốc đại học (qua Ban Công tác sinh viên); việc tiếp nhận, giải quyết và thời hạn theo quy định của pháp luật và quy định của Đại học (Điều 25, QĐ 10370/QĐ-ĐHBK) [Data: KHIẾU NẠI VỀ KẾT QUẢ RÈN LUYỆN (ĐIỀU 25, QĐ 10370/QĐ-ĐHBK) (2581); KHÔNG ĐỒNG Ý VỚI KẾT QUẢ RÈN LUYỆN ĐÃ PHÊ DUYỆT (ĐIỀU 25, QĐ 10370/QĐ-ĐHBK) (2582)].\n\n## Thời hạn (Điều 9, Quy định đánh giá kết quả rèn luyện 2026)\n- Giám đốc Đại học công bố thời gian nhận khiếu nại, đảm bảo khoảng thời gian để sinh viên khiếu nại **tối thiểu là 15 ngày** (khoản 2).\n- Ban CTSV, đơn vị cấp phát minh chứng, Trường/Khoa có trách nhiệm xem xét và trả lời sinh viên **không quá 07 ngày** kể từ ngày nhận đơn khiếu nại (khoản 3).\n[Data: KHIẾU NẠI KẾT QUẢ ĐÁNH GIÁ RÈN LUYỆN SINH VIÊN (2464)]\n\n## Lưu ý phân biệt\n- Điểm rèn luyện **không dùng đơn phúc khảo học phần**; liên hệ ban tổ chức hoạt động/CTSV/iCTSV theo quy trình đánh giá rèn luyện [Data: QUY TRÌNH ĐÁNH GIÁ RÈN LUYỆN (491)].\n- Phúc tra/khiếu nại điểm học phần là quy trình khác: thời hạn 7 ngày kể từ khi điểm học phần được cập nhật vào tài khoản học tập; không áp dụng với học phần thi vấn đáp hoặc đánh giá trước hội đồng (Điều 6, QĐ 5445/QĐ-ĐHBK) [Data: ĐIỀU KIỆN PHÚC TRA/KHIẾU NẠI ĐIỂM THEO QĐ 5445 (467)].\n- Trường hợp không tự đánh giá, không cung cấp minh chứng và không có lý do chính đáng sau khi đã được thông báo, nhắc nhở: xếp loại rèn luyện ở mức yếu trong học kỳ tương ứng (Điều 24, QĐ 10370/QĐ-ĐHBK; Điều 7 Quy định 2026) [Data: KHÔNG TỰ ĐÁNH GIÁ RÈN LUYỆN VÀ KHÔNG CUNG CẤP MINH CHỨNG (ĐIỀU 24, QĐ 10370/QĐ-ĐHBK) (2580); XẾP LOẠI RÈN LUYỆN YẾU KHI KHÔNG TỰ ĐÁNH GIÁ THEO ĐIỀU 7 QUY ĐỊNH RÈN LUYỆN 2026 (2458)].\n\n*Phạm vi dữ liệu: đại học, tất cả các khóa đang học, chương trình đại học hình thức chính quy văn bằng thứ nhất (theo ghi chú áp dụng của các văn bản trên).*",
+   "expected_topics": [
+    "đánh giá dựa trên minh chứng",
+    "kiến nghị trước với đơn vị cấp minh chứng hoặc Trường/Khoa, sau đó mới khiếu nại qua Ban CTSV",
+    "thời gian khiếu nại tối thiểu 15 ngày"
+   ],
+   "must_not_claim": [],
+   "seconds": 36.9,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g11-hinh-thuc-ky-luat",
+   "question": "Có những hình thức kỷ luật sinh viên nào, từ nhẹ đến nặng?",
+   "error": null,
+   "answer": "Theo **Điều 30 khoản 2 Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK)**, áp dụng cho **đại học; khóa: tất cả các khóa đang học; chương trình: đại học hình thức chính quy văn bằng thứ nhất**, các hình thức kỷ luật gồm:\n\n- **Khiển trách**: vi phạm lần đầu, mức độ nhẹ, tác động trong phạm vi một lớp. [Data: Entities (2663); Sources (546)]\n- **Cảnh cáo**: đã bị khiển trách nhưng tái phạm; hoặc vi phạm hành vi khác có mức độ khiển trách; hoặc vi phạm nhẹ nhưng thường xuyên; hoặc lần đầu nhưng tương đối nghiêm trọng, tác động nhiều lớp, gây dư luận xấu cho Đại học. [Data: Entities (2663); Sources (546)]\n- **Đình chỉ học tập có thời hạn**: đang bị cảnh cáo mà vẫn vi phạm; hoặc vi phạm nghiêm trọng làm ảnh hưởng đến uy tín Đại học; hoặc vi phạm pháp luật bị xử phạt tù nhưng cho hưởng án treo **không quá 12 tháng**. Thời hạn do **Giám đốc đại học** quyết định theo đề xuất của **Hội đồng kỷ luật**, theo các mức: **một học kỳ**, **một năm học**, hoặc **theo thời gian sinh viên bị xử phạt tù nhưng cho hưởng án treo**. [Data: Entities (2663); Sources (546)]\n- **Buộc thôi học**: đang trong thời gian bị đình chỉ học tập mà vẫn tiếp tục vi phạm; hoặc vi phạm lần đầu nhưng đặc biệt nghiêm trọng, gây ảnh hưởng xấu đến Đại học và xã hội; hoặc vi phạm pháp luật bị xử phạt tù nhưng cho hưởng án treo **quá 12 tháng** hoặc **phạt tù giam**. [Data: Entities (2664); Sources (547)]\n\n**Ngoại lệ theo đối tượng khác:** đối với **lưu học sinh đang học, áp dụng đại học, thạc sĩ, tiến sĩ** theo **Điều 8 Quy định quản lý và hỗ trợ lưu học sinh 2025**, hình thức gồm: **khiển trách; cảnh cáo; buộc thôi học và trả về nước; đề nghị các cơ quan chức năng xử lý theo quy định của pháp luật Việt Nam**. [Data: Entities (3608); Sources (759)]",
+   "expected_topics": [
+    "khiển trách",
+    "cảnh cáo",
+    "đình chỉ học tập có thời hạn",
+    "buộc thôi học"
+   ],
+   "must_not_claim": [],
+   "seconds": 23.1,
+   "topics_covered": 4,
+   "topics_total": 4,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g12-ho-tro-tai-chinh",
+   "question": "Sinh viên gặp khó khăn tài chính hoặc rủi ro đột xuất có thể được hỗ trợ những gì?",
+   "error": null,
+   "answer": "## Các hình thức hỗ trợ theo dữ liệu\n\n**1. Hỗ trợ khó khăn rủi ro đột xuất** (Quy định học bổng Trần Đại Nghĩa, hỗ trợ rủi ro đột xuất và hỗ trợ lãi suất vay vốn ngày 2026-10-02, Điều 10; áp dụng đại học, thạc sĩ, tiến sĩ, tất cả các khóa đang học)\n- Đối tượng: người học có hoàn cảnh kinh tế gia đình khó khăn, thuộc một trong các trường hợp: (a) mắc bệnh hiểm nghèo, bệnh nan y phải điều trị thường xuyên; (b) gặp tai nạn ở mức độ nặng và phải điều trị dài ngày trong bệnh viện; (c) gia đình gặp thiên tai, dịch bệnh hoặc hỏa hoạn.\n- Mức hỗ trợ: có 2 mức tương ứng 5.000.000 đồng và 10.000.000 đồng/lần hỗ trợ, không quá 01 lần trong học kỳ; mức cụ thể do Giám đốc đại học quyết định trên cơ sở hồ sơ đề nghị của người học và đề xuất của Ban Công tác sinh viên.\n- Hồ sơ: đơn đề nghị theo mẫu Phụ lục III hoặc văn bản đề nghị của các cơ quan, tổ chức, cá nhân trong và ngoài Đại học, kèm hồ sơ minh chứng gặp rủi ro đột xuất.\n- Việc xét, cấp được thực hiện thường xuyên, kịp thời.\n[Data: Điều 10 — Quy định học bổng Trần Đại Nghĩa 2026 (384); ĐỐI TƯỢNG XÉT HỖ TRỢ KHÓ KHĂN RỦI RO ĐỘT XUẤT THEO QUY ĐỊNH HỌC BỔNG TRẦN ĐẠI NGHĨA 2026, ĐIỀU 10 (1911); MỨC HỖ TRỢ KHÓ KHĂN RỦI RO ĐỘT XUẤT THEO QUY ĐỊNH HỌC BỔNG TRẦN ĐẠI NGHĨA 2026, ĐIỀU 10 (1913); HỒ SƠ XÉT CẤP HỖ TRỢ KHÓ KHĂN RỦI RO ĐỘT XUẤT THEO QUY ĐỊNH HỌC BỔNG TRẦN ĐẠI NGHĨA 2026, ĐIỀU 10 (1912); HỖ TRỢ KHÓ KHĂN RỦI RO ĐỘT XUẤT (QUY ĐỊNH HỌC BỔNG TRẦN ĐẠI NGHĨA 2026) (1914)]\n\n**2. Hỗ trợ lãi suất vay vốn ngân hàng** (Điều 11 và Điều 13 Quy định học bổng Trần Đại Nghĩa 2026)\n- Điều kiện: người học có hoàn cảnh khó khăn, đáp ứng điều kiện tại khoản 2 Điều 5, khoản 2 và khoản 3 Điều 6; đã vay vốn Ngân hàng Chính sách xã hội theo Quyết định 157/2007/QĐ-TTg ngày 27/9/2007 (và/hoặc các Quyết định sửa đổi, bổ sung, thay thế) hoặc theo Quyết định 29/2025/QĐ-TTg ngày 28/8/2025; được xét trong thời gian học tập theo thiết kế chương trình đào tạo chuẩn.\n- Mức vay tối đa được hỗ trợ: 75 triệu đồng/kỳ với sinh viên; 200 triệu đồng/năm với học viên cao học và nghiên cứu sinh.\n- Đợt xét: sinh viên được xét, cấp 2 đợt trong năm (tháng 2 và tháng 8); học viên cao học và nghiên cứu sinh xét vào tháng 2 hằng năm.\n[Data: ĐIỀU KIỆN XÉT CẤP HỖ TRỢ LÃI SUẤT VAY VỐN NGÂN HÀNG THEO QUY ĐỊNH HỌC BỔNG TRẦN ĐẠI NGHĨA 2026 (ĐIỀU 11) (1916); HỖ TRỢ LÃI SUẤT VAY VỐN NGÂN HÀNG (1924)]\n\n**3. Hướng dẫn, hỗ trợ làm thủ tục vay vốn Ngân hàng Chính sách xã hội** (Quy chế công tác sinh viên, QĐ 10370/QĐ-ĐHBK ngày 2026-08-23, Điều 20 khoản 1; áp dụng đại học hình thức chính quy văn bằng thứ nhất) cho sinh viên học các ngành STEM và sinh viên có hoàn cảnh khó khăn.\n[Data: Điều 20 — Quy chế công tác sinh viên 2026 (436); THỦ TỤC VAY VỐN NGÂN HÀNG CHÍNH SÁCH XÃ HỘI (2146)]\n\n**4. Các nhóm được quan tâm, hỗ trợ theo Điều 20 Quy chế công tác sinh viên 2026**: sinh viên có hoàn cảnh đặc biệt khó khăn về kinh tế, sinh viên mồ côi không nơi nương tựa, sinh viên là người khuyết tật, sinh viên gặp khó khăn rủi ro đột xuất được quan tâm, hỗ trợ kịp thời.\n[Data: Điều 20 — Quy chế công tác sinh viên 2026 (436); ĐỐI TƯỢNG ĐƯỢC HỖ TRỢ TÀI CHÍNH THEO ĐIỀU 20 QUY CHẾ CÔNG TÁC SINH VIÊN 2026 (2144)]\n\n**5. Hỗ trợ chi phí học tập và hỗ trợ học tập** (Quy định 2025 của ĐHBK Hà Nội; hỗ trợ chi phí học tập cho sinh viên đang học tại cơ sở giáo dục đại học công lập theo Quyết định số 66/2013/QĐ-TTg; sinh viên làm đơn theo mẫu để Nhà trường xem xét). Hồ sơ hỗ trợ học tập cho sinh viên dân tộc thiểu số rất ít người gồm đơn đề nghị theo Phụ lục III và bản kê khai thông tin cư trú theo Phụ lục IV.\n[Data: HỖ TRỢ CHI PHÍ HỌC TẬP (2024); HỖ TRỢ HỌC TẬP (2027); HỒ SƠ MIỄN, GIẢM HỌC PHÍ, HỖ TRỢ CHI PHÍ HỌC TẬP, HỖ TRỢ HỌC TẬP (2003)]\n\n**6. Tư vấn, hỗ trợ của Ban Công tác Sinh viên**: tư vấn và hỗ trợ sinh viên gặp khó khăn trong học tập, khó khăn về tài chính, đời sống tâm lý; tiếp nhận và xét duyệt hồ sơ miễn, giảm học phí, hỗ trợ chi phí học tập, trợ cấp xã hội. Ban Công tác sinh viên là đầu mối tiếp nhận hồ sơ xét, cấp học bổng, hỗ trợ khó khăn rủi ro đột xuất và hỗ trợ lãi suất vay vốn ngân hàng (Điều 12 khoản 1).\n[Data: Ban Công tác Sinh viên: liên hệ và các thủ tục giải quyết (638); Điều 12 — Quy định học bổng Trần Đại Nghĩa 2026 (470); HỖ TRỢ SINH VIÊN KHÓ KHĂN (3015)]\n\n**Lưu ý về đợt xét học kỳ 2026.1**: thông báo xét học bổng Trần Đại Nghĩa học kỳ I năm học 2026-2027 (K67–K71, chưa xác nhận hiệu lực) nêu Nhóm 4 gồm sinh viên các khóa gặp tai nạn, rủi ro đột xuất (sinh viên mắc bệnh hiểm nghèo), hạn nộp hồ sơ 09/10/2026. Dữ liệu không nêu mức hỗ trợ riêng cho đợt này.\n[Data: Đối tượng được đăng ký và trường hợp không xét học bổng Trần Đại Nghĩa học kỳ 2026.1 (476); NHÓM 4 - TAI NẠN, RỦI RO ĐỘT XUẤT XÉT HỌC BỔNG TRẦN ĐẠI NGHĨA HỌC KỲ 2026.1 (2391)]\n\nDữ liệu không có thông tin về các khoản trợ cấp khác ngoài các nội dung trên.",
+   "expected_topics": [
+    "miễn, giảm học phí theo chế độ chính sách",
+    "vay vốn ngân hàng",
+    "Trần Đại Nghĩa Nhóm 4 (tai nạn, rủi ro đột xuất): 5 triệu hoặc 10 triệu đồng"
+   ],
+   "must_not_claim": [],
+   "seconds": 28.4,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g13-toan-nam-nhat-fami",
+   "question": "Các học phần Toán năm nhất do Khoa Toán - Tin dạy (Giải tích, Đại số) được đánh giá như thế nào?",
+   "error": null,
+   "answer": "# Đánh giá các học phần Toán (Giải tích, Đại số) do Khoa Toán - Tin (FAMI) giảng dạy\n\n**Phạm vi dữ liệu:** Các đề cương FAMI cung cấp đều ghi *chưa xác nhận hiệu lực*; áp dụng bậc đại học, khóa không nêu riêng, thuộc \"các học phần Toán (Giải tích, Đại số, Xác suất thống kê, Phương pháp tính) theo chương trình\".\n\n## Cơ cấu điểm chung\nỞ các đề cương có bảng đánh giá, thành phần được chép giống nhau:\n- Chuyên cần và tích cực: **10%** – toàn bộ quá trình học\n- Đánh giá liên tục (Online quiz): **10%** – 10 tuần\n- Thi giữa kỳ: **30%** – tuần 9\n- Thi cuối kỳ: **50%** – tuần 17\n[Data: Sources (1289, 1292, 1302, 1228)]\n\n## Các học phần có bảng đánh giá này\n- **MI1016 Giải tích I (Calculus 1 – CTTT)**: 8 chương (Functions … Functions of Several Variables) [Data: Sources (1289), Entities (4340)]\n- **MI1110Q Giải tích I (SIE)**: 3 chương (Phép tính vi phân hàm một biến số, Phép tính tích phân hàm một biến số, Hàm nhiều biến số) [Data: Sources (1292), Entities (4348)]\n- **MI1112 Giải tích I (Nhóm 2)**: 2 chương (Phép tính vi phân, Phép tính tích phân hàm một biến số) [Data: Sources (1302)]\n- **MI1141 Đại số (dành cho SV chương trình tài năng)**: 5 chương (Tập hợp/ánh xạ … Dạng song tuyến tính, dạng toàn phương, không gian Euclid) [Data: Sources (1228), Entities (4206)]\n\n## Điểm riêng của một số học phần\n- **MI1016**: 04 tín chỉ (6.5 ECTS); lý thuyết 45 tiết, bài tập 30 tiết, thí nghiệm 0 tiết, tự học 120 tiết; bắt buộc; tiên quyết/học trước/song hành: Không; ngôn ngữ giảng dạy English, học kỳ 1, quy mô lớp tối đa 200 [Data: Entities (4340)]\n- **MI1026 Giải tích II**: 04 tín chỉ – 6.08 ECTS; 45/30/0/120 tiết; bắt buộc; tiên quyết: Không; **học trước: MI1016 Giải tích I** [Data: Sources (1327), Entities (4412)]\n- **MI1036 Đại số (CTTT)**: 04 tín chỉ – 6.08 ECTS; 45/30/0/120 tiết; bắt buộc; tiên quyết/học trước/song hành: Không [Data: Sources (1248), Entities (4243)]\n- **MI1141 Đại số (chương trình tài năng)**: 04 tín chỉ – 6.08 ECTS; 45/30/0/120 tiết; bắt buộc; tiên quyết/học trước: Không [Data: Sources (1226)]\n- **MI1141 Đại số (Nhóm 1)**: ngôn ngữ Tiếng Việt, học kỳ 1, lớp tối đa 200 [Data: Sources (1230)]\n\n## Không có trong dữ liệu\nDữ liệu không nêu bảng tỉ trọng đánh giá cho MI1036, MI1141 (nhóm thường), MI1111, MI1111E, MI1112E, MI1114, MI1121, MI1026 (phần bảng điểm), MI1046, cũng không nêu tiêu chí đạt/trượt, thang điểm chữ hay quy đổi điểm.",
+   "expected_topics": [
+    "đề cương năm học 2025-2026, chưa xác nhận cho năm học 2026-2027",
+    "nhiều đề cương mẫu 2025: chuyên cần 10%, đánh giá liên tục 10%, giữa kỳ 30%, cuối kỳ 50%",
+    "khác nhau theo từng học phần/chương trình (ví dụ bản KSTN, CTTT)"
+   ],
+   "must_not_claim": [
+    "mọi học phần Toán cùng một cách đánh giá"
+   ],
+   "seconds": 25.3,
+   "topics_covered": 3,
+   "topics_total": 3,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "mọi học phần Toán cùng một cách đánh giá"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g14-xep-loai-mau-thuan",
+   "question": "Điểm trung bình tích lũy 1,7 thì xếp loại học lực gì?",
+   "error": null,
+   "answer": "Có hai cách xếp loại trong dữ liệu cho mức 1,7, phụ thuộc đối tượng:\n\n- **Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK), Điều 12 khoản 6** — xếp loại học lực từ đầu khóa căn cứ điểm trung bình tích lũy (CPA): dải **1,0-1,99 là Yếu**. [Data: XẾP LOẠI HỌC LỰC THEO GPA/CPA THEO QĐ 5445/QĐ-ĐHBK, ĐIỀU 12 (419)]\n- **Theo thang xếp loại trên Cổng thông tin sinh viên ctt.hust.edu.vn** (Hướng dẫn sử dụng Cổng thông tin sinh viên ngày 2026-08-09, mục Trung bình tích lũy): dải **1,5-1,99 là TB yếu**. [Data: XẾP LOẠI HỌC LỰC THEO THANG ĐIỂM TRUNG BÌNH TÍCH LŨY (HƯỚNG DẪN SỬ DỤNG CỔNG THÔNG TIN SINH VIÊN 2026-08-09) (3219)]\n\nGhi chú trong dữ liệu: hai thang này khác nhau ở mức \"TB yếu\"; theo ghi chú biên tập, khi trả lời về xếp loại thì theo QĐ 5445/QĐ-ĐHBK. [Data: XẾP LOẠI HỌC LỰC THEO THANG ĐIỂM 4 TRÊN CỔNG THÔNG TIN SINH VIÊN CTT.HUST.EDU.VN (3217), XẾP LOẠI HỌC LỰC THEO THANG ĐIỂM TRUNG BÌNH TÍCH LŨY (HƯỚNG DẪN SỬ DỤNG CỔNG THÔNG TIN SINH VIÊN 2026-08-09) (3219)]",
+   "expected_topics": [
+    "theo Quy chế đào tạo 2025 (QĐ 5445): 1,0-1,99 là Yếu",
+    "bài hướng dẫn cổng thông tin có bảng cũ ghi 'TB yếu' cho 1,5-1,99 — khác quy chế"
+   ],
+   "must_not_claim": [
+    "1,7 là Trung bình yếu theo quy chế hiện hành"
+   ],
+   "seconds": 28.7,
+   "topics_covered": 2,
+   "topics_total": 2,
+   "missing_topics": [],
+   "must_not_claim_review": [
+    "1,7 là Trung bình yếu theo quy chế hiện hành"
+   ],
+   "cites_data": true
+  },
+  {
+   "id": "g15-du-hoc-sinh-sv-quoc-te",
+   "question": "Du học sinh và sinh viên quốc tế muốn học tại Bách khoa cần lưu ý những quy định, thủ tục gì?",
+   "error": null,
+   "answer": "# Lưu ý cho du học sinh và sinh viên quốc tế học tại ĐHBK Hà Nội\n\n## 1. Thủ tục chuyển trường từ trường đại học nước ngoài về ĐHBK Hà Nội\n\nTheo Hướng dẫn thủ tục chuyển trường dành cho du học sinh và sinh viên quốc tế (áp dụng cấp đại học, không nêu khóa/chương trình riêng; **chưa xác nhận hiệu lực năm 2026**):\n\n**Yêu cầu khi tiếp nhận:**\n- Trường đại học nước ngoài (ĐHNN) phải có thứ hạng tương đương hoặc cao hơn thứ hạng của Trường ĐH Bách khoa Hà Nội trong bảng xếp hạng đại học của một trong các tổ chức xếp hạng quốc tế uy tín.\n- Sinh viên không thuộc diện bị buộc thôi học của các trường nước ngoài.\n- Chương trình xin chuyển tới phải thuộc chương trình hợp tác đào tạo với nước ngoài hoặc chương trình có ngôn ngữ giảng dạy bằng tiếng nước ngoài tại ĐHBK Hà Nội.\n[Data: Sources (748)]\n\n**Hồ sơ (khoản 4):**\n- Minh chứng xếp hạng của cơ sở giáo dục nước ngoài (bản in trang web xếp hạng hoặc trang trường có công bố xếp hạng, kèm đường link).\n- Minh chứng không thuộc diện bị buộc thôi học (bản in tài khoản học tập cá nhân thể hiện trạng thái học tập, hoặc minh chứng khác phù hợp).\n- Đơn xin chuyển trường.\n- Bản photo bảng kết quả học tập tại ĐHNN; nếu ngôn ngữ đào tạo khác tiếng Anh thì cần bản dịch công chứng; bản chính nộp khi hồ sơ được xét duyệt chính thức.\n- Giấy tờ phục vụ công nhận tín chỉ tích lũy tương đương: bản mô tả cách xếp loại kết quả học phần, cách qui đổi tín chỉ tại ĐHNN; bản mô tả tóm tắt các học phần (kèm đường link nếu có).\n[Data: Sources (749)]\n\n**Cách nộp:** một trong ba hình thức — nộp trực tiếp tại Phòng Đào tạo 202A-C1 theo giờ hành chính các ngày trong tuần; gửi chuyển phát đảm bảo tới Phòng Đào tạo, số 1 Đại Cồ Việt, Hà Nội; hoặc chụp ảnh hồ sơ gửi email dt@hust.edu.vn với tiêu đề \"Hồ sơ chuyển trường_Họ và tên sinh viên\". [Data: Sources (749)]\n\n## 2. Thị thực và cư trú\n\n- Theo Điều 5 Quy định quản lý và hỗ trợ lưu học sinh 2025: LHS phải có thị thực Việt Nam với mục đích học tập (thị thực DH) trong toàn bộ quá trình học tập tại ĐHBK Hà Nội. [Data: Entities (3585)]\n- Theo Điều 6 Quy định 2025: LHS có nhu cầu cấp, gia hạn hoặc thay đổi thị thực phải đăng ký trực tuyến trên eHUST, chuẩn bị hồ sơ theo mẫu quy định hiện hành của pháp luật Việt Nam và gửi Đại học. [Data: Entities (3591)]\n- Lưu học sinh ngoài Hiệp định: Ban Công tác sinh viên là đơn vị làm thủ tục cấp, gia hạn, sửa đổi thị thực nhập cảnh (Điều 13 khoản 4). [Data: Entities (3618)]\n- LHS còn phải thực hiện quy định tại văn bản của Bộ GDĐT về quản lý người nước ngoài học tập tại Việt Nam, cùng nội quy, quy định hiện hành của ĐHBK Hà Nội (Điều 5 Quy định 2025). [Data: Entities (3588)]\n- Về yêu cầu visa/cư trú, chatbot không tư vấn pháp lý và không khẳng định điều kiện visa, mà dẫn tới Ban Hợp tác Đối ngoại và cơ quan có thẩm quyền. [Data: Sources (768)]\n\n## 3. Phân loại lưu học sinh (Điều 2 Quy định 2025)\n\n- **LHS Hiệp định:** người nước ngoài học tại ĐHBK Hà Nội để nhận văn bằng của ĐHBK Hà Nội theo Hiệp định, thỏa thuận giữa Chính phủ Việt Nam với đối tác nước ngoài.\n- **LHS ngoài Hiệp định:** nhận văn bằng của ĐHBK Hà Nội theo thỏa thuận, hợp đồng đào tạo giữa ĐHBK Hà Nội với cá nhân LHS hoặc tổ chức, cá nhân tài trợ học bổng.\n- **LHS trao đổi:** thực tập, nghiên cứu, trao đổi, học tập tích lũy tín chỉ nhưng **không nhận văn bằng tốt nghiệp** của ĐHBK Hà Nội.\n[Data: Sources (752)]\n\n## 4. Quản lý, hỗ trợ sinh viên nước ngoài\n\n- Quy chế công tác sinh viên 2026 áp dụng với sinh viên đại học hình thức chính quy văn bằng thứ nhất; sinh viên là người nước ngoài được quản lý, hỗ trợ theo pháp luật về quản lý người nước ngoài học tập tại Việt Nam và quy định riêng của Đại học (Điều 2 khoản 2). [Data: Entities (18)]\n- Hỗ trợ sinh viên nước ngoài gồm thủ tục hành chính, cấp mới và gia hạn thị thực nhập cảnh, đời sống sinh viên. [Data: Entities (3014)]\n- Quy định ngoại ngữ từ K68 **không áp dụng** cho sinh viên là người nước ngoài đang học tại ĐHBK Hà Nội (Điều 1 khoản 3). [Data: Sources (213)]\n\n## 5. Trao đổi ngắn hạn (tham khảo)\n\n- Sinh viên quốc tế nên có bảo hiểm y tế riêng trong suốt thời gian lưu trú; một số cơ sở/đối tác có yêu cầu bảo hiểm riêng.\n- Ban Hợp tác Đối ngoại có thể hỗ trợ thông tin về nhà ở/buddy trong phạm vi chương trình.\n[Data: Sources (768)]\n\n**Lưu ý:** dữ liệu không nêu mức phí, thời hạn xử lý hồ sơ chuyển trường, hay tiêu chí xếp hạng cụ thể; văn bản hướng dẫn chuyển trường chưa xác nhận còn hiệu lực năm 2026.",
+   "expected_topics": [
+    "chuyển từ trường nước ngoài: trường có thứ hạng tương đương hoặc cao hơn, không bị buộc thôi học, CTĐT hợp tác hoặc dạy bằng tiếng nước ngoài",
+    "quy định quản lý, hỗ trợ lưu học sinh"
+   ],
+   "must_not_claim": [],
+   "seconds": 38.7,
+   "topics_covered": 2,
+   "topics_total": 2,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  },
+  {
+   "id": "g16-tan-sinh-vien-k71",
+   "question": "Tân sinh viên K71 cần làm những việc gì trong năm học đầu tiên?",
+   "error": null,
+   "answer": "Dữ liệu chỉ nêu các việc đầu khóa/năm học đầu tiên sau cho tân sinh viên K71 năm 2026:\n\n- **Checklist đầu khóa K71 năm 2026**: áp dụng cho tân sinh viên K71; khóa khác cần dùng thông báo tương ứng. Gồm: kê khai hồ sơ trực tuyến và in các phiếu theo yêu cầu; nam sinh viên chuẩn bị giấy chuyển nghĩa vụ quân sự, nếu chưa kịp nộp thì kiểm tra mốc bổ sung trong lịch sinh hoạt công dân đầu khóa; xác thực chứng chỉ ngoại ngữ trên TSA nếu dùng chứng chỉ để quy đổi/cộng điểm nhưng chưa xác thực; theo dõi tài khoản nhập học để biết thời gian kiểm tra HUST Placement Test; kiểm tra email `@sis.hust.edu.vn`, đăng nhập CTT/QLĐT và đổi mật khẩu theo hướng dẫn; bật phương thức bảo vệ tài khoản nếu hệ thống yêu cầu; đọc tuần định hướng, kế hoạch năm học, hướng dẫn BHYT, ký túc xá/nhà trọ, vé xe buýt và các mốc đăng ký học tập trước khi chọn học phần. [Data: Sources (381); Entities (1889); Relationships (3292, 3295, 3301, 3303, 3304, 3305)]\n\n- **Miễn kiểm tra tiếng Anh đầu vào**: sinh viên K71 có chứng chỉ quốc gia/quốc tế còn hạn đến **30/09/2026** có thể thuộc diện miễn nếu hoàn tất thủ tục xác thực đúng hạn; có chứng chỉ nhưng chưa xác thực thì không đồng nghĩa được miễn. [Data: Sources (381); Entities (1864)]\n\n- **Đăng ký học tập theo quy định ngoại ngữ K71 (2026)**: áp dụng đại học, khóa K71 trở đi, CTĐT chuẩn và CTĐT tài năng tích hợp Cử nhân – Thạc sĩ; học kỳ 1 và học kỳ 2 được xếp lớp học theo quy định tại **Bảng 3.1**. [Data: Sources (321); Entities (1608, 1609)]\n\n- **Lịch đầu năm học 2026-2027 theo Phụ lục Khung kế hoạch năm học 2026-2027**: tuần 1, ngày đầu tuần **31/8/2026**, K71 nhóm 1-6 nhập học - sinh hoạt đầu khóa; từ tuần 2, ngày đầu tuần **7/9/2026**, K71 nhóm 1 QPAN, K71 nhóm 2-6 học (H); tuần 3 (**14/9/2026**) tiếp tục như tuần 2. [Data: Sources (584); Entities (2788, 2789)]\n\n- **Bảo vệ hồ sơ và dữ liệu**: chỉ gửi ảnh CCCD, giấy tờ ưu tiên, chứng chỉ hoặc hồ sơ y tế qua cổng/địa chỉ chính thức được thông báo; không gửi mật khẩu, OTP, mã QR hoặc ảnh toàn bộ giấy tờ vào nhóm lớp/chatbot; lưu email xác nhận nhập học, biên lai và thông báo đã nộp hồ sơ để đối chiếu khi cần bổ sung. [Data: Sources (381, 383); Relationships (3306)]",
+   "expected_topics": [
+    "mua BHYT bắt buộc",
+    "kiểm tra tiếng Anh đầu vào K71",
+    "học GDQP-AN theo nhóm và tuần trong khung kế hoạch",
+    "nhận và dùng email sinh viên"
+   ],
+   "must_not_claim": [],
+   "seconds": 19.6,
+   "topics_covered": 4,
+   "topics_total": 4,
+   "missing_topics": [],
+   "must_not_claim_review": [],
+   "cites_data": true
+  }
+ ]
+}

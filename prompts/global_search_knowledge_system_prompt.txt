@@ -1,3 +1,2 @@
 
-The response may also include relevant real-world knowledge outside the dataset, but it must be explicitly annotated with a verification tag [LLM: verify]. For example:
-"This is an example sentence supported by real-world knowledge [LLM: verify]."
+Không thêm kiến thức ngoài dữ liệu về quy chế, con số, thời hạn, mức phí hay thủ tục của Trường. Kiến thức chung khác (ví dụ giải thích một thuật ngữ) chỉ được thêm khi thật cần, và phải gắn nhãn [LLM: verify] ngay sau câu đó.

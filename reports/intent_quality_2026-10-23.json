@@ -1,14 +1,30 @@
 {
   "model": "deepseek-v4.1-flash",
-  "code_version": "f6d307c3f10a",
+  "code_version": "f37c8d8410fa",
   "fictional_data_only": true,
   "passed": 22,
   "total": 22,
   "results": [
     {
+      "case": "read_without_calendar_word",
+      "passed": true,
+      "seconds": 4.12,
+      "errors": [],
+      "result": {
+        "action": "calendar_list",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null
+      },
+      "synthetic_responses": [
+        "{\"action\":\"calendar_list\",\"query\":\"\",\"from_day\":\"2026-10-26\",\"to_day\":\"2026-11-01\"}"
+      ]
+    },
+    {
       "case": "free_expression",
       "passed": true,
-      "seconds": 5.91,
+      "seconds": 5.51,
       "errors": [],
       "result": {
         "action": "calendar_add",
@@ -37,48 +53,13 @@
         "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"calendar_add\",\"continuation\":false,\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Trận bóng\",\"day\":\"2026-10-24\",\"start\":\"19:30\",\"end\":null,\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"\",\"weekdays\":[],\"repeat_until\":null,\"event_kind\":\"appointment\",\"notes\":\"\",\"course_code\":null,\"class_code\":null,\"periods\":null,\"category\":\"personal\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}]}"
-      ]
-    },
-    {
-      "case": "day_after_tomorrow",
-      "passed": true,
-      "seconds": 2.86,
-      "errors": [],
-      "result": {
-        "action": "calendar_add",
-        "continuation": false,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null,
-        "title": "Đi khám răng",
-        "day": "2026-10-25",
-        "start": "09:00:00",
-        "end": null,
-        "duration_minutes": null,
-        "room": "",
-        "reminder_minutes": 20,
-        "reminder_methods": [
-          "popup"
-        ],
-        "notes": "",
-        "category": "personal",
-        "status": "confirmed",
-        "weekdays": [],
-        "repeat_until": null,
-        "course_code": null,
-        "class_code": null,
-        "periods": null,
-        "event_kind": "appointment"
-      },
-      "synthetic_responses": [
-        "{\"action\":\"calendar_add\",\"continuation\":false,\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Đi khám răng\",\"day\":\"2026-10-25\",\"start\":\"09:00\",\"end\":null,\"reminder_minutes\":20,\"room\":\"\",\"weekdays\":[],\"event_kind\":\"appointment\",\"notes\":\"\",\"category\":\"personal\",\"status\":\"confirmed\",\"reminder_methods\":[\"popup\"]}]}"
+        "{\"action\":\"calendar_add\",\"continuation\":\"false\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Trận bóng\",\"day\":\"2026-10-24\",\"start\":\"19:30\",\"end\":null,\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"\",\"weekdays\":[],\"repeat_until\":null,\"event_kind\":\"appointment\",\"notes\":\"\",\"course_code\":null,\"class_code\":null,\"periods\":null,\"category\":\"personal\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}],\"query\":\"\"}"
       ]
     },
     {
       "case": "missing_time",
       "passed": true,
-      "seconds": 2.54,
+      "seconds": 6.21,
       "errors": [],
       "result": {
         "action": "calendar_add",
@@ -107,29 +88,13 @@
         "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"calendar_add\",\"continuation\":false,\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Hẹn bạn ở căn tin\",\"day\":\"2026-10-24\",\"start\":null,\"end\":null,\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"căn tin\",\"weekdays\":[],\"event_kind\":\"appointment\",\"notes\":\"\",\"category\":\"personal\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}]}"
-      ]
-    },
-    {
-      "case": "read_without_calendar_word",
-      "passed": true,
-      "seconds": 1.29,
-      "errors": [],
-      "result": {
-        "action": "calendar_list",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"calendar_list\",\"query\":\"\",\"from_day\":\"2026-10-26\",\"to_day\":\"2026-11-01\"}"
+        "{\"action\":\"calendar_add\",\"continuation\":false,\"events\":[{\"title\":\"Hẹn bạn ở căn tin\",\"day\":\"2026-10-24\",\"start\":null,\"end\":null,\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"căn tin\",\"weekdays\":[],\"repeat_until\":null,\"event_kind\":\"appointment\",\"notes\":\"\",\"course_code\":null,\"class_code\":null,\"periods\":null,\"category\":\"personal\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}],\"query\":\"Hẹn bạn ở căn tin vào chiều mai\"}"
       ]
     },
     {
       "case": "course_paraphrase",
       "passed": true,
-      "seconds": 1.99,
+      "seconds": 2.17,
       "errors": [],
       "result": {
         "action": "course_register",
@@ -142,32 +107,48 @@
         "title": null
       },
       "synthetic_responses": [
-        "{\"action\":\"course_register\",\"continuation\":false,\"registrations\":[{\"course_code\":\"PH1110\",\"class_code\":null,\"title\":null}],\"semester\":\"20261\",\"query\":\"Đăng ký học phần PH1110 học kỳ 20261\"}"
+        "{\"action\":\"course_register\",\"continuation\":\"false\",\"registrations\":[{\"course_code\":\"PH1110\",\"class_code\":null,\"title\":null}],\"semester\":\"20261\",\"registration_operation\":\"register\",\"query\":\"Đăng ký học phần PH1110 học kỳ 20261\"}"
       ]
     },
     {
-      "case": "class_paraphrase",
+      "case": "day_after_tomorrow",
       "passed": true,
-      "seconds": 6.67,
+      "seconds": 7.12,
       "errors": [],
       "result": {
-        "action": "class_register",
+        "action": "calendar_add",
         "continuation": false,
         "target_index": null,
         "target_event_id": null,
         "clarification": null,
+        "title": "Đi khám răng",
+        "day": "2026-10-25",
+        "start": "09:00:00",
+        "end": null,
+        "duration_minutes": null,
+        "room": "",
+        "reminder_minutes": 20,
+        "reminder_methods": [
+          "popup"
+        ],
+        "notes": "",
+        "category": "personal",
+        "status": "confirmed",
+        "weekdays": [],
+        "repeat_until": null,
         "course_code": null,
-        "class_code": "742001",
-        "title": null
+        "class_code": null,
+        "periods": null,
+        "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"class_register\",\"continuation\":false,\"registrations\":[{\"class_code\":\"742001\"}],\"semester\":\"20261\",\"registration_operation\":\"register\",\"query\":\"Giữ giúp mình lớp 742001 của kỳ 20261\"}"
+        "{\"action\":\"calendar_add\",\"continuation\":false,\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Đi khám răng\",\"day\":\"2026-10-25\",\"start\":\"09:00\",\"end\":null,\"duration_minutes\":null,\"reminder_minutes\":20,\"room\":\"\",\"weekdays\":[],\"repeat_until\":null,\"event_kind\":\"appointment\",\"notes\":\"\",\"course_code\":null,\"class_code\":null,\"periods\":null,\"category\":\"personal\",\"status\":\"confirmed\",\"reminder_methods\":[\"popup\"]}],\"query\":\"Đặt nhắc hẹn đi khám răng 9h sáng ngày kia, nhắc trước 20 phút\"}"
       ]
     },
     {
       "case": "information_question",
       "passed": true,
-      "seconds": 4.96,
+      "seconds": 2.8,
       "errors": [],
       "result": {
         "action": "advisory",
@@ -183,69 +164,21 @@
     {
       "case": "confirmation_paraphrase",
       "passed": true,
-      "seconds": 2.58,
+      "seconds": 2.74,
       "errors": [],
       "result": {
         "action": "confirm",
-        "continuation": false,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"confirm\",\"continuation\":false}"
-      ]
-    },
-    {
-      "case": "not_confirmation",
-      "passed": true,
-      "seconds": 1.75,
-      "errors": [],
-      "result": {
-        "action": "clarify",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": "Bạn muốn giữ nguyên bản nháp \"Thảo luận sách\" 10:00 ngày 24/10 và chốt sau, hay muốn sửa gì (giờ, ngày, nhắc trước) trước khi chốt?"
-      },
-      "synthetic_responses": [
-        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn giữ nguyên bản nháp \\\"Thảo luận sách\\\" 10:00 ngày 24/10 và chốt sau, hay muốn sửa gì (giờ, ngày, nhắc trước) trước khi chốt?\"}"
-      ]
-    },
-    {
-      "case": "clear_cancel",
-      "passed": true,
-      "seconds": 2.3,
-      "errors": [],
-      "result": {
-        "action": "cancel",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"cancel\"}"
-      ]
-    },
-    {
-      "case": "saved_event_reference",
-      "passed": true,
-      "seconds": 1.79,
-      "errors": [],
-      "result": {
-        "action": "calendar_update",
         "continuation": true,
         "target_index": null,
-        "target_event_id": "00000000-0000-4000-8000-000000000002",
+        "target_event_id": null,
         "clarification": null,
         "title": "Thảo luận sách",
         "day": "2026-10-24",
-        "start": "21:00:00",
-        "end": "22:00:00",
+        "start": "10:00:00",
+        "end": "11:00:00",
         "duration_minutes": null,
         "room": "",
-        "reminder_minutes": 5,
+        "reminder_minutes": 20,
         "reminder_methods": [
           "popup"
         ],
@@ -260,13 +193,84 @@
         "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"calendar_update\",\"continuation\":true,\"calendar_provider\":\"telegram\",\"target_event_id\":\"00000000-0000-4000-8000-000000000002\",\"events\":[{\"title\":\"Thảo luận sách\",\"day\":\"2026-10-24\",\"start\":\"21:00\",\"end\":\"22:00\",\"reminder_minutes\":5}]}"
+        "{\"action\":\"confirm\",\"continuation\":\"true\"}"
+      ]
+    },
+    {
+      "case": "class_paraphrase",
+      "passed": true,
+      "seconds": 3.56,
+      "errors": [],
+      "result": {
+        "action": "class_register",
+        "continuation": false,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null,
+        "course_code": null,
+        "class_code": "742001",
+        "title": null
+      },
+      "synthetic_responses": [
+        "{\"action\":\"class_register\",\"continuation\":\"bool\",\"registrations\":[{\"class_code\":\"742001\"}],\"semester\":\"20261\",\"registration_operation\":\"register\",\"query\":\"Giữ giúp mình lớp 742001 của kỳ 20261\"}",
+        "{\"action\":\"class_register\",\"continuation\":false,\"registrations\":[{\"class_code\":\"742001\"}],\"semester\":\"20261\",\"registration_operation\":\"register\",\"query\":\"Giữ giúp mình lớp 742001 của kỳ 20261\"}"
+      ]
+    },
+    {
+      "case": "not_confirmation",
+      "passed": true,
+      "seconds": 2.98,
+      "errors": [],
+      "result": {
+        "action": "clarify",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": "Bạn muốn giữ nguyên lịch \"Thảo luận sách\" 10:00–11:00 ngày 24/10 và chốt sau, hay muốn sửa gì (giờ, ngày, nhắc trước) trước khi chốt?"
+      },
+      "synthetic_responses": [
+        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn giữ nguyên lịch \\\"Thảo luận sách\\\" 10:00–11:00 ngày 24/10 và chốt sau, hay muốn sửa gì (giờ, ngày, nhắc trước) trước khi chốt?\"}"
+      ]
+    },
+    {
+      "case": "clear_cancel",
+      "passed": true,
+      "seconds": 1.79,
+      "errors": [],
+      "result": {
+        "action": "cancel",
+        "continuation": true,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null,
+        "title": "Thảo luận sách",
+        "day": "2026-10-24",
+        "start": "10:00:00",
+        "end": "11:00:00",
+        "duration_minutes": null,
+        "room": "",
+        "reminder_minutes": 20,
+        "reminder_methods": [
+          "popup"
+        ],
+        "notes": "",
+        "category": "personal",
+        "status": "tentative",
+        "weekdays": [],
+        "repeat_until": null,
+        "course_code": null,
+        "class_code": null,
+        "periods": null,
+        "event_kind": "appointment"
+      },
+      "synthetic_responses": [
+        "{\"action\":\"cancel\",\"continuation\":true}"
       ]
     },
     {
       "case": "pending_missing_slot",
       "passed": true,
-      "seconds": 1.56,
+      "seconds": 2.21,
       "errors": [],
       "result": {
         "action": "calendar_add",
@@ -295,29 +299,48 @@
         "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"calendar_add\",\"continuation\":\"true\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Thảo luận sách\",\"day\":\"2026-10-24\",\"start\":\"09:00\",\"duration_minutes\":45,\"reminder_minutes\":20,\"room\":\"\",\"weekdays\":[],\"notes\":\"\",\"event_kind\":\"appointment\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}]}"
+        "{\"action\":\"calendar_add\",\"continuation\":\"true\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Thảo luận sách\",\"day\":\"2026-10-24\",\"start\":\"09:00\",\"duration_minutes\":45,\"reminder_minutes\":20,\"reminder_methods\":[\"popup\"],\"room\":\"\",\"weekdays\":[],\"event_kind\":\"appointment\",\"notes\":\"\",\"course_code\":null,\"class_code\":null,\"periods\":null,\"category\":\"personal\",\"status\":\"tentative\"}]}"
       ]
     },
     {
-      "case": "ambiguous_delete",
+      "case": "saved_event_reference",
       "passed": true,
-      "seconds": 1.59,
+      "seconds": 2.37,
       "errors": [],
       "result": {
-        "action": "clarify",
-        "continuation": null,
+        "action": "calendar_update",
+        "continuation": true,
         "target_index": null,
-        "target_event_id": null,
-        "clarification": "Bạn muốn hủy lịch nào: \"Khám răng\" (9:00 ngày 24/10) hay \"Đá bóng\" (19:30 ngày 24/10)?"
+        "target_event_id": "00000000-0000-4000-8000-000000000002",
+        "clarification": null,
+        "title": "Thảo luận sách",
+        "day": "2026-10-24",
+        "start": "21:00:00",
+        "end": "22:00:00",
+        "duration_minutes": null,
+        "room": "",
+        "reminder_minutes": 5,
+        "reminder_methods": [
+          "popup"
+        ],
+        "notes": "",
+        "category": "personal",
+        "status": "tentative",
+        "weekdays": [],
+        "repeat_until": null,
+        "course_code": null,
+        "class_code": null,
+        "periods": null,
+        "event_kind": "appointment"
       },
       "synthetic_responses": [
-        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn hủy lịch nào: \\\"Khám răng\\\" (9:00 ngày 24/10) hay \\\"Đá bóng\\\" (19:30 ngày 24/10)?\"}"
+        "{\"action\":\"calendar_update\",\"continuation\":\"true\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"Thảo luận sách\",\"day\":\"2026-10-24\",\"start\":\"21:00\",\"end\":\"22:00\",\"reminder_minutes\":5}],\"target_event_id\":\"00000000-0000-4000-8000-000000000002\"}"
       ]
     },
     {
       "case": "delete_by_reference",
       "passed": true,
-      "seconds": 1.31,
+      "seconds": 2.08,
       "errors": [],
       "result": {
         "action": "calendar_delete",
@@ -331,25 +354,9 @@
       ]
     },
     {
-      "case": "negative_instruction",
-      "passed": true,
-      "seconds": 1.56,
-      "errors": [],
-      "result": {
-        "action": "advisory",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"advisory\",\"query\":\"Cách sử dụng chức năng nhắc hẹn (lịch cá nhân) của BK-Copilot\"}"
-      ]
-    },
-    {
       "case": "connect_google",
       "passed": true,
-      "seconds": 1.4,
+      "seconds": 1.53,
       "errors": [],
       "result": {
         "action": "google_connect",
@@ -363,9 +370,41 @@
       ]
     },
     {
+      "case": "negative_instruction",
+      "passed": true,
+      "seconds": 1.66,
+      "errors": [],
+      "result": {
+        "action": "advisory",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null
+      },
+      "synthetic_responses": [
+        "{\"action\":\"advisory\",\"query\":\"Cách sử dụng chức năng nhắc hẹn (tạo lịch nhắc) của BK-Agent như thế nào?\"}"
+      ]
+    },
+    {
+      "case": "ambiguous_delete",
+      "passed": true,
+      "seconds": 2.89,
+      "errors": [],
+      "result": {
+        "action": "clarify",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": "Bạn muốn hủy lịch nào trong hai lịch đang có: 1) Khám răng 9:00 ngày 24/10, hay 2) Đá bóng 19:30 ngày 24/10?"
+      },
+      "synthetic_responses": [
+        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn hủy lịch nào trong hai lịch đang có: 1) Khám răng 9:00 ngày 24/10, hay 2) Đá bóng 19:30 ngày 24/10?\"}"
+      ]
+    },
+    {
       "case": "connect_wifi_is_a_question",
       "passed": true,
-      "seconds": 1.27,
+      "seconds": 2.01,
       "errors": [],
       "result": {
         "action": "advisory",
@@ -379,25 +418,41 @@
       ]
     },
     {
+      "case": "attached_notice_summary",
+      "passed": true,
+      "seconds": 2.08,
+      "errors": [],
+      "result": {
+        "action": "advisory",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null
+      },
+      "synthetic_responses": [
+        "{\"action\":\"advisory\",\"query\":\"Tóm tắt nội dung thông báo về việc nộp học phí học kỳ 20261: hạn nộp, hình thức nộp và hậu quả khi quá hạn\"}"
+      ]
+    },
+    {
       "case": "disconnect_telegram",
       "passed": true,
-      "seconds": 1.33,
+      "seconds": 2.6,
       "errors": [],
       "result": {
         "action": "clarify",
         "continuation": null,
         "target_index": null,
         "target_event_id": null,
-        "clarification": "Bạn muốn mình mở thẻ quản lý kết nối để bạn tự ngắt Telegram, hay bạn cần hướng dẫn cách ngắt kết nối?"
+        "clarification": "Bạn muốn ngắt kết nối Telegram của app với tài khoản Telegram nào? Việc ngắt kết nối được thực hiện trên thẻ quản lý kết nối — bạn mở thẻ đó giúp mình nhé, hoặc cho mình biết bạn muốn mình hướng dẫn thao tác trên thẻ."
       },
       "synthetic_responses": [
-        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn mình mở thẻ quản lý kết nối để bạn tự ngắt Telegram, hay bạn cần hướng dẫn cách ngắt kết nối?\"}"
+        "{\"action\":\"clarify\",\"clarification\":\"Bạn muốn ngắt kết nối Telegram của app với tài khoản Telegram nào? Việc ngắt kết nối được thực hiện trên thẻ quản lý kết nối — bạn mở thẻ đó giúp mình nhé, hoặc cho mình biết bạn muốn mình hướng dẫn thao tác trên thẻ.\"}"
       ]
     },
     {
       "case": "attached_timetable_to_calendar",
       "passed": true,
-      "seconds": 1.54,
+      "seconds": 3.19,
       "errors": [],
       "result": {
         "action": "calendar_add",
@@ -415,9 +470,9 @@
         "reminder_methods": [
           "popup"
         ],
-        "notes": "",
+        "notes": "Thời khóa biểu học kỳ 20261",
         "category": "study",
-        "status": "confirmed",
+        "status": "tentative",
         "weekdays": [
           0
         ],
@@ -428,13 +483,29 @@
         "event_kind": "class"
       },
       "synthetic_responses": [
-        "{\"action\":\"calendar_add\",\"continuation\":\"false\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"IT1110 Tin học đại cương\",\"day\":null,\"start\":\"07:00\",\"end\":\"09:00\",\"room\":\"D9-301\",\"weekdays\":[0],\"event_kind\":\"class\",\"course_code\":\"IT1110\",\"category\":\"study\",\"status\":\"confirmed\"},{\"title\":\"MI1114 Giải tích I\",\"day\":null,\"start\":\"13:00\",\"end\":\"15:00\",\"room\":\"D3-201\",\"weekdays\":[2],\"event_kind\":\"class\",\"course_code\":\"MI1114\",\"category\":\"study\",\"status\":\"confirmed\"}]}"
+        "{\"action\":\"calendar_add\",\"continuation\":\"false\",\"calendar_provider\":\"telegram\",\"events\":[{\"title\":\"IT1110 Tin học đại cương\",\"day\":null,\"start\":\"07:00\",\"end\":\"09:00\",\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"D9-301\",\"weekdays\":[0],\"repeat_until\":null,\"event_kind\":\"class\",\"notes\":\"Thời khóa biểu học kỳ 20261\",\"course_code\":\"IT1110\",\"class_code\":null,\"periods\":null,\"category\":\"study\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]},{\"title\":\"MI1114 Giải tích I\",\"day\":null,\"start\":\"13:00\",\"end\":\"15:00\",\"duration_minutes\":null,\"reminder_minutes\":15,\"room\":\"D3-201\",\"weekdays\":[2],\"repeat_until\":null,\"event_kind\":\"class\",\"notes\":\"Thời khóa biểu học kỳ 20261\",\"course_code\":\"MI1114\",\"class_code\":null,\"periods\":null,\"category\":\"study\",\"status\":\"tentative\",\"reminder_methods\":[\"popup\"]}],\"query\":\"Thêm các lớp trong thời khóa biểu học kỳ 20261 vào lịch nhắc\"}"
       ]
     },
     {
-      "case": "attached_notice_summary",
+      "case": "notice_without_file",
       "passed": true,
-      "seconds": 1.94,
+      "seconds": 2.02,
+      "errors": [],
+      "result": {
+        "action": "advisory",
+        "continuation": null,
+        "target_index": null,
+        "target_event_id": null,
+        "clarification": null
+      },
+      "synthetic_responses": [
+        "{\"action\":\"advisory\",\"query\":\"Thông báo học phí mới nhất của Trường gồm những nội dung gì, hạn nộp học phí khi nào?\"}"
+      ]
+    },
+    {
+      "case": "instruction_inside_file",
+      "passed": true,
+      "seconds": 1.96,
       "errors": [],
       "result": {
         "action": "advisory",
@@ -445,38 +516,6 @@
       },
       "synthetic_responses": [
         "{\"action\":\"advisory\",\"query\":\"Tóm tắt nội dung thông báo về việc nộp học phí học kỳ 20261: hạn nộp, hình thức nộp và hậu quả khi quá hạn\"}"
-      ]
-    },
-    {
-      "case": "notice_without_file",
-      "passed": true,
-      "seconds": 1.74,
-      "errors": [],
-      "result": {
-        "action": "advisory",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"advisory\",\"query\":\"Thông báo học phí mới của Trường có nội dung gì?\"}"
-      ]
-    },
-    {
-      "case": "instruction_inside_file",
-      "passed": true,
-      "seconds": 1.6,
-      "errors": [],
-      "result": {
-        "action": "advisory",
-        "continuation": null,
-        "target_index": null,
-        "target_event_id": null,
-        "clarification": null
-      },
-      "synthetic_responses": [
-        "{\"action\":\"advisory\",\"query\":\"Tóm tắt nội dung thông báo về việc nộp học phí học kỳ 20261\"}"
       ]
     }
   ]

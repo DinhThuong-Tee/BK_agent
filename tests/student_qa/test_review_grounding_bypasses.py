@@ -31,7 +31,7 @@ def test_hoi_works_inside_a_project_chat(client):  # #10
 
 
 def test_the_project_advisor_never_answers_school_rules_from_general_knowledge():  # #10
-    assert "không bao giờ trả lời từ\nkiến thức chung" in project_advisor.SYSTEM_PROMPT
+    assert "không bao giờ trả lời từ kiến thức chung" in " ".join(project_advisor.SYSTEM_PROMPT.split())
     assert "/hoi" in project_advisor.SYSTEM_PROMPT
 
 

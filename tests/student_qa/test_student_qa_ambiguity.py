@@ -80,5 +80,5 @@ def test_student_wording_reaches_both_prompts():
     assert "rút lại đơn X đã nộp" in student_wording.STUDENT_WORDING
     template = Path(task_intents.__file__).with_name("intent_prompt.txt").read_text(encoding="utf-8")
     assert "{wording}" in template
-    source = Path(__file__).resolve().parents[2] / "skills" / "student_qa" / "scripts" / "service.py"
-    assert "{STUDENT_WORDING}" in source.read_text(encoding="utf-8")
+    from skills.student_qa.scripts import service
+    assert student_wording.STUDENT_WORDING in service.ANSWER_RULES

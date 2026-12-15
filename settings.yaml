@@ -36,7 +36,7 @@ completion_models:
 embedding_models:
   default_embedding_model:
     model_provider: openai
-    model: haiphu95pdp/text-embedding-3-large  # mainnewnol seller left xah.io 16/11/2026; vectors match (cosine >= 0.9999)
+    model: mainnewnol/text-embedding-3-large  # haiphu95pdp seller left xah.io (15/12/2026); mainnewnol back, vectors match haiphu95pdp (cosine >= 0.9999)
     api_base: https://api.xah.io/v1
     auth_method: api_key
     api_key: ${XAH_API_KEY}
@@ -146,7 +146,7 @@ drift_search:
   completion_model_id: default_completion_model
   embedding_model_id: default_embedding_model
   prompt: "prompts/drift_search_system_prompt.txt"
-  reduce_prompt: "prompts/drift_search_reduce_prompt.txt"
+  reduce_prompt: "prompts/drift_reduce_prompt.txt"
 
 basic_search:
   completion_model_id: default_completion_model
