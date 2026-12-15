@@ -127,3 +127,12 @@ nhận extraction-only, không tạo vector hoặc community report.
 
 Giai đoạn 1 chưa thêm hàng đợi theo phiên, tiến trình SSE, dịch vụ Windows hay khảo
 sát selector HUST thật. Bộ nhắc Telegram vẫn cần tiến trình ứng dụng đang chạy.
+
+## Chi phí một lượt (2026-12-16)
+
+Trên đường chính, mỗi lượt dựng phần stable của system prompt, system message quyết định và danh mục tool một lần
+(`system_prompt.turn_cache`); `recent`, `summary` và `earlier_reads` cũng đọc một lần. Tin nhắn quyết định xếp khóa từ
+phần cố định cả lượt tới `observations` và `remaining_steps`, để cache prefix của nhà cung cấp dùng lại được tin nhắn
+của bước trước. Một bước có thể chạy thêm tối đa 3 tool đọc độc lập cùng lúc (`Decision.parallel`,
+`runtime._read_batch`); `PROTOCOL` chưa nói cho model biết trường này (golden chỉ đổi sau eval trả phí). Đo offline:
+`scripts/measure_agent_turn_cost.py`; số đo ở `docs/bk_agent_progress.md`, mục «Chi phí một lượt của vòng agent».

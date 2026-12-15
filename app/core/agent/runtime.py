@@ -1,9 +1,11 @@
 """Bounded model -> validated tool -> observation loop; external writes stay in TaskAgent."""
 from __future__ import annotations
 
+import contextvars
 import copy
 import json
 import time as clock
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 from typing import Annotated
@@ -132,6 +134,16 @@ def observations(trace: list[dict]) -> list[dict]:
     return shown[::-1]
 
 
+MAX_PARALLEL = 3  # reads besides the decision's own tool in one step
+
+
+class Read(BaseModel):
+    """One more read of a step (``Decision.parallel``)."""
+    model_config = ConfigDict(extra='forbid')
+    tool: str = Field(min_length=1, max_length=140)
+    arguments: dict = Field(default_factory=dict)
+
+
 class Decision(BaseModel):
     model_config = ConfigDict(extra='forbid')
     tool: str = Field(min_length=1, max_length=140)  # an MCP name: mcp__<server ≤ 40>__<tool ≤ 64>
@@ -148,6 +160,10 @@ class Decision(BaseModel):
     # step's observation, so the next steps and a "tiếp tục" see it; never shown to the student, never part of the
     # loop's signature.
     note: str = ''
+    # Main path: other reads independent of ``tool`` (none needs the other's result), run at the same time as it
+    # (``_read_batch``, 2026-12-16): only reading tools, never a draft, a call that asks first, memory, ask or finish.
+    # PROTOCOL does not offer it yet (its golden changes only after a paid eval), so today's model sends none.
+    parallel: list[Read] = Field(default_factory=list, max_length=MAX_PARALLEL)
     # The tokens the call that made this decision used (``used_tokens``), for the turn's cap; 0 when no model made it.
     _tokens: int = PrivateAttr(default=0)
 
@@ -346,6 +362,69 @@ def _main_context(work, state, image_text, turn, remaining_steps) -> dict:
     return context
 
 
+NOT_PARALLEL = {'memory', 'ask', 'finish'}  # memory writes this computer's notes; ask and finish end the step
+
+
+def _extra_reads(decision, work, seen, note) -> list[tuple]:
+    """The decision's ``parallel`` reads that may run (main path): a reading tool of the catalogue, valid arguments,
+    not the same call twice in the run. One that may not is an error in the observations, as a step's would be."""
+    if not decision.parallel or not agent_tools.main_path():
+        return []
+    calls = []
+    for extra in decision.parallel:
+        signature = json.dumps({'tool': extra.tool, 'arguments': extra.arguments}, sort_keys=True, ensure_ascii=False)
+        tool = agent_tools.find(extra.tool)
+        if (tool is None or tool.terminal or extra.tool in NOT_PARALLEL or agent_tools.asks_first(extra.tool) is not None
+                or extra.tool == decision.tool and extra.arguments == decision.arguments):
+            record(work, {'tool': extra.tool, 'arguments': extra.arguments,
+                          'error': 'Chỉ chạy song song được tool đọc trong danh mục (không phải bản nháp, memory, ask, finish).'}, note)
+            continue
+        if signature in seen:
+            continue  # already read in this run: its result is in the observations
+        try:
+            arguments = tool.arguments.model_validate(extra.arguments)
+        except ValidationError:
+            record(work, {'tool': extra.tool, 'error': 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng.'}, note)
+            continue
+        seen.add(signature)
+        calls.append((extra.tool, arguments, tracing.start(extra.tool, as_type='tool', input=tracing.content(
+            extra.arguments), metadata={'parallel': True}), note))
+    return calls
+
+
+def _read_batch(calls, state, work, now) -> list[tuple]:
+    """(result, kept entry, error) of each read, in order. The same call of a reusable tool in one of the last
+    questions gets its kept result (agent/read_cache.py); the others run at the same time, each in a copy of the
+    turn's context; one read alone runs as it always did."""
+    def one(name, arguments):
+        try:
+            return agent_tools.execute_read(name, arguments, work, now), None
+        except Exception as exc:  # handed back with the read it belongs to
+            return None, exc
+
+    kept = [read_cache.reusable(state, name, arguments.model_dump(mode='json'), now) for name, arguments, *_ in calls]
+    todo = [index for index, entry in enumerate(kept) if entry is None]
+    if len(todo) == 1:
+        name, arguments = calls[todo[0]][:2]
+        ran = {todo[0]: progress.interruptible(lambda: one(name, arguments))}
+    elif todo:
+        def all_reads():
+            with ThreadPoolExecutor(max_workers=len(todo), thread_name_prefix='agent-read') as pool:
+                futures = {index: pool.submit(contextvars.copy_context().run, one, *calls[index][:2]) for index in todo}
+                return {index: future.result() for index, future in futures.items()}
+        ran = progress.interruptible(all_reads)
+    else:
+        ran = {}
+    outcomes = []
+    for index, entry in enumerate(kept):
+        if entry is not None:
+            outcomes.append((copy.deepcopy(entry['result']), entry, None))
+        else:
+            result, error = ran[index]
+            outcomes.append((result, None, error))
+    return outcomes
+
+
 def _loop(agent, work, state, session, now, image_text, started, persist, seen, views, tool_trace):
     """The steps of ``_run``: decide, check, run one tool; ``tool_trace[0]`` is the step's tool in the trace."""
     from app.core.tasks.task_agent import reply
@@ -385,7 +464,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         if decision.plan and not work.get('plan') and agent_tools.main_path():
             work['plan'] = decision.plan  # shown once per run; "tiếp tục" does not show it again
             progress.plan(decision.plan)
-        signature = json.dumps(decision.model_dump(exclude={'plan', 'step', 'last', 'note'}), sort_keys=True,
+        signature = json.dumps(decision.model_dump(exclude={'plan', 'step', 'last', 'note', 'parallel'}), sort_keys=True,
                                ensure_ascii=False)
         note = decision.note if agent_tools.main_path() else ''
         if signature in seen and agent_tools.main_path() and any(item.get('result') for item in work['trace']):
@@ -500,36 +579,46 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             record(work, {'tool': decision.tool, 'result': {'status': result.task_status, **made.record}}, note)
             persist()
             return result
-        reused = read_cache.reusable(state, decision.tool, args.model_dump(mode='json'), now)
-        try:
-            # A read-only tool (run never writes outside): Dừng ends its wait at once (run() keeps the reads that finished).
-            # The same call of a reusable tool in one of the last questions: its kept result (agent/read_cache.py).
-            result = (copy.deepcopy(reused['result']) if reused is not None else
-                      progress.interruptible(lambda: agent_tools.execute_read(decision.tool, args, work, now)))
-        except ToolRetry as exc:
-            # The tool's own words for the model (Google not readable: read this computer, or ask); the run goes on
-            # (T-WF-10, T-X-07). No upstream exception text or secret-bearing URLs enter the transcript.
-            tool_trace[0].update(level='ERROR', status_message=type(exc.__cause__ or exc).__name__)
-            record(work, {'tool': decision.tool, 'arguments': args.model_dump(mode='json'), 'error': str(exc)}, note)
-            persist()
-            continue
-        except Exception as exc:
-            tool_trace[0].update(level='ERROR', status_message=type(exc).__name__)
-            # No upstream exception text or secret-bearing URLs enter the transcript.
-            work['status'] = 'interrupted'
-            persist()
-            return reply('Chưa đọc được lịch hoặc đồ thị trong phạm vi yêu cầu. Nếu cần cả Google, hãy kiểm tra kết nối Google. Chưa thực hiện thay đổi; tiến trình được giữ.', 'unavailable')
-        if decision.tool == 'memory' and result.get('success'):
-            memory_store.refresh_snapshot(state)  # the next steps and turns see the write, not the old snapshot
-        if not quiet:  # a quiet step has no line of its own: its detail would land on the step before it
-            progress.detail(' · '.join(filter(None, [found(decision.tool, result),
-                                                     reused and read_cache.reused_detail(reused)])))
-        tool_trace[0].update(output=tracing.content(result), metadata={'found': found(decision.tool, result)})
-        record(work, {'tool': decision.tool, 'arguments': args.model_dump(mode='json'), 'result': result}, note)
-        if decision.tool != 'skill_view':  # guidance for the model, not something to show the student
-            views.append(agent_tools.render_result(decision.tool, result))
+        # A read-only tool (run never writes outside), with the decision's independent reads at the same time.
+        # Dừng ends the wait at once (run() keeps the reads that finished).
+        calls = [(decision.tool, args, tool_trace[0], note)] + _extra_reads(decision, work, seen, note)
+        outcomes = _read_batch(calls, state, work, now)
+        failed = False
+        for (name, call_args, traced, call_note), (result, reused, error) in zip(calls, outcomes):
+            if traced is not tool_trace[0]:  # a parallel read: its own line, after the decision's own
+                progress.report(tool_title(name, call_args.model_dump(mode='json')))
+            if isinstance(error, ToolRetry):
+                # The tool's own words for the model (Google not readable: read this computer, or ask); the run goes
+                # on (T-WF-10, T-X-07). No upstream exception text or secret-bearing URLs enter the transcript.
+                traced.update(level='ERROR', status_message=type(error.__cause__ or error).__name__)
+                record(work, {'tool': name, 'arguments': call_args.model_dump(mode='json'), 'error': str(error)}, call_note)
+                if traced is not tool_trace[0]:
+                    traced.end()
+                failed = True
+                continue
+            if error is not None:
+                traced.update(level='ERROR', status_message=type(error).__name__)
+                # No upstream exception text or secret-bearing URLs enter the transcript.
+                for _, _, other, _ in calls[1:]:
+                    other.end()  # the parallel reads' spans; the decision's own ends with the run
+                work['status'] = 'interrupted'
+                persist()
+                return reply('Chưa đọc được lịch hoặc đồ thị trong phạm vi yêu cầu. Nếu cần cả Google, hãy kiểm tra kết nối Google. Chưa thực hiện thay đổi; tiến trình được giữ.', 'unavailable')
+            if name == 'memory' and result.get('success'):
+                memory_store.refresh_snapshot(state)  # the next steps and turns see the write, not the old snapshot
+            if not (quiet and traced is tool_trace[0]):  # a quiet step has no line: its detail would land on the one before
+                progress.detail(' · '.join(filter(None, [found(name, result),
+                                                         reused and read_cache.reused_detail(reused)])))
+            traced.update(output=tracing.content(result), metadata={'found': found(name, result)})
+            if traced is not tool_trace[0]:
+                traced.end()
+            record(work, {'tool': name, 'arguments': call_args.model_dump(mode='json'), 'result': result}, call_note)
+            if name != 'skill_view':  # guidance for the model, not something to show the student
+                views.append(agent_tools.render_result(name, result))
         persist()
-        finish_now = decision.last and decision.tool != 'skill_view' and agent_tools.main_path()
+        if outcomes[0][2] is not None:
+            continue  # the decision's own read failed: the model chooses again
+        finish_now = (decision.last and not failed and decision.tool != 'skill_view' and agent_tools.main_path())
     work['status'] = 'paused_limit'
     persist()
     return reply(f'Đã dừng ở giới hạn {max_steps} bước hoặc {max_seconds} giây để tránh vòng lặp và chi phí ngoài dự kiến. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.', 'waiting')

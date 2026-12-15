@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEST = 'tests/agent/test_turn_cost.py::test_the_conversation_runs_and_its_cost_is_reported'
 COLUMNS = (('model_calls', 'Gọi model'), ('prompt_tokens', 'Token prompt'), ('fresh_tokens', 'Token ngoài cache'),
            ('cached_prefix_tokens', 'Token prefix cache được'), ('tool_reads', 'Tool đọc chạy'),
+           ('read_waits', 'Chờ đọc tuần tự'),
            ('stable_builds', 'Dựng phần stable'), ('catalog_builds', 'Dựng danh mục tool'),
            ('earlier_read_builds', 'Gom earlier_reads'))
 
@@ -37,16 +38,25 @@ def measure() -> list[dict]:
         return json.loads(report.read_text(encoding='utf-8'))
 
 
+def number(value) -> str:
+    return '—' if value is None else f"{value:,}".replace(',', '.')
+
+
 def cell(row: dict, old: dict | None, key: str) -> str:
-    return f"{old[key]:,} → {row[key]:,}".replace(',', '.') if old else f"{row[key]:,}".replace(',', '.')
+    return f"{number(old.get(key))} → {number(row.get(key))}" if old else number(row.get(key))
 
 
 def table(rows: list[dict], older: list[dict] | None) -> str:
+    """One row per turn, then the total of the turns both runs have; a scripted turn (``Decision.parallel``, which
+    PROTOCOL does not offer yet) is shown after the total and left out of it."""
     olds = {row['turn']: row for row in older or []}
-    total = {key: sum(row[key] for row in rows) for key, _ in COLUMNS}
-    old_total = {key: sum(row[key] for row in older) for key, _ in COLUMNS} if older else None
+    measured = [row for row in rows if not row.get('scripted_parallel')]
+    total = {key: sum(row.get(key) or 0 for row in measured) for key, _ in COLUMNS}
+    old_total = ({key: sum(row.get(key) or 0 for row in older if not row.get('scripted_parallel'))
+                  for key, _ in COLUMNS} if older else None)
     lines = ['| Lượt | ' + ' | '.join(title for _, title in COLUMNS) + ' |', '|---' * (len(COLUMNS) + 1) + '|']
-    for row in [*rows, {'turn': 'Tổng', **total}]:
+    scripted = [row for row in rows if row.get('scripted_parallel')]
+    for row in [*measured, {'turn': 'Tổng', **total}, *scripted]:
         old = old_total if row['turn'] == 'Tổng' else olds.get(row['turn'])
         lines.append(f"| {row['turn']} | " + ' | '.join(cell(row, old, key) for key, _ in COLUMNS) + ' |')
     return '\n'.join(lines)

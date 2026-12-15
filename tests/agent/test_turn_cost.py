@@ -1,6 +1,7 @@
 """What one turn of the agent loop costs (AGENT_MAIN_PATH), measured offline: no model is called.
 
-A fixed conversation of seven turns (one session, so ``recent``, ``earlier_reads`` and the reuse of a search are real)
+A fixed conversation of seven turns, and an eighth whose decision uses ``Decision.parallel`` (scripted: PROTOCOL does not
+offer it yet) on code that has it (one session, so ``recent``, ``earlier_reads`` and the reuse of a search are real)
 goes through the chat pipeline with the main path on. The agent model is a fake ``OpenAI`` client that answers each
 call from a script and keeps the messages it was sent: the decisions (``runtime.decide``) and the answer the agent
 writes (``answer.write``). The regulations answer model (``_generate``) is faked too and counted as one call.
@@ -11,7 +12,7 @@ The test checks what the optimisation of 2026-12-16 keeps true (docs/bk_agent_pr
 - the conversation's earlier reads are put together once per turn;
 - a read the turn repeats from ``earlier_reads`` is not sent to the model twice.
 With ``TURN_COST_REPORT=<file>`` it writes the measurements (model calls, prompt tokens counted with tiktoken's
-``o200k_base``, tool reads) as JSON; ``scripts/measure_agent_turn_cost.py`` runs it and prints the table.
+``o200k_base``, tool reads and how many waits they took one after another) as JSON; ``scripts/measure_agent_turn_cost.py`` runs it and prints the table.
 """
 from __future__ import annotations
 
@@ -58,6 +59,7 @@ def turns():
     today = NOW.date()
     monday = today + timedelta(days=7 - today.weekday())
     week = {'from_day': monday.isoformat(), 'to_day': (monday + timedelta(days=6)).isoformat()}
+    later = {'from_day': (monday + timedelta(days=7)).isoformat(), 'to_day': (monday + timedelta(days=13)).isoformat()}
     question = 'Quy định học lại thế nào?'
     return [
         ('regulations', question, [
@@ -89,6 +91,13 @@ def turns():
              'arguments': {'operation': 'add', 'events': [{'title': 'Họp nhóm',
                                                            'day': (monday + timedelta(days=4)).isoformat(),
                                                            'start': '14:30', 'end': '15:30'}]}}]),
+        *([] if 'parallel' not in agent_runtime.Decision.model_fields else [
+            # Scripted: PROTOCOL does not offer ``parallel`` yet, so a model sends it only after the prompt changes.
+            ('mixed, parallel (scripted)', 'Học cải thiện thế nào, và tuần sau nữa mình có lịch gì?', [
+                {'step': 'Tra cứu học cải thiện và đọc lịch', 'tool': 'search_regulations',
+                 'arguments': {'query': 'Học cải thiện thế nào?'},
+                 'parallel': [{'tool': 'read_schedule', 'arguments': later}]},
+                {'step': 'Trả lời cả hai phần', 'tool': 'finish', 'arguments': {}}])]),
     ]
 
 
@@ -110,6 +119,41 @@ class FakeModel:
         usage = SimpleNamespace(prompt_tokens=0, completion_tokens=0, total_tokens=0)
         return SimpleNamespace(usage=usage, choices=[SimpleNamespace(
             finish_reason='stop', message=SimpleNamespace(content=content))])
+
+
+READ_DELAY = 0.05  # each tool read waits this long, as a disk or network read would, so overlaps are visible
+
+
+class Reads:
+    """The tool reads, with the time span of each (``agent_tools.execute_read``)."""
+
+    def __init__(self, monkeypatch):
+        self.spans: list[tuple[float, float]] = []
+        real = agent_tools.execute_read
+
+        def timed(*args, **kwargs):
+            started = time.perf_counter()
+            time.sleep(READ_DELAY)
+            try:
+                return real(*args, **kwargs)
+            finally:
+                self.spans.append((started, time.perf_counter()))
+        monkeypatch.setattr(agent_tools, 'execute_read', timed)
+
+    @property
+    def count(self) -> int:
+        return len(self.spans)
+
+    def waits(self, first: int) -> int:
+        """How many times the turn waited for reads one after another: overlapping reads are one wait."""
+        waits, end = 0, None
+        for started, finished in sorted(self.spans[first:]):
+            if end is None or started >= end:
+                waits += 1
+                end = finished
+            else:
+                end = max(end, finished)
+        return waits
 
 
 class Counter:
@@ -169,7 +213,7 @@ def conversation(client, flag, monkeypatch):  # noqa: F811 (fixtures)
     monkeypatch.setattr(service, 'search', lambda query, mode=None: searched(context=CONTEXT))
     monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',
                         lambda self, question, context, *args, **kwargs: generated.append(question) or (ANSWER, 'deepseek'))
-    reads = Counter(monkeypatch, agent_tools, 'execute_read')
+    reads = Reads(monkeypatch)
     searches = Counter(monkeypatch, retrieval_api, 'retrieve')
     catalogs = Counter(monkeypatch, agent_tools, 'catalog')
     stable = Counter(monkeypatch, system_prompt, '_guidance_parts')
@@ -192,7 +236,8 @@ def conversation(client, flag, monkeypatch):  # noqa: F811 (fixtures)
                      'decisions': sum(call['kind'] == 'decide' for call in made),
                      'answers': sum(call['kind'] == 'answer' for call in made),
                      'regulation_answers': len(generated) - answers,
-                     'tool_reads': reads.count - before[reads], 'searches': searches.count - before[searches],
+                     'tool_reads': reads.count - before[reads], 'read_waits': reads.waits(before[reads]),
+                     'scripted_parallel': name.endswith('(scripted)'), 'searches': searches.count - before[searches],
                      'catalog_builds': catalogs.count - before[catalogs],
                      'stable_builds': stable.count - before[stable],
                      'earlier_read_builds': earlier.count - before[earlier], 'seconds': seconds,
@@ -214,6 +259,13 @@ def test_the_conversation_runs_and_its_cost_is_reported(conversation):
     assert by_name['regulations again']['searches'] == 0  # the earlier search is reused (read_cache.reusable)
     assert by_name['calendar draft']['task_status'] == 'awaiting_confirmation'
     assert by_name['free evenings']['decisions'] == 4 and by_name['free evenings']['answers'] == 1
+    assert by_name['free evenings']['read_waits'] == 3  # skill_view, read_schedule, find_free_slots: each needs the last
+
+
+def test_a_step_with_independent_reads_waits_once(conversation):
+    [row] = [row for row in conversation if row['scripted_parallel']]
+    assert row['tool_reads'] == 2 and row['read_waits'] == 1
+    assert row['decisions'] == 2  # the reads, then finish (the mixed turn read them in two decisions)
 
 
 def test_the_stable_part_and_the_earlier_reads_are_built_once_per_turn(conversation):
