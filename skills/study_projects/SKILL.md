@@ -15,9 +15,34 @@ description: |
 
 Tổ chức không gian dự án, tài liệu và hỏi đáp trong ngữ cảnh từng dự án.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__list_projects` | — | Các dự án học tập |
+| 2 | `mcp__mcp_servers__get_project` | `project_id` | Một dự án |
+| 3 | `mcp__mcp_servers__list_project_documents` | `project_id` | Tài liệu của dự án |
+| 4 | `mcp__mcp_servers__search_project_documents` | `project_id`, `question`, `limit` | Tìm đoạn trong tài liệu |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/study_projects/scripts/project_routes.py` | `mcp__mcp_servers__list_projects`, `mcp__mcp_servers__get_project`, `mcp__mcp_servers__list_project_documents` |
+| `skills/study_projects/scripts/api_tools.py` | `mcp__mcp_servers__search_project_documents` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -33,24 +58,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `study_projects` (`mcp_servers/study_projects/`, `http://127.0.0.1:8000/mcp/study_projects`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `study_projects`, `http://127.0.0.1:8000/mcp/study_projects`), không chạy thẳng script: `mcp__study_projects__get_project`, `mcp__study_projects__list_project_documents`, `mcp__study_projects__list_projects`, `mcp__study_projects__search_project_documents`.
 
-- `mcp__study_projects__get_project`: Thông tin một dự án học tập (tên, mô tả, hướng dẫn riêng của dự án).
-- `mcp__study_projects__list_project_documents`: Danh sách tài liệu đã tải lên một dự án học tập (tên tệp, kích thước, trạng thái đọc).
-- `mcp__study_projects__list_projects`: Danh sách dự án học tập của sinh viên (môn học, đồ án…) với id, tên, mô tả.
-- `mcp__study_projects__search_project_documents`: Tìm trong tài liệu đã tải lên của một dự án học tập (PDF, Word, slide): trả các đoạn khớp câu hỏi kèm tên tệp và trang/slide.
+## Code
 
-## Code (`app/skill_runtime/study_projects/`)
-
-Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_projects`,
-`mcp__mcp_servers__get_project`, `mcp__mcp_servers__list_project_documents` và
-`mcp__mcp_servers__search_project_documents` (chuyển về app, cần app đang chạy); `api_tools.py` đã deprecated.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `project_advisor.py`
-- `project_documents.py`
-- `project_routes.py`
-- `routing.py`
-- `skill.py`
+`app/skill_runtime/study_projects/` (app); việc của từng tệp ghi ở docstring đầu tệp.
