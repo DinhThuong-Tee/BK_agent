@@ -1,0 +1,104 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[qa 1/21] hv001: off 5.55s review · on 7.22s review
+[qa 2/21] hv005: off 4.65s ok · on 6.51s ok
+[qa 3/21] hv009: off 3.72s ok · on 6.18s review
+[qa 4/21] cb002: off 2.87s ok · on 5.66s ok
+[qa 5/21] pk002: off 3.57s ok · on 5.05s ok
+[qa 6/21] bl002: off 3.96s review · on 5.47s review
+[qa 7/21] tn003: off 4.61s ok · on 6.1s ok
+[qa 8/21] hp003: off 5.13s ok · on 6.96s ok
+[qa 9/21] kl001: off 5.01s review · on 5.15s review
+[qa 10/21] u002: off 5.28s ok · on 8.07s ok
+[qa 11/21] u006: off 38.28s ok · on 34.04s ok
+[qa 12/21] ct004: off 4.47s ok · on 6.32s ok
+[qa 13/21] ng003: off 3.13s ok · on 4.79s ok
+[qa 14/21] ng007: off 3.3s review · on 6.09s ok
+[qa 15/21] ts003: off 6.35s ok · on 8.61s ok
+[qa 16/21] rl002: off 5.02s ok · on 6.48s ok
+[qa 17/21] hs002: off 27.33s ok · on 32.8s review
+[qa 18/21] hs006: off 6.25s ok · on 9.22s ok
+[qa 19/21] u009: off 4.39s review · on 9.07s review
+[qa 20/21] ng_clarify_03: off 5.66s ok · on 6.73s ok
+[qa 21/21] ng_control_03: off 33.82s ok · on 25.33s ok
+{
+  "qa": {
+    "cases": 21,
+    "off": {
+      "rule_pass": 16,
+      "model_success": 21,
+      "clarification_correct": "2/2",
+      "unanswerable_refused": "1/1",
+      "mean_source_recall": 0.8083,
+      "median_seconds": 5.01,
+      "p90_seconds": 6.35,
+      "mean_model_calls": 1.95,
+      "tokens": 271768,
+      "p50_seconds": 5.01,
+      "p95_seconds": 33.82,
+      "tokens_per_turn": 12941,
+      "prompt_tokens_per_turn": 12369,
+      "completion_tokens_per_turn": 572,
+      "per_turn_by_call": {
+        "answer": {
+          "calls": 1.0,
+          "seconds": 3.8,
+          "seconds_per_call": 3.8,
+          "prompt_tokens": 9813,
+          "completion_tokens": 528
+        },
+        "memory-review": {
+          "calls": 0.95,
+          "seconds": 1.64,
+          "seconds_per_call": 1.72,
+          "prompt_tokens": 2556,
+          "completion_tokens": 44
+        }
+      },
+      "decided_tools": {}
+    },
+    "on": {
+      "rule_pass": 15,
+      "model_success": 21,
+      "clarification_correct": "2/2",
+      "unanswerable_refused": "1/1",
+      "mean_source_recall": 0.825,
+      "median_seconds": 6.51,
+      "p90_seconds": 9.22,
+      "mean_model_calls": 3,
+      "tokens": 648602,
+      "p50_seconds": 6.51,
+      "p95_seconds": 32.8,
+      "tokens_per_turn": 30886,
+      "prompt_tokens_per_turn": 30200,
+      "completion_tokens_per_turn": 686,
+      "per_turn_by_call": {
+        "agent-decide": {
+          "calls": 1.0,
+          "seconds": 2.21,
+          "seconds_per_call": 2.21,
+          "prompt_tokens": 17652,
+          "completion_tokens": 76
+        },
+        "answer": {
+          "calls": 1.0,
+          "seconds": 3.67,
+          "seconds_per_call": 3.67,
+          "prompt_tokens": 9882,
+          "completion_tokens": 564
+        },
+        "memory-review": {
+          "calls": 1.0,
+          "seconds": 1.53,
+          "seconds_per_call": 1.53,
+          "prompt_tokens": 2666,
+          "completion_tokens": 46
+        }
+      },
+      "decided_tools": {
+        "mcp__student_qa__search_regulations": 21
+      }
+    },
+    "median_slowdown": 0.2994
+  }
+}
+saved evals\agent\runs\main_path_20261216_latency_before.json

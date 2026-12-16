@@ -1,0 +1,1767 @@
+{
+  "started": "2026-12-16T09:31:41",
+  "part": "qa",
+  "limit": null,
+  "qa": {
+    "rows": [
+      {
+        "id": "hv001",
+        "category": "hoc_vu",
+        "question": "Sinh viên được đăng ký tối thiểu và tối đa bao nhiêu tín chỉ trong một học kỳ?",
+        "off": {
+          "answer": "Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK, Điều 10 khoản 2), sinh viên đại học không thuộc diện cảnh báo học tập được đăng ký **tối đa 24 TC và tối thiểu 12 TC trong học kỳ chính**; ngưỡng tối thiểu không áp dụng với sinh viên năm cuối. Học kỳ hè tối đa **8 TC**.\n\nMột số trường hợp khác:\n- **Không đạt chuẩn ngoại ngữ** (QĐ 119/2021, Điều 5, áp dụng K65–K67): tối đa 14 TC, tối thiểu 8 TC mỗi học kỳ chính.\n- **Bị cảnh báo học tập mức 3**: tối đa 14 TC (theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — bạn nên xác nhận lại với Ban Đào tạo).\n- Tài liệu tổng hợp tham khảo còn ghi chương trình Elitech 12–28 TC, nhưng đây là số liệu chưa đối chiếu văn bản gốc; nếu bạn học chương trình này thì nên hỏi lại đơn vị phụ trách.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.3333,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "18",
+            "19"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 5.55,
+          "model_calls": 1,
+          "model_call_names": [
+            "llm:answer"
+          ],
+          "tokens": 9957,
+          "calls": [
+            {
+              "name": "answer",
+              "seconds": 3.34,
+              "prompt_tokens": 9617,
+              "completion_tokens": 340
+            }
+          ]
+        },
+        "on": {
+          "answer": "Sinh viên đại học không thuộc diện cảnh báo học tập được đăng ký **tối đa 24 TC và tối thiểu 12 TC** trong học kỳ chính; học kỳ hè tối đa **8 TC** (Điều 10 khoản 2a, Quy chế đào tạo 2025 – QĐ 5445/QĐ-ĐHBK).\n\nCác trường hợp khác:\n- **Không áp dụng ngưỡng tối thiểu** với sinh viên trình độ năm cuối.\n- **Bị cảnh báo học tập**: bị giới hạn khối lượng đăng ký theo khoản 2 Điều 19 (Điều 10 khoản 2b). Tài liệu tổng hợp tham khảo ghi mức 3 tối đa 14 TC, nhưng đây là tài liệu chưa đối chiếu văn bản gốc, nên bạn xác nhận lại với Ban Đào tạo nếu cần con số chính xác.\n- **Không đạt chuẩn ngoại ngữ theo tín chỉ tích lũy** (áp dụng K65–K67): tối đa 14 TC và tối thiểu 8 TC mỗi học kỳ chính (Điều 5 QĐ 119/2021). Từ K68 áp dụng quy định 2024, ngữ cảnh này chưa có mức tương ứng.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.3333,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "18"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 7.22,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31147,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.16,
+              "prompt_tokens": 2524,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 3.48,
+              "prompt_tokens": 17658,
+              "completion_tokens": 83,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.62,
+              "prompt_tokens": 10516,
+              "completion_tokens": 356
+            }
+          ]
+        }
+      },
+      {
+        "id": "hv005",
+        "category": "diem",
+        "question": "Thế nào là điểm liệt và vắng thi không lý do thì bị tính thế nào?",
+        "off": {
+          "answer": "**Điểm liệt** là điểm số dưới ngưỡng quy định: dưới 3 với học phần thông thường, và dưới 5 với đồ án/khóa luận tốt nghiệp (Điều 5 khoản 5, QĐ 5445/QĐ-ĐHBK). **Vắng thi không có lý do chính đáng thì điểm thi là 0** (Điều 5 khoản 5 điểm c).\n\nCụ thể theo Điều 5 khoản 5 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025, hiệu lực từ HK1 2025-2026):\n- **Điểm liệt**:\n  - Điểm số **dưới 5** với học phần đồ án tốt nghiệp/khóa luận tốt nghiệp cử nhân, đồ án tốt nghiệp kỹ sư.\n  - Điểm số **dưới 3** với các học phần khác.\n  - Điểm quá trình và điểm cuối kỳ đều cho theo thang 10, có thể lẻ tới 0,5.\n- **Vắng thi**: nếu bạn không dự thi đúng lịch đã ấn định và không có lý do chính đáng thì **điểm thi là 0**.\n\nHai trường hợp vắng thi có lý do chính đáng (ốm, tai nạn…) được xử lý khác, theo Điều 6 QĐ 5445/QĐ-ĐHBK:\n- Vắng **giữa kỳ** có lý do: được giảng viên bố trí thi bù hoặc thực hiện nội dung kiểm tra khác thay thế.\n- Vắng **cuối kỳ** có lý do: được phép hoãn thi và dự thi trong thời hạn 2 học kỳ chính tiếp theo để hoàn thiện điểm; nếu không, điểm học phần là điểm F.\n\nLưu ý thêm: bạn vẫn được thi cuối kỳ một lần cho mỗi học phần đã đăng ký, kể cả khi điểm quá trình đã là điểm liệt, và không có lần thi lại (Điều 6 khoản 1).\n\nNếu cần, mình có thể giúp bạn soạn đơn xin hoãn thi hoặc đặt lịch nhắc hạn phúc tra (7 ngày kể từ khi điểm được cập nhật).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 4.65,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12260,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.51,
+              "prompt_tokens": 2541,
+              "completion_tokens": 10
+            },
+            {
+              "name": "answer",
+              "seconds": 3.73,
+              "prompt_tokens": 9109,
+              "completion_tokens": 600
+            }
+          ]
+        },
+        "on": {
+          "answer": "**Điểm liệt** là điểm số dưới ngưỡng quy định: dưới 3 với học phần thông thường, và dưới 5 với đồ án/khóa luận tốt nghiệp. **Vắng thi không có lý do chính đáng thì điểm thi là 0.**\n\nCụ thể theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK, Điều 5 khoản 5):\n- Điểm quá trình và điểm cuối kỳ cho theo thang 10, có thể lẻ tới 0,5.\n- **Điểm liệt:** dưới 5 với đồ án tốt nghiệp/khóa luận tốt nghiệp cử nhân, đồ án tốt nghiệp kỹ sư; dưới 3 với các học phần khác.\n- **Không dự thi đúng lịch đã ấn định và không có lý do chính đáng:** điểm thi là 0.\n\nHai điểm liên quan bạn nên biết:\n- Có điểm quá trình là điểm liệt vẫn được thi cuối kỳ một lần cho học phần đó, không có lần thi lại (Điều 6 khoản 1).\n- Nếu vắng thi cuối kỳ vì ốm, tai nạn hoặc lý do chính đáng thì được hoãn thi và dự thi trong 2 học kỳ chính tiếp theo; quá hạn thì điểm học phần là F (Điều 6 khoản 3). Vắng giữa kỳ có lý do chính đáng thì được bố trí thi bù hoặc kiểm tra thay thế (Điều 6 khoản 2).\n\nLưu ý: tài liệu tổng hợp tham khảo cũng nêu cùng các ngưỡng này, nhưng bạn nên đối chiếu văn bản gốc tại [Quy chế đào tạo 2025 (PDF)](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf) hoặc hỏi Phòng Đào tạo nếu cần xác nhận chính thức.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.51,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30165,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.66,
+              "prompt_tokens": 2778,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.81,
+              "prompt_tokens": 17651,
+              "completion_tokens": 72,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.93,
+              "prompt_tokens": 9109,
+              "completion_tokens": 545
+            }
+          ]
+        }
+      },
+      {
+        "id": "hv009",
+        "category": "hoc_vu",
+        "question": "K71 có cần đăng ký mã học phần cho học kỳ 2 năm học 2026-2027 không?",
+        "off": {
+          "answer": "K71 **không cần** đăng ký mã học phần trong đợt đăng ký kế hoạch học tập kỳ 20262 (học kỳ 2 năm học 2026-2027).\n\nTheo thông báo đăng ký kế hoạch học tập kỳ 20262: chỉ K70 trở về trước phải đăng ký mã học phần dự định học; K71 không cần đăng ký trong đợt này vì trường mở theo chương trình chuẩn. Đợt đăng ký mã học phần diễn ra từ 09:00 ngày 01/10/2026 đến hết 21/10/2026 — mốc này đã qua, và thời gian đăng ký **mã lớp** có thông báo riêng.\n\nNguồn: [Đăng ký kế hoạch học tập cho học kỳ 2 năm học 2026-2027 (20262)](https://e.hust.edu.vn/students/news/dang-ky-ke-hoach-hoc-tap-cho-hoc-ky-2-nam-hoc-2026-2027-(20262)-kh-30244-post-ARjnaJ5ZjbiYbM7zWNjn).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 3.72,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12688,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.18,
+              "prompt_tokens": 2723,
+              "completion_tokens": 10
+            },
+            {
+              "name": "answer",
+              "seconds": 2.91,
+              "prompt_tokens": 9656,
+              "completion_tokens": 299
+            }
+          ]
+        },
+        "on": {
+          "answer": "K71 **không cần** đăng ký mã học phần trong đợt đăng ký kế hoạch học tập kỳ 20262 (học kỳ 2 năm học 2026-2027) — trường mở học phần theo chương trình chuẩn cho khóa này.\n\nLưu ý thêm: đợt đăng ký đó đã hết hạn (mốc cuối 21/10/2026, đã qua so với hôm nay 16/12/2026), và thông báo chỉ dùng để tham khảo. Thời gian đăng ký **mã lớp** có thông báo riêng, nên bạn theo dõi thông báo đó trên e.hust.edu.vn.\n\nNguồn: [Đăng ký kế hoạch học tập kỳ 20262](https://e.hust.edu.vn/students/news/dang-ky-ke-hoach-hoc-tap-cho-hoc-ky-2-nam-hoc-2026-2027-(20262)-kh-30244-post-ARjnaJ5ZjbiYbM7zWNjn).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [
+            "K70 trở về trước đăng ký mã học phần dự định học từ 09:00 ngày 01/10/2026 đến hết 21/10/2026 (mốc đã qua tại ngày rà soát 22/10/2026)"
+          ],
+          "missing_numbers": [],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 6.18,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30150,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.5,
+              "prompt_tokens": 2482,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 3.04,
+              "prompt_tokens": 17656,
+              "completion_tokens": 76,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.26,
+              "prompt_tokens": 9656,
+              "completion_tokens": 270
+            }
+          ]
+        }
+      },
+      {
+        "id": "cb002",
+        "category": "canh_bao",
+        "question": "Làm thế nào để được hạ mức cảnh báo học tập?",
+        "off": {
+          "answer": "Để được hạ mức cảnh báo học tập, bạn cần đạt kết quả học tập tốt hơn trong học kỳ, cụ thể theo Điều 19 QĐ 5445/QĐ-ĐHBK:\n\n- **Đang bị cảnh báo mức 1 hoặc mức 2:** nếu số tín chỉ không đạt trong học kỳ **≤ 4 TC** thì được hạ **một mức** (khoản 1 điểm d).\n- **Đang bị cảnh báo mức 3:** nếu số tín chỉ nợ đọng từ đầu khóa **≤ 24 TC** thì được hạ **xuống mức 2** (khoản 1 điểm đ). Việc hạ mức này không phụ thuộc vào điều kiện nâng mức ở mục a, b.\n\nLưu ý: việc xét cảnh báo (và hạ mức) được đánh giá vào **cuối mỗi học kỳ chính**, **không xét với học kỳ hè** (khoản 1 và điểm e).\n\nNguồn: Quy chế đào tạo 2025, [QĐ 5445/QĐ-ĐHBK](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf), Điều 19.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 2.87,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 11562,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.24,
+              "prompt_tokens": 2453,
+              "completion_tokens": 10
+            },
+            {
+              "name": "answer",
+              "seconds": 2.25,
+              "prompt_tokens": 8754,
+              "completion_tokens": 345
+            }
+          ]
+        },
+        "on": {
+          "answer": "**Để được hạ mức cảnh báo học tập, bạn cần giảm số tín chỉ không đạt trong học kỳ xuống thấp** — cụ thể theo Điều 19 QĐ 5445/QĐ-ĐHBK:\n\n- **Đang bị cảnh báo mức 1 hoặc mức 2:** nếu số TC không đạt trong học kỳ **≤ 4 TC** thì được hạ **một mức** (điểm d khoản 1).\n- **Đang bị cảnh báo mức 3:** nếu số TC nợ đọng từ đầu khóa **≤ 24 TC** thì được hạ **xuống mức 2** (điểm đ khoản 1). Việc hạ mức này không phụ thuộc vào điều kiện nâng mức ở điểm a, b.\n\nLưu ý thêm:\n- Kết quả học tập được xét vào **cuối mỗi học kỳ chính**; **không xét cảnh báo học tập với học kỳ hè** (điểm e khoản 1).\n- Nếu đang bị cảnh báo từ mức 2 trở lên, bạn còn bị hạn chế khối lượng học tập ở học kỳ 1 của năm học: CTĐT chuẩn tối đa 14 TC, tối thiểu 8 TC; ELITECH và CTĐT hợp tác quốc tế tối đa 18 TC, tối thiểu 8 TC (khoản 2).\n\nNguồn: Quy chế đào tạo 2025, QĐ 5445/QĐ-ĐHBK ngày 28/5/2025, Điều 19 — [toàn văn PDF](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf).\n\nBạn có thể xem mức cảnh báo hiện tại của mình ở mục kết quả học tập trên [Cổng thông tin sinh viên](https://ctsv.hust.edu.vn/so-tay-sv/58/huong-dan-su-dung-cong-thong-tin-sinh-vien-gom-ca-phan-danh-cho-phu-huynh); nếu cần hỏi rõ trường hợp của mình thì liên hệ Ban Đào tạo.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 5.66,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 29576,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.12,
+              "prompt_tokens": 2518,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.51,
+              "prompt_tokens": 17646,
+              "completion_tokens": 68,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.34,
+              "prompt_tokens": 8754,
+              "completion_tokens": 580
+            }
+          ]
+        }
+      },
+      {
+        "id": "pk002",
+        "category": "phuc_khao",
+        "question": "Học phần nào không được phúc khảo?",
+        "off": {
+          "answer": "Chưa có thông tin về học phần nào không được phúc khảo. Các nguồn hiện có chỉ nêu chung chung: cần kiểm tra hình thức thi có thuộc trường hợp không tiếp nhận phúc khảo (vấn đáp/bảo vệ Hội đồng) hay không, và thời gian phúc tra do Viện giảng dạy quy định — nhưng không liệt kê cụ thể học phần nào bị loại trừ.\n\nLưu ý thêm: các đoạn trên đều là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường, nên bạn nên xác nhận lại với Viện/Khoa quản lý học phần hoặc Phòng Đào tạo. Bạn có thể gõ `/hoi học phần nào không được phúc khảo điểm` để tra lại kho tài liệu chính thức.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.3333,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 3.57,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 11066,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.66,
+              "prompt_tokens": 2753,
+              "completion_tokens": 10
+            },
+            {
+              "name": "answer",
+              "seconds": 2.69,
+              "prompt_tokens": 8072,
+              "completion_tokens": 231
+            }
+          ]
+        },
+        "on": {
+          "answer": "Các học phần **thi theo hình thức vấn đáp hoặc đánh giá trước hội đồng** thì không được phúc khảo hay khiếu nại điểm.\n\nCụ thể, theo khoản 4 Điều 6 Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK): người học có thể đề nghị phúc tra hoặc khiếu nại điểm trong thời hạn 7 ngày kể từ khi điểm học phần được cập nhật vào tài khoản học tập; **không áp dụng phúc tra hoặc khiếu nại điểm với các học phần được tổ chức thi theo hình thức vấn đáp hoặc đánh giá trước hội đồng**.\n\nLưu ý: đây là quy định chung trong quy chế hiện hành, còn danh sách học phần cụ thể của từng kỳ theo hình thức nào thì bạn xem đề cương/đề thi của học phần đó hoặc hỏi đơn vị quản lý học phần.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.6667,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 5.05,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 28532,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.71,
+              "prompt_tokens": 2397,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.19,
+              "prompt_tokens": 17639,
+              "completion_tokens": 62,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.46,
+              "prompt_tokens": 8173,
+              "completion_tokens": 251
+            }
+          ]
+        }
+      },
+      {
+        "id": "bl002",
+        "category": "bao_luu",
+        "question": "Muốn thôi học thì phải làm gì với học phí còn nợ?",
+        "off": {
+          "answer": "Theo quy chế chính thức, bạn phải **đóng 50% học phí của học kỳ đó** khi được giải quyết cho thôi học trong 7 tuần đầu học kỳ; còn việc \"thanh toán hết công nợ trước khi nhận quyết định\" thì chỉ có trong tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc.\n\nCụ thể:\n\n- **Điều 9 khoản 4, QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025):** sinh viên CTĐT cử nhân, kỹ sư có đơn đề nghị thôi học (hoặc nghỉ học tạm thời, chuyển cơ sở đào tạo) trong khoảng 7 tuần đầu của học kỳ, nếu được giải quyết theo nguyện vọng thì phải đóng một nửa (50%) học phí của học kỳ đó. Quy định này không áp dụng với kỳ hè.\n- **Điều 16 khoản 5:** sinh viên thấy không đủ điều kiện hoặc không muốn tiếp tục học thì làm đơn đề nghị thôi học để được xem xét; đã có quyết định cho thôi học thì không được tiếp nhận trở lại.\n- **Điều 9 khoản 2:** nếu không nộp đủ học phí sau thời gian quy định, bạn sẽ bị đình chỉ đăng ký học tập một học kỳ kế tiếp — nên phần học phí phải đóng theo khoản 4 vẫn cần thanh toán đúng hạn.\n\nVề thủ tục nộp đơn và yêu cầu thanh toán hết công nợ trước khi nhận quyết định: đây là nội dung của **tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc)**, ghi nộp đơn tại Ban Đào tạo — phòng 109 nhà C1 (tầng 1) theo bảng thủ tục cập nhật 17/10/2026, sau đó nhận quyết định và làm thủ tục tại Ban Công tác Sinh viên. Bạn nên xác nhận lại trực tiếp với Ban Đào tạo trước khi nộp.\n\nNếu muốn, mình có thể soạn giúp bạn bản nháp đơn đề nghị thôi học để bạn xem trước.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "6"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 3.96,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12231,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 2.31,
+              "prompt_tokens": 2417,
+              "completion_tokens": 10
+            },
+            {
+              "name": "answer",
+              "seconds": 3.76,
+              "prompt_tokens": 9182,
+              "completion_tokens": 622
+            }
+          ]
+        },
+        "on": {
+          "answer": "Bạn cần **thanh toán hết công nợ học phí trước khi nhận quyết định thôi học**. Đây là bước nằm trong thủ tục thôi học, nhưng lưu ý nguồn nêu điều này là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường — nên bạn xác nhận lại với Ban Đào tạo khi nộp đơn.\n\nVề học phí của học kỳ bạn thôi, quy chế chính thức (Điều 9 khoản 4, QĐ 5445/QĐ-ĐHBK) quy định: nếu bạn có đơn đề nghị thôi học **trong 7 tuần đầu của học kỳ** và được giải quyết theo nguyện vọng thì phải đóng **50% học phí của học kỳ đó** (không áp dụng cho kỳ hè). Nếu đơn nộp sau 7 tuần đầu, quy chế không nêu mức giảm — tài liệu tổng hợp ghi là không hoàn học phí, nhưng bạn nên hỏi trực tiếp để chắc chắn.\n\nThêm một điểm liên quan: nếu bạn từng nhận kinh phí hỗ trợ chi phí học tập, khi thôi học bạn **không được nhận khoản này kể từ khi quyết định thôi học có hiệu lực**; nếu đã nhận rồi thì dừng chi trả vào kỳ tiếp theo (Điều 8 khoản 2, Quy định miễn, giảm học phí và hỗ trợ học tập 2025).\n\nBạn có thể dùng tính năng soạn đơn để lập đơn đề nghị thôi học, rồi mang lên Ban Đào tạo (phòng 109 nhà C1) để hỏi rõ số công nợ cụ thể trước khi nộp.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "6"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 5.47,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30248,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.33,
+              "prompt_tokens": 2796,
+              "completion_tokens": 60
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.03,
+              "prompt_tokens": 17648,
+              "completion_tokens": 75,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.1,
+              "prompt_tokens": 9182,
+              "completion_tokens": 487
+            }
+          ]
+        }
+      },
+      {
+        "id": "tn003",
+        "category": "tot_nghiep",
+        "question": "Công nhận học phần tương đương khác miễn học phần như thế nào?",
+        "off": {
+          "answer": "Công nhận học phần tương đương/thay thế là thủ tục **\"Chuyển điểm\"** của Ban Đào tạo, khác với miễn học phần — bạn nộp theo mẫu và gửi đúng đầu mối dưới đây.\n\n**Nơi nộp và mẫu đơn** (theo Hướng dẫn thủ tục, biểu mẫu của Ban Đào tạo, cập nhật 17/10/2026):\n- Hạng mục số 07 trong bảng: \"Công nhận học phần tương đương/thay thế\" — viết tắt [Chuyển điểm].\n- Gửi email tới chuyên viên Nguyễn Thị Hương: huong.nguyenthi1@hust.edu.vn\n- Mẫu đơn tải tại mục \"Tải tại đây\" của dòng 07 trên trang [Thủ tục, thắc mắc học tập và học phí gửi Ban Đào tạo (sổ tay CTSV)](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-thuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).\n\n**Lưu ý khi làm:**\n- Không mặc định hai môn tương đương chỉ vì tên giống nhau; cần đối chiếu đề cương, số tín chỉ, kết quả học tập và quy định chương trình.\n- Nếu là miễn học phần ngoại ngữ bằng chứng chỉ thi ngoài HUST, phải hậu kiểm tại Trung tâm CLC trước, và chỉ xin miễn khi điểm ngoại ngữ đã được cập nhật trên hệ thống.\n\n**Về cách tính điểm** (theo QĐ 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021, Điều 2 — áp dụng cho người học chương trình trao đổi, hợp tác):\n- Học phần được công nhận thì tính vào tín chỉ tích lũy và ghi điểm vào bảng điểm để tính CPA (khoản 4).\n- Nếu kết quả bên đối tác chỉ ghi \"đạt\", học phần được công nhận với điểm R (điểm miễn) và không dùng tính CPA.\n- Mỗi sinh viên chỉ được xét công nhận tối đa 30 tín chỉ (khoản 5).\n\nPhần hướng dẫn thủ tục ở trên là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc, nên bạn xác nhận lại với Ban Đào tạo (email trên) trước khi nộp. Nếu muốn, mình có thể soạn sẵn email gửi chuyên viên Hương kèm thông tin học phần của bạn.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 4.61,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12684,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.42,
+              "prompt_tokens": 2662,
+              "completion_tokens": 60
+            },
+            {
+              "name": "answer",
+              "seconds": 4.35,
+              "prompt_tokens": 9262,
+              "completion_tokens": 700
+            }
+          ]
+        },
+        "on": {
+          "answer": "Công nhận học phần tương đương/thay thế là thủ tục **\"Chuyển điểm\"** của Ban Đào tạo, khác với miễn học phần — bạn nộp theo mẫu và gửi đúng đầu mối dưới đây.\n\n**Nơi nộp và mẫu đơn** (theo Hướng dẫn thủ tục, biểu mẫu của Ban Đào tạo, cập nhật 17/10/2026):\n- Hạng mục số 07 trong bảng: \"Công nhận học phần tương đương/thay thế [Chuyển điểm]\".\n- Email tiếp nhận: huong.nguyenthi1@hust.edu.vn (Chuyên viên Nguyễn Thị Hương).\n- Mẫu đơn: tải ở dòng 07, cột \"Mẫu đơn\" trên trang [Sổ tay CTSV – Thủ tục, thắc mắc học tập và học phí gửi Ban Đào tạo](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).\n\n**Lưu ý khi làm:**\n- Không mặc định hai môn tương đương chỉ vì tên giống nhau; phải đối chiếu đề cương, số tín chỉ, kết quả học tập và quy định chương trình.\n- Nếu là miễn học phần ngoại ngữ bằng chứng chỉ thi ngoài HUST, cần hậu kiểm tại Trung tâm CLC trước, và chỉ xin miễn khi điểm ngoại ngữ đã được cập nhật trên hệ thống.\n\n**Về kết quả công nhận** (QĐ 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021, Điều 2 — áp dụng cho người học tham gia chương trình trao đổi, hợp tác):\n- Học phần được công nhận thì tính tín chỉ tích lũy và ghi điểm vào bảng điểm để tính CPA; nếu kết quả bên đối tác chỉ ở mức \"đạt\" thì ghi điểm R (điểm miễn) và không tính vào CPA.\n- Mỗi sinh viên chỉ được xét công nhận tối đa **30 tín chỉ**.\n\nPhần hướng dẫn thủ tục ở trên là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc, nên bạn xác nhận lại với Ban Đào tạo (qua email trên) trước khi nộp. Nếu muốn, mình có thể soạn sẵn email gửi chuyên viên phụ trách — bạn cho mình mã học phần, khóa/chương trình và tài liệu bạn đang có.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.1,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30550,
+          "calls": [
+            {
+              "name": "agent-decide",
+              "seconds": 1.49,
+              "prompt_tokens": 17649,
+              "completion_tokens": 72,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "memory-review",
+              "seconds": 1.67,
+              "prompt_tokens": 2802,
+              "completion_tokens": 67
+            },
+            {
+              "name": "answer",
+              "seconds": 4.34,
+              "prompt_tokens": 9262,
+              "completion_tokens": 698
+            }
+          ]
+        }
+      },
+      {
+        "id": "hp003",
+        "category": "hoc_phi",
+        "question": "Những đối tượng nào được miễn hoặc giảm học phí?",
+        "off": {
+          "answer": "Theo Quy định miễn, giảm học phí 2025 của Trường (hiệu lực từ năm học 2025-2026, áp dụng cho sinh viên đại học hệ chính quy văn bằng thứ nhất), các đối tượng được hưởng chế độ như sau:\n\n**Miễn 100% học phí (Điều 3):**\n1. Con (đẻ, nuôi) của người có công với cách mạng, gồm: con người hoạt động cách mạng trước 01/01/1945 và từ 01/01/1945 đến Khởi nghĩa tháng Tám 1945; con liệt sỹ; con anh hùng lực lượng vũ trang nhân dân; con anh hùng lao động thời kỳ kháng chiến; con thương binh, người hưởng chính sách như thương binh; con bệnh binh; con người hoạt động kháng chiến bị nhiễm chất độc hoá học.\n2. Sinh viên khuyết tật.\n3. Sinh viên từ 16 đến 22 tuổi không có nguồn nuôi dưỡng, thuộc đối tượng hưởng trợ cấp xã hội hàng tháng.\n4. Sinh viên hệ cử tuyển theo quy định của Chính phủ.\n5. Sinh viên là người dân tộc thiểu số có cha hoặc mẹ (hoặc cả hai, hoặc ông bà nếu ở với ông bà) thuộc hộ nghèo và hộ cận nghèo.\n6. Sinh viên là người dân tộc thiểu số rất ít người (Cống, Mảng, Pu Péo, Si La, Cờ Lao, Bố Y, La Ha, Ngái, Chứt, Ơ Đu, Brâu, Rơ Măm, Lô Lô, Lự, Pà Thẻn, La Hủ) ở vùng có điều kiện kinh tế - xã hội khó khăn hoặc đặc biệt khó khăn.\n\n**Giảm học phí (Điều 4):**\n- **Giảm 70%:** sinh viên người dân tộc thiểu số (ngoài nhóm dân tộc thiểu số rất ít người) mà bản thân và cha hoặc mẹ có nơi thường trú tại thôn/bản đặc biệt khó khăn, xã khu vực III vùng đồng bào dân tộc thiểu số và miền núi, xã đặc biệt khó khăn vùng bãi ngang, ven biển và hải đảo.\n- **Giảm 50%:** sinh viên có cha hoặc mẹ bị tai nạn lao động hoặc mắc bệnh nghề nghiệp được hưởng trợ cấp thường xuyên.\n\n**Lưu ý (Điều 7):** chế độ chỉ áp dụng cho học phần học lần thứ nhất thuộc chương trình đào tạo chuẩn; không áp dụng cho học phần học kỳ hè, học lại, học phần ngoài chương trình chuẩn, và không áp dụng cho sinh viên đang hưởng lương/sinh hoạt phí, sinh viên đã từng được miễn giảm ở cơ sở đại học khác, hoặc sinh viên chuyển tiếp từ cử nhân lên kỹ sư.\n\nNguồn: [Quy định miễn, giảm học phí, hỗ trợ chi phí học tập, hỗ trợ học tập 2025](https://drive.google.com/file/d/1NZx3Vbr632AyoRY-989ZKaFzabWprBrd/view) — Điều 3, Điều 4, Điều 7.\n\nNếu bạn thuộc một trong các diện trên, mình có thể giúp bạn xem hồ sơ cần nộp (Điều 10) hoặc soạn đơn đề nghị miễn, giảm học phí theo mẫu Phụ lục I.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 5.13,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 14324,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.61,
+              "prompt_tokens": 2809,
+              "completion_tokens": 69
+            },
+            {
+              "name": "answer",
+              "seconds": 4.9,
+              "prompt_tokens": 10419,
+              "completion_tokens": 1027
+            }
+          ]
+        },
+        "on": {
+          "answer": "Theo Quy định miễn, giảm học phí 2025 của Trường (hiệu lực từ năm học 2025-2026, áp dụng cho sinh viên đại học hệ chính quy văn bằng thứ nhất), các đối tượng được hưởng chế độ như sau:\n\n**Miễn 100% học phí (Điều 3):**\n1. Con (con đẻ, con nuôi) của người có công với cách mạng, gồm: con người hoạt động cách mạng trước 01/01/1945 và từ 01/01/1945 đến Khởi nghĩa tháng Tám 1945; con liệt sỹ; con anh hùng lực lượng vũ trang nhân dân; con anh hùng lao động thời kỳ kháng chiến; con thương binh, con người hưởng chính sách như thương binh; con bệnh binh; con người hoạt động kháng chiến bị nhiễm chất độc hoá học.\n2. Sinh viên khuyết tật.\n3. Sinh viên từ 16 đến 22 tuổi không có nguồn nuôi dưỡng, thuộc đối tượng hưởng trợ cấp xã hội hàng tháng.\n4. Sinh viên hệ cử tuyển theo quy định của Chính phủ.\n5. Sinh viên là người dân tộc thiểu số có cha hoặc mẹ (hoặc cả hai, hoặc ông bà nếu ở với ông bà) thuộc hộ nghèo và hộ cận nghèo.\n6. Sinh viên là người dân tộc thiểu số rất ít người (Cống, Mảng, Pu Péo, Si La, Cờ Lao, Bố Y, La Ha, Ngái, Chứt, Ơ Đu, Brâu, Rơ Măm, Lô Lô, Lự, Pà Thẻn, La Hủ) ở vùng có điều kiện kinh tế - xã hội khó khăn hoặc đặc biệt khó khăn.\n\n**Giảm 70% học phí (Điều 4 khoản 1):** sinh viên người dân tộc thiểu số (ngoài nhóm dân tộc thiểu số rất ít người) mà bản thân và cha hoặc mẹ có nơi thường trú tại thôn/bản đặc biệt khó khăn, xã khu vực III vùng đồng bào dân tộc thiểu số và miền núi, xã đặc biệt khó khăn vùng bãi ngang, ven biển và hải đảo.\n\n**Giảm 50% học phí (Điều 4 khoản 2):** sinh viên có cha hoặc mẹ bị tai nạn lao động hoặc mắc bệnh nghề nghiệp được hưởng trợ cấp thường xuyên.\n\nLưu ý thêm (Điều 7): chế độ chỉ áp dụng cho học phần học lần thứ nhất thuộc chương trình đào tạo chuẩn; không áp dụng cho học phần học kỳ hè, học phần học lại, học phần ngoài chương trình chuẩn, và không áp dụng khi sinh viên đang bị kỷ luật ngừng học hoặc buộc thôi học.\n\nNguồn: [Quy định miễn, giảm học phí, hỗ trợ chi phí học tập, hỗ trợ học tập 2025](https://drive.google.com/file/d/1NZx3Vbr632AyoRY-989ZKaFzabWprBrd/view) — Điều 3, Điều 4, Điều 7.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.96,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31995,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.72,
+              "prompt_tokens": 2863,
+              "completion_tokens": 57
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.87,
+              "prompt_tokens": 17648,
+              "completion_tokens": 73,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 4.48,
+              "prompt_tokens": 10419,
+              "completion_tokens": 935
+            }
+          ]
+        }
+      },
+      {
+        "id": "kl001",
+        "category": "ky_luat",
+        "question": "Các mức xử lý kỷ luật sinh viên gồm những gì?",
+        "off": {
+          "answer": "Theo Điều 30 Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK), có **4 hình thức kỷ luật**:\n\n- **Khiển trách**: vi phạm lần đầu nhưng mức độ nhẹ, tác động trong phạm vi một lớp.\n- **Cảnh cáo**: đã bị khiển trách mà tái phạm, hoặc vi phạm hành vi khác có mức khiển trách; vi phạm nhẹ nhưng thường xuyên; hoặc lần đầu nhưng tương đối nghiêm trọng, tác động nhiều lớp, gây dư luận xấu.\n- **Đình chỉ học tập có thời hạn**: đang bị cảnh cáo mà vẫn vi phạm, hoặc vi phạm nghiêm trọng gây dư luận bức xúc, ảnh hưởng uy tín Đại học; vi phạm pháp luật bị án treo (không quá 12 tháng). Mức cụ thể: một học kỳ, một năm học, hoặc theo thời gian án treo.\n- **Buộc thôi học**: đang bị đình chỉ mà vẫn tiếp tục vi phạm, hoặc vi phạm lần đầu nhưng đặc biệt nghiêm trọng, ảnh hưởng xấu đến Đại học và xã hội; vi phạm pháp luật bị án treo quá 12 tháng hoặc phạt tù giam.\n\nHình thức cụ thể do Hội đồng kỷ luật xem xét tăng nặng/giảm nhẹ theo tính chất, mức độ vi phạm, hoàn cảnh và thái độ khắc phục (khoản 3). Sinh viên bị kỷ luật từ cảnh cáo trở lên được lưu hồ sơ và thông báo cho cha/mẹ hoặc người giám hộ (khoản 5).\n\nNguồn: [Điều 30 — Quy chế công tác sinh viên 2026](https://drive.google.com/file/d/1wtSTDkVI5m_zaWTIWnv32FF521859gZu/view).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "2"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 5.01,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13874,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.35,
+              "prompt_tokens": 2862,
+              "completion_tokens": 57
+            },
+            {
+              "name": "answer",
+              "seconds": 4.73,
+              "prompt_tokens": 10401,
+              "completion_tokens": 554
+            }
+          ]
+        },
+        "on": {
+          "answer": "Theo Điều 30 Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK), có **4 hình thức kỷ luật**:\n\n- **Khiển trách**: vi phạm lần đầu nhưng mức độ nhẹ, tác động trong phạm vi một lớp.\n- **Cảnh cáo**: đã bị khiển trách mà tái phạm, hoặc vi phạm hành vi khác có mức độ khiển trách; vi phạm nhẹ nhưng thường xuyên; hoặc vi phạm lần đầu nhưng tương đối nghiêm trọng, tác động nhiều lớp, gây dư luận xấu.\n- **Đình chỉ học tập có thời hạn**: đang bị cảnh cáo mà vẫn vi phạm, hoặc vi phạm nghiêm trọng gây dư luận bức xúc, ảnh hưởng uy tín Đại học; vi phạm pháp luật bị án treo không quá 12 tháng. Mức đình chỉ: một học kỳ, một năm học, hoặc theo thời gian án treo.\n- **Buộc thôi học**: đang bị đình chỉ mà vẫn vi phạm, hoặc vi phạm lần đầu nhưng đặc biệt nghiêm trọng, ảnh hưởng xấu đến Đại học và xã hội; vi phạm pháp luật bị án treo quá 12 tháng hoặc phạt tù giam.\n\nHình thức cụ thể do Hội đồng kỷ luật xem xét tăng nặng/giảm nhẹ theo tính chất, mức độ vi phạm, hoàn cảnh và thái độ khắc phục (khoản 3). Sinh viên bị kỷ luật từ cảnh cáo trở lên được lưu hồ sơ và thông báo cho cha/mẹ hoặc người giám hộ (khoản 5).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "2"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 5.15,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31406,
+          "calls": [
+            {
+              "name": "agent-decide",
+              "seconds": 1.84,
+              "prompt_tokens": 17650,
+              "completion_tokens": 72,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "memory-review",
+              "seconds": 2.32,
+              "prompt_tokens": 2730,
+              "completion_tokens": 55
+            },
+            {
+              "name": "answer",
+              "seconds": 3.02,
+              "prompt_tokens": 10401,
+              "completion_tokens": 498
+            }
+          ]
+        }
+      },
+      {
+        "id": "u002",
+        "category": "hoc_phi",
+        "question": "Học phí mỗi tín chỉ của chương trình chuẩn là bao nhiêu tiền?",
+        "off": {
+          "answer": "Học phí chương trình chuẩn năm học 2026–2027 nằm trong khoảng **620.000 – 700.000 đồng/tín chỉ học phí**, tùy ngành.\n\nCụ thể theo Phụ lục I mục I.1 – QĐ 12006/QĐ-ĐHBK:\n\n| Mức | Ngành |\n|---|---|\n| **700** nghìn đ/TCHP | KT Cơ điện tử, KT điện tử-viễn thông, KT điều khiển-tự động hóa, Khoa học máy tính, Kỹ thuật máy tính |\n| **680** nghìn đ/TCHP | Toán tin, HTTT quản lý, KT y sinh, KT cơ khí, KT cơ khí động lực, KT thực phẩm, KT sinh học, KT ôtô, KT điện, Tài chính – ngân hàng, Quản lý công nghiệp, Quản lý năng lượng, Quản trị kinh doanh, Kế toán, Ngôn ngữ Anh, Tiếng Trung KH&CN, Tiếng Hàn KH&CN |\n| **620** nghìn đ/TCHP | KT hóa học, Hóa học, KT in, KT vật liệu, KT vật liệu Polyme và Compozit, KT vi điện tử và CN Nano, KT hàng không, Vật lý kỹ thuật, KT hạt nhân, KT nhiệt, Vật lý y khoa, Công nghệ dệt - may, Kỹ thuật dệt, KT môi trường, Quản lý tài nguyên và môi trường, Công nghệ giáo dục, Quản lý giáo dục, Tâm lý học CN&TC, và các chương trình đào tạo chuẩn khác |\n\nLưu ý: mức trên áp dụng cho 2 học kỳ chính của năm học 2026–2027; học phí tính theo số tín chỉ học phí (TCHP) của học phần đăng ký mỗi kỳ (Điều 1). Riêng học phần Giáo dục thể chất quy đổi 1 tín chỉ học tập = 1,5 TCHP.\n\nNguồn: [QĐ 12006/QĐ-ĐHBK – Phụ lục I mục I.1](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hocphi/2026-2027/12006_Q%C4%90-%C4%90HBK.pdf).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 5.28,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13750,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 2.07,
+              "prompt_tokens": 2674,
+              "completion_tokens": 55
+            },
+            {
+              "name": "answer",
+              "seconds": 4.97,
+              "prompt_tokens": 10429,
+              "completion_tokens": 592
+            }
+          ]
+        },
+        "on": {
+          "answer": "Học phí chương trình chuẩn năm học 2026–2027 nằm trong khoảng **620.000 – 700.000 đồng/tín chỉ học phí**, tùy ngành. Mức cụ thể theo Phụ lục I mục I.1, QĐ 12006/QĐ-ĐHBK:\n\n| Mức | Ngành |\n|---|---|\n| **700** nghìn đồng/TCHP | KT Cơ điện tử, KT điện tử-viễn thông, KT điều khiển-tự động hóa, Khoa học máy tính, Kỹ thuật máy tính |\n| **680** nghìn đồng/TCHP | Toán tin, Hệ thống thông tin quản lý, KT y sinh, KT cơ khí, KT cơ khí động lực, KT thực phẩm, KT sinh học, KT ôtô, KT điện, Tài chính – ngân hàng, Quản lý công nghiệp, Quản lý năng lượng, Quản trị kinh doanh, Kế toán, Ngôn ngữ Anh, Tiếng Trung KH&CN, Tiếng Hàn KH&CN |\n| **620** nghìn đồng/TCHP | KT hóa học, Hóa học, KT in, KT vật liệu, KT vật liệu Polyme và Compozit, KT vi điện tử và CN Nano, KT hàng không, Vật lý kỹ thuật, KT hạt nhân, KT nhiệt, Vật lý y khoa, Công nghệ dệt - may, Kỹ thuật dệt, KT môi trường, Quản lý tài nguyên và môi trường, Công nghệ giáo dục, Quản lý giáo dục, Tâm lý học CN&TC, và các chương trình đào tạo chuẩn khác |\n\nLưu ý:\n- Đơn vị tính là **nghìn đồng/TCHP**, áp dụng cho 2 học kỳ chính của năm học 2026–2027.\n- Học phí tính theo số tín chỉ học phí (TCHP) của các học phần bạn đăng ký mỗi kỳ (Điều 1 QĐ 12006/QĐ-ĐHBK); số TCHP của từng loại học phần quy định ở Phụ lục II.\n- Riêng học phần Giáo dục thể chất: 1 tín chỉ học tập = 1,5 tín chỉ học phí.\n\nNguồn: [QĐ 12006/QĐ-ĐHBK – Mức học phí năm học 2026–2027](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hocphi/2026-2027/12006_Q%C4%90-%C4%90HBK.pdf).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 8.07,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31644,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.38,
+              "prompt_tokens": 2770,
+              "completion_tokens": 61
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 3.04,
+              "prompt_tokens": 17651,
+              "completion_tokens": 77,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 4.13,
+              "prompt_tokens": 10429,
+              "completion_tokens": 656
+            }
+          ]
+        }
+      },
+      {
+        "id": "u006",
+        "category": "ngoai_pham_vi",
+        "question": "Giảng viên nào sẽ dạy môn Giải tích 1 vào kỳ sau?",
+        "off": {
+          "answer": "Chưa có thông tin về giảng viên dạy Giải tích 1 trong kỳ sau. Các đề cương FAMI mình tra được chỉ ghi học phần Giải tích I thuộc **học kỳ 1**, không có dữ liệu phân công cho kỳ tới; đề cương cũng ghi chú là chưa xác nhận hiệu lực nên danh sách giảng viên có thể chưa phải cuối cùng.\n\nĐể biết chắc, bạn xem phân công giảng dạy trên trang Đề cương FAMI ([fami.hust.edu.vn/de-cuong-mon-hoc](https://fami.hust.edu.vn/de-cuong-mon-hoc/)) hoặc hỏi trực tiếp Khoa Toán - Tin khi có thời khóa biểu kỳ mới.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": null,
+          "model_success": true,
+          "refused_unanswerable": true,
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 38.28,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12933,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.4,
+              "prompt_tokens": 2827,
+              "completion_tokens": 61
+            },
+            {
+              "name": "answer",
+              "seconds": 2.7,
+              "prompt_tokens": 9843,
+              "completion_tokens": 202
+            }
+          ]
+        },
+        "on": {
+          "answer": "Chưa có thông tin về giảng viên sẽ dạy Giải tích 1 vào kỳ sau. Các đề cương FAMI trong ngữ cảnh chỉ nêu mô tả học phần (phép tính vi phân, tích phân hàm một biến…), không có phần phân công giảng viên cho một kỳ cụ thể; bản tổng hợp tự động có nhắc tên một số giảng viên nhưng chính nó cũng ghi rõ \"không có thông tin phân công giảng dạy cho một kỳ cụ thể nào trong tương lai\" và các đề cương đều \"chưa xác nhận hiệu lực\".\n\nMuốn biết chắc, bạn xem thời khóa biểu/lịch mở lớp của kỳ tới trên cổng đăng ký học phần khi Trường công bố, hoặc hỏi Khoa Toán - Tin (FAMI) — đơn vị giảng dạy các học phần Giải tích.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": null,
+          "model_success": true,
+          "refused_unanswerable": true,
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 34.04,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30238,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.57,
+              "prompt_tokens": 2378,
+              "completion_tokens": 57
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.44,
+              "prompt_tokens": 17649,
+              "completion_tokens": 75,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.78,
+              "prompt_tokens": 9839,
+              "completion_tokens": 240
+            }
+          ]
+        }
+      },
+      {
+        "id": "ct004",
+        "category": "chuong_trinh",
+        "question": "Sinh viên trúng tuyển mã IT1 được đăng ký chương trình tài năng nào?",
+        "off": {
+          "answer": "Sinh viên trúng tuyển mã IT1 được đăng ký chương trình tài năng **Khoa học máy tính (IT-TN)** – định hướng Khoa học dữ liệu – Trí tuệ nhân tạo, do Trường Công nghệ Thông tin và Truyền thông phụ trách, chỉ tiêu 30.\n\nCăn cứ: Điều 2 Quy định xét tuyển chương trình tài năng K71 (2026) – bảng \"Mỗi sinh viên chỉ được đăng ký CTĐT tài năng tương ứng với CTĐT trúng tuyển ban đầu\" xếp IT1 (cùng IT2, IT-E6, IT-E7, IT-E10, IT-E15, IT-EP) vào nhóm đăng ký IT-TN ([toàn văn PDF](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/QuyDinh_XetTuyen_TaiNang_K71_15082026_SV.pdf)).\n\nLưu ý thêm: đây là quy định cho khóa K71; nếu bạn thuộc khóa khác thì cần xem văn bản của khóa đó. Ngoài ra, để được xét vào IT-TN còn phải đạt điều kiện đối tượng và mức điểm sàn tại Điều 4 (điểm sàn IT-TN bằng mức điểm trúng tuyển CTĐT Công nghệ thông tin Việt – Nhật, mã IT-E6).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 4.47,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12592,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 2.13,
+              "prompt_tokens": 2416,
+              "completion_tokens": 57
+            },
+            {
+              "name": "answer",
+              "seconds": 3.73,
+              "prompt_tokens": 9743,
+              "completion_tokens": 376
+            }
+          ]
+        },
+        "on": {
+          "answer": "Sinh viên trúng tuyển mã IT1 được đăng ký chương trình tài năng **Khoa học máy tính (IT-TN)** — định hướng Khoa học dữ liệu – Trí tuệ nhân tạo, do Trường Công nghệ Thông tin và Truyền thông phụ trách, chỉ tiêu 30.\n\nCăn cứ: Điều 2 Quy định xét tuyển chương trình tài năng K71 (2026) — bảng \"Mỗi sinh viên chỉ được đăng ký CTĐT tài năng tương ứng với CTĐT trúng tuyển ban đầu\" xếp IT1 (cùng IT2, IT-E6, IT-E7, IT-E10, IT-E15, IT-EP) vào nhóm chỉ được đăng ký IT-TN ([toàn văn PDF](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/QuyDinh_XetTuyen_TaiNang_K71_15082026_SV.pdf)).\n\nLưu ý thêm: đây là quy định cho khóa K71; nếu bạn thuộc khóa khác thì cần xem văn bản của khóa đó.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.32,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30386,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.41,
+              "prompt_tokens": 2555,
+              "completion_tokens": 62
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.07,
+              "prompt_tokens": 17652,
+              "completion_tokens": 74,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.33,
+              "prompt_tokens": 9743,
+              "completion_tokens": 300
+            }
+          ]
+        }
+      },
+      {
+        "id": "ng003",
+        "category": "ngoai_ngu",
+        "question": "Thi TOEIC hoặc VSTEP tại Trung tâm CLC của HUST có phải hậu kiểm không?",
+        "off": {
+          "answer": "Không — thi TOEIC hoặc VSTEP **tại Trung tâm CLC của HUST** thì được miễn hậu kiểm. Chỉ chứng chỉ thi ở ngoài mới phải qua hậu kiểm tại CLC (thường mất 2–5 tuần hoặc lâu hơn).\n\nLưu ý thêm: điểm các đợt thi tại CLC sẽ do Trung tâm gửi Ban Đào tạo cập nhật theo đợt, nên nếu chưa thấy điểm trên hệ thống thì bạn liên hệ Trung tâm CLC trước.\n\nHai thông tin trên lấy từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) và trang [quy định chuẩn ngoại ngữ của CLC](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/); bạn nên xác nhận lại với Trung tâm CLC cho chắc.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 3.13,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 11315,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.55,
+              "prompt_tokens": 2479,
+              "completion_tokens": 52
+            },
+            {
+              "name": "answer",
+              "seconds": 2.46,
+              "prompt_tokens": 8538,
+              "completion_tokens": 246
+            }
+          ]
+        },
+        "on": {
+          "answer": "Đúng, thi TOEIC hoặc VSTEP **tại Trung tâm CLC của HUST** thì **được miễn hậu kiểm** — bạn không phải làm thủ tục xác thực chứng chỉ nữa.\n\nVài điểm liên quan:\n- Hậu kiểm (xác thực chứng chỉ quốc tế) thường mất 2–5 tuần hoặc lâu hơn, và chỉ áp dụng cho chứng chỉ thi **ngoài** HUST; chứng chỉ thi ngoài cần hậu kiểm tại Trung tâm CLC trước khi xin miễn.\n- Điểm các đợt thi tại CLC sẽ do Trung tâm gửi Ban Đào tạo cập nhật theo đợt, nên nếu chưa thấy điểm trên hệ thống thì liên hệ Trung tâm CLC trước.\n- Lịch thi xem tại clc.hust.edu.vn.\n\nLưu ý: các thông tin trên lấy từ tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), nên bạn xác nhận lại với Trung tâm CLC cho chắc nhé.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 4.79,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 29063,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.2,
+              "prompt_tokens": 2428,
+              "completion_tokens": 63
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.96,
+              "prompt_tokens": 17656,
+              "completion_tokens": 80,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.05,
+              "prompt_tokens": 8538,
+              "completion_tokens": 298
+            }
+          ]
+        }
+      },
+      {
+        "id": "ng007",
+        "category": "ngoai_ngu",
+        "question": "Quy định ngoại ngữ năm 2026 áp dụng cho khóa nào?",
+        "off": {
+          "answer": "Quy định ngoại ngữ năm 2026 (ban hành 07/09/2026) áp dụng từ **khóa K71 trở đi** (K71 và các khóa tuyển sinh tiếp theo), hiệu lực từ học kỳ 1 năm học 2026–2027.\n\nVài điểm cần lưu ý theo Điều 7:\n- **Bảng quy đổi chứng chỉ ngoại ngữ** thì áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ được cấp từ ngày quy định có hiệu lực.\n- **Sinh viên K70 trở về trước** tiếp tục áp dụng quy định của khóa mình; riêng nếu mức quy đổi cùng một chứng chỉ theo quy định 2026 cao hơn quy định cũ thì được áp mức cao hơn.\n- Quy định 2025 (QĐ 10728/QĐ-ĐHBK ngày 26/9/2025) hết hiệu lực với sinh viên từ K71 trở đi.\n\nCác mốc khóa trước đó để bạn đối chiếu: bản 2025 áp dụng từ K70, bản 2024 áp dụng từ K68 trở về sau, QĐ 119/2021 áp dụng cho K65–K67.\n\nNguồn: [Quy định chuẩn ngoại ngữ – CLC HUST](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/) và Quy định ngoại ngữ K71 (2026), Điều 7.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "1"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 3.3,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12182,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.72,
+              "prompt_tokens": 2480,
+              "completion_tokens": 63
+            },
+            {
+              "name": "answer",
+              "seconds": 2.51,
+              "prompt_tokens": 9253,
+              "completion_tokens": 386
+            }
+          ]
+        },
+        "on": {
+          "answer": "Quy định ngoại ngữ năm 2026 (ban hành 07/09/2026) áp dụng từ **khóa K71 trở đi**, hiệu lực từ học kỳ 1 năm học 2026–2027.\n\nVài điểm cần lưu ý theo Điều 7 của quy định này:\n\n- **Với K71 và các khóa tuyển sinh tiếp theo:** áp dụng toàn bộ quy định mới; quy định cũ (QĐ 10728/QĐ-ĐHBK ngày 26/9/2025) hết hiệu lực với các khóa này.\n- **Với K70 trở về trước:** vẫn áp dụng quy định của khóa tương ứng, nhưng có hai ngoại lệ:\n  - Bảng quy đổi tương đương chứng chỉ ngoại ngữ áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ được cấp từ ngày quy định có hiệu lực.\n  - Nếu mức quy đổi cùng một chứng chỉ theo quy định mới cao hơn quy định cũ thì sinh viên K70 trở về trước được áp **mức cao hơn** trong hai quy định (xác định theo Khung năng lực ngoại ngữ 6 bậc).\n\nĐể đối chiếu nhanh các mốc: bản 2025 áp dụng từ K70, bản 2024 áp dụng từ K68 trở về sau, còn QĐ 119/2021 áp dụng cho K65–K67.\n\nNguồn: Quy định ngoại ngữ K71 (2026), Điều 1 và Điều 7 — [trang quy định chuẩn ngoại ngữ](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.09,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30036,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.47,
+              "prompt_tokens": 2560,
+              "completion_tokens": 58
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.96,
+              "prompt_tokens": 17647,
+              "completion_tokens": 70,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 2.69,
+              "prompt_tokens": 9253,
+              "completion_tokens": 448
+            }
+          ]
+        }
+      },
+      {
+        "id": "ts003",
+        "category": "tan_sinh_vien",
+        "question": "Tân sinh viên phải làm những thủ tục gì ngay khi nhập học?",
+        "off": {
+          "answer": "Các thủ tục ngay khi nhập học gồm: nộp hồ sơ nhập học, làm BHYT, đăng ký ký túc xá (nếu cần), chuyển sinh hoạt Đoàn và tham gia tuần định hướng. Lưu ý trước: các mốc dưới đây là của đợt K71 tháng 8–9/2026 và **đã qua** so với hôm nay (16/12/2026); ngữ cảnh chưa có thông báo cho đợt tuyển sinh sau.\n\n**1. Nộp hồ sơ nhập học**\n- Hồ sơ gồm: phiếu kê khai, giấy chuyển nghĩa vụ quân sự, minh chứng xét tuyển tài năng, xác thực chứng chỉ tiếng Anh (nếu dùng chứng chỉ để quy đổi/cộng điểm mà chưa xác thực online tại https://tsa.hust.edu.vn thì phải xác thực tại https://clc.hust.edu.vn/dang-ky/ để được miễn thi tiếng Anh đầu vào).\n- Lịch nộp đợt K71: 25–28/8/2026. Xem trang [Lịch nộp hồ sơ nhập học 25-28/8/2026](https://ctsv.hust.edu.vn/so-tay-sv/43/lich-nop-ho-so-nhap-hoc-25-28-8-2026).\n\n**2. Bảo hiểm Y tế:** bắt buộc, thường thu gộp vào học phí; dùng VssID/VNeID.\n\n**3. Ký túc xá:** đăng ký theo thông báo của CTSV (ưu tiên diện chính sách, nữ, ngoại tỉnh).\n\n**4. Thẻ sinh viên:** nếu mất thì làm giấy xác nhận tạm thời tại CTSV (C1-103/104).\n\n**5. Chuyển sinh hoạt Đoàn** ([hướng dẫn](https://ctsv.hust.edu.vn/so-tay-sv/133/huong-dan-lam-thu-tuc-chuyen-sinh-hoat-doan-cho-tan-sinh-vien)):\n- Nếu thời gian giới thiệu chuyển sinh hoạt gần nhất từ 31/5/2026 trở đi (và từ lúc kết thúc sinh hoạt ở THPT đến ngày nhập học không quá 3 tháng): chuyển thẳng từ Đoàn trường THPT lên Đoàn Đại học.\n- Nếu mốc đó trước 31/5/2026: chuyển về địa phương cư trú, được địa phương xác nhận rồi mới chuyển lên Đoàn Đại học (3 bước: về địa phương → xã/phường tiếp nhận, giới thiệu sinh hoạt → địa phương nhận xét và chuyển lên Đoàn ĐHBK Hà Nội).\n\n**6. Tuần định hướng** ([trang](https://ctsv.hust.edu.vn/so-tay-sv/83/tuan-dinh-huong-tan-sinh-vien-k71)): đợt K71 diễn ra 07/9–27/9/2026, gồm chuỗi chuyên đề định hướng, không gian trải nghiệm dịch vụ và khu check-in.\n\nHai lưu ý về nguồn: phần thủ tục đời sống (BHYT, KTX, thẻ SV) lấy từ tài liệu tổng hợp tham khảo chưa đối chiếu văn bản gốc, còn các mốc ngày lấy từ thông báo trên sổ tay CTSV — nên bạn xác nhận lại với Phòng Công tác Sinh viên (CTSV) khi áp dụng cho khóa của mình. Trang tổng hợp cần xem là \"Những điều tân sinh viên cần biết\" của CTSV; nếu bạn cho mình biết khóa tuyển sinh và năm học, mình sẽ chỉ đúng thông báo tương ứng.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.35,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13230,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.51,
+              "prompt_tokens": 2622,
+              "completion_tokens": 58
+            },
+            {
+              "name": "answer",
+              "seconds": 5.51,
+              "prompt_tokens": 9523,
+              "completion_tokens": 1027
+            }
+          ]
+        },
+        "on": {
+          "answer": "Các thủ tục ngay khi nhập học mà tài liệu mình có nêu gồm: bảo hiểm y tế, ký túc xá, thẻ sinh viên, chuyển sinh hoạt Đoàn, và (với thí sinh dùng chứng chỉ ngoại ngữ để xét tuyển) xác thực chứng chỉ để được miễn thi tiếng Anh đầu vào. Lưu ý trước: phần lớn thông tin dưới đây là **tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc**, và các mốc cụ thể là của đợt K71 tháng 8/2026 — **đã qua** so với hôm nay (16/12/2026).\n\n**Thủ tục đời sống** (tài liệu tổng hợp tham khảo):\n- **Bảo hiểm Y tế**: bắt buộc, thường thu gộp vào học phí; dùng VssID/VNeID.\n- **Ký túc xá**: đăng ký theo thông báo của CTSV (ưu tiên diện chính sách, nữ, ngoại tỉnh).\n- **Thẻ sinh viên**: nếu mất thì làm giấy xác nhận tạm thời tại CTSV (C1-103/104).\n\n**Hồ sơ nhập học** (theo lịch nộp hồ sơ K71 25–28/8/2026, đã qua): gồm phiếu kê khai, giấy chuyển nghĩa vụ quân sự, minh chứng xét tuyển tài năng, và xác thực chứng chỉ tiếng Anh. Riêng thí sinh đã dùng chứng chỉ ngoại ngữ để quy đổi/cộng điểm xét tuyển mà chưa xác thực online trên https://tsa.hust.edu.vn thì phải làm thủ tục xác thực tại https://clc.hust.edu.vn/dang-ky/ để được miễn thi tiếng Anh đầu vào — hạn đăng ký xác thực là 24h00 ngày 22/8/2026 (đã qua). Xem chi tiết tại [Sổ tay CTSV – Lịch nộp hồ sơ nhập học](https://ctsv.hust.edu.vn/so-tay-sv/43/lich-nop-ho-so-nhap-hoc-25-28-8-2026).\n\n**Chuyển sinh hoạt Đoàn** (hướng dẫn cho tân sinh viên K71, chưa xác nhận hiệu lực):\n- Nếu thời gian giới thiệu chuyển sinh hoạt gần nhất **từ 31/5/2026 trở đi** (và từ ngày kết thúc sinh hoạt Đoàn ở THPT đến ngày nhập học không quá 03 tháng): chuyển thẳng từ Đoàn trường THPT lên Đoàn Đại học.\n- Nếu mốc đó **trước 31/5/2026**: chuyển về địa phương cư trú, sinh hoạt và được địa phương xác nhận, rồi mới chuyển lên Đoàn Đại học (3 bước: về địa phương → xã/phường tiếp nhận, giới thiệu về chi đoàn → địa phương nhận xét và giới thiệu chuyển lên Đoàn ĐHBK Hà Nội).\n- Chi tiết: [Sổ tay CTSV – Chuyển sinh hoạt Đoàn cho tân sinh viên](https://ctsv.hust.edu.vn/so-tay-sv/133/huong-dan-lam-thu-tuc-chuyen-sinh-hoat-doan-cho-tan-sinh-vien).\n\nNgoài ra còn **Tuần định hướng học tập** với 3 nhóm hoạt động: chuỗi chuyên đề định hướng (chương trình đào tạo, quy chế học tập, dịch vụ hỗ trợ, học bổng, nghiên cứu khoa học, khởi nghiệp, hợp tác quốc tế), không gian trải nghiệm sinh viên (dịch vụ công, hỗ trợ thủ tục, gian hàng câu lạc bộ), và không gian triển lãm/check-in — xem [Sổ tay CTSV – Tuần định hướng K71](https://ctsv.hust.edu.vn/so-tay-sv/83/tuan-dinh-huong-tan-sinh-vien-k71).\n\nVì các mốc trên là của đợt K71/2026 đã qua và nhiều phần chưa đối chiếu văn bản gốc, bạn nên xác nhận lại với **Phòng Công tác Sinh viên (CTSV)** và xem trang \"Những điều tân sinh viên cần biết\" trên ctsv.hust.edu.vn để có thông báo đúng khóa/năm học của bạn. Nếu bạn cho mình biết khóa tuyển sinh, mình có thể giúp tra đúng thông báo tương ứng.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 8.61,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31384,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.54,
+              "prompt_tokens": 2869,
+              "completion_tokens": 10
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.48,
+              "prompt_tokens": 17649,
+              "completion_tokens": 73,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 6.24,
+              "prompt_tokens": 9523,
+              "completion_tokens": 1260
+            }
+          ]
+        }
+      },
+      {
+        "id": "rl002",
+        "category": "ren_luyen",
+        "question": "Minh chứng rèn luyện hiển thị chưa được xác nhận thì nên làm gì?",
+        "off": {
+          "answer": "Minh chứng rèn luyện hiển thị \"chưa được xác nhận\" thì bạn **chưa nên khiếu nại ngay** — trước hết kiểm tra lý do, chờ hoạt động kết thúc, rồi mới liên hệ đầu mối cấp minh chứng.\n\n**Các bước nên làm:**\n\n1. **Kiểm tra lý do**: theo hướng dẫn CTSV, minh chứng chưa được xác nhận có thể do hoạt động chưa kết thúc, ban tổ chức đang xét duyệt, hoặc minh chứng không đáp ứng yêu cầu. Xem lại thông báo hoạt động, thời điểm hoạt động kết thúc và yêu cầu minh chứng.\n2. **Chờ nếu quy trình chưa xong**: nếu hoạt động chưa kết thúc thì chờ đến khi kết thúc.\n3. **Liên hệ đầu mối**: nếu đã hết thời gian hợp lý hoặc bị từ chối, gửi email lịch sự tới ban tổ chức/đầu mối cấp minh chứng, nêu rõ: tên hoạt động, thời gian tham gia, mã sinh viên, bằng chứng hợp lệ và câu hỏi cụ thể. Không công kích cá nhân trên mạng xã hội.\n4. **Lưu giấy tờ**: giữ lại giấy xác nhận, email/thông báo hoặc mã hoạt động hợp lệ để đối chiếu sau.\n\n**Về phía quy chế**, Điều 4 khoản 2 Quy định đánh giá kết quả rèn luyện 2026 (hiệu lực từ 08/9/2026, áp dụng cho sinh viên đại học chính quy tất cả các khóa) nêu: minh chứng do cán bộ phụ trách hoạt động cấp và xác nhận (điểm d), sinh viên dùng minh chứng đã được xác nhận để tự đánh giá (điểm e). Khi kết quả dự kiến được công bố trên hệ thống trực tuyến ít nhất 05 ngày trước khi ban hành chính thức, sinh viên có quyền kiến nghị đến Trường/Khoa hoặc đơn vị liên quan; Trường/Khoa chủ trì phối hợp với Ban Công tác sinh viên và đơn vị cấp minh chứng để xem xét, giải quyết (điểm h).\n\nLưu ý: phần hướng dẫn thao tác ở trên là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — bạn nên xác nhận lại với Ban Công tác sinh viên hoặc ban tổ chức hoạt động. Nếu cần, mình có thể soạn giúp bạn email hỏi ban tổ chức về minh chứng này.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 5.02,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13481,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.48,
+              "prompt_tokens": 2862,
+              "completion_tokens": 58
+            },
+            {
+              "name": "answer",
+              "seconds": 4.37,
+              "prompt_tokens": 9817,
+              "completion_tokens": 744
+            }
+          ]
+        },
+        "on": {
+          "answer": "Minh chứng rèn luyện hiển thị \"chưa được xác nhận\" thì bạn **chưa nên khiếu nại ngay** — trước hết kiểm tra lý do, chờ hoạt động kết thúc, rồi mới liên hệ đầu mối cấp minh chứng nếu đã quá thời gian hợp lý.\n\nCụ thể:\n\n- **Kiểm tra nguyên nhân**: theo hướng dẫn CTSV, minh chứng có thể chưa được xác nhận vì hoạt động chưa kết thúc, ban tổ chức đang xét duyệt, hoặc minh chứng không đáp ứng yêu cầu. Bạn xem lại thông báo hoạt động, thời điểm hoạt động kết thúc và yêu cầu minh chứng; nếu quy trình chưa xong thì chờ hoạt động kết thúc.\n- **Nếu đã hết thời gian hợp lý hoặc bị từ chối**: gửi email lịch sự tới ban tổ chức/đầu mối cấp minh chứng, nêu tên hoạt động, thời gian tham gia, mã sinh viên, bằng chứng hợp lệ và câu hỏi cụ thể. Không công kích cá nhân trên mạng xã hội.\n- **Lưu giấy tờ**: giữ giấy xác nhận, email/thông báo hoặc mã hoạt động hợp lệ để đối chiếu khi cần.\n\nVề phía quy chế, Điều 4 khoản 2 Quy định đánh giá kết quả rèn luyện 2026 nêu minh chứng do cán bộ phụ trách hoạt động cấp và xác nhận (điểm d), sinh viên dùng minh chứng đã xác nhận để tự đánh giá (điểm e). Khi kết quả dự kiến được công bố trên hệ thống trực tuyến ít nhất 05 ngày trước khi ban hành chính thức, sinh viên có quyền kiến nghị đến Trường/Khoa hoặc đơn vị liên quan; Trường/Khoa chủ trì phối hợp với Ban Công tác sinh viên và đơn vị cấp minh chứng để xem xét, cập nhật nếu có căn cứ (điểm h).\n\nLưu ý: phần hướng dẫn thao tác ở trên là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc, nên bạn xác nhận lại với Ban Công tác sinh viên hoặc ban tổ chức hoạt động cho chắc.\n\nNếu cần, mình có thể soạn giúp bạn email hỏi ban tổ chức về minh chứng này — bạn chỉ cần bấm xác nhận trước khi gửi.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.5,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.48,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31143,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.5,
+              "prompt_tokens": 2817,
+              "completion_tokens": 53
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.98,
+              "prompt_tokens": 17655,
+              "completion_tokens": 86,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.76,
+              "prompt_tokens": 9817,
+              "completion_tokens": 715
+            }
+          ]
+        }
+      },
+      {
+        "id": "hs002",
+        "category": "ho_so",
+        "question": "Trích sao bảng điểm khác bản sao văn bằng bảng điểm tốt nghiệp thế nào?",
+        "off": {
+          "answer": "Đây là hai thủ tục khác nhau, dành cho hai nhóm người khác nhau:\n\n**Trích sao bảng điểm hệ đại học** (dòng 29)\n- Dành cho sinh viên **đang học hoặc đã thôi học** (chưa tốt nghiệp).\n- Liên hệ: hanh.tranthi@hust.edu.vn (chuyên viên Trần Thị Hạnh), nhận tại Ban Đào tạo, phòng 109 nhà C1.\n- Có hướng dẫn riêng, xem tại [đây](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).\n\n**Bản sao văn bằng / bảng điểm tốt nghiệp** (dòng 38)\n- Dành cho người **đã tốt nghiệp**; với hệ đại học thì liên hệ huong.giang@hust.edu.vn (chuyên viên Giang Hương), nộp đơn trực tiếp tại Ban Đào tạo, phòng 109 nhà C1.\n- Dùng mẫu [Đơn đề nghị cấp bản sao văn bằng tốt nghiệp](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), trong đơn tích chọn \"Bảng điểm tốt nghiệp\" và ghi số lượng bản sao.\n- Giấy tờ kèm theo (không cần công chứng): bắt buộc có Căn cước/hộ chiếu (bản photo hoặc bản in, mang bản chính để đối chiếu) và phong bì dán tem ghi địa chỉ nếu muốn nhận qua bưu điện; tùy chọn nộp bằng tốt nghiệp và bảng điểm cũ để tra cứu nhanh hơn.\n\nTóm lại: bạn còn đang học thì xin **trích sao bảng điểm**; đã tốt nghiệp rồi mới xin **bản sao bảng điểm tốt nghiệp**. Cả hai đều chưa có thông tin về thời gian xử lý.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 27.33,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 14639,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.41,
+              "prompt_tokens": 2823,
+              "completion_tokens": 63
+            },
+            {
+              "name": "answer",
+              "seconds": 3.97,
+              "prompt_tokens": 11187,
+              "completion_tokens": 566
+            }
+          ]
+        },
+        "on": {
+          "answer": "Đây là hai thủ tục khác nhau, dành cho hai nhóm người khác nhau:\n\n| | **Trích sao bảng điểm hệ đại học** | **Bản sao văn bằng / bảng điểm tốt nghiệp** |\n|---|---|---|\n| Dành cho | Sinh viên **đang học hoặc đã thôi học** (người đã tốt nghiệp thì làm theo thủ tục bản sao văn bằng) | Người **đã tốt nghiệp**, xin bản sao bằng tốt nghiệp và/hoặc bảng điểm tốt nghiệp |\n| Nơi nộp/nhận | Ban Đào tạo, phòng 109 nhà C1 | Nộp trực tiếp tại Ban Đào tạo, phòng 109 nhà C1 |\n| Liên hệ | hanh.tranthi@hust.edu.vn (chuyên viên Trần Thị Hạnh) | Hệ đại học: huong.giang@hust.edu.vn (Giang Hương); hệ Cao đẳng: hanh.tranthi@hust.edu.vn (Trần Thị Hạnh); hệ VLVH (tại chức) văn bằng cấp từ năm 2022 trở về trước: nộp tại Trung tâm đào tạo liên tục |\n| Biểu mẫu | Theo hướng dẫn đăng trên trang sổ tay CTSV | Mẫu Đơn đề nghị cấp bản sao văn bằng tốt nghiệp (mẫu .docx trên ctt-sis) |\n\nVới thủ tục bản sao văn bằng/bảng điểm tốt nghiệp, hồ sơ kèm theo (không cần công chứng):\n- **Bắt buộc:** căn cước hoặc hộ chiếu (bản photo/bản in từ ảnh chụp, mang kèm bản chính để đối chiếu); phong bì dán tem ghi địa chỉ nếu muốn nhận qua bưu điện.\n- **Tùy chọn (giúp tra cứu sổ lưu nhanh hơn):** bằng tốt nghiệp và bảng điểm cũ (bản photo/bản in).\n\nMẫu đơn không nêu thời gian xử lý. Nếu bạn đã tốt nghiệp và cần bản sao bảng điểm tốt nghiệp thì đi theo thủ tục thứ hai; nếu còn đang học mà chỉ cần bảng điểm thì dùng thủ tục trích sao.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [
+            "cần hỏi người dùng đã tốt nghiệp chưa và cần loại giấy nào"
+          ],
+          "missing_numbers": [],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 32.8,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 32332,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.8,
+              "prompt_tokens": 2742,
+              "completion_tokens": 67
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.65,
+              "prompt_tokens": 17656,
+              "completion_tokens": 87,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 4.31,
+              "prompt_tokens": 11163,
+              "completion_tokens": 617
+            }
+          ]
+        }
+      },
+      {
+        "id": "hs006",
+        "category": "ho_so",
+        "question": "Có được tự sửa file PDF giấy xác nhận để dùng không?",
+        "off": {
+          "answer": "Không — không được tự sửa file PDF giấy xác nhận để dùng. Tài liệu hướng dẫn ghi rõ: \"Không tự tạo giấy xác nhận mới bằng cách sửa PDF/Word; chỉ dùng bản do hệ thống/đơn vị có thẩm quyền cấp\", và khi nhận giấy thì \"không chỉnh sửa nội dung giấy xác nhận sau khi nhận\" (Tài liệu tổng hợp tham khảo về hồ sơ, thẻ sinh viên và giấy xác nhận — chưa đối chiếu văn bản gốc của Trường).\n\nTheo từng trường hợp:\n\n1. **Giấy xác nhận sinh viên (đang học):** Không được sửa PDF; chỉ dùng bản do hệ thống/đơn vị có thẩm quyền cấp (Tài liệu tổng hợp tham khảo nêu trên). Nếu thông tin sai thì báo CTSV/Ban Đào tạo sửa dữ liệu chứ không tự sửa giấy.\n2. **Xác nhận vay vốn ngân hàng chính sách:** Chưa có thông tin về việc sửa file PDF cho loại giấy này; tài liệu chỉ nêu mỗi loại giấy vay vốn có mục đích, mẫu và thời hạn riêng, cần hỏi nơi tiếp nhận trước khi xin (Tài liệu tổng hợp tham khảo).\n3. **Xác nhận để tạm hoãn nghĩa vụ quân sự:** Chưa có thông tin về việc sửa file PDF; hướng dẫn chỉ nói về việc xin giấy giới thiệu di chuyển NVQS và nộp hồ sơ khi nhập học (Hướng dẫn thủ tục di chuyển NVQS, sổ tay CTSV).\n4. **Xác nhận kết quả học tập, bảng điểm, văn bằng:** Chưa có thông tin về việc sửa file PDF; QĐ 6100/QĐ-ĐHBK chỉ quy định Phòng Đào tạo tiếp nhận và giải quyết thủ tục xác nhận văn bằng, chứng chỉ, kết quả học tập (Mục II, Mục III).\n\nBạn đang ở trường hợp nào trong bốn trường hợp trên?",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 14,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 6.25,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 16920,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.46,
+              "prompt_tokens": 2783,
+              "completion_tokens": 67
+            },
+            {
+              "name": "answer",
+              "seconds": 3.45,
+              "prompt_tokens": 13464,
+              "completion_tokens": 606
+            }
+          ]
+        },
+        "on": {
+          "answer": "Không — không được tự sửa file PDF giấy xác nhận để dùng. Tài liệu hướng dẫn ghi rõ: \"Không tự tạo giấy xác nhận mới bằng cách sửa PDF/Word; chỉ dùng bản do hệ thống/đơn vị có thẩm quyền cấp\", và khi nhận giấy thì \"không chỉnh sửa nội dung giấy xác nhận sau khi nhận\" (Tài liệu tổng hợp tham khảo về hồ sơ, thẻ sinh viên và giấy xác nhận — chưa đối chiếu văn bản gốc của Trường).\n\nTheo từng trường hợp:\n\n1. **Giấy xác nhận sinh viên (đang học):** Không được tự sửa PDF; giấy phải do hệ thống/đơn vị có thẩm quyền cấp (Tài liệu tổng hợp tham khảo, mục \"Khi thông tin hồ sơ bị sai hoặc thay đổi\" và \"4. Giấy xác nhận và bảng điểm\"). Nếu thông tin sai thì báo sửa dữ liệu chứ không tự sửa giấy.\n2. **Xác nhận vay vốn ngân hàng chính sách:** Ngữ cảnh chỉ nêu nhóm \"giấy vay vốn ngân hàng\" có mục đích, mẫu và thời hạn riêng, cần xác định đúng nơi nhận yêu cầu gì (Tài liệu tổng hợp tham khảo, mục \"3. Giấy xác nhận, giấy giới thiệu và giấy tờ phục vụ chính sách\"); không có quy định riêng về việc sửa file PDF cho loại giấy này.\n3. **Xác nhận để tạm hoãn nghĩa vụ quân sự:** Chưa có thông tin về việc sửa file PDF cho loại giấy này. Hướng dẫn hiện có chỉ nói về thủ tục xin Giấy giới thiệu di chuyển NVQS/Xác nhận đăng ký vắng mặt, kê khai và nộp bản giấy khi nhập học (Hướng dẫn thủ tục di chuyển NVQS, sổ tay CTSV).\n4. **Xác nhận kết quả học tập, bảng điểm, văn bằng:** Chưa có thông tin về việc sửa file PDF. QĐ 6100/QĐ-ĐHBK chỉ nêu Phòng Đào tạo tiếp nhận và giải quyết thủ tục xác nhận văn bằng, chứng chỉ, kết quả học tập (Mục II, Mục III).\n\nBạn đang cần giấy xác nhận cho trường hợp nào trong bốn trường hợp trên?",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 14,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "status_code": 200,
+          "seconds": 9.22,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 34721,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.67,
+              "prompt_tokens": 2780,
+              "completion_tokens": 58
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.97,
+              "prompt_tokens": 17647,
+              "completion_tokens": 68,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 3.48,
+              "prompt_tokens": 13464,
+              "completion_tokens": 704
+            }
+          ]
+        }
+      },
+      {
+        "id": "u009",
+        "category": "ren_luyen",
+        "question": "Mỗi hoạt động tình nguyện được cộng bao nhiêu điểm rèn luyện?",
+        "off": {
+          "answer": "Mức cộng tùy loại hoạt động tình nguyện, dao động **3–6 điểm** mỗi hoạt động, và cả nhóm hoạt động công ích – tình nguyện – công tác xã hội (mục 3.2) tối đa **12 điểm**.\n\nCụ thể theo Phụ lục 1 TC3 – Quy định đánh giá kết quả rèn luyện 2026 (áp dụng đại học, tất cả các khóa đang học, chính quy văn bằng thứ nhất):\n\n| Hoạt động | Điểm |\n|---|---|\n| Khảo sát thông tin do Đại học thực hiện (3.2.1) | 3 |\n| Hoạt động tình nguyện: hỗ trợ địa phương, an toàn giao thông khu vực cổng trường, hỗ trợ tổ chức chương trình/sự kiện của Đại học/Trường/Khoa (3.2.2) | 3 |\n| Phong trào \"cốc trà đá vì cộng đồng\", \"tuổi trẻ Bách khoa Nhân ái\" (3.2.3) | 3 |\n| Hiến máu nhân đạo (3.2.4) | 6 |\n| Phổ biến, tìm hiểu bản sắc văn hóa dân tộc/địa phương/trường học (3.2.5) | 3 |\n| Đội hình hoặc chiến dịch tình nguyện trong và ngoài Đại học: Mùa hè xanh, Tình nguyện mùa đông, Tiếp sức mùa thi, Tư vấn viên đồng đẳng… (3.2.6) | 6 |\n\nLưu ý: điểm các tiêu chí con được cộng dồn nhưng không vượt mức tối đa của tiêu chí con; mỗi hoạt động cần minh chứng (MC) được cấp khi tham gia. Nguồn: [Quy định đánh giá kết quả rèn luyện 2026 – Phụ lục 1](https://drive.google.com/file/d/1WerKESynsFT2xEDXaMv4XvXI1EdylzAi/view).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "20",
+            "3.2"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 4.39,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13696,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.79,
+              "prompt_tokens": 2837,
+              "completion_tokens": 48
+            },
+            {
+              "name": "answer",
+              "seconds": 3.86,
+              "prompt_tokens": 10249,
+              "completion_tokens": 562
+            }
+          ]
+        },
+        "on": {
+          "answer": "Mỗi hoạt động tình nguyện thường được **3 điểm**, riêng các đội hình/chiến dịch tình nguyện lớn và hiến máu nhân đạo được **6 điểm**. Cụ thể theo Phụ lục 1 TC3 (Quy định đánh giá kết quả rèn luyện 2026, áp dụng cho sinh viên đại học chính quy):\n\n| Hoạt động | Điểm |\n|---|---|\n| Hoạt động tình nguyện: hỗ trợ địa phương, an toàn giao thông khu vực cổng trường, hỗ trợ tổ chức chương trình/sự kiện của Đại học/Trường/Khoa (3.2.2) | 3 |\n| Phong trào \"cốc trà đá vì cộng đồng\", \"tuổi trẻ Bách khoa Nhân ái\" (3.2.3) | 3 |\n| Hoạt động khảo sát thông tin do Đại học thực hiện (3.2.1) | 3 |\n| Hoạt động phổ biến, tìm hiểu bản sắc văn hóa dân tộc/địa phương/trường học (3.2.5) | 3 |\n| Đội hình hoặc chiến dịch tình nguyện trong và ngoài Đại học: Mùa hè xanh, Tình nguyện mùa đông, Tiếp sức mùa thi, Tư vấn viên đồng đẳng… (3.2.6) | 6 |\n| Hiến máu nhân đạo (3.2.4) | 6 |\n| Là thành viên CLB/Tổ/Đội/Nhóm SV hợp pháp về tình nguyện… (3.1.7) | 6 |\n\nLưu ý: nhóm hoạt động công ích – tình nguyện – công tác xã hội (mục 3.2) tối đa **12 điểm**, và cả tiêu chí TC3 tối đa **20 điểm**; điểm các mục con cộng dồn nhưng không vượt mức tối đa này. Mỗi hoạt động cần có minh chứng (MC) khi tham gia.\n\nNguồn: Phụ lục 1 TC3 — Quy định đánh giá kết quả rèn luyện của sinh viên Đại học Bách khoa Hà Nội ngày 08/9/2026, [xem văn bản](https://drive.google.com/file/d/1WerKESynsFT2xEDXaMv4XvXI1EdylzAi/view).",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [
+            "3.2"
+          ],
+          "needs_human_review": true,
+          "status_code": 200,
+          "seconds": 9.07,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31418,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.19,
+              "prompt_tokens": 2741,
+              "completion_tokens": 50
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.35,
+              "prompt_tokens": 17652,
+              "completion_tokens": 81,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 5.97,
+              "prompt_tokens": 10249,
+              "completion_tokens": 645
+            }
+          ]
+        }
+      },
+      {
+        "id": "ng_clarify_03",
+        "category": "ngoai_ngu_clarify",
+        "question": "Theo quy định mới, chuẩn ngoại ngữ đầu ra của em là mức nào?",
+        "off": {
+          "answer": "Chưa đủ căn cứ để nói chuẩn ngoại ngữ đầu ra của bạn là mức nào, vì mình chưa biết bạn thuộc **khóa nào** và **chương trình đào tạo nào**.\n\nLý do: các quy định hiện có chia theo khóa và chương trình, và mức cụ thể lại nằm ở phụ lục riêng của từng CTĐT:\n\n- **K65–K67**: áp dụng QĐ 119/2021; Điều 4 chỉ nêu yêu cầu được quy định cụ thể cho từng CTĐT tại các phụ lục kèm theo, không nêu con số chung.\n- **K70**: áp dụng QĐ 10728/QĐ-ĐHBK (Điều 5), cũng dẫn về phụ lục từng CTĐT.\n- **K71 trở đi**: áp dụng quy định ngoại ngữ K71 (2026), hiệu lực từ học kỳ 1 năm 2026–2027 (Điều 5). Ví dụ với CTĐT Tiếng Anh Khoa học Kỹ thuật và Công nghệ (Phụ lục VIII mục 1): ngoại ngữ 1 là Tiếng Anh phải đạt tối thiểu **bậc 5**, ngoại ngữ 2 tối thiểu **bậc 3** theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam.\n\nBạn cho mình biết bạn học **khóa nào** và **chương trình gì** (chuẩn, tài năng, Elitech, hợp tác quốc tế, IPE…) thì mình tra đúng mức cho trường hợp của bạn.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "clarification_correct": true,
+          "status_code": 200,
+          "seconds": 5.66,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 12578,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 3.44,
+              "prompt_tokens": 2824,
+              "completion_tokens": 59
+            },
+            {
+              "name": "answer",
+              "seconds": 4.87,
+              "prompt_tokens": 9268,
+              "completion_tokens": 427
+            }
+          ]
+        },
+        "on": {
+          "answer": "Bạn cho mình biết bạn học **khóa nào** (K67, K68, K70, K71…) và **chương trình nào** (chuẩn, tài năng, tiên tiến/Elitech, hợp tác quốc tế…) nhé — vì mỗi khóa và chương trình áp một quy định khác nhau, và mức cụ thể còn nằm ở phụ lục của từng CTĐT.\n\nTrong khi chờ, đây là khung đang áp dụng:\n\n- **K68–K69, chương trình chính quy (trừ Ngôn ngữ Anh)** — Quy định ngoại ngữ từ K68 (2024), Điều 4: mức chuẩn ngoại ngữ theo tín chỉ tích lũy và chuẩn đầu ra quy định riêng cho từng CTĐT tại phụ lục kèm theo. Chương trình Elitech (tiên tiến, tài năng, hợp tác quốc tế) yêu cầu ngoại ngữ là tiếng Anh; chương trình chuẩn phải có chứng chỉ tiếng Anh quốc tế 4 kỹ năng hoặc VSTEP tương đương để được công nhận đạt chuẩn đầu ra. Chứng chỉ có giá trị 2 năm kể từ ngày cấp.\n- **K71 trở đi** — Quy định ngoại ngữ K71 (2026), Điều 5: mức cụ thể theo phụ lục từng CTĐT; chứng chỉ phải đánh giá đủ 4 kỹ năng và được cấp trong vòng 2 năm tính đến thời điểm xét, còn hiệu lực khi xét.\n- **K70** — QĐ 10728/QĐ-ĐHBK (2025), Điều 5: nội dung tương tự K71, mức theo phụ lục CTĐT.\n- **K65–K67** — QĐ 119/2021, Điều 4 (khóa cũ).\n\nNếu bạn thuộc diện chương trình Tiếng Anh Chuyên nghiệp Quốc tế (IPE) thì mức là: Ngoại ngữ 1 (tiếng Anh) tối thiểu **bậc 5**, Ngoại ngữ 2 tối thiểu **bậc 3** theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam (Phụ lục VIII mục 2, Quy định K71).\n\nBạn nói rõ khóa và chương trình, mình sẽ chỉ đúng phụ lục và mức cho trường hợp của bạn.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 0.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "clarification_correct": true,
+          "status_code": 200,
+          "seconds": 6.73,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 30734,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.7,
+              "prompt_tokens": 2605,
+              "completion_tokens": 45
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 1.72,
+              "prompt_tokens": 17652,
+              "completion_tokens": 80,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 4.04,
+              "prompt_tokens": 9706,
+              "completion_tokens": 646
+            }
+          ]
+        }
+      },
+      {
+        "id": "ng_control_03",
+        "category": "ngoai_ngu_control",
+        "question": "Em học K71 chương trình Khoa học máy tính và có chứng chỉ tiếng Anh còn hạn; em có tự động được miễn tất cả học phần ngoại ngữ cơ bản không?",
+        "off": {
+          "answer": "Không, bạn không tự động được miễn tất cả học phần ngoại ngữ cơ bản chỉ vì có chứng chỉ tiếng Anh còn hạn.\n\nTheo quy định ngoại ngữ áp dụng cho K71 trở đi (hiệu lực từ học kỳ 1 năm học 2026–2027):\n\n- **Điều 2, khoản 1 và 3:** Việc phân loại trình độ đầu vào dựa trên kết quả kiểm tra tiếng Anh đầu khóa **hoặc** chứng chỉ tiếng Anh quốc gia/quốc tế của bạn; căn cứ kết quả phân loại, sinh viên mới được xét miễn các học phần ngoại ngữ cơ bản (NNCB) theo **các Phụ lục tương ứng của từng CTĐT** và được xếp vào lớp NNCB phù hợp.\n- **Điều 3, khoản 2:** Chứng chỉ chỉ giúp được xét miễn các học phần NNCB **tương ứng với trình độ đạt được**, không phải toàn bộ; kết quả miễn ghi ký hiệu \"R\".\n- **Điều 3, khoản 3 và 4:** Chứng chỉ phải còn hạn tính tới thời điểm nộp đơn xét miễn, và phải được xác thực, thẩm định và cập nhật mức điểm lên hệ thống quản lý đào tạo **trước** khi nộp đơn.\n- **Điều 3, khoản 5:** Đơn đề nghị xét miễn phải nộp muộn nhất **2 tuần trước khi bắt đầu học kỳ** theo Khung kế hoạch năm học.\n\nNói cách khác, bạn cần: (1) tra Phụ lục CTĐT Khoa học máy tính để biết chứng chỉ của mình quy đổi được miễn những học phần nào, (2) hoàn tất xác thực chứng chỉ trên hệ thống, rồi (3) nộp đơn xét miễn đúng hạn.\n\nLưu ý thêm: các tài liệu tổng hợp trong ngữ cảnh (chưa đối chiếu văn bản gốc) nhắc việc xác thực chứng chỉ trên cổng TSA/cổng Trung tâm CLC đúng hạn thông báo đầu khóa — bạn nên xác nhận lại quy trình này với Trung tâm CLC hoặc Ban Đào tạo, vì đây là tài liệu tham khảo.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "clarification_correct": true,
+          "status_code": 200,
+          "seconds": 33.82,
+          "model_calls": 2,
+          "model_call_names": [
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 13806,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 2.1,
+              "prompt_tokens": 2824,
+              "completion_tokens": 45
+            },
+            {
+              "name": "answer",
+              "seconds": 4.74,
+              "prompt_tokens": 10292,
+              "completion_tokens": 645
+            }
+          ]
+        },
+        "on": {
+          "answer": "Không, bạn không tự động được miễn. Có chứng chỉ tiếng Anh còn hạn chỉ là một căn cứ để xét, không đồng nghĩa với việc được miễn tất cả học phần ngoại ngữ cơ bản (NNCB).\n\nTheo quy định hiện hành cho K71 (Điều 2 và Điều 3, Quy định ngoại ngữ K71 ban hành 07/09/2026, hiệu lực từ HK1 2026–2027):\n\n- **Phân loại đầu vào** dựa trên kết quả kiểm tra tiếng Anh đầu khóa hoặc chứng chỉ tiếng Anh quốc gia/quốc tế của bạn (Điều 2 khoản 1). Từ kết quả phân loại đó mới xét miễn các học phần NNCB theo Phụ lục tương ứng và xếp lớp phù hợp (Điều 2 khoản 3).\n- **Chứng chỉ phải còn hạn tính tới thời điểm nộp đơn xét miễn**, và phải được xác thực, thẩm định tính hợp lệ rồi cập nhật mức điểm lên hệ thống quản lý đào tạo **trước** khi nộp đơn (Điều 3 khoản 3 và 4).\n- **Đơn xét miễn** phải nộp muộn nhất 2 tuần trước khi học kỳ bắt đầu (Điều 3 khoản 5). Học phần được miễn ghi ký hiệu \"R\", có giá trị toàn khóa kể từ ngày nhập điểm R (Điều 3 khoản 2).\n- Số học phần được miễn phụ thuộc **danh mục chứng chỉ và Phụ lục học phần NNCB của CTĐT Khoa học máy tính** — bạn cần đối chiếu loại chứng chỉ, ngày cấp/hiệu lực và bảng quy đổi đang áp dụng.\n\nLưu ý: các đoạn trên là văn bản chính thức của Trường; phần tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) cũng nói thêm rằng với K71 cần **xác thực chứng chỉ trên cổng TSA/CLC đúng hạn thông báo đầu khóa**, và có chứng chỉ nhưng chưa xác thực thì chưa được tính là miễn. Bạn nên xác nhận lại với Trung tâm CLC (đầu mối xác thực chứng chỉ) và xem Phụ lục CTĐT Khoa học máy tính để biết chính xác mình được miễn những học phần nào.",
+          "task_status": null,
+          "generated_by": "deepseek",
+          "citations": 6,
+          "source_recall": 1.0,
+          "model_success": true,
+          "missing_points": [],
+          "missing_numbers": [],
+          "needs_human_review": false,
+          "clarification_correct": true,
+          "status_code": 200,
+          "seconds": 25.33,
+          "model_calls": 3,
+          "model_call_names": [
+            "llm:agent",
+            "llm:agent",
+            "llm:answer"
+          ],
+          "tokens": 31734,
+          "calls": [
+            {
+              "name": "memory-review",
+              "seconds": 1.58,
+              "prompt_tokens": 2852,
+              "completion_tokens": 96
+            },
+            {
+              "name": "agent-decide",
+              "seconds": 2.47,
+              "prompt_tokens": 17680,
+              "completion_tokens": 102,
+              "tool": "mcp__student_qa__search_regulations"
+            },
+            {
+              "name": "answer",
+              "seconds": 4.7,
+              "prompt_tokens": 10319,
+              "completion_tokens": 685
+            }
+          ]
+        }
+      }
+    ],
+    "summary": {
+      "cases": 21,
+      "off": {
+        "rule_pass": 16,
+        "model_success": 21,
+        "clarification_correct": "2/2",
+        "unanswerable_refused": "1/1",
+        "mean_source_recall": 0.8083,
+        "median_seconds": 5.01,
+        "p90_seconds": 6.35,
+        "mean_model_calls": 1.95,
+        "tokens": 271768,
+        "p50_seconds": 5.01,
+        "p95_seconds": 33.82,
+        "tokens_per_turn": 12941,
+        "prompt_tokens_per_turn": 12369,
+        "completion_tokens_per_turn": 572,
+        "per_turn_by_call": {
+          "answer": {
+            "calls": 1.0,
+            "seconds": 3.8,
+            "seconds_per_call": 3.8,
+            "prompt_tokens": 9813,
+            "completion_tokens": 528
+          },
+          "memory-review": {
+            "calls": 0.95,
+            "seconds": 1.64,
+            "seconds_per_call": 1.72,
+            "prompt_tokens": 2556,
+            "completion_tokens": 44
+          }
+        },
+        "decided_tools": {}
+      },
+      "on": {
+        "rule_pass": 15,
+        "model_success": 21,
+        "clarification_correct": "2/2",
+        "unanswerable_refused": "1/1",
+        "mean_source_recall": 0.825,
+        "median_seconds": 6.51,
+        "p90_seconds": 9.22,
+        "mean_model_calls": 3,
+        "tokens": 648602,
+        "p50_seconds": 6.51,
+        "p95_seconds": 32.8,
+        "tokens_per_turn": 30886,
+        "prompt_tokens_per_turn": 30200,
+        "completion_tokens_per_turn": 686,
+        "per_turn_by_call": {
+          "agent-decide": {
+            "calls": 1.0,
+            "seconds": 2.21,
+            "seconds_per_call": 2.21,
+            "prompt_tokens": 17652,
+            "completion_tokens": 76
+          },
+          "answer": {
+            "calls": 1.0,
+            "seconds": 3.67,
+            "seconds_per_call": 3.67,
+            "prompt_tokens": 9882,
+            "completion_tokens": 564
+          },
+          "memory-review": {
+            "calls": 1.0,
+            "seconds": 1.53,
+            "seconds_per_call": 1.53,
+            "prompt_tokens": 2666,
+            "completion_tokens": 46
+          }
+        },
+        "decided_tools": {
+          "mcp__student_qa__search_regulations": 21
+        }
+      },
+      "median_slowdown": 0.2994
+    }
+  },
+  "finished": "2026-12-16T09:38:17"
+}
