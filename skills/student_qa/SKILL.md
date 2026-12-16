@@ -23,9 +23,32 @@ lenh: /hoi
 
 Tra cứu học vụ và đời sống sinh viên từ kho tài liệu, trả lời kèm nguồn.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__search_regulations` | `query` | Tìm đoạn quy chế có nguồn |
+| 2 | `mcp__mcp_servers__get_source_document` | `source`, `passage` | Mở văn bản nguồn của một đoạn |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/student_qa/scripts/retrieval/api.py` | `mcp__mcp_servers__search_regulations` |
+| `skills/student_qa/scripts/retrieval/sources.py` | `mcp__mcp_servers__get_source_document` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -41,37 +64,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `student_qa` (`mcp_servers/student_qa/`, `http://127.0.0.1:8000/mcp/student_qa`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `student_qa`, `http://127.0.0.1:8000/mcp/student_qa`), không chạy thẳng script: `mcp__student_qa__get_source_document`, `mcp__student_qa__search_regulations`.
 
-- `mcp__student_qa__get_source_document`: Mở nguyên văn một văn bản nguồn của kho quy chế (tên tệp nguồn trong kết quả search_regulations), tùy chọn kèm đoạn cần đánh dấu.
-- `mcp__student_qa__search_regulations`: Tra cứu quy chế, quy định, thủ tục của Đại học Bách khoa Hà Nội: trả các đoạn văn bản khớp câu hỏi kèm nguồn.
+## Code
 
-## Code (`app/skill_runtime/student_qa/`)
-
-Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__search_regulations`
-và `mcp__mcp_servers__get_source_document` (chuyển về app: chỉ mục và GraphRAG nằm trong app, cần app đang chạy).
-Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `ambiguity.py`
-- `indexing/full_index_quality.py`
-- `indexing/indexing_quality.py`
-- `indexing/json_graph_extraction.py`
-- `links.py`
-- `orchestrator.py`
-- `regulations/context_selection.py`
-- `regulations/embedding_index.py`
-- `regulations/embedding_model.py`
-- `regulations/graphrag_adapter.py`
-- `regulations/hybrid_retrieval.py`
-- `regulations/retrieval.py`
-- `regulations/routing.py`
-- `regulations/search.py`
-- `regulations/source_labels.py`
-- `retrieval/api.py`
-- `runtime_service.py`
-- `service.py`
-- `skill.py`
-- `telemetry.py`
+`app/skill_runtime/student_qa/` (app); việc của từng tệp ghi ở docstring đầu tệp.
