@@ -103,6 +103,12 @@ R1. **Đưa ba trạng thái và «chốt»/«hủy» của chat dự án về �
 `tests/agent/test_agent_main_path.py`: gõ ID khi chờ → ghép (không gọi model nào); câu khác khi chờ ID → vòng agent,
 cờ chờ còn; «hủy»/«chốt»/«tiếp tục» khi có `uncertain_task`; «chốt» trong chat dự án. Hành vi lúc cờ tắt chưa đổi.
 
+**R1 đã làm (2026-12-16):** `main_path.control_intent` (một «chốt»/«hủy» gõ khi có nháp hoặc `uncertain_task`, không
+thì None) dùng chung cho `turn_intent` và chat dự án; `turn_intent` đọc ID Telegram khi đang chờ
+(`intents.telegram_id`, cùng mẫu với `extract`) và «hủy» kết thúc `uncertain_task` cả khi run đang hỏi. Khác trước
+một điểm: trong chat dự án, «ok»/«chốt» khi không có gì chờ đi thẳng tới advisor, không gọi `agent.handle` trước (kết
+quả như cũ); hai ca golden dispatch và `test_explicit_confirmation_wins_inside_project` sửa theo.
+
 R2. **Lượt không phiên không cần chuỗi cũ.** Nhánh ngắn ở đầu `chat()` (sau `/hoi`, trước dự án): không phiên → trả lời
 quy chế có nguồn hoặc 404 (+ câu «cần session» theo Q1). Test: câu quy chế không phiên có nguồn; câu không có nguồn →
 404; tác vụ không phiên → câu «cần session» (nếu giữ).

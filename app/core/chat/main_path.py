@@ -14,9 +14,11 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
   run drafts a new one;
 - an ``mcp_call`` card's button (``request.mcp_call``) continues the run that waits on that call, which runs it only
   when the id and nonce match (agent/calls.py); a card whose run has moved on only says so;
-- anything else starts a new run.
-A chat without a session or a request id, or one waiting for a Telegram ID or holding work whose outcome is unknown,
-keeps the old chain: those states are read by the intent model's own rules.
+- while the chat waits for a Telegram ID (a calendar saved before Telegram was connected), a typed ID pairs it;
+- while work whose outcome is unknown is held (``uncertain_task``), "hủy" stops tracking it and "chốt" says to check
+  the target app first (TaskAgent.execute), as "tiếp tục" does;
+- anything else starts a new run (a waiting Telegram ID and an uncertain task stay in the state).
+A chat without a session or a request id keeps the old chain.
 """
 from __future__ import annotations
 
@@ -27,18 +29,27 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.task_agent import FORCED_INTENT
 
-# States the old chain's intent rules answer (a Telegram ID typed as a number, a task that may have run).
-OLD_CHAIN_STATE = ("awaiting_telegram_id", "calendar_saved_waiting_telegram", "uncertain_task")
 PENDING_REMINDER = "\n\nBạn vẫn còn một bản nháp đang chờ; hãy quay lại xem trước khi xác nhận."
 
 
 def takes(request, state: dict) -> bool:
     """Whether this message runs on the main path."""
-    return (agent_tools.main_path() and bool(request.session_id) and bool(request.request_id)
-            and not any(state.get(key) for key in OLD_CHAIN_STATE))
+    return agent_tools.main_path() and bool(request.session_id) and bool(request.request_id)
 
 
 CLOSED_CALL = 'Thẻ duyệt lời gọi này đã đóng (cuộc trò chuyện đã sang việc khác), nên không có gì được gọi.'
+
+
+def control_intent(question: str, state: dict) -> Intent | None:
+    """A typed "chốt" / "hủy" for what waits (a draft, or work whose outcome is unknown), or None when nothing it
+    could act on waits. Also the project chat's (app/core/chat/api.py): there None leaves the message to the advisor."""
+    pending = state.get('pending') or {}
+    control = task_intents.explicit_control(question)
+    if not control or not (pending or state.get('uncertain_task')):
+        return None
+    if control == 'ambiguous':
+        return Intent(action='clarify', clarification='Bạn muốn xác nhận hay dừng tác vụ?')
+    return Intent(action=control)
 
 
 def turn_intent(question: str, state: dict, call_answer=None) -> Intent:
@@ -51,13 +62,15 @@ def turn_intent(question: str, state: dict, call_answer=None) -> Intent:
         return Intent(action='clarify', clarification=CLOSED_CALL)
     if fold(question.strip()) in task_intents.RESUME_WORDS:
         return Intent(action='resume')
+    if state.get('awaiting_telegram_id') and task_intents.telegram_id(question) is not None:
+        return Intent(action='telegram_pair', telegram_user_id=task_intents.telegram_id(question))
+    control = control_intent(question, state)
+    if not pending and state.get('uncertain_task') and control is not None and control.action == 'cancel':
+        return control  # "hủy" ends the wait even while a run asks something (TaskAgent.execute, review F020)
     if not pending and run.get('status') == 'needs_information':
         return Intent(action='agent_run', continuation=True, query=question)  # answers the run's own question
-    control = task_intents.explicit_control(question)
-    if pending and control in {'confirm', 'cancel'}:
-        return Intent(action=control)
-    if pending and control == 'ambiguous':
-        return Intent(action='clarify', clarification='Bạn muốn xác nhận hay dừng tác vụ?')
+    if control is not None:
+        return control
     open_draft = (run.get('status') == 'drafted' and pending.get('id') == run.get('pending_id')
                   and not pending.get('confirmed'))
     return Intent(action='agent_run', query=question, continuation=True if open_draft else None)

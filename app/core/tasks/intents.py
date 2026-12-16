@@ -270,16 +270,23 @@ def local_extract(text, state, now, image_text=''):
 
 # "Tiếp tục" and its kin, folded: the held work goes on (also read by the main path, app/core/chat/main_path.py).
 RESUME_WORDS = frozenset({"tiep tuc", "tiep tuc cong viec dang cho", "toi da dang nhap", "da dang nhap", "thu lai"})
+# A Telegram user ID typed while the chat waits for one. A bare number is an ID only from five digits: "2" picks an
+# item of a list just shown (skills review #75).
+TELEGRAM_ID = re.compile(r'(?:(?:telegram\s*)?(?:user\s*)?id\s*(?:cua toi)?\s*(?:la|:|=)?\s*([1-9][0-9]{0,15})'
+                         r'|([1-9][0-9]{4,15}))')
+
+
+def telegram_id(text: str) -> int | None:
+    """The ID in "ID: 1234", "telegram id là 1234" or a bare "123456789" (the whole message), else None."""
+    match = TELEGRAM_ID.fullmatch(fold(expand_half_hours(text).strip()))
+    return int(match[1] or match[2]) if match else None
 
 
 def extract(text: str, state: dict, now: datetime, image_text="") -> Intent:
     text = expand_half_hours(text)
     value = fold(text.strip())
-    if state.get('awaiting_telegram_id'):
-        # A bare number is an ID only from five digits: "2" picks an item of a list just shown (skills review #75).
-        match = re.fullmatch(r'(?:(?:telegram\s*)?(?:user\s*)?id\s*(?:cua toi)?\s*(?:la|:|=)?\s*([1-9][0-9]{0,15})|([1-9][0-9]{4,15}))', value)
-        if match:
-            return Intent(action='telegram_pair', telegram_user_id=int(match[1] or match[2]))
+    if state.get('awaiting_telegram_id') and telegram_id(text) is not None:
+        return Intent(action='telegram_pair', telegram_user_id=telegram_id(text))
     if value in RESUME_WORDS:
         return Intent(action="resume")
     control = explicit_control(text)

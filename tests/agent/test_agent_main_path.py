@@ -149,9 +149,80 @@ def test_turn_intent_rules():
     assert main_path.turn_intent("Quy định học lại?", {"agent_run": {"status": "completed"}}).continuation is None
 
 
-def test_a_waiting_telegram_id_keeps_the_old_chain(flag):
+def test_every_chat_state_with_a_session_takes_the_main_path(flag):
+    """A waiting Telegram ID and an uncertain task no longer send the chat to the old chain (goal 4, R1)."""
     request = type("Request", (), {"session_id": "s", "request_id": "r"})()
-    assert main_path.takes(request, {}) and not main_path.takes(request, {"awaiting_telegram_id": True})
+    for state in ({}, {"awaiting_telegram_id": True, "calendar_saved_waiting_telegram": True},
+                  {"uncertain_task": {"id": "u1"}}):
+        assert main_path.takes(request, state)
+    assert not main_path.takes(type("Request", (), {"session_id": None, "request_id": "r"})(), {})
+
+
+def test_the_old_chain_states_are_read_in_code():
+    waiting_id = {"awaiting_telegram_id": True}
+    for text, number in (("123456789", 123456789), ("ID: 1234", 1234), ("telegram id là 98765", 98765)):
+        intent = main_path.turn_intent(text, waiting_id)
+        assert (intent.action, intent.telegram_user_id) == ("telegram_pair", number)
+    assert main_path.turn_intent("2", waiting_id).action == "agent_run"  # an item of a list, not an ID
+    assert main_path.turn_intent("123456789", {}).action == "agent_run"  # no ID is awaited
+    uncertain = {"uncertain_task": {"id": "u1"}}
+    assert main_path.turn_intent("hủy", uncertain).action == "cancel"
+    assert main_path.turn_intent("chốt", uncertain).action == "confirm"
+    assert main_path.turn_intent("tiếp tục", uncertain).action == "resume"
+    assert main_path.turn_intent("dung", uncertain).action == "clarify"
+    asking = {**uncertain, "agent_run": {"status": "needs_information"}}
+    assert main_path.turn_intent("hủy", asking).action == "cancel"  # ends the wait even while the run asks
+    assert main_path.turn_intent("ok", asking).continuation is True  # "ok" answers the run's question
+    assert main_path.turn_intent("Lịch tuần này có gì?", uncertain).action == "agent_run"
+
+
+def test_a_typed_telegram_id_pairs_without_a_model(client, flag, monkeypatch):
+    from skills.personal_calendar.scripts import telegram_routes
+    session = str(uuid4())
+    chat_store.put_state(session, {"pending": None, "history": [], "awaiting_telegram_id": True,
+                                   "calendar_saved_waiting_telegram": True})
+    paired = []
+    monkeypatch.setattr(telegram_routes, "pair_user", lambda user: paired.append(user) or {"connected": True})
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())  # any model call fails
+    result = ask(client, "ID: 123456", session)
+    assert paired == [123456] and result["answer"].startswith("Đã kết nối Telegram. Lịch của bạn đã được lưu")
+    state = chat_store.get_state(session)
+    assert not state.get("awaiting_telegram_id") and not state.get("calendar_saved_waiting_telegram")
+
+
+def test_another_message_while_an_id_is_awaited_goes_to_the_agent(client, flag, monkeypatch):
+    session = str(uuid4())
+    chat_store.put_state(session, {"pending": None, "history": [], "awaiting_telegram_id": True})
+    decide = Decisions(("ask", {"question": "Bạn muốn xem lịch ngày nào?"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Xem lịch giúp mình", session)
+    assert result["task_status"] == "needs_information" and decide.contexts
+    assert chat_store.get_state(session)["awaiting_telegram_id"]  # still waiting for the ID
+
+
+def test_an_uncertain_task_is_ended_or_told_in_code(client, flag, monkeypatch):
+    from app.core.tasks.task_agent import UNCERTAIN_TASK
+    session = str(uuid4())
+    chat_store.put_state(session, {"pending": None, "history": [], "uncertain_task": {"id": "u1"}})
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())
+    for text in ("chốt", "tiếp tục"):
+        told = ask(client, text, session)
+        assert (told["answer"], told["task_status"]) == (UNCERTAIN_TASK, "interrupted")
+    ended = ask(client, "hủy", session)
+    assert ended["answer"].startswith("Đã bỏ theo dõi thao tác chưa xác định")
+    assert "uncertain_task" not in chat_store.get_state(session)
+
+
+def test_a_typed_cancel_in_a_project_chat_needs_no_intent_model(client, flag, monkeypatch):
+    session, project = str(uuid4()), str(uuid4())
+    pending = drafted(client, session, monkeypatch)
+    monkeypatch.setattr(chat_api.project_store, "bind_session", lambda project_id, session_id: None)
+    monkeypatch.setattr(chat_api.project_advisor, "answer",
+                        lambda project_id, question, session_id: reply("Trả lời của dự án."))
+    cancelled = ask(client, "hủy", session, project_id=project, draft_id=pending["id"])
+    assert cancelled["answer"].startswith("Đã hủy bản nháp") and chat_store.get_state(session)["pending"] is None
+    # Nothing waits now: the same word is the project advisor's.
+    assert ask(client, "ok", session, project_id=project)["answer"] == "Trả lời của dự án."
 
 
 def test_a_user_skill_runs_through_execute_skills(client, flag, monkeypatch):

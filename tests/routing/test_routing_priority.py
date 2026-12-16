@@ -54,7 +54,9 @@ def test_slash_skill_inside_project_is_plain_text_for_the_project_advisor():
 def test_explicit_confirmation_wins_inside_project():
     request = ChatRequest(question='ok', project_id=uuid4(), session_id=uuid4(),
                           request_id=uuid4(), draft_id=uuid4())
+    waiting = {'pending': {'id': str(request.draft_id), 'intent': {'action': 'calendar_add'}}}
     with patch.object(chat_api, 'require_local_json'), \
+         patch.object(chat_api.chat_store, 'get_state', return_value=waiting), \
          patch.object(chat_api.project_store, 'bind_session') as bind, \
          patch.object(chat_api.project_advisor, 'answer') as advisor, \
          patch.object(chat_api.chat_store, 'receipt', return_value=None), \

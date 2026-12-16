@@ -146,11 +146,13 @@ CASES = {
                          Outcome(('project_advisor',), ('builtin_skill:study-projects',), True, status='done')),
     'project_attachment': (Case('Đọc tệp này giúp mình', project=True, attachment=True),
                            Outcome(('project_advisor',), ('builtin_skill:study-projects', DOC), True, status='done')),
-    'project_confirm_goes_to_task_agent': (Case('ok', project=True, handle='task'),
+    # A typed "ok"/"chốt" reaches the TaskAgent only when something waits (main_path.control_intent, goal 4 R1);
+    # with nothing waiting it is the project advisor's, without the TaskAgent call it used to make first.
+    'project_confirm_goes_to_task_agent': (Case('ok', project=True, pending=True, handle='task'),
                                            Outcome(('agent.handle',), status='needs_information')),
     'project_confirm_without_task_falls_to_advisor': (
         Case('chốt', project=True),
-        Outcome(('agent.handle', 'project_advisor'), ('builtin_skill:study-projects',), True, status='done')),
+        Outcome(('project_advisor',), ('builtin_skill:study-projects',), True, status='done')),
     'bound_session_409': (Case('Học phí bao nhiêu', bound_project=True), Outcome(http=409)),
     # A pending task is offered every message first.
     'pending_edit': (Case('đổi sang 9h', pending=True, handle='task'),

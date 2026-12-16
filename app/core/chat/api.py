@@ -14,14 +14,13 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from skills.study_projects.scripts import project_advisor
 from app.db.repositories import project_store
 from skills import registry
 from app.core.chat import dispatcher
 from app.core.skills.api import Turn
 from skills.student_requests.scripts import student_requests  # patch point: the form route calls it through this module
-from app.core.tasks.task_agent import agent, credential_refusal, reply
+from app.core.tasks.task_agent import FORCED_INTENT, agent, credential_refusal, reply
 from skills.student_qa.scripts.agent_tools import REGULATIONS_TITLE
 from app.core.http_guard import require_local_json
 from app.core import progress as turn_progress
@@ -280,9 +279,15 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
         project_id = str(request.project_id)
         session_id = str(request.session_id)
         project_store.bind_session(project_id, session_id)
-        project_control = bool(request.control) or task_intents.explicit_control(request.question) in {'confirm', 'cancel', 'ambiguous'}
-        if project_control:
-            result = agent.handle(request)
+        # The Xác nhận / Hủy buttons, or a typed "chốt" / "hủy" for what waits (main_path.control_intent, in code: no
+        # intent model); with nothing waiting the word goes to the project advisor.
+        typed = None if request.control else main_path.control_intent(request.question, chat_store.get_state(session_id))
+        if request.control or typed is not None:
+            token = FORCED_INTENT.set(typed)
+            try:
+                result = agent.handle(request)
+            finally:
+                FORCED_INTENT.reset(token)
             if result is not None:
                 return result
         replay = claim_advisory_request(request)
