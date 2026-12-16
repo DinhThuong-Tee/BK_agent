@@ -10,7 +10,7 @@ from app.agent import confirmations
 from app.core.tasks import memory as task_memory
 from app.core.codes import semester_code
 from app.core.tasks.intent_schema import Intent
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
 
 

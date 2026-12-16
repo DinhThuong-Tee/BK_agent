@@ -8,7 +8,7 @@ import pytest
 
 from app.core.chat import commands
 from app.skill_runtime.academic_progress import portal_program
-from skills.academic_registration.scripts import qldt_portal, sis_pages
+from app.skill_runtime.academic_registration import qldt_portal, sis_pages
 from tests.registration.test_portal_marks import Tab, node_count, open_tab
 
 

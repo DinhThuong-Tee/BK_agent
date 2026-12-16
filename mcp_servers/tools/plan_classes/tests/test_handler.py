@@ -13,7 +13,7 @@ from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.registry import load
 from mcp_servers.tests.timetable_cases import use_timetable
 from mcp_servers.tools.plan_classes import handler
-from skills.academic_registration.scripts import api_tools
+from app.skill_runtime.academic_registration import api_tools
 
 CONTEXT = SimpleNamespace(config=Config())
 CASES = [

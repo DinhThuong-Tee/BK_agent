@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from app.core.tasks.helpers import event_description
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
 
 

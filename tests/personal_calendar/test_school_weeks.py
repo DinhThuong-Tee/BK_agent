@@ -17,7 +17,7 @@ from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import Intent
 from app.core.timeutil import PERIODS, period_span
 from app.schemas import ChatRequest
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import calendar_preview, task_calendar
 from skills.personal_calendar.scripts import telegram_calendar as tg

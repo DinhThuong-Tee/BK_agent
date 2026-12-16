@@ -1,12 +1,12 @@
 """A pure-Python stand-in for the Playwright tab of ctt-sis "Đăng ký học phần" (CoursesRegister.aspx), modelled on the
-owner's screenshot of 2026-12-15. Only the calls skills/academic_registration/scripts/sis_courses.py makes are
+owner's screenshot of 2026-12-15. Only the calls app/skill_runtime/academic_registration/sis_courses.py makes are
 implemented: ``evaluate`` answers ``TABLE_SCRIPT`` and ``MARK_SCRIPT`` (marking what it finds, as the page script
 does), and ``locator('[data-bk-mark="…"]')`` acts on the marked element. As on the real page, "Gửi đăng ký" sends the
 WHOLE table; ``submissions`` records each press.
 """
 from __future__ import annotations
 
-from skills.academic_registration.scripts.sis_courses import MARK_SCRIPT, TABLE_SCRIPT
+from app.skill_runtime.academic_registration.sis_courses import MARK_SCRIPT, TABLE_SCRIPT
 
 URL = "https://ctt-sis.hust.edu.vn/Students/CoursesRegister.aspx"
 LOGIN = "https://ctt-sis.hust.edu.vn/Account/Login.aspx"

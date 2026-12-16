@@ -11,7 +11,7 @@ from pathlib import Path
 
 from app.core import progress as steps
 from app.skill_runtime.academic_progress import portal
-from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
+from app.skill_runtime.academic_registration.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from mcp_servers.services.academic_progress import progress
 
 PORTAL_NOTES = {

@@ -33,7 +33,7 @@ class ConversationTaskTests(unittest.TestCase):
                         patch.object(google_calendar, "TOKEN_FILE", root / "token.bin"),
                         patch.object(google_calendar, "CLIENT_FILE", root / "client.json"),
                         patch("mcp_servers.services.academic_registration.timetable.FOLDER", root / "tkb"),
-                        patch("skills.academic_registration.scripts.task_registration.portal.run", side_effect=AssertionError("portal needs 'chốt'")),
+                        patch("app.skill_runtime.academic_registration.task_registration.portal.run", side_effect=AssertionError("portal needs 'chốt'")),
                         patch("app.core.tasks.task_agent.now_local", return_value=datetime.fromisoformat("2026-10-22T10:00:00+07:00"))]
         for item in self.patches:
             item.start()

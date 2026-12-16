@@ -19,7 +19,7 @@ from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_progress import agent_tools, portal_marks, portal_summary
-from skills.academic_registration.scripts import qldt_portal, sis_pages
+from app.skill_runtime.academic_registration import qldt_portal, sis_pages
 from mcp_servers.services.study_profile import private_graph
 
 

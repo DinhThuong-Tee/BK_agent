@@ -20,8 +20,8 @@ from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.routing_text import rule_text
 from app.core.tasks.helpers import now_local, reply
 from mcp_servers.services.academic_registration import class_table, timetable
-from skills.academic_registration.scripts.qldt_portal import portal
-from skills.academic_registration.scripts.task_courses import CourseRegistrationMixin
+from app.skill_runtime.academic_registration.qldt_portal import portal
+from app.skill_runtime.academic_registration.task_courses import CourseRegistrationMixin
 from mcp_servers.services.study_profile import course_checks
 
 logger = logging.getLogger(__name__)

@@ -16,7 +16,7 @@ from __future__ import annotations
 import contextvars
 
 from app.core import progress as steps
-from skills.academic_registration.scripts.qldt_portal import portal
+from app.skill_runtime.academic_registration.qldt_portal import portal
 
 SIS = "ctt-sis (Đào tạo → Đăng ký học phần)"
 # Seconds the run waits in the window for the ctt-sis sign-in, then goes on by itself (owner, 2026-12-15). Kept well
@@ -74,7 +74,7 @@ def table_lines(rows):
 class CourseRegistrationMixin:
     def course_registration(self, intent, state, task, items, cancel):
         """A new course request: codes, the study profile's checks, then the preview."""
-        from skills.academic_registration.scripts import task_registration as registration
+        from app.skill_runtime.academic_registration import task_registration as registration
         codes = list(dict.fromkeys(entry["course_code"] for entry in items if entry.get("course_code")))
         if not codes:
             return registration.reply("Mình cần mã học phần (ví dụ IT3083). Nếu muốn đăng ký lớp, hãy nêu mã lớp (6 chữ số).",
@@ -95,7 +95,7 @@ class CourseRegistrationMixin:
         return self.course_submission(intent, state, task)
 
     def course_submission(self, intent, state, task):
-        from skills.academic_registration.scripts import task_registration as registration
+        from app.skill_runtime.academic_registration import task_registration as registration
         reply = registration.reply
         cancel = intent.registration_operation == "cancel"
         codes = [entry["course_code"] for entry in task["selection"]]
@@ -161,7 +161,7 @@ class CourseRegistrationMixin:
 
     @staticmethod
     def course_results(result, cancel):
-        from skills.academic_registration.scripts import task_registration as registration
+        from app.skill_runtime.academic_registration import task_registration as registration
         lines = []
         for row in result.get("results") or []:
             line = f"• {row['code']}: {LABELS.get(row['status'], row['status'])}"

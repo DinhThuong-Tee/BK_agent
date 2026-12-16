@@ -5,7 +5,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from app.main import app
-from skills.academic_registration.scripts import api_tools
+from app.skill_runtime.academic_registration import api_tools
 from tests.registration.test_registration_options import AFTERNOON, MORNING, row, table
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}

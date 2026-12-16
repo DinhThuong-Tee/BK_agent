@@ -19,7 +19,7 @@ from decimal import Decimal, InvalidOperation
 from app.core import progress as steps
 from app.core.routing_text import fold
 from app.core.tasks.intent_schema import AcademicFact, Intent
-from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
+from app.skill_runtime.academic_registration.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from app.skill_runtime.study_profile.task_profile import PORTAL_MARKS
 
 FRESH_SECONDS = 30 * 60

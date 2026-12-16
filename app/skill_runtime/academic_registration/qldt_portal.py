@@ -24,8 +24,8 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeou
 from urllib.parse import urlsplit
 
 from app.core.settings import ROOT
-from skills.academic_registration.scripts.sis_courses import SisCoursesMixin
-from skills.academic_registration.scripts.sis_pages import SisPagesMixin
+from app.skill_runtime.academic_registration.sis_courses import SisCoursesMixin
+from app.skill_runtime.academic_registration.sis_pages import SisPagesMixin
 
 START_URL = "https://qldt.hust.edu.vn/students"
 PROFILE = ROOT / "data" / "hust-browser"

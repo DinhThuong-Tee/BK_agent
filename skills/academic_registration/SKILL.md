@@ -49,7 +49,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `course_register` → `TaskAgent.registration`
 - Action `class_register` → `TaskAgent.registration`
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `mcp__academic_registration__draft_registration` lập bản nháp
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/academic_registration/agent_tools.py`): `mcp__academic_registration__draft_registration` lập bản nháp
   đăng ký hoặc hủy lớp / học phần từ mã sinh viên nêu, rồi đi đúng `TaskAgent.registration` như yêu cầu gõ tay
   (kiểm mã, bảng lớp, trùng giờ, bản xem trước, «Cho phép một lần»). Tool không mở cổng QLĐT. Học phần vẫn chỉ là
   danh sách việc cần làm.
@@ -62,7 +62,7 @@ Code dùng lại được của skill này là tool MCP của server `academic_r
 - `mcp__academic_registration__draft_registration`: Đăng ký hoặc hủy lớp trên cổng QLĐT (kind=class), hoặc học phần ở trang Đăng ký học phần của ctt-sis (kind=course), cho chính sinh viên. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP; sau đó sinh viên đăng nhập (và tích reCAPTCHA ở QLĐT) và bấm «Tiếp tục» ở đó.
 - `mcp__academic_registration__plan_classes`: Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/academic_registration/`)
 
 Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng hai tool này:
 `mcp__mcp_servers__plan_classes` (chạy trong tiến trình server, chỉ đọc file TKB) và

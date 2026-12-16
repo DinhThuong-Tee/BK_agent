@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from app.core.tasks import task_agent
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.wayfinding import directions, next_class, transfers
 from app.skill_runtime.wayfinding import task_transfers
 

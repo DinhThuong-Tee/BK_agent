@@ -8,9 +8,9 @@ import pytest
 
 from app.agent import confirmations
 from app.core.tasks.intent_schema import Intent
-from skills.academic_registration.scripts import sis_courses, task_courses, task_registration
-from skills.academic_registration.scripts.sis_courses import SisCoursesMixin
-from skills.academic_registration.scripts.sis_pages import SisPagesMixin
+from app.skill_runtime.academic_registration import sis_courses, task_courses, task_registration
+from app.skill_runtime.academic_registration.sis_courses import SisCoursesMixin
+from app.skill_runtime.academic_registration.sis_pages import SisPagesMixin
 from tests.registration.sis_fake import Browser, FakeSisTab
 
 ROW = {"code": "MI1114", "name": "Giải tích II", "date": "01/12/2026", "status": "Đăng ký thành công", "credits": "3"}

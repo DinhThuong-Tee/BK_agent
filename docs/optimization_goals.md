@@ -55,7 +55,7 @@ chờ tới đợt đăng ký. Goal 3b và 4 chờ chủ dự án duyệt chi ph
 ### 2. Thử đăng ký học phần trên ctt-sis thật (tin nhắn thường)
 
 ```
-Goal: Kiểm chứng luồng course_register (skills/academic_registration/scripts/sis_courses.py) trên trang ctt-sis thật trong đợt đăng ký. Mình sẽ chạy app, đăng ký 1 học phần thử rồi dán lại câu trả lời và HTML vùng nút «Đăng ký», «Gửi đăng ký», bảng đăng ký. Đối chiếu với giả định trong docstring sis_courses.py (hộp thoại, lời báo, chữ «TT đăng ký»), sửa MARK_SCRIPT/TABLE_SCRIPT nếu khác, cập nhật tests/registration/sis_fake.py theo trang thật. Xong khi: một lần đăng ký và một lần hủy chạy trọn trên trang thật; tracker ghi kết quả.
+Goal: Kiểm chứng luồng course_register (app/skill_runtime/academic_registration/sis_courses.py) trên trang ctt-sis thật trong đợt đăng ký. Mình sẽ chạy app, đăng ký 1 học phần thử rồi dán lại câu trả lời và HTML vùng nút «Đăng ký», «Gửi đăng ký», bảng đăng ký. Đối chiếu với giả định trong docstring sis_courses.py (hộp thoại, lời báo, chữ «TT đăng ký»), sửa MARK_SCRIPT/TABLE_SCRIPT nếu khác, cập nhật tests/registration/sis_fake.py theo trang thật. Xong khi: một lần đăng ký và một lần hủy chạy trọn trên trang thật; tracker ghi kết quả.
 ```
 
 ### 3a. Giảm chi phí mỗi lượt của vòng agent (không tốn phí)

@@ -50,8 +50,8 @@ SKILL_IMPORTS_LEFT = {
     "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.telegram_calendar"},
     "services/personal_calendar/ics.py": {"skills.personal_calendar.scripts.telegram_calendar"},
     # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it.
-    "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration"},
-    "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration"},
+    "services/timetable_lookup/compare.py": {"app.skill_runtime.academic_registration.task_registration"},
+    "services/timetable_lookup/lookup.py": {"app.skill_runtime.academic_registration.task_registration"},
 }
 
 

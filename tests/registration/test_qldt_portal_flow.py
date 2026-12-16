@@ -6,7 +6,7 @@ are pending, must clear its own ticks whenever it stops, and must report what th
 """
 import pytest
 
-from skills.academic_registration.scripts.qldt_portal import QldtPortal
+from app.skill_runtime.academic_registration.qldt_portal import QldtPortal
 from tests.registration.qldt_fake import FakeQldtPage
 
 
@@ -149,7 +149,7 @@ def test_the_wrong_term_ticks_nothing(page):
 
 def test_the_send_buttons_are_never_pressed_off_the_portal(page):
     # Framework review §2.4: the host is checked right before each button that sends, not only on load.
-    from skills.academic_registration.scripts.qldt_portal import PortalMismatch
+    from app.skill_runtime.academic_registration.qldt_portal import PortalMismatch
     portal = FakePortal(page)
     page.url = "https://qldt.example.net/students"
     with pytest.raises(PortalMismatch, match="không còn là QLĐT"):
@@ -158,7 +158,7 @@ def test_the_send_buttons_are_never_pressed_off_the_portal(page):
 
 
 def test_the_final_button_is_not_pressed_from_the_sign_in_page(page):
-    from skills.academic_registration.scripts.qldt_portal import PortalMismatch
+    from app.skill_runtime.academic_registration.qldt_portal import PortalMismatch
     portal = FakePortal(page)
     assert portal.run("prepare", ["166087"], "register", "20261")["status"] == "captcha_required"
     page.tick_recaptcha()

@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.core.mcp import approvals, catalog, protocol, routes
 from app.main import app
-from skills.academic_registration.scripts import qldt_portal
+from app.skill_runtime.academic_registration import qldt_portal
 from skills.personal_calendar.scripts import telegram_calendar
 from tests.personal_calendar.test_portal_timetable import READ, changed_read
 from tests.personal_calendar.test_portal_timetable import clock  # noqa: F401  (autouse: the clock and an empty read)

@@ -56,7 +56,7 @@ def test_bad_arguments_are_refused_before_the_app_is_called(arguments) -> None:
     {"kind": "course", "operation": "cancel", "items": [{"course_code": "IT1110", "title": "Tin học đại cương"}]},
 ])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
-    from skills.academic_registration.scripts import agent_tools
+    from app.skill_runtime.academic_registration import agent_tools
 
     agent_tools.RegistrationDraft(**arguments)
     assert not list(load(Config()).get("draft_registration").input_validator.iter_errors(arguments))

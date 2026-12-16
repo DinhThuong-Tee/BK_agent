@@ -18,7 +18,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
-from skills.academic_registration.scripts import qldt_portal, task_registration
+from app.skill_runtime.academic_registration import qldt_portal, task_registration
 from mcp_servers.services.academic_registration import class_table, timetable
 from mcp_servers.services.study_profile import private_graph
 

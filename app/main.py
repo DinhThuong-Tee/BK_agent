@@ -14,7 +14,7 @@ from app.skill_runtime.custom_skills.skills import router as skills_router
 from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
 from app.skill_runtime.custom_skills.skill_router import select_skills
 from skills.personal_calendar.scripts import ics_export, telegram_calendar, telegram_routes
-from skills.academic_registration.scripts.task_registration import close_portal
+from app.skill_runtime.academic_registration.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes
 from app.core.tasks.task_agent import agent
 from app.core.chat.api import chat, router as chat_api_router

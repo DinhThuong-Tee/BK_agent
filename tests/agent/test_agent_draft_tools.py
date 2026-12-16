@@ -14,7 +14,7 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.task_agent import TaskAgent
-from skills.academic_registration.scripts import task_courses, task_registration
+from app.skill_runtime.academic_registration import task_courses, task_registration
 
 NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
 

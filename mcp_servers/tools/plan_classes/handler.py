@@ -1,5 +1,5 @@
 """Tool ``plan_classes`` (skill academic-registration). Same result as the app's ``plan_classes``
-(skills/academic_registration/scripts/api_tools.py, deprecated): the clash-free choice a registration draft makes
+(app/skill_runtime/academic_registration/api_tools.py, deprecated): the clash-free choice a registration draft makes
 (``class_table.plan_with_wishes``) from the term's timetable file. What the old tool refused (``ToolRetry``) is
 INVALID_INPUT here, with the same words.
 """

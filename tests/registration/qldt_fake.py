@@ -1,6 +1,6 @@
 """A pure-Python stand-in for the Playwright page of QLĐT, modelled on tests/fixtures/qldt_mock.html.
 
-No browser, no network: only the locator calls skills/academic_registration/scripts/qldt_portal.py makes are
+No browser, no network: only the locator calls app/skill_runtime/academic_registration/qldt_portal.py makes are
 implemented, so the portal flow is tested on machines without Chrome. As in the HTML mock, the final
 "Xác nhận" submits EVERY class in "Đã chọn" and EVERY class in "Yêu cầu hủy", not only the classes the app
 ticked in this run; ``submissions`` records what each press really sent.

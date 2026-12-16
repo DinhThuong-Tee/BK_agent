@@ -1,9 +1,9 @@
 """Declaration of the built-in skill `academic-registration` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill, TaskAction
 
-from skills.academic_registration.scripts.agent_tools import DRAFT_REGISTRATION
-from skills.academic_registration.scripts.api_tools import PLAN_CLASSES
-from skills.academic_registration.scripts.task_registration import RegistrationTaskMixin
+from app.skill_runtime.academic_registration.agent_tools import DRAFT_REGISTRATION
+from app.skill_runtime.academic_registration.api_tools import PLAN_CLASSES
+from app.skill_runtime.academic_registration.task_registration import RegistrationTaskMixin
 
 SKILL = Skill(
     id='academic-registration',

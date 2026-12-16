@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from app.core.tasks.intent_schema import AcademicFact
-from skills.academic_registration.scripts import qldt_portal, task_registration
+from app.skill_runtime.academic_registration import qldt_portal, task_registration
 from mcp_servers.services.academic_registration import class_table, timetable
 from mcp_servers.services.study_profile import private_graph
 from app.skill_runtime.study_profile import profile_delete

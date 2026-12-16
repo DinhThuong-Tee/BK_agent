@@ -13,7 +13,7 @@ from app import chat_store
 from app.core.tasks import task_agent as chat_tasks
 from app.core.tasks.helpers import reply
 from app.schemas import ChatRequest
-from skills.academic_registration.scripts import qldt_portal
+from app.skill_runtime.academic_registration import qldt_portal
 
 
 @pytest.fixture(autouse=True)

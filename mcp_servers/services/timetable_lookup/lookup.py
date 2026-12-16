@@ -12,7 +12,7 @@ from pathlib import Path
 from app.core import school_calendar
 from app.core.clock import now_local
 from app.core.timeutil import period_span
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.timetable_lookup import compare, saved_days
 

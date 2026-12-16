@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from app.core.mcp import approvals, catalog, protocol, routes
 from app.main import app
-from skills.academic_registration.scripts import task_registration
+from app.skill_runtime.academic_registration import task_registration
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
 ARGS = {"kind": "class", "items": [{"class_code": "162558"}], "semester": "20261"}
@@ -121,7 +121,7 @@ class CoursePortal:
 
 
 def test_course_registration_waits_for_the_approval_then_goes_on_after_the_sign_in(portal, monkeypatch):
-    from skills.academic_registration.scripts import task_courses
+    from app.skill_runtime.academic_registration import task_courses
     courses = CoursePortal()
     monkeypatch.setattr(task_courses, "portal", courses)
     client = TestClient(app)

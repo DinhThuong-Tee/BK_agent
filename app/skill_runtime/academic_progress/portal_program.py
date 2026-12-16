@@ -16,7 +16,7 @@ from decimal import Decimal
 from app.core import progress as steps
 from app.core.routing_text import fold
 from app.skill_runtime.academic_progress.portal_marks import GRADES, _cell, _number, _show, sis_run
-from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT
+from app.skill_runtime.academic_registration.qldt_portal import SIGN_IN_WAIT
 
 CODE = re.compile(r"[A-Z]{1,4}\d{3,4}[A-Z]?")
 PASSED = tuple(grade for grade in GRADES if grade != "F")

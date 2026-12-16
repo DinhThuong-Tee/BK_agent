@@ -10,7 +10,7 @@ does; no code here.
   from app/skill_runtime/timetable_lookup/ on 2026-12-16).
 - ``academic_progress``: the CPA estimate from the saved grades (moved from app/skill_runtime/academic_progress/).
 - ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
-  skills/academic_registration/scripts/).
+  app/skill_runtime/academic_registration/).
 - ``personal_calendar``: the event shape, the offline event grammar and the .ics file (moved from
   skills/personal_calendar/scripts/; the calendar store and its worker stay in the app).
 - ``document_reader``: reading text from an image (moved from app/skill_runtime/document_reader/).
