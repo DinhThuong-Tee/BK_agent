@@ -66,10 +66,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   đính kèm.
   Đơn có mẫu thì dùng `open_request_form`, không dùng tool này.
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/student_requests` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/student_requests/` (app); việc của từng tệp ghi ở docstring đầu tệp.

@@ -21,7 +21,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.clock import now_local
-from app.core.mcp import approvals, catalog
+from app.core.mcp import approvals, server_link
 from app.main import app
 from mcp_servers.core import switches
 from mcp_servers.core.config import Config
@@ -34,7 +34,6 @@ from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"
 REGISTRY = load(replace(Config(), strict=True))
 
 
@@ -108,9 +107,8 @@ def test_the_tables_cover_every_tool() -> None:
 
 @pytest.fixture
 def app_client(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
-    real = catalog.get_server
-    monkeypatch.setattr(catalog, "get_server", lambda name: {**real(name), "external": True} if real(name) else None)
+    for group in server_link.switch_groups():  # the student switched every group on (the test's copy, conftest)
+        server_link.set_switch(group, True)
     portal_timetable._last.clear()
     monkeypatch.setattr(portal_timetable, "now_local", lambda: NOW)
     monkeypatch.setattr("app.core.tasks.task_agent.now_local", lambda: NOW)

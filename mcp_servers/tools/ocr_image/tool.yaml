@@ -33,7 +33,8 @@ max_concurrency: 2
 max_input_bytes: 7000000
 runs: local
 switch: document_reader
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/ocr_image.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 9
   description: Đọc chữ trong ảnh (thời khóa biểu, bảng lớp, giấy tờ) bằng Tesseract trên máy; không gửi ảnh ra ngoài. Ảnh

@@ -1,9 +1,0 @@
-description: Đọc chữ trong ảnh (thời khóa biểu, bảng lớp, giấy tờ) bằng Tesseract trên máy; không gửi ảnh ra ngoài. Ảnh PNG/JPEG
-  mã base64, tối đa 5 MB.
-method: POST
-endpoint: /v1/tools/document-reader/ocr_image
-params:
-- name: image_base64
-  type: string
-  required: true
-  description: Ảnh PNG hoặc JPEG, mã base64

@@ -18,7 +18,7 @@ def test_the_arguments_go_as_given_and_the_receipt_comes_back() -> None:
     run, seen = executor(rpc("Đã lưu lịch: Họp nhóm đồ án"))
     outcome = run.call("draft_calendar_change", ADD)
     assert outcome.error is None and outcome.structured == {"text": "Đã lưu lịch: Họp nhóm đồ án"}
-    assert seen[0].url.path == "/mcp/personal_calendar"
+    assert seen[0].url.path == "/v1/mcp/server/drafts"
     assert json.loads(seen[0].content)["params"] == {"name": "draft_calendar_change", "arguments": ADD}
     assert seen[0].extensions["timeout"]["read"] == 230
 

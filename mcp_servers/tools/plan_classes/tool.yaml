@@ -53,7 +53,8 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: academic_registration
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/plan_classes.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 4
   description: 'Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương

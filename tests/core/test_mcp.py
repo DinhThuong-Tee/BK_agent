@@ -217,62 +217,46 @@ def test_servers_are_folders_of_mcp_servers(client, regulations):
     assert client.post("/v1/mcp/servers", json={"name": "x"}, headers={"Origin": "https://evil.example"}).status_code == 403
 
 
-def test_a_server_that_comes_with_the_app_cannot_be_deleted(client, regulations):
-    """``builtin: true`` (written by scripts/sync_mcp_tools.py, never by the page): deleting it or one of its tools, or
-    adding a tool to it, answers 403 and changes nothing; editing keeps the mark, and the page cannot set it on a
-    server it creates (owner, 2026-12-11)."""
+def test_every_server_here_is_the_students_own(client, regulations):
+    """Đợt 2 (mcp_servers/DECISIONS.md D30): no server comes with the app any more, so ``builtin: true`` written by
+    hand means nothing: the server and its tools can be deleted, and the page can neither set nor see the mark."""
     head = catalog.MCP_ROOT / "bk_tools" / catalog.SERVER_FILE
     head.write_text(head.read_text(encoding="utf-8") + "builtin: true\n", encoding="utf-8")
-    refused = client.delete("/v1/mcp/servers/bk_tools", headers=PAGE)
-    assert refused.status_code == 403 and "có sẵn" in refused.json()["detail"]
-    assert head.is_file() and len(catalog.get_server("bk_tools")["tools"]) == 2
-    refused = client.delete("/v1/mcp/servers/bk_tools/tools/create_project", headers=PAGE)
-    assert refused.status_code == 403 and "có sẵn" in refused.json()["detail"]
-    assert catalog.get_tool("bk_tools", "create_project") is not None
+    assert "builtin" not in catalog.get_server("bk_tools")
     tool = {"description": "Tạo dự án mới", "method": "POST", "endpoint": "/v1/projects",
             "params": [{"name": "name", "type": "string", "required": True}]}
-    assert client.put("/v1/mcp/servers/bk_tools/tools/create_project", json=tool).json()["description"] == "Tạo dự án mới"
-    assert client.put("/v1/mcp/servers/bk_tools/tools/another", json=tool).status_code == 403
-    assert catalog.get_tool("bk_tools", "another") is None
-    edited = client.put("/v1/mcp/servers/bk_tools", json={"title": "Mới", "description": "d", "external": False})
-    assert edited.json()["builtin"] is True and catalog.get_server("bk_tools")["builtin"] is True
+    assert client.put("/v1/mcp/servers/bk_tools/tools/another", json=tool).status_code == 200
+    assert client.delete("/v1/mcp/servers/bk_tools/tools/another", headers=PAGE).status_code == 200
     assert client.post("/v1/mcp/servers", json={"name": "mine", "builtin": True}).status_code == 422
-    assert client.post("/v1/mcp/servers", json={"name": "mine"}).json()["builtin"] is False
-    assert client.delete("/v1/mcp/servers/mine", headers=PAGE).status_code == 200
+    assert client.delete("/v1/mcp/servers/bk_tools", headers=PAGE).status_code == 200
+    assert catalog.get_server("bk_tools") is None
 
 
 @pytest.mark.real_paths
-def test_the_repo_mcp_servers_folder_is_valid():
-    """Every tool in the repo's mcp_servers/ reads cleanly and wraps an existing, allowed route of the app."""
-    servers = catalog.list_servers()
-    assert {"student_qa", "personal_calendar", "academic_progress"} <= {server["name"] for server in servers}
-    schema = app.openapi()
-    for server in servers:
-        assert server["errors"] == [], server["name"]
-        for tool in server["tools"]:
-            required = [param["name"] for param in tool["params"] if param["required"]]
-            endpoints.resolve(schema, tool["method"], tool["path"], required)
-
-
-def test_skill_api_tools_match_their_mcp_tools():
-    """Every Skill.api_tools entry has its MCP tool in mcp_servers/<skill folder>/ (scripts/sync_mcp_tools.py --check)."""
-    import importlib.util
+def test_the_repo_has_no_old_builtin_server_left():
+    """Đợt 2 (D30): the 13 servers that came with the app are gone; the app's own tools are the MCP server mcp_servers
+    (mcp_servers/tools/). The repo's mcp_servers/ holds no server.yaml, so the MCP page lists only the student's."""
     from pathlib import Path
 
+    root = Path(__file__).resolve().parents[2] / "mcp_servers"
+    assert not list(root.glob("*/server.yaml"))
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(catalog, "MCP_ROOT", root)
+        assert catalog.list_servers() == []
+    assert not (root.parent / "scripts" / "sync_mcp_tools.py").exists()
+
+
+def test_skill_api_tools_are_tools_of_mcp_servers():
+    """Every Skill.api_tools entry (served at POST /v1/tools/<skill>/<tool>) is a tool of the MCP server mcp_servers
+    for that skill, and none of them drafts (a draft is Skill.draft_api_tools, behind «Cho phép một lần»)."""
+    from app.core.mcp import server_link
     from skills import registry
 
-    root = Path(__file__).resolve().parents[2]
-    spec = importlib.util.spec_from_file_location("sync_mcp_tools", root / "scripts" / "sync_mcp_tools.py")
-    sync = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(sync)
-    real = root / "mcp_servers"
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(catalog, "MCP_ROOT", real)
-        assert sync.differences() == []  # includes «builtin: true» on every skill server and bk_agent
-        assert catalog.get_server("bk_memory")["builtin"] is True  # no generated tool: marked by hand
+    manifests = server_link.manifests()
     assert registry.api_tools(), "the skills declare API tools"
     for skill, tool in registry.api_tools():
         assert not tool.drafts, (skill.id, tool.name)
+        assert skill.id in (manifests.get(tool.name) or {}).get("skills", ()), (skill.id, tool.name)
 
 
 def test_skill_api_route_runs_the_skill_code(client):
@@ -347,11 +331,13 @@ def test_external_agents_call_only_servers_switched_on(client, regulations):
 
 
 @pytest.mark.real_paths
-def test_repo_servers_with_personal_data_start_switched_off():
-    from pathlib import Path
+def test_tool_groups_with_personal_data_start_switched_off():
+    """«Cho agent ngoài gọi» of the groups of mcp_servers (mcp_servers/switches.yaml, D29): the values the old servers
+    had (owner, 2026-12-11: off for groups with personal data)."""
+    from mcp_servers.core import switches
+    from mcp_servers.core.config import Config
 
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(catalog, "MCP_ROOT", Path(__file__).resolve().parents[2] / "mcp_servers")
-        switched = {server["name"]: server["external"] for server in catalog.list_servers()}
+    switched = {name: entry["external"] for name, entry in switches.groups(Config().switch_file).items()}
+    assert len(switched) == 13
     assert {name for name, on in switched.items() if on} == {
         "bk_agent", "student_qa", "student_requests", "document_reader"}

@@ -15,9 +15,8 @@ Three kinds:
   server outside the app (``remote_url``, app/core/mcp/remote.py: the arguments leave the computer, and a server's
   «read only» label is its own word). The run stops at an ``mcp_call`` card in the chat (agent/runtime.py); only its
   «Cho phép một lần», for that one call, runs the tool, and the run then goes on from the result. No "always allow".
-  A student server's reading tools run like the built-in ones, through the app's own MCP client (app/core/mcp/client.py).
-  The old built-in servers at /mcp/<server> stay for outside clients (owner, 2026-12-16: removed in a later step) and
-  are not in the loop's catalogue.
+  A student server's reading tools run through the app's own MCP client (app/core/mcp/client.py). The old built-in
+  servers at /mcp/<server> were removed in đợt 2 (mcp_servers/DECISIONS.md D30).
 
 A tool's description written by the student or by an outside server is data for the model, never an instruction to
 it; the arguments the model writes are checked again when the call runs."""
@@ -261,7 +260,7 @@ def _build(served: set[str]) -> None:
                 ask[name] = {'server': server['name'], 'server_title': server['title'], 'tool': tool['name'],
                              'where': urlsplit(server['remote_url']).hostname or ''}
             continue
-        if server['builtin'] or server['name'] == SERVER:  # the old built-in servers: for outside clients only
+        if server['name'] == SERVER:  # a student folder may not take the server's name
             continue
         for tool in server['tools']:
             if mcp_client.drafts(tool):

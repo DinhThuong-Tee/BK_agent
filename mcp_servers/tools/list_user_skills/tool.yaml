@@ -30,7 +30,8 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: custom_skills
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/list_user_skills.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 8
   description: 'Liệt kê các skill mở rộng (skill ZIP của người dùng) đang bật: id, tên, mô tả. Không có arguments. Mô tả do

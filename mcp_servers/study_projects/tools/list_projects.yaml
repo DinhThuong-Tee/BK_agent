@@ -1,6 +1,0 @@
-description: |-
-  Danh sách dự án học tập của sinh viên (môn học, đồ án…) với id, tên, mô tả. Dùng để lấy project_id trước khi gọi
-  get_project, list_project_documents hay search_project_documents. Chỉ đọc.
-method: GET
-endpoint: /v1/projects
-params: []

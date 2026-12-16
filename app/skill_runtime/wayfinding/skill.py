@@ -18,7 +18,7 @@ SKILL = Skill(
     model_invocable=False,
     # After the other keyword routes: connections, skills, projects and forms keep their messages.
     routes=(Route(Stage.KEYWORD, 60, routing.match, routing.respond),),
-    api_tools=(FIND_PLACE, GET_DIRECTIONS, NEXT_CLASS),  # mcp_servers/wayfinding/
+    api_tools=(FIND_PLACE, GET_DIRECTIONS, NEXT_CLASS),  # tools of mcp_servers (mcp_servers/tools/)
     agent_tools=(SHOW_DIRECTIONS,),  # main path only: the intent model still never picks the skill
     agent_mixin=TransferNoticesMixin,  # turn_notices: two classes too far apart for the break (transfers.py)
 )

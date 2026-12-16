@@ -9,13 +9,13 @@ description: >
   all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì find_free_slots trước rồi
   hỏi sinh viên chọn. Lời gọi lập bản nháp (app tìm lịch, kiểm tra trùng) rồi CHỜ sinh viên bấm «Cho phép một lần»
   trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không
-  có gì chờ duyệt. Từ chối, hết giờ hay server personal_calendar chưa bật «Cho agent ngoài gọi» thì
+  có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì
   PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được
   dùng bởi skill: personal-calendar.
 skills: [personal-calendar]
 endpoint: { method: POST, path: /tools/draft_calendar_change }
 handler: handler:run
-upstream: "app: POST /mcp/personal_calendar tools/call (bản nháp /v1/drafts/personal-calendar/draft_calendar_change, duyệt trên trang MCP)"
+upstream: "app: POST /v1/mcp/server/drafts tools/call (bản nháp /v1/drafts/personal-calendar/draft_calendar_change, duyệt trên trang MCP)"
 inputSchema:
   type: object
   properties:

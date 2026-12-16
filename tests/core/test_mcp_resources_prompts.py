@@ -1,5 +1,6 @@
-"""MCP resources (a skill's SKILL.md and references/) and prompts (the /hoi command, as the MCP tools to call):
-docs/mcp_plan.md M5."""
+"""MCP resources (a skill's SKILL.md and references/) and prompts (fixed wording, as the MCP tools to call):
+docs/mcp_plan.md M5. Since đợt 2 (mcp_servers/DECISIONS.md D30) no server comes with the app: these are features of a
+server.yaml the student writes by hand (``skill:``, ``prompts/``), tested here on such servers."""
 import re
 from pathlib import Path
 
@@ -11,11 +12,32 @@ from app.core.mcp import catalog, protocol
 from app.main import app
 
 ROOT = Path(__file__).resolve().parents[2]
+HOI = """description: Như lệnh /hoi của BK-Agent - tra quy chế, trả lời có dẫn nguồn.
+arguments:
+- name: cau_hoi
+  description: Câu hỏi về quy chế
+  required: true
+text: |-
+  Trả lời câu hỏi về quy chế: «{cau_hoi}».
+  Gọi tool mcp__student_qa__search_regulations với query là câu hỏi; chỉ trả lời từ các đoạn tool trả về.
+"""
 
 
 @pytest.fixture
-def client(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", ROOT / "mcp_servers")
+def client(tmp_path, monkeypatch):
+    """Hand-written servers: two name a skill, one has a prompt naming its own tool, two have neither."""
+    servers = {"wayfinding": "title: Chỉ đường\nskill: wayfinding\nexternal: false\n",
+               "student_qa": "title: Hỏi đáp\nskill: student-qa\nexternal: true\n",
+               "bk_memory": "title: Trí nhớ\n", "bk_agent": "title: BK\nexternal: true\n"}
+    for name, head in servers.items():
+        (tmp_path / name / "tools").mkdir(parents=True)
+        (tmp_path / name / "server.yaml").write_text(head, encoding="utf-8")
+    (tmp_path / "student_qa" / "tools" / "search_regulations.yaml").write_text(
+        "description: Tìm đoạn quy chế\nmethod: POST\nendpoint: /retrieval\n"
+        "params:\n- {name: query, type: string, required: true}\n", encoding="utf-8")
+    (tmp_path / "student_qa" / "prompts").mkdir()
+    (tmp_path / "student_qa" / "prompts" / "hoi.yaml").write_text(HOI, encoding="utf-8")
+    monkeypatch.setattr(catalog, "MCP_ROOT", tmp_path)
     return TestClient(app)
 
 
@@ -65,12 +87,13 @@ def test_prompts_fill_their_arguments(client):
         assert rpc(client, "student_qa", "prompts/get", params)["error"]["code"] == protocol.INVALID_PARAMS
 
 
-def test_the_one_fixed_command_is_the_one_prompt_naming_real_tools(client):
-    """Owner, 2026-12-11: /hoi is the only slash command left, in the chat and as an MCP prompt."""
+def test_a_prompt_names_only_tools_of_its_server(client):
+    """/hoi is the only slash command left in the chat (owner, 2026-12-11); a hand-written prompt names tools that
+    exist and fills every argument it declares. The app's own /hoi prompt went with the old student_qa server (D30)."""
+    assert {command.name for command in commands.COMMANDS} == {"hoi"}
     servers = catalog.list_servers()
     tools = {tool["full_name"] for server in servers for tool in server["tools"]}
     prompts = {prompt["name"]: prompt for server in servers for prompt in server["prompts"]}
-    assert {command.name for command in commands.COMMANDS} == set(prompts) == {"hoi"}
     for name, prompt in prompts.items():
         named = set(re.findall(r"mcp__[a-z0-9_]+", prompt["text"]))
         assert named and named <= tools, (name, named - tools)

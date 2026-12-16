@@ -1,4 +1,4 @@
-"""Class planning as an API / MCP tool (``Skill.api_tools``; mcp_servers/academic_registration/, docs/mcp_plan.md M2).
+"""Class planning as an API / MCP tool (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M2).
 
 ``plan_classes``: the clash-free choice the registration draft makes (``class_table.plan_with_wishes``, the same code),
 from the semester's timetable file in data/tkb/. Read only: nothing is drafted, the portal is never opened; to

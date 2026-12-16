@@ -37,7 +37,8 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: wayfinding
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/get_directions.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 29
   description: Chỉ đường đi bộ trong khu Bách khoa tới một tòa, phòng hay mốc, bằng chữ, kèm link Google Maps và địa chỉ ảnh

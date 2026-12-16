@@ -1,4 +1,4 @@
-"""The OCR as an API / MCP tool (``Skill.api_tools``; mcp_servers/document_reader/, docs/mcp_plan.md M1, Q4).
+"""The OCR as an API / MCP tool (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M1, Q4).
 
 Deprecated: the server mcp_servers has ``ocr_image`` (mcp_servers/tools/ocr_image/, bước 4e of
 docs/mcp_server_plan.md), the same reading; this stays until the agent loop calls that server (4h).

@@ -10,7 +10,7 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 | R1 | Vận hành | Tool `runs: app` chỉ chạy khi app chạy ở 8000; `ping`/`/readyz` báo `app_upstream` | Đã có |
 | R2 | Hành vi | Qua MCP mỗi lời gọi `find_free_slots` có `scratch` riêng: `slot_id` không dùng lại được; mô tả bảo dùng ngày giờ đã chọn | Đã ghi trong mô tả tool |
 | R3 | Hiệu năng | Một bước loopback cho tool `runs: app` (vài ms) | Chấp nhận |
-| R5 | Bảo trì | Hai giao thức MCP song song (tab MCP cũ của app và server mới); vòng agent chỉ dùng server mới từ bước 4h | Mở: gỡ tab cũ ở đợt sau (D24) |
+| R5 | Bảo trì | Hai giao thức MCP song song (tab MCP cũ của app và server mới); vòng agent chỉ dùng server mới từ bước 4h | Đóng (đợt 2, D30): 13 server cũ đã gỡ; tab MCP chỉ còn phục vụ server sinh viên tạo và server ngoài app |
 | R6 | Dữ liệu cá nhân | Tool đọc của server mới trả dữ liệu cá nhân cho mọi client ở 127.0.0.1:8001 | Đóng bằng D6 (công tắc theo server cũ) |
 | R7 | Giới hạn | `SKILL.md` của personal_calendar gần trần `SKILL_VIEW_LIMIT` 8000 ký tự của `skill_view`; viết thêm phải rút chữ khác | Sau bước 6: 7961 ký tự (test `test_agent_skill_view.py` giữ `truncated: false`) |
 | R8 | Hành vi | Schema của tool mới chặt hơn tool MCP cũ (khóa lạ trong `events`, giờ `HH:MM`, `project_id` chỉ chữ/số/gạch) | Có ý; test so với model Pydantic cũ cho ca hợp lệ |
@@ -22,3 +22,6 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 | R13 | Hành vi vòng agent | Quan sát của tool đọc chạy trên server có thêm khóa `text` (server luôn trả `text`); các khóa cũ và `render` giữ nguyên | Chấp nhận: eval 4h trong mức nhiễu (PROGRESS.md) |
 | R14 | Vận hành | Tool đọc qua 8001 thêm một bước HTTP loopback; tool `runs: app` (`read_portal_timetable`, `list_user_skills`) đi app → 8001 → app | Chấp nhận (R3) |
 | R15 | Bảo trì | Mô tả tool trong prompt của vòng agent còn đọc từ server cũ (D25): gỡ server cũ mà không chuyển mô tả thì prompt đổi | Đóng (đợt 2, D28): mô tả ở `agent_prompt` của `tool.yaml`; prompt giống golden từng byte cả khi không có server cũ; không cần chạy lại eval |
+| R16 | Client ngoài | Client đã nối tới `/mcp/<server cũ>` (ví dụ `claude mcp add … /mcp/academic_progress`) mất kết nối; resource `SKILL.md` qua MCP và prompt `/hoi` của server `student_qa` cũ không còn | Có ý (D30): nối lại `http://127.0.0.1:8001/mcp`; tài liệu đã đổi lệnh kết nối. Server mới chưa có resource/prompt |
+| R17 | Vận hành | `mcp_servers/switches.yaml` được trang MCP ghi; tệp sửa tay sai cú pháp làm registry loại mọi tool có `switch:` (chỉ còn `ping`) | `/readyz` và trang MCP liệt kê tool bị loại kèm lý do; test dùng bản sao |
+| R18 | Phiên khác | `web/src/mcp/McpPage.tsx` có thay đổi chưa commit của phiên khác (shimmer); commit đợt 2 D chỉ chứa bản HEAD cộng phần gỡ nhánh «có sẵn», thay đổi kia để nguyên trong tệp | Không đụng |

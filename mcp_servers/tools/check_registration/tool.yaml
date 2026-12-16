@@ -40,7 +40,8 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
 switch: study_profile
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/check_registration.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 17
   description: 'Kiểm một danh sách học phần định đăng ký với hồ sơ học tập đã lưu: điều kiện tiên quyết, môn đã trượt, trần

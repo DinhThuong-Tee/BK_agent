@@ -1,6 +1,0 @@
-description: |-
-  Danh sách mẫu đơn/email sinh viên gửi phòng ban: tên mẫu, người nhận, nơi nộp trực tiếp, link biểu mẫu chính thức và
-  các trường cần điền. Dùng khi sinh viên hỏi nên làm đơn gì, gửi ai. Chỉ đọc; tool này không soạn hay gửi thư.
-method: GET
-endpoint: /v1/student-requests
-params: []

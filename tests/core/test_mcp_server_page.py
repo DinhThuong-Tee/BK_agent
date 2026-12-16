@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.mcp import catalog, server_link
+from app.core.mcp import server_link
+from mcp_servers.core import switches
 from app.main import app
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
@@ -17,13 +18,11 @@ TOOLS = sorted(path.parent.name for path in (REPO / "tools").glob("*/tool.yaml")
 
 @pytest.fixture
 def servers(tmp_path, monkeypatch):
-    """A copy of the repo's switch groups, so a test may turn one on."""
-    root = tmp_path / "mcp_servers"
-    for folder in REPO.iterdir():
-        if (folder / "server.yaml").is_file():
-            shutil.copytree(folder, root / folder.name)
-    monkeypatch.setattr(catalog, "MCP_ROOT", root)
-    return root
+    """A copy of the repo's switch file (mcp_servers/switches.yaml), so a test may turn a group on."""
+    path = tmp_path / "switches.yaml"
+    shutil.copyfile(REPO / "switches.yaml", path)
+    monkeypatch.setattr(server_link, "SWITCHES", path)
+    return path
 
 
 def test_the_page_lists_every_tool_of_the_server_and_its_state(servers):
@@ -64,11 +63,13 @@ def test_a_switch_turns_one_group_on_and_off(servers):
     client = TestClient(app)
     answer = client.put("/v1/mcp/server/switches/academic_progress", json={"external": True}, headers=PAGE)
     assert answer.status_code == 200 and answer.json()["external"] is True
-    assert catalog.get_server("academic_progress")["external"] is True
+    assert server_link.switch_on("academic_progress") is True
+    assert switches.is_on(servers, "academic_progress") is True  # what the server itself reads
+    assert servers.read_text(encoding="utf-8").startswith("# «Cho agent ngoài gọi»")  # the comment stays
     body = client.get("/v1/mcp/server", headers=PAGE).json()
     assert next(group for group in body["groups"] if group["name"] == "academic_progress")["external"] is True
     client.put("/v1/mcp/server/switches/academic_progress", json={"external": False}, headers=PAGE)
-    assert catalog.get_server("academic_progress")["external"] is False
+    assert server_link.switch_on("academic_progress") is False
 
 
 @pytest.mark.parametrize("group, body, status", [
@@ -85,4 +86,4 @@ def test_another_site_cannot_read_or_switch(servers):
     client = TestClient(app)
     assert client.get("/v1/mcp/server", headers=other).status_code == 403
     assert client.put("/v1/mcp/server/switches/academic_progress", json={"external": True}, headers=other).status_code == 403
-    assert catalog.get_server("academic_progress")["external"] is False
+    assert server_link.switch_on("academic_progress") is False

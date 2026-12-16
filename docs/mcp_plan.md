@@ -62,7 +62,7 @@ Ký hiệu:
 | `bk_agent` (lõi) | `read_memory` (USER.md / MEMORY.md) | Đ | `GET /v1/memory` | YAML, **chờ chốt Q3** |
 
 Tổng cộng khoảng 20 tool đọc mới. Mỗi tool cần: hàm `run` nhận model tham số, khai báo trong `api_tools`, chạy
-`scripts/sync_mcp_tools.py` để sinh YAML, thêm dòng vào mục «Tool MCP» của `SKILL.md`, và có test gọi qua MCP.
+`scripts/sync_mcp_tools.py` (gỡ ở đợt 2, `mcp_servers/DECISIONS.md` D30) để sinh YAML, thêm dòng vào mục «Tool MCP» của `SKILL.md`, và có test gọi qua MCP.
 
 ### 3.2 Ghi (đợt M3, qua bản nháp + duyệt)
 

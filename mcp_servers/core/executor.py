@@ -195,8 +195,8 @@ class Executor:
 
     def _checked_switch(self, tool: Tool) -> None:
         server = tool.manifest.switch
-        if server and not switches.is_on(self.config.switch_root, server):
-            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Server {server} của BK-Agent chưa bật «Cho agent ngoài gọi», "
+        if server and not switches.is_on(self.config.switch_file, server):
+            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Nhóm {server} của BK-Agent chưa bật «Cho agent ngoài gọi», "
                             f"nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
 
     def _run(self, tool: Tool, arguments: dict, outcome: Outcome) -> Outcome:

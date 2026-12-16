@@ -13,7 +13,7 @@ def test_the_query_goes_as_given_and_the_answer_comes_back(arguments) -> None:
     run, seen = executor(rpc("Đã đưa 2 lịch nhắc lên Google Calendar."))
     outcome = run.call("draft_google_copy", arguments)
     assert outcome.error is None and outcome.structured["text"].startswith("Đã đưa")
-    assert seen[0].url.path == "/mcp/personal_calendar"
+    assert seen[0].url.path == "/v1/mcp/server/drafts"
     assert json.loads(seen[0].content)["params"] == {"name": "draft_google_copy", "arguments": arguments}
 
 

@@ -1,9 +1,0 @@
-description: 'So các lớp đã lưu trên máy với file TKB của kỳ: lớp nào đổi giờ, phòng, tuần học hay
-  bị hủy. Chỉ đọc, không sửa lịch.'
-method: POST
-endpoint: /v1/tools/timetable-lookup/compare_timetable
-params:
-- name: semester
-  type: string
-  required: false
-  description: Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất

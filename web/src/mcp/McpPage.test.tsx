@@ -4,7 +4,7 @@ import { McpPage } from "./McpPage";
 
 const SERVERS = { servers: [{
   name: "bk_agent", title: "BK-Agent", description: "Công cụ đọc", url: "http://127.0.0.1:8000/mcp/bk_agent",
-  folder: "mcp_servers/bk_agent/", errors: [], external: false, skill: "student-qa", builtin: true,
+  folder: "mcp_servers/bk_agent/", errors: [], external: false, skill: "student-qa",
   prompts: [{ name: "hoi", description: "Như lệnh /hoi", arguments: [] }],
   tools: [{ name: "search_regulations", full_name: "mcp__bk_agent__search_regulations", description: "Tra cứu quy chế",
             method: "POST", path: "/retrieval", read_only: true,
@@ -34,7 +34,7 @@ function server(routes: Record<string, () => unknown>) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("McpPage", () => {
-  it("explains MCP and lists the servers of mcp_servers/ with their tools", async () => {
+  it("explains MCP and lists the servers the student made in mcp_servers/ with their tools", async () => {
     server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS, "GET /v1/mcp/calls": () => ({ calls: [] }) });
     render(<McpPage />);
     expect(screen.getByText("MCP là gì?")).toBeTruthy();
@@ -44,12 +44,12 @@ describe("McpPage", () => {
     expect(screen.queryByText("http://127.0.0.1:8000/mcp/bk_agent")).toBeNull();  // the address: only in «Sửa»
     expect(screen.getByText("/hoi")).toBeTruthy();
     expect(screen.getByText("student-qa")).toBeTruthy();
-    expect(screen.getByText("có sẵn")).toBeTruthy();
+    expect(screen.queryByText("có sẵn")).toBeNull();  // no server comes with the app since đợt 2 (D30)
     const head = screen.getByRole("article", { name: "MCP server bk_agent" }).querySelector("header") as HTMLElement;
-    expect(within(head).queryByRole("button", { name: "Xóa" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Xóa" })).toBeNull();  // nor its tools
-    expect(screen.queryByRole("button", { name: "＋ Thêm tool" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Sửa" }).length).toBe(2);  // the server and its tool stay editable
+    expect(within(head).getByRole("button", { name: "Xóa" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Xóa" }).length).toBe(2);  // the server and its tool
+    expect(screen.getByRole("button", { name: "＋ Thêm tool" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Sửa" }).length).toBe(2);
     expect(screen.queryByText("Đang chờ bạn duyệt")).toBeNull();
   });
 
@@ -105,7 +105,7 @@ describe("McpPage", () => {
   });
 
   it("adds a tool: a path param of the chosen endpoint becomes a required param", async () => {
-    const mine = { servers: [{ ...SERVERS.servers[0], builtin: false }] };  // a server the student made
+    const mine = SERVERS;  // a server the student made
     const seen = server({ "GET /v1/mcp/servers": () => mine, "GET /v1/mcp/endpoints": () => ENDPOINTS,
                           "GET /v1/mcp/calls": () => ({ calls: [] }),
                           "PUT /v1/mcp/servers/bk_agent/tools/get_project": () => ({}) });
@@ -149,7 +149,7 @@ describe("McpPage", () => {
   });
 
   it("shows a draft's preview and, once allowed, its receipt", async () => {
-    const draft = { ...CALL, id: "d1", full_name: "mcp__personal_calendar__draft_calendar_change", drafts: true,
+    const draft = { ...CALL, id: "d1", full_name: "mcp__mcp_servers__draft_calendar_change", drafts: true,
                     preview: "| Nội dung | Giờ |\n|---|---|\n| Họp nhóm | 14:00–15:00 |", status: "pending" };
     const seen = server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,
                           "GET /v1/mcp/calls": () => ({ calls: [draft] }),
@@ -163,7 +163,7 @@ describe("McpPage", () => {
   });
 
   it("asks for «Tiếp tục» while a registration waits for the student on QLĐT", async () => {
-    const waiting = { ...CALL, id: "r1", full_name: "mcp__academic_registration__draft_registration", drafts: true,
+    const waiting = { ...CALL, id: "r1", full_name: "mcp__mcp_servers__draft_registration", drafts: true,
                       preview: "Các lớp sẽ đăng ký", status: "continue",
                       outcome: { text: "Tích ô reCAPTCHA trong cửa sổ Chrome", status: "waiting" } };
     const seen = server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,

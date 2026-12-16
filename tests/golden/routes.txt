@@ -78,6 +78,7 @@ POST /v1/mcp/calls/{call_id}/approve
 POST /v1/mcp/calls/{call_id}/continue
 POST /v1/mcp/calls/{call_id}/decline
 POST /v1/mcp/calls/{call_id}/stop
+POST /v1/mcp/server/drafts
 POST /v1/mcp/servers
 POST /v1/mcp/servers/{name}/refresh
 POST /v1/memory/pending/{item_id}

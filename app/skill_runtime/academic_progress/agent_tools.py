@@ -4,8 +4,8 @@ Only the local estimate (progress.answer): it never opens the QLĐT window, whic
 (AGENT_MAIN_PATH): the intent model does not pick the skill until a paid eval (skill.py).
 
 ``get_gpa``, ``get_marks`` and ``get_program`` read the per-term summary, the marks per course and the training
-programme as API tools only (``Skill.api_tools``: POST /v1/tools/academic-progress/<name>, MCP server
-mcp_servers/academic_progress/): they read QLĐT / ctt-sis in the app's Chrome window, waiting for the sign-in there,
+programme as API tools only (``Skill.api_tools``: POST /v1/tools/academic-progress/<name>, called by the tools
+of the MCP server mcp_servers, mcp_servers/tools/<name>/): they read QLĐT / ctt-sis in the app's Chrome window, waiting for the sign-in there,
 and save nothing. They are not offered to the agent loop, so its prompt is unchanged.
 
 The MCP server ``mcp_servers`` serves the four as tools (docs/mcp_server_plan.md, bước 4c): ``estimate_progress`` in

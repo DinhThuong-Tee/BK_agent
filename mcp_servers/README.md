@@ -33,8 +33,8 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
 - **Hai loại tool** (`runs` trong `tool.yaml`): `local` chạy trong server (logic ở `services/<miền>/`, chỉ đọc tệp và
   SQLite trong `data/`); `app` gọi app BK-Agent ở `127.0.0.1:8000` (cần app đang chạy, không thì `UPSTREAM_ERROR`).
   Tool `approval: draft` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP của app, mỗi lần.
-- **Công tắc:** mỗi tool (trừ `ping`) ghi `switch: <server cũ>`; khi server đó chưa bật «Cho agent ngoài gọi» trên
-  trang MCP, tool trả `PERMISSION_DENIED` trước khi chạy (D6). Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
+- **Công tắc:** mỗi tool (trừ `ping`) ghi `switch: <nhóm>`; các nhóm nằm trong `switches.yaml`, bật tắt ở khung
+  «Server mcp_servers» của trang MCP. Nhóm chưa bật thì tool trả `PERMISSION_DENIED` trước khi chạy (D6, D29). Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
 - **Lỗi:** kết quả `isError: true` với `error_code` (`INVALID_INPUT`, `NOT_FOUND`, `TIMEOUT`, `UPSTREAM_ERROR`,
   `PERMISSION_DENIED`, `INTERNAL`), `message`, `hint`, `request_id`; bảng xử lý cho agent nằm trong mỗi `SKILL.md`.
 - **Thêm hay sửa tool:** `new_tool.py` → điền `tool.yaml` (mô tả nói khi nào dùng, khi nào không; `skills` ghi skill
@@ -57,25 +57,22 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
 
 - **MCP tool** là một lớp bọc quanh một API, để agent dễ gọi: có tên, mô tả (để agent biết khi nào cần gọi) và schema
   đầu vào. Một tool dùng lại được, nhiều agent có thể cùng gọi.
-- **MCP server** là một server chứa các MCP tool. Mỗi server ở đây được app phục vụ tại
-  `http://127.0.0.1:8000/mcp/<server>` theo giao thức MCP (Streamable HTTP, trả JSON).
-- Tên mà agent thấy là `mcp__<server>__<tool>`, ví dụ `mcp__academic_progress__get_gpa`.
+- **MCP server** là một server chứa các MCP tool. Tool của các skill có sẵn đều nằm trong server `mcp_servers`
+  (`tools/<tool>/`, cổng 8001). Server do sinh viên tự tạo trên trang MCP nằm ở `mcp_servers/<server>/` và được app
+  phục vụ tại `http://127.0.0.1:8000/mcp/<server>`.
+- Tên mà agent thấy là `mcp__<server>__<tool>`, ví dụ `mcp__mcp_servers__get_gpa`.
 
 ## Server của các skill
 
-Mỗi skill có code đọc dùng lại được thì có một server trùng tên thư mục skill: `student_qa`, `personal_calendar`,
-`timetable_lookup`, `study_profile`, `academic_progress`, `custom_skills`. Tool của chúng bọc
-`POST /v1/tools/<id skill>/<tool>`, chạy đúng code của skill (`Skill.api_tools` trong `app/skill_runtime/<skill>/skill.py`). Tệp tool
-sinh bằng `scripts/sync_mcp_tools.py`; sửa mô tả bằng tay thì được, nhưng endpoint và tham số phải khớp code (có test
-kiểm). Danh sách đầy đủ ở `docs/mcp_servers.md`.
-
-Server đi kèm app (của các skill, `bk_agent`, `bk_memory`) có `builtin: true` trong `server.yaml`: trang MCP
-không xóa được chúng hay tool của chúng, cũng không thêm tool vào chúng (API trả 403); chỉ sửa mô tả và công tắc. `sync_mcp_tools.py` ghi dấu này; trang không bao giờ ghi.
+Từ đợt 2 (DECISIONS.md D30), app không còn server đi kèm: 13 server cũ của tab MCP (`academic_progress`, `bk_agent`,
+`bk_memory`, …) và `scripts/sync_mcp_tools.py` đã bị gỡ. Mọi tool của skill có sẵn là tool của server `mcp_servers`;
+mô tả và schema mà vòng agent của app dùng nằm trong khối `agent_prompt` của `tool.yaml` (D28). Thư mục
+`mcp_servers/<server>/` chỉ còn dành cho server do sinh viên tự tạo.
 
 ## Bố cục
 
 ```
-mcp_servers/<server>/server.yaml          # title, description, external («Cho agent ngoài gọi», mặc định false), skill (id skill: resource), builtin (đi kèm app: server và tool không xóa được, không thêm tool)
+mcp_servers/<server>/server.yaml          # title, description, external («Cho agent ngoài gọi», mặc định false), skill (id skill: resource)
 mcp_servers/<server>/prompts/<lệnh>.yaml  # description, arguments, text: lệnh cố định thành MCP prompt
 mcp_servers/<server>/tools/<tool>.yaml    # description, method, endpoint, params
 mcp_servers/<server>/remote_tools.yaml    # chỉ server ngoài app (server.yaml có url:): tool đọc được lần «Làm mới» gần nhất
@@ -119,7 +116,7 @@ Tham số có tên trùng với `{…}` trong đường dẫn thì điền vào 
 ## Kết nối một agent
 
 ```powershell
-claude mcp add --transport http academic_progress http://127.0.0.1:8000/mcp/academic_progress
+claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 ```
 
 Code nằm ở `app/core/mcp/`; tài liệu thiết kế ở `docs/mcp_servers.md`.

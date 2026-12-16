@@ -58,11 +58,11 @@ def test_read_tool_not_json_is_upstream_error() -> None:
     assert raised.value.code is ErrorCode.UPSTREAM_ERROR
 
 
-def test_draft_tool_calls_the_apps_mcp_endpoint_and_returns_the_receipt() -> None:
+def test_draft_tool_calls_the_apps_drafts_endpoint_and_returns_the_receipt() -> None:
     ctx, seen = context(lambda request: rpc_answer("Đã lưu lịch 3 lớp."))
     assert forward.draft_tool(ctx, "timetable_lookup", "draft_portal_timetable_calendar", {"codes": []}, 7) == {
         "text": "Đã lưu lịch 3 lớp."}
-    assert seen[0].url.path == "/mcp/timetable_lookup" and len(seen) == 1
+    assert seen[0].url.path == "/v1/mcp/server/drafts" and len(seen) == 1
     assert json.loads(seen[0].content) == {"jsonrpc": "2.0", "id": "r1", "method": "tools/call", "params": {
         "name": "draft_portal_timetable_calendar", "arguments": {"codes": []}}}
 
@@ -110,8 +110,8 @@ def test_draft_tool_protocol_error_and_app_down() -> None:
 
 
 def test_draft_tool_respects_the_outside_agent_switch() -> None:
-    """The app refuses this server while «Cho agent ngoài gọi» is off: PERMISSION_DENIED, sent once, never around."""
-    words = "MCP server «timetable_lookup» chưa bật «Cho agent ngoài gọi» trên trang MCP của BK-Agent; ..."
+    """The app refuses this group while «Cho agent ngoài gọi» is off: PERMISSION_DENIED, sent once, never around."""
+    words = "Nhóm «timetable_lookup» chưa bật «Cho agent ngoài gọi» trên trang MCP của BK-Agent; ..."
     ctx, seen = context(lambda request: httpx.Response(200, json={"jsonrpc": "2.0", "id": "r1",
                                                                   "error": {"code": -32001, "message": words}}))
     with pytest.raises(ToolError) as raised:

@@ -13,5 +13,5 @@ SKILL = Skill(
     requires=('study-profile', 'academic-registration'),
     model_invocable=False,
     agent_tools=(ESTIMATE_PROGRESS, DRAFT_SAVE_MARKS),  # main path only
-    api_tools=(GET_GPA, GET_MARKS, GET_PROGRAM, ESTIMATE_PROGRESS),  # mcp_servers/academic_progress/
+    api_tools=(GET_GPA, GET_MARKS, GET_PROGRAM, ESTIMATE_PROGRESS),  # tools of mcp_servers (mcp_servers/tools/)
 )

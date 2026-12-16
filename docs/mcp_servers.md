@@ -5,6 +5,13 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
+> **Cập nhật đợt 2 (2026-12-17, `mcp_servers/DECISIONS.md` D28–D30):** 13 server đi kèm app của tab này
+> (`academic_progress`, `bk_agent`, `bk_memory`, …), dấu `builtin` và `scripts/sync_mcp_tools.py` đã bị gỡ. Tool của
+> skill có sẵn giờ là tool của server tập trung `mcp_servers` (cổng 8001, `mcp_servers/tools/<tool>/`; kết nối
+> `http://127.0.0.1:8001/mcp`), công tắc theo nhóm ở `mcp_servers/switches.yaml`, tool lập nháp đi qua
+> `POST /v1/mcp/server/drafts` rồi vẫn chờ «Cho phép một lần» trên trang MCP như dưới đây. Tab này còn phục vụ server
+> do sinh viên tự tạo và server ngoài app. Các mục ghi tên server cũ dưới đây là lịch sử.
+
 ## Quyết định (chủ dự án, 2026-12-09)
 
 | # | Câu hỏi | Chốt |
@@ -25,7 +32,8 @@ server ngoài app».
 
 - `mcp_servers/<server>/server.yaml` (`title`, `description`, `external`) và `mcp_servers/<server>/tools/<tool>.yaml`
   (`description`, `method`, `endpoint`, `params`). Cách viết tệp xem [mcp_servers/README.md](../mcp_servers/README.md).
-  Server của các skill nằm sẵn trong repo (mục dưới); sinh viên có thể thêm server của mình trên trang MCP.
+  Không còn server đi kèm app (đợt 2, D30): thư mục này chỉ chứa server sinh viên thêm trên trang MCP, cùng server
+  tập trung `mcp_servers` (`tools/`, `core/`, `services/`).
 - `app/core/mcp/`:
   - `catalog`: đọc và ghi các tệp YAML; kiểm tên (chữ thường, số, `_` đơn) và đối số; dựng `inputSchema`.
   - `endpoints`: route nào được bọc (lấy từ OpenAPI của app, trừ các tiền tố bị cấm) và request mà một lời gọi tạo ra.
@@ -46,12 +54,14 @@ lại `AgentTool` (tên, mô tả, model tham số, `run`), nên vẫn là code 
 1. một API `POST /v1/tools/<id skill>/<tool>`, thân JSON là tham số (`app/core/mcp/skill_api.py`). OpenAPI ghi
    `x-read-only`, nên gọi qua MCP không cần duyệt. Tool cần ngữ cảnh lượt chat được ngữ cảnh mới: giờ hiện tại,
    scratch rỗng. `ToolRetry` / `ToolStop` trả 409;
-2. một tool MCP `mcp_servers/<thư mục skill>/tools/<tool>.yaml`, sinh bằng
-   `scripts/sync_mcp_tools.py` (chỉ ghi tệp còn thiếu, `--force` ghi lại, `--check` chỉ kiểm). Test giữ endpoint và
-   tham số khớp code;
+2. một tool của server `mcp_servers` (`mcp_servers/tools/<tool>/tool.yaml`, trước đợt 2 là
+   `mcp_servers/<thư mục skill>/tools/<tool>.yaml` sinh bằng `scripts/sync_mcp_tools.py`, nay đã gỡ). Test giữ
+   endpoint khớp code (`tests/core/test_mcp.py`);
 3. một dòng trong mục «Tool MCP» ở phần thân `SKILL.md` (test giữ khớp với server của skill).
 
-| Server | Tool | Chạy code |
+Bảng dưới là cách chia nhóm cũ, nay là tên nhóm công tắc (`switch:` trong `tool.yaml`):
+
+| Nhóm | Tool | Chạy code |
 |---|---|---|
 | `student_qa` | `search_regulations`, `get_source_document` | `POST /retrieval`, `GET /v1/sources/document` (YAML viết tay) |
 | `personal_calendar` | `read_schedule`, `find_free_slots`, `reminder_channels`; `export_ics` | `agent_tools.py`; `GET /v1/calendar/classes.ics` (YAML viết tay) |
@@ -67,7 +77,7 @@ lại `AgentTool` (tên, mô tả, model tham số, `run`), nên vẫn là code 
 | `bk_memory` (lõi) | `read_memory` | `GET /v1/memory` (YAML viết tay) |
 | `bk_agent` (lõi) | `school_week`; `list_skills` | `app/core/mcp/core_tools.py` ở `POST /v1/tools/core/school_week`; `GET /v1/skills` (YAML viết tay) |
 
-Tool bọc thẳng một route GET có sẵn là YAML viết tay; `sync_mcp_tools.py` không đụng tới chúng.
+Tool bọc thẳng một route GET có sẵn gọi route đó qua app (`runs: app`).
 
 `get_gpa`, `get_marks` và `get_program` mới có ở dạng API. Chúng không được thêm vào danh mục tool của vòng agent,
 nên prompt agent và golden không đổi.
@@ -165,14 +175,13 @@ thực.
   không có session. `GET`/`DELETE /mcp/<server>` trả 405.
 - Hỗ trợ `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`,
   `resources/templates/list`, `prompts/list` và `prompts/get`; notification trả 202.
-- **Resource** (đợt M5): server của một skill có `skill: <id>` trong `server.yaml` (do `sync_mcp_tools.py` ghi, trang
-  MCP giữ nguyên khi sửa). `resources/list`/`read` đi qua `GET /v1/skills/builtin/<id>/files[/<path>]`, nhưng chỉ
+- **Resource** (đợt M5): server có `skill: <id>` trong `server.yaml` (ghi tay; trang MCP giữ nguyên khi sửa; từ đợt 2
+  không server nào trong repo có dấu này). `resources/list`/`read` đi qua `GET /v1/skills/builtin/<id>/files[/<path>]`, nhưng chỉ
   trả `SKILL.md` và `references/` (`protocol._documentation`): trang Skills hiện mọi tệp của thư mục skill (chủ dự án,
   2026-12-11; từ bước 4g thư mục không còn mã), client MCP thì không bao giờ nhận mã. URI
   `bk-agent://skill/<id>/<path>`; chỉ đọc được tệp của chính skill đó.
 - **Prompt** (đợt M5): `mcp_servers/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
-  Chỉ còn `student_qa/prompts/hoi.yaml`: `/hoi` là lệnh cố định duy nhất (chủ dự án, 2026-12-11, bỏ prompt của
-  các lệnh `/` khác, bỏ cùng ngày). Chữ của prompt chỉ agent
+  `student_qa/prompts/hoi.yaml` từng là prompt duy nhất (`/hoi`); nó bị gỡ cùng server `student_qa` ở đợt 2 (D30). Chữ của prompt chỉ agent
   gọi đúng tool MCP; test giữ mọi tool được nhắc là tool có thật.
 - Resource và prompt là tài liệu, không có dữ liệu của sinh viên, nên phục vụ cả khi «Cho agent ngoài gọi» tắt.
 - App tự viết phần giao thức, không dùng gói `mcp`, nên không thêm phụ thuộc.
@@ -185,13 +194,8 @@ thực.
 
 ## Bảo vệ
 
-- **Server có sẵn không xóa được** (chủ dự án, 2026-12-11): server đi kèm app (của mọi skill, `bk_agent`,
-  `bk_memory`) có `builtin: true` trong `server.yaml`. `DELETE /v1/mcp/servers/<server>` trả 403 (`catalog.BuiltinServer`)
-  và giữ nguyên thư mục; tool của nó cũng không xóa được (`DELETE …/tools/<tool>` trả 403) và không thêm tool mới được
-  (`PUT` một tool chưa có trả 403), để tool nào trong đó cũng là của app. Trang MCP hiện nhãn «có sẵn», không có nút
-  «Xóa» (server lẫn tool) và «＋ Thêm tool». Sửa mô tả server, tool hay công tắc vẫn được và giữ dấu;
-  `ServerIn` không nhận `builtin`, nên server tạo trên trang luôn xóa được. `sync_mcp_tools.py` ghi dấu cho server của
-  code, `bk_memory` ghi tay; `--check` (và test) báo server nào thiếu.
+- **Server có sẵn không xóa được** (2026-12-11, gỡ ở đợt 2 cùng dấu `builtin` và `catalog.BuiltinServer`): mọi
+  server còn trên trang là của sinh viên nên đều xóa được.
 - **«Cho agent ngoài gọi»** (chủ dự án, 2026-12-11; `external` trong `server.yaml`, công tắc trên từng server ở trang
   MCP): tắt thì agent ngoài gọi qua `POST /mcp/<server>` vẫn `initialize`/`ping` được, nhưng `tools/list` và
   `tools/call` trả lỗi JSON-RPC `-32001` (`protocol.NOT_ALLOWED`). Agent của app gọi trong tiến trình
@@ -199,7 +203,8 @@ thực.
   trang, và server có dữ liệu cá nhân (`personal_calendar`, `timetable_lookup`, `study_profile`, `academic_progress`,
   `study_projects`, `custom_skills`, `wayfinding` vì `next_class` đọc lịch, `bk_memory`, `academic_registration` vì
   `draft_registration` đăng ký trên tài khoản của sinh viên). Bật sẵn: `bk_agent`, `student_qa`, `student_requests`,
-  `document_reader`.
+  `document_reader`. Từ đợt 2 các tên này là nhóm trong `mcp_servers/switches.yaml` (cùng giá trị, D29); công tắc
+  `external` của `server.yaml` chỉ còn cho server sinh viên tạo.
 - **Route không bọc được** (`endpoints.DENIED_PREFIXES`):
   - `/mcp` và `/v1/mcp`, để một lời gọi không thể tự duyệt lời gọi khác;
   - `/v1/chat`, vì một chữ «chốt» gửi qua tool sẽ xác nhận bản nháp mà không qua card;
@@ -220,7 +225,7 @@ thực.
 ## Kết nối
 
 ```powershell
-claude mcp add --transport http academic_progress http://127.0.0.1:8000/mcp/academic_progress
+claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 ```
 
 ## Chưa làm

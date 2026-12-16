@@ -1,4 +1,0 @@
-description: Các hạn (deadline) đã lưu trong hồ sơ học tập rơi vào 3 ngày tới.
-method: POST
-endpoint: /v1/tools/study-profile/upcoming_deadlines
-params: []

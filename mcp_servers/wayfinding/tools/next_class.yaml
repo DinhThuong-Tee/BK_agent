@@ -1,5 +1,0 @@
-description: 'Buổi học sắp tới (trong 7 ngày) có ghi phòng, từ lịch đã lưu trên máy: tên môn, giờ bắt đầu, phòng. Không mở
-  cổng QLĐT.'
-method: POST
-endpoint: /v1/tools/wayfinding/next_class
-params: []

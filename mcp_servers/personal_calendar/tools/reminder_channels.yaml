@@ -1,6 +1,0 @@
-description: Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua
-  Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa, vì
-  sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.
-method: POST
-endpoint: /v1/tools/personal-calendar/reminder_channels
-params: []

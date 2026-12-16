@@ -1,6 +1,0 @@
-description: |-
-  Đọc trí nhớ dài hạn BK-Agent đã ghi về sinh viên: mục về người dùng (USER.md) và ghi chú của agent (MEMORY.md), kèm
-  cài đặt bộ nhớ. Dùng khi cần biết sở thích, hoàn cảnh hay điều sinh viên đã dặn. Chỉ đọc.
-method: GET
-endpoint: /v1/memory
-params: []

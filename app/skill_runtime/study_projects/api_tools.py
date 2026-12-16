@@ -1,4 +1,4 @@
-"""The study projects' document search as an API / MCP tool (``Skill.api_tools``; mcp_servers/study_projects/,
+"""The study projects' document search as an API / MCP tool (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/,
 docs/mcp_plan.md M1). Read only: the passages of a project's own documents that match a question, ranked as the
 project chat ranks them (``project_documents.relevant_chunks``, BM25). Listing projects and documents is the existing
 GET /v1/projects API, wrapped by YAML only.

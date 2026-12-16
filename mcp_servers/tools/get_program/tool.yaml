@@ -23,7 +23,8 @@ timeout_s: 300
 max_concurrency: 1
 runs: app
 switch: academic_progress
-# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/get_program.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 3
   description: 'Lấy chương trình đào tạo của chính sinh viên trên ctt-sis: môn theo loại học phần, học kỳ khuyến nghị, tín

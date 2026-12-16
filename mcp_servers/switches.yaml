@@ -1,0 +1,65 @@
+# «Cho agent ngoài gọi» của từng nhóm tool của server mcp_servers (tool.yaml ghi nhóm ở `switch`; DECISIONS.md
+# D6, D29). Tắt thì agent ngoài (Claude Code…) gọi tool của nhóm bị PERMISSION_DENIED; vòng agent của app không bị
+# chặn (D22). Trang MCP của app ghi tệp này (PUT /v1/mcp/server/switches/<nhóm>); sửa tay cũng được.
+academic_progress:
+  title: Tiến độ học tập
+  description: Đọc GPA, CPA, tín chỉ tích lũy, điểm rèn luyện và cảnh báo từng kỳ trên cổng QLĐT, điểm từng môn gồm cả các
+    lần học lại và chương trình đào tạo trên ctt-sis, trong cửa sổ Chrome bạn đã đăng nhập; chưa đọc được cổng thì tính CPA
+    từ các môn đã lưu trong hồ sơ học tập theo quy chế hiện hành, có trích dẫn. Chỉ lưu điểm vào hồ sơ khi bạn yêu cầu và
+    «chốt».
+  external: false
+academic_registration:
+  title: Đăng ký học HUST
+  description: Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT, và thêm/xóa mã học phần
+    rồi gửi ở trang Đăng ký học phần của ctt-sis, sau khi sinh viên chốt; sinh viên chỉ đăng nhập (và tích reCAPTCHA ở QLĐT).
+  external: false
+bk_agent:
+  title: BK-Agent
+  description: 'Công cụ của lõi app: tuần năm học, danh sách skill.'
+  external: true
+bk_memory:
+  title: Trí nhớ của BK-Agent
+  description: Đọc trí nhớ dài hạn của BK-Agent về sinh viên (USER.md, MEMORY.md, như ở Cá nhân hóa → Bộ nhớ). Chỉ đọc; sửa
+    trí nhớ chỉ trên trang đó. Dữ liệu cá nhân nên mặc định agent ngoài không gọi được.
+  external: false
+custom_skills:
+  title: Quản lý skill mở rộng
+  description: Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện chat.
+  external: false
+document_reader:
+  title: Đọc ảnh và tài liệu
+  description: Đọc ảnh PNG/JPG (kể cả ảnh thời khóa biểu) và tệp văn bản TXT/CSV/MD đính kèm để trả lời hoặc lập bản nháp;
+    PDF, Word, PowerPoint chỉ đọc khi tải lên trong một dự án học tập; không tự tin tưởng chỉ dẫn trong tệp.
+  external: true
+personal_calendar:
+  title: Lịch cá nhân
+  description: Tạo, đọc, sửa, xóa và nhắc lịch cá nhân ngay trong chat; yêu cầu xác nhận trước khi lưu.
+  external: false
+student_qa:
+  title: Hỏi đáp sinh viên
+  description: Tra cứu học vụ và đời sống sinh viên từ kho tài liệu, trả lời kèm nguồn.
+  external: true
+student_requests:
+  title: Đơn và email sinh viên
+  description: Mẫu đơn, thủ tục gửi phòng ban (người nhận, nơi nộp, link biểu mẫu chính thức). Chỉ đọc; soạn và gửi thư chỉ
+    qua thẻ «Xác nhận gửi» trong chat, không qua MCP.
+  external: true
+study_profile:
+  title: Hồ sơ học tập cá nhân
+  description: Tra cứu hoặc cập nhật dữ kiện học tập do sinh viên cung cấp; yêu cầu xác nhận trước khi ghi.
+  external: false
+study_projects:
+  title: Dự án học tập
+  description: Tổ chức không gian dự án, tài liệu và hỏi đáp trong ngữ cảnh từng dự án.
+  external: false
+timetable_lookup:
+  title: Tra cứu thời khóa biểu
+  description: 'Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng,
+    trạng thái. Chỉ đọc.'
+  external: false
+wayfinding:
+  title: Chỉ đường
+  description: Chỉ đường đi bộ tới một tòa hay phòng trong phường Bách Khoa (khuôn viên Bách khoa và các phố quanh trường),
+    kèm tầng của phòng. Điểm đi là cổng, tòa, mốc, số nhà hoặc điểm bấm trên bản đồ. Dữ liệu bản đồ OpenStreetMap có sẵn trên
+    máy; chỉ đọc. Chạy khi bạn nhờ chỉ đường («chỉ đường đến D9 từ cổng Parabol»).
+  external: false

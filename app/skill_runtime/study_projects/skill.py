@@ -10,5 +10,5 @@ SKILL = Skill(
     version='1.0.0',
     routes=(Route(Stage.KEYWORD, 30, routing.match, routing.respond),),
     agent_tools=(OPEN_PROJECTS,),
-    api_tools=(SEARCH_PROJECT_DOCUMENTS,),  # mcp_servers/study_projects/ (listing: YAML over GET /v1/projects)
+    api_tools=(SEARCH_PROJECT_DOCUMENTS,),  # mcp_servers/tools/search_project_documents calls it
 )

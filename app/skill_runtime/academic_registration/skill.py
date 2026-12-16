@@ -16,6 +16,6 @@ SKILL = Skill(
     ),
     agent_mixin=RegistrationTaskMixin,
     agent_tools=(DRAFT_REGISTRATION,),
-    api_tools=(PLAN_CLASSES,),  # mcp_servers/academic_registration/
+    api_tools=(PLAN_CLASSES,),  # tools of mcp_servers (mcp_servers/tools/)
     draft_api_tools=(DRAFT_REGISTRATION,),  # MCP write tool: approved, then «Tiếp tục» on the MCP page
 )

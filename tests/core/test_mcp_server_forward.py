@@ -5,7 +5,6 @@ import threading
 import time
 from datetime import timedelta
 from uuid import uuid4
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -14,7 +13,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.clock import now_local
-from app.core.mcp import approvals, catalog, protocol
+from app.core.mcp import approvals, protocol, server_link
 from app.main import app
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.upstream import AppClient
@@ -47,12 +46,10 @@ from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"
 
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
     portal_timetable._last.clear()
     monkeypatch.setattr(portal_timetable, "now_local", lambda: NOW)
     monkeypatch.setattr("app.core.tasks.task_agent.now_local", lambda: NOW)
@@ -61,16 +58,10 @@ def client(monkeypatch):
 
 
 @pytest.fixture
-def switched_on(monkeypatch):
-    """The student turned «Cho agent ngoài gọi» on for the drafting servers (in memory: the repo's server.yaml stays)."""
-    real = catalog.get_server
-
-    def get_server(name):
-        server = real(name)
-        return {**server, "external": True} if server and name in ("timetable_lookup", "academic_registration",
-                                                                             "personal_calendar") else server
-
-    monkeypatch.setattr(catalog, "get_server", get_server)
+def switched_on():
+    """The student turned «Cho agent ngoài gọi» on for the drafting groups (the test's copy of switches.yaml)."""
+    for group in ("timetable_lookup", "academic_registration", "personal_calendar"):
+        server_link.set_switch(group, True)
 
 
 @pytest.fixture
@@ -157,7 +148,7 @@ def test_a_draft_without_a_reading_first_is_invalid_input(client, context, switc
 def test_the_switch_off_refuses_the_draft_and_nothing_waits(client, context):
     """«Cho agent ngoài gọi» is off by default for timetable_lookup: the app refuses this server as it refuses any
     outside agent, and the tool says what the student can do; nothing is drafted or saved."""
-    assert catalog.get_server("timetable_lookup")["external"] is False
+    assert server_link.switch_on("timetable_lookup") is False
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         read_portal.run({}, context)
     with pytest.raises(ToolError) as raised:
@@ -186,7 +177,7 @@ def test_the_portal_reads_equal_the_old_mcp_tools(client, context, tool, handler
 
 
 def test_a_registration_is_refused_while_the_switch_is_off(client, context):
-    assert catalog.get_server("academic_registration")["external"] is False
+    assert server_link.switch_on("academic_registration") is False
     with pytest.raises(ToolError) as raised:
         draft_registration.run({"items": [{"class_code": "700001"}]}, context)
     assert raised.value.code is ErrorCode.PERMISSION_DENIED and "academic_registration" in raised.value.hint
@@ -258,7 +249,7 @@ def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context
 
 
 def test_a_calendar_change_is_refused_while_the_switch_is_off(client, context):
-    assert catalog.get_server("personal_calendar")["external"] is False
+    assert server_link.switch_on("personal_calendar") is False
     with pytest.raises(ToolError) as raised:
         draft_calendar_change.run({"operation": "delete", "query": "Họp"}, context)
     assert raised.value.code is ErrorCode.PERMISSION_DENIED and "personal_calendar" in raised.value.hint

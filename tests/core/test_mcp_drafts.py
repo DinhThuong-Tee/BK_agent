@@ -1,26 +1,26 @@
-"""MCP write tools through TaskAgent drafts (docs/mcp_plan.md M3): a call drafts in a hidden session, waits on the
-MCP page with the draft's preview, and only «Cho phép một lần» there runs it, through the chat card's confirmation."""
+"""MCP write tools through TaskAgent drafts (docs/mcp_plan.md M3): a drafting tool of the MCP server mcp_servers
+reaches the app at POST /v1/mcp/server/drafts (app/core/mcp/server_page.py; until đợt 2 POST /mcp/<server> of an old
+built-in server), drafts in a hidden session, waits on the MCP page with the draft's preview, and only «Cho phép một
+lần» there runs it, through the chat card's confirmation."""
 import asyncio
 import threading
 import time
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app import chat_store
-from app.core.mcp import approvals, catalog, protocol, routes
+from app.core.mcp import approvals, protocol, routes, server_link, server_page
 from app.main import app
 from app.skill_runtime.personal_calendar import telegram_calendar
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"
 ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": "2026-12-20", "start": "14:00", "end": "15:00"}]}
 
 
 @pytest.fixture
-def client(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
+def client():
+    server_link.set_switch("personal_calendar", True)  # the test's copy of switches.yaml (tests/conftest.py)
     return TestClient(app)
 
 
@@ -29,12 +29,12 @@ def titles():
 
 
 def call_in_background(tool: str, arguments: dict) -> tuple[threading.Thread, dict]:
-    """The app's own agent calls (in process); the test plays the student on the MCP page meanwhile."""
+    """The server's drafting tool calls (in process); the test plays the student on the MCP page meanwhile."""
     out: dict = {}
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}
 
     def run():
-        out["answer"] = asyncio.run(protocol.handle("personal_calendar", message, routes.forwarder(app)))
+        out["answer"] = asyncio.run(server_page.call_draft_tool(message, routes.forwarder(app)))
 
     thread = threading.Thread(target=run)
     thread.start()
@@ -104,19 +104,32 @@ def test_bad_arguments_never_draft(client):
                        headers=PAGE).status_code == 422
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                "params": {"name": "draft_calendar_change", "arguments": {"operation": "add", "events": ["14:00"]}}}
-    result = asyncio.run(protocol.handle("personal_calendar", message, routes.forwarder(app)))["result"]
+    result = asyncio.run(server_page.call_draft_tool(message, routes.forwarder(app)))["result"]
     assert result["isError"] is True and approvals.waiting() == []
 
 
 def test_write_tools_are_off_for_external_agents_and_marked_destructive(client):
-    listed = asyncio.run(protocol.handle("personal_calendar", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
-                                         routes.forwarder(app)))["result"]["tools"]
-    change = next(tool for tool in listed if tool["name"] == "draft_calendar_change")
-    assert change["annotations"]["readOnlyHint"] is False
+    change = server_link.manifests()["draft_calendar_change"]
+    assert change["annotations"]["readOnlyHint"] is False and change["approval"] == "draft"
     assert change["inputSchema"]["properties"]["events"]["items"]["properties"]["title"]
-    refused = client.post("/mcp/personal_calendar", json={"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                                                           "params": {"name": "draft_calendar_change", "arguments": ADD}})
-    assert refused.json()["error"]["code"] == protocol.NOT_ALLOWED
+    server_link.set_switch("personal_calendar", False)
+    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "draft_calendar_change", "arguments": ADD}}
+    refused = client.post("/v1/mcp/server/drafts", json=message)
+    assert refused.json()["error"]["code"] == protocol.NOT_ALLOWED and approvals.waiting() == []
+    assert titles() == []
+
+
+def test_only_a_drafting_tool_of_the_server_is_drafted(client):
+    """A read tool, an unknown name or a message that is not tools/call never reaches a draft."""
+    for name in ("read_schedule", "nope", None):
+        message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": {}}}
+        assert client.post("/v1/mcp/server/drafts", json=message).json()["error"]["code"] == protocol.INVALID_PARAMS
+    listing = client.post("/v1/mcp/server/drafts", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    assert listing.json()["error"]["code"] == protocol.INVALID_REQUEST
+    assert client.post("/v1/mcp/server/drafts", content=b"{", headers={"content-type": "application/json"}).status_code == 400
+    other = client.post("/v1/mcp/server/drafts", json={"jsonrpc": "2.0", "id": 1, "method": "tools/call"},
+                        headers={"Origin": "https://evil.example"})
+    assert other.status_code == 403 and approvals.waiting() == []
 
 
 def test_no_mail_or_form_is_ever_an_mcp_write_tool():

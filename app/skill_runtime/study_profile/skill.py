@@ -16,5 +16,5 @@ SKILL = Skill(
     ),
     agent_mixin=StudyProfileTaskMixin,
     agent_tools=(READ_GRAPH,),
-    api_tools=(READ_GRAPH, CHECK_REGISTRATION, UPCOMING_DEADLINES),  # mcp_servers/study_profile/
+    api_tools=(READ_GRAPH, CHECK_REGISTRATION, UPCOMING_DEADLINES),  # tools of mcp_servers (mcp_servers/tools/)
 )

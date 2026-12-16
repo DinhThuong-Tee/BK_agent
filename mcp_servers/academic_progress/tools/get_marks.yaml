@@ -1,4 +1,0 @@
-description: Lấy điểm từng môn của chính sinh viên trên ctt-sis (điểm quá trình, điểm thi, điểm chữ, cả các lần học lại). Chỉ đọc, không lưu vào hồ sơ; chưa đăng nhập thì app chờ trong cửa sổ Chrome. Không có arguments.
-method: POST
-endpoint: /v1/tools/academic-progress/get_marks
-params: []

@@ -71,10 +71,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Tool chỉ đọc của vòng agent: `mcp__mcp_servers__estimate_progress`, chỉ tính từ điểm đã lưu, không mở cổng QLĐT; chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md)
 - Dùng code của skill: `study-profile`, `academic-registration`
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/academic_progress` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/academic_progress/` (app), `mcp_servers/services/academic_progress/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

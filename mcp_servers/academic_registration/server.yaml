@@ -1,7 +1,0 @@
-title: Đăng ký học HUST
-description: Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT, và thêm/xóa mã học
-  phần rồi gửi ở trang Đăng ký học phần của ctt-sis, sau khi sinh viên chốt; sinh viên chỉ đăng nhập (và tích reCAPTCHA ở
-  QLĐT).
-external: false
-skill: academic-registration
-builtin: true

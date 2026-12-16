@@ -49,10 +49,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Dùng code của skill: `study-projects`
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/document_reader` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/document_reader/` (app), `mcp_servers/services/document_reader/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

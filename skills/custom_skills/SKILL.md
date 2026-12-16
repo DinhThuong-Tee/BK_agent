@@ -58,10 +58,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
     của gói chỉ chạy sau «Cho phép một lần». Lượt kết thúc bằng câu trả lời hoặc card của skill đó;
   - `open_skills`: mở thẻ Skills như route từ khóa (tải gói ZIP, bật, tắt, xóa); sinh viên tự bấm trên thẻ.
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/custom_skills` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/custom_skills/` (app); việc của từng tệp ghi ở docstring đầu tệp.

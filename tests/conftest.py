@@ -16,6 +16,7 @@ Sockets may only connect to loopback (asyncio on Windows needs a loopback socket
 connection raises, so a test that forgets a mock fails instead of calling a paid or real service.
 """
 import os
+import shutil
 import socket
 
 os.environ["CHAT_DATABASE_URL"] = ""
@@ -149,6 +150,10 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
     from app.core.mcp import server_link
     monkeypatch.setitem(server_link._state, "client", _mcp_server)  # mcp_servers in this process
+    # The «Cho agent ngoài gọi» switches: a copy, so the MCP page's switch in a test never turns a real group on.
+    switches_copy = tmp_path / "mcp-switches.yaml"
+    shutil.copyfile(server_link.SWITCHES, switches_copy)
+    monkeypatch.setattr(server_link, "SWITCHES", switches_copy)
     # No background search ahead of the agent's first decision (goal 3b): it would load the real corpus and run on
     # after the test's patches are gone. tests/agent/test_agent_prefetch.py turns it on.
     from app.core.agent import tools as agent_tools

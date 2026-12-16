@@ -1,4 +1,4 @@
-"""The timetable code as API / MCP tools (``Skill.api_tools``; mcp_servers/timetable_lookup/, docs/mcp_plan.md M1).
+"""The timetable code as API / MCP tools (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M1).
 
 Read only: the saved classes of a day or a week (``saved_days``) and the saved classes against the term's file
 (``compare``). Nothing is saved; the saved calendar and the semester's timetable file are only read.

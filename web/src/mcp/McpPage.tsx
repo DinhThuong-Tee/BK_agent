@@ -1,5 +1,6 @@
-// MCP page (/mcp): what an MCP server and an MCP tool are, the calls of write tools waiting for approval, and the
-// servers of mcp_servers/ with their tools (add, edit, delete). Each server is served at /mcp/<server>; a skill's
+// MCP page (/mcp): what an MCP server and an MCP tool are, the calls of write tools waiting for approval, the MCP
+// server mcp_servers (McpServerPanel), and the servers the student made in mcp_servers/ with their tools (add, edit,
+// delete). Each server is served at /mcp/<server>; a skill's
 // SKILL.md only names a tool (mcp__<server>__<tool>), its definition lives in mcp_servers/, never in skills/.
 import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
@@ -39,8 +40,9 @@ function Explainer() {
       <p className="mcp-muted">Bạn cũng thêm được <b>MCP server bên ngoài</b> bằng URL (chỉ HTTP, không đăng nhập). Agent
         của BK-Agent thấy tool của nó, nhưng mỗi lần gọi đều dừng ở thẻ «Cho phép một lần» trong chat, vì tham số sẽ
         được gửi ra khỏi máy.</p>
-      <p className="mcp-muted">Agent của BK-Agent luôn gọi được mọi server. Agent khác (Claude Code…) chỉ gọi được server
-        đã bật «Cho agent ngoài gọi»; server có dữ liệu cá nhân (lịch, điểm, hồ sơ, trí nhớ) mặc định tắt.</p>
+      <p className="mcp-muted">Tool của chính BK-Agent nằm ở server <code>mcp_servers</code> (cổng 8001). Agent của
+        BK-Agent luôn gọi được mọi server. Agent khác (Claude Code…) chỉ gọi được server hay nhóm tool đã bật «Cho agent
+        ngoài gọi»; nhóm có dữ liệu cá nhân (lịch, điểm, hồ sơ, trí nhớ) mặc định tắt.</p>
     </details>
   );
 }
@@ -232,7 +234,7 @@ export function McpPage() {
           <Approvals calls={calls} busy={busy} onStep={step} />
           <McpServerPanel onMessage={setMessage} />
           <div className="connections-toolbar">
-            <p className="mcp-muted">Thư mục <code>mcp_servers/</code> · {servers?.length ?? 0} server</p>
+            <p className="mcp-muted">Server của bạn (thư mục <code>mcp_servers/</code>) · {servers?.length ?? 0} server</p>
             <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>{Icons.mcp}<span>Thêm MCP server</span></button>
           </div>
           {message && <p className="connection-message" role="status">{message}</p>}
@@ -265,10 +267,8 @@ export function McpPage() {
                                 title="Lệnh thêm server này vào Claude Code">Sao chép lệnh kết nối</button>
                       </>}
                     <button type="button" className="mbtn" onClick={() => setEditing({ kind: "server", server })}>Sửa</button>
-                    {server.builtin
-                      ? <span className="mcp-badge" title="Server đi kèm BK-Agent: sửa được, không xóa được">có sẵn</span>
-                      : <button type="button" className="mbtn danger" onClick={() => remove(`/v1/mcp/servers/${encode(server.name)}`,
-                        `Xóa server ${server.name} và mọi tool của nó (thư mục ${server.folder})?`, `Đã xóa server ${server.name}.`)}>Xóa</button>}
+                    <button type="button" className="mbtn danger" onClick={() => remove(`/v1/mcp/servers/${encode(server.name)}`,
+                      `Xóa server ${server.name} và mọi tool của nó (thư mục ${server.folder})?`, `Đã xóa server ${server.name}.`)}>Xóa</button>
                   </div>
                 </header>
                 {editing?.kind === "server" && editing.server?.name === server.name &&
@@ -300,16 +300,14 @@ export function McpPage() {
                       </div>
                       <div className="mcp-actions">
                         <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool })}>Sửa</button>
-                        {!server.builtin &&
-                          <button type="button" className="mbtn danger" onClick={() => remove(`/v1/mcp/servers/${encode(server.name)}/tools/${encode(tool.name)}`,
-                            `Xóa tool ${tool.full_name}?`, `Đã xóa tool ${tool.full_name}.`)}>Xóa</button>}
+                        <button type="button" className="mbtn danger" onClick={() => remove(`/v1/mcp/servers/${encode(server.name)}/tools/${encode(tool.name)}`,
+                          `Xóa tool ${tool.full_name}?`, `Đã xóa tool ${tool.full_name}.`)}>Xóa</button>
                       </div>
                     </li>
                   ))}
                   {!server.tools.length && <li className="mcp-muted">Server chưa có tool nào.</li>}
                 </ul>
-                {!server.builtin &&
-                  <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool: null })}>＋ Thêm tool</button>}
+                <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool: null })}>＋ Thêm tool</button>
                 </>}
                 </details>
               </article>

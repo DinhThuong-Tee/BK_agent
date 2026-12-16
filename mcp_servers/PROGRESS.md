@@ -41,7 +41,7 @@ tên tool đầy đủ, bảng xử lý `error_code`, bảng «script cũ → to
 
 ## Việc tiếp theo
 
-Đợt chuyển xong. Còn lại (chủ dự án hoãn, D24): trang MCP đọc server mới, gỡ tab MCP và 13 server cũ. Script cũ không bị xóa: mọi tệp của `skills/<skill>/scripts/` nằm ở
+Đợt chuyển xong; đợt 2 (dưới) đã làm trang MCP đọc server mới và gỡ 13 server cũ. Script cũ không bị xóa: mọi tệp của `skills/<skill>/scripts/` nằm ở
 `app/skill_runtime/<skill>/` và vẫn chạy (D9, D17); không có `_deprecated/`.
 
 ## Đợt 2 (2026-12-17): trang MCP đọc server mới, gỡ tab MCP và 13 server cũ
@@ -60,4 +60,12 @@ Nền trước đợt: 3417 test qua, 1 hỏng (`test_corpus_moved_links`, của
   `McpServerPanel.tsx` (đang chạy/chưa chạy, tool bị loại, tool theo nhóm với công tắc, lệnh kết nối). Test:
   `tests/core/test_mcp_server_page.py` (7), `McpServerPanel.test.tsx` (4), `McpPage.test.tsx` (+1); E2E
   `tests/core/test_mcp_server_e2e.py` qua; golden tập route thêm hai route (có chủ đích)
-- [ ] D. Tag `pre-remove-old-servers`; gỡ tab MCP cũ và 13 server cũ; grep sạch; test, lint, E2E, vòng agent mẫu
+- [x] D. Tag `pre-remove-old-servers` (= `861dcac`). Gỡ 13 thư mục server cũ, dấu `builtin`, `scripts/sync_mcp_tools.py`,
+  mục «Tool MCP» trỏ server cũ trong 9 `SKILL.md`, nhánh «có sẵn» của trang MCP (D30). Công tắc thành nhóm trong
+  `mcp_servers/switches.yaml` (cùng giá trị, D29); tool lập nháp gửi tới `POST /v1/mcp/server/drafts`, vẫn chờ «Cho phép
+  một lần». Tài liệu (`README.md`, `docs/mcp_servers.md`, `docs/mcp_plan.md`, `docs/mcp_server_plan.md`) và chú thích
+  đã đổi; grep không còn tham chiếu mồ côi (còn lại là lịch sử: DECISIONS, PROGRESS, bảng tiến độ). Kết quả: pytest
+  3447 qua, 1 hỏng (`test_corpus_moved_links`, D27); `lint_skills.py` 13 skill, 37 tool, 0 lỗi; vitest 33 tệp, 189 test
+  qua; `tsc` sạch; E2E `tests/core/test_mcp_server_e2e.py` qua; vòng agent mẫu
+  (`test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name`: lượt chat gọi `mcp__mcp_servers__school_week`
+  qua `server_link`, rồi `finish`) qua; prompt vòng agent giống golden từng byte

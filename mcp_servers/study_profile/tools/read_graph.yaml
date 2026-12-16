@@ -1,9 +1,0 @@
-description: Đọc môn học, tín chỉ, tiên quyết và dữ liệu cá nhân đã lưu. query rỗng = đọc toàn bộ; chỉ điền mã môn (ví dụ
-  "MI1114"), không điền chữ.
-method: POST
-endpoint: /v1/tools/study-profile/read_graph
-params:
-- name: query
-  type: string
-  required: false
-  description: ''

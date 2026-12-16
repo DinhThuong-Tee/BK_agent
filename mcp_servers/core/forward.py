@@ -3,12 +3,13 @@
 - ``read_tool``: a read tool the app serves at ``POST /v1/tools/<skill id>/<tool>`` (app/core/mcp/skill_api.py). The
   app answers ``{"text", "data"}``; the tool's result is ``data`` with ``text`` filled in. A 409 (the tool refused its
   arguments, ``ToolRetry`` / ``ToolStop``) is INVALID_INPUT with the app's words.
-- ``draft_tool``: a drafting tool. It goes through the app's own MCP endpoint ``POST /mcp/<server>`` (JSON-RPC
-  ``tools/call``), so the draft, the wait for «Cho phép một lần» on the app's MCP page, the confirmation and the
-  receipt are exactly the app's (app/core/mcp/protocol.py ``call_draft``). Nothing is written before the student
-  approves there; a refusal or an expired wait is PERMISSION_DENIED with the app's text, nothing done. The app takes
-  this server for an outside agent: while the server's «Cho agent ngoài gọi» switch is off (the default for servers
-  with personal data, owner 2026-12-11) the app refuses, and so does the tool (PERMISSION_DENIED).
+- ``draft_tool``: a drafting tool. It goes to the app's ``POST /v1/mcp/server/drafts`` (one JSON-RPC
+  ``tools/call``; app/core/mcp/server_page.py; until đợt 2 the old MCP endpoint ``POST /mcp/<server>``), so the
+  draft, the wait for «Cho phép một lần» on the app's MCP page, the confirmation and the receipt are exactly the app's
+  (app/core/mcp/protocol.py ``call_draft``). Nothing is written before the student approves there; a refusal or an
+  expired wait is PERMISSION_DENIED with the app's text, nothing done. While the tool's group has «Cho agent ngoài
+  gọi» off (the default for groups with personal data, owner 2026-12-11) the app refuses, and so does the tool
+  (PERMISSION_DENIED).
 
 Neither is retried: a portal read and a draft are not idempotent.
 """
@@ -23,8 +24,9 @@ REFUSED = re.compile(r"HTTP 4\d\d: (.*)", re.DOTALL)  # protocol.call_draft's wo
 # The start of the app's answer when the student declined or did not answer in time (protocol.DECLINED_TEXT);
 # mcp_servers/tests/test_forward.py pins it against the app's own text.
 DECLINED_START = "Sinh viên "
-NOT_ALLOWED = -32001  # app/core/mcp/protocol.py: the server's «Cho agent ngoài gọi» switch is off
-SWITCH_HINT = ("Sinh viên bật «Cho agent ngoài gọi» cho server {server} trên trang MCP của BK-Agent nếu muốn; không "
+NOT_ALLOWED = -32001  # app/core/mcp/protocol.py: the group's «Cho agent ngoài gọi» switch is off
+DRAFTS_PATH = "/v1/mcp/server/drafts"  # app/core/mcp/server_page.py
+SWITCH_HINT = ("Sinh viên bật «Cho agent ngoài gọi» cho nhóm {server} trên trang MCP của BK-Agent nếu muốn; không "
                "tự làm thay, không gọi lại trước khi sinh viên bật.")
 APPROVAL_HINT = ("Sinh viên duyệt trên trang MCP của BK-Agent (http://127.0.0.1:8000/mcp). Không gọi lại khi sinh viên "
                  "chưa yêu cầu lại.")
@@ -39,17 +41,17 @@ def read_tool(context, skill_id: str, tool: str, arguments: dict, timeout_s: flo
     return {**data, "text": str(answer.get("text") or data.get("text") or "")}
 
 
-def draft_tool(context, server: str, tool: str, arguments: dict, timeout_s: float) -> dict:
+def draft_tool(context, group: str, tool: str, arguments: dict, timeout_s: float) -> dict:
     message = {"jsonrpc": "2.0", "id": context.request_id, "method": "tools/call",
                "params": {"name": tool, "arguments": arguments}}
-    answer = context.upstream.call("POST", f"/mcp/{server}", body=message, idempotent=False, timeout_s=timeout_s)
+    answer = context.upstream.call("POST", DRAFTS_PATH, body=message, idempotent=False, timeout_s=timeout_s)
     if not isinstance(answer, dict):
         raise ToolError(ErrorCode.UPSTREAM_ERROR, "App BK-Agent trả lời không đúng dạng.")
     if "error" in answer:
         failure = answer["error"] or {}
         words = str(failure.get("message") or "Lỗi giao thức MCP.")
         if failure.get("code") == NOT_ALLOWED:  # the owner's switch (2026-12-11) is respected, never worked around
-            raise ToolError(ErrorCode.PERMISSION_DENIED, words, SWITCH_HINT.format(server=server))
+            raise ToolError(ErrorCode.PERMISSION_DENIED, words, SWITCH_HINT.format(server=group))
         raise ToolError(ErrorCode.UPSTREAM_ERROR, words)
     result = answer.get("result") or {}
     text = "\n".join(str(item.get("text", "")) for item in result.get("content") or [] if isinstance(item, dict))

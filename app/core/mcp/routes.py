@@ -84,8 +84,6 @@ def delete_server(name: str) -> dict:
         catalog.delete_server(name)
     except KeyError:
         raise HTTPException(404, NOT_FOUND) from None
-    except catalog.BuiltinServer as failure:
-        raise HTTPException(403, str(failure)) from None
     return {"deleted": name}
 
 
@@ -97,8 +95,6 @@ def put_tool(request: Request, name: str, tool: str, data: catalog.ToolIn) -> di
         target = endpoints.resolve(request.app.openapi(), data.method, data.endpoint,
                                    [param["name"] for param in params if param["required"]])
         saved = catalog.put_tool(name, tool, data, target.path)
-    except catalog.BuiltinServer as failure:
-        raise HTTPException(403, str(failure)) from None
     except catalog.CatalogError as failure:
         raise HTTPException(400, str(failure)) from None
     return {**saved, "read_only": target.read_only}
@@ -110,8 +106,6 @@ def delete_tool(name: str, tool: str) -> dict:
         catalog.delete_tool(name, tool)
     except KeyError:
         raise HTTPException(404, "Không có tool này.") from None
-    except catalog.BuiltinServer as failure:
-        raise HTTPException(403, str(failure)) from None
     return {"deleted": catalog.full_name(name, tool)}
 
 

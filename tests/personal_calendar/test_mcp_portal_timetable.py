@@ -1,16 +1,16 @@
 """The QLĐT timetable into the calendar over MCP (docs/mcp_plan.md M3): read_portal_timetable, then
 draft_portal_timetable_calendar / draft_portal_timetable_refresh draft in a hidden session and wait on the MCP page;
-only «Cho phép một lần» there saves."""
+only «Cho phép một lần» there saves. Since đợt 2 the tools are those of the MCP server mcp_servers: the read runs
+on it (in this process, tests/conftest.py), the drafts reach the app at POST /v1/mcp/server/drafts."""
 import asyncio
 import threading
 import time
-from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.mcp import approvals, catalog, protocol, routes
+from app.core.mcp import approvals, routes, server_link, server_page
 from app.main import app
 from app.skill_runtime.academic_registration import qldt_portal
 from app.skill_runtime.personal_calendar import telegram_calendar
@@ -18,19 +18,23 @@ from tests.personal_calendar.test_portal_timetable import READ, changed_read
 from tests.personal_calendar.test_portal_timetable import clock  # noqa: F401  (autouse: the clock and an empty read)
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"
-SERVER = "timetable_lookup"
+GROUP = "timetable_lookup"
 
 
 @pytest.fixture
-def client(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
+def client():
+    server_link.set_switch(GROUP, True)  # the test's copy of switches.yaml (tests/conftest.py)
     return TestClient(app)
 
 
 def call(tool: str, arguments: dict | None = None) -> dict:
+    """An MCP result (``isError``, ``content``) of one tool of mcp_servers."""
+    if server_link.manifests()[tool].get("approval") != "draft":
+        answer = server_link.call(tool, arguments or {})
+        text = answer["text"] if answer["failed"] else server_link.text_of(answer["data"])
+        return {"isError": answer["failed"], "content": [{"type": "text", "text": text}]}
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments or {}}}
-    return asyncio.run(protocol.handle(SERVER, message, routes.forwarder(app)))["result"]
+    return asyncio.run(server_page.call_draft_tool(message, routes.forwarder(app)))["result"]
 
 
 def call_in_background(tool: str, arguments: dict | None = None) -> tuple[threading.Thread, dict]:
@@ -52,10 +56,11 @@ def saved() -> dict:
     return {event["class_code"]: event for event in telegram_calendar.all_events()}
 
 
-def test_the_tools_are_write_tools_of_the_timetable_server(client):
-    tools = {tool["name"]: tool for tool in catalog.get_server(SERVER)["tools"]}
+def test_the_tools_are_drafting_tools_of_the_timetable_group(client):
+    manifests = server_link.manifests()
     for name in ("draft_portal_timetable_calendar", "draft_portal_timetable_refresh"):
-        assert tools[name]["path"] == f"/v1/drafts/timetable-lookup/{name}"
+        assert manifests[name]["approval"] == "draft" and manifests[name]["switch"] == GROUP
+        assert manifests[name]["skills"] == ["timetable-lookup"]  # the draft: /v1/drafts/timetable-lookup/<name>
 
 
 def test_a_draft_needs_a_read_first_and_nothing_waits(client):

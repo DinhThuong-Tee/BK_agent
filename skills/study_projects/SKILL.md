@@ -56,10 +56,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/study_projects/agent_tools.py`): `open_projects` mở thẻ Dự án học
   tập như route từ khóa; tool không tạo hay xóa gì
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/study_projects` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/study_projects/` (app); việc của từng tệp ghi ở docstring đầu tệp.

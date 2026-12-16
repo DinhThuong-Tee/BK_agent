@@ -10,7 +10,6 @@ from __future__ import annotations
 import dataclasses
 import json
 from datetime import datetime
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -26,7 +25,6 @@ from app.core.tasks.intent_schema import Intent
 from tests.structure.test_prompt_and_routes_golden import GOLDEN, check
 
 NOW = datetime(2026, 12, 3, 9, 30, tzinfo=LOCAL_TZ)
-REPO_SERVERS = Path(__file__).resolve().parents[2] / 'mcp_servers'
 
 
 def main_path_prompt() -> str:
@@ -36,8 +34,6 @@ def main_path_prompt() -> str:
 @pytest.fixture
 def main_path(monkeypatch):
     monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-    # The repo's MCP servers: the skills' tools carry their MCP names (docs/mcp_plan.md M4), as in the app.
-    monkeypatch.setattr(mcp_catalog, 'MCP_ROOT', REPO_SERVERS)
 
 
 def test_legacy_prompt_is_unchanged():

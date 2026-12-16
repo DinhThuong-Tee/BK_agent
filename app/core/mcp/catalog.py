@@ -15,10 +15,10 @@ student's «Cho phép một lần» in the chat, every time; they are never serv
 double underscore of ``mcp__<server>__<tool>`` stays unambiguous. The MCP page writes these files; they may also be
 written by hand (a file the catalog cannot read is listed under the server's ``errors`` and its tool is not served).
 
-A server that comes with the app (its skill's server, ``bk_agent``, ``bk_memory``) has ``builtin: true`` in its
-server.yaml, written by scripts/sync_mcp_tools.py or by hand, never by the page: neither it nor one of its tools can
-be deleted, and the page adds no tool to it (owner, 2026-12-11), so the agent never loses a skill's tools through the
-MCP page and every tool there is the app's own. A tool's description may still be edited.
+Every server here is one the student made (or wrote by hand). The app's own tools are the MCP server
+``mcp_servers`` (its own process at 127.0.0.1:8001, ``mcp_servers/tools/``); the 13 servers that came with the app
+(``builtin: true``) and the tab that served them were removed in đợt 2 (mcp_servers/DECISIONS.md D30). A hand-written
+server.yaml may still name a ``skill`` (its SKILL.md and references/ are MCP resources) and hold ``prompts/``.
 """
 from __future__ import annotations
 
@@ -329,7 +329,6 @@ def _server(folder: Path) -> dict:
     return {"name": name, "title": str(head.get("title") or name), "description": str(head.get("description") or ""),
             "external": head.get("external") is True and not url, "folder": f"mcp_servers/{name}/", "tools": tools,
             "skill": skill if isinstance(skill, str) and SKILL_ID.match(skill) and not url else None,
-            "builtin": head.get("builtin") is True and not url,
             "prompts": prompts, "errors": errors, "remote_url": url, "remote_tools": remote}
 
 
@@ -381,26 +380,17 @@ def update_server(name: str, data: ServerUpdate) -> dict:
     external = found["external"] if data.external is None else data.external
     head = {"title": data.title.strip() or name, "description": data.description.strip(), "external": external}
     if found["skill"]:
-        head["skill"] = found["skill"]  # set by scripts/sync_mcp_tools.py, not by the page
-    if found["builtin"]:
-        head["builtin"] = True  # likewise
+        head["skill"] = found["skill"]  # written by hand in server.yaml, never by the page
     if found["remote_url"]:
         head.update(external=False, url=found["remote_url"])
     _write_yaml(_folder(name) / SERVER_FILE, head)
     return get_server(name)  # type: ignore[return-value]
 
 
-class BuiltinServer(CatalogError):
-    """Deleting a server that comes with the app (``builtin: true``), or adding or deleting one of its tools."""
-
-
 def delete_server(name: str) -> None:
     found = get_server(name)
     if found is None:
         raise KeyError(name)
-    if found["builtin"]:
-        raise BuiltinServer(f"MCP server «{name}» có sẵn trong BK-Agent nên không xóa được; "
-                            "bạn vẫn sửa được mô tả và công tắc «Cho agent ngoài gọi».")
     shutil.rmtree(_folder(name))
 
 
@@ -412,9 +402,6 @@ def put_tool(server: str, tool: str, data: ToolIn, path: str) -> dict:
         raise KeyError(server)
     if found["remote_url"]:
         raise CatalogError("Server bên ngoài tự khai tool của nó; bấm «Làm mới» để đọc lại danh sách.")
-    if found["builtin"] and tool not in {item["name"] for item in found["tools"]}:
-        raise BuiltinServer(f"MCP server «{server}» có sẵn trong BK-Agent nên không thêm tool được; "
-                            "hãy tạo server của riêng bạn.")
     if tool not in {item["name"] for item in found["tools"]} and len(found["tools"]) >= MAX_TOOLS:
         raise CatalogError(f"Một server có tối đa {MAX_TOOLS} tool.")
     _write_yaml(_folder(server) / TOOLS_DIR / f"{tool}.yaml",
@@ -426,8 +413,6 @@ def put_tool(server: str, tool: str, data: ToolIn, path: str) -> dict:
 def delete_tool(server: str, tool: str) -> None:
     if get_tool(server, tool) is None:
         raise KeyError(tool)
-    if get_server(server)["builtin"]:  # type: ignore[index]
-        raise BuiltinServer(f"Tool «{tool}» thuộc MCP server có sẵn «{server}» nên không xóa được; bạn vẫn sửa được mô tả.")
     (_folder(server) / TOOLS_DIR / f"{tool}.yaml").unlink()
 
 

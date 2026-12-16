@@ -30,7 +30,7 @@ def test_approved_draft_gives_the_receipt() -> None:
     outcome = run.call("draft_portal_timetable_calendar", {"codes": ["700001", "IT1110"]})
     assert outcome.error is None and outcome.structured == {"text": "Đã lưu lịch 2 lớp."}
     sent = json.loads(seen[0].content)
-    assert seen[0].url.path == "/mcp/timetable_lookup" and sent["method"] == "tools/call"
+    assert seen[0].url.path == "/v1/mcp/server/drafts" and sent["method"] == "tools/call"
     assert sent["params"] == {"name": "draft_portal_timetable_calendar", "arguments": {"codes": ["700001", "IT1110"]}}
     assert seen[0].extensions["timeout"]["read"] == 230
 

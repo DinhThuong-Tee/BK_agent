@@ -1,9 +1,0 @@
-description: 'Các buổi học trong một ngày hay một tuần từ lịch đã lưu trên máy: giờ, phòng,
-  ngày nghỉ, chỗ chuyển lớp không kịp đi bộ. Không mở cổng QLĐT.'
-method: POST
-endpoint: /v1/tools/timetable-lookup/classes_on
-params:
-- name: when
-  type: string
-  required: false
-  description: '"hôm nay", "mai", "tuần này", "tuần sau", "tuần 12" hoặc "dd/mm"; mặc định hôm nay'

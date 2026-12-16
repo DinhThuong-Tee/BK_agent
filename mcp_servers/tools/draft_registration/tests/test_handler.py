@@ -18,7 +18,7 @@ def test_the_arguments_go_as_given_and_the_receipt_comes_back() -> None:
     outcome = run.call("draft_registration", arguments)
     assert outcome.error is None and outcome.structured == {"text": "Kết quả đọc từ cổng: 700001 — Thành công."}
     sent = json.loads(seen[0].content)
-    assert seen[0].url.path == "/mcp/academic_registration"
+    assert seen[0].url.path == "/v1/mcp/server/drafts"
     assert sent["params"] == {"name": "draft_registration", "arguments": arguments}
     assert seen[0].extensions["timeout"]["read"] == 3590
 

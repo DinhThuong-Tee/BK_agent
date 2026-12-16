@@ -9,13 +9,13 @@ description: >
   trong Chrome, sinh viên đăng nhập (và tích reCAPTCHA ở QLĐT) rồi bấm «Tiếp tục» trên trang MCP (mỗi bước tới 15
   phút); kết quả là kết quả đọc từ cổng (cột «KQ đăng ký»). Có nhiều phương án xếp lớp thì kết quả là câu hỏi chọn
   phương án, không có gì chờ duyệt: gọi plan_classes rồi gọi lại với mã lớp cụ thể. Bảng đăng ký trên ctt-sis có học
-  phần ngoài bản nháp thì kết quả là bảng đó, chờ duyệt lại. Từ chối, hết giờ hay server academic_registration chưa
+  phần ngoài bản nháp thì kết quả là bảng đó, chờ duyệt lại. Từ chối, hết giờ hay nhóm academic_registration chưa
   bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không đăng ký gì; không gọi lại khi sinh viên chưa yêu cầu lại.
   semester dạng 20261 nếu sinh viên nói kỳ. Cần app BK-Agent đang chạy. Được dùng bởi skill: academic-registration.
 skills: [academic-registration]
 endpoint: { method: POST, path: /tools/draft_registration }
 handler: handler:run
-upstream: "app: POST /mcp/academic_registration tools/call (bản nháp /v1/drafts/academic-registration/draft_registration, duyệt và «Tiếp tục» trên trang MCP)"
+upstream: "app: POST /v1/mcp/server/drafts tools/call (bản nháp /v1/drafts/academic-registration/draft_registration, duyệt và «Tiếp tục» trên trang MCP)"
 inputSchema:
   type: object
   properties:

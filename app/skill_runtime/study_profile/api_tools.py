@@ -1,4 +1,4 @@
-"""The study profile's checks as API / MCP tools (``Skill.api_tools``; mcp_servers/study_profile/, docs/mcp_plan.md M1).
+"""The study profile's checks as API / MCP tools (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M1).
 
 Read only: ``course_checks.academic_check`` (prerequisites, grades, the credit limit, the same check a registration
 draft makes) and the deadlines due in the next three days (``profile_query``'s rule). The private graph is only read.

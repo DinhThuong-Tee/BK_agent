@@ -1,6 +1,6 @@
 // Shapes of the MCP page's API (app/core/mcp/routes.py).
 export type ScalarType = "string" | "integer" | "number" | "boolean";
-// item_schema: the JSON schema of each element when the elements are objects (written by scripts/sync_mcp_tools.py).
+// item_schema: the JSON schema of each element when the elements are objects (written in the YAML by hand).
 export type ParamType = ScalarType | "array";
 // items: the element type of an array; enum: the only values allowed (written in the YAML, kept as they are here).
 export type Param = { name: string; type: ParamType; required: boolean; description: string;
@@ -13,9 +13,6 @@ export type Server = { name: string; title: string; description: string; url: st
                        external: boolean; tools: Tool[]; errors: string[];
                        // skill: its SKILL.md and references/ are MCP resources; prompts: the fixed commands (M5)
                        skill?: string | null; prompts?: Prompt[];
-                       // builtin: comes with the app (server.yaml «builtin: true»); the server refuses to delete it or
-                       // to add or delete one of its tools
-                       builtin?: boolean;
                        // a server outside the app (HTTP): its URL and the tools its tools/list gave; every call
                        // the app's agent makes asks «Cho phép một lần» in the chat. refresh_error: the last read failed.
                        remote_url?: string | null; remote_tools?: RemoteTool[]; refresh_error?: string | null };

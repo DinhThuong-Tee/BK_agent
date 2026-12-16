@@ -1,7 +1,0 @@
-description: Đọc thời khóa biểu của chính sinh viên trên cổng QLĐT trong cửa sổ Chrome của app; chưa đăng
-  nhập thì app chờ sinh viên đăng nhập trong cửa sổ đó. Dùng khi sinh viên hỏi thời khóa biểu / lịch học của mình kỳ này.
-  Chỉ đọc, không đưa gì vào lịch. found=false thì text nói lý do. Trả lời bằng bảng trong text, giữ nguyên lời mời ở cuối;
-  không tự đưa lớp vào lịch.
-method: POST
-endpoint: /v1/tools/timetable-lookup/read_portal_timetable
-params: []

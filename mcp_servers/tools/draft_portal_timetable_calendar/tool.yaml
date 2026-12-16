@@ -11,7 +11,7 @@ description: >
 skills: [timetable-lookup]
 endpoint: { method: POST, path: /tools/draft_portal_timetable_calendar }
 handler: handler:run
-upstream: "app: POST /mcp/timetable_lookup tools/call (bản nháp /v1/drafts/timetable-lookup/draft_portal_timetable_calendar, duyệt trên trang MCP)"
+upstream: "app: POST /v1/mcp/server/drafts tools/call (bản nháp /v1/drafts/timetable-lookup/draft_portal_timetable_calendar, duyệt trên trang MCP)"
 inputSchema:
   type: object
   properties:

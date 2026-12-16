@@ -1,15 +1,14 @@
 """Class registration as an MCP write tool (docs/mcp_plan.md M3): the draft waits for «Cho phép một lần» on the MCP
 page, then each stop for the student (QLĐT or ctt-sis sign-in, reCAPTCHA) waits for «Tiếp tục» there. The portal is a
-stand-in."""
+stand-in. The tool is draft_registration of the MCP server mcp_servers (POST /v1/mcp/server/drafts since đợt 2)."""
 import asyncio
 import threading
 import time
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.mcp import approvals, catalog, protocol, routes
+from app.core.mcp import approvals, routes, server_link, server_page
 from app.main import app
 from app.skill_runtime.academic_registration import task_registration
 
@@ -33,7 +32,7 @@ class Portal:
 
 @pytest.fixture
 def portal(monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", Path(__file__).resolve().parents[2] / "mcp_servers")
+    server_link.set_switch("academic_registration", True)  # the test's copy of switches.yaml (tests/conftest.py)
     stand_in = Portal()
     monkeypatch.setattr(task_registration, "portal", stand_in)
     return stand_in
@@ -43,7 +42,7 @@ def start(arguments=ARGS):
     out: dict = {}
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "draft_registration", "arguments": arguments}}
     thread = threading.Thread(target=lambda: out.update(
-        answer=asyncio.run(protocol.handle("academic_registration", message, routes.forwarder(app)))))
+        answer=asyncio.run(server_page.call_draft_tool(message, routes.forwarder(app)))))
     thread.start()
     return thread, out
 

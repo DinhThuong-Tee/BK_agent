@@ -34,6 +34,7 @@ logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOLS_DIR = ROOT / "mcp_servers" / "tools"
+SWITCHES = ROOT / "mcp_servers" / "switches.yaml"  # «Cho agent ngoài gọi» of each group (mcp_servers/core/switches.py)
 SERVER = "mcp_servers"
 HOST, PORT = "127.0.0.1", 8001
 URL = f"http://{HOST}:{PORT}"
@@ -73,6 +74,37 @@ def manifests() -> dict[str, dict]:
                     found[folder] = data
             _state.update(stamp=stamp, manifests=found)
         return _state["manifests"]
+
+
+def switch_groups() -> dict[str, dict]:
+    """{group: {title, description, external}} of the server's switch file, read as the server reads it; {} when it
+    cannot be read (every group then counts as off)."""
+    try:
+        data = yaml.safe_load(SWITCHES.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError, UnicodeDecodeError):
+        return {}
+    return {name: entry for name, entry in data.items() if isinstance(entry, dict)} if isinstance(data, dict) else {}
+
+
+def switch_on(group: str) -> bool:
+    return switch_groups().get(group, {}).get("external") is True
+
+
+def set_switch(group: str, on: bool) -> dict:
+    """Turn one group's switch on or off (the MCP page); the file's comment and the other groups stay. KeyError for a
+    group the file does not have."""
+    with _lock:
+        text = SWITCHES.read_text(encoding="utf-8")
+        groups = yaml.safe_load(text)
+        if not isinstance(groups, dict) or not isinstance(groups.get(group), dict):
+            raise KeyError(group)
+        groups[group]["external"] = bool(on)
+        header = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
+        temporary = SWITCHES.with_suffix(".yaml.tmp")
+        temporary.write_text(header + yaml.safe_dump(groups, allow_unicode=True, sort_keys=False, width=120),
+                             encoding="utf-8")
+        os.replace(temporary, SWITCHES)
+    return groups[group]
 
 
 def use(client) -> None:

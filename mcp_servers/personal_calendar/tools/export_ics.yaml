@@ -1,6 +1,0 @@
-description: |-
-  Xuất các buổi học đã lưu trong lịch của sinh viên thành tệp iCalendar (.ics) để nhập vào Google Calendar, Outlook
-  hay lịch điện thoại. Trả nội dung tệp .ics; chỉ đọc, không ghi lịch nào.
-method: GET
-endpoint: /v1/calendar/classes.ics
-params: []

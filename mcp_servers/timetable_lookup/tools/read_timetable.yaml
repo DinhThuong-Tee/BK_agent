@@ -1,9 +1,0 @@
-description: 'Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp. query: mã lớp 6 số và/hoặc mã học phần (ví dụ "IT3080"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ "20261").
-  found=false thì text nói thiếu gì; không tự đoán lịch học. Không đăng ký lớp.'
-method: POST
-endpoint: /v1/tools/timetable-lookup/read_timetable
-params:
-- name: query
-  type: string
-  required: true
-  description: ''

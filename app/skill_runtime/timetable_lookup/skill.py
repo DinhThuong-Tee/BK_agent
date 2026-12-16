@@ -28,7 +28,7 @@ SKILL = Skill(
     requires=('academic-registration', 'wayfinding', 'personal-calendar', 'study-profile'),
     model_invocable=False,
     # main path only; the QLĐT timetable is read, and put in the calendar only on request (portal_timetable.py)
-    api_tools=(READ_TIMETABLE, READ_PORTAL_TIMETABLE, CLASSES_ON, COMPARE_TIMETABLE),  # mcp_servers/timetable_lookup/
+    api_tools=(READ_TIMETABLE, READ_PORTAL_TIMETABLE, CLASSES_ON, COMPARE_TIMETABLE),  # tools of mcp_servers (mcp_servers/tools/)
     # MCP write tools: the QLĐT timetable into the calendar, approved on the MCP page (docs/mcp_plan.md M3)
     draft_api_tools=(DRAFT_PORTAL_TIMETABLE_CALENDAR, DRAFT_PORTAL_TIMETABLE_REFRESH),
     agent_tools=(READ_TIMETABLE, READ_PORTAL_TIMETABLE, DRAFT_PORTAL_TIMETABLE_CALENDAR,

@@ -5,7 +5,6 @@ from __future__ import annotations
 import dataclasses
 import re
 from datetime import datetime
-from pathlib import Path
 
 import httpx
 import pytest
@@ -13,12 +12,10 @@ import pytest
 from app.core.agent import mcp_tools, prompt_builder
 from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
-from app.core.mcp import catalog as mcp_catalog
 from app.core.mcp import server_link
 from app.core.skills.api import ToolRetry
 from mcp_servers.core import switches
 
-REPO_SERVERS = Path(__file__).resolve().parents[2] / 'mcp_servers'
 NOW = datetime(2026, 12, 10, 9, 0, tzinfo=LOCAL_TZ)
 ON_SERVER = {'read_timetable', 'read_portal_timetable', 'read_graph', 'estimate_progress', 'list_user_skills'}
 SERVER = 'mcp__mcp_servers__'
@@ -27,7 +24,6 @@ SERVER = 'mcp__mcp_servers__'
 @pytest.fixture
 def main_path(monkeypatch):
     monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-    monkeypatch.setattr(mcp_catalog, 'MCP_ROOT', REPO_SERVERS)  # the old built-in servers are there, and stay out
 
 
 def _on_server(tool) -> bool:
@@ -51,8 +47,7 @@ def test_tools_with_a_twin_carry_the_servers_name(main_path):
     assert agent_tools.skill_tool('read_schedule') is agent_tools.skill_tool(f'{SERVER}read_schedule')
 
 
-def test_legacy_path_keeps_the_plain_names(monkeypatch):
-    monkeypatch.setattr(mcp_catalog, 'MCP_ROOT', REPO_SERVERS)
+def test_legacy_path_keeps_the_plain_names():
     assert not any(name.startswith('mcp__') for name in agent_tools.catalog())
 
 
@@ -149,9 +144,13 @@ def test_the_portal_reads_are_verbatim_and_other_mcp_only_tools_are_not(main_pat
 
 def test_the_model_sees_what_it_saw_before_only_renamed(main_path):
     # Bước 4h changes the names only: an MCP-only tool keeps the old built-in server's description and schema, in its
-    # order (the tool.yaml's «Dùng khi …» text drew other skills' questions in the paid eval of 2026-12-16).
-    old = {tool['name']: tool for server in mcp_catalog.list_servers() if server['builtin'] for tool in server['tools']}
+    # order (the tool.yaml's «Dùng khi …» text drew other skills' questions in the paid eval of 2026-12-16). Since
+    # đợt 2 those words are the ``agent_prompt`` of the tool.yaml (D28), the old servers being gone (D30).
+    manifests = server_link.manifests()
     catalog = agent_tools.catalog()
     for name in ('find_place', 'get_program', 'classes_on', 'school_week'):
-        assert catalog[SERVER + name]['description'] == old[name]['description'], name
+        shown = manifests[name]['agent_prompt']
+        assert catalog[SERVER + name]['description'] == shown['description'], name
+        assert catalog[SERVER + name]['description'] != ' '.join(manifests[name]['description'].split()), name
+    assert catalog[f'{SERVER}classes_on']['description'].startswith('Các buổi học trong một ngày hay một tuần')
     assert 'Dùng khi' not in catalog[f'{SERVER}find_place']['description']

@@ -64,10 +64,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   định vẫn không chọn skill này
 - Dùng code của skill: `study-profile`, `personal-calendar`
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/wayfinding` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/wayfinding/` (app), `mcp_servers/services/wayfinding/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

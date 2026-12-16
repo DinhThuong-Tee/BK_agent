@@ -66,10 +66,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Action `graph_query` → `TaskAgent.graph_query`
 - Tool chỉ đọc của vòng agent: `mcp__mcp_servers__read_graph`
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/study_profile` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/study_profile/` (app), `mcp_servers/services/study_profile/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

@@ -7,5 +7,5 @@ SKILL = Skill(
     handler='attachment-pipeline',
     version='1.0.0',
     requires=('study-projects',),
-    api_tools=(OCR_IMAGE,),  # mcp_servers/document_reader/
+    api_tools=(OCR_IMAGE,),  # tools of mcp_servers (mcp_servers/tools/)
 )

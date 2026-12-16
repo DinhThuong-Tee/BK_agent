@@ -1,4 +1,4 @@
-"""The wayfinding code as API / MCP tools (``Skill.api_tools``; mcp_servers/wayfinding/, docs/mcp_plan.md M1).
+"""The wayfinding code as API / MCP tools (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M1).
 
 Read only, the same code as the keyword route and show_directions: places and routes from config/wayfinding/ (OpenStreetMap data, no map
 service). An answer that drew a route gives the image's address on this app (``/v1/wayfinding/image/<id>``); the

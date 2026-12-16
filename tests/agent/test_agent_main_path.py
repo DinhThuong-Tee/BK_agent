@@ -398,3 +398,18 @@ def test_the_token_cap_is_a_bounded_setting():
     from app.core.settings import settings
 
     assert 10_000 <= settings.agent_max_tokens <= 1_000_000
+
+
+def test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name(client, flag, monkeypatch):
+    # Đợt 2 D (mcp_servers/PROGRESS.md): the 13 old servers are gone; the agent's tool still runs on the server
+    # mcp_servers (in this process, tests/conftest.py) through app/core/mcp/server_link.py.
+    from app.core.agent import answer as agent_answer
+    from app.core.mcp import server_link
+    calls, real = [], server_link.call
+    monkeypatch.setattr(server_link, "call", lambda name, arguments, **kw: calls.append(name) or real(name, arguments, **kw))
+    monkeypatch.setattr(agent_answer, "write", lambda goal, results, *args, **kwargs: reply("Tuần học: " + " ".join(results)[:200], "done"))
+    decide = Decisions(("mcp__mcp_servers__school_week", {"day": "2026-12-10"}, {"step": "Xem tuần học"}), ("finish", {}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Ngày 10/12/2026 là tuần học thứ mấy?", str(uuid4()))
+    assert calls == ["school_week"]
+    assert result["answer"].startswith("Tuần học: ") and "tuần" in result["answer"].lower()[10:]

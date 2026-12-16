@@ -78,10 +78,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   danh sách việc cần làm.
 - Dùng code của skill: `study-profile`
 
-## Tool MCP
-
-Server cũ của app `http://127.0.0.1:8000/mcp/academic_registration` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
-
 ## Code
 
 `app/skill_runtime/academic_registration/` (app), `mcp_servers/services/academic_registration/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

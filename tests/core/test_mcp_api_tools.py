@@ -1,16 +1,15 @@
 """The M1 read tools (docs/mcp_plan.md): each skill's API tool runs its real code on the test's empty data, and the
-hand-written YAML tools of mcp_servers/ forward to GET routes of the app without approval."""
-import asyncio
-from pathlib import Path
+MCP server mcp_servers runs the app's tools for the app's agent without approval (đợt 2: the old built-in servers
+of mcp_servers/<server>/ are gone)."""
+import json
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.mcp import approvals, catalog, protocol, routes
+from app.core.mcp import approvals, server_link
 from app.main import app
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"
 
 
 @pytest.fixture
@@ -69,27 +68,26 @@ def test_ocr_refuses_what_is_not_an_image(client):
     assert answer.status_code == 409
 
 
-@pytest.mark.parametrize("server,tool,arguments,expect", [
-    ("bk_agent", "list_skills", {}, "student-qa"),
-    ("bk_agent", "school_week", {"day": "2026-12-11"}, "2026-2027"),
-    ("bk_memory", "read_memory", {}, "stores"),
-    ("study_projects", "list_projects", {}, "["),
-    ("student_requests", "list_request_templates", {}, "templates"),
-    ("personal_calendar", "export_ics", {}, "BEGIN:VCALENDAR"),
+@pytest.mark.parametrize("tool,arguments,expect", [
+    ("list_skills", {}, "student-qa"),
+    ("school_week", {"day": "2026-12-11"}, "2026-2027"),
+    ("read_memory", {}, "stores"),
+    ("list_projects", {}, "["),
+    ("list_request_templates", {}, "templates"),
+    ("export_ics", {}, "BEGIN:VCALENDAR"),
 ])
-def test_repo_tools_run_for_the_app_agent_without_approval(monkeypatch, server, tool, arguments, expect):
-    """In process (the app's own agent, external=False), whatever the server's switch."""
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
-    body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}
-    result = asyncio.run(protocol.handle(server, body, routes.forwarder(app)))["result"]
-    assert result["isError"] is False, result
-    assert expect in result["content"][0]["text"]
+def test_these_tools_run_on_mcp_servers_for_the_app_agent_without_approval(tool, arguments, expect):
+    """The app's own agent calls the MCP server mcp_servers (in this process, tests/conftest.py) with its key, whatever
+    the group's switch; until đợt 2 these were tools of the old built-in servers at /mcp/<server> (D30)."""
+    answer = server_link.call(tool, arguments)
+    assert answer["failed"] is False, answer
+    assert expect in json.dumps(answer["data"], ensure_ascii=False)
     assert approvals.waiting() == []
 
 
-def test_external_agents_reach_only_switched_on_repo_servers(client, monkeypatch):
-    monkeypatch.setattr(catalog, "MCP_ROOT", REPO_SERVERS)
-    body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "school_week", "arguments": {}}}
-    assert client.post("/mcp/bk_agent", json=body).json()["result"]["isError"] is False
-    body["params"] = {"name": "read_memory", "arguments": {}}
-    assert client.post("/mcp/bk_memory", json=body).json()["error"]["code"] == protocol.NOT_ALLOWED
+def test_outside_agents_reach_only_switched_on_groups():
+    """Without the app's key a call is an outside agent's: bk_agent is on, bk_memory (personal data) is off."""
+    outside = server_link._state["client"]
+    assert outside.post("/tools/school_week", json={}).status_code == 200
+    refused = outside.post("/tools/read_memory", json={})
+    assert refused.status_code == 403 and refused.json()["error"]["error_code"] == "PERMISSION_DENIED"
