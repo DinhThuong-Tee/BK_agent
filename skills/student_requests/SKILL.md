@@ -20,9 +20,30 @@ description: |
 
 Chọn mẫu, điền thông tin và xem trước đơn/email với đầu mối phù hợp; chỉ gửi email khi bạn bấm xác nhận.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__list_request_templates` | — | Danh sách mẫu đơn; mail chỉ gửi trên thẻ «Xác nhận gửi», không qua MCP |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/student_requests/scripts/student_requests.py` | `mcp__mcp_servers__list_request_templates` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -47,23 +68,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `student_requests` (`mcp_servers/student_requests/`, `http://127.0.0.1:8000/mcp/student_requests`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `student_requests`, `http://127.0.0.1:8000/mcp/student_requests`), không chạy thẳng script: `mcp__student_requests__list_request_templates`.
 
-- `mcp__student_requests__list_request_templates`: Danh sách mẫu đơn/email sinh viên gửi phòng ban: tên mẫu, người nhận, nơi nộp trực tiếp, link biểu mẫu chính thức và các trường cần điền.
+## Code
 
-## Code (`app/skill_runtime/student_requests/`)
-
-Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__list_request_templates`
-(chuyển về app, chỉ đọc). Không có tool MCP nào soạn hay gửi thư: thư chỉ đi qua `mail_send.py` prepare → «Xác nhận
-gửi» → confirm trong app (test `test_no_tool_sends_mail` của server giữ điều này).
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `mail_providers.py`
-- `mail_send.py`
-- `message_rules.py`
-- `procedures.py`
-- `routing.py`
-- `skill.py`
-- `student_requests.py`
+`app/skill_runtime/student_requests/` (app); việc của từng tệp ghi ở docstring đầu tệp.
