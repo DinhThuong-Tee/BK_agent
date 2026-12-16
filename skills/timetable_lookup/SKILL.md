@@ -22,7 +22,7 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 |---|---|---|---|
 | 1 | `mcp__mcp_servers__school_week` | `day` | Tuần học của một ngày (tool chung) |
 | 2 | `mcp__mcp_servers__read_timetable` | `query` | Tra lớp, mã môn trong TKB của trường |
-| 3 | `mcp__mcp_servers__classes_on` | `when` | Lịch học đã lưu của một ngày |
+| 3 | `mcp__mcp_servers__classes_on` | `when` | Lịch học đã lưu của một ngày (qua MCP không có nút tải `.ics`: tệp lấy bằng tool export_ics) |
 | 4 | `mcp__mcp_servers__compare_timetable` | `semester` | So TKB đã lưu với TKB mới của trường |
 | 5 | `mcp__mcp_servers__read_portal_timetable` | — | Đọc TKB trên cổng QLĐT |
 | 6 | `mcp__mcp_servers__draft_portal_timetable_calendar` | `codes` | Nháp đưa TKB cổng vào lịch |
@@ -59,6 +59,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
    (skill Chỉ đường, `mcp_servers/services/wayfinding/transfers.py`). Lịch cá nhân khác không hiện ở đây.
 5. «Xuất / tải lịch học» (hoặc «ics», «tải file»; tool `export_class_calendar`): nút «Tải tệp lịch học (.ics)» (action `file_download`) tới
    `GET /v1/calendar/classes.ics` của skill Lịch cá nhân; trang hỏi nơi lưu, app không gửi tệp đi đâu.
+   Nút này chỉ có trên giao diện web của app: qua MCP, `mcp__mcp_servers__classes_on` không có nút tải; client MCP
+   gọi `mcp__mcp_servers__export_ics` để lấy tệp `.ics`.
 6. Thời khóa biểu trên QLĐT (`app/skill_runtime/timetable_lookup/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang
    «Thời khoá biểu», `/students/learn/timetable`), đọc trong cửa sổ Chrome của app (`qldt_portal._my_timetable`, tab
    riêng, chỉ đọc). Chưa đăng nhập thì app đưa cửa sổ lên trước và chờ tối đa 2 phút, đăng nhập xong thì tự đọc tiếp;
@@ -79,25 +81,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Đối chiếu (`compare`): so các lớp đã
-  lưu còn buổi từ hôm nay (có mã lớp) với file TKB của kỳ trong `data/tkb`, báo đổi giờ, phòng, tuần học, trạng thái
-  hủy, lớp không còn trong file và buổi file có thêm. Chỉ đọc, không sửa lịch: sửa thì qua tác vụ lịch (bản nháp →
-  «Cho phép một lần»)
-- Bản nháp sửa theo file (`app/skill_runtime/timetable_lookup/task_refresh.py`, tool `draft_timetable_file_refresh`, TaskAgent `calendar_update`
-  không gọi mô hình): bản nháp sửa phòng,
-  giờ và tuần học của các lịch nhắc Telegram của lớp (còn buổi, có mã lớp) theo file TKB, dựng lại bằng đúng đường «đưa
-  lớp vào lịch»; giữ ID, tên, phút nhắc và bản sao Google. Lưu chỉ sau «Cho phép một lần» (danh sách nằm trong hash
-  xác nhận, khóa `class_refresh`); lịch đã đổi sau khi lập nháp thì bỏ qua. Lớp hủy/không còn trong file, lớp khác số
-  buổi và lớp chỉ trong hồ sơ học tập không vào nháp
-- Tự báo (hook `turn_notices`, `app/skill_runtime/timetable_lookup/task_compare.py`): khi file TKB mới nhất trong `data/tkb` đổi (tên, thời điểm
-  sửa, kích thước), lượt chat kế tiếp ở bất kỳ cuộc trò chuyện nào chạy phần đối chiếu và báo một lần các lớp đã lưu
-  lệch với file (tối đa 8 dòng, rồi «xem lại: nhắn “đối chiếu lịch học”»). Dấu file đã xét lưu ở
-  `data/timetable-compare-seen.json`; file khớp hay chưa lưu lớp nào thì im lặng
-- Route từ khóa (thứ tự 55, `app/skill_runtime/timetable_lookup/routing.py`), chạy trước mô hình hiểu ý định: câu có mốc ngày/tuần và ý hỏi lịch
-  học («hôm nay học gì», «tuần 12 học những môn gì», «lịch học tuần này») chạy `saved_days`; «xuất / tải lịch học»
-  ra nút tải `.ics`; «đối chiếu / so sánh / kiểm tra lịch học», «lịch học có bị đổi phòng / lớp nào bị hủy trong
-  tkb mới» chạy phần đối chiếu (câu sửa «đổi phòng lịch học … thành …» không khớp). Câu tạo, sửa, xóa, nhắc, đưa lịch lên Google, «trong lịch của mình», lịch thi, học kỳ và tư
-  vấn chọn môn không khớp. Ca có nhãn `timetable` trong `evals/routing/keyword_cases.jsonl`
+- Đối chiếu (`compare`), bản nháp sửa theo file (`draft_timetable_file_refresh`), tự báo khi file TKB đổi
+  (hook `turn_notices`) và route từ khóa (thứ tự 55): chi tiết ở `references/action_va_tool.md`
 - Tool chỉ đọc của vòng agent: `mcp__mcp_servers__read_timetable(query)`, tra file TKB của kỳ; `mcp__mcp_servers__read_portal_timetable()`, đọc
   thời khóa biểu trên QLĐT, chỉ chờ đăng nhập 60 giây (một lượt agent có 120 giây). Tool lập nháp
   `mcp__mcp_servers__draft_portal_timetable_calendar(codes)`: chỉ gọi khi sinh viên yêu cầu đưa các lớp vào lịch, sau

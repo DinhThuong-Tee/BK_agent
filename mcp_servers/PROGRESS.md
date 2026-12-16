@@ -43,3 +43,15 @@ tên tool đầy đủ, bảng xử lý `error_code`, bảng «script cũ → to
 
 Đợt chuyển xong. Còn lại (chủ dự án hoãn, D24): trang MCP đọc server mới, gỡ tab MCP và 13 server cũ. Script cũ không bị xóa: mọi tệp của `skills/<skill>/scripts/` nằm ở
 `app/skill_runtime/<skill>/` và vẫn chạy (D9, D17); không có `_deprecated/`.
+
+## Đợt 2 (2026-12-17): trang MCP đọc server mới, gỡ tab MCP và 13 server cũ
+
+Nền trước đợt: 3417 test qua, 1 hỏng (`test_corpus_moved_links`, của phiên khác: D27); `lint_skills.py` 0 lỗi.
+
+- [x] A. Tài liệu: B4 (timetable-lookup: `skill_view` 8840 → 7246 ký tự, chi tiết «Action và tool» chuyển nguyên văn
+  sang `skills/timetable_lookup/references/action_va_tool.md`); luật mới của `lint_skills.py`: phần `skill_view` trả
+  phải dưới 8000 ký tự (D26; cả 13 skill qua, lớn nhất personal-calendar 7838); B1 (nút `.ics` chỉ có trên giao diện
+  web, client MCP dùng `export_ics`); `test_corpus_moved_links` hỏng độc lập (D27)
+- [ ] B. Mô tả tool của vòng agent chuyển vào `tool.yaml`, prompt giống golden từng byte (R15)
+- [ ] C. Trang MCP đọc server mới (37 tool, trạng thái), test trang, E2E
+- [ ] D. Tag `pre-remove-old-servers`; gỡ tab MCP cũ và 13 server cũ; grep sạch; test, lint, E2E, vòng agent mẫu

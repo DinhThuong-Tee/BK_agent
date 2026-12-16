@@ -16,7 +16,10 @@ Exit 0 when clean, 1 with one line per problem. Checked, for each ``skills/<fold
   table, and a tool of its steps table lists the skill (or is shared: ``skills: []``);
 - the skill folder has no ``scripts/`` (the code is in app/skill_runtime/ since 4g), the text has no command running
   an old script (``python … scripts/``, ``skills/<folder>/scripts``) outside the migration table, and every repo path
-  it names in backticks exists.
+  it names in backticks exists;
+- what the agent loop's ``skill_view`` serves for the skill (its ``description`` and the body of SKILL.md,
+  skills/registry.py ``skill_document``) is shorter than ``SKILL_VIEW_LIMIT`` (8000 characters,
+  app/core/agent/tools.py): a longer one is cut (RISKS.md B4). Move details to ``references/`` and point to them.
 
 Also: every skill id in a ``tool.yaml`` is a skill, and ``mcp_servers/SKILL_TOOL_MAP.json`` / ``.md`` are current
 (``python -X utf8 -m mcp_servers.scripts.build_skill_map``).
@@ -27,6 +30,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -35,6 +40,7 @@ from mcp_servers.scripts import build_skill_map as skill_map  # noqa: E402
 
 CODES = ("INVALID_INPUT", "NOT_FOUND", "TIMEOUT", "UPSTREAM_ERROR", "PERMISSION_DENIED", "INTERNAL")
 OLD_COMMAND = re.compile(r"python[^\n`]*\bscripts/|\bskills/[a-z_]+/scripts\b|\bskills\.[a-z_]+\.scripts\b")
+SKILL_VIEW_LIMIT = 8000  # app/core/agent/tools.py; tests/skill_system/test_lint_skills_limit.py keeps them equal
 REPO_PATH = re.compile(r"`((?:app|skills|mcp_servers|scripts|config|docs|tests|web|desktop)/[^`\s<>*{}]*)`")
 
 
@@ -50,6 +56,16 @@ def _outside_migration(text: str) -> str:
         if not skipping:
             kept.append(line)
     return "\n".join(kept)
+
+
+def skill_view_text(skill_md: Path) -> str:
+    """What ``skill_view`` serves for a SKILL.md, built as skills/registry.py ``skill_document`` builds it (without
+    importing the app): the front matter's ``description``, then the body."""
+    text = skill_md.read_text(encoding="utf-8").replace("\r\n", "\n")
+    end = text.index("\n---\n", 3)
+    front = yaml.safe_load(text[3:end]) or {}
+    body = text[end + len("\n---\n"):].strip()
+    return f"Mô tả (khi nào dùng):\n{str(front.get('description', '')).strip()}\n\n{body}"
 
 
 def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path) -> list[str]:
@@ -89,6 +105,10 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
     for name, manifest in tools.items():
         if doc.id in (manifest.get("skills") or []) and name not in in_steps:
             problems.append(f"{where}: tool {name} ghi skill {doc.id} trong tool.yaml nhưng không có trong bảng các bước")
+    shown = len(skill_view_text(skills_dir / doc.folder / "SKILL.md"))
+    if shown >= SKILL_VIEW_LIMIT:
+        problems.append(f"{where}: skill_view trả {shown} ký tự, phải dưới {SKILL_VIEW_LIMIT} (bị cắt phần cuối): "
+                        "chuyển phần chi tiết sang references/ và trỏ tới")
     text = _outside_migration(doc.text)
     for match in OLD_COMMAND.finditer(text):
         problems.append(f"{where}: còn lệnh hay đường dẫn script cũ «{match.group(0)}» ngoài bảng chuyển đổi")

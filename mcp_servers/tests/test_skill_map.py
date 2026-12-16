@@ -69,6 +69,7 @@ def test_a_good_skill_passes(repo) -> None:
     (skill_md("| 1 | `mcp__mcp_servers__look` | `q` | x |", "Xem `app/khong_co.py`."), "không tồn tại"),
     (skill_md("| 1 | `mcp__mcp_servers__look` | `q` | x |", migration=""), "thiếu bảng chuyển đổi"),
     ("---\nid: demo\nname: Demo\ndescription: Thử.\n---\n\n# Demo\n", "thiếu mục"),
+    (skill_md("| 1 | `mcp__mcp_servers__look` | `q` | x |", "x" * 8000), "phải dưới 8000"),
 ])
 def test_each_mistake_is_caught(repo, text, words) -> None:
     lint, _ = repo

@@ -4,7 +4,7 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 
 | # | Loại | Nội dung | Trạng thái |
 |---|---|---|---|
-| B1 | Bug có sẵn | `classes_on` với «xuất» trả lời nhắc nút tải `.ics`, nút này không có khi gọi qua MCP (`saved_days.export_answer`) | Giữ nguyên; client MCP dùng `export_ics` |
+| B1 | Bug có sẵn | `classes_on` với «xuất» trả lời nhắc nút tải `.ics`, nút này không có khi gọi qua MCP (`saved_days.export_answer`) | Code giữ nguyên (không đổi logic). Đợt 2: `SKILL.md` của timetable_lookup ghi nút chỉ có trên giao diện web, client MCP dùng `export_ics` (bảng các bước và bước 5) |
 | B2 | Test chập chờn | `tests/skill_system/test_skill_scripts.py::test_a_script_blocked_in_a_host_call_is_killed` (thời gian) và `test_enabled_catalogue_is_cached_until_the_skills_change` (mtime): đôi khi hỏng khi chạy cả bộ, chạy riêng thì qua | Không liên quan đợt chuyển |
 | B3 | Test hỏng do phiên khác | `tests/corpus/test_corpus_moved_links.py` hỏng vì thay đổi chưa commit của một phiên khác trong `config/moved_links.json` | Không phải của đợt này |
 | R1 | Vận hành | Tool `runs: app` chỉ chạy khi app chạy ở 8000; `ping`/`/readyz` báo `app_upstream` | Đã có |
@@ -14,7 +14,7 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 | R6 | Dữ liệu cá nhân | Tool đọc của server mới trả dữ liệu cá nhân cho mọi client ở 127.0.0.1:8001 | Đóng bằng D6 (công tắc theo server cũ) |
 | R7 | Giới hạn | `SKILL.md` của personal_calendar gần trần `SKILL_VIEW_LIMIT` 8000 ký tự của `skill_view`; viết thêm phải rút chữ khác | Sau bước 6: 7961 ký tự (test `test_agent_skill_view.py` giữ `truncated: false`) |
 | R8 | Hành vi | Schema của tool mới chặt hơn tool MCP cũ (khóa lạ trong `events`, giờ `HH:MM`, `project_id` chỉ chữ/số/gạch) | Có ý; test so với model Pydantic cũ cho ca hợp lệ |
-| B4 | Bug có sẵn | Thân `SKILL.md` của timetable_lookup dài hơn `SKILL_VIEW_LIMIT` (9420 ký tự): `skill_view` cắt mất phần cuối từ trước đợt chuyển | Giảm còn 8994 ký tự khi rút gọn mục «Code» và «Tool MCP» (D16): vẫn cắt khoảng 1000 ký tự cuối (cuối «Action và tool», «Code»); mục mới ở đầu không bị cắt. Rút thêm là sửa chữ hướng dẫn của vòng agent: để chủ dự án quyết |
+| B4 | Bug có sẵn | Thân `SKILL.md` của timetable_lookup dài hơn `SKILL_VIEW_LIMIT`: `skill_view` cắt phần cuối | Đóng (đợt 2): 8840 → 7246 ký tự; chi tiết «Action và tool» (đối chiếu, nháp sửa theo file, hook `turn_notices`, route từ khóa) chuyển nguyên văn sang `references/action_va_tool.md`, `SKILL.md` trỏ tới; `lint_skills.py` chặn tái phát (D26) |
 | R9 | Hành vi vòng agent | Thân `SKILL.md` có thêm mục cho client MCP; vòng agent của app đọc nó qua `skill_view` nhưng không có tool `mcp__mcp_servers__*` | Câu mở đầu của mục nói rõ (D15); tên tool không có trong danh mục thì vòng agent không gọi được |
 | R10 | Phiên khác | Phiên đang sửa `calendar_turns.py` / `test_telegram_calendar.py` (chưa commit) sẽ thấy tệp ở `app/skill_runtime/personal_calendar/` thay vì `skills/personal_calendar/scripts/` | Thay đổi của họ giữ nguyên trong tệp ở chỗ mới (D19) |
 | R11 | Đường dẫn trong tài liệu lịch sử | `docs/archive/`, nhật ký `docs/bk_agent_progress.md`, `evals/` và `notes/` vẫn ghi `skills/<skill>/scripts/` | Có ý: lịch sử không viết lại |
