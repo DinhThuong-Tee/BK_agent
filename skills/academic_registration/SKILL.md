@@ -23,9 +23,32 @@ actions:
 
 Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi đăng ký/hủy lớp trên QLĐT, và thêm/xóa mã học phần rồi gửi ở trang Đăng ký học phần của ctt-sis, sau khi sinh viên chốt; sinh viên chỉ đăng nhập (và tích reCAPTCHA ở QLĐT).
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool». Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__plan_classes` | `course_codes`, `semester`, `cohort`, `wishes` | Xếp lớp không trùng giờ từ TKB của trường |
+| 2 | `mcp__mcp_servers__draft_registration` | `operation`, `kind`, `items`, `semester` | Nháp đăng ký/hủy lớp trên cổng QLĐT |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/academic_registration/scripts/api_tools.py` | `mcp__mcp_servers__plan_classes` |
+| `skills/academic_registration/scripts/agent_tools.py` | `mcp__mcp_servers__draft_registration` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -57,24 +80,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code dùng lại được của skill này là tool MCP của server `academic_registration` (`mcp_servers/academic_registration/`, `http://127.0.0.1:8000/mcp/academic_registration`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `academic_registration`, `http://127.0.0.1:8000/mcp/academic_registration`), không chạy thẳng script: `mcp__academic_registration__draft_registration`, `mcp__academic_registration__plan_classes`.
 
-- `mcp__academic_registration__draft_registration`: Đăng ký hoặc hủy lớp trên cổng QLĐT (kind=class), hoặc học phần ở trang Đăng ký học phần của ctt-sis (kind=course), cho chính sinh viên. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP; sau đó sinh viên đăng nhập (và tích reCAPTCHA ở QLĐT) và bấm «Tiếp tục» ở đó.
-- `mcp__academic_registration__plan_classes`: Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học.
+## Code
 
-## Code (`app/skill_runtime/academic_registration/`)
-
-Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng hai tool này:
-`mcp__mcp_servers__plan_classes` (chạy trong tiến trình server, chỉ đọc file TKB) và
-`mcp__mcp_servers__draft_registration` (chuyển về app: bản nháp chờ «Cho phép một lần» rồi «Tiếp tục» trên trang MCP;
-chỉ chạy khi server `academic_registration` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app
-vẫn gọi tên cũ cho tới bước 4h; `api_tools.py` đã deprecated. Bảng lớp QLĐT, chọn tổ hợp lớp (`class_table.py`) và file
-TKB của kỳ (`timetable.py`) nằm ở `mcp_servers/services/academic_registration/`.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `api_tools.py`
-- `qldt_portal.py`
-- `skill.py`
-- `task_registration.py`
+`app/skill_runtime/academic_registration/` (app), `mcp_servers/services/academic_registration/` (tool); việc của từng tệp ghi ở docstring đầu tệp.
