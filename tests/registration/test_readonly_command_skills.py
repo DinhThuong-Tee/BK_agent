@@ -10,7 +10,7 @@ from unittest.mock import patch
 import pytest
 from app.core.chat import commands
 from app.core.tasks.helpers import reply
-from skills.academic_progress.scripts import portal, portal_summary
+from app.skill_runtime.academic_progress import portal, portal_summary
 from mcp_servers.services.academic_progress import progress
 from skills.academic_registration.scripts import qldt_portal
 from mcp_servers.services.academic_registration import timetable

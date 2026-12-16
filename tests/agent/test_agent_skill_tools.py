@@ -10,7 +10,7 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.skills.api import AgentTool, Skill, ToolArguments
 from skills import registry
-from skills.academic_progress.scripts import agent_tools as progress_tools
+from app.skill_runtime.academic_progress import agent_tools as progress_tools
 from skills.custom_skills.scripts import agent_tools as user_skill_tools
 from skills.timetable_lookup.scripts import agent_tools as timetable_tools
 

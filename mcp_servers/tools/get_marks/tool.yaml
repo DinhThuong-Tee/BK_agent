@@ -7,7 +7,7 @@ description: >
 skills: [academic-progress]
 endpoint: { method: POST, path: /tools/get_marks }
 handler: handler:run
-upstream: "app: POST /v1/tools/academic-progress/get_marks (skills/academic_progress/scripts/portal_marks.command_answer)"
+upstream: "app: POST /v1/tools/academic-progress/get_marks (app/skill_runtime/academic_progress/portal_marks.command_answer)"
 inputSchema:
   type: object
   properties: {}

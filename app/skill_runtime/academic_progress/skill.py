@@ -4,7 +4,7 @@ Left out of the intent prompt until a paid eval adds it (docs/skill_expansion_pl
 the main path through MCP. The /tiendo command is gone (owner, 2026-12-11).
 """
 from app.core.skills.api import Skill
-from skills.academic_progress.scripts.agent_tools import DRAFT_SAVE_MARKS, ESTIMATE_PROGRESS, GET_GPA, GET_MARKS, GET_PROGRAM
+from app.skill_runtime.academic_progress.agent_tools import DRAFT_SAVE_MARKS, ESTIMATE_PROGRESS, GET_GPA, GET_MARKS, GET_PROGRAM
 
 SKILL = Skill(
     id='academic-progress',

@@ -156,7 +156,7 @@ class SisPagesMixin:
         return {"status": "finished", **got}
 
     def _course_marks(self, wait_for_sign_in=0, should_stop=None):
-        """The records of ``MARKS_SCRIPT`` (skills/academic_progress/scripts/portal_marks.py reads them)."""
+        """The records of ``MARKS_SCRIPT`` (app/skill_runtime/academic_progress/portal_marks.py reads them)."""
         got = self._sis_read(MARKS_URL, MARKS_SCRIPT, "Không thấy bảng điểm trên trang ctt-sis; app dừng lại, không "
                              "đọc gì.", wait_for_sign_in, should_stop)
         if got["status"] != "finished":
@@ -164,7 +164,7 @@ class SisPagesMixin:
         return {"status": "finished", "records": got.get("records") or []}
 
     def _program(self, wait_for_sign_in=0, should_stop=None):
-        """The records and group rows of ``PROGRAM_SCRIPT`` (skills/academic_progress/scripts/portal_program.py)."""
+        """The records and group rows of ``PROGRAM_SCRIPT`` (app/skill_runtime/academic_progress/portal_program.py)."""
         got = self._sis_read(PROGRAM_URL, PROGRAM_SCRIPT, "Không thấy bảng chương trình đào tạo trên trang ctt-sis; "
                              "app dừng lại, không đọc gì.", wait_for_sign_in, should_stop)
         if got["status"] != "finished":

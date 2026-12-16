@@ -10,7 +10,7 @@ import contextvars
 from pathlib import Path
 
 from app.core import progress as steps
-from skills.academic_progress.scripts import portal
+from app.skill_runtime.academic_progress import portal
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from mcp_servers.services.academic_progress import progress
 

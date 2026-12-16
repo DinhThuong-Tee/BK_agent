@@ -15,7 +15,7 @@ agent loop calls the server (4h).
 from __future__ import annotations
 
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolRetry, ToolStop
-from skills.academic_progress.scripts import portal_marks, portal_program, portal_summary
+from app.skill_runtime.academic_progress import portal_marks, portal_program, portal_summary
 from mcp_servers.services.academic_progress import progress
 
 

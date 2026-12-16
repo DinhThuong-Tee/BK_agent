@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.tools.estimate_progress import handler
-from skills.academic_progress.scripts import agent_tools
+from app.skill_runtime.academic_progress import agent_tools
 
 CONTEXT = SimpleNamespace(config=Config())
 PROFILES = {

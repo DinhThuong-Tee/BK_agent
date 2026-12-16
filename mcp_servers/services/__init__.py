@@ -8,7 +8,7 @@ does; no code here.
   app/skill_runtime/study_profile/ on 2026-12-16).
 - ``timetable_lookup``: the timetable file lookup, the saved classes of a day or week, and their comparison (moved
   from skills/timetable_lookup/scripts/ on 2026-12-16).
-- ``academic_progress``: the CPA estimate from the saved grades (moved from skills/academic_progress/scripts/).
+- ``academic_progress``: the CPA estimate from the saved grades (moved from app/skill_runtime/academic_progress/).
 - ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
   skills/academic_registration/scripts/).
 - ``personal_calendar``: the event shape, the offline event grammar and the .ics file (moved from

@@ -56,7 +56,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `aca
 - `mcp__academic_progress__get_marks`: Lấy điểm từng môn của chính sinh viên trên ctt-sis (điểm quá trình, điểm thi, điểm chữ, cả các lần học lại).
 - `mcp__academic_progress__get_program`: Lấy chương trình đào tạo của chính sinh viên trên ctt-sis: môn theo loại học phần, học kỳ khuyến nghị, tín chỉ, điểm chữ khi đã học, tín chỉ từng nhóm.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/academic_progress/`)
 
 Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng bốn tool này:
 `mcp__mcp_servers__estimate_progress` (chạy trong tiến trình server, đọc hồ sơ trên máy), `mcp__mcp_servers__get_gpa`,

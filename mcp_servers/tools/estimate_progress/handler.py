@@ -1,5 +1,5 @@
 """Tool ``estimate_progress`` (skill academic-progress). Same result as the app's ``estimate_progress``
-(skills/academic_progress/scripts/agent_tools.py ``run``): progress.answer, the CPA computed from the saved grades with
+(app/skill_runtime/academic_progress/agent_tools.py ``run``): progress.answer, the CPA computed from the saved grades with
 the current regulation's grade table, read from the corpus. It never opens the portal (that is ``get_gpa``).
 """
 from __future__ import annotations

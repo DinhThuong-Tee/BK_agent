@@ -18,7 +18,7 @@ from app.core.skills.api import ToolRetry, ToolStop
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
-from skills.academic_progress.scripts import agent_tools, portal_marks, portal_summary
+from app.skill_runtime.academic_progress import agent_tools, portal_marks, portal_summary
 from skills.academic_registration.scripts import qldt_portal, sis_pages
 from mcp_servers.services.study_profile import private_graph
 
