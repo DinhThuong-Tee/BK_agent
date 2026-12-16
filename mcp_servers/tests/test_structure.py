@@ -41,14 +41,15 @@ def test_core_never_imports_the_app_or_skills() -> None:
     assert not bad, bad
 
 
-# Server code (services/, tools/, not tests) may import skill code only here, and the list only shrinks: skill folders
-# are to hold no code (owner, 2026-12-16), so the server must not run code that sits in one. What is left is app
-# runtime that moves out of skills/ in 4g (docs/mcp_server_plan.md).
+# Server code (services/, tools/, not tests) may import skill runtime code only here, and the list only shrinks: skill
+# folders hold no code (owner, 2026-12-16); what the skills still run in the app process (mixins, routes, workers) sits
+# in app/skill_runtime/<skill>/ since 4g (docs/mcp_server_plan.md), and the server reads only these parts of it.
+SKILL_CODE = ("skills", "app.skill_runtime")
 SKILL_IMPORTS_LEFT = {
-    # The calendar store (and its Telegram worker) stays in the app until 4g; these services read it.
+    # The calendar store (and its Telegram worker) stays in the app; these services read it.
     "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.telegram_calendar"},
     "services/personal_calendar/ics.py": {"skills.personal_calendar.scripts.telegram_calendar"},
-    # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it until 4g.
+    # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it.
     "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration"},
     "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration"},
 }
@@ -57,11 +58,12 @@ SKILL_IMPORTS_LEFT = {
 def skill_imports(path: Path) -> set[str]:
     found = set()
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-        if isinstance(node, ast.ImportFrom) and node.module and not node.level and node.module.startswith("skills"):
+        if isinstance(node, ast.ImportFrom) and node.module and not node.level and node.module.startswith(SKILL_CODE):
             found |= ({f"{node.module}.{alias.name}" for alias in node.names}
-                      if node.module.endswith(".scripts") else {node.module})
+                      if node.module.endswith(".scripts") or node.module.count(".") == 2
+                      and node.module.startswith("app.") else {node.module})
         elif isinstance(node, ast.Import):
-            found |= {alias.name for alias in node.names if alias.name.startswith("skills")}
+            found |= {alias.name for alias in node.names if alias.name.startswith(SKILL_CODE)}
     return found
 
 

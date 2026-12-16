@@ -22,13 +22,14 @@ def test_catalogue_is_unchanged_from_the_old_builtin_list():
 
 
 def test_every_skill_folder_declares_its_skill():
-    """skills/<folder>/: SKILL.md (required), references/, scripts/ with the code and its skill.py."""
+    """skills/<folder>/: SKILL.md (required) and references/; the code and its skill.py in app/skill_runtime/<folder>/."""
     folders = {path.parent.name for path in SKILLSET.glob("*/__init__.py")}
     assert folders == {folder_of(skill) for skill in registry.SKILLS}
     for skill in registry.SKILLS:
         folder = SKILLSET / folder_of(skill)
         assert (folder / "SKILL.md").is_file(), folder
-        assert (folder / "scripts" / "skill.py").is_file(), folder
+        moved = (ROOT / "app" / "skill_runtime" / folder_of(skill) / "skill.py").is_file()  # TODO(4g): only this
+        assert moved != (folder / "scripts").exists(), folder
         assert (folder / "references").is_dir(), folder
 
 

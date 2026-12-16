@@ -1,6 +1,6 @@
 """Declaration of the built-in skill `student-workflows` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill, TaskAction
-from skills.student_workflows.scripts.agent_tools import SHOW_WAITING_DRAFT
+from app.skill_runtime.student_workflows.agent_tools import SHOW_WAITING_DRAFT
 
 SKILL = Skill(
     id='student-workflows',

@@ -50,12 +50,12 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Action `agent_run`
 - Action `tasks_list`
 - Action `task_switch`
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `show_waiting_draft` hiện lại thẻ
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/student_workflows/agent_tools.py`): `show_waiting_draft` hiện lại thẻ
   của bản nháp đang chờ khi sinh viên nói về nó bằng một câu dài ("thôi hủy cái vừa rồi nha", "ừ cứ tiếp tục đi"), như
   khi gõ "tiếp tục"; sinh viên tự bấm «Cho phép một lần» hoặc «Hủy». Agent không bao giờ chốt hay hủy thay sinh viên;
   "chốt" / "hủy" gõ riêng do code đọc.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/student_workflows/`)
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 

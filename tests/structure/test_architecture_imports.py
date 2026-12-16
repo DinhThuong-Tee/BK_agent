@@ -28,7 +28,7 @@ from unittest.mock import patch
 from app.main import app
 
 REPO = Path(__file__).resolve().parents[2]
-PACKAGES = ("app", "skills")  # top-level packages checked here; skills/<skill>/scripts/ holds each skill's code
+PACKAGES = ("app", "skills")  # top-level packages checked here; app/skill_runtime/<skill>/ holds each skill's code
 
 CONTRACTS = {"app.schemas", "app.core.skills.api", "mcp_servers.services.personal_calendar.models"}
 PLATFORM = {f"app.core.{name}" for name in (
@@ -70,6 +70,8 @@ def kind(module: str) -> str | None:
     parts = module.split(".")
     if len(parts) >= 3 and parts[0] == "skills":
         return "skill:" + parts[1]
+    if len(parts) >= 3 and parts[:2] == ["app", "skill_runtime"]:  # a skill's code, out of its folder since 4g
+        return "skill:" + parts[2]
     if len(parts) >= 2 and parts[0] == "app":
         return PACKAGE_KINDS.get(parts[1])
     return None
