@@ -110,7 +110,7 @@ Registry: chế độ runtime loại tool lỗi, ghi log và `/readyz` + `ping` 
 |---|---|---|---|
 | 1 | Kiểm kê | xong | Mục «Kiểm kê» |
 | 2–3 | Khung: registry, executor, chuẩn lỗi, sandbox, jobs, upstream, giao thức, health/metrics/jobs, `ping`, `_template`, `new_tool.py` | xong | 68 test `mcp_servers/`. Server chạy thật ở 8001; cổng bận thì thoát 1 |
-| 4a | Chuyển wayfinding (`find_place`, `get_directions`, `next_class`) | chưa | Đợt đầu: logic thuần, ít phụ thuộc |
+| 4a | Chuyển wayfinding (`find_place`, `get_directions`, `next_class`) | xong phần tool; chờ chủ dự án xác nhận để chuyển module logic | Ba thư mục tool, `runs: local`. Characterization test ghim kết quả code cũ, rồi so handler mới với `api_tools.py` cũ trên 9 địa điểm, 9 tuyến × 5 lịch mẫu, và đầu vào sai bị từ chối như pydantic cũ (80 test). `api_tools.py` ghi deprecated, không đổi. Handler còn gọi `skills/wayfinding/scripts/` (`places`, `directions`, `next_class`): chuyển chúng sang `mcp_servers/services/wayfinding/` là xóa tệp cũ, nên chờ xác nhận. Ảnh tuyến đường vẽ vào `data/wayfinding/out`, app 8000 phục vụ; `next_class` tự đọc hai kho SQLite (migration an toàn nhiều tiến trình) |
 | 4b | study_profile, timetable_lookup | chưa | |
 | 4c | academic_progress, academic_registration | chưa | Đọc cổng là `runs: app` |
 | 4d | personal_calendar | chưa | `scratch` của lượt: vòng agent giữ chạy trong tiến trình (rủi ro R2) |

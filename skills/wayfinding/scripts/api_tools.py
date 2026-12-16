@@ -3,6 +3,10 @@
 Read only, the same code as the keyword route and show_directions: places and routes from config/wayfinding/ (OpenStreetMap data, no map
 service). An answer that drew a route gives the image's address on this app (``/v1/wayfinding/image/<id>``); the
 chat's origin picker card is left out, its question stays in the text.
+
+Deprecated (2026-12-16, docs/mcp_server_plan.md bước 4a): replaced by the tools find_place, get_directions and
+next_class of the MCP server mcp_servers (mcp_servers/tools/<tool>/, same results, tests there compare both). Kept,
+unchanged, while the app's agent and the old MCP tab still call it; removed only after the owner confirms (bước 4h).
 """
 from __future__ import annotations
 

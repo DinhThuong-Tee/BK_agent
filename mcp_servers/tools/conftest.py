@@ -1,0 +1,16 @@
+"""Tool tests never touch the student's real data: what the tools read or write moves to a temporary folder (as
+tests/conftest.py does for the app's tests). Add a path here when a tool reads a new store."""
+from __future__ import annotations
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _isolate_tool_data(tmp_path, monkeypatch):
+    from skills.personal_calendar.scripts import telegram_calendar
+    from skills.study_profile.scripts import private_graph
+    from skills.wayfinding.scripts import render
+
+    monkeypatch.setattr(render, "OUT", tmp_path / "wayfinding" / "out")
+    monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
+    monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")

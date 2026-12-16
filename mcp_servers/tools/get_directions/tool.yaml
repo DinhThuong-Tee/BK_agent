@@ -1,0 +1,38 @@
+name: get_directions
+title: Chỉ đường đi bộ trong khu Bách khoa
+version: 1.0.0
+description: >
+  Chỉ đường đi bộ trong khu Bách khoa tới một tòa, phòng hay mốc, bằng chữ, kèm link Google Maps và địa chỉ ảnh
+  tuyến đường khi vẽ được. Dùng khi sinh viên hỏi đường tới một nơi; destination có thể là «lớp tiếp theo» (phòng
+  của buổi học sắp tới trong lịch đã lưu). Thiếu hoặc không nhận ra điểm đi thì found=false và text hỏi lại: hỏi
+  sinh viên rồi gọi lại với origin. Không dùng chỉ để biết một nơi ở đâu (gọi find_place) hay cho nơi ngoài phường
+  Bách Khoa. Ảnh do app BK-Agent phục vụ. Được dùng bởi skill: wayfinding.
+skills: [wayfinding]
+endpoint: { method: POST, path: /tools/get_directions }
+handler: handler:run
+upstream: "logic: skills/wayfinding/scripts/directions.answer (chuyển sang services sau khi chủ dự án xác nhận)"
+inputSchema:
+  type: object
+  properties:
+    destination:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: 'Nơi đến: tòa, phòng, mốc hay "lớp tiếp theo"'
+    origin:
+      type: string
+      maxLength: 120
+      default: ""
+      description: "Điểm đi: cổng, tòa, mốc hay số nhà; rỗng thì text hỏi lại"
+  required: [destination]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean, description: true khi đã có tuyến đường }
+    text: { type: string, description: Câu trả lời hoặc câu hỏi lại cho sinh viên (Markdown) }
+    images: { type: array, items: { type: string }, description: Địa chỉ ảnh tuyến đường trên app (127.0.0.1:8000) }
+  required: [found, text, images]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local

@@ -1,0 +1,33 @@
+name: find_place
+title: Tìm địa điểm trong khu Bách khoa
+version: 1.0.0
+description: >
+  Tìm một tòa, phòng hay mốc trong khu Bách khoa: tên, tầng (với phòng), tọa độ và cổng gần nhất.
+  Dùng khi sinh viên hỏi một nơi ở đâu («D9 ở đâu», «phòng D3-5 301 tầng mấy»). Không dùng để chỉ đường
+  (gọi get_directions) hay cho nơi ngoài phường Bách Khoa. Không nhận ra thì found=false và text nói phạm vi.
+  Chỉ đọc dữ liệu bản đồ trên máy. Được dùng bởi skill: wayfinding.
+skills: [wayfinding]
+endpoint: { method: POST, path: /tools/find_place }
+handler: handler:run
+upstream: "logic: skills/wayfinding/scripts/places.py, directions.where (chuyển sang services sau khi chủ dự án xác nhận)"
+inputSchema:
+  type: object
+  properties:
+    text:
+      type: string
+      minLength: 1
+      maxLength: 120
+      description: 'Tòa, phòng hay mốc: "D9", "D3-5 301", "thư viện"'
+  required: [text]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Câu trả lời cho sinh viên (Markdown) }
+    lat: { type: number }
+    lon: { type: number }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 10
+runs: local
