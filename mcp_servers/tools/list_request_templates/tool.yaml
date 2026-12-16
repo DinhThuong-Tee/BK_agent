@@ -23,3 +23,4 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
+switch: student_requests

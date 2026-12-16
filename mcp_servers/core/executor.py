@@ -1,7 +1,8 @@
 """The one way a tool runs (docs/mcp_server_plan.md, «Executor»): MCP ``tools/call`` and the tool's HTTP route both
 call ``Executor.call``, so they behave the same.
 
-1. size of the arguments (``max_input_bytes``), then the input schema: a bad call never reaches the handler;
+1. size of the arguments (``max_input_bytes``), then the input schema: a bad call never reaches the handler; then
+   the student's «Cho agent ngoài gọi» switch the tool names (``switch``, core/switches.py): off is PERMISSION_DENIED;
 2. a slot of the tool's ``max_concurrency`` (waits at most 5 s, else TIMEOUT: the tool is busy);
 3. the handler on the pool, waited for at most the tool's ``timeout_s``. A handler that runs over keeps its slot until
    it really ends, so a hung tool cannot pile up threads; its late result is dropped;
@@ -23,7 +24,7 @@ from pathlib import Path
 from typing import Callable
 
 from mcp_servers.core import logging as mcp_logging
-from mcp_servers.core import sandbox
+from mcp_servers.core import sandbox, switches
 from mcp_servers.core.config import Config
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.jobs import Jobs
@@ -157,6 +158,7 @@ class Executor:
         started = time.perf_counter()
         try:
             arguments = self._checked_input(tool, arguments)
+            self._checked_switch(tool)
         except ToolError as failure:
             outcome.error = failure
             return self._done(outcome, started)
@@ -188,6 +190,12 @@ class Executor:
             raise ToolError(ErrorCode.INVALID_INPUT, "Tham số sai: " + "; ".join(parts),
                             f"Sửa theo inputSchema của tool {tool.name} rồi gọi lại tối đa 1 lần.")
         return arguments
+
+    def _checked_switch(self, tool: Tool) -> None:
+        server = tool.manifest.switch
+        if server and not switches.is_on(self.config.switch_root, server):
+            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Server {server} của BK-Agent chưa bật «Cho agent ngoài gọi», "
+                            f"nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
 
     def _run(self, tool: Tool, arguments: dict, outcome: Outcome) -> Outcome:
         slot = self._slots[tool.name]

@@ -40,3 +40,4 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 120
 runs: app
+switch: student_qa

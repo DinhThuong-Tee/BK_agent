@@ -39,3 +39,4 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
+switch: study_profile

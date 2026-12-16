@@ -31,3 +31,4 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 10
 runs: local
+switch: wayfinding

@@ -22,3 +22,4 @@ annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
 timeout_s: 300
 max_concurrency: 1
 runs: app
+switch: academic_progress

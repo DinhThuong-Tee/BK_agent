@@ -31,4 +31,5 @@ annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: fals
 timeout_s: 240
 max_concurrency: 2
 runs: app
+switch: timetable_lookup
 approval: draft

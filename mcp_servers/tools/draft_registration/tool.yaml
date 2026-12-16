@@ -57,4 +57,5 @@ annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false
 timeout_s: 3600
 max_concurrency: 1
 runs: app
+switch: academic_registration
 approval: draft

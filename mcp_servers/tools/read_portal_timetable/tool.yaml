@@ -26,3 +26,4 @@ annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
 timeout_s: 120
 max_concurrency: 1
 runs: app
+switch: timetable_lookup

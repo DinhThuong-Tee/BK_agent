@@ -32,3 +32,4 @@ timeout_s: 60
 max_concurrency: 2
 max_input_bytes: 7000000
 runs: local
+switch: document_reader

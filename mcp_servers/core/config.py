@@ -43,6 +43,8 @@ class Config:
     workers: int = 16
     upstream_timeout_s: float = 30.0
     results_dir: Path = ROOT / "data" / "mcp_results"
+    # The app's MCP servers whose «Cho agent ngoài gọi» switch a tool names (tool.yaml ``switch``; core/switches.py).
+    switch_root: Path = ROOT / "mcp_servers"
     allowed_roots: tuple[Path, ...] = (ROOT / "data",)  # sandbox.resolve: the only folders a path argument may name
 
 

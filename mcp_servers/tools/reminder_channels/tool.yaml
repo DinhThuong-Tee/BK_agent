@@ -33,3 +33,4 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true }
 timeout_s: 30
 runs: app
+switch: personal_calendar

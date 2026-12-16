@@ -17,3 +17,11 @@ def _isolate_tool_data(tmp_path, monkeypatch):
     monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
     monkeypatch.setattr(timetable, "FOLDER", tmp_path / "tkb")  # the term's timetable files (data/tkb)
     timetable._cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def _switches_on(monkeypatch):
+    """Each tool's own tests run it as if the student had switched its server on (R6); test_switches.py checks off."""
+    from mcp_servers.core import switches
+
+    monkeypatch.setattr(switches, "is_on", lambda root, server: True)

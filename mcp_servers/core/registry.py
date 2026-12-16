@@ -70,6 +70,8 @@ class Manifest(BaseModel):
     timeout_s: float | None = Field(None, gt=0)
     max_concurrency: int = Field(4, ge=1, le=64)
     max_input_bytes: int | None = Field(None, gt=0)  # this tool's arguments; default config.max_input_bytes
+    # The app's MCP server whose «Cho agent ngoài gọi» switch must be on for a call (core/switches.py).
+    switch: str | None = Field(None, pattern=r"^[a-z][a-z0-9_]{0,39}$")
     async_job: bool = False
     supports_dry_run: bool = False
     env_required: list[str] = Field(default_factory=list)
@@ -183,6 +185,8 @@ def _load_one(config: Config, folder: Path, env: Mapping[str, str]) -> Tool:
         raise ValueError([f"{'.'.join(map(str, error['loc'])) or MANIFEST}: {error['msg']}"
                           for error in failure.errors()]) from None
     problems = _manifest_problems(manifest, folder.name, env)
+    if manifest.switch and not (config.switch_root / manifest.switch / "server.yaml").is_file():
+        problems.append(f"switch: không có server «{manifest.switch}» (mcp_servers/{manifest.switch}/server.yaml)")
     if problems:
         raise ValueError(problems)
     try:
