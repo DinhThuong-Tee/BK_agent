@@ -1,6 +1,7 @@
 // The form of one MCP tool: name, description (what tells an agent when to call it), the app endpoint it wraps and
 // its input params. Saved as mcp_servers/<server>/tools/<tool>.yaml by PUT /v1/mcp/servers/<server>/tools/<tool>;
-// the server checks the endpoint again (only this app's routes, never mail, chat or MCP itself).
+// the server checks the endpoint again (only this app's routes, never mail, chat or MCP itself). Shown inside
+// ToolDialog, whose head carries the title.
 import { useMemo, useState } from "react";
 import { api } from "../api/client";
 import { NAME, PARAM_TYPES, SCALAR_TYPES, type Endpoint, type Param, type ParamType, type ScalarType, type Tool } from "./types";
@@ -56,7 +57,6 @@ export function ToolEditor({ server, tool, endpoints, onSaved, onCancel }: {
   return (
     <form className="mcp-editor" aria-label={tool ? `Sửa tool ${tool.name}` : "Thêm tool"}
           onSubmit={event => { event.preventDefault(); void save(); }}>
-      <h3>{tool ? `Sửa tool ${tool.full_name}` : `Thêm tool vào ${server}`}</h3>
       <label>Tên tool
         <input value={name} disabled={!!tool} placeholder="get_gpa" onChange={event => setName(event.target.value)} />
         <small>Agent thấy tên <code>mcp__{server}__{name || "…"}</code></small>

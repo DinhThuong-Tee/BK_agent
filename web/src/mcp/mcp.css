@@ -43,4 +43,11 @@
 .mcp-editor .mcp-check { display:flex; align-items:center; gap:4px; font-weight:400; white-space:nowrap; }
 .mcp-params > .mbtn { justify-self:start; }
 @media (max-width: 700px) { .mcp-server-head { flex-direction:column; } .mcp-param { grid-template-columns:1fr 1fr; } }
+.mcp-tool .mcp-tool-name { margin:0; }
+.mcp-tool { align-items:center; }
+/* ToolDialog: the whole tool in a popup; the editor inside sits flat, without its own frame */
+.mcp-tool-dialog { width:min(820px,calc(100vw - 28px)); }
+.mcp-tool-dialog .bk-dialog-head { margin-bottom:12px; }
+.mcp-tool-dialog .mcp-editor { margin:0; padding:0; border:0; background:transparent; }
+.mcp-tool-dialog .skill-code { max-height:50vh; overflow:auto; }
 .mcp-editor .mcp-kind { display:flex; gap:16px; border:0; padding:0; margin:0; }

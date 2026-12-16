@@ -40,8 +40,8 @@ describe("McpPage", () => {
     expect(screen.getByText("MCP là gì?")).toBeTruthy();
     expect(await screen.findByText("mcp__bk_agent__search_regulations")).toBeTruthy();
     expect(screen.getByText("chỉ đọc")).toBeTruthy();
-    expect(screen.getByText("POST http://127.0.0.1:8000/retrieval")).toBeTruthy();
-    expect(screen.getByText("query: string*")).toBeTruthy();
+    expect(screen.queryByText("Tra cứu quy chế")).toBeNull();  // the list shows only the tool's name
+    expect(screen.queryByText("http://127.0.0.1:8000/mcp/bk_agent")).toBeNull();  // the address: only in «Sửa»
     expect(screen.getByText("/hoi")).toBeTruthy();
     expect(screen.getByText("student-qa")).toBeTruthy();
     expect(screen.getByText("có sẵn")).toBeTruthy();
@@ -53,6 +53,20 @@ describe("McpPage", () => {
     expect(screen.queryByText("Đang chờ bạn duyệt")).toBeNull();
   });
 
+  it("opens the whole tool in a popup from «Sửa» and closes it with «Hủy»", async () => {
+    server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS, "GET /v1/mcp/calls": () => ({ calls: [] }) });
+    render(<McpPage />);
+    const item = (await screen.findByText("mcp__bk_agent__search_regulations")).closest("li") as HTMLElement;
+    fireEvent.click(within(item).getByRole("button", { name: "Sửa" }));
+    const dialog = screen.getByRole("dialog", { name: "Sửa tool mcp__bk_agent__search_regulations" });
+    expect((within(dialog).getByPlaceholderText("Lấy bảng điểm sinh viên") as HTMLTextAreaElement).value).toBe("Tra cứu quy chế");
+    expect((within(dialog).getByRole("combobox", { name: /Endpoint/ }) as HTMLSelectElement).value).toBe("POST /retrieval");
+    expect(within(dialog).getByText("http://127.0.0.1:8000/retrieval · chỉ đọc: agent gọi được ngay")).toBeTruthy();
+    expect((within(dialog).getByLabelText("Tên tham số 1") as HTMLInputElement).value).toBe("query");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Hủy" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("shows a server outside the app with its listed tools and refreshes it", async () => {
     const outside = { name: "weather", title: "Thời tiết", description: "", url: "http://127.0.0.1:8000/mcp/weather",
       folder: "mcp_servers/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
@@ -62,6 +76,12 @@ describe("McpPage", () => {
     render(<McpPage />);
     expect(await screen.findByText("mcp__weather__forecast")).toBeTruthy();
     expect(screen.getByText("ngoài app · cần duyệt")).toBeTruthy();
+    expect(screen.queryByText("Dự báo")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Xem" }));
+    const dialog = screen.getByRole("dialog", { name: "mcp__weather__forecast" });
+    expect(within(dialog).getByText("Dự báo")).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryByText("Cho agent ngoài gọi")).toBeNull();
     expect(screen.queryByRole("button", { name: "＋ Thêm tool" })).toBeNull();
     expect(screen.getByRole("button", { name: "Xóa" })).toBeTruthy();  // added by the student: deletable

@@ -44,13 +44,11 @@ describe("PersonalizationPage", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true));
   });
 
-  it("is linked from the avatar menu and the settings column", async () => {
+  it("is linked from the left sidebar", async () => {
     server();
     const { container } = render(<PersonalizationPage />);
-    for (const place of ["aside.app-menu", "nav.settings-nav"]) {
-      expect(within(container.querySelector<HTMLElement>(place)!).getByRole("link", { name: "Cá nhân hóa", hidden: true })
-        .getAttribute("href")).toBe("/settings/personal");
-    }
+    expect(within(container.querySelector<HTMLElement>("aside.app-menu nav")!).getByRole("link", { name: "Cá nhân hóa" })
+      .getAttribute("href")).toBe("/settings/personal");
   });
 });
 

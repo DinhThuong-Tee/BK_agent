@@ -6,8 +6,9 @@ import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
 import { Shell } from "../layout/Shell";
 import { Icons } from "../layout/icons";
+import { ToolDialog } from "./ToolDialog";
 import { ToolEditor } from "./ToolEditor";
-import { NAME, paramLabel, type Endpoint, type PendingCall, type Server, type Tool } from "./types";
+import { NAME, type Endpoint, type PendingCall, type RemoteTool, type Server, type Tool } from "./types";
 import { askConfirm } from "../layout/popup";
 
 const encode = encodeURIComponent;
@@ -125,6 +126,8 @@ function ServerForm({ server, onSaved, onCancel }: { server: Server | null; onSa
           MCP server bên ngoài (URL)</label>
       </fieldset>}
       <label>Tên server<input value={name} disabled={!!server} placeholder="sinhvien_infor" onChange={event => setName(event.target.value)} /></label>
+      {server && <p className="mcp-muted">Địa chỉ: <code>{server.remote_url ?? server.url}</code>
+        {!server.remote_url && <> · thư mục <code>{server.folder}</code></>}</p>}
       {outside && !server && <label>URL (Streamable HTTP)<input value={url} placeholder="https://example.com/mcp"
         onChange={event => setUrl(event.target.value)} /></label>}
       <label>Tên hiển thị<input value={title} placeholder="Thông tin sinh viên" onChange={event => setTitle(event.target.value)} /></label>
@@ -147,6 +150,7 @@ export function McpPage() {
   const [endpoints, setEndpoints] = useState<Endpoint[]>([]);
   const [calls, setCalls] = useState<PendingCall[]>([]);
   const [editing, setEditing] = useState<Editing>(null);
+  const [viewing, setViewing] = useState<{ server: string; tool: RemoteTool } | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -240,10 +244,8 @@ export function McpPage() {
                   <div>
                     <h2>{server.title} <code>{server.name}</code></h2>
                     {server.description && <p>{server.description}</p>}
-                    {server.remote_url
-                      ? <p className="mcp-muted">Server ngoài app: <code>{server.remote_url}</code> · mỗi lần agent gọi đều
-                        cần bạn bấm «Cho phép một lần» trong chat.</p>
-                      : <p className="mcp-muted"><code>{server.url}</code> · <code>{server.folder}</code></p>}
+                    {server.remote_url && <p className="mcp-muted">Server ngoài app · mỗi lần agent gọi đều cần bạn bấm
+                      «Cho phép một lần» trong chat.</p>}
                     {server.skill && <p className="mcp-muted">Resource: <code>SKILL.md</code> và <code>references/</code> của
                       skill <code>{server.skill}</code> (agent ngoài đọc được cả khi công tắc tắt).</p>}
                     {!!server.prompts?.length && <p className="mcp-muted">Prompt: {server.prompts.map(prompt =>
@@ -279,7 +281,9 @@ export function McpPage() {
                         <p className="mcp-tool-name"><code>{`mcp__${server.name}__${tool.name}`}</code>
                           <span className="mcp-badge write">ngoài app · cần duyệt</span>
                           {tool.read_only_hint && <span className="mcp-badge" title="Server tự khai; app không kiểm được">server ghi «chỉ đọc»</span>}</p>
-                        {tool.description && <p className="mcp-tool-description">{tool.description}</p>}
+                      </div>
+                      <div className="mcp-actions">
+                        <button type="button" className="mbtn" onClick={() => setViewing({ server: server.name, tool })}>Xem</button>
                       </div>
                     </li>
                   ))}
@@ -291,10 +295,6 @@ export function McpPage() {
                       <div className="mcp-tool-main">
                         <p className="mcp-tool-name"><code>{tool.full_name}</code>
                           <span className={tool.read_only ? "mcp-badge" : "mcp-badge write"}>{tool.read_only ? "chỉ đọc" : "ghi · cần duyệt"}</span></p>
-                        <p className="mcp-tool-description">{tool.description}</p>
-                        <p className="mcp-muted">Endpoint: <code>{tool.method} http://127.0.0.1:8000{tool.path}</code></p>
-                        <p className="mcp-muted">Đầu vào: {tool.params.length ? tool.params.map(param =>
-                          <code key={param.name} title={param.description}>{paramLabel(param)}</code>) : "không có"}</p>
                       </div>
                       <div className="mcp-actions">
                         <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool })}>Sửa</button>
@@ -302,20 +302,27 @@ export function McpPage() {
                           <button type="button" className="mbtn danger" onClick={() => remove(`/v1/mcp/servers/${encode(server.name)}/tools/${encode(tool.name)}`,
                             `Xóa tool ${tool.full_name}?`, `Đã xóa tool ${tool.full_name}.`)}>Xóa</button>}
                       </div>
-                      {editing?.kind === "tool" && editing.server === server.name && editing.tool?.name === tool.name &&
-                        <ToolEditor server={server.name} tool={tool} endpoints={endpoints} onSaved={saved} onCancel={() => setEditing(null)} />}
                     </li>
                   ))}
                   {!server.tools.length && <li className="mcp-muted">Server chưa có tool nào.</li>}
                 </ul>
-                {editing?.kind === "tool" && editing.server === server.name && !editing.tool
-                  ? <ToolEditor server={server.name} tool={null} endpoints={endpoints} onSaved={saved} onCancel={() => setEditing(null)} />
-                  : !server.builtin &&
-                    <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool: null })}>＋ Thêm tool</button>}
+                {!server.builtin &&
+                  <button type="button" className="mbtn" onClick={() => setEditing({ kind: "tool", server: server.name, tool: null })}>＋ Thêm tool</button>}
                 </>}
                 </details>
               </article>
             ))}
+          {editing?.kind === "tool" &&
+            <ToolDialog title={editing.tool ? `Sửa tool ${editing.tool.full_name}` : `Thêm tool vào ${editing.server}`}
+                        onClose={() => setEditing(null)}>
+              <ToolEditor server={editing.server} tool={editing.tool} endpoints={endpoints} onSaved={saved} onCancel={() => setEditing(null)} />
+            </ToolDialog>}
+          {viewing &&
+            <ToolDialog title={`mcp__${viewing.server}__${viewing.tool.name}`} onClose={() => setViewing(null)}>
+              <p className="mcp-tool-description">{viewing.tool.description || "Server không ghi mô tả."}</p>
+              <p className="mcp-muted">Schema đầu vào (server ngoài app tự khai):</p>
+              <pre className="skill-code">{JSON.stringify(viewing.tool.input_schema, null, 2)}</pre>
+            </ToolDialog>}
         </div>
       </section>
     </Shell>
