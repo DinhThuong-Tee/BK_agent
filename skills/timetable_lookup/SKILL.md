@@ -14,9 +14,37 @@ description: |
 
 Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool». Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__school_week` | `day` | Tuần học của một ngày (tool chung) |
+| 2 | `mcp__mcp_servers__read_timetable` | `query` | Tra lớp, mã môn trong TKB của trường |
+| 3 | `mcp__mcp_servers__classes_on` | `when` | Lịch học đã lưu của một ngày |
+| 4 | `mcp__mcp_servers__compare_timetable` | `semester` | So TKB đã lưu với TKB mới của trường |
+| 5 | `mcp__mcp_servers__read_portal_timetable` | — | Đọc TKB trên cổng QLĐT |
+| 6 | `mcp__mcp_servers__draft_portal_timetable_calendar` | `codes` | Nháp đưa TKB cổng vào lịch |
+| 7 | `mcp__mcp_servers__draft_portal_timetable_refresh` | — | Nháp tải lại TKB từ cổng |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/timetable_lookup/scripts/api_tools.py` | `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` |
+| `skills/timetable_lookup/scripts/agent_tools.py` | `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__read_portal_timetable`, `mcp__mcp_servers__draft_portal_timetable_calendar`, `mcp__mcp_servers__draft_portal_timetable_refresh` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi». Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
+`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -82,29 +110,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Dùng code của skill: `academic-registration`, `wayfinding` (lịch học đã lưu, đường đi bộ giữa hai lớp),
   `personal-calendar` (tệp `.ics`, lớp đã có trong lịch)
 
-## Tool MCP
-
-Code đọc dùng lại được của skill này là tool MCP của server `timetable_lookup` (`mcp_servers/timetable_lookup/`, `http://127.0.0.1:8000/mcp/timetable_lookup`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
-
-- `mcp__timetable_lookup__draft_portal_timetable_calendar`: Đưa các lớp trong thời khóa biểu QLĐT vào lịch cá nhân (lịch nhắc hằng tuần), sau `mcp__timetable_lookup__read_portal_timetable`. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP.
-- `mcp__timetable_lookup__draft_portal_timetable_refresh`: Sửa lịch học đã lưu theo thời khóa biểu QLĐT (phòng, giờ, tuần học, buổi nghỉ), sau `mcp__timetable_lookup__read_portal_timetable`. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP.
-- `mcp__timetable_lookup__classes_on`: Các buổi học trong một ngày hay một tuần từ lịch đã lưu trên máy (như «hôm nay học gì», «tuần sau học gì»): giờ, phòng, ngày nghỉ, chỗ chuyển lớp không kịp đi bộ.
-- `mcp__timetable_lookup__compare_timetable`: So các lớp đã lưu trên máy với file TKB của kỳ: lớp nào đổi giờ, phòng, tuần học hay bị hủy.
-- `mcp__timetable_lookup__read_portal_timetable`: Đọc thời khóa biểu của chính sinh viên trên cổng QLĐT trong cửa sổ Chrome của app; chưa đăng nhập thì app chờ sinh viên đăng nhập trong cửa sổ đó.
-- `mcp__timetable_lookup__read_timetable`: Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp.
-
 ## Code
 
-Logic tra TKB (`lookup.py`), lịch học đã lưu theo ngày/tuần (`saved_days.py`) và đối chiếu với file TKB
-(`compare.py`) nằm ở `mcp_servers/services/timetable_lookup/` (chuyển khỏi skill ngày 2026-12-16,
-`docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng sáu tool này: `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` (chạy trong tiến trình server, chỉ đọc), `mcp__mcp_servers__read_portal_timetable` (chuyển về app, cần app đang chạy), `mcp__mcp_servers__draft_portal_timetable_calendar` và `mcp__mcp_servers__draft_portal_timetable_refresh` (chuyển về app: bản nháp chờ «Cho phép một lần» trên trang MCP; chỉ chạy khi server `timetable_lookup` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
-
-`app/skill_runtime/timetable_lookup/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
-
-- `agent_tools.py`
-- `api_tools.py` (deprecated)
-- `portal_timetable.py`
-- `routing.py`
-- `task_compare.py`
-- `task_refresh.py`
-- `skill.py`
+`app/skill_runtime/timetable_lookup/` (app), `mcp_servers/services/timetable_lookup/` (tool); việc của từng tệp ghi ở docstring đầu tệp. Tool MCP cũ của app: `mcp__timetable_lookup__classes_on`, `mcp__timetable_lookup__compare_timetable`, `mcp__timetable_lookup__read_timetable`, `mcp__timetable_lookup__draft_portal_timetable_calendar`, `mcp__timetable_lookup__draft_portal_timetable_refresh` và các tool ở mục «Action và tool».
