@@ -75,6 +75,17 @@ def test_body_size_limit(http, config) -> None:
     assert http.post("/mcp", content=big).status_code == 413
 
 
+def test_the_body_limit_follows_the_largest_tool(config, add_tool) -> None:
+    add_tool("echo", inputSchema={"type": "object", "additionalProperties": False, "properties": {"text": {"type": "string"}}}, max_input_bytes=config.max_input_bytes * 2)
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        fits = {"text": "x" * int(config.max_input_bytes * 1.5)}
+        assert client.post("/tools/echo", json=fits).status_code == 200
+        message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "echo", "arguments": fits}}
+        assert client.post("/mcp", json=message).json()["result"]["isError"] is False
+        too_big = b'{"text": "' + b"x" * (config.max_input_bytes * 2 + 4096) + b'"}'
+        assert client.post("/tools/echo", content=too_big).status_code == 413
+
+
 def test_health_ready_metrics(http) -> None:
     assert http.get("/healthz").json()["status"] == "ok"
     ready = http.get("/readyz")

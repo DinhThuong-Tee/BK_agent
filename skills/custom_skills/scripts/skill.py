@@ -10,5 +10,5 @@ SKILL = Skill(
     routes=(Route(Stage.KEYWORD, 20, routing.match_listing, routing.respond),
             Route(Stage.KEYWORD, 40, routing.match_management, routing.respond)),
     agent_tools=(LIST_USER_SKILLS, USE_USER_SKILL, OPEN_SKILLS),  # main path only
-    api_tools=(LIST_USER_SKILLS,),  # mcp_servers/custom_skills/
+    api_tools=(LIST_USER_SKILLS,),  # mcp_servers/custom_skills/ (deprecated: mcp_servers/tools/list_user_skills calls it)
 )

@@ -42,6 +42,10 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 
 ## Code (`scripts/`)
 
+Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_projects`,
+`mcp__mcp_servers__get_project`, `mcp__mcp_servers__list_project_documents` và
+`mcp__mcp_servers__search_project_documents` (chuyển về app, cần app đang chạy); `api_tools.py` đã deprecated.
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`

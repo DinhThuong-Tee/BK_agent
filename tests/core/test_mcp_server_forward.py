@@ -24,6 +24,10 @@ from mcp_servers.tools.draft_google_copy import handler as draft_google_copy
 from mcp_servers.tools.draft_registration import handler as draft_registration
 from mcp_servers.tools.export_ics import handler as export_ics
 from mcp_servers.tools.find_free_slots import handler as find_free_slots
+from mcp_servers.tools.get_project import handler as get_project
+from mcp_servers.tools.list_project_documents import handler as list_project_documents
+from mcp_servers.tools.list_projects import handler as list_projects
+from mcp_servers.tools.list_user_skills import handler as list_user_skills
 from mcp_servers.tools.get_gpa import handler as get_gpa
 from mcp_servers.tools.get_marks import handler as get_marks
 from mcp_servers.tools.get_program import handler as get_program
@@ -31,6 +35,7 @@ from mcp_servers.tools.draft_portal_timetable_refresh import handler as draft_re
 from mcp_servers.tools.read_portal_timetable import handler as read_portal
 from mcp_servers.tools.read_schedule import handler as read_schedule
 from mcp_servers.tools.reminder_channels import handler as reminder_channels
+from mcp_servers.tools.search_project_documents import handler as search_project_documents
 from skills.academic_registration.scripts import qldt_portal
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.timetable_lookup.scripts import portal_timetable
@@ -266,3 +271,38 @@ def test_a_google_copy_without_google_asks_to_connect_and_nothing_waits(client, 
         raise AssertionError("a Google copy without Google made a draft")
     assert "error" not in out and out["result"]["text"] and approvals.waiting() == []
     assert not any(event.get("google_copy") for event in telegram_calendar.all_events())
+
+
+# Bước 4e: user skills and study projects, read by the app.
+def test_the_user_skills_equal_the_old_mcp_tool(client, context):
+    new = list_user_skills.run({}, context)
+    old = client.post("/v1/tools/custom-skills/list_user_skills", json={}).json()
+    assert new == {**old["data"], "text": old["text"]}
+
+
+def test_the_project_tools_read_what_the_app_serves(client, context):
+    from app.db.repositories import project_store
+
+    made = client.post("/v1/projects", json={"name": "Đồ án Giải tích", "subject": "MI1114"}, headers=PAGE)
+    assert made.status_code == 201, made.text
+    project_id = made.json()["id"]
+    project_store.add_document(project_id, "slide.pdf", "Định lý Lagrange về giá trị trung bình.\fChuỗi Taylor.")
+    listed = list_projects.run({}, context)
+    assert listed["projects"] == client.get("/v1/projects").json()["projects"] and "Đồ án Giải tích" in listed["text"]
+    project = get_project.run({"project_id": project_id}, context)
+    assert {key: project[key] for key in project if key != "text"} == client.get(f"/v1/projects/{project_id}").json()
+    documents = list_project_documents.run({"project_id": project_id}, context)
+    assert documents["documents"] == client.get(f"/v1/projects/{project_id}/documents").json()["documents"]
+    arguments = {"project_id": project_id, "question": "Lagrange"}
+    new = search_project_documents.run(arguments, context)
+    old = client.post("/v1/tools/study-projects/search_project_documents", json=arguments).json()
+    assert new == {**old["data"], "text": old["text"]} and new["found"] is True
+
+
+def test_an_unknown_project_says_so(client, context):
+    with pytest.raises(ToolError) as raised:
+        get_project.run({"project_id": "khong-co"}, context)
+    assert raised.value.code is ErrorCode.NOT_FOUND
+    with pytest.raises(ToolError) as raised:
+        search_project_documents.run({"project_id": "khong-co", "question": "x"}, context)
+    assert raised.value.code is ErrorCode.INVALID_INPUT and "list_projects" in raised.value.message

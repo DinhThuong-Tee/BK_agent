@@ -43,6 +43,9 @@ Code đọc dùng lại được của skill này là tool MCP của server `cus
 
 ## Code (`scripts/`)
 
+Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_user_skills`
+(chuyển về app, cần app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`

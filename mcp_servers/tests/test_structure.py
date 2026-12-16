@@ -50,6 +50,8 @@ SKILL_IMPORTS_LEFT = {
     # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it until 4g.
     "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration"},
     "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration"},
+    # bước 4e: the tool first calls the skill's code; it moves to services/ once the owner confirms (as 4a–4d).
+    "tools/ocr_image/handler.py": {"skills.document_reader.scripts.ocr"},
 }
 
 

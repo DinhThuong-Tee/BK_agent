@@ -69,6 +69,7 @@ class Manifest(BaseModel):
     skills: list[str] = Field(default_factory=list)
     timeout_s: float | None = Field(None, gt=0)
     max_concurrency: int = Field(4, ge=1, le=64)
+    max_input_bytes: int | None = Field(None, gt=0)  # this tool's arguments; default config.max_input_bytes
     async_job: bool = False
     supports_dry_run: bool = False
     env_required: list[str] = Field(default_factory=list)
@@ -89,6 +90,7 @@ class Tool:
     input_validator: Draft202012Validator
     output_validator: Draft202012Validator | None
     timeout_s: float
+    max_input_bytes: int | None = None  # None: config.max_input_bytes
 
     @property
     def name(self) -> str:
@@ -191,8 +193,9 @@ def _load_one(config: Config, folder: Path, env: Mapping[str, str]) -> Tool:
     cap = config.max_draft_timeout_s if manifest.approval == "draft" else config.max_timeout_s
     timeout = min(manifest.timeout_s or config.default_timeout_s, cap)
     output = Draft202012Validator(manifest.output_schema) if manifest.output_schema else None
+    size = min(manifest.max_input_bytes, config.max_tool_input_bytes) if manifest.max_input_bytes else None
     return Tool(manifest, folder, run, Draft202012Validator(manifest.input_schema, format_checker=FormatChecker()),
-                output, timeout)
+                output, timeout, size)
 
 
 def tool_folders(config: Config) -> list[Path]:

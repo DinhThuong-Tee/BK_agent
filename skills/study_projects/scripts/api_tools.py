@@ -2,6 +2,9 @@
 docs/mcp_plan.md M1). Read only: the passages of a project's own documents that match a question, ranked as the
 project chat ranks them (``project_documents.relevant_chunks``, BM25). Listing projects and documents is the existing
 GET /v1/projects API, wrapped by YAML only.
+
+Deprecated: the server mcp_servers has the same four tools (mcp_servers/tools/, bước 4e of docs/mcp_server_plan.md),
+which call this route; it stays until the agent loop calls that server (4h).
 """
 from __future__ import annotations
 

@@ -178,8 +178,9 @@ class Executor:
         if not isinstance(arguments, dict):
             raise ToolError(ErrorCode.INVALID_INPUT, "Tham số phải là một object JSON.")
         size = len(json.dumps(arguments, ensure_ascii=False).encode("utf-8"))
-        if size > self.config.max_input_bytes:
-            raise ToolError(ErrorCode.INVALID_INPUT, f"Tham số quá lớn ({size} byte, tối đa {self.config.max_input_bytes}).",
+        limit = tool.max_input_bytes or self.config.max_input_bytes
+        if size > limit:
+            raise ToolError(ErrorCode.INVALID_INPUT, f"Tham số quá lớn ({size} byte, tối đa {limit}).",
                             "Gửi ít dữ liệu hơn, hoặc đưa đường dẫn tệp thay cho nội dung.")
         errors = sorted(tool.input_validator.iter_errors(arguments), key=lambda error: list(error.path))
         if errors:

@@ -1,0 +1,24 @@
+name: list_projects
+title: Danh sách dự án học tập
+version: 1.0.0
+description: >
+  Danh sách dự án học tập của sinh viên (môn học, đồ án…): id, tên, môn, mục tiêu, hạn, số tài liệu. Dùng để lấy
+  project_id trước khi gọi get_project, list_project_documents hay search_project_documents. Chỉ đọc. Cần app
+  BK-Agent đang chạy. Được dùng bởi skill: study-projects.
+skills: [study-projects]
+endpoint: { method: POST, path: /tools/list_projects }
+handler: handler:run
+upstream: "app: GET /v1/projects (skills/study_projects/scripts/project_routes.list_projects)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    projects: { type: array, items: { type: object } }
+    text: { type: string }
+  required: [projects, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: app

@@ -10,7 +10,8 @@ serves at http://127.0.0.1:8001:
 - /healthz, /readyz, /metrics, /jobs/{id} (``api/``).
 
 Only this machine may call it: the Host header must be the server's own address (no DNS rebinding) and an Origin, when
-sent, must be this server's or the app's page. A body over ``max_input_bytes`` is refused before it is read. The port
+sent, must be this server's or the app's page. A body over ``max_input_bytes`` (or over the largest
+``max_input_bytes`` a tool.yaml asks for, plus the envelope) is refused before it is read. The port
 is fixed: when 8001 is taken the server says so on stderr and exits 1; it never picks another (as the app's 8000).
 """
 from __future__ import annotations
@@ -32,6 +33,8 @@ from mcp_servers.core.errors import HTTP_STATUS
 from mcp_servers.core.executor import Executor, UnknownTool
 from mcp_servers.core.registry import Registry, RegistryError, Tool, load
 from mcp_servers.core.upstream import AppClient
+
+ENVELOPE_BYTES = 4096  # the JSON-RPC envelope around a tool's arguments
 
 log = mcp_logging.get("server")
 
@@ -75,6 +78,11 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
     app = FastAPI(title="BK-Agent MCP tools", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.executor = executor
 
+    # The largest body a tool may need (its arguments plus the JSON-RPC envelope); each tool's own limit is the
+    # executor's to check.
+    body_limit = max([config.max_input_bytes, *(tool.max_input_bytes + ENVELOPE_BYTES for tool in registry.tools.values()
+                                                 if tool.max_input_bytes)])
+
     @app.middleware("http")
     async def local_only(request: Request, call_next):
         if request.headers.get("host", "") not in config.allowed_hosts:
@@ -83,15 +91,15 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
         if origin and origin not in config.allowed_origins:
             return _refused(403, "Origin không được phép.")
         length = request.headers.get("content-length")
-        if length and (not length.isdigit() or int(length) > config.max_input_bytes):
-            return _refused(413, f"Thân yêu cầu quá {config.max_input_bytes} byte.")
+        if length and (not length.isdigit() or int(length) > body_limit):
+            return _refused(413, f"Thân yêu cầu quá {body_limit} byte.")
         return await call_next(request)
 
     @app.post("/mcp")
     async def mcp(request: Request) -> Response:
         body = await request.body()
-        if len(body) > config.max_input_bytes:
-            return _refused(413, f"Thân yêu cầu quá {config.max_input_bytes} byte.")
+        if len(body) > body_limit:
+            return _refused(413, f"Thân yêu cầu quá {body_limit} byte.")
         try:
             message = protocol.parse(body)
         except (ValueError, UnicodeDecodeError):

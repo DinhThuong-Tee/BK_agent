@@ -31,6 +31,9 @@ class Config:
     allowed_origins: tuple[str, ...] = (f"http://{HOST}:{PORT}", f"http://localhost:{PORT}",
                                         "http://127.0.0.1:8000", "http://localhost:8000")
     max_input_bytes: int = 256_000
+    # A tool may ask for more in its tool.yaml (``max_input_bytes``), never past this: ocr_image takes an image of up to
+    # 5 MB as base64, as the app's tool did (S10, bước 4e).
+    max_tool_input_bytes: int = 8_000_000
     max_output_chars: int = 100_000  # longer results go to a file in results_dir, linked from the answer
     default_timeout_s: float = 30.0
     max_timeout_s: float = 600.0  # a portal read may wait for the student to sign in in Chrome

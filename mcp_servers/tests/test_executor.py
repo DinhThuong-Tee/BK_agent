@@ -59,6 +59,17 @@ def test_input_size_limit(make, add_tool, config) -> None:
     assert outcome.error.code is ErrorCode.INVALID_INPUT and "quá lớn" in outcome.error.message
 
 
+def test_a_tool_may_take_more_up_to_the_ceiling(make, add_tool, config) -> None:
+    """S10: a tool.yaml may ask for a larger ``max_input_bytes`` (ocr_image's image); never past the ceiling."""
+    add_tool("echo", inputSchema={"type": "object", "additionalProperties": False, "properties": {"text": {"type": "string"}}}, max_input_bytes=config.max_input_bytes * 2)
+    add_tool("huge", inputSchema={"type": "object", "additionalProperties": False, "properties": {"text": {"type": "string"}}}, max_input_bytes=config.max_tool_input_bytes * 10)
+    executor = make()
+    assert executor.call("echo", {"text": "x" * int(config.max_input_bytes * 1.5)}).ok
+    outcome = executor.call("echo", {"text": "x" * (config.max_input_bytes * 2)})
+    assert outcome.error.code is ErrorCode.INVALID_INPUT and str(config.max_input_bytes * 2) in outcome.error.message
+    assert executor.registry.get("huge").max_input_bytes == config.max_tool_input_bytes
+
+
 def test_unknown_and_rejected_tools_raise(make, add_tool) -> None:
     add_tool("bad", name="other")
     executor = make()
