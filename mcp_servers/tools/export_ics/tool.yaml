@@ -1,0 +1,25 @@
+name: export_ics
+title: Xuất lịch học (.ics)
+version: 1.0.0
+description: >
+  Xuất các buổi học đã lưu (thời khóa biểu trong hồ sơ học tập và lớp đã đưa vào lịch nhắc) thành nội dung tệp
+  iCalendar (.ics, RFC 5545) để nhập vào Google Calendar, Outlook hay lịch điện thoại; mỗi lớp một sự kiện lặp hằng
+  tuần, đã bỏ tuần nghỉ và ngày lễ. Chỉ đọc, không ghi lịch nào, không gửi đi đâu. text là nội dung tệp; events là
+  số sự kiện. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.
+skills: [personal-calendar]
+endpoint: { method: POST, path: /tools/export_ics }
+handler: handler:run
+upstream: "app: GET /v1/calendar/classes.ics (skills/personal_calendar/scripts/ics_export.classes_ics)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    events: { type: integer, description: Số sự kiện VEVENT trong tệp }
+    text: { type: string, description: Nội dung tệp .ics }
+  required: [text, events]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: app

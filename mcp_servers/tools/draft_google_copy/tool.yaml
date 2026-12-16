@@ -1,0 +1,29 @@
+name: draft_google_copy
+title: Đưa lịch nhắc lên Google (chờ duyệt)
+version: 1.0.0
+description: >
+  Đưa lịch nhắc đã lưu trên máy mà chỉ nhắc qua Telegram lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc
+  sắp tới chưa có trên Google. Chỉ gọi khi sinh viên yêu cầu (thường sau reminder_channels). Lời gọi lập bản nháp rồi
+  CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); Google chưa kết nối thì kết quả mời
+  sinh viên kết nối trong app, không có gì chờ duyệt. Từ chối, hết giờ hay server personal_calendar chưa bật «Cho
+  agent ngoài gọi» thì PERMISSION_DENIED, không ghi gì lên Google. Cần app BK-Agent đang chạy. Được dùng bởi skill:
+  personal-calendar.
+skills: [personal-calendar]
+endpoint: { method: POST, path: /tools/draft_google_copy }
+handler: handler:run
+upstream: "app: POST /mcp/personal_calendar tools/call (bản nháp /v1/drafts/personal-calendar/draft_google_copy, duyệt trên trang MCP)"
+inputSchema:
+  type: object
+  properties:
+    query: { type: string, maxLength: 200, default: '', description: Tên lịch; rỗng = mọi lịch nhắc sắp tới chưa có trên Google }
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string, description: Biên nhận sau khi sinh viên duyệt, hoặc lời mời kết nối Google }
+  required: [text]
+annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
+timeout_s: 240
+max_concurrency: 2
+runs: app
+approval: draft

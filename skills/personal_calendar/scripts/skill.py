@@ -19,7 +19,9 @@ SKILL = Skill(
         TaskAction('calendar_mirror', 65, method='calendar_mirror'),
     ),
     agent_mixin=CalendarTaskMixin,
-    api_tools=(READ_SCHEDULE, FIND_FREE_SLOTS, REMINDER_CHANNELS),  # mcp_servers/personal_calendar/
+    # mcp_servers/personal_calendar/ (deprecated: the server mcp_servers has the same tools, bước 4d of
+    # docs/mcp_server_plan.md; these routes stay, its runs: app tools call them)
+    api_tools=(READ_SCHEDULE, FIND_FREE_SLOTS, REMINDER_CHANNELS),
     draft_api_tools=(DRAFT_CALENDAR_CHANGE, DRAFT_GOOGLE_COPY),  # MCP write tools, approved on the MCP page
     agent_tools=(READ_SCHEDULE, FIND_FREE_SLOTS, DRAFT_CALENDAR, DRAFT_CALENDAR_CHANGE, REMINDER_CHANNELS,
                  DRAFT_GOOGLE_COPY),

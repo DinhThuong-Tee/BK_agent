@@ -3,6 +3,8 @@ the tool's client talks to the app in this process, so the read, the draft, the 
 are the app's own. The new tool's result equals the old MCP tool's; a draft is saved only after «Cho phép một lần»."""
 import threading
 import time
+from datetime import timedelta
+from uuid import uuid4
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -11,17 +13,24 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.clock import now_local
 from app.core.mcp import approvals, catalog, protocol
 from app.main import app
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.upstream import AppClient
 from mcp_servers.tools.draft_portal_timetable_calendar import handler as draft_calendar
+from mcp_servers.tools.draft_calendar_change import handler as draft_calendar_change
+from mcp_servers.tools.draft_google_copy import handler as draft_google_copy
 from mcp_servers.tools.draft_registration import handler as draft_registration
+from mcp_servers.tools.export_ics import handler as export_ics
+from mcp_servers.tools.find_free_slots import handler as find_free_slots
 from mcp_servers.tools.get_gpa import handler as get_gpa
 from mcp_servers.tools.get_marks import handler as get_marks
 from mcp_servers.tools.get_program import handler as get_program
 from mcp_servers.tools.draft_portal_timetable_refresh import handler as draft_refresh
 from mcp_servers.tools.read_portal_timetable import handler as read_portal
+from mcp_servers.tools.read_schedule import handler as read_schedule
+from mcp_servers.tools.reminder_channels import handler as reminder_channels
 from skills.academic_registration.scripts import qldt_portal
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.timetable_lookup.scripts import portal_timetable
@@ -48,7 +57,8 @@ def switched_on(monkeypatch):
 
     def get_server(name):
         server = real(name)
-        return {**server, "external": True} if server and name in ("timetable_lookup", "academic_registration") else server
+        return {**server, "external": True} if server and name in ("timetable_lookup", "academic_registration",
+                                                                             "personal_calendar") else server
 
     monkeypatch.setattr(catalog, "get_server", get_server)
 
@@ -57,7 +67,7 @@ def switched_on(monkeypatch):
 def context(client):
     """What a handler gets in the MCP server, its app client wired to the app of this process."""
     def to_app(request: httpx.Request) -> httpx.Response:
-        answer = client.request(request.method, request.url.path, content=request.content,
+        answer = client.request(request.method, request.url.path, content=request.content or None,
                                 headers={"content-type": request.headers.get("content-type", "")})
         return httpx.Response(answer.status_code, headers={"content-type": answer.headers.get("content-type", "")},
                               content=answer.content)
@@ -183,3 +193,76 @@ def test_a_registration_without_codes_asks_back_and_nothing_waits(client, contex
         thread.join(20)
         raise AssertionError("a registration without codes made a draft")
     assert "error" not in out and out["result"]["text"] and approvals.waiting() == []
+
+
+# Bước 4d: personal_calendar. The app reads with the real clock (skill_api's ToolContext), so the days are ahead of it.
+def _ahead(days: int) -> str:
+    return (now_local() + timedelta(days=days)).date().isoformat()
+
+
+def _saved_meeting() -> None:
+    telegram_calendar.save_events([{"id": str(uuid4()), "title": "Họp nhóm đồ án", "day": _ahead(3), "start": "14:00:00",
+                                    "end": "15:00:00", "room": "D9", "reminder_minutes": 15, "category": "personal",
+                                    "status": "tentative"}])
+
+
+@pytest.mark.parametrize("tool, handler, arguments", [
+    ("read_schedule", read_schedule, lambda: {"from_day": _ahead(1), "to_day": _ahead(7)}),
+    ("reminder_channels", reminder_channels, lambda: {}),
+])
+def test_the_calendar_reads_equal_the_old_mcp_tools(client, context, tool, handler, arguments):
+    _saved_meeting()
+    new = handler.run(arguments(), context)
+    old = client.post(f"/v1/tools/personal-calendar/{tool}", json=arguments()).json()
+    assert new == {**old["data"], "text": old["text"]} and "Họp nhóm đồ án" in new["text"]
+
+
+def test_the_free_slots_equal_the_old_mcp_tool_but_for_their_ids(client, context):
+    _saved_meeting()
+    arguments = {"from_day": _ahead(3), "to_day": _ahead(3), "duration_minutes": 60, "window_start": "13:00",
+                 "window_end": "17:00"}
+    new = find_free_slots.run(arguments, context)
+    old = client.post("/v1/tools/personal-calendar/find_free_slots", json=arguments).json()["data"]
+    strip = lambda slots: [{key: value for key, value in slot.items() if key != "slot_id"} for slot in slots]
+    assert strip(new["slots"]) == strip(old["slots"]) and new["coverage"] == old["coverage"]
+    assert {"start": "14:00", "end": "15:00"} not in [{"start": s["start"], "end": s["end"]} for s in new["slots"]]
+    assert [slot["start"] for slot in new["slots"]][:2] == ["13:00", "15:00"]
+
+
+def test_the_ics_file_equals_the_calendar_pages_download(client, context):
+    new = export_ics.run({}, context)
+    old = client.get("/v1/calendar/classes.ics")
+    assert new["text"] == old.text and new["text"].startswith("BEGIN:VCALENDAR") and new["events"] == 0
+
+
+def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context, switched_on):
+    arguments = {"operation": "add", "events": [{"title": "Ôn thi Giải tích", "day": _ahead(5), "start": "14:00",
+                                                 "end": "15:00"}]}
+    thread, out = in_background(draft_calendar_change.run, arguments, context)
+    call = waiting_call()
+    assert call["drafts"] is True and "Ôn thi Giải tích" in call["preview"] and telegram_calendar.all_events() == []
+    assert client.post(f"/v1/mcp/calls/{call['id']}/approve", json={}, headers=PAGE).status_code == 200
+    thread.join(20)
+    assert "error" not in out and out["result"]["text"].startswith("Đã lưu lịch")
+    assert [event["title"] for event in telegram_calendar.all_events()] == ["Ôn thi Giải tích"]
+
+
+def test_a_calendar_change_is_refused_while_the_switch_is_off(client, context):
+    assert catalog.get_server("personal_calendar")["external"] is False
+    with pytest.raises(ToolError) as raised:
+        draft_calendar_change.run({"operation": "delete", "query": "Họp"}, context)
+    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "personal_calendar" in raised.value.hint
+    assert approvals.waiting() == []
+
+
+def test_a_google_copy_without_google_asks_to_connect_and_nothing_waits(client, context, switched_on):
+    _saved_meeting()
+    thread, out = in_background(draft_google_copy.run, {}, context)
+    thread.join(20)
+    if thread.is_alive():  # a draft waits after all: refuse it so the test ends, then fail
+        call = waiting_call()
+        client.post(f"/v1/mcp/calls/{call['id']}/decline", json={}, headers=PAGE)
+        thread.join(20)
+        raise AssertionError("a Google copy without Google made a draft")
+    assert "error" not in out and out["result"]["text"] and approvals.waiting() == []
+    assert not any(event.get("google_copy") for event in telegram_calendar.all_events())

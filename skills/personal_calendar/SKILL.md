@@ -96,6 +96,9 @@ Code dùng lại được của skill này là tool MCP của server `personal_c
 
 ## Code (`scripts/`)
 
+Server MCP `mcp_servers` (cổng 8001) có cùng sáu tool, tên `mcp__mcp_servers__<tool>`, chuyển về app
+(`docs/mcp_server_plan.md` bước 4d).
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_data.py`
