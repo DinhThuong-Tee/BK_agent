@@ -48,6 +48,10 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 
 ## Code (`scripts/`)
 
+Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__search_regulations`
+và `mcp__mcp_servers__get_source_document` (chuyển về app: chỉ mục và GraphRAG nằm trong app, cần app đang chạy).
+Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`

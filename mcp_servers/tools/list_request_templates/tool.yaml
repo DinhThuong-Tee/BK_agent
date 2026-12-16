@@ -1,0 +1,25 @@
+name: list_request_templates
+title: Mẫu đơn và email sinh viên
+version: 1.0.0
+description: >
+  Danh sách mẫu đơn/email sinh viên gửi phòng ban: tên mẫu, người nhận, nơi nộp trực tiếp, link biểu mẫu chính thức
+  và các trường cần điền, lấy từ bảng thủ tục Ban Đào tạo đã kiểm. Dùng khi sinh viên hỏi nên làm đơn gì, gửi ai,
+  nộp ở đâu. Chỉ đọc: tool này không soạn hay gửi thư, và server không có tool nào gửi thư; thư chỉ được gửi trong
+  app BK-Agent qua thẻ «Xác nhận gửi». Cần app BK-Agent đang chạy. Được dùng bởi skill: student-requests.
+skills: [student-requests]
+endpoint: { method: POST, path: /tools/list_request_templates }
+handler: handler:run
+upstream: "app: GET /v1/student-requests (skills/student_requests/scripts/student_requests.list_templates)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    templates: { type: array, items: { type: object } }
+    text: { type: string }
+  required: [templates, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: app

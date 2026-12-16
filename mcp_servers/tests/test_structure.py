@@ -4,6 +4,7 @@ outside the developer scripts, and new_tool.py makes a folder the registry accep
 from __future__ import annotations
 
 import ast
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -103,3 +104,34 @@ def test_new_tool_makes_a_valid_folder(tmp_path) -> None:
     registry = load(replace(Config(), tools_dir=tools, tools_package=None), env={})
     assert registry.names() == ["read_room"], registry.rejected
     assert registry.get("read_room").manifest.skills == ["wayfinding"]
+
+
+def test_no_tool_sends_mail() -> None:
+    """Mail goes only through the app's mail_send.py prepare → «Xác nhận gửi» → confirm (CLAUDE.md): no tool of this
+    server is named for mail or reaches that code, the mail routes or a mail library."""
+    for folder in (PACKAGE / "tools").iterdir():
+        if not (folder / "tool.yaml").is_file():
+            continue
+        assert not re.search(r"mail|send|gui_thu", folder.name), folder.name
+        for path in folder.rglob("*.py"):
+            if "tests" not in path.parts:
+                used = _imports_and_strings(path)
+                assert not re.search(r"mail_send|smtplib|email\.|/v1/mail|gmail|message_rules", used, re.IGNORECASE), path
+
+
+def _imports_and_strings(path: Path) -> str:
+    """The modules a file imports and its string literals (docstrings left out), one per line."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    docstrings = {id(node.body[0].value) for node in ast.walk(tree)
+                  if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body
+                  and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant)}
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found += [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            found += [f"{node.module}.{alias.name}" for alias in node.names]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings:
+            found.append(node.value)
+    return "\n".join(found)
+

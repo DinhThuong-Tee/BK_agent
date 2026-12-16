@@ -25,8 +25,10 @@ from mcp_servers.tools.draft_registration import handler as draft_registration
 from mcp_servers.tools.export_ics import handler as export_ics
 from mcp_servers.tools.find_free_slots import handler as find_free_slots
 from mcp_servers.tools.get_project import handler as get_project
+from mcp_servers.tools.get_source_document import handler as get_source_document
 from mcp_servers.tools.list_project_documents import handler as list_project_documents
 from mcp_servers.tools.list_projects import handler as list_projects
+from mcp_servers.tools.list_request_templates import handler as list_request_templates
 from mcp_servers.tools.list_user_skills import handler as list_user_skills
 from mcp_servers.tools.get_gpa import handler as get_gpa
 from mcp_servers.tools.get_marks import handler as get_marks
@@ -36,6 +38,7 @@ from mcp_servers.tools.read_portal_timetable import handler as read_portal
 from mcp_servers.tools.read_schedule import handler as read_schedule
 from mcp_servers.tools.reminder_channels import handler as reminder_channels
 from mcp_servers.tools.search_project_documents import handler as search_project_documents
+from mcp_servers.tools.search_regulations import handler as search_regulations
 from skills.academic_registration.scripts import qldt_portal
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.timetable_lookup.scripts import portal_timetable
@@ -72,7 +75,7 @@ def switched_on(monkeypatch):
 def context(client):
     """What a handler gets in the MCP server, its app client wired to the app of this process."""
     def to_app(request: httpx.Request) -> httpx.Response:
-        answer = client.request(request.method, request.url.path, content=request.content or None,
+        answer = client.request(request.method, request.url.raw_path.decode(), content=request.content or None,
                                 headers={"content-type": request.headers.get("content-type", "")})
         return httpx.Response(answer.status_code, headers={"content-type": answer.headers.get("content-type", "")},
                               content=answer.content)
@@ -306,3 +309,32 @@ def test_an_unknown_project_says_so(client, context):
     with pytest.raises(ToolError) as raised:
         search_project_documents.run({"project_id": "khong-co", "question": "x"}, context)
     assert raised.value.code is ErrorCode.INVALID_INPUT and "list_projects" in raised.value.message
+
+
+# Bước 4f: regulations and request templates, read by the app; no tool sends mail.
+def test_the_regulations_search_equals_the_old_mcp_tool(client, context):
+    from skills.student_qa.scripts.runtime_service import service
+    from tests.student_qa.test_retrieval_api import searched
+
+    with patch.object(service, "search", return_value=searched()):
+        new = search_regulations.run({"query": "đầu ra tiếng anh"}, context)
+        old = client.post("/retrieval", json={"query": "đầu ra tiếng anh"}).json()
+    assert {key: new[key] for key in old if key != "seconds"} == {key: old[key] for key in old if key != "seconds"}
+    assert new["text"].startswith("[Nguồn: Quy định chuẩn ngoại ngữ | Điều 3. Chuẩn đầu ra | Trang: ")
+
+
+def test_a_source_document_equals_the_source_panels(client, context):
+    from app.core.settings import settings
+
+    name = sorted(path.name for path in settings.input_dir.glob("kb_*.md"))[0]
+    new = get_source_document.run({"source": name}, context)
+    old = client.get("/v1/sources/document", params={"source": name}).json()
+    assert {key: new[key] for key in old} == old and new["text"].startswith(old["title"])
+    with pytest.raises(ToolError) as raised:
+        get_source_document.run({"source": "kb_khong_co.md"}, context)
+    assert raised.value.code is ErrorCode.NOT_FOUND
+
+
+def test_the_request_templates_equal_the_form_cards(client, context):
+    new = list_request_templates.run({}, context)
+    assert new["templates"] == client.get("/v1/student-requests").json()["templates"] and new["templates"]

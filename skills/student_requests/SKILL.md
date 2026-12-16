@@ -53,6 +53,10 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 
 ## Code (`scripts/`)
 
+Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__list_request_templates`
+(chuyển về app, chỉ đọc). Không có tool MCP nào soạn hay gửi thư: thư chỉ đi qua `mail_send.py` prepare → «Xác nhận
+gửi» → confirm trong app (test `test_no_tool_sends_mail` của server giữ điều này).
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`
