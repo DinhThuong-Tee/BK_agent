@@ -28,9 +28,36 @@ actions:
 
 Tạo, đọc, sửa, xóa và nhắc lịch cá nhân ngay trong chat; yêu cầu xác nhận trước khi lưu.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool». Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__read_schedule` | `from_day`, `to_day`, `scope` | Đọc lịch trong khoảng 1–31 ngày |
+| 2 | `mcp__mcp_servers__find_free_slots` | `from_day`, `to_day`, `duration_minutes`, `window_start`, `window_end` | Tìm giờ trống |
+| 3 | `mcp__mcp_servers__reminder_channels` | — | Kênh nhắc đang có (Telegram, Google) |
+| 4 | `mcp__mcp_servers__export_ics` | — | Tệp `.ics` của lịch học |
+| 5 | `mcp__mcp_servers__draft_calendar_change` | `operation`, `events`, `query` | Nháp tạo, sửa, xóa lịch |
+| 6 | `mcp__mcp_servers__draft_google_copy` | `query` | Nháp chép lịch lên Google |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/personal_calendar/scripts/agent_tools.py` | `mcp__mcp_servers__read_schedule`, `mcp__mcp_servers__find_free_slots`, `mcp__mcp_servers__reminder_channels`, `mcp__mcp_servers__draft_calendar_change`, `mcp__mcp_servers__draft_google_copy` |
+| `skills/personal_calendar/scripts/ics_export.py` | `mcp__mcp_servers__export_ics` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -83,31 +110,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   trong tệp thì hỏi ngày dừng lặp như mọi lịch lặp.
 - Dùng code của skill: `connections`, `study-profile`
 
-## Tool MCP
+## Code
 
-Code dùng lại được của skill này là tool MCP của server `personal_calendar` (`mcp_servers/personal_calendar/`, `http://127.0.0.1:8000/mcp/personal_calendar`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
-
-- `mcp__personal_calendar__draft_calendar_change`: Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Telegram, và Google Calendar nếu đã kết nối), theo đúng ngày giờ sinh viên đã nói. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP.
-- `mcp__personal_calendar__draft_google_copy`: Đưa lịch nhắc đã lưu trên máy (chỉ nhắc qua Telegram) lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. **Ghi:** lập bản nháp rồi chờ sinh viên bấm «Cho phép một lần» trên trang MCP.
-- `mcp__personal_calendar__export_ics`: Xuất các buổi học đã lưu trong lịch của sinh viên thành tệp iCalendar (.ics) để nhập vào Google Calendar, Outlook hay lịch điện thoại.
-- `mcp__personal_calendar__find_free_slots`: Tính giờ trống từ dữ liệu thật, trả slot_id.
-- `mcp__personal_calendar__read_schedule`: Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.
-- `mcp__personal_calendar__reminder_channels`: Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram).
-
-## Code (`app/skill_runtime/personal_calendar/`)
-
-Server MCP `mcp_servers` (cổng 8001) có cùng sáu tool, tên `mcp__mcp_servers__<tool>`, chuyển về app
-(`docs/mcp_server_plan.md` bước 4d). `models.py` và phần dựng tệp `.ics` nằm ở `mcp_servers/services/personal_calendar/`.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_data.py`
-- `agent_tools.py`
-- `calendar_preview.py`
-- `class_events.py`
-- `google_mirror.py`
-- `ics_export.py`
-- `skill.py`
-- `task_calendar.py`
-- `telegram_calendar.py`
-- `telegram_routes.py`
+`app/skill_runtime/personal_calendar/` (app), `mcp_servers/services/personal_calendar/` (tool); việc của từng tệp ghi ở docstring đầu tệp. Tool MCP cũ của app còn có `mcp__personal_calendar__export_ics`.
