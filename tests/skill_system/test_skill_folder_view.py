@@ -48,18 +48,19 @@ def test_folder_view_lists_the_files_and_serves_skill_md(client):
     data = client.get("/v1/skills/builtin/personal-calendar/files").json()
     assert data["name"] == "Lịch cá nhân" and data["folder"] == "personal_calendar"
     paths = {item["path"] for item in data["files"]}
-    assert {"SKILL.md", "references/cau_hoi_mau.md", "scripts/skill.py"} <= paths
+    assert {"SKILL.md", "references/cau_hoi_mau.md"} <= paths
     text = client.get("/v1/skills/builtin/personal-calendar/files/SKILL.md").json()["content"]
     assert text == (ROOT / "skills" / "personal_calendar" / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
-def test_built_in_code_files_are_listed_and_served(client):
-    """Owner, 2026-12-11 (replaces 2026-12-04 / 2026-12-08): a built-in skill shows every part, scripts/ included."""
+def test_a_built_in_folder_holds_no_code_since_4g(client):
+    """Owner, 2026-12-11: a built-in skill shows every part of its folder; since step 4g (docs/mcp_server_plan.md) the
+    folder holds only words (SKILL.md, references/), and the code that served from scripts/ is in app/skill_runtime/."""
     listing = {item["path"]: item for item in client.get("/v1/skills/builtin/wayfinding/files").json()["files"]}
-    assert listing["SKILL.md"]["text"] and listing["scripts/routing.py"]["text"]
+    assert listing["SKILL.md"]["text"] and listing["references/cau_hoi_mau.md"]["text"]
     assert all(set(item) == {"path", "size", "text"} for item in listing.values())
-    code = client.get("/v1/skills/builtin/wayfinding/files/scripts/routing.py").json()["content"]
-    assert code == (ROOT / "skills" / "wayfinding" / "scripts" / "routing.py").read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert not any(path.startswith("scripts/") or path.endswith(".py") and path != "__init__.py" for path in listing)
+    assert client.get("/v1/skills/builtin/wayfinding/files/scripts/routing.py").status_code == 404
 
 
 def test_the_listing_is_the_whole_folder_but_caches_and_empty_init_files(client):
@@ -87,8 +88,8 @@ def test_download_is_a_zip_of_exactly_the_listed_files(client):
     assert 'filename="wayfinding.zip"' in response.headers["content-disposition"]
     archive = zipfile.ZipFile(io.BytesIO(response.content))
     listed = {f"wayfinding/{item['path']}" for item in registry.folder_listing("wayfinding")}
-    assert set(archive.namelist()) == listed and "wayfinding/scripts/routing.py" in listed
-    assert archive.read("wayfinding/scripts/routing.py") == (ROOT / "skills" / "wayfinding" / "scripts" / "routing.py").read_bytes()
+    assert set(archive.namelist()) == listed and "wayfinding/SKILL.md" in listed
+    assert archive.read("wayfinding/SKILL.md") == (ROOT / "skills" / "wayfinding" / "SKILL.md").read_bytes()
 
 
 def test_download_refuses_unknown_skills_and_other_sites(client):

@@ -1,5 +1,5 @@
 """Inputs shared by the wayfinding tools' tests (characterization, bước 4 of docs/mcp_server_plan.md): each tool's
-test checks that the old code (skills/wayfinding/scripts/api_tools.py, deprecated) and the new handler give the
+test checks that the old code (app/skill_runtime/wayfinding/api_tools.py, deprecated) and the new handler give the
 same result on them.
 
 Saved classes for next_class and «lớp tiếp theo» use the format of the stores next_class reads (``day``, ``start``,

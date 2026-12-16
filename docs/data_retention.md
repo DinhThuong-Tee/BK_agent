@@ -8,7 +8,7 @@ bằng `telegram_calendar.add_background_job`):
 
 - `app/core/retention.py` (`run_due` → `cleanup`): xoay vòng `logs/query.log`, xóa chữ tệp đính kèm đã hết hạn và
   xóa thư mục cài dở đã cũ;
-- `skills/wayfinding/scripts/image_cleanup.py`: dọn ảnh dẫn đường.
+- `app/skill_runtime/wayfinding/image_cleanup.py`: dọn ảnh dẫn đường.
 
 Mỗi bước dọn mà lỗi chỉ được ghi log rồi bỏ qua; nó không làm app dừng và không chặn các bước dọn khác.
 

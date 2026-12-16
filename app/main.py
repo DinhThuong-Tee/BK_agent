@@ -31,7 +31,7 @@ from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as m
 from app.core.persona import personalization_routes
 from skills.student_qa.scripts.retrieval import api as retrieval_api
 from skills.student_qa.scripts.retrieval import sources as source_routes
-from skills.wayfinding.scripts import image_cleanup, routes as wayfinding_routes
+from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_routes
 
 
 @asynccontextmanager

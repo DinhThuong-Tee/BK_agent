@@ -144,7 +144,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     # Route images go to a temporary folder, and the app's start does not clean any folder: its thread could outlive
     # these patches. tests/wayfinding/test_image_cleanup.py runs the cleanup itself.
     from mcp_servers.services.wayfinding import render
-    from skills.wayfinding.scripts import image_cleanup
+    from app.skill_runtime.wayfinding import image_cleanup
     monkeypatch.setattr(render, "OUT", data / "wayfinding" / "out")
     monkeypatch.setattr(image_cleanup, "run_due", _no_image_cleanup)
     # Nor the rest of data/ and logs/ (app/core/retention.py): tests/core/test_retention.py runs it on a temp folder.

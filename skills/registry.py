@@ -31,7 +31,7 @@ from app.skill_runtime.student_workflows.skill import SKILL as STUDENT_WORKFLOWS
 from skills.study_profile.scripts.skill import SKILL as STUDY_PROFILE
 from skills.study_projects.scripts.skill import SKILL as STUDY_PROJECTS
 from skills.timetable_lookup.scripts.skill import SKILL as TIMETABLE_LOOKUP
-from skills.wayfinding.scripts.skill import SKILL as WAYFINDING
+from app.skill_runtime.wayfinding.skill import SKILL as WAYFINDING
 
 STORE = Path(__file__).resolve().parent
 EXAMPLES = "references/cau_hoi_mau.md"

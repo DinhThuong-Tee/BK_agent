@@ -2930,7 +2930,7 @@ export interface components {
         };
         /**
          * RouteMapAction
-         * @description The walking-route image of the wayfinding skill (skills/wayfinding/scripts/render.py), drawn on this machine from OSM data;
+         * @description The walking-route image of the wayfinding skill (app/skill_runtime/wayfinding/render.py), drawn on this machine from OSM data;
          *     ``maps_url`` is only a link the student may open.
          */
         RouteMapAction: {

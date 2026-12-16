@@ -5,10 +5,10 @@ never from the intent model (the /chiduong command is gone, owner 2026-12-11): l
 only: config/wayfinding/ data built from OpenStreetMap; no map service is called.
 """
 from app.core.skills.api import Route, Skill, Stage
-from skills.wayfinding.scripts import routing
-from skills.wayfinding.scripts.agent_tools import SHOW_DIRECTIONS
-from skills.wayfinding.scripts.api_tools import FIND_PLACE, GET_DIRECTIONS, NEXT_CLASS
-from skills.wayfinding.scripts.task_transfers import TransferNoticesMixin
+from app.skill_runtime.wayfinding import routing
+from app.skill_runtime.wayfinding.agent_tools import SHOW_DIRECTIONS
+from app.skill_runtime.wayfinding.api_tools import FIND_PLACE, GET_DIRECTIONS, NEXT_CLASS
+from app.skill_runtime.wayfinding.task_transfers import TransferNoticesMixin
 
 SKILL = Skill(
     id='wayfinding',

@@ -1,4 +1,4 @@
-// The walking-route image of the wayfinding skill (skills/wayfinding/scripts/render.py): drawn on this machine from OSM data.
+// The walking-route image of the wayfinding skill (app/skill_runtime/wayfinding/render.py): drawn on this machine from OSM data.
 // Pressing the image opens it full size inside the page (in <body>, so the chat's scroll box cannot clip it; focus
 // stays on its Đóng button and goes back to the image when it closes); the Google Maps button is only a link.
 import { memo, useEffect, useRef, useState } from "react";

@@ -1,5 +1,5 @@
 """Tool ``find_place`` (skill wayfinding). Same result as the app's ``find_place``
-(skills/wayfinding/scripts/api_tools.py, deprecated); the places and their wording are mcp_servers/services/wayfinding/.
+(app/skill_runtime/wayfinding/api_tools.py, deprecated); the places and their wording are mcp_servers/services/wayfinding/.
 """
 from __future__ import annotations
 

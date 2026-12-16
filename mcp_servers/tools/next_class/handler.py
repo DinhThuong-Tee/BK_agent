@@ -1,5 +1,5 @@
 """Tool ``next_class`` (skill wayfinding). Same result as the app's ``find_next_class``
-(skills/wayfinding/scripts/api_tools.py, deprecated). It reads the saved calendars in data/ itself (the study
+(app/skill_runtime/wayfinding/api_tools.py, deprecated). It reads the saved calendars in data/ itself (the study
 profile graph and the reminder store): both are SQLite files the app also opens; their first open in this process
 runs the same multi-process-safe setup as the app's (calendar_schema.migrate takes the write lock first). The code is
 mcp_servers/services/wayfinding/next_class.py.

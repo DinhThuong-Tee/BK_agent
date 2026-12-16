@@ -22,7 +22,7 @@ class Directions(ToolArguments):
 
 def show_directions(args: Directions) -> Draft:
     from mcp_servers.services.wayfinding import directions
-    from skills.wayfinding.scripts import routing
+    from app.skill_runtime.wayfinding import routing
     if routing.destination(args.destination) is None:
         raise ToolRetry(f'"{args.destination}" không phải một tòa, cổng hay mốc trong khu Bách khoa mà bản đồ có. Hỏi '
                         'nơi đó ở đâu hay về một sự kiện thì search_regulations; còn lại thì ask.')

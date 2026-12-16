@@ -1,4 +1,4 @@
-// The ward base map the wayfinding skill shows when it does not know where the student is (skills/wayfinding/scripts/render.py
+// The ward base map the wayfinding skill shows when it does not know where the student is (app/skill_runtime/wayfinding/render.py
 // basemap()). Pressing the map (or the arrow keys, then Enter) picks a point; «Vị trí của tôi» asks the browser for
 // the device position. Either one sends "Chỉ đường đến <destination> từ <lat>,<lon>" as the student's next message: the
 // position never leaves this machine except in that message to the local app.

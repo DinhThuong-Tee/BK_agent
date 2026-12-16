@@ -52,7 +52,7 @@ class AppSettings:
     # After a turn, the memory compacts a long conversation and every few turns reviews what to remember, each in a
     # background thread with one model call (docs/memory.md). Tests turn it off and run it themselves.
     memory_background: bool = os.getenv("MEMORY_BACKGROUND", "true").lower() == "true"
-    # Route images in data/wayfinding/out (skills/wayfinding/scripts/image_cleanup.py): an image not opened for N
+    # Route images in data/wayfinding/out (app/skill_runtime/wayfinding/image_cleanup.py): an image not opened for N
     # days is deleted, and the oldest go while the folder is over M MB; one a message of the last 24 hours uses stays.
     wayfinding_image_max_days: int = max(1, min(3650, int(os.getenv("WAYFINDING_IMAGE_MAX_DAYS", "30"))))
     wayfinding_image_max_mb: int = max(10, min(100_000, int(os.getenv("WAYFINDING_IMAGE_MAX_MB", "100"))))

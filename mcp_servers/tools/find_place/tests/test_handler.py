@@ -11,7 +11,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.tests.wayfinding_cases import PLACES
 from mcp_servers.tools.find_place import handler
-from skills.wayfinding.scripts import api_tools
+from app.skill_runtime.wayfinding import api_tools
 
 CONTEXT = SimpleNamespace(config=Config())
 

@@ -1,5 +1,5 @@
 """Tool ``get_directions`` (skill wayfinding). Same result as the app's ``get_directions``
-(skills/wayfinding/scripts/api_tools.py, deprecated). The route image is drawn into data/wayfinding/out, which the
+(app/skill_runtime/wayfinding/api_tools.py, deprecated). The route image is drawn into data/wayfinding/out, which the
 app serves at /v1/wayfinding/image/<id>; its address uses the app's fixed URL (``Config.app_url``). The routing code is
 mcp_servers/services/wayfinding/directions.py.
 """

@@ -1,4 +1,4 @@
-"""Dọn ảnh dẫn đường (skills/wayfinding/scripts/image_cleanup.py), trên thư mục tạm: ảnh lâu không mở quá N ngày,
+"""Dọn ảnh dẫn đường (app/skill_runtime/wayfinding/image_cleanup.py), trên thư mục tạm: ảnh lâu không mở quá N ngày,
 thư mục vượt M MB, ảnh mà tin nhắn 24 giờ qua còn trỏ tới, ảnh nền, lịch chạy lúc khởi động và mỗi giờ."""
 import json
 import os
@@ -12,7 +12,7 @@ from app import chat_store
 from app.main import app
 from skills.personal_calendar.scripts import telegram_calendar
 from mcp_servers.services.wayfinding import directions, render
-from skills.wayfinding.scripts import image_cleanup
+from app.skill_runtime.wayfinding import image_cleanup
 
 RUN_DUE = image_cleanup.run_due  # conftest thay run_due bằng hàm rỗng; giữ bản thật để test lịch chạy
 NOW = 1_500_000_000.0  # 2017: mọi giờ trong test đều trước giờ thật

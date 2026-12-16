@@ -341,7 +341,7 @@ def test_keyword_route_answers_a_plain_sentence_without_a_model(client):
 
 def test_where_is_question_is_not_claimed():
     from app.core.skills.api import Turn
-    from skills.wayfinding.scripts import routing
+    from app.skill_runtime.wayfinding import routing
     assert routing.match(Turn(question="D9 ở đâu")) is None
     assert routing.match(Turn(question="chỉ đường đến D9", has_attachment=True)) is None
 

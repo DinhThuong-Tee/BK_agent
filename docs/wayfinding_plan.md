@@ -79,7 +79,7 @@ Duyệt mốc của trường (2026-12-02):
 | Bước | Việc |
 |---|---|
 | W0 | Thu dữ liệu: trích OSM, dựng `places.yaml`, đồ thị, nền, số nhà. Chủ dự án duyệt vị trí tòa |
-| W1 | `skills/wayfinding/scripts/`: parser mã phòng, gazetteer, Dijkstra tới lối vào gần nhất, chỉ dẫn bằng chữ; lệnh chỉ đường (nay đã bỏ, hỏi bằng lời) |
+| W1 | `app/skill_runtime/wayfinding/`: parser mã phòng, gazetteer, Dijkstra tới lối vào gần nhất, chỉ dẫn bằng chữ; lệnh chỉ đường (nay đã bỏ, hỏi bằng lời) |
 | W2 | Vẽ ảnh bằng Pillow, `GET /v1/wayfinding/image/{id}`, `ChatAction` `route_map`, card `RouteMapCard.tsx` |
 | W3 | Điểm đi bằng số nhà (tra và nội suy), ghim trên ảnh nền offline, nút «Vị trí của tôi» |
 | W4 | Route từ khóa và ca eval trong `evals/routing/`, mục `wayfinding` trong `skills.yaml`, golden catalog |

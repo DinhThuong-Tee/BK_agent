@@ -36,7 +36,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Route từ khóa (thứ tự 60), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `show_directions` (đích, điểm đi
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/wayfinding/agent_tools.py`): `show_directions` (đích, điểm đi
   nếu có) chạy `directions.answer`, chỉ với đích mà route từ khóa nhận (`routing.destination`); mô hình hiểu ý
   định vẫn không chọn skill này
 - Dùng code của skill: `study-profile`, `personal-calendar`
@@ -57,7 +57,7 @@ Logic chỉ đường (tòa và mốc, đồ thị đi bộ, số nhà, chỉ d�
 `mcp_servers` gọi nó: `mcp__mcp_servers__find_place`, `mcp__mcp_servers__get_directions`,
 `mcp__mcp_servers__next_class` (`http://127.0.0.1:8001/mcp`).
 
-`scripts/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
+`app/skill_runtime/wayfinding/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
 
 - `agent_tools.py`
 - `api_tools.py` (deprecated: thay bằng ba tool MCP trên)
