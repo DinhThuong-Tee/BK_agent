@@ -52,3 +52,30 @@ def test_every_tool_but_ping_names_a_switch_of_the_repo() -> None:
     assert {name for name, tool in registry.tools.items() if not tool.manifest.switch} == {"ping"}
     assert all(switches.is_on.__module__ and (Config().switch_root / tool.manifest.switch / "server.yaml").is_file()
                for tool in registry.tools.values() if tool.manifest.switch)
+
+
+def test_the_apps_own_calls_pass_a_switch_that_is_off(config, add_tool, servers) -> None:
+    """Bước 4h (owner, 2026-12-16): the app's agent loop calls with the key it gave the server it started
+    (MCP_APP_KEY); the switch stops every other caller, a wrong or missing key included, and stdio never has the key."""
+    from dataclasses import replace
+
+    from fastapi.testclient import TestClient
+
+    from mcp_servers.core.config import from_env
+    from mcp_servers.core.registry import load
+    from mcp_servers.server import APP_KEY_HEADER, create_app
+
+    key = "k" * 40
+    add_tool("echo", switch="off")
+    config = replace(config, app_key=key, switch_root=servers)
+    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "echo", "arguments": {}}}
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        app_call = client.post("/mcp", json=message, headers={APP_KEY_HEADER: key}).json()["result"]
+        assert app_call["isError"] is False
+        assert client.post("/tools/echo", json={}, headers={APP_KEY_HEADER: key}).status_code == 200
+        for headers in ({}, {APP_KEY_HEADER: "x" * 40}, {APP_KEY_HEADER: ""}):
+            refused = client.post("/mcp", json=message, headers=headers).json()["result"]
+            assert refused["isError"] is True and "PERMISSION_DENIED" in refused["content"][0]["text"]
+            assert client.post("/tools/echo", json={}, headers=headers).status_code == 403
+    assert from_env({"MCP_APP_KEY": key}).app_key == key
+    assert from_env({"MCP_APP_KEY": "short"}).app_key is None and from_env({}).app_key is None

@@ -2,7 +2,8 @@
 call ``Executor.call``, so they behave the same.
 
 1. size of the arguments (``max_input_bytes``), then the input schema: a bad call never reaches the handler; then
-   the student's «Cho agent ngoài gọi» switch the tool names (``switch``, core/switches.py): off is PERMISSION_DENIED;
+   the student's «Cho agent ngoài gọi» switch the tool names (``switch``, core/switches.py): off is PERMISSION_DENIED,
+   except for a ``trusted`` call (the app's own agent loop, ``Config.app_key``; the app never asked its switches);
 2. a slot of the tool's ``max_concurrency`` (waits at most 5 s, else TIMEOUT: the tool is busy);
 3. the handler on the pool, waited for at most the tool's ``timeout_s``. A handler that runs over keeps its slot until
    it really ends, so a hung tool cannot pile up threads; its late result is dropped;
@@ -149,7 +150,7 @@ class Executor:
         if self._upstream is not None:
             self._upstream.close()
 
-    def call(self, name: str, arguments: object, request_id: str | None = None) -> Outcome:
+    def call(self, name: str, arguments: object, request_id: str | None = None, trusted: bool = False) -> Outcome:
         """Run tool ``name``. Raises UnknownTool when no such tool is served; every other failure is an Outcome."""
         tool = self.registry.get(name)
         if tool is None:
@@ -158,7 +159,8 @@ class Executor:
         started = time.perf_counter()
         try:
             arguments = self._checked_input(tool, arguments)
-            self._checked_switch(tool)
+            if not trusted:
+                self._checked_switch(tool)
         except ToolError as failure:
             outcome.error = failure
             return self._done(outcome, started)

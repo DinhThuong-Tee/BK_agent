@@ -73,22 +73,22 @@ def initialize(registry: Registry, params: object) -> dict:
             "instructions": instructions(registry)}
 
 
-def call_tool(executor: Executor, params: object, message_id) -> dict:
+def call_tool(executor: Executor, params: object, message_id, trusted: bool = False) -> dict:
     if not isinstance(params, dict) or not isinstance(params.get("name"), str):
         return error(message_id, INVALID_PARAMS, "tools/call cần params.name")
     arguments = params.get("arguments", {})
     if not isinstance(arguments, dict):
         return error(message_id, INVALID_PARAMS, "params.arguments phải là object")
     try:
-        outcome = executor.call(params["name"], arguments)
+        outcome = executor.call(params["name"], arguments, trusted=trusted)
     except UnknownTool as unknown:
         why = f" (bị loại khi nạp: {'; '.join(unknown.reasons)})" if unknown.reasons else ""
         return error(message_id, INVALID_PARAMS, f"Không có tool «{unknown.name}»{why}")
     return result(message_id, outcome.mcp_result(executor.config.max_output_chars))
 
 
-def handle(message: object, executor: Executor) -> dict | None:
-    """One JSON-RPC message -> its answer, or None for a notification."""
+def handle(message: object, executor: Executor, trusted: bool = False) -> dict | None:
+    """One JSON-RPC message -> its answer, or None for a notification. ``trusted``: the app's own call (no switch)."""
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
         return error(message.get("id") if isinstance(message, dict) else None, INVALID_REQUEST, "Yêu cầu JSON-RPC 2.0 sai")
     if "id" not in message:
@@ -102,7 +102,7 @@ def handle(message: object, executor: Executor) -> dict | None:
         return result(message_id, {"tools": [tool_entry(tool) for tool in
                                              sorted(executor.registry.tools.values(), key=lambda tool: tool.name)]})
     if method == "tools/call":
-        return call_tool(executor, params, message_id)
+        return call_tool(executor, params, message_id, trusted)
     return error(message_id, METHOD_NOT_FOUND, f"Không hỗ trợ {method}")
 
 

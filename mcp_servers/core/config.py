@@ -1,8 +1,11 @@
 """Settings of the MCP server process (docs/mcp_server_plan.md).
 
 The address is fixed like the app's 8000 (owner, 2026-12-16): a busy port is reported, never changed. The app the
-``runs: app`` tools forward to is always the local BK-Agent at 127.0.0.1:8000. Only ``MCP_STRICT`` comes from the
-environment; secrets never come through here (a tool lists what it needs in ``env_required`` and reads it itself).
+``runs: app`` tools forward to is always the local BK-Agent at 127.0.0.1:8000. From the environment: ``MCP_STRICT``,
+and ``MCP_APP_KEY``, the random key the BK-Agent app makes at each start and passes only to the server process it starts
+(app/core/mcp/server_link.py): a call carrying it in the ``X-BK-Agent-Key`` header is the app's own agent loop, which
+the student's «Cho agent ngoài gọi» switches do not stop (owner, 2026-12-16, bước 4h). It is never logged. Other
+secrets never come through here (a tool lists what it needs in ``env_required`` and reads it itself).
 """
 from __future__ import annotations
 
@@ -46,8 +49,10 @@ class Config:
     # The app's MCP servers whose «Cho agent ngoài gọi» switch a tool names (tool.yaml ``switch``; core/switches.py).
     switch_root: Path = ROOT / "mcp_servers"
     allowed_roots: tuple[Path, ...] = (ROOT / "data",)  # sandbox.resolve: the only folders a path argument may name
+    app_key: str | None = None  # MCP_APP_KEY: the app's own calls (no switch); None = every caller is from outside
 
 
 def from_env(env: Mapping[str, str] | None = None) -> Config:
     env = os.environ if env is None else env
-    return Config(strict=env.get("MCP_STRICT", "").strip().lower() == "true")
+    key = env.get("MCP_APP_KEY", "").strip()
+    return Config(strict=env.get("MCP_STRICT", "").strip().lower() == "true", app_key=key if len(key) >= 32 else None)

@@ -11,12 +11,14 @@ serves at http://127.0.0.1:8001:
 - /healthz, /readyz, /metrics, /jobs/{id} (``api/``).
 
 Only this machine may call it: the Host header must be the server's own address (no DNS rebinding) and an Origin, when
-sent, must be this server's or the app's page. A body over ``max_input_bytes`` (or over the largest
+sent, must be this server's or the app's page. A call with the app's key (``X-BK-Agent-Key`` = ``MCP_APP_KEY``, given
+only to the server the app starts) is the app's own agent loop: the «Cho agent ngoài gọi» switches do not stop it. A body over ``max_input_bytes`` (or over the largest
 ``max_input_bytes`` a tool.yaml asks for, plus the envelope) is refused before it is read. The port
 is fixed: when 8001 is taken the server says so on stderr and exits 1; it never picks another (as the app's 8000).
 """
 from __future__ import annotations
 
+import hmac
 import socket
 import sys
 from contextlib import asynccontextmanager
@@ -44,6 +46,15 @@ def _refused(status: int, message: str) -> JSONResponse:
     return JSONResponse({"detail": message}, status_code=status)
 
 
+APP_KEY_HEADER = "x-bk-agent-key"
+
+
+def trusted(request: Request, config: Config) -> bool:
+    """The call carries the key the app passed this process (MCP_APP_KEY): the app's own agent loop."""
+    sent = request.headers.get(APP_KEY_HEADER, "")
+    return bool(config.app_key and sent) and hmac.compare_digest(sent.encode(), config.app_key.encode())
+
+
 def _tool_route(tool: Tool) -> Callable[[Request], Awaitable[Response]]:
     async def call(request: Request) -> Response:
         executor: Executor = request.app.state.executor
@@ -53,7 +64,8 @@ def _tool_route(tool: Tool) -> Callable[[Request], Awaitable[Response]]:
         except ValueError:
             return _refused(400, "Thân yêu cầu phải là JSON.")
         try:
-            outcome = await run_in_threadpool(executor.call, tool.name, arguments)
+            outcome = await run_in_threadpool(executor.call, tool.name, arguments, None,
+                                              trusted(request, executor.config))
         except UnknownTool:
             return _refused(404, f"Không có tool «{tool.name}».")
         if outcome.job_id:
@@ -104,7 +116,7 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
             message = protocol.parse(body)
         except (ValueError, UnicodeDecodeError):
             return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "JSON không hợp lệ"))
-        answer = await run_in_threadpool(protocol.handle, message, executor)
+        answer = await run_in_threadpool(protocol.handle, message, executor, trusted(request, config))
         if answer is None:
             return Response(status_code=202)
         return JSONResponse(answer)
