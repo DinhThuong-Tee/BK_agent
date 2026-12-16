@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import re
+import threading
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -304,9 +305,41 @@ class RetrievedPassage:
 
 
 class LinearGraphRetriever:
-    """Deterministic LinearRAG-style retrieval: BM25 plus one entity-graph hop."""
+    """Deterministic LinearRAG-style retrieval: BM25 plus one entity-graph hop.
+
+    The index is built on first use, not in ``__init__``: building it reads every ``input/*.md`` and took ~1.5 s of
+    the desktop app's start, since the app's service is made when ``app.main`` is imported (goal 18). The app builds
+    it in its warm-up thread (``StudentAdvisoryService.warm``); any attribute of the index read before then waits for
+    the build. It is built on a separate object and its attributes put in place in one step, under a lock, so another
+    thread never sees half an index.
+    """
 
     def __init__(self, input_dir: Path) -> None:
+        self._input_dir = input_dir
+        self._build_lock = threading.Lock()
+
+    def __getattr__(self, name: str):
+        # Only called for an attribute not found: before the build, every attribute of the index.
+        if name.startswith("_") or "_build_lock" not in self.__dict__:
+            raise AttributeError(name)
+        self.ensure_built()
+        try:
+            return self.__dict__[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+    def ensure_built(self) -> None:
+        """Build the index now unless it is built (the warm-up thread calls this)."""
+        if "_built" in self.__dict__:
+            return
+        with self._build_lock:
+            if "_built" in self.__dict__:
+                return
+            index = object.__new__(type(self))
+            index._build(self._input_dir)
+            self.__dict__.update(index.__dict__, _built=True)  # one step: no thread sees a partial index
+
+    def _build(self, input_dir: Path) -> None:
         self.passages = self._load(input_dir)
         self.document_frequency: Counter[str] = Counter()
         self.entity_to_passages: dict[str, set[int]] = defaultdict(set)

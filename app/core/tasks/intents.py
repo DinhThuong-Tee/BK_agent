@@ -19,7 +19,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta
 from uuid import UUID
 
-from openai import OpenAI
+OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests patch this name
 from pydantic import ValidationError
 
 from app.core.pii import redact_user_data

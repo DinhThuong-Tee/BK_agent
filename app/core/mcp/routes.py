@@ -4,7 +4,6 @@
 """
 from __future__ import annotations
 
-import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
@@ -199,6 +198,8 @@ def forwarder(asgi_app, port: int = 8000) -> protocol.Forward:
     """Tool requests sent to the app itself in process (no socket); also for the app's own agent (external=False)."""
 
     async def forward(method: str, url: str, query: dict, body: dict | None) -> tuple[int, str]:
+        import httpx  # here, not at the top: ~0.1 s off the desktop app's start (goal 18)
+
         transport = httpx.ASGITransport(app=asgi_app)
         async with httpx.AsyncClient(transport=transport, base_url=f"http://127.0.0.1:{port}",
                                      timeout=FORWARD_TIMEOUT) as client:

@@ -7,7 +7,7 @@ from app.core.models import llm
 from app.core.agent import system_prompt
 import logging
 
-from openai import OpenAI
+OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests patch this name
 
 from app import chat_store
 from skills.study_projects.scripts import project_documents

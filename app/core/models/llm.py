@@ -27,14 +27,38 @@ from app.core.settings import is_deepseek, settings as app_settings
 Kind = Literal["intent", "advisory", "vision"]
 
 
+class _LazyOpenAI:
+    """Stands for the SDK's ``openai.OpenAI`` without importing the SDK: ``import openai`` costs ~0.9 s, which the
+    desktop app paid at start because the modules that name ``OpenAI`` are imported with ``app.main`` (goal 18).
+    Calling it imports the SDK and makes a client of its own class, taken from ``openai._client`` where it is defined,
+    so a test that replaces the ``openai.OpenAI`` attribute never changes it (as the class taken at import did)."""
+
+    __slots__ = ()
+
+    def __call__(self, *args, **kwargs):
+        return _sdk_class()(*args, **kwargs)
+
+    def __repr__(self) -> str:
+        return "<lazy openai.OpenAI>"
+
+
+def _sdk_class():
+    import importlib
+    return importlib.import_module("openai._client").OpenAI
+
+
+OPENAI = _LazyOpenAI()  # what modules name ``OpenAI`` (``OpenAI = llm.OPENAI``); tests patch those names
+
+
 def _openai():
+    """``openai.OpenAI`` as it is now: ``OPENAI`` unless a test replaced it, then the test's fake."""
     from openai import OpenAI
-    return OpenAI
+    return OPENAI if OpenAI is _sdk_class() else OpenAI
 
 
 _clients: dict[tuple, object] = {}
 _clients_lock = threading.Lock()
-_REAL_OPENAI = _openai()  # taken at import: tests replace openai.OpenAI, and their fakes must never be cached
+_REAL_OPENAI = OPENAI  # the real SDK; any other factory is a test's, never routed or cached
 
 
 def routed() -> bool:

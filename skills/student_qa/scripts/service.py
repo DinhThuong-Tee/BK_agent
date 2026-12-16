@@ -5,7 +5,7 @@ import logging
 import re
 import time
 
-from openai import OpenAI
+OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests patch this name
 
 from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
@@ -128,7 +128,11 @@ class StudentAdvisoryService:
         )
 
     def warm(self) -> None:
-        """Load the vector index/model (rebuilding a stale index) before the first question."""
+        """Build the BM25 index, then load the vector index/model (rebuilding a stale index), before the first
+        question. Runs in a background thread at app start (app/main.py lifespan)."""
+        ensure_built = getattr(self.linear, "ensure_built", None)  # tests may put a stand-in there
+        if ensure_built is not None:
+            ensure_built()
         self.retriever.warm()
 
     def _generate(self, question: str, context: str, previous: str | None = None,

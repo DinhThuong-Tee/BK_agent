@@ -11,7 +11,6 @@ import time as clock
 from contextlib import contextmanager
 from datetime import date, datetime, time, timedelta
 
-import httpx
 from fastapi import HTTPException
 
 from app.core.sqlite_db import open_db
@@ -24,6 +23,15 @@ from app.core.clock import LOCAL_TZ
 from app.core import clock as local_clock
 
 logger = logging.getLogger(__name__)
+
+
+def __getattr__(name: str):
+    # ``telegram_calendar.httpx`` is still the httpx module (tests patch its Client through it), imported when first
+    # read rather than with this module (goal 18).
+    if name == "httpx":
+        import httpx
+        return httpx
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 BOT_NAME = 'BK copilot'
 BOT_USERNAME = 'bk_copilot_bot'
@@ -110,6 +118,8 @@ CREDENTIALS_LOST = "Không đọc được kết nối Telegram (token bot hoặ
 
 
 def api(token, method, data=None):
+    import httpx  # here, not at the top: ~0.1 s off the desktop app's start (goal 18)
+
     # Never log the request URL: Telegram embeds the credential in its path.
     try:
         with httpx.Client(timeout=15, follow_redirects=False, trust_env=False) as client:

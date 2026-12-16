@@ -21,16 +21,28 @@ from email.utils import formatdate
 from pathlib import Path
 from urllib.parse import urlencode
 
-import requests
-from urllib3.exceptions import NewConnectionError
-
 from app.core import local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.settings import ROOT
 
 REDIRECT_BASE = "http://127.0.0.1:8000/v1/student-requests/mail"
 TIMEOUT = 30
-http = requests  # replaced by a fake in tests; nothing in the test suite reaches the network
+
+
+def _requests():
+    """The ``requests`` module, imported on first use: ~0.07 s (with urllib3) off the desktop app's start (goal 18)."""
+    import requests
+    return requests
+
+
+class _LazyRequests:
+    """Stands for the ``requests`` module until a request is made."""
+
+    def __getattr__(self, name: str):
+        return getattr(_requests(), name)
+
+
+http = _LazyRequests()  # replaced by a fake in tests; nothing in the test suite reaches the network
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 token_lock = threading.Lock()  # a disconnect and a token refresh never interleave (review F051)
 generation: dict[str, int] = {}  # provider id -> number of disconnects; a refresh that lost the race is not saved
@@ -214,7 +226,7 @@ def _token(provider: Provider, client: dict, form: dict) -> dict:
     try:
         response = http.post(provider.token_endpoint(client), data={"client_id": client["client_id"],
                              "client_secret": client["client_secret"], **form}, timeout=TIMEOUT)
-    except requests.RequestException:
+    except _requests().RequestException:
         raise ProviderError(f"Không kết nối được tới {provider.label}.")
     if response.status_code == 429 or response.status_code >= 500:
         # A passing outage at the token endpoint: the stored session is still good (review F014).
@@ -308,6 +320,8 @@ def _access_token(provider: Provider) -> tuple[str, str]:
 
 def _never_connected(error: BaseException) -> bool:
     """True when no connection was opened (DNS failure, refused, unreachable): nothing reached the provider."""
+    from urllib3.exceptions import NewConnectionError
+
     seen: list[BaseException] = []
     pending: list[object] = [error]
     while pending and len(seen) < 20:
@@ -337,9 +351,9 @@ def send(provider: Provider, mail: Outgoing) -> None:
     # Phase 2: the request itself.
     try:
         response = http.post(url, json=payload, headers={"Authorization": f"Bearer {access_token}"}, timeout=TIMEOUT)
-    except requests.ConnectTimeout:
+    except _requests().ConnectTimeout:
         raise ProviderError(f"Không kết nối được tới {provider.label}; thư chưa được gửi.")
-    except requests.RequestException as error:
+    except _requests().RequestException as error:
         if _never_connected(error):  # offline, DNS failure, connection refused (F015)
             raise ProviderError(f"Không kết nối được tới {provider.label}; thư chưa được gửi. Kiểm tra mạng rồi thử lại.")
         raise ProviderError(f"Mất kết nối khi đang gửi qua {provider.label}. Thư có thể đã được gửi: kiểm tra "

@@ -37,7 +37,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 15 | Telegram worker không gửi trùng, không bỏ sót sau restart | `/goal` | không | chưa |
 | 16 | Đồng bộ đầu mối trong mẫu đơn | `/goal` | không | chưa |
 | 17 | Tinh chỉnh truy hồi quy chế bằng chỉ số miễn phí | `/goal` | không | chưa |
-| 18 | Thời gian khởi động app desktop | `/goal` | không | chưa |
+| 18 | Thời gian khởi động app desktop | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 19 | Kiểm kiểu tĩnh cho `app/core` | `/goal` | không | chưa |
 | 20 | Tìm và gỡ code chết | `/goal` | không | chưa |
 

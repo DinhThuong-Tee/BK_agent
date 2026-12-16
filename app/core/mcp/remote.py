@@ -9,10 +9,12 @@ response with the request's id. Errors are ``RemoteError`` with a Vietnamese mes
 from __future__ import annotations
 
 import json
-
-import httpx
+from typing import TYPE_CHECKING
 
 from app.core.mcp.catalog import remote_url
+
+if TYPE_CHECKING:  # imported where a request is made: ~0.12 s of the desktop app's start otherwise (goal 18)
+    import httpx
 
 PROTOCOL_VERSION = "2025-06-18"
 TIMEOUT = 30.0
@@ -61,12 +63,16 @@ def _message(body: bytes, kind: str, message_id: int) -> dict:
 
 class _Session:
     def __init__(self, url: str, transport: httpx.BaseTransport | None = None):
+        import httpx
+
         self.url = remote_url(url)
         self.client = httpx.Client(timeout=TIMEOUT, follow_redirects=False, transport=transport or TRANSPORT)
         self.headers = {"Accept": ACCEPT, "Content-Type": "application/json"}
         self.next_id = 0
 
     def send(self, method: str, params: dict | None = None, notify: bool = False) -> dict | None:
+        import httpx
+
         message: dict = {"jsonrpc": "2.0", "method": method}
         if params is not None:
             message["params"] = params

@@ -159,12 +159,53 @@ DOM, nên chỉ dùng để so sánh, không phải số đo trên trình duyệ
 - Không thêm thư viện. Không có màu mới; CSS thêm chỉ có layout. Test mới: `src/App.test.tsx` (trang lazy, trang
   không tìm thấy), hai test lịch sử dài trong `ChatPage.test.tsx`.
 
+### Thời gian khởi động app desktop (goal 18 của [optimization_goals.md](optimization_goals.md), 2026-12-16)
+
+Đo bằng `scripts/measure_desktop_startup.py` (miễn phí): mỗi lần là một tiến trình `python -X utf8` mới làm đúng việc
+`desktop/shell.py main` làm, tính từ lúc tiến trình cha khởi chạy (gồm cả thời gian khởi động trình thông dịch), không
+mở cửa sổ; worker Telegram, Ollama và đóng trình duyệt QLĐT được thay bằng hàm rỗng, server nghe ở cổng do hệ điều
+hành chọn (không phải 8000), luồng warm-up của hỏi đáp quy chế chạy như trong app. Đo xen kẽ 7 cặp trên cùng máy:
+mỗi cặp `git stash` 9 tệp nguồn của việc này (bản trước, như `bfd5e3e`) rồi `stash pop` (bản sau). Số là trung vị
+giây, trong ngoặc là thấp nhất–cao nhất.
+
+| Mốc | Trước | Sau |
+|---|---|---|
+| Import phần vỏ (trước khi mở cửa sổ: pywebview, khay, module nhắc Telegram…) | 0,67 (0,65–0,72) | 0,56 (0,55–0,65) |
+| Import `app.main` | 3,51 (3,46–3,59) | 0,93 (0,90–1,07) |
+| Server sẵn sàng (cửa sổ nạp trang chat) | 3,55 (3,51–3,64) | 0,97 (0,95–1,11) |
+| `GET /health` đầu tiên (cần các đoạn quy chế) | 3,64 (3,61–3,74) | 2,69 (2,52–2,79) |
+
+`python -X importtime -c "import app.main"` (ms, cộng dồn), trước → sau: `app.main` 3.346 → 779;
+`skills.student_qa.scripts.runtime_service` 2.565 → 153 (riêng phần thân module 1.480 → 1: dựng chỉ mục BM25);
+`openai` 945 → không nạp; `httpx` 127 → không nạp; `requests` 68 → không nạp. GraphRAG, Playwright, ONNX Runtime,
+pandas và numpy đã không nạp lúc khởi động từ trước (ONNX nạp trong luồng warm-up). Phần còn lại chủ yếu là FastAPI và
+pydantic (khoảng 410 ms), cần cho server.
+
+- Đã làm: (1) `LinearGraphRetriever` dựng chỉ mục BM25 (đọc 2.341 tệp `input/*.md`, khoảng 1,5 s) ở lần dùng đầu thay
+  vì trong `__init__`; dịch vụ hỏi đáp được tạo khi import `app.main`, nên trước đây app trả 1,5 s đó trước khi server
+  lên. `StudentAdvisoryService.warm` (luồng nền lúc khởi động) dựng nó trước tiên; đọc một thuộc tính của chỉ mục trước
+  lúc đó thì chờ. Chỉ mục dựng trên một đối tượng riêng rồi gán vào `__dict__` một lần dưới khóa, nên luồng khác không
+  thấy chỉ mục dựng dở; dựng đúng một lần khi nhiều luồng cùng đọc. (2) SDK `openai` nạp ở lần tạo client đầu: các
+  module đặt `OpenAI = llm.OPENAI`, một proxy tạo client bằng lớp của SDK lấy từ `openai._client` (nơi lớp được định
+  nghĩa, nên `patch("openai.OpenAI")` của test không đổi nó, như lớp lấy lúc import trước đây); `llm._openai()` trả
+  proxy khi `openai.OpenAI` chưa bị thay, nên các phép so `factory is _REAL_OPENAI` giữ nguyên nghĩa. Test vẫn patch
+  `task_intents.OpenAI`, `service.OpenAI`. (3) `httpx` import trong hàm ở `mcp/remote.py`, `mcp/routes.py` và
+  `telegram_calendar.api`; `telegram_calendar.httpx` vẫn là module `httpx` (`__getattr__` của module) vì test patch
+  `tg.httpx.Client`. (4) `mail_providers.http` thành proxy nạp `requests` ở lần dùng đầu (test vẫn thay `http`), lớp lỗi
+  lấy qua `_requests()`.
+- Đánh đổi: `/health` (trang chat hỏi ngay để hiện «Đang kết nối · N đoạn tài liệu») chờ luồng warm-up dựng xong BM25,
+  nên dòng đó hiện sau giao diện khoảng 1,7 s; câu hỏi đầu tiên gửi trước lúc đó cũng chờ phần còn lại của việc dựng.
+- Test mới: `tests/desktop_shell/test_startup_lazy.py` (import `app.main` trong tiến trình con không nạp `openai`,
+  `httpx`, `requests` và không dựng BM25; dựng lười cho cùng kết quả và chỉ một lần với 8 luồng; proxy `OpenAI`;
+  `telegram_calendar.httpx`; `mail_providers.http`).
+
 ## Nhật ký
 
 > Các lệnh `/` cũ trừ `/hoi` đã bỏ ngày 2026-12-11; trong file này chúng được ghi bằng tên mô tả («lệnh TKB», «lệnh tiến độ», «lệnh gọi skill»…).
 
 Mới nhất ở trên. Mỗi dòng có dạng: ngày · bước · việc đã làm · số test pass · ghi chú.
 
+- 2026-12-16 · ngoài bước (goal 18, xong) · commit này · **Thời gian khởi động app desktop** (mục «Thời gian khởi động app desktop» ở trên, có bảng trước/sau): server sẵn sàng 3,55 → 0,97 s, `/health` đầu tiên 3,64 → 2,69 s (trung vị 7 cặp đo xen kẽ, `scripts/measure_desktop_startup.py`). Chỉ mục BM25 dựng ở luồng warm-up thay vì lúc import; `openai`, `httpx`, `requests` nạp ở lần dùng đầu, giữ điểm patch của test. · pytest 2820 passed, 512 subtests · không đổi cổng, không chạy app thật
 - 2026-12-16 · ngoài bước (goal 10, xong) · commit này · **Hiệu năng giao diện web** (mục «Hiệu năng giao diện web» ở trên, có bảng chunk trước/sau): tám trang cài đặt và dự án nạp lazy, JS của trang chat 349,97 → 271,72 kB (gzip 110,81 → 88,84); lịch sử dài chỉ dựng 60 lượt cuối, dựng thêm khi cuộn lên, lượt ngoài khung nhìn có `content-visibility: auto`; memo `Markdown`, `Sources`, `SavedSteps`, `ActionCard` và các card nặng. Lịch sử 300 lượt trong jsdom: gửi một câu 3,0 s → 0,34 s. CSS giữ thứ tự cascade (so từng byte). · vitest 180 passed (31 tệp), `npm run build` pass, pytest `tests/structure` 79 passed · không thêm thư viện
 - 2026-12-16 · ngoài bước (goal 11, xong) · commit này · **Dọn tài liệu còn nhắc lệnh `/` đã bỏ ngày 2026-12-11.** 16 tài liệu trong `docs/`, `web/src/styles/route-map.css` và một chú thích trong `SkillsPage.test.tsx` viết lại theo cách nhờ bằng lời hoặc trang của app; mục «Lệnh cố định» của [chat_agent.md](chat_agent.md) chỉ còn `/hoi` kèm bảng «Việc → cách nhờ». `SKILL.md` và `references/` không còn chỗ nào (chỉ `data/tkb`, là đường dẫn). Test mới `tests/structure/test_removed_commands.py` (2): báo lỗi khi `docs/` (trừ `archive/`, `task_briefs/`), `skills/*/SKILL.md`, `skills/*/references/` hay `web/src` nhắc lại các lệnh đó; phần lịch sử (nhật ký này, `improvement_plan.md`, `improvement_progress.md` của repo cũ) ghi lệnh cũ bằng tên mô tả («lệnh TKB», «lệnh tiến độ»…), có ghi chú ở đầu, ý nghĩa không đổi. Golden không đổi. · 2802 passed, 512 subtests (một lần chạy trước đó `test_enabled_catalogue_is_cached_until_the_skills_change` fail rồi pass khi chạy lại: test dựa vào mtime, không liên quan tài liệu) ·
 - 2026-12-16 · ngoài bước (goal 3a, xong) · `ecc8415` · **`PROTOCOL` cho model dùng `parallel`** (chủ dự án chọn cho sửa golden và chạy eval trả phí): golden `agent_system_prompt.txt` thêm một dòng; eval `main_path_20261216_parallel` không kém lần 14/12 (chọn skill 318 so với 319/350, QA đạt luật 59 so với 58/82). Bảng «Chi phí một lượt» đo lại 8 lượt: gọi model 24 → 22, token prompt 230.697 → 197.558 (−14,4 %), ngoài cache −28,2 %, chờ đọc tuần tự 7 → 6. 2799 passed, 512 subtests
