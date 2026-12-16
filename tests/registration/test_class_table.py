@@ -12,7 +12,7 @@ from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
 from skills.academic_registration.scripts import class_table
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 # Copied from the portal table (tab-separated); FL1134 has two meetings whose cells span lines.
 TABLE = """Mã học phần: EE6868 Tên học phần: Động cơ điện và điều khiển Khối lượng: 3(3-0-1-6) Trạng thái: Chưa học

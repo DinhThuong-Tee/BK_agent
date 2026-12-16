@@ -9,7 +9,7 @@ description: >
 skills: [study-profile]
 endpoint: { method: POST, path: /tools/check_registration }
 handler: handler:run
-upstream: "logic: skills/study_profile/scripts/course_checks.academic_check; đọc data/private_graph.sqlite3"
+upstream: "logic: mcp_servers/services/study_profile/course_checks.academic_check; đọc data/private_graph.sqlite3"
 inputSchema:
   type: object
   properties:

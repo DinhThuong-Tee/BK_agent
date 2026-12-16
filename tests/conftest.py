@@ -86,7 +86,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     from skills.custom_skills.scripts import skills
     from skills.personal_calendar.scripts import telegram_calendar
     from skills.student_requests.scripts import mail_providers, mail_send
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
 
     # A subfolder, so tests that build their own tmp_path / "data" do not collide with it.
     base = tmp_path / "isolated-root"

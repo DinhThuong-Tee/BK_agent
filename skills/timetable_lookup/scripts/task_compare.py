@@ -13,7 +13,7 @@ import json
 
 from app.core.settings import ROOT
 from skills.academic_registration.scripts import timetable
-from skills.timetable_lookup.scripts import compare
+from mcp_servers.services.timetable_lookup import compare
 
 SEEN_FILE = ROOT / "data" / "timetable-compare-seen.json"
 SHOWN = 8

@@ -2,7 +2,7 @@
 
 from app.core.codes import normalize_code
 from app.core.codes import normalize_code as core_normalize_code
-from skills.study_profile.scripts.private_graph import normalize_code as graph_normalize_code
+from mcp_servers.services.study_profile.private_graph import normalize_code as graph_normalize_code
 
 
 def test_code_normalization_compatibility():

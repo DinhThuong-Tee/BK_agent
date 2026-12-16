@@ -12,7 +12,7 @@ import pytest
 from skills.connections.scripts import google_calendar
 from skills.personal_calendar.scripts import agent_data, telegram_calendar
 from skills.personal_calendar.scripts.agent_tools import DateRange
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 DELAY = 0.3
 DAY = date(2026, 12, 21)

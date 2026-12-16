@@ -9,7 +9,7 @@ description: >
 skills: [study-profile]
 endpoint: { method: POST, path: /tools/read_graph }
 handler: handler:run
-upstream: "logic: skills/study_profile/scripts/profile_query.query_local_graph; đọc data/private_graph.sqlite3"
+upstream: "logic: mcp_servers/services/study_profile/profile_query.query_local_graph; đọc data/private_graph.sqlite3"
 inputSchema:
   type: object
   properties:

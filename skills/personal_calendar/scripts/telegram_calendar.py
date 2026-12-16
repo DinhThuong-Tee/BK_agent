@@ -16,8 +16,8 @@ from fastapi import HTTPException
 from app.core.sqlite_db import open_db
 from app.core import local_secrets
 from app.core.settings import ROOT
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile import schedule_times
 from skills.personal_calendar.scripts.models import is_class_event
 from skills.personal_calendar.scripts import calendar_schema
 from app.core.clock import LOCAL_TZ

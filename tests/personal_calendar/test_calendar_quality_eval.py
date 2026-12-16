@@ -13,8 +13,8 @@ from fastapi import HTTPException
 from app import chat_store
 from app.core.tasks import intents as task_intents
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile import schedule_times
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent

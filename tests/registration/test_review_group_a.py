@@ -4,7 +4,7 @@ the chat registered before."""
 from unittest.mock import patch
 
 from skills.academic_registration.scripts import class_table, task_registration
-from skills.study_profile.scripts import course_checks, private_graph
+from mcp_servers.services.study_profile import course_checks, private_graph
 from tests.registration.test_registration_draft_checks import agent  # noqa: F401 - fixture
 
 

@@ -38,16 +38,16 @@ def test_ollama_is_started_on_the_configured_port(monkeypatch):
 def test_one_timezone():
     assert ScheduleEvent.model_fields["timezone"].default == clock.LOCAL_TZ_NAME
     assert clock.LOCAL_TZ.utcoffset(None).total_seconds() == 7 * 3600 and clock.LOCAL_UTC_OFFSET == "+07:00"
-    for folder in ("app", "skills", "desktop"):
+    for folder in ("app", "skills", "desktop", "mcp_servers"):  # the MCP server's own tests may pin +07:00
         for path in (ROOT / folder).rglob("*.py"):
-            if path.name == "clock.py" or path.parts[-3:-1] == ("app", "contracts"):
+            if path.name == "clock.py" or path.parts[-3:-1] == ("app", "contracts") or "tests" in path.parts:
                 continue
             text = path.read_text(encoding="utf-8")
             assert "Asia/Ho_Chi_Minh" not in text and '+07:00"' not in text, path
 
 
 def test_no_text_limit_written_at_a_call_site():
-    for folder in ("app", "skills"):
+    for folder in ("app", "skills", "mcp_servers"):
         for path in (ROOT / folder).rglob("*.py"):
             text = path.read_text(encoding="utf-8")
             assert "[:3000]" not in text and "[:30000]" not in text, path

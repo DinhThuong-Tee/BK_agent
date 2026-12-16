@@ -17,7 +17,7 @@ from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatAction, ChatRequest, ChatResponseOut
 from skills.connections.scripts import google_calendar
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 NOW = datetime.fromisoformat("2026-10-22T10:00:00+07:00")
 REMOTE = {"id": "remote-1", "title": "Viết báo cáo", "start": {"dateTime": "2026-10-23T14:00:00+07:00"},

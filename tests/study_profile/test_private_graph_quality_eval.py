@@ -8,11 +8,11 @@ from uuid import uuid4
 
 import pytest
 
-from skills.study_profile.scripts import private_graph as graph
-from skills.study_profile.scripts import profile_query
+from mcp_servers.services.study_profile import private_graph as graph
+from mcp_servers.services.study_profile import profile_query
 from skills.study_profile.scripts import profile_delete
-from skills.study_profile.scripts import course_checks
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import course_checks
+from mcp_servers.services.study_profile import schedule_times
 from scripts.migrate_private_graph import inspect_database, migrate
 
 

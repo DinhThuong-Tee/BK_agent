@@ -3,7 +3,7 @@
 """
 from __future__ import annotations
 
-from skills.timetable_lookup.scripts import compare
+from mcp_servers.services.timetable_lookup import compare
 
 
 def run(arguments: dict, context) -> dict:

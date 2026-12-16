@@ -25,7 +25,7 @@ from app.core import progress as steps
 from app.core.settings import settings
 from skills.academic_progress.scripts import portal
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 TABLE_HEADER = re.compile(r"^\|[^\n]*\bĐiểm chữ\s*\|\s*Điểm số\s*\|", re.MULTILINE)
 SCORE_COLUMN = "Điểm học phần thang 10"  # "| 8,0 – 8,4 | … | B+ | 3,5 |": the rounded 10-point band of each letter

@@ -15,7 +15,7 @@ from app.core.agent import prompt_builder
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import system_prompt
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 

@@ -44,7 +44,7 @@ def test_no_query_reads_everything_like_the_old_code() -> None:
 
 
 def test_long_profile_is_cut_at_the_same_place() -> None:
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
 
     private_graph.parse_and_index_document({"facts": [{"code": f"IT{1000 + n}", "credits": 2, "prerequisites": []}
                                                       for n in range(40)], "events": []})

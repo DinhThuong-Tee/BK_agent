@@ -45,7 +45,7 @@ def match(turn: Turn) -> Match | None:
 
 
 def respond(turn: Turn, found: Match):
-    from skills.timetable_lookup.scripts import compare, lookup, saved_days
+    from mcp_servers.services.timetable_lookup import compare, lookup, saved_days
     if found.data.get("compare"):
         return reply(*compare.answer(turn.question, lookup.parse(turn.question)["semester"]))
     if found.data.get("export"):

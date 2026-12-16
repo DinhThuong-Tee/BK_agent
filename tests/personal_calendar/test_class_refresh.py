@@ -22,7 +22,8 @@ from app.schemas import ChatRequest
 from skills.academic_registration.scripts import task_registration, timetable
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH
-from skills.timetable_lookup.scripts import compare, task_refresh
+from skills.timetable_lookup.scripts import task_refresh
+from mcp_servers.services.timetable_lookup import compare
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 11, 17, 8, 0, tzinfo=TZ)

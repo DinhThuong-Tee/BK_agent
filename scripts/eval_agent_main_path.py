@@ -73,7 +73,7 @@ def isolate(stack: ExitStack, base: Path) -> None:
     from skills.connections.scripts import google_calendar
     from skills.custom_skills.scripts import sandbox, skills
     from skills.personal_calendar.scripts import telegram_calendar
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
     from app.core.agent import prompt_builder
     from app.core.persona import personalization
 

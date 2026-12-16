@@ -42,7 +42,7 @@ def saved(code, course="IT1110", room="TC-208", start="06:45:00", end="09:10:00"
 
 def use_timetable(monkeypatch, with_classes: bool = True, with_file: bool = True) -> None:
     from skills.academic_registration.scripts import timetable
-    from skills.timetable_lookup.scripts import compare, lookup, saved_days
+    from mcp_servers.services.timetable_lookup import compare, lookup, saved_days
     from mcp_servers.services.wayfinding import next_class
 
     for module in (compare, lookup, saved_days, next_class):
@@ -63,7 +63,7 @@ def use_timetable(monkeypatch, with_classes: bool = True, with_file: bool = True
 
 
 def use_profile(deadline_in: timedelta = timedelta(days=1)) -> None:
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
 
     private_graph.parse_and_index_document({
         "facts": [{"code": "IT1110", "credits": 4, "prerequisites": []},

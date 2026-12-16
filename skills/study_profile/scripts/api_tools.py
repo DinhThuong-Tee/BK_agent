@@ -14,8 +14,8 @@ from pydantic import Field
 
 from app.core.skills.api import AgentTool, ToolArguments
 from app.core.clock import LOCAL_TZ
-from skills.study_profile.scripts import course_checks, private_graph
-from skills.study_profile.scripts.schedule_times import readable_occurrences
+from mcp_servers.services.study_profile import course_checks, private_graph
+from mcp_servers.services.study_profile.schedule_times import readable_occurrences
 
 DEADLINE_DAYS = 3
 

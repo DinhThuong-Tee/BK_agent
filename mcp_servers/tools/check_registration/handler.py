@@ -4,7 +4,7 @@ makes, with its findings as text.
 """
 from __future__ import annotations
 
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import course_checks
 
 
 def run(arguments: dict, context) -> dict:

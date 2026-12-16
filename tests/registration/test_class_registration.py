@@ -19,7 +19,7 @@ from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
 from skills.academic_registration.scripts import class_table, qldt_portal, task_registration, timetable
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 MOCK = Path(__file__).resolve().parents[1] / "fixtures" / "qldt_mock.html"
 HEADER = ["Kỳ", "Trường_Viện_Khoa", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Tên_HP_Tiếng_Anh", "Khối_lượng", "Ghi_chú",

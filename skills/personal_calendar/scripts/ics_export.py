@@ -17,7 +17,7 @@ from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET, now_local
 from app.core.http_guard import require_loopback_origin
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 router = APIRouter(prefix="/v1/calendar", tags=["calendar"])
 URL = "/v1/calendar/classes.ics"

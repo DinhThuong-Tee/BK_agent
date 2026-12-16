@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from app.core.chat import commands
-from skills.timetable_lookup.scripts import lookup, saved_days
+from mcp_servers.services.timetable_lookup import lookup, saved_days
 from mcp_servers.services.wayfinding import next_class
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")

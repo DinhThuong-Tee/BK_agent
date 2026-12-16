@@ -4,7 +4,7 @@ here, not in the app: it only reads those files, whose parsed rows are cached pe
 """
 from __future__ import annotations
 
-from skills.timetable_lookup.scripts import lookup
+from mcp_servers.services.timetable_lookup import lookup
 
 
 def run(arguments: dict, context) -> dict:

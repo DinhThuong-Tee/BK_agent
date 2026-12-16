@@ -19,8 +19,8 @@ from skills.connections.scripts import google_calendar as google
 from skills.personal_calendar.scripts import google_mirror
 from skills.personal_calendar.scripts import telegram_calendar as tg
 from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
-from skills.study_profile.scripts import private_graph
-from skills.timetable_lookup.scripts import lookup
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.timetable_lookup import lookup
 
 
 class Agent(CalendarTaskMixin):

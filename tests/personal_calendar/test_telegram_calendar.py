@@ -13,7 +13,7 @@ from app import chat_store
 from app.core.tasks import intents as task_intents
 from skills.personal_calendar.scripts import telegram_calendar as tg
 from skills.personal_calendar.scripts import telegram_routes as routes
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent, reply
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent

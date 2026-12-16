@@ -7,7 +7,7 @@ from pydantic import Field
 
 from app.core.progress import quoted
 from app.core.skills.api import AgentTool, ToolArguments
-from skills.study_profile.scripts import profile_query
+from mcp_servers.services.study_profile import profile_query
 
 COURSE_CODE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{2,4})\s*-?\s*(\d{4}[A-Za-z]?)(?![A-Za-z0-9])")
 NODE_LIMIT = 25  # nodes of one read handed to the model

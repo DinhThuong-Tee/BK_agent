@@ -9,7 +9,7 @@ description: >
 skills: [timetable-lookup]
 endpoint: { method: POST, path: /tools/classes_on }
 handler: handler:run
-upstream: "logic: skills/timetable_lookup/scripts/saved_days.answer; đọc kho lịch SQLite trong data/"
+upstream: "logic: mcp_servers/services/timetable_lookup/saved_days.answer; đọc kho lịch SQLite trong data/"
 inputSchema:
   type: object
   properties:

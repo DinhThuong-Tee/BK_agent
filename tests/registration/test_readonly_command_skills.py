@@ -13,8 +13,8 @@ from app.core.tasks.helpers import reply
 from skills.academic_progress.scripts import portal, progress
 from skills.academic_registration.scripts import qldt_portal
 from skills.academic_registration.scripts import timetable
-from skills.study_profile.scripts import private_graph
-from skills.timetable_lookup.scripts import lookup
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.timetable_lookup import lookup
 
 
 @pytest.fixture

@@ -9,7 +9,7 @@ description: >
 skills: [timetable-lookup]
 endpoint: { method: POST, path: /tools/read_timetable }
 handler: handler:run
-upstream: "logic: skills/timetable_lookup/scripts/lookup.answer; đọc file TKB trong data/tkb (cache theo giờ sửa tệp)"
+upstream: "logic: mcp_servers/services/timetable_lookup/lookup.answer; đọc file TKB trong data/tkb (cache theo giờ sửa tệp)"
 inputSchema:
   type: object
   properties:

@@ -6,8 +6,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from app.core.clock import LOCAL_TZ
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts.schedule_times import readable_occurrences
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile.schedule_times import readable_occurrences
 
 DEADLINE_DAYS = 3
 

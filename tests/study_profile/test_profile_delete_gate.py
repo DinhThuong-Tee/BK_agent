@@ -20,7 +20,8 @@ class ProfileDeleteGateTest(unittest.TestCase):
     def test_no_app_code_calls_profile_deletes(self):
         calls = re.compile(r"\bremove_(?:course|class)\b")
         callers = sorted(
-            str(path.relative_to(ROOT)) for folder in ("app", "skills", "desktop") for path in (ROOT / folder).rglob("*.py")
+            str(path.relative_to(ROOT)) for folder in ("app", "skills", "desktop", "mcp_servers")
+            for path in (ROOT / folder).rglob("*.py")
             if path != DEFINED_IN and path not in ALLOWED_CALLERS
             and calls.search(path.read_text(encoding="utf-8")))
         self.assertEqual(callers, [], "profile deletes need a draft -> confirm gate before they are wired")

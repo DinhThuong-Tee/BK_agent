@@ -19,7 +19,7 @@ from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, To
 from app.core.tasks.intent_schema import EventDraft, Intent
 from skills.connections.scripts import google_calendar
 from skills.personal_calendar.scripts import agent_data, telegram_calendar
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import schedule_times
 
 MAX_SLOTS = 24
 MAX_EVENTS = 100

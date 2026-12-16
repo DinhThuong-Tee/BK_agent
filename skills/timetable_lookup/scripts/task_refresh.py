@@ -27,8 +27,9 @@ from app.core.tasks.intent_schema import Intent
 from skills.academic_registration.scripts import task_registration, timetable
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.study_profile.scripts import private_graph
-from skills.timetable_lookup.scripts import compare, portal_timetable
+from mcp_servers.services.study_profile import private_graph
+from skills.timetable_lookup.scripts import portal_timetable
+from mcp_servers.services.timetable_lookup import compare
 from mcp_servers.services.wayfinding import next_class
 
 # What the draft keeps of a reminder before the change: shown, and checked again before writing.

@@ -9,7 +9,7 @@ description: >
 skills: [timetable-lookup]
 endpoint: { method: POST, path: /tools/compare_timetable }
 handler: handler:run
-upstream: "logic: skills/timetable_lookup/scripts/compare.answer; đọc data/tkb và kho lịch trong data/"
+upstream: "logic: mcp_servers/services/timetable_lookup/compare.answer; đọc data/tkb và kho lịch trong data/"
 inputSchema:
   type: object
   properties:

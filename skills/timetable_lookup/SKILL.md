@@ -26,7 +26,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 3. Cột Tuần là tuần năm học; khi năm học có trong `config/school_calendar.yaml`, câu trả lời nói hôm nay là tuần
    mấy và ghi ngày buổi đầu, buổi cuối của mỗi buổi học. Cột Giờ ghi giờ thật của các tiết (bảng khung giờ CTT).
 4. Không có mã lớp hay mã học phần mà có ngày hoặc tuần («hôm nay học gì», «mai», «tuần này | tuần sau | tuần N»,
-   «24/11»): đọc các buổi học đã lưu trên máy (TKB đã ghi nhận, lớp đã đưa vào lịch; `saved_days.py`), không đọc
+   «24/11»): đọc các buổi học đã lưu trên máy (TKB đã ghi nhận, lớp đã đưa vào lịch; `saved_days`), không đọc
    file TKB. Câu trả lời ghi tuần năm học, ngày lễ trong khoảng đó và cảnh báo hai lớp liền nhau không kịp đi bộ
    (skill Chỉ đường, `mcp_servers/services/wayfinding/transfers.py`). Lịch cá nhân khác không hiện ở đây.
 5. «Xuất / tải lịch học» (hoặc «ics», «tải file»; tool `export_class_calendar`): nút «Tải tệp lịch học (.ics)» (action `file_download`) tới
@@ -51,7 +51,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Đối chiếu (`scripts/compare.py`): so các lớp đã
+- Đối chiếu (`compare`): so các lớp đã
   lưu còn buổi từ hôm nay (có mã lớp) với file TKB của kỳ trong `data/tkb`, báo đổi giờ, phòng, tuần học, trạng thái
   hủy, lớp không còn trong file và buổi file có thêm. Chỉ đọc, không sửa lịch: sửa thì qua tác vụ lịch (bản nháp →
   «Cho phép một lần»)
@@ -93,18 +93,18 @@ Code đọc dùng lại được của skill này là tool MCP của server `tim
 - `mcp__timetable_lookup__read_portal_timetable`: Đọc thời khóa biểu của chính sinh viên trên cổng QLĐT trong cửa sổ Chrome của app; chưa đăng nhập thì app chờ sinh viên đăng nhập trong cửa sổ đó.
 - `mcp__timetable_lookup__read_timetable`: Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp.
 
-## Code (`scripts/`)
+## Code
 
-Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4b) có cùng sáu tool này: `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` (chạy trong tiến trình server, chỉ đọc), `mcp__mcp_servers__read_portal_timetable` (chuyển về app, cần app đang chạy), `mcp__mcp_servers__draft_portal_timetable_calendar` và `mcp__mcp_servers__draft_portal_timetable_refresh` (chuyển về app: bản nháp chờ «Cho phép một lần» trên trang MCP; chỉ chạy khi server `timetable_lookup` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
+Logic tra TKB (`lookup.py`), lịch học đã lưu theo ngày/tuần (`saved_days.py`) và đối chiếu với file TKB
+(`compare.py`) nằm ở `mcp_servers/services/timetable_lookup/` (chuyển khỏi skill ngày 2026-12-16,
+`docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng sáu tool này: `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` (chạy trong tiến trình server, chỉ đọc), `mcp__mcp_servers__read_portal_timetable` (chuyển về app, cần app đang chạy), `mcp__mcp_servers__draft_portal_timetable_calendar` và `mcp__mcp_servers__draft_portal_timetable_refresh` (chuyển về app: bản nháp chờ «Cho phép một lần» trên trang MCP; chỉ chạy khi server `timetable_lookup` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
 
-Việc của từng tệp ghi ở docstring đầu tệp.
+`scripts/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
 
 - `agent_tools.py`
-- `compare.py`
-- `lookup.py`
+- `api_tools.py` (deprecated)
 - `portal_timetable.py`
 - `routing.py`
-- `saved_days.py`
 - `task_compare.py`
 - `task_refresh.py`
 - `skill.py`

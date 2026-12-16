@@ -20,7 +20,7 @@ from app.main import app
 from app.schemas import ChatRequest
 from skills.academic_progress.scripts import agent_tools, portal_marks, progress
 from skills.academic_registration.scripts import qldt_portal, sis_pages
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 
 def row(semester, code, name, credits, letter, qt=7.5, exam=6.0, class_id="123456"):

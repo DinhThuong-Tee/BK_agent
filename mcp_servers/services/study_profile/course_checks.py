@@ -7,7 +7,7 @@ import json
 from decimal import Decimal
 
 from app.core.codes import normalize_code
-from skills.study_profile.scripts.private_graph import connection
+from mcp_servers.services.study_profile.private_graph import connection
 
 # HUST letter grades, lowest first; the + steps exist (review F110), so 'B+' is between B and A.
 GRADE_RANKS = {grade: rank for rank, grade in enumerate(('F', 'D', 'D+', 'C', 'C+', 'B', 'B+', 'A', 'A+'))}

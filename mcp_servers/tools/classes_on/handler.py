@@ -3,7 +3,7 @@
 """
 from __future__ import annotations
 
-from skills.timetable_lookup.scripts import saved_days
+from mcp_servers.services.timetable_lookup import saved_days
 
 
 def run(arguments: dict, context) -> dict:

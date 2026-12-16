@@ -13,8 +13,8 @@ from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.core.tasks import calendar_rules
 from skills.connections.scripts import google_calendar
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile import course_checks
 from app.core.chat.routes import router
 from app.core.tasks.task_agent import TaskAgent, prepare_events
 from app.schemas import ChatRequest

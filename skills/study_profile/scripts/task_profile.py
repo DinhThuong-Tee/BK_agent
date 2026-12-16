@@ -6,9 +6,9 @@ from __future__ import annotations
 
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.tasks.helpers import now_local, prepare_events, reply, schedule_table
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts import profile_query
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile import profile_query
+from mcp_servers.services.study_profile import course_checks
 
 PREREQUISITE_MISSING = ("điều kiện tiên quyết của", "kết quả đã đạt/chưa đạt của")
 

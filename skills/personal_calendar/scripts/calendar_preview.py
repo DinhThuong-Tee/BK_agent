@@ -8,7 +8,7 @@ from app.core import school_calendar
 from app.core.clock import LOCAL_TZ
 from app.core.tasks.helpers import hours_text, recurrence_text
 from app.core.timeutil import rrule_until
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import schedule_times
 
 PREVIEW_DAYS = 14
 UNREADABLE = (schedule_times.ScheduleDataMissing, KeyError, TypeError, ValueError, OverflowError)

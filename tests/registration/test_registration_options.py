@@ -112,7 +112,7 @@ def test_the_whole_exchange(tmp_path):
     from app import chat_store
     from app.core.tasks.task_agent import TaskAgent
     from app.schemas import ChatRequest
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
     sheet = "\n".join("\t".join(cells) for cells in [HEADER, row("100001", "AC1000", "2", MORNING),
                                                       row("100002", "AC1000", "3", AFTERNOON, "20")])
     request = Intent(action="class_register", registrations=[{"course_code": "AC1000"}])

@@ -8,7 +8,7 @@ description: >
 skills: [study-profile]
 endpoint: { method: POST, path: /tools/upcoming_deadlines }
 handler: handler:run
-upstream: "logic: skills/study_profile/scripts/private_graph.schedule, schedule_times.readable_occurrences"
+upstream: "logic: mcp_servers/services/study_profile/private_graph.schedule, schedule_times.readable_occurrences"
 inputSchema:
   type: object
   properties: {}

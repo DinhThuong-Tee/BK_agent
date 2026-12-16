@@ -21,7 +21,7 @@ from skills.academic_registration.scripts import task_registration
 from skills.connections.scripts import google_calendar
 from skills.personal_calendar.scripts import calendar_preview, task_calendar
 from skills.personal_calendar.scripts import telegram_calendar as tg
-from skills.study_profile.scripts import schedule_times
+from mcp_servers.services.study_profile import schedule_times
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 10, 1, 9, 0, tzinfo=TZ)          # week 5 of 2026-2027
@@ -176,7 +176,7 @@ def test_a_message_without_a_class_table_keeps_the_model_events():
 def test_tkb_gives_the_dates_of_the_weeks_and_the_period_times(tmp_path, monkeypatch):
     import csv
     from skills.academic_registration.scripts import timetable
-    from skills.timetable_lookup.scripts import lookup
+    from mcp_servers.services.timetable_lookup import lookup
     monkeypatch.setattr(timetable, "FOLDER", tmp_path)
     header = ["Kỳ", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Ghi_chú", "Thứ", "Thời_gian", "BĐ", "KT", "Kíp", "Tuần",
               "Phòng", "Cần_TN", "SLĐK", "SL_Max", "Trạng_thái", "Loại_lớp"]

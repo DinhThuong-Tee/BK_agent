@@ -11,8 +11,8 @@ from app.core.chat import commands
 from app.core.tasks.helpers import reply
 from app.schemas import ChatResponseOut
 from skills.personal_calendar.scripts import ics_export, telegram_calendar
-from skills.study_profile.scripts import private_graph
-from skills.timetable_lookup.scripts import lookup, saved_days
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.timetable_lookup import lookup, saved_days
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 10, 1, 9, 0, tzinfo=TZ)

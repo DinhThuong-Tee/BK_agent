@@ -4,6 +4,10 @@ does; no code here.
 - ``wayfinding``: places, walking graph, house-number addresses, directions text, route image, the next saved
   class (moved from skills/wayfinding/scripts/ on 2026-12-16; the app still imports it for its keyword route,
   show_directions, the walk between classes and the saved timetable).
+- ``study_profile``: the private study graph, its reads, the registration checks and event occurrences (moved from
+  skills/study_profile/scripts/ on 2026-12-16).
+- ``timetable_lookup``: the timetable file lookup, the saved classes of a day or week, and their comparison (moved
+  from skills/timetable_lookup/scripts/ on 2026-12-16).
 
 A service is plain functions over data: no MCP, no HTTP, no print. Tools in ``mcp_servers/tools/`` call it.
 """

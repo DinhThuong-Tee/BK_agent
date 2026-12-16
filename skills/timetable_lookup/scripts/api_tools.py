@@ -11,7 +11,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from app.core.skills.api import AgentTool, ToolArguments
-from skills.timetable_lookup.scripts import compare, saved_days
+from mcp_servers.services.timetable_lookup import compare, saved_days
 
 
 class Days(ToolArguments):

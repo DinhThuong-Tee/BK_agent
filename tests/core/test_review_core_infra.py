@@ -137,6 +137,6 @@ def test_nul_is_stripped_from_chat_and_project_input():
 
 def test_plus_grades_rank_between_the_plain_ones():
     # Review F110: HUST uses A+, B+, C+, D+.
-    from skills.study_profile.scripts.course_checks import GRADE_RANKS
+    from mcp_servers.services.study_profile.course_checks import GRADE_RANKS
     assert GRADE_RANKS["B"] < GRADE_RANKS["B+"] < GRADE_RANKS["A"] < GRADE_RANKS["A+"]
     assert GRADE_RANKS["F"] == 0

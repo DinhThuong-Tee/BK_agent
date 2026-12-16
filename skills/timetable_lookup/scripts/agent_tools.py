@@ -18,7 +18,8 @@ from app.core.progress import quoted
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolRetry, ToolStop
 from app.core.tasks.helpers import reply
 from app.core.tasks.intent_schema import Intent
-from skills.timetable_lookup.scripts import lookup, portal_timetable, saved_days
+from skills.timetable_lookup.scripts import portal_timetable
+from mcp_servers.services.timetable_lookup import lookup, saved_days
 
 
 class TimetableQuery(ToolArguments):

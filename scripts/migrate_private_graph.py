@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.study_profile.scripts.private_graph import NUMERIC_FIELDS, canonical_node_id, same_fact_value
+from mcp_servers.services.study_profile.private_graph import NUMERIC_FIELDS, canonical_node_id, same_fact_value
 
 
 def canonical_data(node_id, data):

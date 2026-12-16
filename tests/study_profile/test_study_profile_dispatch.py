@@ -13,8 +13,8 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from skills.study_profile.scripts import private_graph
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import private_graph
+from mcp_servers.services.study_profile import course_checks
 from app.main import app
 from app.core.tasks.intent_schema import Intent
 

@@ -5,9 +5,9 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from skills.study_profile.scripts import private_graph as graph
-from skills.study_profile.scripts import profile_query
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import private_graph as graph
+from mcp_servers.services.study_profile import profile_query
+from mcp_servers.services.study_profile import course_checks
 from app.core.tasks.task_agent import prepare_events
 from app.core.clock import LOCAL_TZ
 from app.core.tasks.intent_schema import Intent

@@ -42,21 +42,18 @@ def test_core_never_imports_the_app_or_skills() -> None:
 
 # Server code (services/, tools/, not tests) may import skill code only here, and the list only shrinks: skill folders
 # are to hold no code (owner, 2026-12-16), so the server must not run code that sits in one. Each entry goes when its
-# skill's logic moves to services/ (docs/mcp_server_plan.md, bước 4b/4d).
+# skill's logic moves to services/ (docs/mcp_server_plan.md: academic_registration in 4c, personal_calendar in 4d).
 SKILL_IMPORTS_LEFT = {
     "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.models",
-                                          "skills.personal_calendar.scripts.telegram_calendar",
-                                          "skills.study_profile.scripts.private_graph",
-                                          "skills.study_profile.scripts.schedule_times"},
+                                          "skills.personal_calendar.scripts.telegram_calendar"},
     "services/wayfinding/transfers.py": {"skills.personal_calendar.scripts.models"},
-    # bước 4b: the tools first call the skills' code; it moves to services/ once the owner confirms (as wayfinding).
-    "tools/check_registration/handler.py": {"skills.study_profile.scripts.course_checks"},
-    "tools/read_graph/handler.py": {"skills.study_profile.scripts.profile_query"},
-    "tools/upcoming_deadlines/handler.py": {"skills.study_profile.scripts.private_graph",
-                                            "skills.study_profile.scripts.schedule_times"},
-    "tools/classes_on/handler.py": {"skills.timetable_lookup.scripts.saved_days"},
-    "tools/compare_timetable/handler.py": {"skills.timetable_lookup.scripts.compare"},
-    "tools/read_timetable/handler.py": {"skills.timetable_lookup.scripts.lookup"},
+    "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration",
+                                             "skills.academic_registration.scripts.timetable",
+                                             "skills.personal_calendar.scripts.models"},
+    "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration",
+                                            "skills.academic_registration.scripts.timetable"},
+    "services/timetable_lookup/saved_days.py": {"skills.personal_calendar.scripts.ics_export",
+                                                "skills.personal_calendar.scripts.models"},
 }
 
 

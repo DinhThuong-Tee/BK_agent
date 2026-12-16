@@ -22,7 +22,7 @@ from app.core.tasks.helpers import now_local, reply
 from skills.academic_registration.scripts import class_table, timetable
 from skills.academic_registration.scripts.qldt_portal import portal
 from skills.academic_registration.scripts.task_courses import CourseRegistrationMixin
-from skills.study_profile.scripts import course_checks
+from mcp_servers.services.study_profile import course_checks
 
 logger = logging.getLogger(__name__)
 LABELS = {"registered": "đăng ký thành công", "already_registered": "đã đăng ký thành công từ trước", "full": "hết chỗ, không đăng ký được",

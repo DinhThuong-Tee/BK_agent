@@ -27,7 +27,7 @@ from skills.academic_registration.scripts import task_registration, timetable
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.timetable_lookup.scripts import lookup
+from mcp_servers.services.timetable_lookup import lookup
 
 FRESH_SECONDS = 30 * 60
 AGENT_SIGN_IN_WAIT = 60  # the agent loop has 120 s for a whole turn (AGENT_MAX_SECONDS)

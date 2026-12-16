@@ -7,7 +7,7 @@ from skills.student_qa.scripts import ambiguity
 from skills.student_qa.scripts.regulations import retrieval
 from skills.student_qa.scripts.regulations.search import ARCHIVE_NAME, EXTERNAL_NAME
 from skills.student_qa.scripts.service import STEERING, StudentAdvisoryService
-from skills.timetable_lookup.scripts import lookup
+from mcp_servers.services.timetable_lookup import lookup
 from mcp_servers.services.wayfinding import directions
 
 

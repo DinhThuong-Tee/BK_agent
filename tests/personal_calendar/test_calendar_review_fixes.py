@@ -15,7 +15,7 @@ from app.core.tasks.intent_schema import Intent
 from skills.personal_calendar.scripts import calendar_preview
 from skills.personal_calendar.scripts import telegram_calendar as tg
 from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 from tests.personal_calendar import test_telegram_calendar as base
 
 

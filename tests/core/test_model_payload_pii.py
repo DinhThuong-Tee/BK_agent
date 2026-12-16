@@ -33,7 +33,7 @@ REVIEWED = {
 
 
 def test_every_module_that_calls_a_model_was_reviewed():
-    found = {path.relative_to(ROOT).as_posix() for folder in ("app", "skills", "desktop")
+    found = {path.relative_to(ROOT).as_posix() for folder in ("app", "skills", "desktop", "mcp_servers")
              for path in (ROOT / folder).rglob("*.py") if "completions.create(" in path.read_text(encoding="utf-8")}
     assert found == set(REVIEWED)
 

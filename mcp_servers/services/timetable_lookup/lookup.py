@@ -13,7 +13,7 @@ from app.core import school_calendar
 from app.core.clock import now_local
 from app.core.timeutil import period_span
 from skills.academic_registration.scripts import task_registration, timetable
-from skills.timetable_lookup.scripts import compare, saved_days
+from mcp_servers.services.timetable_lookup import compare, saved_days
 
 LIMIT = 15
 CLASS = re.compile(r"(?<![\w.])\d{6}(?![\w.])")

@@ -15,7 +15,7 @@ from app.core.sqlite_db import open_db
 from app.core.codes import normalize_code
 from app.core.clock import LOCAL_TZ, LOCAL_UTC_OFFSET
 from app.core.settings import ROOT
-from skills.study_profile.scripts.schedule_times import (ScheduleDataMissing, occurrences, readable_occurrences,
+from mcp_servers.services.study_profile.schedule_times import (ScheduleDataMissing, occurrences, readable_occurrences,
                                                        takes_no_time)
 
 DB_PATH = ROOT / "data" / "private_graph.sqlite3"

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from skills.academic_registration.scripts import timetable
-from skills.timetable_lookup.scripts import compare, lookup
+from mcp_servers.services.timetable_lookup import compare, lookup
 from mcp_servers.services.wayfinding import next_class
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")

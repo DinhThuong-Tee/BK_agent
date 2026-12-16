@@ -10,7 +10,7 @@ from app.core.codes import normalize_code
 from app.core.tasks.helpers import reply
 from skills.connections.scripts import google_calendar
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 # What a cancelled class's calendar entry keeps in its removal draft: enough to show it and to check it again.
 CLASS_EVENT_KEYS = ('id', 'title', 'day', 'end_day', 'start', 'end', 'recurrence', 'excluded_starts', 'room',

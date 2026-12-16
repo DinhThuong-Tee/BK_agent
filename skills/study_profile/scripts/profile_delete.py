@@ -5,7 +5,7 @@ There is no approval step yet, so no app code calls these (tests/study_profile/t
 is ``private_graph``, read as ``private_graph.<name>`` so a test that moves ``DB_PATH`` moves these too.
 """
 from app.core.codes import normalize_code
-from skills.study_profile.scripts import private_graph
+from mcp_servers.services.study_profile import private_graph
 
 
 def deletion_targets(kind, code, semester=None):

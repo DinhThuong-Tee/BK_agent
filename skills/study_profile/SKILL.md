@@ -31,7 +31,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 1. Mô hình hiểu ý định (hoặc vòng agent) trích action và dữ kiện; Python kiểm từng trường.
 2. Lưu dữ kiện (điểm, tín chỉ, tiên quyết…) vào graph riêng trên máy sau khi sinh viên xác nhận bản xem trước.
-3. Câu hỏi về kết quả của chính mình đọc graph (`graph_query`); kiểm điều kiện học dùng `course_checks.py`.
+3. Câu hỏi về kết quả của chính mình đọc graph (`graph_query`); kiểm điều kiện học dùng `course_checks` (`mcp_servers/services/study_profile/`).
 4. Bảng lớp dán từ QLĐT hay chụp ảnh (TKB) được code đọc (`academic_registration/task_registration.py::
    timetable_into_profile`), không theo các dòng lớp mô hình điền: mỗi buổi là một chuỗi lặp theo tuần năm học (bỏ tuần
    không học và ngày lễ, `config/school_calendar.yaml`), giờ theo bảng tiết CTT.
@@ -50,15 +50,16 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 - `mcp__study_profile__read_graph`: Đọc môn học, tín chỉ, tiên quyết và dữ liệu cá nhân đã lưu.
 - `mcp__study_profile__upcoming_deadlines`: Các hạn (deadline) đã lưu trong hồ sơ học tập rơi vào 3 ngày tới.
 
-## Code (`scripts/`)
+## Code
 
-Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4b) có cùng ba tool này: `mcp__mcp_servers__check_registration`, `mcp__mcp_servers__read_graph`, `mcp__mcp_servers__upcoming_deadlines` (chạy trong tiến trình server, đọc hồ sơ trên máy). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
+Logic hồ sơ học tập (kho graph `private_graph.py`, đọc `profile_query.py`, kiểm đăng ký `course_checks.py`, các lần
+diễn ra `schedule_times.py`) nằm ở `mcp_servers/services/study_profile/` (chuyển khỏi skill ngày 2026-12-16,
+`docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng ba tool này: `mcp__mcp_servers__check_registration`, `mcp__mcp_servers__read_graph`, `mcp__mcp_servers__upcoming_deadlines` (chạy trong tiến trình server, đọc hồ sơ trên máy). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
 
-Việc của từng tệp ghi ở docstring đầu tệp.
+`scripts/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
 
 - `agent_data.py`
-- `course_checks.py`
-- `private_graph.py`
-- `schedule_times.py`
+- `api_tools.py` (deprecated)
+- `profile_delete.py`
 - `skill.py`
 - `task_profile.py`

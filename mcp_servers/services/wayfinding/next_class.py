@@ -37,12 +37,12 @@ class NextClass:
 def _events() -> list[dict]:
     """Sự kiện đã lưu trên máy (TKB và lịch cá nhân), bỏ bản trùng; điểm vá cho test."""
     from skills.personal_calendar.scripts import telegram_calendar
-    from skills.study_profile.scripts import private_graph
+    from mcp_servers.services.study_profile import private_graph
     return list({event["id"]: event for event in [*private_graph.schedule(), *telegram_calendar.all_events()]}.values())
 
 
 def _occurrences(event: dict, begin: datetime, end: datetime):
-    from skills.study_profile.scripts import schedule_times
+    from mcp_servers.services.study_profile import schedule_times
     return schedule_times.readable_occurrences(event, begin, end)
 
 
