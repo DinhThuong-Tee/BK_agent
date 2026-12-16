@@ -19,7 +19,7 @@ from app.core.tasks.helpers import reply
 from app.main import app
 from skills.custom_skills.scripts import skills
 from mcp_servers.services.document_reader import ocr
-from skills.study_projects.scripts import project_advisor
+from app.skill_runtime.study_projects import project_advisor
 from uuid import uuid4
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32

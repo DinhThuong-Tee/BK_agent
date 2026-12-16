@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.core.chat import api as chat_api
-from skills.study_projects.scripts import project_advisor
+from app.skill_runtime.study_projects import project_advisor
 from app.db.repositories import project_store
 from app.main import app
 from app.core.tasks.helpers import reply

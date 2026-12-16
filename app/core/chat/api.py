@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from app import chat_store
-from skills.study_projects.scripts import project_advisor
+from app.skill_runtime.study_projects import project_advisor
 from app.db.repositories import project_store
 from skills import registry
 from app.core.chat import dispatcher

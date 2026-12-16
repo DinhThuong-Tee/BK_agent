@@ -10,7 +10,7 @@ import logging
 OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests patch this name
 
 from app import chat_store
-from skills.study_projects.scripts import project_documents
+from app.skill_runtime.study_projects import project_documents
 from app.db.repositories import project_store
 from app.schemas import ChatResponse, Citation, RetrievalMode, RetrievalStatus
 from app.core.settings import settings

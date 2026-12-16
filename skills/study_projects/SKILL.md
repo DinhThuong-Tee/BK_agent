@@ -28,7 +28,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Route từ khóa (thứ tự 30), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `open_projects` mở thẻ Dự án học
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/study_projects/agent_tools.py`): `open_projects` mở thẻ Dự án học
   tập như route từ khóa; tool không tạo hay xóa gì
 
 ## Tool MCP
@@ -40,7 +40,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 - `mcp__study_projects__list_projects`: Danh sách dự án học tập của sinh viên (môn học, đồ án…) với id, tên, mô tả.
 - `mcp__study_projects__search_project_documents`: Tìm trong tài liệu đã tải lên của một dự án học tập (PDF, Word, slide): trả các đoạn khớp câu hỏi kèm tên tệp và trang/slide.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/study_projects/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_projects`,
 `mcp__mcp_servers__get_project`, `mcp__mcp_servers__list_project_documents` và

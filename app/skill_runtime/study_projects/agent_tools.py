@@ -7,7 +7,7 @@ main path (AGENT_MAIN_PATH).
 from __future__ import annotations
 
 from app.core.skills.api import AgentTool, Draft, Match, ToolArguments, Turn
-from skills.study_projects.scripts import routing
+from app.skill_runtime.study_projects import routing
 
 
 class ProjectsCard(ToolArguments):

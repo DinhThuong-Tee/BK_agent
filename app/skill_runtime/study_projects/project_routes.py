@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 from app.db.repositories.project_store import (
     FIELDS, _project, add_document, connection, delete_project, documents, require_project,
 )
-from skills.study_projects.scripts.project_documents import MAX_UPLOAD_BYTES, extract_document
+from app.skill_runtime.study_projects.project_documents import MAX_UPLOAD_BYTES, extract_document
 from app.core.http_guard import require_local_json, require_loopback_origin
 
 logger = logging.getLogger(__name__)

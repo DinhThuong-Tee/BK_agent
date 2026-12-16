@@ -10,7 +10,7 @@ from skills.custom_skills.scripts import skills
 from app.core.links import MAX_SOURCE_LINKS, source_links
 from skills.student_qa.scripts.regulations.search import GRAPH_HEADER
 from skills.student_qa.scripts.service import StudentAdvisoryService, answer_links
-from skills.study_projects.scripts import project_advisor
+from app.skill_runtime.study_projects import project_advisor
 from tests.models.test_advisory_model_budget import FakeOpenAI, fake  # noqa: F401  (the fake model and its fixture)
 
 CONTEXT = (

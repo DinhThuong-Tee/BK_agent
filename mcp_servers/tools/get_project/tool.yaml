@@ -8,7 +8,7 @@ description: >
 skills: [study-projects]
 endpoint: { method: POST, path: /tools/get_project }
 handler: handler:run
-upstream: "app: GET /v1/projects/{project_id} (skills/study_projects/scripts/project_routes)"
+upstream: "app: GET /v1/projects/{project_id} (app/skill_runtime/study_projects/project_routes)"
 inputSchema:
   type: object
   properties:

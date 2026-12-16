@@ -1,8 +1,8 @@
 """Declaration of the built-in skill `study-projects` (see app/core/skills/api.py)."""
 from app.core.skills.api import Route, Skill, Stage
-from skills.study_projects.scripts import routing
-from skills.study_projects.scripts.agent_tools import OPEN_PROJECTS
-from skills.study_projects.scripts.api_tools import SEARCH_PROJECT_DOCUMENTS
+from app.skill_runtime.study_projects import routing
+from app.skill_runtime.study_projects.agent_tools import OPEN_PROJECTS
+from app.skill_runtime.study_projects.api_tools import SEARCH_PROJECT_DOCUMENTS
 
 SKILL = Skill(
     id='study-projects',

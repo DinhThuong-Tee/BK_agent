@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.db.repositories import project_store
-from skills.study_projects.scripts import project_documents
+from app.skill_runtime.study_projects import project_documents
 from app.main import app
 
 
@@ -200,7 +200,7 @@ if __name__ == "__main__":
 
 def test_project_tokens_fold_d_with_stroke():
     # Phase 3: project retrieval uses routing_text.fold, so "đ" folds to "d" ("điều" was tokenised as "ieu").
-    from skills.study_projects.scripts.project_documents import _tokens
+    from app.skill_runtime.study_projects.project_documents import _tokens
     assert {"dieu", "dinh"} <= _tokens("Điều 12 quy định")
     assert _tokens("Điều kiện") & _tokens("dieu kien") == {"dieu", "kien"}
 
@@ -249,7 +249,7 @@ class ProjectUploadLimitsTests(unittest.TestCase):
     pdf_file = staticmethod(StudyProjectTests.pdf_file)
 
     def test_upload_runs_its_database_calls_in_worker_threads(self):
-        from skills.study_projects.scripts import project_routes
+        from app.skill_runtime.study_projects import project_routes
         project = self.create()
         offloaded = []
         real = project_routes.run_in_threadpool

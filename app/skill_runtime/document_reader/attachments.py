@@ -10,7 +10,7 @@ from starlette.concurrency import run_in_threadpool
 from app import chat_store
 from app.db.repositories import project_store
 from mcp_servers.services.document_reader.ocr import read_image_bytes
-from skills.study_projects.scripts.project_documents import MAX_UPLOAD_BYTES, extract_document
+from app.skill_runtime.study_projects.project_documents import MAX_UPLOAD_BYTES, extract_document
 
 
 async def read_attachment(request: Request, session_id: UUID, project_id: UUID | None) -> dict:

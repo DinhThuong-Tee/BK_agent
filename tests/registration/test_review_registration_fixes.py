@@ -14,7 +14,7 @@ from mcp_servers.services.academic_registration import class_table, timetable
 from mcp_servers.services.study_profile import private_graph
 from app.skill_runtime.study_profile import profile_delete
 from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
-from skills.study_projects.scripts import project_documents
+from app.skill_runtime.study_projects import project_documents
 
 HEADER = ["Kỳ", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Ghi_chú", "Thứ", "Thời_gian", "BĐ", "KT", "Kíp", "Tuần",
           "Phòng", "Cần_TN", "SLĐK", "SL_Max", "Loại_lớp"]

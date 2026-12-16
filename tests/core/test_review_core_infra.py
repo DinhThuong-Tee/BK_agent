@@ -128,7 +128,7 @@ def test_skill_selector_skips_the_model_when_no_skill_is_plausible(monkeypatch):
 def test_nul_is_stripped_from_chat_and_project_input():
     # Review F133: PostgreSQL text cannot hold NUL, so it never gets past validation.
     from app.schemas import ChatRequest
-    from skills.study_projects.scripts.project_routes import ProjectInput, ProjectPatch
+    from app.skill_runtime.study_projects.project_routes import ProjectInput, ProjectPatch
     request = ChatRequest(question="Học\x00 phí?", conversation=["a\x00b"])
     assert (request.question, request.conversation) == ("Học phí?", ["ab"])
     assert ProjectInput(name="Đồ\x00 án").name == "Đồ án"

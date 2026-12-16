@@ -35,7 +35,7 @@ def test_an_unknown_project_is_invalid_input_with_the_apps_words() -> None:
     {**GOOD, "limit": 11}, {**GOOD, "project_id": "x" * 65}, {**GOOD, "other": 1},
 ])
 def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) -> None:
-    from skills.study_projects.scripts.api_tools import Search
+    from app.skill_runtime.study_projects.api_tools import Search
 
     run, seen = executor(read(DATA))
     assert run.call("search_project_documents", arguments).error.code.value == "INVALID_INPUT" and seen == []
@@ -45,7 +45,7 @@ def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) ->
 
 @pytest.mark.parametrize("arguments", [GOOD, {**GOOD, "limit": 10, "question": "x" * 500}])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
-    from skills.study_projects.scripts.api_tools import Search
+    from app.skill_runtime.study_projects.api_tools import Search
 
     Search(**arguments)
     assert not list(load(Config()).get("search_project_documents").input_validator.iter_errors(arguments))

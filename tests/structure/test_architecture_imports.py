@@ -213,7 +213,7 @@ def test_legacy_monkeypatch_lookup_points() -> None:
     main = importlib.import_module("app.main")
     chat_api = importlib.import_module("app.core.chat.api")
     chat_tasks = importlib.import_module("app.core.tasks.task_agent")
-    project_documents = importlib.import_module("skills.study_projects.scripts.project_documents")
+    project_documents = importlib.import_module("app.skill_runtime.study_projects.project_documents")
     project_store = importlib.import_module("app.db.repositories.project_store")
     runtime_service = importlib.import_module("skills.student_qa.scripts.runtime_service")
     skill_routes = importlib.import_module("skills.custom_skills.scripts.skill_routes")

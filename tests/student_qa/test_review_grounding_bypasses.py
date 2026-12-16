@@ -10,7 +10,7 @@ from app.core.chat import api as chat_api
 from app.core.tasks import intents as task_intents
 from app.main import app
 from skills.custom_skills.scripts import skills
-from skills.study_projects.scripts import project_advisor
+from app.skill_runtime.study_projects import project_advisor
 from tests.models.test_advisory_model_budget import FakeOpenAI, fake  # noqa: F401  (the fake model and its fixture)
 from tests.chat.test_chat_commands import reply_with_sources
 

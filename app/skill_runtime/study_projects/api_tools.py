@@ -12,7 +12,7 @@ from pydantic import Field
 
 from app.core.skills.api import AgentTool, ToolArguments, ToolRetry
 from app.db.repositories import project_store
-from skills.study_projects.scripts import project_documents
+from app.skill_runtime.study_projects import project_documents
 
 CHUNK_CHARS = 1_600
 
