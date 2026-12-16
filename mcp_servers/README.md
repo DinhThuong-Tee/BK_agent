@@ -1,26 +1,53 @@
 # mcp_servers — các MCP server của BK-Agent
 
-Thư mục này chứa các MCP server và MCP tool, tách riêng khỏi `skills/`. Thư mục của một skill chỉ chứa code của
-chính skill đó (`SKILL.md`, `scripts/`, `references/`). Khi skill cần một tool MCP, `SKILL.md` chỉ ghi tên tool, ví dụ
+Thư mục này chứa các MCP server và MCP tool, tách riêng khỏi `skills/`. Thư mục của một skill chỉ chứa chữ
+(`SKILL.md`, `references/`); code của nó ở `app/skill_runtime/<skill>/` và trong server dưới đây. Khi skill cần một tool MCP, `SKILL.md` chỉ ghi tên tool, ví dụ
 «Khi sinh viên cần xem điểm thì gọi tool `mcp__sinhvien_infor__get_gpa`». Định nghĩa tool nằm ở đây.
 
 Trang **MCP** của app (`/mcp`) đọc và ghi các tệp trong thư mục này. Bạn cũng có thể sửa tay; tệp lỗi được hiện trên
 trang và tool đó không được phục vụ.
 
-## Server mới `mcp_servers` (đang chuyển, từ 2026-12-16)
+## Server `mcp_servers` (bàn giao, 2026-12-16)
 
-Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng ở
-`http://127.0.0.1:8001/mcp`, mỗi tool một thư mục `tools/<tool>/` (`tool.yaml`, `handler.py`, `tests/`). Kế hoạch,
-chuẩn manifest, mã lỗi và tiến độ: [docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Các thư mục
-`<server>/server.yaml` bên dưới là catalog cũ của tab MCP; catalog bỏ qua thư mục không có `server.yaml` (`core/`,
-`api/`, `tools/`, `scripts/`, `tests/`), và chúng được chuyển dần sang `tools/<tool>/`.
+Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng, mỗi tool một
+thư mục `tools/<tool>/` (`tool.yaml`, `handler.py`, `tests/`). Thư mục skill (`skills/<skill>/`) chỉ còn `SKILL.md` và
+`references/`: việc đọc dùng lại được là tool ở đây, phần app còn chạy trong tiến trình (mixin TaskAgent, route, worker,
+thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch, chuẩn manifest và mã lỗi:
+[docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Theo dõi đợt chuyển: [PROGRESS.md](PROGRESS.md),
+[DECISIONS.md](DECISIONS.md), [RISKS.md](RISKS.md), [BLOCKERS.md](BLOCKERS.md). Skill nào gọi tool nào:
+[SKILL_TOOL_MAP.md](SKILL_TOOL_MAP.md) (sinh tự động).
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server                                  # chạy server (cổng 8001 cố định)
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --skill <id-skill>   # thêm tool từ tools/_template
-.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider mcp_servers           # test của server
-claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp                     # nối Claude Code
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server            # HTTP ở http://127.0.0.1:8001/mcp (cổng cố định; bận thì thoát 1)
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio    # stdio: client tự mở tiến trình
+claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp           # nối Claude Code (HTTP)
+claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio   # hoặc stdio
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --skill <id-skill> [--runs app]   # thêm tool
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.build_skill_map    # sinh lại SKILL_TOOL_MAP.md / .json
+.\.venv\Scripts\python.exe -X utf8 scripts/lint_skills.py                    # SKILL.md ↔ tool khớp nhau
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider mcp_servers   # test của server
 ```
+
+- **Kiểm tra sống:** `GET /healthz` (tiến trình sống), `GET /readyz` (tool đã nạp, tool bị loại kèm lý do, app ở 8000
+  có trả lời không), `GET /metrics`; tool `ping` trả cùng danh sách tool. Mỗi `SKILL.md` bảo client gọi `ping` trước.
+- **Hai loại tool** (`runs` trong `tool.yaml`): `local` chạy trong server (logic ở `services/<miền>/`, chỉ đọc tệp và
+  SQLite trong `data/`); `app` gọi app BK-Agent ở `127.0.0.1:8000` (cần app đang chạy, không thì `UPSTREAM_ERROR`).
+  Tool `approval: draft` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP của app, mỗi lần.
+- **Công tắc:** mỗi tool (trừ `ping`) ghi `switch: <server cũ>`; khi server đó chưa bật «Cho agent ngoài gọi» trên
+  trang MCP, tool trả `PERMISSION_DENIED` trước khi chạy (D6). Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
+- **Lỗi:** kết quả `isError: true` với `error_code` (`INVALID_INPUT`, `NOT_FOUND`, `TIMEOUT`, `UPSTREAM_ERROR`,
+  `PERMISSION_DENIED`, `INTERNAL`), `message`, `hint`, `request_id`; bảng xử lý cho agent nằm trong mỗi `SKILL.md`.
+- **Thêm hay sửa tool:** `new_tool.py` → điền `tool.yaml` (mô tả nói khi nào dùng, khi nào không; `skills` ghi skill
+  dùng nó) → handler → test trong `tools/<tool>/tests/` → thêm dòng vào bảng các bước của `SKILL.md` → chạy
+  `build_skill_map`, `lint_skills.py`, rồi sinh lại snapshot hợp đồng (`UPDATE_SNAPSHOT=1`,
+  `tests/test_contract.py`) nếu `tools/list` đổi có chủ ý.
+- **Test:** `mcp_servers/` (registry, executor, giao thức HTTP và stdio, công tắc, cấu trúc, snapshot, từng tool) và
+  `tests/core/test_mcp_server_e2e.py` (mỗi tool một lần thành công, một lần lỗi có chủ đích, qua MCP tới app thật trong
+  tiến trình; app tắt thì tool `runs: app` báo `UPSTREAM_ERROR`), `tests/core/test_mcp_server_forward.py` (tương đương
+  với tool MCP cũ).
+- **Chưa làm** (BLOCKERS.md K1): vòng agent của app vẫn gọi tool cũ trong tiến trình (`mcp__<server cũ>__<tool>`),
+  vì đổi tên đổi golden prompt cần eval trả phí. Các thư mục `<server>/server.yaml` bên dưới là catalog cũ của tab MCP;
+  catalog bỏ qua thư mục không có `server.yaml` (`core/`, `api/`, `tools/`, `services/`, `scripts/`, `tests/`).
 
 ## Khái niệm
 
@@ -34,7 +61,7 @@ claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp           
 
 Mỗi skill có code đọc dùng lại được thì có một server trùng tên thư mục skill: `student_qa`, `personal_calendar`,
 `timetable_lookup`, `study_profile`, `academic_progress`, `custom_skills`. Tool của chúng bọc
-`POST /v1/tools/<id skill>/<tool>`, chạy đúng code của skill (`Skill.api_tools` trong `scripts/skill.py`). Tệp tool
+`POST /v1/tools/<id skill>/<tool>`, chạy đúng code của skill (`Skill.api_tools` trong `app/skill_runtime/<skill>/skill.py`). Tệp tool
 sinh bằng `scripts/sync_mcp_tools.py`; sửa mô tả bằng tay thì được, nhưng endpoint và tham số phải khớp code (có test
 kiểm). Danh sách đầy đủ ở `docs/mcp_servers.md`.
 
