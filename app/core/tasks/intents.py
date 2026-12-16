@@ -469,7 +469,7 @@ def complete_context(intent, state):
 
 def fallback(text: str, state: dict) -> Intent:
     """Small offline grammar; never pretend to understand arbitrary natural language."""
-    from skills.personal_calendar.scripts.models import parse_text
+    from mcp_servers.services.personal_calendar.models import parse_text
     value = fold(text)
     if re.search(r"(doc|xem) lich", value):
         return Intent(action="calendar_list")

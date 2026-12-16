@@ -41,17 +41,15 @@ def test_core_never_imports_the_app_or_skills() -> None:
 
 
 # Server code (services/, tools/, not tests) may import skill code only here, and the list only shrinks: skill folders
-# are to hold no code (owner, 2026-12-16), so the server must not run code that sits in one. Each entry goes when its
-# skill's logic moves to services/ (docs/mcp_server_plan.md: academic_registration in 4c, personal_calendar in 4d).
+# are to hold no code (owner, 2026-12-16), so the server must not run code that sits in one. What is left is app
+# runtime that moves out of skills/ in 4g (docs/mcp_server_plan.md).
 SKILL_IMPORTS_LEFT = {
-    "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.models",
-                                          "skills.personal_calendar.scripts.telegram_calendar"},
-    "services/wayfinding/transfers.py": {"skills.personal_calendar.scripts.models"},
-    "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration",
-                                             "skills.personal_calendar.scripts.models"},
+    # The calendar store (and its Telegram worker) stays in the app until 4g; these services read it.
+    "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.telegram_calendar"},
+    "services/personal_calendar/ics.py": {"skills.personal_calendar.scripts.telegram_calendar"},
+    # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it until 4g.
+    "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration"},
     "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration"},
-    "services/timetable_lookup/saved_days.py": {"skills.personal_calendar.scripts.ics_export",
-                                                "skills.personal_calendar.scripts.models"},
 }
 
 

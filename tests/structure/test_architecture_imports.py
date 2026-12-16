@@ -30,7 +30,7 @@ from app.main import app
 REPO = Path(__file__).resolve().parents[2]
 PACKAGES = ("app", "skills")  # top-level packages checked here; skills/<skill>/scripts/ holds each skill's code
 
-CONTRACTS = {"app.schemas", "app.core.skills.api", "skills.personal_calendar.scripts.models"}
+CONTRACTS = {"app.schemas", "app.core.skills.api", "mcp_servers.services.personal_calendar.models"}
 PLATFORM = {f"app.core.{name}" for name in (
     "settings", "pii", "codes", "clock", "session_guard", "routing_text", "timeutil", "school_calendar", "local_secrets",
     "http_guard", "oauth.state", "oauth.handoff", "oauth.clients", "desktop_events", "models.router", "models.client",

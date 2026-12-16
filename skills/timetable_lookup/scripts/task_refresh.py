@@ -27,7 +27,7 @@ from app.core.tasks.intent_schema import Intent
 from skills.academic_registration.scripts import task_registration
 from mcp_servers.services.academic_registration import timetable
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
 from skills.timetable_lookup.scripts import portal_timetable
 from mcp_servers.services.timetable_lookup import compare

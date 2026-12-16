@@ -17,7 +17,7 @@ from app.core.routing_text import fold
 from app.core.timeutil import period_span, rrule_weekdays
 from skills.academic_registration.scripts import task_registration
 from mcp_servers.services.academic_registration import timetable
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.wayfinding import next_class
 
 WORDS = ("doi chieu", "so sanh", "kiem tra thay doi", "cap nhat")

@@ -97,7 +97,7 @@ Code dùng lại được của skill này là tool MCP của server `personal_c
 ## Code (`scripts/`)
 
 Server MCP `mcp_servers` (cổng 8001) có cùng sáu tool, tên `mcp__mcp_servers__<tool>`, chuyển về app
-(`docs/mcp_server_plan.md` bước 4d).
+(`docs/mcp_server_plan.md` bước 4d). `models.py` và phần dựng tệp `.ics` nằm ở `mcp_servers/services/personal_calendar/`.
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 
@@ -107,7 +107,6 @@ Việc của từng tệp ghi ở docstring đầu tệp.
 - `class_events.py`
 - `google_mirror.py`
 - `ics_export.py`
-- `models.py`
 - `skill.py`
 - `task_calendar.py`
 - `telegram_calendar.py`

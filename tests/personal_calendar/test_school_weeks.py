@@ -194,7 +194,7 @@ def test_tkb_gives_the_dates_of_the_weeks_and_the_period_times(tmp_path, monkeyp
 
 
 def test_one_test_says_what_a_class_is():
-    from skills.personal_calendar.scripts.models import is_class_event
+    from mcp_servers.services.personal_calendar.models import is_class_event
     assert is_class_event({"event_kind": "class"}) and is_class_event({"category": "study"})
     assert is_class_event({"class_code": "742001"})
     assert not is_class_event({"event_kind": "appointment", "category": "personal", "room": "D9-105"})

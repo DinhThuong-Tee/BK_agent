@@ -27,7 +27,7 @@ from skills.academic_registration.scripts import task_registration
 from mcp_servers.services.academic_registration import timetable
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.timetable_lookup import lookup
 
 FRESH_SECONDS = 30 * 60

@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from pydantic import ValidationError
 
 from skills.document_reader.scripts import ocr
-from skills.personal_calendar.scripts.models import Lesson, parse_text
+from mcp_servers.services.personal_calendar.models import Lesson, parse_text
 
 
 class EventModelTests(unittest.TestCase):

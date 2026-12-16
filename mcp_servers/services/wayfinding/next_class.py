@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from app.core.clock import now_local
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.wayfinding import places
 
 PHRASE = re.compile(r"(?i)(?<![\w])(?:lớp học|lop hoc|lớp|lop|buổi học|buoi hoc|tiết học|tiet hoc|tiết|tiet|giờ học|gio hoc)"

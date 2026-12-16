@@ -1,5 +1,5 @@
 """«/homnay», «/tkb hôm nay | mai | tuần này | tuần sau | tuần N | dd/mm»: các buổi học trong lịch đã lưu trên máy;
-«/tkb xuất»: nút tải tệp .ics của các lớp đó (personal_calendar.ics_export).
+«/tkb xuất»: nút tải tệp .ics của các lớp đó (``mcp_servers.services.personal_calendar.ics``).
 
 Chỉ đọc: TKB đã ghi nhận và lớp đã đưa vào lịch (qua ``wayfinding.next_class._events``, cùng nguồn với «lớp tiếp
 theo»), tuần năm học và ngày lễ từ config/school_calendar.yaml (``app.core.school_calendar``), và cảnh báo hai lớp
@@ -13,8 +13,8 @@ from datetime import date, datetime, time, timedelta
 from app.core import school_calendar
 from app.core.clock import LOCAL_TZ, now_local
 from app.core.routing_text import fold
-from skills.personal_calendar.scripts import ics_export
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar import ics
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.wayfinding import next_class, transfers
 
 WEEKDAYS = next_class.WEEKDAYS
@@ -31,15 +31,15 @@ USAGE = "«hôm nay học gì», «mai học gì», «lịch học tuần này»
 
 
 def export_answer() -> tuple[str, str] | tuple[str, str, list[dict]]:
-    """«/tkb xuất»: nút tải tệp .ics các lớp đã lưu (``ics_export``); chỉ tạo tệp trên máy, không gửi đi đâu."""
-    ready = [event for event in ics_export.class_events() if event.get("day") and event.get("start") and event.get("end")]
+    """«/tkb xuất»: nút tải tệp .ics các lớp đã lưu (``ics``); chỉ tạo tệp trên máy, không gửi đi đâu."""
+    ready = [event for event in ics.class_events() if event.get("day") and event.get("start") and event.get("end")]
     if not ready:
         return f"Mình chưa có lớp nào đã lưu đủ ngày và giờ để xuất. {SAVE_HINT}", "needs_information"
     text = (f"Tệp lịch học gồm {len(ready)} lớp, mỗi lớp một chuỗi hàng tuần đã bỏ tuần không học và ngày lễ. Bấm "
             "«Tải tệp lịch học (.ics)», chọn nơi lưu, rồi mở tệp trên điện thoại hoặc nhập vào Google Calendar, Outlook "
             "hay Apple Calendar. Tệp chỉ nằm trên máy bạn; app không gửi đi đâu. Lớp sửa hay hủy sau này không tự đổi "
             "trong tệp đã nhập: xuất lại rồi nhập lại.")
-    return text, "done", [{"type": "file_download", "url": ics_export.URL, "filename": ics_export.FILENAME,
+    return text, "done", [{"type": "file_download", "url": ics.URL, "filename": ics.FILENAME,
                            "label": "Tải tệp lịch học (.ics)"}]
 
 

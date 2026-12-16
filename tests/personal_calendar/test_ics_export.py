@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app.core.chat import commands
 from app.core.tasks.helpers import reply
 from app.schemas import ChatResponseOut
+from mcp_servers.services.personal_calendar import ics
 from skills.personal_calendar.scripts import ics_export, telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup, saved_days
@@ -30,7 +31,7 @@ def unfolded(text: str) -> list[str]:
 
 
 def test_a_class_is_a_weekly_event_without_the_weeks_off():
-    text = ics_export.calendar_text([CLASS, UNTIMED], NOW)
+    text = ics.calendar_text([CLASS, UNTIMED], NOW)
     assert text.startswith("BEGIN:VCALENDAR\r\n") and text.endswith("END:VCALENDAR\r\n")
     assert all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n"))
     lines = unfolded(text)
@@ -47,16 +48,16 @@ def test_a_class_is_a_weekly_event_without_the_weeks_off():
 def test_only_classes_are_exported_once_each():
     with patch.object(private_graph, "schedule", return_value=[CLASS, CLUB]), \
             patch.object(telegram_calendar, "all_events", return_value=[CLASS]):
-        assert [event["id"] for event in ics_export.class_events()] == ["e1"]
+        assert [event["id"] for event in ics.class_events()] == ["e1"]
 
 
 def test_the_route_gives_an_attachment_to_the_app_only():
     app = FastAPI()
     app.include_router(ics_export.router)
     client = TestClient(app)
-    with patch.object(ics_export, "class_events", return_value=[CLASS]):
-        response = client.get(ics_export.URL)
-        refused = client.get(ics_export.URL, headers={"Origin": "https://evil.example"})
+    with patch.object(ics, "class_events", return_value=[CLASS]):
+        response = client.get(ics.URL)
+        refused = client.get(ics.URL, headers={"Origin": "https://evil.example"})
     assert response.status_code == 200 and response.headers["content-type"].startswith("text/calendar")
     assert response.headers["content-disposition"] == 'attachment; filename="lich-hoc.ics"'
     assert "SUMMARY:Học IT1110 LT+BT lớp 700001" in unfolded(response.text)
@@ -64,14 +65,14 @@ def test_the_route_gives_an_attachment_to_the_app_only():
 
 
 def test_tkb_xuat_offers_the_download():
-    with patch.object(ics_export, "class_events", return_value=[CLASS, UNTIMED]):
+    with patch.object(ics, "class_events", return_value=[CLASS, UNTIMED]):
         text, status, actions = lookup.answer("xuất")
         result = reply(*saved_days.answer("xuất"))
     assert status == "done" and text.startswith("Tệp lịch học gồm 1 lớp")
     assert actions == [{"type": "file_download", "url": "/v1/calendar/classes.ics", "filename": "lich-hoc.ics",
                         "label": "Tải tệp lịch học (.ics)"}]
     assert ChatResponseOut.model_validate(result.model_dump()).actions[0].type == "file_download"
-    with patch.object(ics_export, "class_events", return_value=[UNTIMED]):
+    with patch.object(ics, "class_events", return_value=[UNTIMED]):
         assert lookup.answer("tai file ics")[1] == "needs_information"
     assert commands.parse("/tkb xuất") is None
 
@@ -79,7 +80,7 @@ def test_tkb_xuat_offers_the_download():
 def test_the_agent_loop_offers_the_download_without_a_draft():
     """export_class_calendar: the same button as «xuất lịch học»; the file stays on this computer, so no card."""
     from skills.timetable_lookup.scripts import agent_tools
-    with patch.object(ics_export, "class_events", return_value=[CLASS, UNTIMED]):
+    with patch.object(ics, "class_events", return_value=[CLASS, UNTIMED]):
         drafted = agent_tools.export_calendar(agent_tools.NoArguments())
     assert drafted.intent is None and drafted.response.task_status == "done"
     assert [action["type"] for action in drafted.response.actions] == ["file_download"]

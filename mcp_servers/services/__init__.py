@@ -11,6 +11,8 @@ does; no code here.
 - ``academic_progress``: the CPA estimate from the saved grades (moved from skills/academic_progress/scripts/).
 - ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
   skills/academic_registration/scripts/).
+- ``personal_calendar``: the event shape, the offline event grammar and the .ics file (moved from
+  skills/personal_calendar/scripts/; the calendar store and its worker stay in the app).
 
 A service is plain functions over data: no MCP, no HTTP, no print. Tools in ``mcp_servers/tools/`` call it.
 """

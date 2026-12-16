@@ -9,7 +9,7 @@ from pydantic import ValidationError, model_validator
 from app.core.clock import LOCAL_TZ
 from app.core import school_calendar
 from app.core.timeutil import period_span, rrule_parts, rrule_until
-from skills.personal_calendar.scripts.models import Lesson
+from mcp_servers.services.personal_calendar.models import Lesson
 from app.schemas import ChatResponse, RetrievalMode, RetrievalStatus
 
 

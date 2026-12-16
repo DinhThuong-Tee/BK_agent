@@ -18,7 +18,7 @@ from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
 from app.core.clock import now_local
-from skills.personal_calendar.scripts.models import is_class_event
+from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.wayfinding import directions, graph as graph_mod, next_class, places
 
 PHRASE = re.compile(r"(?i)(?<![\w])(?:giữa|giua)\s+(?:các\s+|cac\s+|hai\s+|2\s+)?(?:lớp|lop|buổi học|buoi hoc|tiết|tiet)(?![\w])"

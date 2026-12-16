@@ -13,6 +13,6 @@ BK-Copilot phân tích câu lệnh và hỏi thêm khi thiếu ngày, giờ ho�
 
 Lịch cá nhân mặc định lưu trên máy (`data/telegram-calendar.sqlite3`) và nhắc qua Telegram. Khi không nêu kênh và Google Calendar đã kết nối, lịch mới được gửi thêm lên Google (cả hai bên nhắc); nêu rõ Telegram hoặc Google Calendar thì chỉ dùng kênh đó. Nhắc Telegram cần kết nối trong chat. Nếu một lịch có ngày/giờ hỏng, bộ nhắc bỏ qua lịch đó, báo trong trạng thái Telegram (`last_error`) và vẫn nhắc các lịch khác.
 
-API `/v1/planner/*` (planner SQLite, xuất `.ics`, OCR riêng) và `POST /v1/google/sync` đã được gỡ ngày 2026-11-16. Không giao diện nào còn gọi các API này, và `data/planner.sqlite3` trống. File dữ liệu cũ được giữ nguyên, không xóa. Mô hình sự kiện (`Lesson`) và cú pháp nhập `ngày | giờ bắt đầu | giờ kết thúc | nội dung [| phòng]` dùng khi mô hình AI không phản hồi nằm ở `skills/personal_calendar/scripts/models.py`.
+API `/v1/planner/*` (planner SQLite, xuất `.ics`, OCR riêng) và `POST /v1/google/sync` đã được gỡ ngày 2026-11-16. Không giao diện nào còn gọi các API này, và `data/planner.sqlite3` trống. File dữ liệu cũ được giữ nguyên, không xóa. Mô hình sự kiện (`Lesson`) và cú pháp nhập `ngày | giờ bắt đầu | giờ kết thúc | nội dung [| phòng]` dùng khi mô hình AI không phản hồi nằm ở `mcp_servers/services/personal_calendar/models.py`.
 
 Xem [hướng dẫn sử dụng chat](chat_agent.md) và [Google Calendar](google_calendar.md).
