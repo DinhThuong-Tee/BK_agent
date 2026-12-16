@@ -17,7 +17,7 @@ used as they are (the models the app calls).
   are kept.
 
 Usage: .venv\\Scripts\\python.exe -X utf8 scripts/eval_agent_main_path.py --with-model --part choice|qa|both
-       [--limit N] [--output evals/agent/runs/<name>.json]
+       [--limit N] [--start N] [--output evals/agent/runs/<name>.json]
 """
 from __future__ import annotations
 
@@ -53,6 +53,7 @@ from app.core import tracing  # noqa: E402
 from app.core.agent import runtime as agent_runtime  # noqa: E402
 from app.core.agent import tools as agent_tools  # noqa: E402
 from app.core.chat import main_path  # noqa: E402
+from app.core.models import router as model_router  # noqa: E402
 from app.core.skills import bridge as skill_bridge  # noqa: E402
 from app.core.tasks import intents as task_intents  # noqa: E402
 from scripts import eval_regulations as regulations_eval  # noqa: E402
@@ -264,9 +265,10 @@ def choice_on(client, case) -> dict:
             "answer": (body.get("answer") or "")[:200]}
 
 
-def run_choice(client, cases, calls) -> dict:
+def run_choice(client, cases, calls, start: int = 0) -> dict:
     rows = []
-    for number, case in enumerate(cases, 1):
+    total = start + len(cases)
+    for number, case in enumerate(cases, start + 1):
         if case.get("state") == "attachment":
             rows.append({**case, "skipped": "attachment"})
             continue
@@ -276,11 +278,13 @@ def run_choice(client, cases, calls) -> dict:
             with flag(on):
                 try:
                     result = run(client, case)
-                except Exception as error:  # noqa: BLE001 - a failed case is recorded, the run goes on
+                except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001 - recorded, the run goes on
+                    # ModelFailed is a progress.Stopped (BaseException): one connection error stopped the whole paid
+                    # run at case 213 on 2026-12-16.
                     result = {"how": "error", "got": f"<error {type(error).__name__}>", "error": str(error)[:300]}
             row[name] = {**result, "model_calls": calls.count, "right": result["got"] == case["expect"]}
         rows.append(row)
-        print(f"[choice {number}/{len(cases)}] {case['id']}: expect {case['expect']} · off {row['off']['got']} · "
+        print(f"[choice {number}/{total}] {case['id']}: expect {case['expect']} · off {row['off']['got']} · "
               f"on {row['on']['got']}", flush=True)
     return {"rows": rows, "summary": summarize_choice(rows)}
 
@@ -348,7 +352,7 @@ def run_qa(client, cases, calls) -> dict:
             with flag(on):
                 try:
                     status, body = post(client, str(uuid4()), case["question"])
-                except Exception as error:  # noqa: BLE001
+                except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001
                     status, body = 0, {"answer": "", "task_status": "error", "error": str(error)[:300]}
             row[name] = {**score_answer(case, body), "status_code": status,
                          "seconds": round(time.perf_counter() - started, 2), "model_calls": calls.count,
@@ -442,12 +446,15 @@ def main() -> int:
     parser.add_argument("--limit", type=int, help="first N cases of each set, for a trial run")
     parser.add_argument("--every", type=int, default=1,
                         help="qa: every Nth question only (--every 4: 21 of the 82, the latency sample of goal 3b)")
+    parser.add_argument("--start", type=int, default=0,
+                        help="choice: skip the first N cases (go on after a run that stopped; numbering stays the same)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.with_model:
         parser.error("--with-model is required: this eval calls the configured (paid) models")
     output = args.output or ROOT / "evals" / "agent" / "runs" / f"main_path_{datetime.now():%Y%m%d_%H%M}.json"
-    report: dict = {"started": datetime.now().isoformat(timespec="seconds"), "part": args.part, "limit": args.limit}
+    report: dict = {"started": datetime.now().isoformat(timespec="seconds"), "part": args.part, "limit": args.limit,
+                    "start": args.start}
     calls = Calls()
     # Windows may still hold the temporary chat.sqlite3 when the directory is removed (2026-12-08: a full paid run lost
     # its report that way), so a cleanup error must not stop the report from being written.
@@ -459,7 +466,7 @@ def main() -> int:
         from app.main import app
         client = stack.enter_context(TestClient(app))
         if args.part in {"choice", "both"}:
-            report["choice"] = run_choice(client, load(CHOICE_CASES)[:args.limit], calls)
+            report["choice"] = run_choice(client, load(CHOICE_CASES)[args.start:][:args.limit], calls, args.start)
         if args.part in {"qa", "both"}:
             report["qa"] = run_qa(client, load(QA_CASES)[::max(1, args.every)][:args.limit], calls)
     report["finished"] = datetime.now().isoformat(timespec="seconds")
