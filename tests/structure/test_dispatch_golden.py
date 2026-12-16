@@ -193,8 +193,9 @@ CASES = {
     'regulations_with_attachment': (Case('Quy định trong tệp này nói gì?', attachment=True),
                                     Outcome(ADVISORY_CALLS, (QA, DOC), True, status='done')),
     # remember_advisory is called but returns early without a session: nothing is stored.
+    # No session: a regulations question in code, nothing to remember (chat_api.answer_without_turn, goal 4 R2).
     'regulations_without_session': (Case('Học phí một tín chỉ bao nhiêu?', session=False),
-                                     Outcome(ADVISORY_CALLS, (QA,), True, status='done')),
+                                     Outcome(('service.answer',), (QA,), status='done')),
     'nothing_retrieved_404': (Case('xyz không liên quan', retrieved=False), Outcome(ADVISORY_CALLS, http=404)),
     'user_skill_selected': (Case('Lập kế hoạch ôn thi cuối kỳ', selected=True),
                             Outcome(('agent.handle', 'select_skills', 'execute_skills'), (), True, status='done')),

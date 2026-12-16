@@ -9,7 +9,7 @@ import json
 import zipfile
 from types import SimpleNamespace
 from unittest.mock import PropertyMock, patch
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import yaml
 from fastapi.testclient import TestClient
@@ -116,10 +116,10 @@ def test_uploaded_same_id_stays_on_user_skill_routes(tmp_path):
         assert client.post("/v1/skills/safe-study-plan/versions/1.0.0/publish", json={}).status_code == 200
         # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the selector sees it too.
         with patch.object(chat_api, "select_skills", return_value=(["regulations-qa"], "user skill")) as select:
-            slashed = client.post("/v1/chat", json={"question": "/skill regulations-qa explain"})
+            slashed = client.post("/v1/chat", json={"question": "/skill regulations-qa explain", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert select.call_args.args[0] == "/skill regulations-qa explain"
         with patch.object(chat_api, "select_skills", return_value=(["regulations-qa"], "user skill")):
-            automatic = client.post("/v1/chat", json={"question": "Explain this"})
+            automatic = client.post("/v1/chat", json={"question": "Explain this", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert slashed.status_code == automatic.status_code == 200
         for response in (slashed, automatic):
             assert response.json()["answer"] == "User skill response"

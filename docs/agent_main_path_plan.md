@@ -179,7 +179,8 @@ cho tới hết giai đoạn 6.
     đó; còn lại → run mới.
   - Bản nháp đang chờ không bị cất hay bỏ khi agent trả lời câu hỏi chen giữa: lượt giữ `pending_draft` và nhắc lại.
     Bản nháp mới của chính run thay bản cũ; bản nháp của việc khác được TaskAgent cất như trước.
-  - Đi chuỗi cũ: không có phiên hoặc `request_id` (API, eval). Chat đang chờ ID Telegram hoặc có việc chưa rõ kết quả
+  - Đi chuỗi cũ: không có phiên hoặc `request_id` (API, eval); từ 2026-12-16 các lượt này là câu hỏi quy chế
+    (`chat_api.answer_without_turn`, R2 của [legacy_chain_removal_plan.md](legacy_chain_removal_plan.md)). Chat đang chờ ID Telegram hoặc có việc chưa rõ kết quả
     cũng đi chuỗi cũ cho tới 2026-12-16; từ đó `turn_intent` đọc chúng bằng code ([legacy_chain_removal_plan.md](legacy_chain_removal_plan.md) R1).
   - User skill: tool `use_user_skill` (custom-skills) chạy `execute_skills` với nguyên lời sinh viên; script vẫn chỉ qua
     `script_runs.py` và card «Cho phép một lần». Danh sách user skill không vào prompt (thay đổi theo máy): model gọi

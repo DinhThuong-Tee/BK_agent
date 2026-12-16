@@ -113,6 +113,12 @@ R2. **Lượt không phiên không cần chuỗi cũ.** Nhánh ngắn ở đầu
 quy chế có nguồn hoặc 404 (+ câu «cần session» theo Q1). Test: câu quy chế không phiên có nguồn; câu không có nguồn →
 404; tác vụ không phiên → câu «cần session» (nếu giữ).
 
+**R2 đã làm (2026-12-16):** `chat_api.answer_without_turn` chạy sau chào hỏi cho mọi lượt thiếu `session_id` hoặc
+`request_id`, cả khi cờ tắt: trả lời quy chế có nguồn (giữ ghi chú «steering») hoặc 404; tệp đính kèm không được đọc
+(câu trả lời ghi rõ). Chào hỏi không phiên vẫn như cũ. Bảy test của bộ chọn user skill và route từ khóa đang gửi tin
+không phiên được thêm `session_id` + `request_id` để vẫn kiểm chuỗi cũ tới R4; ca golden `regulations_without_session`
+chỉ còn gọi `service.answer`.
+
 R3. **Chuyển test sang cờ bật.** `tests/conftest.py` bỏ `AGENT_MAIN_PATH=false`; sửa từng nhóm test theo mục 3, mỗi
 thư mục test một commit nhỏ nếu cần (R3a, R3b…). Code chưa đổi, nên các ca chuyển sang phải pass trên code hiện tại:
 đó là bằng chứng hành vi không mất. Test của chuỗi cũ cần bật cờ tắt tạm thời bằng patch `agent_tools.settings`.

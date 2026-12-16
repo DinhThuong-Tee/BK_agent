@@ -20,6 +20,7 @@ from app.main import app
 from skills.custom_skills.scripts import skills
 from skills.document_reader.scripts import ocr
 from skills.study_projects.scripts import project_advisor
+from uuid import uuid4
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32
 
@@ -135,7 +136,7 @@ def test_a_chosen_skill_that_cannot_run_is_told_to_the_student(status):
          patch.object(chat_api, "select_skills", return_value=(["study-plan"], "user skill")), \
          patch.object(skills, "execute_skills", return_value=failed), \
          patch.object(chat_api.service, "answer", side_effect=AssertionError("no silent regulations answer")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Lập kế hoạch ôn thi giúp mình"})
+        response = TestClient(app).post("/v1/chat", json={"question": "Lập kế hoạch ôn thi giúp mình", "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200
     answer = response.json()["answer"]
     assert "`study-plan`" in answer and "chưa chạy được" in answer and "Model chưa xử lý được skill" in answer

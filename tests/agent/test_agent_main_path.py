@@ -91,10 +91,26 @@ def test_flag_off_keeps_the_old_chain(client, monkeypatch):
     assert any(action["type"] == "student_request_form" for action in result["actions"])
 
 
-def test_without_a_session_the_old_chain_answers(client, flag, monkeypatch):
+@pytest.mark.parametrize("ids", [{}, {"session_id": "00000000-0000-4000-8000-000000000001"}])
+def test_without_a_turn_a_message_is_a_regulations_question(client, flag, monkeypatch, ids):
+    """No session or no request id (API, eval scripts): the regulations answer with its sources, in code; no keyword
+    route, intent model or agent loop (owner, 2026-12-16, goal 4 Q1)."""
+    regulations(monkeypatch)
+    monkeypatch.setattr(agent_runtime, "decide", Decisions())  # any agent decision fails
+    monkeypatch.setattr(chat_api, "keyword_routes", lambda: (_ for _ in ()).throw(AssertionError("keyword route")))
+    response = client.post("/v1/chat", json={"question": "Quy định học lại thế nào?", **ids})
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["answer"] == "Học lại theo Điều 10." and result["citations"]
+    assert {"type": "builtin_skill", "skill_id": "student-qa"} in result["actions"]
+
+
+def test_without_a_turn_a_task_finds_no_source(client, flag, monkeypatch):
+    """«Soạn đơn» without a session is no form card any more: with nothing cited it is the 404 of any question."""
+    monkeypatch.setattr(service, "answer", lambda *args, **kwargs: reply("Không có căn cứ.", "done"))  # nothing cited
     monkeypatch.setattr(agent_runtime, "decide", Decisions())
     response = client.post("/v1/chat", json={"question": "Soạn giúp mình đơn xin bảo lưu"})
-    assert any(action["type"] == "student_request_form" for action in response.json()["actions"])
+    assert response.status_code == 404
 
 
 def drafted(client, session, monkeypatch):

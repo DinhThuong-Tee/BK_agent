@@ -12,6 +12,7 @@ from skills.custom_skills.scripts import skills
 from skills.registry import BUILTIN_IDS
 from app.main import app
 from skills import registry
+from uuid import uuid4
 
 
 def package(skill_id: str) -> bytes:
@@ -91,7 +92,7 @@ def test_existing_folder_with_reserved_id_keeps_the_user_skill_path(tmp_path):
          patch.object(chat_api.agent, "remember_advisory"), \
          patch.object(chat_api.agent, "handle", return_value=None), \
          patch.object(chat_api, "select_skills", return_value=(["study-projects"], "test")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Giải thích đoạn này giúp mình"})
+        response = TestClient(app).post("/v1/chat", json={"question": "Giải thích đoạn này giúp mình", "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200
     assert response.json()["answer"] == "Legacy user response"
     assert {"type": "user_skill", "skill_ids": ["study-projects"]} in response.json()["actions"]

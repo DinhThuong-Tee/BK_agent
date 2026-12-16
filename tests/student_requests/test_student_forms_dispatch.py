@@ -42,7 +42,7 @@ def test_form_request_precedes_task_agent_and_custom_skills():
     with patch.object(chat_api, "settings", no_orchestrator()), \
          patch.object(chat_api.agent, "handle", side_effect=AssertionError("form precedes task agent")), \
          patch.object(chat_api, "select_skills", side_effect=AssertionError("form precedes custom skills")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Soạn email hỏi học phí"})
+        response = TestClient(app).post("/v1/chat", json={"question": "Soạn email hỏi học phí", "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200
     assert {"type": "student_request_form", "template_id": "tuition"} in response.json()["actions"]
     assert {"type": "builtin_skill", "skill_id": "student-requests"} in response.json()["actions"]
@@ -145,10 +145,10 @@ def test_uploaded_same_id_keeps_user_skill_routes(tmp_path):
         assert client.post("/v1/skills/safe-study-plan/versions/1.0.0/publish", json={}).status_code == 200
         # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the selector sees it too.
         with patch.object(chat_api, "select_skills", return_value=(["student-forms"], "user skill")) as select:
-            slashed = client.post("/v1/chat", json={"question": "/skill student-forms explain"})
+            slashed = client.post("/v1/chat", json={"question": "/skill student-forms explain", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert select.call_args.args[0] == "/skill student-forms explain"
         with patch.object(chat_api, "select_skills", return_value=(["student-forms"], "user skill")):
-            automatic = client.post("/v1/chat", json={"question": "Explain this"})
+            automatic = client.post("/v1/chat", json={"question": "Explain this", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert slashed.status_code == automatic.status_code == 200
         for response in (slashed, automatic):
             assert response.json()["answer"] == "User skill response"
