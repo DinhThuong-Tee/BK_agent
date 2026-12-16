@@ -43,7 +43,6 @@ CANCELLED = re.compile(r"Buổi học ngày (\d{1,2})-(\d{1,2})-(20\d{2}),\s*t�
 # Words of the other changes (a room or time moved, a make-up class): such a line is not read as a cancellation.
 OTHER_CHANGE = re.compile(r"\b(?:doi|chuyen|bu|thay)\b")
 ASKS = re.compile(r"\b(?:qldt|cong qldt|tren cong)\b")
-INTO_CALENDAR = re.compile(r"\b(?:vao lich|len lich|vao lich nhac|dua vao|them vao)\b")
 UPDATE = re.compile(r"\b(?:cap nhat|sua theo|dong bo lai)\b")
 READING = "Đọc thời khóa biểu của bạn trên cổng QLĐT"
 _last: dict = {}
@@ -56,10 +55,6 @@ class PortalData(ValueError):
 def asks(args: str) -> bool:
     """«/tkb qldt …»: the student's own timetable on the portal, not the semester file."""
     return bool(ASKS.search(fold(args or "")))
-
-
-def into_calendar(args: str) -> bool:
-    return bool(INTO_CALENDAR.search(fold(args or "")))
 
 
 def updates(args: str) -> bool:

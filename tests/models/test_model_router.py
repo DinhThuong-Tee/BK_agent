@@ -18,7 +18,7 @@ from app.core.models import router as model_router
 from app.core.models import ollama as ollama_setup
 from app.core.models.client import RoutedClient
 from app.core.models import client as routed_client
-from app.core.models.router import ModelUnavailable
+from app.core.models.router import ModelFailed
 from app.main import app
 from app.schemas import ChatRequest
 
@@ -115,7 +115,7 @@ def test_a_failing_task_model_stops_without_trying_the_default(on, monkeypatch):
 
 
 def test_no_model_says_what_to_do(on):
-    with pytest.raises(ModelUnavailable, match="Cài đặt model"):
+    with pytest.raises(ModelFailed, match="Cài đặt model"):
         RoutedClient("answer").create(messages=[])
 
 

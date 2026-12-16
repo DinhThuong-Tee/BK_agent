@@ -51,7 +51,6 @@ MAX_PARAMS = 20
 REMOTE_TOOL = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_REMOTE_DESCRIPTION = 1_000
 MAX_REMOTE_SCHEMA = 8_000  # characters of a tool's inputSchema as JSON; a bigger one is left out
-ScalarType = Literal["string", "integer", "number", "boolean"]
 ParamType = Literal["string", "integer", "number", "boolean", "array"]
 Method = Literal["GET", "POST", "PUT", "PATCH", "DELETE"]
 ItemType = Literal["string", "integer", "number", "boolean", "object"]

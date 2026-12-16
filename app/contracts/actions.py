@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import StrEnum
 from typing import Any
 from uuid import UUID
@@ -50,8 +50,3 @@ class PendingAction(ContractModel):
         if self.completed_at and self.completed_at < self.created_at:
             raise ValueError("Thời điểm hoàn tất không thể trước thời điểm tạo.")
         return self
-
-
-def utc_now() -> datetime:
-    """Convenience for adapters; no clock is captured in a model default."""
-    return datetime.now(timezone.utc)

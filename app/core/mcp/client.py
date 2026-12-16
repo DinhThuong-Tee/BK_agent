@@ -30,10 +30,6 @@ def attach(forward: protocol.Forward | None) -> None:
     _forward = forward
 
 
-def attached() -> bool:
-    return _forward is not None
-
-
 def _stamp() -> tuple:
     """Every YAML file under mcp_servers/ with its time and size: the catalogue changed when this did."""
     found = []

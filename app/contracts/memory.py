@@ -5,7 +5,7 @@ Do not take it as the schema of record (review F141).
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import StrEnum
 from typing import Any
 from uuid import UUID
@@ -49,7 +49,3 @@ class MemoryFact(ContractModel):
         if self.updated_at < self.created_at:
             raise ValueError("updated_at không thể trước created_at.")
         return self
-
-
-def utc_now() -> datetime:
-    return datetime.now(timezone.utc)

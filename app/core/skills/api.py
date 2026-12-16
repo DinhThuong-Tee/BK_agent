@@ -116,8 +116,6 @@ class Stage(IntEnum):
     PENDING = 30       # a task is waiting for this session
     KEYWORD = 40       # keyword matchers in front of the intent model
     TASK = 50          # the intent model and TaskAgent
-    CLASSIFIED = 60    # user skills picked by the selector model
-    ORCHESTRATOR = 70  # DeepAgents (off by default)
     FALLBACK = 90      # regulations Q&A
 
 

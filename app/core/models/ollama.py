@@ -77,10 +77,6 @@ def _set(**changes) -> None:
         _job.update(changes)
 
 
-def running() -> bool:
-    return state()["phase"] in {"installing", "starting", "pulling"}
-
-
 def start(model: str | None = None) -> dict:
     """Start the job (install if missing, start if stopped, pull the model); returns its first state."""
     if sys.platform != "win32":

@@ -39,7 +39,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 17 | Tinh chỉnh truy hồi quy chế bằng chỉ số miễn phí | `/goal` | không | chưa |
 | 18 | Thời gian khởi động app desktop | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 19 | Kiểm kiểu tĩnh cho `app/core` | `/goal` | không | chưa |
-| 20 | Tìm và gỡ code chết | `/goal` | không | chưa |
+| 20 | Tìm và gỡ code chết | `/goal` | không | xong |
 
 Thứ tự nên làm: goal 1 trước (cây làm việc sạch thì các goal sau dễ kiểm), rồi các goal `/goal` theo nhu cầu. Goal 2
 chờ tới đợt đăng ký. Goal 3b và 4 chờ chủ dự án duyệt chi phí.

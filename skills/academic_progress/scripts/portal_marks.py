@@ -29,7 +29,6 @@ GRADES = ("A+", "A", "B+", "B", "C+", "C", "D+", "D", "F")  # highest first
 MAX_FACTS = 200  # Intent.facts
 READING = "Đọc bảng điểm từng môn trên ctt-sis"
 ASKS = re.compile(r"\bdiem\b")
-SAVES = re.compile(r"\bluu\b")
 _last: dict = {}
 
 
@@ -52,11 +51,6 @@ class Attempt:
 def asks(args: str) -> bool:
     """«/tiendo điểm»: the marks per course, not the per-term summary."""
     return bool(ASKS.search(fold(args or "")))
-
-
-def saves(args: str) -> bool:
-    """«/tiendo lưu điểm»: a draft that saves the marks into the study profile."""
-    return bool(SAVES.search(fold(args or "")))
 
 
 def _number(raw, low=Decimal(0), high=Decimal(10)) -> Decimal | None:

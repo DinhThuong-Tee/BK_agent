@@ -111,15 +111,6 @@ def forget_session(session_id: str) -> None:
         conn.execute(f"DELETE FROM study_sessions WHERE session_id={p}", (session_id,))
 
 
-def sessions_for_project(project_id: str | None):
-    with _legacy_connection() as (conn, p):
-        if project_id:
-            rows = conn.execute(f"SELECT session_id FROM study_sessions WHERE project_id={p}", (project_id,)).fetchall()
-        else:
-            rows = conn.execute("SELECT session_id FROM study_sessions").fetchall()
-    return {row[0] for row in rows}
-
-
 def documents(project_id: str, include_content: bool = False):
     with _legacy_connection() as (conn, p):
         cols = "id, filename, content" if include_content else "id, filename"

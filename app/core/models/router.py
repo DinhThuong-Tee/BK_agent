@@ -119,9 +119,6 @@ class ModelFailed(progress.Stopped):
         self.message = message
 
 
-ModelUnavailable = ModelFailed  # the earlier name
-
-
 def failure_reason(error: BaseException) -> str:
     """Why a call failed, in the student's words: quota, timeout, refused key, unknown model id, status."""
     import openai

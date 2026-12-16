@@ -18,16 +18,11 @@ from skills.academic_registration.scripts.task_registration import close_portal
 from skills.study_projects.scripts import project_routes
 from app.core.tasks.task_agent import agent
 from app.core.chat.api import chat, router as chat_api_router
-from app.web_routes import (
-    health,
-    router as web_router,
-    web_client,
-    web_project_home,
-)
+from app.web_routes import router as web_router
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.core.http_guard import TRUSTED_HOSTS
-from app.core import tracing
+from app.core import retention, tracing
 from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
 from app.core.models import ollama as ollama_setup
