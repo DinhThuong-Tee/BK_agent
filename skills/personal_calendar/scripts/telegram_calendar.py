@@ -19,6 +19,7 @@ from app.core.settings import ROOT
 from skills.study_profile.scripts import private_graph
 from skills.study_profile.scripts import schedule_times
 from skills.personal_calendar.scripts.models import is_class_event
+from skills.personal_calendar.scripts import calendar_schema
 from app.core.clock import LOCAL_TZ
 from app.core import clock as local_clock
 
@@ -46,18 +47,12 @@ worker_stop = threading.Event()
 reminders_paused = threading.Event()
 worker = None
 last_error = ""
+# Other upkeep that rides on this worker's loop (app/main.py adds them, e.g. the wayfinding image cleanup): each is
+# called on every pass, the first right at start, also while reminders are paused, and keeps its own schedule.
+background_jobs: list = []
 
 
-CALENDAR_DDL = """
-        CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, data TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS deliveries (
-          event_id TEXT, occurrence TEXT, status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
-          retry_at REAL NOT NULL DEFAULT 0, PRIMARY KEY(event_id, occurrence));
-        CREATE TABLE IF NOT EXISTS chat_notices (event_id TEXT, occurrence TEXT, PRIMARY KEY(event_id, occurrence));
-        """
-
-
-schema_ready: set[str] = set()  # DB files whose tables this process already created
+schema_ready: set[str] = set()  # DB files this process already migrated (calendar_schema)
 generation = 0  # bumped by every connection of this process; with the file stamp it invalidates worker_events()
 events_cache: tuple = (None, [])
 
@@ -66,10 +61,12 @@ events_cache: tuple = (None, [])
 def connection():
     global generation
     path = str(DB_PATH)
-    # The schema runs once per file and process (again if the file was removed), not on every 15 s worker tick.
-    ddl = "" if path in schema_ready and DB_PATH.is_file() else CALENDAR_DDL
+    # The migrations run once per file and process (again if the file was removed), not on every 15 s worker tick.
+    needs_schema = path not in schema_ready or not DB_PATH.is_file()
     try:
-        with open_db(DB_PATH, ddl=ddl, timeout=20) as conn:
+        with open_db(DB_PATH, timeout=20) as conn:
+            if needs_schema:
+                calendar_schema.migrate(conn)
             schema_ready.add(path)
             yield conn
     finally:
@@ -481,6 +478,20 @@ def pause_reminders(paused: bool) -> None:
     logger.info("Telegram reminders %s", "paused" if paused else "resumed")
 
 
+def add_background_job(job) -> None:
+    """Run ``job()`` on every pass of the worker loop; an error is logged and never stops the reminders."""
+    if job not in background_jobs:
+        background_jobs.append(job)
+
+
+def run_background_jobs() -> None:
+    for job in list(background_jobs):
+        try:
+            job()
+        except Exception:
+            logger.exception('Background job %s failed', getattr(job, '__qualname__', job))
+
+
 def start_worker():
     global worker
     if worker and worker.is_alive(): return
@@ -494,6 +505,7 @@ def start_worker():
             except Exception:  # the loop keeps going; the traceback goes to the log (review F084)
                 logger.exception('Telegram reminder tick failed')
                 last_error = 'Bộ nhắc lịch gặp lỗi; kiểm tra kết nối Telegram và khởi động lại app.'
+            run_background_jobs()
             worker_stop.wait(15)
     worker = threading.Thread(target=run, name='telegram-reminders', daemon=True)
     worker.start()

@@ -290,10 +290,10 @@ class TelegramReviewTests(unittest.TestCase):
             tg.save_events([{**self.event, "id": str(uuid4()), "title": "Đi học"}])
             self.assertEqual(len(tg.worker_events()), 2)
             self.assertEqual(read.call_count, 2)
-        with patch.object(tg, "open_db", wraps=tg.open_db) as opened:
+        with patch.object(tg.calendar_schema, "migrate", wraps=tg.calendar_schema.migrate) as migrated:
             with tg.connection():
                 pass
-        self.assertEqual(opened.call_args.kwargs["ddl"], "")
+        migrated.assert_not_called()
 
 
 if __name__ == "__main__":
