@@ -29,11 +29,13 @@ from mcp_servers.tools.get_source_document import handler as get_source_document
 from mcp_servers.tools.list_project_documents import handler as list_project_documents
 from mcp_servers.tools.list_projects import handler as list_projects
 from mcp_servers.tools.list_request_templates import handler as list_request_templates
+from mcp_servers.tools.list_skills import handler as list_skills
 from mcp_servers.tools.list_user_skills import handler as list_user_skills
 from mcp_servers.tools.get_gpa import handler as get_gpa
 from mcp_servers.tools.get_marks import handler as get_marks
 from mcp_servers.tools.get_program import handler as get_program
 from mcp_servers.tools.draft_portal_timetable_refresh import handler as draft_refresh
+from mcp_servers.tools.read_memory import handler as read_memory
 from mcp_servers.tools.read_portal_timetable import handler as read_portal
 from mcp_servers.tools.read_schedule import handler as read_schedule
 from mcp_servers.tools.reminder_channels import handler as reminder_channels
@@ -338,3 +340,16 @@ def test_a_source_document_equals_the_source_panels(client, context):
 def test_the_request_templates_equal_the_form_cards(client, context):
     new = list_request_templates.run({}, context)
     assert new["templates"] == client.get("/v1/student-requests").json()["templates"] and new["templates"]
+
+
+# The app's core tools (server bk_agent, bk_memory of the MCP page).
+def test_the_skill_list_and_the_memory_equal_the_apps_pages(client, context):
+    from app.core.memory import store
+
+    store.replace_all("user", ["Học K68, ngành Khoa học máy tính."])
+    skills = list_skills.run({}, context)
+    page = client.get("/v1/skills").json()
+    assert {key: skills[key] for key in page} == page and "Hỏi đáp sinh viên" in skills["text"]
+    memory = read_memory.run({}, context)
+    page = client.get("/v1/memory").json()
+    assert {key: memory[key] for key in page} == page and "Học K68" in memory["text"]
