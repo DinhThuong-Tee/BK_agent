@@ -23,3 +23,13 @@ timeout_s: 300
 max_concurrency: 1
 runs: app
 switch: academic_progress
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/get_gpa.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 1
+  description: Lấy bảng điểm tổng hợp từng học kỳ của chính sinh viên trên cổng QLĐT (GPA, CPA, tín chỉ, mức cảnh báo). Chỉ
+    đọc; chưa đăng nhập thì app chờ sinh viên đăng nhập trong cửa sổ Chrome của app. Đọc cổng không được thì text nói lý do
+    rồi đưa phần tính từ điểm đã lưu trong hồ sơ. Không có arguments.
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

@@ -32,3 +32,17 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 10
 runs: local
 switch: wayfinding
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/find_place.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 28
+  description: 'Tìm một tòa, phòng hay mốc trong khu Bách khoa: tên, tầng (với phòng), tọa độ và cổng gần nhất. Chỉ đọc dữ
+    liệu bản đồ trên máy.'
+  inputSchema:
+    type: object
+    properties:
+      text:
+        type: string
+        description: 'Tòa, phòng hay mốc: "D9", "D3-5 301", "thư viện"'
+    additionalProperties: false
+    required:
+    - text

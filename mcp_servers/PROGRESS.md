@@ -52,6 +52,8 @@ Nền trước đợt: 3417 test qua, 1 hỏng (`test_corpus_moved_links`, của
   sang `skills/timetable_lookup/references/action_va_tool.md`); luật mới của `lint_skills.py`: phần `skill_view` trả
   phải dưới 8000 ký tự (D26; cả 13 skill qua, lớn nhất personal-calendar 7838); B1 (nút `.ics` chỉ có trên giao diện
   web, client MCP dùng `export_ics`); `test_corpus_moved_links` hỏng độc lập (D27)
-- [ ] B. Mô tả tool của vòng agent chuyển vào `tool.yaml`, prompt giống golden từng byte (R15)
+- [x] B. Mô tả tool của vòng agent chuyển vào `tool.yaml` (khối `agent_prompt`: mô tả, inputSchema, thứ tự của
+  31 tool đọc của server cũ; D28); `mcp_tools._build` không còn đọc server cũ. Prompt giống golden từng byte, cả khi
+  không còn server cũ nào (`test_main_path_prompt_golden_needs_no_old_builtin_server`, so `bytes`); R15 đóng, không cần eval
 - [ ] C. Trang MCP đọc server mới (37 tool, trạng thái), test trang, E2E
 - [ ] D. Tag `pre-remove-old-servers`; gỡ tab MCP cũ và 13 server cũ; grep sạch; test, lint, E2E, vòng agent mẫu

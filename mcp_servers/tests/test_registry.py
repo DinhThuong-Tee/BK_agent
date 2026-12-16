@@ -46,6 +46,9 @@ def test_timeouts_are_capped_and_drafts_have_their_own_cap(config, add_tool) -> 
     ({"supports_dry_run": True}, "dry_run"),
     ({"approval": "draft"}, "readOnlyHint"),
     ({"skills": ["Not A Skill"]}, "id skill"),
+    ({"agent_prompt": {"order": 0, "description": "x", "inputSchema": {"type": "object"}, "extra": 1}}, "extra"),
+    ({"agent_prompt": {"order": -1, "description": "x", "inputSchema": {"type": "object"}}}, "order"),
+    ({"agent_prompt": {"order": 0, "description": "x", "inputSchema": {"type": "array"}}}, "agent_prompt.inputSchema"),
 ])
 def test_a_bad_manifest_leaves_only_that_tool_out(config, add_tool, changes, reason) -> None:
     add_tool("good")
@@ -53,6 +56,19 @@ def test_a_bad_manifest_leaves_only_that_tool_out(config, add_tool, changes, rea
     registry = load(config, env={})
     assert registry.names() == ["good"]
     assert any(reason in line for line in registry.rejected["bad"]), registry.rejected
+
+
+def test_agent_prompt_loads_and_stays_out_of_tools_list(config, add_tool) -> None:
+    """``agent_prompt`` (đợt 2, DECISIONS.md D28) is for the app's agent loop only: outside agents see ``description``."""
+    from mcp_servers.core import protocol
+
+    add_tool("echo", agent_prompt={"order": 3, "description": "Mô tả cho vòng agent.",
+                                   "inputSchema": {"type": "object", "properties": {}}})
+    registry = load(config, env={})
+    assert registry.rejected == {} and registry.get("echo").manifest.agent_prompt.order == 3
+    entry = protocol.tool_entry(registry.get("echo"))
+    assert "agent_prompt" not in entry and "Mô tả cho vòng agent." not in str(entry)
+    assert "Mô tả cho vòng agent." not in protocol.instructions(registry)
 
 
 def test_bad_names_and_files(config, add_tool, tools_dir) -> None:

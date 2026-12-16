@@ -42,3 +42,26 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true }
 timeout_s: 60
 runs: app
 switch: personal_calendar
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/read_schedule.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 12
+  description: Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.
+  inputSchema:
+    type: object
+    properties:
+      from_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      to_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      scope:
+        type: string
+        enum:
+        - local
+        - all
+        description: mặc định local
+    additionalProperties: false
+    required:
+    - from_day
+    - to_day

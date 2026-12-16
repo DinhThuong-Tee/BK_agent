@@ -33,3 +33,14 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
 switch: study_profile
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/read_graph.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 18
+  description: Đọc môn học, tín chỉ, tiên quyết và dữ liệu cá nhân đã lưu. query rỗng = đọc toàn bộ; chỉ điền mã môn (ví dụ
+    "MI1114"), không điền chữ.
+  inputSchema:
+    type: object
+    properties:
+      query:
+        type: string
+    additionalProperties: false

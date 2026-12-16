@@ -55,6 +55,16 @@ class Annotations(BaseModel):
     openWorldHint: bool | None = None
 
 
+class AgentPrompt(BaseModel):
+    """What the app's agent loop shows its model for this tool (app/core/agent/mcp_tools.py; đợt 2, DECISIONS.md D28):
+    the description, input schema and order the old built-in servers of the MCP tab gave it, moved here so the loop's
+    prompt stays byte for byte what the paid eval measured. Never in tools/list: outside agents read ``description``."""
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    order: int = Field(ge=0)
+    description: str = Field(min_length=1)
+    input_schema: dict = Field(alias="inputSchema")
+
+
 class Manifest(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
     name: str
@@ -82,6 +92,7 @@ class Manifest(BaseModel):
     # ``draft`` is a write tool that ends at the student's «Cho phép một lần» in the app.
     runs: Literal["local", "app"] = "local"
     approval: Literal["none", "draft"] = "none"
+    agent_prompt: AgentPrompt | None = None
 
 
 @dataclass(frozen=True)
@@ -137,6 +148,8 @@ def _manifest_problems(manifest: Manifest, folder: str, env: Mapping[str, str]) 
     problems += _schema_problems(manifest.input_schema, "inputSchema")
     if manifest.input_schema.get("additionalProperties") is not False:
         problems.append("inputSchema phải có additionalProperties: false")
+    if manifest.agent_prompt is not None:
+        problems += _schema_problems(manifest.agent_prompt.input_schema, "agent_prompt.inputSchema")
     if manifest.output_schema is not None:
         problems += _schema_problems(manifest.output_schema, "outputSchema")
     if manifest.supports_dry_run:

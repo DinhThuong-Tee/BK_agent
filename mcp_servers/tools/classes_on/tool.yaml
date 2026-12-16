@@ -30,3 +30,15 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
 switch: timetable_lookup
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/classes_on.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 24
+  description: 'Các buổi học trong một ngày hay một tuần từ lịch đã lưu trên máy: giờ, phòng, ngày nghỉ, chỗ chuyển lớp không
+    kịp đi bộ. Không mở cổng QLĐT.'
+  inputSchema:
+    type: object
+    properties:
+      when:
+        type: string
+        description: '"hôm nay", "mai", "tuần này", "tuần sau", "tuần 12" hoặc "dd/mm"; mặc định hôm nay'
+    additionalProperties: false

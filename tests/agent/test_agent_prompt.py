@@ -23,7 +23,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.mcp import catalog as mcp_catalog
 from app.core.persona import personalization
 from app.core.tasks.intent_schema import Intent
-from tests.structure.test_prompt_and_routes_golden import check
+from tests.structure.test_prompt_and_routes_golden import GOLDEN, check
 
 NOW = datetime(2026, 12, 3, 9, 30, tzinfo=LOCAL_TZ)
 REPO_SERVERS = Path(__file__).resolve().parents[2] / 'mcp_servers'
@@ -46,6 +46,18 @@ def test_legacy_prompt_is_unchanged():
 
 def test_main_path_prompt_golden(main_path):
     check('agent_system_prompt.txt', main_path_prompt())
+
+
+def test_main_path_prompt_golden_needs_no_old_builtin_server(main_path, monkeypatch, tmp_path):
+    """R15 (đợt 2): the tools only mcp_servers has take their description, input schema and order from the
+    ``agent_prompt`` of their tool.yaml, not from the old built-in servers of the MCP tab: with none of those
+    servers, the prompt is still the golden, byte for byte."""
+    monkeypatch.setattr(mcp_catalog, 'MCP_ROOT', tmp_path)
+    assert not mcp_catalog.list_servers()
+    prompt = main_path_prompt()
+    assert 'mcp__mcp_servers__get_gpa' in prompt
+    check('agent_system_prompt.txt', prompt)
+    assert prompt.encode('utf-8') == (GOLDEN / 'agent_system_prompt.txt').read_bytes()  # byte for byte
 
 
 def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):

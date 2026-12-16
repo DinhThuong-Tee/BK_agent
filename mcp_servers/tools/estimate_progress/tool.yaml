@@ -25,3 +25,13 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: academic_progress
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/estimate_progress.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 0
+  description: Tính CPA, tín chỉ đã tính và tín chỉ tích lũy từ điểm sinh viên đã lưu trong hồ sơ (không phải số liệu chính
+    thức của Trường; không mở cổng QLĐT). Không có arguments. Nêu lại các giả định trong text khi trả lời; found=false thì
+    text nói thiếu dữ kiện gì.
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

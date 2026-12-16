@@ -48,3 +48,39 @@ annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
 timeout_s: 60
 runs: app
 switch: personal_calendar
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/find_free_slots.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 11
+  description: Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống.
+  inputSchema:
+    type: object
+    properties:
+      from_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      to_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      scope:
+        type: string
+        enum:
+        - local
+        - all
+        description: mặc định local
+      duration_minutes:
+        type: integer
+      window_start:
+        type: string
+        description: định dạng HH:MM; mặc định 08:00:00
+      window_end:
+        type: string
+        description: định dạng HH:MM; mặc định 22:00:00
+      weekdays:
+        type: array
+        items:
+          type: integer
+    additionalProperties: false
+    required:
+    - from_day
+    - to_day
+    - duration_minutes

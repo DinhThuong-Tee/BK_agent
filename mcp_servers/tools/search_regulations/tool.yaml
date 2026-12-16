@@ -41,3 +41,20 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 120
 runs: app
 switch: student_qa
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/search_regulations.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 15
+  description: 'Tra cứu quy chế, quy định, thủ tục của Đại học Bách khoa Hà Nội: trả các đoạn văn bản khớp câu hỏi kèm nguồn.
+
+    Dùng khi cần căn cứ quy chế (học phí, đầu ra tiếng Anh, bảo lưu, tốt nghiệp…); tự viết câu trả lời từ các đoạn và
+
+    dẫn nguồn. found = false nghĩa là kho văn bản không nói tới, đừng trả lời như thể quy chế có nói.'
+  inputSchema:
+    type: object
+    properties:
+      query:
+        type: string
+        description: Câu hỏi hoặc từ khóa, ví dụ «đầu ra tiếng Anh»
+    additionalProperties: false
+    required:
+    - query

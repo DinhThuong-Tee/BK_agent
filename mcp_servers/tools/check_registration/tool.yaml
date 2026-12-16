@@ -40,3 +40,22 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
 switch: study_profile
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/check_registration.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 17
+  description: 'Kiểm một danh sách học phần định đăng ký với hồ sơ học tập đã lưu: điều kiện tiên quyết, môn đã trượt, trần
+    tín chỉ (cùng phép kiểm của bản nháp đăng ký). Chỉ là gợi ý; cổng QLĐT mới quyết định.'
+  inputSchema:
+    type: object
+    properties:
+      course_codes:
+        type: array
+        items:
+          type: string
+        description: Mã học phần, ví dụ ["IT3080", "MI1114"]
+      semester:
+        type: string
+        description: Kỳ đăng ký, ví dụ "20261"
+    additionalProperties: false
+    required:
+    - course_codes

@@ -35,3 +35,22 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: student_qa
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/get_source_document.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 14
+  description: 'Mở nguyên văn một văn bản nguồn của kho quy chế (tên tệp nguồn trong kết quả search_regulations), tùy chọn
+    kèm đoạn
+
+    cần đánh dấu. Dùng khi cần đọc đầy đủ điều khoản quanh một đoạn đã tìm được.'
+  inputSchema:
+    type: object
+    properties:
+      source:
+        type: string
+        description: Nguồn, đúng như trường source trong kết quả search_regulations
+      passage:
+        type: string
+        description: Đoạn văn cần đánh dấu trong văn bản (tùy chọn)
+    additionalProperties: false
+    required:
+    - source

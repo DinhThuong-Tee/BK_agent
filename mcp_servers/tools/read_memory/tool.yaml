@@ -27,3 +27,14 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: bk_memory
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/read_memory.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 7
+  description: 'Đọc trí nhớ dài hạn BK-Agent đã ghi về sinh viên: mục về người dùng (USER.md) và ghi chú của agent (MEMORY.md),
+    kèm
+
+    cài đặt bộ nhớ. Dùng khi cần biết sở thích, hoàn cảnh hay điều sinh viên đã dặn. Chỉ đọc.'
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

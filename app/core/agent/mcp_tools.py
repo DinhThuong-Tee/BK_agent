@@ -144,13 +144,14 @@ def _text(answer: str) -> str:
     return answer
 
 
-def _server_tool(manifest: dict, shown: dict | None) -> AgentTool:
+def _server_tool(manifest: dict) -> AgentTool:
     """A reading tool of mcp_servers that no agent tool serves: runs on the server, its ``text`` is the observation.
 
-    ``shown``: the same tool of an old built-in server (mcp_servers/<folder>/tools/), whose description and input schema
-    the loop's model saw before bước 4h. They stay what the model sees, so the step changes the names only: the
-    tool.yaml text is written for outside agents («Dùng khi …» with examples) and, in the paid eval of 2026-12-16, drew
-    questions that were not that tool's («D9 ở đâu» to find_place over the regulations). None: the tool.yaml's own."""
+    The model sees the tool.yaml's ``agent_prompt`` (description, input schema): the words of the old built-in server
+    of the MCP tab that the loop's model saw before bước 4h, moved into tool.yaml (đợt 2, DECISIONS.md D28) so the
+    prompt is byte for byte the one the paid eval measured. The tool.yaml's own description is written for outside
+    agents («Dùng khi …» with examples) and, in the paid eval of 2026-12-16, drew questions that were not that tool's
+    («D9 ở đâu» to find_place over the regulations). No ``agent_prompt``: the tool.yaml's own words."""
     name = manifest['name']
 
     def run(arguments: McpArguments) -> dict:
@@ -160,8 +161,12 @@ def _server_tool(manifest: dict, shown: dict | None) -> AgentTool:
         return {'text': server_link.text_of(answer['data'])}
 
     verbatim = any((skill, name) in skill_bridge.verbatim_api_tools() for skill in manifest.get('skills') or ())
-    tool = shown or {'name': name, 'input_schema': manifest.get('inputSchema') or {'type': 'object', 'properties': {}},
-                     'description': ' '.join(str(manifest.get('description') or '').split())}
+    shown = manifest.get('agent_prompt')
+    if shown:
+        tool = {'description': shown['description'], 'input_schema': shown['inputSchema']}
+    else:
+        tool = {'input_schema': manifest.get('inputSchema') or {'type': 'object', 'properties': {}},
+                'description': ' '.join(str(manifest.get('description') or '').split())}
     return AgentTool(name=full_name(SERVER, name), description=tool['description'],
                      arguments=_arguments(SERVER, {**tool, 'name': name}), run=run, main_path_only=True, verbatim=verbatim,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
@@ -221,6 +226,15 @@ def owner(name: str) -> str | None:
 
 
 _only: dict = {'key': None, 'tools': {}, 'ask': {}}
+LAST = 1 << 30
+
+
+def _order(item: tuple[str, dict]) -> tuple[int, str]:
+    """The order the model saw the tools in before bước 4h (``agent_prompt.order``); a tool without it goes after,
+    by name."""
+    name, manifest = item
+    shown = manifest.get('agent_prompt')
+    return (shown['order'] if isinstance(shown, dict) and isinstance(shown.get('order'), int) else LAST, name)
 
 
 def _build(served: set[str]) -> None:
@@ -232,16 +246,13 @@ def _build(served: set[str]) -> None:
     if _only['key'] == key:
         return
     folders = skill_bridge.agent_tool_folders()
-    before = {tool['name']: tool for server in servers if server['builtin'] for tool in server['tools']
-              if mcp_client.reads(tool)}
     offered, ask = {}, {}
-    order = {name: index for index, name in enumerate(before)}  # the order the model saw them in before bước 4h
-    for name, manifest in sorted(manifests.items(), key=lambda item: (order.get(item[0], len(order)), item[0])):
+    for name, manifest in sorted(manifests.items(), key=_order):
         if name in EXCLUDED or manifest.get('approval', 'none') != 'none':
             continue
         if name in served and _twin(name, folders.get(name), manifests):
             continue
-        offered[full_name(SERVER, name)] = _server_tool(manifest, before.get(name))
+        offered[full_name(SERVER, name)] = _server_tool(manifest)
     for server in servers:
         if server['remote_url']:
             for tool in server['remote_tools']:

@@ -53,3 +53,29 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: academic_registration
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/plan_classes.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 4
+  description: 'Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương
+    án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Chỉ đọc: không tạo bản nháp, không
+    mở cổng QLĐT.'
+  inputSchema:
+    type: object
+    properties:
+      course_codes:
+        type: array
+        items:
+          type: string
+        description: Mã học phần, ví dụ IT3080, MI1114
+      semester:
+        type: string
+        description: Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất
+      cohort:
+        type: string
+        description: Khóa của sinh viên để ưu tiên lớp ghi khóa đó, ví dụ "K68"
+      wishes:
+        type: string
+        description: Nguyện vọng giờ học bằng lời, ví dụ "tránh sáng thứ 7, học buổi chiều"
+    additionalProperties: false
+    required:
+    - course_codes

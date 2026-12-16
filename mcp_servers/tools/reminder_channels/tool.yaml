@@ -34,3 +34,13 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true }
 timeout_s: 30
 runs: app
 switch: personal_calendar
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/reminder_channels.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 13
+  description: Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua
+    Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa,
+    vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

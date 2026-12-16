@@ -28,3 +28,15 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 10
 runs: local
 switch: bk_agent
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/school_week.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 6
+  description: Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các
+    ngày nghỉ trong tuần đó, theo kế hoạch năm học chính thức.
+  inputSchema:
+    type: object
+    properties:
+      day:
+        type: string
+        description: Ngày cần tra; bỏ trống = hôm nay; định dạng YYYY-MM-DD
+    additionalProperties: false

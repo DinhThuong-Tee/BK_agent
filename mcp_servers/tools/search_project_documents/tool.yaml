@@ -36,3 +36,24 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: study_projects
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/search_project_documents.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 23
+  description: 'Tìm trong tài liệu đã tải lên của một dự án học tập (PDF, Word, slide): trả các đoạn khớp câu hỏi kèm tên
+    tệp và trang/slide. Chỉ đọc.'
+  inputSchema:
+    type: object
+    properties:
+      project_id:
+        type: string
+        description: id của dự án (từ list_projects)
+      question:
+        type: string
+        description: Câu hỏi hoặc từ khóa
+      limit:
+        type: integer
+        description: Số đoạn trả về; mặc định 5
+    additionalProperties: false
+    required:
+    - project_id
+    - question

@@ -30,3 +30,17 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: timetable_lookup
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/read_timetable.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 27
+  description: 'Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp. query: mã lớp 6 số và/hoặc
+    mã học phần (ví dụ "IT3080"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ "20261"). found=false thì text nói thiếu
+    gì; không tự đoán lịch học. Không đăng ký lớp.'
+  inputSchema:
+    type: object
+    properties:
+      query:
+        type: string
+    additionalProperties: false
+    required:
+    - query

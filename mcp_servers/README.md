@@ -48,7 +48,8 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
 - **Vòng agent của app** (bước 4h, DECISIONS.md D21–D24): gọi cùng tên `mcp__mcp_servers__<tool>`; tool đọc thuần
   chạy trên server này qua HTTP với khóa riêng của app (`MCP_APP_KEY`, header `X-BK-Agent-Key`: không bị công tắc
   chặn), tool lập nháp và tool cần giờ của lượt chạy trong app (`app/core/agent/mcp_tools.py`,
-  `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Các thư mục `<server>/server.yaml`
+  `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Với 26 tool chỉ có ở server, vòng agent đọc mô tả, schema và
+  thứ tự từ khối `agent_prompt` của `tool.yaml` (chữ cũ mà eval trả phí đã đo; không có trong `tools/list`, D28). Các thư mục `<server>/server.yaml`
   bên dưới là catalog cũ của tab MCP, giữ cho client ngoài tới đợt sau; catalog bỏ qua thư mục không có
   `server.yaml` (`core/`, `api/`, `tools/`, `services/`, `scripts/`, `tests/`).
 

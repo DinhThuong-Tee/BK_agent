@@ -29,3 +29,15 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
 switch: timetable_lookup
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/compare_timetable.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 25
+  description: 'So các lớp đã lưu trên máy với file TKB của kỳ: lớp nào đổi giờ, phòng, tuần học hay bị hủy. Chỉ đọc, không
+    sửa lịch.'
+  inputSchema:
+    type: object
+    properties:
+      semester:
+        type: string
+        description: Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất
+    additionalProperties: false

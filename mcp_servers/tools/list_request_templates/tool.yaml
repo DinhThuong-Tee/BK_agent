@@ -24,3 +24,14 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: student_requests
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/list_request_templates.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 16
+  description: 'Danh sách mẫu đơn/email sinh viên gửi phòng ban: tên mẫu, người nhận, nơi nộp trực tiếp, link biểu mẫu chính
+    thức và
+
+    các trường cần điền. Dùng khi sinh viên hỏi nên làm đơn gì, gửi ai. Chỉ đọc; tool này không soạn hay gửi thư.'
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

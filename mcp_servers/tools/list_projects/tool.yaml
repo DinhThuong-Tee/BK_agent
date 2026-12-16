@@ -23,3 +23,14 @@ annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
 switch: study_projects
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chuyển từ server cũ mcp_servers/<server>/tools/list_projects.yaml, đợt 2, DECISIONS.md D28); không có trong tools/list.
+agent_prompt:
+  order: 22
+  description: 'Danh sách dự án học tập của sinh viên (môn học, đồ án…) với id, tên, mô tả. Dùng để lấy project_id trước khi
+    gọi
+
+    get_project, list_project_documents hay search_project_documents. Chỉ đọc.'
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
