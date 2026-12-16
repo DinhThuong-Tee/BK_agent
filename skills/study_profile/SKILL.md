@@ -22,9 +22,33 @@ actions:
 
 Tra cứu hoặc cập nhật dữ kiện học tập do sinh viên cung cấp; yêu cầu xác nhận trước khi ghi.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__read_graph` | `query` | Đọc hồ sơ học tập đã lưu (môn, điểm, dữ kiện) |
+| 2 | `mcp__mcp_servers__upcoming_deadlines` | — | Hạn và lịch sắp đến trong hồ sơ |
+| 3 | `mcp__mcp_servers__check_registration` | `course_codes`, `semester` | Kiểm môn tiên quyết và hạn mức tín chỉ trước khi đăng ký |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/study_profile/scripts/agent_data.py` | `mcp__mcp_servers__read_graph` |
+| `skills/study_profile/scripts/api_tools.py` | `mcp__mcp_servers__upcoming_deadlines`, `mcp__mcp_servers__check_registration` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -44,22 +68,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `study_profile` (`mcp_servers/study_profile/`, `http://127.0.0.1:8000/mcp/study_profile`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
-
-- `mcp__study_profile__check_registration`: Kiểm một danh sách học phần định đăng ký với hồ sơ học tập đã lưu: điều kiện tiên quyết, môn đã trượt, trần tín chỉ (cùng phép kiểm của bản nháp đăng ký).
-- `mcp__study_profile__read_graph`: Đọc môn học, tín chỉ, tiên quyết và dữ liệu cá nhân đã lưu.
-- `mcp__study_profile__upcoming_deadlines`: Các hạn (deadline) đã lưu trong hồ sơ học tập rơi vào 3 ngày tới.
+Tool MCP cũ của app (server `study_profile`, `http://127.0.0.1:8000/mcp/study_profile`), không chạy thẳng script: `mcp__study_profile__check_registration`, `mcp__study_profile__read_graph`, `mcp__study_profile__upcoming_deadlines`.
 
 ## Code
 
-Logic hồ sơ học tập (kho graph `private_graph.py`, đọc `profile_query.py`, kiểm đăng ký `course_checks.py`, các lần
-diễn ra `schedule_times.py`) nằm ở `mcp_servers/services/study_profile/` (chuyển khỏi skill ngày 2026-12-16,
-`docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng ba tool này: `mcp__mcp_servers__check_registration`, `mcp__mcp_servers__read_graph`, `mcp__mcp_servers__upcoming_deadlines` (chạy trong tiến trình server, đọc hồ sơ trên máy). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
-
-`app/skill_runtime/study_profile/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
-
-- `agent_data.py`
-- `api_tools.py` (deprecated)
-- `profile_delete.py`
-- `skill.py`
-- `task_profile.py`
+`app/skill_runtime/study_profile/` (app), `mcp_servers/services/study_profile/` (tool); việc của từng tệp ghi ở docstring đầu tệp.
