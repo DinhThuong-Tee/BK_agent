@@ -64,6 +64,12 @@ Code dùng lại được của skill này là tool MCP của server `academic_r
 
 ## Code (`scripts/`)
 
+Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng hai tool này:
+`mcp__mcp_servers__plan_classes` (chạy trong tiến trình server, chỉ đọc file TKB) và
+`mcp__mcp_servers__draft_registration` (chuyển về app: bản nháp chờ «Cho phép một lần» rồi «Tiếp tục» trên trang MCP;
+chỉ chạy khi server `academic_registration` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app
+vẫn gọi tên cũ cho tới bước 4h; `api_tools.py` đã deprecated.
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`

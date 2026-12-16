@@ -3,6 +3,9 @@
 ``plan_classes``: the clash-free choice the registration draft makes (``class_table.plan_with_wishes``, the same code),
 from the semester's timetable file in data/tkb/. Read only: nothing is drafted, the portal is never opened; to
 register, the student asks in chat and confirms the draft there.
+
+Deprecated (docs/mcp_server_plan.md, bước 4c): the MCP server ``mcp_servers`` serves it as the tool ``plan_classes``
+(mcp_servers/tools/plan_classes/); this file goes once the agent loop calls it (4h).
 """
 from __future__ import annotations
 

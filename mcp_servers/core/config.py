@@ -34,6 +34,9 @@ class Config:
     max_output_chars: int = 100_000  # longer results go to a file in results_dir, linked from the answer
     default_timeout_s: float = 30.0
     max_timeout_s: float = 600.0  # a portal read may wait for the student to sign in in Chrome
+    # A drafting tool (approval: draft) waits for «Cho phép một lần» (3 min), then for each «Tiếp tục» of a
+    # registration (sign-in, reCAPTCHA: up to 15 min each); owner, 2026-12-16: synchronous, its own cap.
+    max_draft_timeout_s: float = 3600.0
     workers: int = 16
     upstream_timeout_s: float = 30.0
     results_dir: Path = ROOT / "data" / "mcp_results"

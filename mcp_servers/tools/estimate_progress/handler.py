@@ -1,0 +1,12 @@
+"""Tool ``estimate_progress`` (skill academic-progress). Same result as the app's ``estimate_progress``
+(skills/academic_progress/scripts/agent_tools.py ``run``): progress.answer, the CPA computed from the saved grades with
+the current regulation's grade table, read from the corpus. It never opens the portal (that is ``get_gpa``).
+"""
+from __future__ import annotations
+
+from skills.academic_progress.scripts import progress
+
+
+def run(arguments: dict, context) -> dict:
+    text, status = progress.answer()
+    return {"found": status == "done", "text": text}

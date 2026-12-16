@@ -1,0 +1,24 @@
+name: get_marks
+title: Điểm từng môn trên ctt-sis
+version: 1.0.0
+description: >
+  Lấy điểm từng môn của chính sinh viên trên ctt-sis (điểm quá trình, điểm thi, điểm chữ, cả các lần học lại). Dùng khi sinh viên hỏi điểm các môn của mình. Chỉ đọc, không lưu vào hồ sơ (lưu là bản nháp riêng trong chat); chưa đăng nhập thì app chờ trong cửa sổ Chrome. Trả lời bằng bảng trong text, nguyên văn. Cần app BK-Agent đang chạy (đọc trong cửa sổ Chrome của app); app chỉ đọc một cổng mỗi lúc, đang bận thì text
+  nói vậy. Được dùng bởi skill: academic-progress.
+skills: [academic-progress]
+endpoint: { method: POST, path: /tools/get_marks }
+handler: handler:run
+upstream: "app: POST /v1/tools/academic-progress/get_marks (skills/academic_progress/scripts/portal_marks.command_answer)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Bảng đọc được từ cổng, nguyên văn (Markdown), hoặc lý do chưa đọc được }
+  required: [text]
+annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
+timeout_s: 300
+max_concurrency: 1
+runs: app

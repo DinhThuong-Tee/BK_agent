@@ -16,6 +16,10 @@ from app.main import app
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.upstream import AppClient
 from mcp_servers.tools.draft_portal_timetable_calendar import handler as draft_calendar
+from mcp_servers.tools.draft_registration import handler as draft_registration
+from mcp_servers.tools.get_gpa import handler as get_gpa
+from mcp_servers.tools.get_marks import handler as get_marks
+from mcp_servers.tools.get_program import handler as get_program
 from mcp_servers.tools.draft_portal_timetable_refresh import handler as draft_refresh
 from mcp_servers.tools.read_portal_timetable import handler as read_portal
 from skills.academic_registration.scripts import qldt_portal
@@ -39,12 +43,12 @@ def client(monkeypatch):
 
 @pytest.fixture
 def switched_on(monkeypatch):
-    """The student turned «Cho agent ngoài gọi» on for timetable_lookup (in memory: the repo's server.yaml stays)."""
+    """The student turned «Cho agent ngoài gọi» on for the drafting servers (in memory: the repo's server.yaml stays)."""
     real = catalog.get_server
 
     def get_server(name):
         server = real(name)
-        return {**server, "external": True} if server and name == "timetable_lookup" else server
+        return {**server, "external": True} if server and name in ("timetable_lookup", "academic_registration") else server
 
     monkeypatch.setattr(catalog, "get_server", get_server)
 
@@ -149,3 +153,33 @@ def test_the_declined_words_start_as_the_server_expects():
     for status in (approvals.DECLINED, approvals.EXPIRED):
         text = protocol.DECLINED_TEXT.format(why=protocol._why(status), done="thực hiện")
         assert text.startswith(forward.DECLINED_START)
+
+
+@pytest.mark.parametrize("tool, handler", [("get_gpa", get_gpa), ("get_marks", get_marks), ("get_program", get_program)])
+def test_the_portal_reads_equal_the_old_mcp_tools(client, context, tool, handler):
+    """The portal cannot be read (a fake answer): each tool says why, as the old tool did (get_gpa then falls back to
+    the estimate from the saved profile)."""
+    with patch.object(qldt_portal.portal, "run", return_value={"status": "unavailable"}):
+        new = handler.run({}, context)
+        old = client.post(f"/v1/tools/academic-progress/{tool}", json={}).json()
+    assert new == {**old["data"], "text": old["text"]} and new["text"]
+
+
+def test_a_registration_is_refused_while_the_switch_is_off(client, context):
+    assert catalog.get_server("academic_registration")["external"] is False
+    with pytest.raises(ToolError) as raised:
+        draft_registration.run({"items": [{"class_code": "700001"}]}, context)
+    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "academic_registration" in raised.value.hint
+    assert approvals.waiting() == []
+
+
+def test_a_registration_without_codes_asks_back_and_nothing_waits(client, context, switched_on):
+    """No class or course named: the TaskAgent asks which; nothing is drafted, nothing waits on the page."""
+    thread, out = in_background(draft_registration.run, {"kind": "class", "operation": "register", "items": []}, context)
+    thread.join(20)
+    if thread.is_alive():  # a draft waits after all: refuse it so the test ends, then fail
+        call = waiting_call()
+        client.post(f"/v1/mcp/calls/{call['id']}/decline", json={}, headers=PAGE)
+        thread.join(20)
+        raise AssertionError("a registration without codes made a draft")
+    assert "error" not in out and out["result"]["text"] and approvals.waiting() == []

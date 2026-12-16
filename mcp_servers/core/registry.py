@@ -188,7 +188,8 @@ def _load_one(config: Config, folder: Path, env: Mapping[str, str]) -> Tool:
     except Exception as failure:  # any import failure of one tool must not stop the others
         log.exception("handler of %s does not import", folder.name)
         raise ValueError([f"handler {manifest.handler} không nạp được: {type(failure).__name__}: {failure}"]) from None
-    timeout = min(manifest.timeout_s or config.default_timeout_s, config.max_timeout_s)
+    cap = config.max_draft_timeout_s if manifest.approval == "draft" else config.max_timeout_s
+    timeout = min(manifest.timeout_s or config.default_timeout_s, cap)
     output = Draft202012Validator(manifest.output_schema) if manifest.output_schema else None
     return Tool(manifest, folder, run, Draft202012Validator(manifest.input_schema, format_checker=FormatChecker()),
                 output, timeout)

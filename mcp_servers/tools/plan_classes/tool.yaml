@@ -1,0 +1,54 @@
+name: plan_classes
+title: Xếp lớp không trùng lịch
+version: 1.0.0
+description: >
+  Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương án
+  khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Dùng khi sinh viên hỏi nên chọn
+  lớp nào cho các học phần định học. Chỉ đọc: không tạo bản nháp, không mở cổng QLĐT; muốn đăng ký thì gọi
+  draft_registration với mã lớp cụ thể khi sinh viên yêu cầu. Kỳ sai dạng hay mã học phần lạ thì INVALID_INPUT.
+  Được dùng bởi skill: academic-registration.
+skills: [academic-registration]
+endpoint: { method: POST, path: /tools/plan_classes }
+handler: handler:run
+upstream: "logic: skills/academic_registration/scripts/class_table.plan_with_wishes, timetable.load; đọc data/tkb"
+inputSchema:
+  type: object
+  properties:
+    course_codes:
+      type: array
+      items: { type: string }
+      minItems: 1
+      maxItems: 12
+      description: Mã học phần, ví dụ ["IT3080", "MI1114"]
+    semester:
+      type: string
+      maxLength: 10
+      default: ""
+      description: 'Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất'
+    cohort:
+      type: string
+      maxLength: 40
+      default: ""
+      description: 'Khóa của sinh viên để ưu tiên lớp ghi khóa đó, ví dụ "K68"'
+    wishes:
+      type: string
+      maxLength: 300
+      default: ""
+      description: 'Nguyện vọng giờ học bằng lời, ví dụ "tránh sáng thứ 7, học buổi chiều"'
+  required: [course_codes]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    options:
+      type: array
+      items: { type: array, items: { type: object } }
+      description: Các phương án, mỗi phương án là danh sách lớp
+    notes: { type: array, items: { type: string } }
+    alternatives: { type: integer }
+    text: { type: string, description: Các phương án dạng bảng (Markdown) }
+  required: [found, options, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local
