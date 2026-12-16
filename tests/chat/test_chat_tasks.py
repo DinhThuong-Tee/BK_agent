@@ -128,7 +128,7 @@ class ConversationTaskTests(unittest.TestCase):
         app = FastAPI(); app.include_router(router)
         client = TestClient(app)
         text = "Tên môn,mã học phần\nTin học,IT1110"
-        with patch('skills.document_reader.scripts.attachments.read_image_bytes') as ocr:
+        with patch('app.skill_runtime.document_reader.attachments.read_image_bytes') as ocr:
             response = client.post(f'/v1/chat/attachments?session_id={self.session}', content=text.encode('utf-8-sig'), headers={'Content-Type': 'text/csv; charset=utf-8'})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['text'], text)

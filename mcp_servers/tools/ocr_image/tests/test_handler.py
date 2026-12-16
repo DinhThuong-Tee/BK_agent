@@ -1,4 +1,4 @@
-"""Tool ocr_image (runs: local): characterization against the app's tool (skills/document_reader/scripts/api_tools.py),
+"""Tool ocr_image (runs: local): characterization against the app's tool (app/skill_runtime/document_reader/api_tools.py),
 the same reading for the same image, and its refusals as typed errors; never a vision model."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from mcp_servers.core.executor import Executor
 from mcp_servers.core.registry import load
 from mcp_servers.tools.ocr_image import handler
 from mcp_servers.services.document_reader import ocr
-from skills.document_reader.scripts import api_tools
+from app.skill_runtime.document_reader import api_tools
 
 
 def png(text: str = "IT1110 Tin hoc dai cuong") -> str:

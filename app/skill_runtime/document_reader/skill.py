@@ -1,6 +1,6 @@
 """Declaration of the built-in skill `document-reader` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill
-from skills.document_reader.scripts.api_tools import OCR_IMAGE
+from app.skill_runtime.document_reader.api_tools import OCR_IMAGE
 
 SKILL = Skill(
     id='document-reader',

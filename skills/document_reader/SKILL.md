@@ -34,7 +34,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `doc
 
 - `mcp__document_reader__ocr_image`: Đọc chữ trong ảnh (thời khóa biểu, bảng lớp, giấy tờ) bằng Tesseract trên máy; không gửi ảnh ra ngoài.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/document_reader/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__ocr_image`: chạy
 Tesseract trong tiến trình server, không bao giờ gửi ảnh cho model đọc ảnh; `api_tools.py` đã deprecated. Code đọc ảnh

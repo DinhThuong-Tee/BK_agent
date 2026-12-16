@@ -13,7 +13,7 @@ does; no code here.
   skills/academic_registration/scripts/).
 - ``personal_calendar``: the event shape, the offline event grammar and the .ics file (moved from
   skills/personal_calendar/scripts/; the calendar store and its worker stay in the app).
-- ``document_reader``: reading text from an image (moved from skills/document_reader/scripts/).
+- ``document_reader``: reading text from an image (moved from app/skill_runtime/document_reader/).
 
 A service is plain functions over data: no MCP, no HTTP, no print (``document_reader.ocr`` still raises
 FastAPI's ``HTTPException``, moved as it was). Tools in ``mcp_servers/tools/`` call it.

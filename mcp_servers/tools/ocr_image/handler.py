@@ -1,5 +1,5 @@
 """Tool ``ocr_image`` (skill document-reader), ``runs: local``. Same as the app's ``ocr_image``
-(skills/document_reader/scripts/api_tools.py): only the local Tesseract reads the image
+(app/skill_runtime/document_reader/api_tools.py): only the local Tesseract reads the image
 (``ocr.read_image_bytes(allow_remote=False)``, mcp_servers/services/document_reader/ocr.py), never a vision model, since the student agrees to that per upload
 only. What the app refused (``ToolRetry``, an ``HTTPException`` of the OCR) is an error here with the same words.
 """

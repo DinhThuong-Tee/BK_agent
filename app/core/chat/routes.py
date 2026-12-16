@@ -6,7 +6,7 @@ from app import chat_store
 from app.db.repositories import project_store
 from app.core.http_guard import require_loopback_origin
 from app.core.session_guard import session_guard
-from skills.document_reader.scripts.attachments import read_attachment
+from app.skill_runtime.document_reader.attachments import read_attachment
 
 router = APIRouter(prefix="/v1/chat", tags=["chat-tasks"])
 
