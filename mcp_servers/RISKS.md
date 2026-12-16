@@ -10,7 +10,7 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 | R1 | Vận hành | Tool `runs: app` chỉ chạy khi app chạy ở 8000; `ping`/`/readyz` báo `app_upstream` | Đã có |
 | R2 | Hành vi | Qua MCP mỗi lời gọi `find_free_slots` có `scratch` riêng: `slot_id` không dùng lại được; mô tả bảo dùng ngày giờ đã chọn | Đã ghi trong mô tả tool |
 | R3 | Hiệu năng | Một bước loopback cho tool `runs: app` (vài ms) | Chấp nhận |
-| R5 | Bảo trì | Hai giao thức MCP song song (tab MCP cũ của app và server mới) cho tới bước 4h | Mở (BLOCKERS.md) |
+| R5 | Bảo trì | Hai giao thức MCP song song (tab MCP cũ của app và server mới); vòng agent chỉ dùng server mới từ bước 4h | Mở: gỡ tab cũ ở đợt sau (D24) |
 | R6 | Dữ liệu cá nhân | Tool đọc của server mới trả dữ liệu cá nhân cho mọi client ở 127.0.0.1:8001 | Đóng bằng D6 (công tắc theo server cũ) |
 | R7 | Giới hạn | `SKILL.md` của personal_calendar gần trần `SKILL_VIEW_LIMIT` 8000 ký tự của `skill_view`; viết thêm phải rút chữ khác | Sau bước 6: 7961 ký tự (test `test_agent_skill_view.py` giữ `truncated: false`) |
 | R8 | Hành vi | Schema của tool mới chặt hơn tool MCP cũ (khóa lạ trong `events`, giờ `HH:MM`, `project_id` chỉ chữ/số/gạch) | Có ý; test so với model Pydantic cũ cho ca hợp lệ |
@@ -18,3 +18,7 @@ Bug phát hiện được ghi ở đây, không tự sửa logic (giữ hành vi
 | R9 | Hành vi vòng agent | Thân `SKILL.md` có thêm mục cho client MCP; vòng agent của app đọc nó qua `skill_view` nhưng không có tool `mcp__mcp_servers__*` | Câu mở đầu của mục nói rõ (D15); tên tool không có trong danh mục thì vòng agent không gọi được |
 | R10 | Phiên khác | Phiên đang sửa `calendar_turns.py` / `test_telegram_calendar.py` (chưa commit) sẽ thấy tệp ở `app/skill_runtime/personal_calendar/` thay vì `skills/personal_calendar/scripts/` | Thay đổi của họ giữ nguyên trong tệp ở chỗ mới (D19) |
 | R11 | Đường dẫn trong tài liệu lịch sử | `docs/archive/`, nhật ký `docs/bk_agent_progress.md`, `evals/` và `notes/` vẫn ghi `skills/<skill>/scripts/` | Có ý: lịch sử không viết lại |
+| R12 | Vận hành | Chỉ chạy `uvicorn app.main:app` (không qua vỏ desktop) thì không ai mở 8001: tool đọc chạy trên server báo «chưa chạy» cho model (ToolRetry), lượt không hỏng. Mở tay server cần cùng `MCP_APP_KEY` ở hai tiến trình, không thì app bị coi là client ngoài | Chấp nhận (D23); ghi ở `desktop/CLAUDE.md` |
+| R13 | Hành vi vòng agent | Quan sát của tool đọc chạy trên server có thêm khóa `text` (server luôn trả `text`); các khóa cũ và `render` giữ nguyên | Chấp nhận: eval 4h trong mức nhiễu (PROGRESS.md) |
+| R14 | Vận hành | Tool đọc qua 8001 thêm một bước HTTP loopback; tool `runs: app` (`read_portal_timetable`, `list_user_skills`) đi app → 8001 → app | Chấp nhận (R3) |
+| R15 | Bảo trì | Mô tả tool trong prompt của vòng agent còn đọc từ server cũ (D25): gỡ server cũ mà không chuyển mô tả thì prompt đổi | Mở: xử lý cùng đợt gỡ tab MCP |

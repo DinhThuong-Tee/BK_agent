@@ -37,9 +37,9 @@ tên tool đầy đủ, bảng xử lý `error_code`, bảng «script cũ → to
 - [x] Transport stdio (D2; `mcp_servers/tests/test_stdio.py`, có chạy tiến trình thật)
 - [x] Bước 8: README bàn giao (`mcp_servers/README.md`), DECISIONS, RISKS, BLOCKERS
 - [x] Kiểm tra cuối: cả bộ test, `lint_skills.py`, `ping`, `/healthz`, `/readyz` (server thật ở 8001, rồi tắt)
-- [!] 4h: bị chặn (BLOCKERS.md K1), cần chủ dự án cho chạy eval trả phí
+- [x] 4h: vòng agent gọi `mcp__mcp_servers__<tool>`, tool đọc thuần qua 8001 với khóa của app, vỏ desktop mở/tắt server (D21–D24); eval trả phí (chủ dự án cho phép 2026-12-16): lần 1 (`evals/agent/runs/main_path_20261216_4h_mcp_servers.json`, cả hai phần) chọn đúng skill 313/350 trên đường agent (trước 4h `…_parallel.json`: 318), hỏi đáp quy chế đường agent 61/82 rule_pass (trước: 59), recall nguồn 0,7125 (0,7235), 82/82 model trả lời; 6 câu đổi sai, phần lớn do mô tả `tool.yaml` viết cho agent ngoài («Dùng khi … D9 ở đâu» kéo câu sang `find_place`, `get_program`, `classes_on`). Sửa: tool chỉ có ở server giữ mô tả, schema và thứ tự cũ, prompt chỉ khác tên (đã so golden). Lần 2 chỉ phần chọn skill (`…_20261217_4h_old_descriptions.json`): 314/350, đường cũ 314; khác trước 4h 6/350 câu, trong mức nhiễu (hai lần chạy gần nhau của cùng bản lệch 5/138). Trang MCP đọc server mới và gỡ tab cũ: hoãn (D24)
 
 ## Việc tiếp theo
 
-Chỉ còn 4h (bị chặn, BLOCKERS.md K1). Script cũ không bị xóa: mọi tệp của `skills/<skill>/scripts/` nằm ở
+Đợt chuyển xong. Còn lại (chủ dự án hoãn, D24): trang MCP đọc server mới, gỡ tab MCP và 13 server cũ. Script cũ không bị xóa: mọi tệp của `skills/<skill>/scripts/` nằm ở
 `app/skill_runtime/<skill>/` và vẫn chạy (D9, D17); không có `_deprecated/`.

@@ -45,9 +45,12 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
   `tests/core/test_mcp_server_e2e.py` (mỗi tool một lần thành công, một lần lỗi có chủ đích, qua MCP tới app thật trong
   tiến trình; app tắt thì tool `runs: app` báo `UPSTREAM_ERROR`), `tests/core/test_mcp_server_forward.py` (tương đương
   với tool MCP cũ).
-- **Chưa làm** (BLOCKERS.md K1): vòng agent của app vẫn gọi tool cũ trong tiến trình (`mcp__<server cũ>__<tool>`),
-  vì đổi tên đổi golden prompt cần eval trả phí. Các thư mục `<server>/server.yaml` bên dưới là catalog cũ của tab MCP;
-  catalog bỏ qua thư mục không có `server.yaml` (`core/`, `api/`, `tools/`, `services/`, `scripts/`, `tests/`).
+- **Vòng agent của app** (bước 4h, DECISIONS.md D21–D24): gọi cùng tên `mcp__mcp_servers__<tool>`; tool đọc thuần
+  chạy trên server này qua HTTP với khóa riêng của app (`MCP_APP_KEY`, header `X-BK-Agent-Key`: không bị công tắc
+  chặn), tool lập nháp và tool cần giờ của lượt chạy trong app (`app/core/agent/mcp_tools.py`,
+  `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Các thư mục `<server>/server.yaml`
+  bên dưới là catalog cũ của tab MCP, giữ cho client ngoài tới đợt sau; catalog bỏ qua thư mục không có
+  `server.yaml` (`core/`, `api/`, `tools/`, `services/`, `scripts/`, `tests/`).
 
 ## Khái niệm
 
