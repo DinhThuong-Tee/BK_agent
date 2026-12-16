@@ -1,6 +1,7 @@
 """The MCP server process ``mcp_servers`` (docs/mcp_server_plan.md):
 
-    .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server
+    .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server            # HTTP, for every client
+    .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server --stdio    # one client that starts it (core/stdio)
 
 serves at http://127.0.0.1:8001:
 
@@ -27,7 +28,7 @@ from starlette.concurrency import run_in_threadpool
 
 from mcp_servers.api import health, jobs, metrics
 from mcp_servers.core import logging as mcp_logging
-from mcp_servers.core import protocol
+from mcp_servers.core import protocol, stdio
 from mcp_servers.core.config import HOST, PORT, Config, from_env
 from mcp_servers.core.errors import HTTP_STATUS
 from mcp_servers.core.executor import Executor, UnknownTool
@@ -80,8 +81,7 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
 
     # The largest body a tool may need (its arguments plus the JSON-RPC envelope); each tool's own limit is the
     # executor's to check.
-    body_limit = max([config.max_input_bytes, *(tool.max_input_bytes + ENVELOPE_BYTES for tool in registry.tools.values()
-                                                 if tool.max_input_bytes)])
+    body_limit = body_limit_of(config, registry)
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
@@ -130,13 +130,30 @@ def port_free(host: str = HOST, port: int = PORT) -> bool:
     return True
 
 
-def main() -> int:
+def body_limit_of(config: Config, registry: Registry) -> int:
+    """The largest message a client may send: the server's limit, or a tool's own limit plus the envelope."""
+    return max([config.max_input_bytes, *(tool.max_input_bytes + ENVELOPE_BYTES for tool in registry.tools.values()
+                                          if tool.max_input_bytes)])
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
     mcp_logging.setup()
     config = from_env()
     try:
         registry = load(config)
     except RegistryError as failure:  # strict mode (CI): a bad tool stops the start
         log.error("%s", failure)
+        return 2
+    if argv == ["--stdio"]:
+        executor = Executor(registry, config)
+        try:
+            stdio.serve(executor, sys.stdin.buffer, sys.stdout.buffer, body_limit_of(config, registry))
+        finally:
+            executor.close()
+        return 0
+    if argv:
+        log.error("Tham số lạ %s: chỉ có --stdio.", argv)
         return 2
     if not port_free():
         log.error("Cổng %s:%s đang bận: báo chủ dự án, không đổi cổng.", HOST, PORT)
