@@ -83,6 +83,10 @@ class AgentTool:
     - ``reusable``: the same call made in one of the conversation's last questions gives its kept result instead of
       running again (app/core/agent/read_cache.py): only for data that does not change within the hour (the
       regulations corpus), never for the student's calendar or marks.
+    - ``prefetch(text)``: on the main path, called once at the start of a run with the student's words as the model
+      sees them, in a background thread while the model makes its first decision, to start the read this tool would
+      make for those words (the regulations passages: goal 3b of docs/optimization_goals.md). It must not call a paid
+      model or write anything, and ``run`` must give the same result whether or not it ran.
     ``run`` may raise ``ToolRetry`` or ``ToolStop``; any other error stops the run as unavailable.
     """
     name: str
@@ -96,6 +100,7 @@ class AgentTool:
     answer: Callable[[str, dict, str], Any] | None = None
     verbatim: bool = False
     reusable: bool = False
+    prefetch: Callable[[str], None] | None = None
     uses_context: bool = False
     drafts: bool = False
 

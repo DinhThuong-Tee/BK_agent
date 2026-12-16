@@ -133,6 +133,18 @@ def recent_search(query: str):
 
 # --- the agent loop's search_regulations tool (skills/student_qa/scripts/agent_tools.py) ---------------------------
 
+def prefetch(query: str) -> None:
+    """Start the passage search ``retrieve(query)`` will make (not GraphRAG), so it is ready when the agent loop's
+    model asks for it (AgentTool.prefetch; regulations/search.py). Nothing is searched for an empty query."""
+    from app.contracts.regulations import RegulationSearchInput
+    from skills.student_qa.scripts.runtime_service import service
+
+    if not query.strip():
+        return
+    request = RegulationSearchInput(query=query.strip()[:30_000], mode=RetrievalMode.AUTO)  # as retrieve() searches it
+    service.regulations_tool.prefetch(request.query, request.mode)
+
+
 def search_for_agent(query: str) -> dict:
     """What the agent loop's model sees: the passages, cut short, and a "found" line for its step."""
     found = retrieve(query)

@@ -1,8 +1,12 @@
 """Regulation retrieval tool; LinearRAG and GraphRAG remain internal backends."""
 from __future__ import annotations
 
+import contextvars
 import re
+import threading
+import time
 import unicodedata
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import replace
 
 from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
@@ -10,6 +14,7 @@ from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGrap
 from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
 from skills.student_qa.scripts.regulations.routing import QuestionRouter
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
+from app.core.persona.personalization import search_profile
 from app.core.pii import redact_user_text
 from app.core.routing_text import fold, rule_text
 from skills.student_qa.scripts.regulations.context_selection import RegulationSelection, select_regulation_passages
@@ -127,8 +132,22 @@ def with_form_passages(selection: RegulationSelection, bm25, question: str, limi
     return replace(selection, context=context, citations=citations)
 
 
+# The passages of a question searched ahead (``prefetch``) wait this long for the search that asks for them; a few at
+# most. They come from the corpus on this computer only (BM25 and the local E5 model), never from GraphRAG.
+PREFETCH_SECONDS = 60
+PREFETCH_KEPT = 4
+_prefetcher = ThreadPoolExecutor(max_workers=1, thread_name_prefix="regulations-prefetch")
+
+
 class RegulationsSearchTool:
-    """Return retrieved evidence with provenance; answer generation stays outside the tool."""
+    """Return retrieved evidence with provenance; answer generation stays outside the tool.
+
+    ``prefetch`` starts the passage search (not GraphRAG, which calls a paid model) of a question in the background;
+    ``search`` with the same query, mode and search profile within ``PREFETCH_SECONDS`` takes those passages instead
+    of searching again (waiting for them when the search is still running). The agent loop asks for it with the
+    student's words while its model decides (goal 3b of docs/optimization_goals.md): a regulations question is
+    searched with those words, so the search is done when the decision arrives. The passages are the same either way.
+    """
 
     def __init__(self, linear: LinearGraphRetriever, graph: MicrosoftGraphRAGAdapter,
                  router: QuestionRouter | None = None, top_k: int = 6, *,
@@ -141,15 +160,17 @@ class RegulationsSearchTool:
         self.bm25 = bm25 or linear
         self.context_variant = context_variant
         self.hybrid_enabled = hybrid_enabled
+        self._prefetched: dict[tuple, tuple[float, Future]] = {}
+        self._prefetch_lock = threading.Lock()
 
-    def search(self, request: RegulationSearchInput) -> RegulationSearchResult:
+    def _passages(self, raw_query: str, mode: RetrievalMode):
+        """The query as searched, the plan and the passages selected: everything of a search before GraphRAG."""
         # A question typed without diacritics gets them back first, so BM25, the vectors and
         # GraphRAG all see the words the regulations use.
         restore = getattr(self.bm25, "restore_diacritics", None)
-        query = restore(request.query) if restore else request.query
-        plan = self.router.plan(query, request.mode)
+        query = restore(raw_query) if restore else raw_query
+        plan = self.router.plan(query, mode)
         use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
-        use_graph = plan.mode in {RetrievalMode.GRAPH, RetrievalMode.HYBRID}
         selection = select_regulation_passages(
             query, self.linear, self.bm25, self.top_k,
             variant=self.context_variant, hybrid_enabled=self.hybrid_enabled,
@@ -158,6 +179,39 @@ class RegulationsSearchTool:
             selection = with_official_passages(selection, self.bm25, query, self.top_k)
         if selection and wants_form(query):
             selection = with_form_passages(selection, self.bm25, query, self.top_k)
+        return query, plan, selection
+
+    @staticmethod
+    def _prefetch_key(query: str, mode: RetrievalMode) -> tuple:
+        return query, mode, search_profile.get()  # the profile steers the ranking (retrieval.py)
+
+    def prefetch(self, query: str, mode: RetrievalMode = RetrievalMode.AUTO) -> None:
+        """Search the passages of ``query`` in the background, with this turn's search profile."""
+        key = self._prefetch_key(query, mode)
+        with self._prefetch_lock:
+            if key in self._prefetched:
+                return
+            context = contextvars.copy_context()
+            future = _prefetcher.submit(context.run, self._passages, query, mode)
+            self._prefetched[key] = (time.monotonic(), future)
+            while len(self._prefetched) > PREFETCH_KEPT:
+                self._prefetched.pop(next(iter(self._prefetched)))
+
+    def _take_prefetched(self, query: str, mode: RetrievalMode):
+        with self._prefetch_lock:
+            kept = self._prefetched.pop(self._prefetch_key(query, mode), None)
+        if kept is None or time.monotonic() - kept[0] > PREFETCH_SECONDS:
+            return None
+        try:
+            return kept[1].result()
+        except Exception:  # noqa: BLE001 - the search below runs it again and reports its own error
+            return None
+
+    def search(self, request: RegulationSearchInput) -> RegulationSearchResult:
+        query, plan, selection = (self._take_prefetched(request.query, request.mode)
+                                  or self._passages(request.query, request.mode))
+        use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
+        use_graph = plan.mode in {RetrievalMode.GRAPH, RetrievalMode.HYBRID}
         linear_results = selection.context if selection else []
         if use_linear and not linear_results:
             # GraphRAG only adds to cited passages: without one, its unchecked summary would be the whole answer

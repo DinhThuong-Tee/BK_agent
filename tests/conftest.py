@@ -106,6 +106,10 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     memory_store.prompt_snapshot.set(None)
     from app.core.mcp import approvals as mcp_approvals, catalog as mcp_catalog
     monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
+    # No background search ahead of the agent's first decision (goal 3b): it would load the real corpus and run on
+    # after the test's patches are gone. tests/agent/test_agent_prefetch.py turns it on.
+    from app.core.agent import tools as agent_tools
+    monkeypatch.setattr(agent_tools, "prefetch", lambda text: None)
     mcp_approvals.clear()  # the owner's USER.md / MEMORY.md stay out
     # Tests run as MODEL_SOURCE=env (the developer's .env endpoints, patched per test): the router is off unless a
     # test turns it on. Ollama answers "ready" without touching the real one on 127.0.0.1:11434.

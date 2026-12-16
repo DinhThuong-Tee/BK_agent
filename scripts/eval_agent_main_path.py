@@ -29,8 +29,10 @@ os.environ.pop("TELEGRAM_BOT_TOKEN", None)
 
 import argparse  # noqa: E402
 import dataclasses  # noqa: E402
+import functools  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
+import re  # noqa: E402
 import statistics  # noqa: E402
 import sys  # noqa: E402
 import tempfile  # noqa: E402
@@ -57,6 +59,7 @@ from scripts import eval_regulations as regulations_eval  # noqa: E402
 from scripts import eval_skill_choice  # noqa: E402
 from scripts.source_refs import recall  # noqa: E402
 from skills import registry  # noqa: E402
+from skills.student_qa.scripts.regulations import graphrag_adapter  # noqa: E402
 
 CHOICE_CASES = ROOT / "evals" / "agent" / "skill_choice.jsonl"
 QA_CASES = ROOT / "evals" / "regulations" / "real.jsonl"
@@ -129,9 +132,56 @@ class Calls:
             self.detail.append(item)
             return response
         self.patch = patch.object(tracing, "record_llm", counted)
+        self.graph_patch = patch.object(graphrag_adapter.MicrosoftGraphRAGAdapter, "query", self._graph_counted())
+
+    def _graph_counted(self):
+        """GraphRAG's query (a child process with its own model calls, so record_llm never sees them): its seconds,
+        the embedding tokens its log writes (logs/query.log, "Metrics for …embedding…") and an estimate of the
+        completion: the prompt is at most the local search system prompt + ``max_context_tokens`` (GraphRAG's default
+        12.000; the log says "Reached token limit" on every query) + the question; the answer is counted with o200k.
+        The completion streams, so GraphRAG logs no tokens for it."""
+        original = graphrag_adapter.MicrosoftGraphRAGAdapter.query
+
+        def counted(adapter, question):
+            log = Path(adapter.root) / "logs" / "query.log"
+            start = log.stat().st_size if log.exists() else 0
+            started = time.perf_counter()
+            answer, status = original(adapter, question)
+            item = {"name": "graphrag", "seconds": round(time.perf_counter() - started, 2), "answered": bool(answer)}
+            try:
+                with log.open("rb") as handle:
+                    handle.seek(start)
+                    written = handle.read().decode("utf-8", "replace")
+                item["embedding_tokens"] = sum(int(match) for match in GRAPH_EMBEDDING_TOKENS.findall(written))
+            except OSError:
+                item["embedding_tokens"] = None
+            if answer:
+                item["prompt_tokens_estimate"] = graph_prompt_tokens(adapter.root) + len(o200k().encode(question))
+                item["completion_tokens_estimate"] = len(o200k().encode(answer))
+            self.detail.append(item)
+            return answer, status
+        return counted
 
     def reset(self):
         self.count, self.tokens, self.names, self.detail = 0, 0, [], []
+
+
+# One metrics block of the embedding model in GraphRAG's query log; its "prompt_tokens" line.
+GRAPH_EMBEDDING_TOKENS = re.compile(r"Metrics for [^\n]*embedding[^\n]*\{[^}]*?\"prompt_tokens\": (\d+)", re.S)
+GRAPH_CONTEXT_TOKENS = 12_000  # graphrag.config.defaults LocalSearchDefaults.max_context_tokens (settings.yaml sets none)
+
+
+@functools.cache
+def o200k():
+    import tiktoken
+    return tiktoken.get_encoding("o200k_base")
+
+
+@functools.cache
+def graph_prompt_tokens(root) -> int:
+    """The local search system prompt (settings.yaml local_search.prompt) + the most context it holds."""
+    prompt = Path(root) / "prompts" / "local_search_system_prompt.txt"
+    return len(o200k().encode(prompt.read_text(encoding="utf-8"))) + GRAPH_CONTEXT_TOKENS
 
 
 def post(client, session, text, **extra):
@@ -354,6 +404,9 @@ def latency(part) -> dict:
         entry["prompt_tokens"] += call.get("prompt_tokens", 0)
         entry["completion_tokens"] += call.get("completion_tokens", 0)
     turns = len(part) or 1
+    graph = [call for call in calls if call["name"] == "graphrag"]
+    graph_tokens = sum((call.get("embedding_tokens") or 0) + call.get("prompt_tokens_estimate", 0)
+                       + call.get("completion_tokens_estimate", 0) for call in graph)
     decided: dict = {}
     for call in calls:
         if call["name"] == "agent-decide":
@@ -363,6 +416,11 @@ def latency(part) -> dict:
         "tokens_per_turn": round(sum(item["tokens"] for item in part) / turns),
         "prompt_tokens_per_turn": round(sum(call.get("prompt_tokens", 0) for call in calls) / turns),
         "completion_tokens_per_turn": round(sum(call.get("completion_tokens", 0) for call in calls) / turns),
+        # GraphRAG's model calls are not in "tokens" (a child process): counted apart, the completion estimated.
+        "graph_queries_per_turn": round(len(graph) / turns, 2),
+        "graph_seconds_per_turn": round(sum(call["seconds"] for call in graph) / turns, 2),
+        "graph_tokens_per_turn_estimate": round(graph_tokens / turns),
+        "all_tokens_per_turn_estimate": round((sum(item["tokens"] for item in part) + graph_tokens) / turns),
         "per_turn_by_call": {name: {"calls": round(entry["calls"] / turns, 2),
                                     "seconds": round(entry["seconds"] / turns, 2),
                                     "seconds_per_call": round(entry["seconds"] / entry["calls"], 2),
@@ -397,6 +455,7 @@ def main() -> int:
             ExitStack() as stack:
         isolate(stack, Path(directory))
         stack.enter_context(calls.patch)
+        stack.enter_context(calls.graph_patch)
         from app.main import app
         client = stack.enter_context(TestClient(app))
         if args.part in {"choice", "both"}:

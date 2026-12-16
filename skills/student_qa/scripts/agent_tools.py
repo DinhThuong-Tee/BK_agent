@@ -6,7 +6,7 @@ from pydantic import Field
 from app.core.progress import quoted
 from app.core.skills.api import AgentTool, ToolArguments
 from app.schemas import ChatResponse, RetrievalMode
-from skills.student_qa.scripts.retrieval.api import recent_search, search_for_agent
+from skills.student_qa.scripts.retrieval.api import prefetch, recent_search, search_for_agent
 
 REGULATIONS_TITLE = 'Tra cứu quy chế sinh viên'  # also the step of the regulations answer (app/core/chat/api.py)
 NOT_FOUND = 'Mình chưa tìm thấy căn cứ trong quy chế và văn bản của Trường cho câu này.'
@@ -75,4 +75,5 @@ SEARCH_REGULATIONS = AgentTool(
     render=render,
     answer=answer,
     reusable=True,  # the corpus changes only when an index is activated (app/core/agent/read_cache.py)
+    prefetch=prefetch,  # the passages of "query = câu hỏi nguyên văn", searched while the model decides
 )

@@ -20,6 +20,9 @@ skill's MCP server has a tool of the same name is ``mcp__<folder>__<tool>``, and
 the catalogue, called through the app's own MCP client. Every lookup here takes the name the catalogue shows."""
 from __future__ import annotations
 
+import contextvars
+import logging
+import threading
 from dataclasses import dataclass
 
 from pydantic import Field, model_validator
@@ -32,6 +35,8 @@ from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
 from app.core.skills.api import ToolContext
 from app.core.settings import settings
+
+logger = logging.getLogger(__name__)
 
 
 class SkillView(Arguments):
@@ -187,6 +192,25 @@ def _call(name, args, run, now):
         goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
         return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal))
     return tool.run(args)
+
+
+def prefetch(text: str) -> None:
+    """Main path: each skill tool's ``prefetch`` (AgentTool) with the student's words, in a background thread with
+    this turn's context, so the model's first decision does not wait for it. A failure only loses the head start."""
+    if not main_path() or not text.strip():
+        return
+    for name, tool in skill_tools().items():
+        warm = getattr(tool, 'prefetch', None)
+        if warm is None:
+            continue
+
+        def start(warm=warm, name=name):
+            try:
+                warm(text)
+            except Exception:  # noqa: BLE001 - the tool's own run searches as before
+                logger.warning('agent_prefetch_failed tool=%s', name, exc_info=True)
+        threading.Thread(target=contextvars.copy_context().run, args=(start,), name=f'prefetch-{name}',
+                         daemon=True).start()
 
 
 def execute_read(name, args, run, now):

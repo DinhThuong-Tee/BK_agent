@@ -436,6 +436,10 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
     # Main path: what does not change while the run goes on is read once (the conversation's transcript and the
     # earlier questions' reads: nothing in a run writes either); the steps only add observations.
     turn = _turn_data(state, now) if agent_tools.main_path() else {}
+    if agent_tools.main_path() and not work['trace']:
+        # A new run: the reads a skill can start from the student's words alone (the regulations passages) run while
+        # the model makes its first decision (goal 3b); the same words the model sees.
+        agent_tools.prefetch(redact_user_data(work.get('goal') or ''))
     for step in range(max_steps):
         tool_trace[0].end()
         progress.checkpoint()  # between steps only: every tool here reads or drafts, none writes outside
