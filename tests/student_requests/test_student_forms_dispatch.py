@@ -20,7 +20,7 @@ from app.core.chat import api as chat_api
 from skills.custom_skills.scripts import skills
 from app.core.settings import AppSettings
 from app.core.tasks.helpers import reply
-from skills.student_requests.scripts import routing as form_routing
+from app.skill_runtime.student_requests import routing as form_routing
 
 
 CASES = (

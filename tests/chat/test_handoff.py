@@ -16,7 +16,7 @@ from app.core.tasks.helpers import prepare_events, reply
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest, Citation
 from skills.academic_registration.scripts import task_registration
-from skills.student_requests.scripts import routing as form_routing
+from app.skill_runtime.student_requests import routing as form_routing
 
 NOW = datetime(2026, 11, 27, 9, 0, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
 

@@ -26,7 +26,7 @@ Các mẫu đơn/email được định nghĩa trong `config/student_request_tem
 Mỗi mẫu chỉ chọn một dòng của bảng thủ tục Ban Đào tạo (bản đã đối chiếu trong
 `data/corpus_updates/hd-thu-tuc-ban-dao-tao-2026/`) và liệt kê các trường cần điền.
 Người nhận, nhãn tiêu đề `[Hạng mục viết tắt]`, nơi nộp trực tiếp và link mẫu đơn
-chính thức đều đọc từ bảng (`skills/student_requests/scripts/procedures.py`). Khi bảng
+chính thức đều đọc từ bảng (`app/skill_runtime/student_requests/procedures.py`). Khi bảng
 không có email cho một thủ tục cần gửi email, thẻ báo rõ và không tạo mailto. Khi
 bảng mất dòng hoặc nhãn, mẫu bị ẩn và API trả lý do. Thêm thủ tục mới thì thêm một
 khối YAML; thứ tự các mẫu trong file cũng là thứ tự ưu tiên của từ khóa định tuyến.

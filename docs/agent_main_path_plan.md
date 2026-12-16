@@ -256,7 +256,7 @@ thành chữ trong câu trả lời.
   kết nối); thiếu thì thẻ chỉ còn «Mở ứng dụng email» (mailto) và «Sao chép».
 
 **Việc cần làm:**
-1. **Tool `compose_message`** (`skills/student_requests/scripts/agent_tools.py`, `drafts=True`,
+1. **Tool `compose_message`** (`app/skill_runtime/student_requests/agent_tools.py`, `drafts=True`,
    `main_path_only=True`). Tham số: `to` (tùy chọn), `subject` (≤ 200 ký tự), `body` (≤ 8.000 ký tự). Trả
    `Draft.response` với action mới `student_message_draft`. Không ghi gì, không gọi mạng.
    - Quy tắc điền sẵn người nhận: chỉ giữ `to` khi địa chỉ thuộc `hust.edu.vn` (kể cả tên miền con, như
@@ -269,7 +269,7 @@ thành chữ trong câu trả lời.
    `require_local_json`. Kiểm tra: một người nhận, đúng một `@`, tên miền `hust.edu.vn` hoặc tên miền con; tiêu đề một
    dòng, bỏ ký tự điều khiển; thân thư ≤ 8.000 ký tự. Sau đó dùng chung phần tạo `Plan`, digest, `confirm`, giới hạn
    tần suất, chặn trùng và `note_in_chat`. `summary` ghi rõ "thư do bạn soạn cùng trợ lý". `mail_send.py` hiện 483
-   dòng: phần kiểm tra thư tự do sang `skills/student_requests/scripts/message_rules.py` nếu vượt khoảng 600 dòng.
+   dòng: phần kiểm tra thư tự do sang `app/skill_runtime/student_requests/message_rules.py` nếu vượt khoảng 600 dòng.
 3. **Thẻ `MessageDraftCard.tsx`** (`web/src/cards/`): ô Người nhận, Tiêu đề, Nội dung (sửa được), cảnh báo khi người
    nhận trống hay sai tên miền. Nút «Xem trước» gọi `prepare-message` và hiện bản đã khóa (người gửi, người nhận,
    tiêu đề, nội dung, digest). «Xác nhận gửi» gọi `confirm` như `MailSendBox`; sửa sau khi xem trước thì phải xem

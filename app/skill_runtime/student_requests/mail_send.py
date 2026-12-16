@@ -51,8 +51,8 @@ from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
 from app.core.http_guard import require_local_json, require_oauth_host
 from app.core.settings import ROOT, settings
-from skills.student_requests.scripts import mail_providers, message_rules, procedures
-from skills.student_requests.scripts.mail_providers import Attachment, Outgoing, ProviderError
+from app.skill_runtime.student_requests import mail_providers, message_rules, procedures
+from app.skill_runtime.student_requests.mail_providers import Attachment, Outgoing, ProviderError
 
 router = APIRouter(prefix="/mail", tags=["student mail"])
 
@@ -340,7 +340,7 @@ def prepare(request: PrepareRequest) -> dict:
     require_enabled()
     provider = _provider(request.provider)
     state = _connected(provider)
-    from skills.student_requests.scripts.student_requests import build_draft  # same text as the preview
+    from app.skill_runtime.student_requests.student_requests import build_draft  # same text as the preview
     draft = build_draft(request.template_id, request.fields)
     if draft["kind"] != "email" or not draft["to"]:
         raise HTTPException(422, "Thủ tục này không nộp qua email; hãy làm theo hướng dẫn trên thẻ.")

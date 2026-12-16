@@ -19,7 +19,7 @@ from app.db.repositories import project_store
 from skills import registry
 from app.core.chat import dispatcher
 from app.core.skills.api import Turn
-from skills.student_requests.scripts import student_requests  # patch point: the form route calls it through this module
+from app.skill_runtime.student_requests import student_requests  # patch point: the form route calls it through this module
 from app.core.tasks.task_agent import FORCED_INTENT, agent, credential_refusal, reply
 from skills.student_qa.scripts.agent_tools import REGULATIONS_TITLE
 from app.core.http_guard import require_local_json

@@ -53,7 +53,7 @@ Khay hệ thống (pystray): Mở · Tạm dừng nhắc · Thoát
 
 1. **Cổng 8000 phải giữ cố định.** Địa chỉ quay về sau đăng nhập ghi cứng `127.0.0.1:8000`:
    - `app/skill_runtime/connections/google_calendar.py:26` (`REDIRECT_URI`);
-   - `skills/student_requests/scripts/mail_providers.py:30` (`REDIRECT_BASE`);
+   - `app/skill_runtime/student_requests/mail_providers.py:30` (`REDIRECT_BASE`);
    - `app/core/http_guard.py:21,39` mặc định 8000.
 
    Không chọn cổng ngẫu nhiên. Nếu cổng 8000 bận thì báo lỗi rõ ràng: app đang chạy rồi, hoặc một chương trình khác đang chiếm cổng.

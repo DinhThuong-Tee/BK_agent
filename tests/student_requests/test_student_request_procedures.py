@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.core.settings import ROOT
-from skills.student_requests.scripts import procedures, student_requests
+from app.skill_runtime.student_requests import procedures, student_requests
 from tests.student_requests.test_student_requests_api import CASES, NAME, STUDENT_ID
 
 REAL_TABLE = procedures.PROCEDURES_FILE.read_text(encoding="utf-8")
@@ -53,8 +53,8 @@ def test_changing_the_table_changes_the_recipient(table):
 
 
 def test_no_address_is_written_into_code_or_template_config():
-    for path in (ROOT / "skills/student_requests/scripts/student_requests.py",
-                 ROOT / "skills/student_requests/scripts/procedures.py", procedures.TEMPLATES_FILE):
+    for path in (ROOT / "app/skill_runtime/student_requests/student_requests.py",
+                 ROOT / "app/skill_runtime/student_requests/procedures.py", procedures.TEMPLATES_FILE):
         assert not re.search(r"[\w.]+@[\w.]*hust\.edu\.vn", path.read_text(encoding="utf-8")), path
 
 

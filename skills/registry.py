@@ -26,7 +26,7 @@ from skills.custom_skills.scripts.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
 from skills.personal_calendar.scripts.skill import SKILL as PERSONAL_CALENDAR
 from skills.student_qa.scripts.skill import SKILL as STUDENT_QA
-from skills.student_requests.scripts.skill import SKILL as STUDENT_REQUESTS
+from app.skill_runtime.student_requests.skill import SKILL as STUDENT_REQUESTS
 from app.skill_runtime.student_workflows.skill import SKILL as STUDENT_WORKFLOWS
 from app.skill_runtime.study_profile.skill import SKILL as STUDY_PROFILE
 from app.skill_runtime.study_projects.skill import SKILL as STUDY_PROJECTS

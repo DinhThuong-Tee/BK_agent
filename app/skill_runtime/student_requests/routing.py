@@ -8,7 +8,7 @@ from __future__ import annotations
 from app.core.skills.api import Match, Turn
 from app.core.tasks.helpers import reply
 from app.schemas import Citation
-from skills.student_requests.scripts import student_requests
+from app.skill_runtime.student_requests import student_requests
 
 
 def match(turn: Turn) -> Match | None:

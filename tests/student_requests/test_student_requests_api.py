@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.core.tasks import intents as task_intents
-from skills.student_requests.scripts import student_requests
+from app.skill_runtime.student_requests import student_requests
 from skills.student_qa.scripts import telemetry
 from app.core.settings import ROOT
 from skills.student_qa.scripts import service
@@ -97,7 +97,7 @@ def test_preview_does_not_import_mail_clients_call_model_trace_or_network():
 
 def test_a_broken_template_file_does_not_break_the_chat(tmp_path, monkeypatch):
     """Plan item D3: a YAML error used to make every form-related chat message a 500."""
-    from skills.student_requests.scripts import procedures, student_requests
+    from app.skill_runtime.student_requests import procedures, student_requests
     broken = tmp_path / "templates.yaml"
     broken.write_text("templates:\n  - id: tuition\n    title: [không đóng ngoặc\n", encoding="utf-8")
     monkeypatch.setattr(procedures, "TEMPLATES_FILE", broken)

@@ -123,7 +123,7 @@ def test_google_connect_in_the_window_finishes_in_the_system_browser(tmp_path):
 
 
 def test_mail_connect_offers_a_handoff_with_its_own_cookie():
-    from skills.student_requests.scripts import mail_send
+    from app.skill_runtime.student_requests import mail_send
 
     provider = Mock(id="gmail")
     with patch.object(mail_send, "require_enabled"), patch.object(mail_send, "_provider", return_value=provider), \

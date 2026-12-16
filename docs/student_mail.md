@@ -51,7 +51,7 @@ mang cảnh báo này; sinh viên vẫn có nút «Mở ứng dụng email» đ�
 Ngoài mẫu đơn, sinh viên có thể nhờ agent viết một email bất kỳ gửi bất kỳ ai, từ Gmail
 (`docs/agent_main_path_plan.md` 5h; chủ dự án mở người nhận ra mọi địa chỉ ngày 2026-12-04).
 
-1. Agent gọi tool `compose_message` (`skills/student_requests/scripts/agent_tools.py`). Tool chỉ mở thẻ
+1. Agent gọi tool `compose_message` (`app/skill_runtime/student_requests/agent_tools.py`). Tool chỉ mở thẻ
    `student_message_draft` (`web/src/cards/MessageDraftCard.tsx`) với tiêu đề và nội dung soạn sẵn. Tool không gửi,
    không prepare, không import module mail.
 2. Người nhận chỉ được điền sẵn khi sinh viên tự viết địa chỉ đó trong lời nhắn của lượt này, hoặc nó có trong bảng

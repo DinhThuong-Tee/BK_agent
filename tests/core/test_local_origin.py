@@ -40,7 +40,7 @@ def test_other_origins_are_refused(origin):
                                         ("/v1/student-requests/mail/gmail/connect", None)])
 def test_oauth_connect_from_localhost_points_to_127(path, body, monkeypatch):
     from types import SimpleNamespace
-    from skills.student_requests.scripts import mail_send
+    from app.skill_runtime.student_requests import mail_send
     monkeypatch.setattr(mail_send, "settings", SimpleNamespace(student_mail_send_enabled=True))
     monkeypatch.setattr(mail_send.mail_providers, "begin", lambda provider: (_ for _ in ()).throw(
         AssertionError("no OAuth flow from localhost")))

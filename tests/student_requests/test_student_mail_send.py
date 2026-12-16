@@ -18,8 +18,8 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.core import local_secrets
 from app.core.settings import ROOT
-from skills.student_requests.scripts import mail_providers, mail_send
-from skills.student_requests.scripts.mail_providers import Attachment, Outgoing, ProviderError
+from app.skill_runtime.student_requests import mail_providers, mail_send
+from app.skill_runtime.student_requests.mail_providers import Attachment, Outgoing, ProviderError
 from tests.student_requests.test_student_requests_api import CASES
 
 ACCOUNT = "20211234@sis.hust.edu.vn"
@@ -261,7 +261,7 @@ def test_cross_origin_and_non_json_calls_are_refused(on):
 def test_nothing_but_the_student_requests_router_imports_the_mail_modules():
     # Review F054: besides import statements, attribute access (`student_requests.mail_send`) and module names in
     # strings (importlib, __import__) count, and scripts/ and user_skills/ are scanned as well as app/.
-    allowed = {"skills/student_requests/scripts/student_requests.py", "skills/student_requests/scripts/mail_send.py"}
+    allowed = {"app/skill_runtime/student_requests/student_requests.py", "app/skill_runtime/student_requests/mail_send.py"}
     modules = ("mail_send", "mail_providers")
     paths = [path for folder in ("app", "scripts", "user_skills") if (ROOT / folder).is_dir()
              for path in (ROOT / folder).rglob("*.py")]

@@ -82,7 +82,7 @@ def test_the_telegram_module_still_offers_httpx_for_tests_to_patch():
 
 def test_mail_providers_reach_requests_through_the_lazy_name():
     import requests
-    from skills.student_requests.scripts import mail_providers
+    from app.skill_runtime.student_requests import mail_providers
 
     assert mail_providers.http.post is requests.post
     assert mail_providers._requests() is requests

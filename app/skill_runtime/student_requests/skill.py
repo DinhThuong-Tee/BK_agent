@@ -1,7 +1,7 @@
 """Declaration of the built-in skill `student-requests` (see app/core/skills/api.py)."""
 from app.core.skills.api import Route, Skill, Stage
-from skills.student_requests.scripts import routing
-from skills.student_requests.scripts.agent_tools import COMPOSE_MESSAGE, OPEN_REQUEST_FORM
+from app.skill_runtime.student_requests import routing
+from app.skill_runtime.student_requests.agent_tools import COMPOSE_MESSAGE, OPEN_REQUEST_FORM
 
 SKILL = Skill(
     id='student-requests',

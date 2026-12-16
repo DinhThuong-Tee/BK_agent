@@ -34,7 +34,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Route từ khóa (thứ tự 50), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `open_request_form` mở đúng thẻ
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/student_requests/agent_tools.py`): `open_request_form` mở đúng thẻ
   mẫu mà route từ khóa mở (theo `template_id`, hoặc theo lời sinh viên). Tool không điền hộ và không gửi: email chỉ
   đi qua `mail_send.py` prepare → «Xác nhận gửi» → confirm.
 - Tool `compose_message` (cũng chỉ khi bật `AGENT_MAIN_PATH`): email tự do không theo mẫu gửi bất kỳ ai (hỏi thầy
@@ -51,7 +51,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 
 - `mcp__student_requests__list_request_templates`: Danh sách mẫu đơn/email sinh viên gửi phòng ban: tên mẫu, người nhận, nơi nộp trực tiếp, link biểu mẫu chính thức và các trường cần điền.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/student_requests/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__list_request_templates`
 (chuyển về app, chỉ đọc). Không có tool MCP nào soạn hay gửi thư: thư chỉ đi qua `mail_send.py` prepare → «Xác nhận

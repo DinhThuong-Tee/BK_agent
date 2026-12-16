@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from skills.student_requests.scripts import procedures
+from app.skill_runtime.student_requests import procedures
 
 
 router = APIRouter(prefix="/v1/student-requests", tags=["student requests"])
@@ -188,6 +188,6 @@ def build_draft(template_id: str, raw_fields: dict[str, str]) -> dict[str, Any]:
 
 # Sending through the student's own mailbox: off unless STUDENT_MAIL_SEND_ENABLED, and only after the student
 # confirms on the card (see mail_send.py). Part of this skill's router, so app/main.py needs no new import.
-from skills.student_requests.scripts import mail_send  # noqa: E402
+from app.skill_runtime.student_requests import mail_send  # noqa: E402
 
 router.include_router(mail_send.router)

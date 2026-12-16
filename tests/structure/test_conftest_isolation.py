@@ -8,7 +8,7 @@ from app.core.settings import ROOT
 from app.skill_runtime.connections import google_calendar
 from skills.custom_skills.scripts import skills
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.student_requests.scripts import mail_providers
+from app.skill_runtime.student_requests import mail_providers
 
 
 def test_user_skill_folder_is_empty_and_temporary():

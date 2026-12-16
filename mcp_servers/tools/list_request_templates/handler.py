@@ -1,5 +1,5 @@
 """Tool ``list_request_templates`` (skill student-requests), ``runs: app``: the app's ``GET /v1/student-requests``
-(skills/student_requests/scripts/student_requests.py), the templates the chat's form card shows. Read only: no tool of
+(app/skill_runtime/student_requests/student_requests.py), the templates the chat's form card shows. Read only: no tool of
 this server drafts or sends mail; mail goes only through the app's «Xác nhận gửi» (mail_send.py).
 """
 from __future__ import annotations

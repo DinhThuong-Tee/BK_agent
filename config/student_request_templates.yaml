@@ -1,4 +1,4 @@
-# Mẫu đơn/email sinh viên (skill "Soạn đơn và email", skills/student_requests/scripts/).
+# Mẫu đơn/email sinh viên (skill "Soạn đơn và email", app/skill_runtime/student_requests/).
 #
 # Người nhận, nhãn tiêu đề "[Hạng mục viết tắt]", nơi nộp và link mẫu đơn KHÔNG ghi ở đây: chúng được
 # đọc từ bảng thủ tục của Ban Đào tạo (nguồn đã đối chiếu, xem `procedures.py::PROCEDURES_FILE`).

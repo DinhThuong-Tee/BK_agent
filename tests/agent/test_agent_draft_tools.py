@@ -125,7 +125,7 @@ def test_a_recipient_the_student_did_not_write_is_left_empty(main_path, monkeypa
 
 
 def test_an_address_of_the_procedures_table_may_be_filled_in(main_path, monkeypatch):
-    from skills.student_requests.scripts import agent_tools as request_tools
+    from app.skill_runtime.student_requests import agent_tools as request_tools
     monkeypatch.setattr(request_tools, 'table_addresses', lambda: {'dt@hust.edu.vn'})
     result, _ = run(monkeypatch, [('compose_message', {**MESSAGE, 'to': 'DT@hust.edu.vn'})], 'Hỏi phòng đào tạo')
     assert message_card(result)['to'] == 'DT@hust.edu.vn'
@@ -135,7 +135,7 @@ def test_the_message_tool_imports_no_mail_module():
     import ast
     from pathlib import Path
     for name in ('agent_tools.py', 'message_rules.py'):
-        tree = ast.parse(Path('skills/student_requests/scripts', name).read_text(encoding='utf-8'))
+        tree = ast.parse(Path('app/skill_runtime/student_requests', name).read_text(encoding='utf-8'))
         imported = {alias.name for node in ast.walk(tree) if isinstance(node, (ast.Import, ast.ImportFrom))
                     for alias in node.names}
         assert not imported & {'mail_send', 'mail_providers'}, name

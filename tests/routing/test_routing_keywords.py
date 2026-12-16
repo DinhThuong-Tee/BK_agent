@@ -56,7 +56,7 @@ class RoutingTextTest(unittest.TestCase):
 
     def test_words_folding_to_don_are_not_a_form(self):
         # Plan item D1: đón (pick up), dọn (tidy), đơn giản, đơn vị all fold to "don".
-        from skills.student_requests.scripts.student_requests import requested_template
+        from app.skill_runtime.student_requests.student_requests import requested_template
         for text in ("Mình cần đón em gái lúc 5h chiều", "Tôi cần dọn phòng trước thứ 7",
                      "minh can don em gai luc 5h", "Em muốn đơn giản hoá lịch học", "toi muon don dep lich"):
             with self.subTest(text):

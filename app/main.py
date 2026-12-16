@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from skills.student_qa.scripts.runtime_service import service
 from app.core.settings import settings
 from app.skill_runtime.connections.google_calendar import router as google_calendar_router
-from skills.student_requests.scripts.student_requests import router as student_requests_router
+from app.skill_runtime.student_requests.student_requests import router as student_requests_router
 from app.core.chat.routes import router as chat_routes
 from skills.custom_skills.scripts.skills import router as skills_router
 from skills.custom_skills.scripts.script_runs import router as script_runs_router

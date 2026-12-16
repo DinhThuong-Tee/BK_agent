@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from skills.student_requests.scripts import mail_send, message_rules
+from app.skill_runtime.student_requests import mail_send, message_rules
 from tests.student_requests.test_student_mail_send import ACCOUNT, clean_state, client, confirm, on, prepare  # noqa: F401 - fixtures
 
 MESSAGE = {"to": "an.nguyenvan@hust.edu.vn", "subject": "Xin hẹn gặp trao đổi đồ án",

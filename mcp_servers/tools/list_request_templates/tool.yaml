@@ -9,7 +9,7 @@ description: >
 skills: [student-requests]
 endpoint: { method: POST, path: /tools/list_request_templates }
 handler: handler:run
-upstream: "app: GET /v1/student-requests (skills/student_requests/scripts/student_requests.list_templates)"
+upstream: "app: GET /v1/student-requests (app/skill_runtime/student_requests/student_requests.list_templates)"
 inputSchema:
   type: object
   properties: {}

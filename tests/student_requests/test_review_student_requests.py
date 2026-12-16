@@ -11,8 +11,8 @@ import requests
 from urllib3.exceptions import MaxRetryError, NameResolutionError, NewConnectionError, ProtocolError
 
 from app.core import local_secrets
-from skills.student_requests.scripts import mail_providers, mail_send, procedures, student_requests
-from skills.student_requests.scripts.mail_providers import Outgoing, ProviderError
+from app.skill_runtime.student_requests import mail_providers, mail_send, procedures, student_requests
+from app.skill_runtime.student_requests.mail_providers import Outgoing, ProviderError
 from tests.student_requests.test_student_mail_send import ACCOUNT, FakeResponse, clean_state, confirm, on, prepare  # noqa: F401
 
 MAIL = Outgoing(ACCOUNT, "dat.nguyenquoc@hust.edu.vn", "[Rút học phần] 1 – A", "Nội dung")

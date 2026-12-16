@@ -16,7 +16,7 @@ from pydantic import Field, model_validator
 
 from app.core.skills.api import AgentTool, Draft, Match, ToolArguments, ToolContext, Turn
 from app.core.tasks.helpers import reply
-from skills.student_requests.scripts import message_rules, procedures, routing, student_requests
+from app.skill_runtime.student_requests import message_rules, procedures, routing, student_requests
 
 
 def template_ids() -> list[str]:
