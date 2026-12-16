@@ -20,9 +20,30 @@ actions:
 
 Mở thẻ quản lý kết nối Google Calendar, Telegram và hộp thư Gmail (gửi qua Outlook đã bỏ); kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__ping` | — | Chỉ kiểm tra server; kết nối hay ngắt làm trên thẻ hoặc trang Kết nối, không qua MCP |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| — (skill không có script đọc dùng lại) | — |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -38,11 +59,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/connections/agent_tools.py`): `open_connections` mở đúng thẻ mà
   route từ khóa mở (Kết nối, hoặc hộp thư); tool không kết nối hay ngắt gì, sinh viên tự bấm trên thẻ
 
-## Code (`app/skill_runtime/connections/`)
+## Code
 
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `google_calendar.py`
-- `routing.py`
-- `skill.py`
+`app/skill_runtime/connections/` (app); việc của từng tệp ghi ở docstring đầu tệp.
