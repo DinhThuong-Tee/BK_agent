@@ -16,9 +16,32 @@ description: |
 
 Chỉ đường đi bộ tới một tòa hay phòng trong phường Bách Khoa (khuôn viên Bách khoa và các phố quanh trường), kèm tầng của phòng. Điểm đi là cổng, tòa, mốc, số nhà hoặc điểm bấm trên bản đồ. Dữ liệu bản đồ OpenStreetMap có sẵn trên máy; chỉ đọc. Chạy khi bạn nhờ chỉ đường («chỉ đường đến D9 từ cổng Parabol»).
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__find_place` | `text` | Hỏi một nơi ở đâu |
+| 2 | `mcp__mcp_servers__next_class` | — | Đích là «lớp tiếp theo»: lấy phòng của buổi sắp tới |
+| 3 | `mcp__mcp_servers__get_directions` | `destination`, `origin` | Chỉ đường; `found=false` thì hỏi điểm đi rồi gọi lại với `origin` |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/wayfinding/scripts/api_tools.py` | `mcp__mcp_servers__find_place`, `mcp__mcp_servers__get_directions`, `mcp__mcp_servers__next_class` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi». Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
+`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -43,26 +66,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `wayfinding` (`mcp_servers/wayfinding/`, `http://127.0.0.1:8000/mcp/wayfinding`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
-
-- `mcp__wayfinding__find_place`: Tìm một tòa, phòng hay mốc trong khu Bách khoa: tên, tầng (với phòng), tọa độ và cổng gần nhất.
-- `mcp__wayfinding__get_directions`: Chỉ đường đi bộ trong khu Bách khoa tới một tòa, phòng hay mốc, bằng chữ, kèm link Google Maps và địa chỉ ảnh tuyến đường khi vẽ được.
-- `mcp__wayfinding__next_class`: Buổi học sắp tới (trong 7 ngày) có ghi phòng, từ lịch đã lưu trên máy: tên môn, giờ bắt đầu, phòng.
+Tool MCP cũ của app (server `wayfinding`, `http://127.0.0.1:8000/mcp/wayfinding`), không chạy thẳng script: `mcp__wayfinding__find_place`, `mcp__wayfinding__get_directions`, `mcp__wayfinding__next_class`.
 
 ## Code
 
-Logic chỉ đường (tòa và mốc, đồ thị đi bộ, số nhà, chỉ dẫn chữ, ảnh tuyến, lớp tiếp theo, giữa các lớp) nằm ở
-`mcp_servers/services/wayfinding/` (`places.py`, `graph.py`, `addresses.py`, `directions.py`, `render.py`,
-`next_class.py`, `transfers.py`; chuyển khỏi skill ngày 2026-12-16, `docs/mcp_server_plan.md`). Tool MCP mới của server
-`mcp_servers` gọi nó: `mcp__mcp_servers__find_place`, `mcp__mcp_servers__get_directions`,
-`mcp__mcp_servers__next_class` (`http://127.0.0.1:8001/mcp`).
-
-`app/skill_runtime/wayfinding/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
-
-- `agent_tools.py`
-- `api_tools.py` (deprecated: thay bằng ba tool MCP trên)
-- `image_cleanup.py`
-- `routes.py`
-- `routing.py`
-- `skill.py`
-- `task_transfers.py`
+`app/skill_runtime/wayfinding/` (app), `mcp_servers/services/wayfinding/` (tool); việc của từng tệp ghi ở docstring đầu tệp.
