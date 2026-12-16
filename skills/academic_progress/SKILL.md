@@ -16,9 +16,33 @@ description: |
 
 Đọc GPA, CPA, tín chỉ tích lũy, điểm rèn luyện và cảnh báo từng kỳ trên cổng QLĐT, điểm từng môn gồm cả các lần học lại và chương trình đào tạo trên ctt-sis, trong cửa sổ Chrome bạn đã đăng nhập; chưa đọc được cổng thì tính CPA từ các môn đã lưu trong hồ sơ học tập theo quy chế hiện hành, có trích dẫn. Chỉ lưu điểm vào hồ sơ khi bạn yêu cầu và «chốt».
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__get_gpa` | — | GPA/CPA trên cổng QLĐT |
+| 2 | `mcp__mcp_servers__get_marks` | — | Bảng điểm trên cổng |
+| 3 | `mcp__mcp_servers__get_program` | — | Chương trình đào tạo trên cổng |
+| 4 | `mcp__mcp_servers__estimate_progress` | — | Ước tính tiến độ từ điểm đã lưu |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/academic_progress/scripts/agent_tools.py` | `mcp__mcp_servers__get_gpa`, `mcp__mcp_servers__get_marks`, `mcp__mcp_servers__get_program`, `mcp__mcp_servers__estimate_progress` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi». Skill này chạy bằng tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
+`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -49,26 +73,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `academic_progress` (`mcp_servers/academic_progress/`, `http://127.0.0.1:8000/mcp/academic_progress`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `academic_progress`, `http://127.0.0.1:8000/mcp/academic_progress`), không chạy thẳng script: `mcp__academic_progress__estimate_progress`, `mcp__academic_progress__get_gpa`, `mcp__academic_progress__get_marks`, `mcp__academic_progress__get_program`.
 
-- `mcp__academic_progress__estimate_progress`: Tính CPA, tín chỉ đã tính và tín chỉ tích lũy từ điểm sinh viên đã lưu trong hồ sơ (không phải số liệu chính thức của Trường; không mở cổng QLĐT).
-- `mcp__academic_progress__get_gpa`: Lấy bảng điểm tổng hợp từng học kỳ của chính sinh viên trên cổng QLĐT (GPA, CPA, tín chỉ, mức cảnh báo).
-- `mcp__academic_progress__get_marks`: Lấy điểm từng môn của chính sinh viên trên ctt-sis (điểm quá trình, điểm thi, điểm chữ, cả các lần học lại).
-- `mcp__academic_progress__get_program`: Lấy chương trình đào tạo của chính sinh viên trên ctt-sis: môn theo loại học phần, học kỳ khuyến nghị, tín chỉ, điểm chữ khi đã học, tín chỉ từng nhóm.
+## Code
 
-## Code (`app/skill_runtime/academic_progress/`)
-
-Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng bốn tool này:
-`mcp__mcp_servers__estimate_progress` (chạy trong tiến trình server, đọc hồ sơ trên máy), `mcp__mcp_servers__get_gpa`,
-`mcp__mcp_servers__get_marks`, `mcp__mcp_servers__get_program` (chuyển về app, đọc cổng trong cửa sổ Chrome của app, cần
-app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h. Phần tính CPA từ điểm đã lưu nằm ở
-`mcp_servers/services/academic_progress/progress.py`; `portal_summary.py` giữ phần đọc bảng điểm tổng hợp trên QLĐT.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `portal.py`
-- `portal_marks.py`
-- `portal_program.py`
-- `portal_summary.py`
-- `skill.py`
+`app/skill_runtime/academic_progress/` (app), `mcp_servers/services/academic_progress/` (tool); việc của từng tệp ghi ở docstring đầu tệp.
