@@ -9,9 +9,9 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.core.tasks import intents as task_intents
 from app.skill_runtime.student_requests import student_requests
-from skills.student_qa.scripts import telemetry
+from app.skill_runtime.student_qa import telemetry
 from app.core.settings import ROOT
-from skills.student_qa.scripts import service
+from app.skill_runtime.student_qa import service
 
 
 NAME = "Sinh Viên Mẫu"

@@ -315,7 +315,7 @@ def test_an_unknown_project_says_so(client, context):
 
 # Bước 4f: regulations and request templates, read by the app; no tool sends mail.
 def test_the_regulations_search_equals_the_old_mcp_tool(client, context):
-    from skills.student_qa.scripts.runtime_service import service
+    from app.skill_runtime.student_qa.runtime_service import service
     from tests.student_qa.test_retrieval_api import searched
 
     with patch.object(service, "search", return_value=searched()):

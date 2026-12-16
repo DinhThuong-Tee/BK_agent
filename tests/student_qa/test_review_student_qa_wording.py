@@ -9,8 +9,8 @@ import pytest
 from app.core.chat import follow_up
 from app.core.pii import redact_user_text
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.links import public_wording
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.links import public_wording
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 
 
 @pytest.fixture
@@ -30,7 +30,7 @@ def test_names_the_school_uses_are_kept_and_other_names_hidden(corpus):  # #7
 
 
 def test_the_service_keeps_public_names_in_the_prompt(corpus, monkeypatch):  # #7
-    from skills.student_qa.scripts.service import StudentAdvisoryService
+    from app.skill_runtime.student_qa.service import StudentAdvisoryService
     service = StudentAdvisoryService.__new__(StudentAdvisoryService)
     service.linear = corpus
     service.config = type("Config", (), {"deepseek_api_key": "k", "advisory_model": "m", "advisory_fallback_models": []})()
@@ -61,7 +61,7 @@ def test_official_file_names_and_external_notes_are_reworded():  # #30
 def test_the_default_path_logs_a_trace_without_the_question(caplog):  # #33
     from types import SimpleNamespace
     from app.schemas import RetrievalStatus
-    from skills.student_qa.scripts.service import StudentAdvisoryService
+    from app.skill_runtime.student_qa.service import StudentAdvisoryService
     service = StudentAdvisoryService.__new__(StudentAdvisoryService)
     service.linear = SimpleNamespace(restore_diacritics=lambda text: text)
     searched = SimpleNamespace(context="[Nguồn: a.md | Điều 1]\nA", citations=[],
@@ -69,7 +69,7 @@ def test_the_default_path_logs_a_trace_without_the_question(caplog):  # #33
                                                          selection_reason=""))
     service.regulations_tool = SimpleNamespace(search=lambda request: searched)
     service._generate = lambda question, context, previous=None: ("ok", "deepseek")
-    with caplog.at_level(logging.INFO, logger="skills.student_qa.scripts.service"):
+    with caplog.at_level(logging.INFO, logger="app.skill_runtime.student_qa.service"):
         service.answer("Bí mật riêng của em là gì", RetrievalMode.AUTO)
     trace = [record.getMessage() for record in caplog.records if "advisory_answer" in record.getMessage()]
     assert trace and "generated_by=deepseek" in trace[0] and "Bí mật" not in trace[0]

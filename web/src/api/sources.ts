@@ -1,4 +1,4 @@
-// The source panel's document (GET /v1/sources/document, skills/student_qa/scripts/retrieval/sources.py).
+// The source panel's document (GET /v1/sources/document, app/skill_runtime/student_qa/retrieval/sources.py).
 import { api } from "./client";
 import type { components } from "./schema";
 

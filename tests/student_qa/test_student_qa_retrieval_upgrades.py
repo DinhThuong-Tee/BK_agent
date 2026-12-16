@@ -8,11 +8,11 @@ from unittest.mock import patch
 import numpy as np
 
 from app.core.settings import AppSettings
-from skills.student_qa.scripts.regulations.embedding_index import build_index, load_index
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever, Passage, RetrievedPassage
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.regulations.embedding_index import build_index, load_index
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever, Passage, RetrievedPassage
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 
 
 def corpus(tmp_path: Path) -> Path:
@@ -144,7 +144,7 @@ def test_graph_query_runs_the_cli_in_a_child_process(tmp_path):
     adapter = graph_adapter(tmp_path)
     done = subprocess.CompletedProcess([], 0, stdout="Phòng 109 nhà C1\n", stderr="")
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-         patch("skills.student_qa.scripts.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
+         patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
         assert adapter.query("bảo lưu nộp ở đâu") == ("Phòng 109 nhà C1", None)
     assert run.call_args.kwargs["timeout"] == 45
     assert adapter.warm() is False

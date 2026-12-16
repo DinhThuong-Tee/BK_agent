@@ -13,10 +13,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.core.settings import AppSettings
-from skills.student_qa.scripts.regulations.context_selection import RegulationSelection, select_regulation_passages
+from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection, select_regulation_passages
 
 
 METRICS = ("source_recall", "section_recall", "source_hit", "section_hit")

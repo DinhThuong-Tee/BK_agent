@@ -178,7 +178,7 @@ cổng HUST phải trở thành tool có scope/approval, không được skill g
 
 API chat hiện tại ở [`app/main.py`](../app/main.py) chưa có xác thực người dùng;
 đây là blocker số một trước khi đọc điểm, lưu profile hay cá nhân hoá giữa các
-thiết bị. Retrieval hiện hữu ở [`skills/student_qa/scripts/service.py`](../skills/student_qa/scripts/service.py) và GraphRAG
+thiết bị. Retrieval hiện hữu ở [`app/skill_runtime/student_qa/service.py`](../app/skill_runtime/student_qa/service.py) và GraphRAG
 có thể tiếp tục phục vụ knowledge chung trong khi Elasticsearch được đưa vào dần.
 
 ## Lộ trình triển khai

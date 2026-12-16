@@ -95,7 +95,7 @@ def test_project_chat_receipt_citations_model_redaction_and_isolation(tmp_path):
                  patch.object(chat_store, "claim_receipt", side_effect=traced_claim) as claim, \
                  patch.object(chat_store, "put_receipt", side_effect=traced_save) as save, \
                  patch.dict(sys.modules, {"langfuse": SimpleNamespace(get_client=forbidden_langfuse)}), \
-                 patch("skills.student_qa.scripts.orchestrator.record_regulations_trace", side_effect=AssertionError("no telemetry")):
+                 patch("app.skill_runtime.student_qa.orchestrator.record_regulations_trace", side_effect=AssertionError("no telemetry")):
                 first = client.post("/v1/chat", json=payload)
                 assert first.status_code == 200, first.text
                 stored = chat_store.receipt(SESSION_ID, REQUEST_ID)

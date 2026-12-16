@@ -23,19 +23,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.contracts.regulations import RegulationSearchInput
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 
 
 RETRIEVAL_CODE_HASH_VERSION = "regulations-tools-v2"
 RETRIEVAL_CODE_FILES = (
-    "skills/student_qa/scripts/regulations/__init__.py",
-    "skills/student_qa/scripts/regulations/retrieval.py",
-    "skills/student_qa/scripts/regulations/routing.py",
-    "skills/student_qa/scripts/regulations/search.py",
-    "skills/student_qa/scripts/regulations/hybrid_retrieval.py",
-    "skills/student_qa/scripts/regulations/embedding_model.py",
-    "skills/student_qa/scripts/regulations/embedding_index.py",
+    "app/skill_runtime/student_qa/regulations/__init__.py",
+    "app/skill_runtime/student_qa/regulations/retrieval.py",
+    "app/skill_runtime/student_qa/regulations/routing.py",
+    "app/skill_runtime/student_qa/regulations/search.py",
+    "app/skill_runtime/student_qa/regulations/hybrid_retrieval.py",
+    "app/skill_runtime/student_qa/regulations/embedding_model.py",
+    "app/skill_runtime/student_qa/regulations/embedding_index.py",
 )
 
 
@@ -268,7 +268,7 @@ def _answer_via_service(service: StudentAdvisoryService, question: str, mode: Re
         client = OpenAI(*args, **kwargs)
         return SimpleNamespace(chat=SimpleNamespace(completions=CapturedCompletions(client)))
 
-    with patch("skills.student_qa.scripts.service.OpenAI", client_factory), patch.object(
+    with patch("app.skill_runtime.student_qa.service.OpenAI", client_factory), patch.object(
         service.regulations_tool, "search", return_value=search_result
     ):
         response = service.answer(question, mode)
@@ -454,7 +454,7 @@ def evaluate(cases_path: Path, config: AppSettings, *, with_model: bool = False,
         "retrieval_code_hash_version": RETRIEVAL_CODE_HASH_VERSION,
         "retrieval_code_files": list(RETRIEVAL_CODE_FILES),
         "retrieval_code_sha256": _retrieval_code_fingerprint(config.root),
-        "answer_code_sha256": hashlib.sha256((config.root / "skills/student_qa/scripts/service.py").read_bytes()).hexdigest()
+        "answer_code_sha256": hashlib.sha256((config.root / "app/skill_runtime/student_qa/service.py").read_bytes()).hexdigest()
         if with_model else None,
         "eval_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "case_count": len(rows),

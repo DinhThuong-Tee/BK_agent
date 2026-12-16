@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from skills.student_qa.scripts.regulations.retrieval import HEADING, LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import HEADING, LinearGraphRetriever
 
 
 ROOT = Path(__file__).resolve().parents[2]

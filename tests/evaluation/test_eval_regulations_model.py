@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import unittest
 
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 from app.core.pii import redact_user_text
 from app.contracts.regulations import RegulationSearchResult
@@ -140,7 +140,7 @@ class RegulationModelEvalTests(unittest.TestCase):
             diagnostics = {}
             with patch("scripts.eval_regulations.OpenAI", return_value=client), patch.object(
                 type(service.config), "deepseek_api_key", property(lambda _: "test-key")
-            ), self.assertLogs("skills.student_qa.scripts.service", level="WARNING"):
+            ), self.assertLogs("app.skill_runtime.student_qa.service", level="WARNING"):
                 _, usage = _answer_via_service(service, "Thủ tục?", RetrievalMode.LINEAR,
                                                result, diagnostics=diagnostics)
 

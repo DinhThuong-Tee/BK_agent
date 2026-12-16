@@ -6,8 +6,8 @@ import pytest
 from app.contracts.regulations import RegulationSearchInput
 from app.core.settings import AppSettings
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.regulations.search import wants_form
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.regulations.search import wants_form
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 
 
 @pytest.mark.parametrize("question", ["bạn có đơn bảo lưu không", "ban co don bao luu khong", "mẫu đơn phúc tra điểm",
@@ -42,9 +42,9 @@ def test_form_row_with_link_comes_first(tmp_path):
 
 def test_official_text_kept_next_to_archive_notes():
     from collections import Counter
-    from skills.student_qa.scripts.regulations.context_selection import RegulationSelection
-    from skills.student_qa.scripts.regulations.retrieval import Passage, RetrievedPassage
-    from skills.student_qa.scripts.regulations.search import with_official_passages
+    from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection
+    from app.skill_runtime.student_qa.regulations.retrieval import Passage, RetrievedPassage
+    from app.skill_runtime.student_qa.regulations.search import with_official_passages
 
     def hit(source, score):
         return RetrievedPassage(Passage(source, source, "Mục", source, Counter(), set()), score)

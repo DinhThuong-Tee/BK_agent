@@ -10,14 +10,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app.core.models import llm
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 
 ROOT = Path(__file__).resolve().parents[2]
 
 PROBE = """
 import sys
 import app.main
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa.runtime_service import service
 print([name for name in ("openai", "httpx", "requests") if name in sys.modules], "_built" in vars(service.linear))
 """
 

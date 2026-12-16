@@ -17,16 +17,16 @@ from app.core import progress
 from app.core.progress import reporting_to
 from app.core.settings import AppSettings
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts import service as service_module
-from skills.student_qa.scripts.links import restore_links
-from skills.student_qa.scripts.regulations import embedding_model, graphrag_adapter, retrieval
-from skills.student_qa.scripts.regulations.embedding_index import build_index
-from skills.student_qa.scripts.regulations.embedding_model import EmbeddingModelError, LocalE5Embedding
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter, graph_child_env
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever, Passage, RetrievedPassage
-from skills.student_qa.scripts.regulations.search import GRAPH_HEADER, RegulationsSearchTool, wants_form
-from skills.student_qa.scripts.service import TRUNCATED_NOTE, StudentAdvisoryService
+from app.skill_runtime.student_qa import service as service_module
+from app.skill_runtime.student_qa.links import restore_links
+from app.skill_runtime.student_qa.regulations import embedding_model, graphrag_adapter, retrieval
+from app.skill_runtime.student_qa.regulations.embedding_index import build_index
+from app.skill_runtime.student_qa.regulations.embedding_model import EmbeddingModelError, LocalE5Embedding
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter, graph_child_env
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever, Passage, RetrievedPassage
+from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER, RegulationsSearchTool, wants_form
+from app.skill_runtime.student_qa.service import TRUNCATED_NOTE, StudentAdvisoryService
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -320,7 +320,7 @@ def test_long_stream_is_cleaned_a_bounded_number_of_times():
 
 # --- F089: the prototype's in-memory checkpoint keeps only recent conversations -----------------------------------
 def test_orchestrator_checkpoint_keeps_recent_threads(monkeypatch):
-    from skills.student_qa.scripts import orchestrator
+    from app.skill_runtime.student_qa import orchestrator
     monkeypatch.setattr(orchestrator, "MAX_THREADS", 2)
     monkeypatch.setattr(orchestrator, "_recent_threads", type(orchestrator._recent_threads)())
     saver = MagicMock()
@@ -331,7 +331,7 @@ def test_orchestrator_checkpoint_keeps_recent_threads(monkeypatch):
 
 # --- F142: endpoint repair knows the reviewed aliases --------------------------------------------------------------
 def test_missing_endpoints_uses_aliases():
-    from skills.student_qa.scripts.indexing.json_graph_extraction import Graph, missing_endpoints
+    from app.skill_runtime.student_qa.indexing.json_graph_extraction import Graph, missing_endpoints
     graph = Graph.model_validate_json(json.dumps({
         "entities": [{"name": "Phòng Đào tạo", "type": "DON_VI", "description": "d"}],
         "relationships": [{"source": "Ban Đào tạo", "target": "Sinh viên", "relation": "R",
@@ -372,7 +372,7 @@ def test_eval_sources_exist_in_the_corpus():
 
 def test_a_grade_number_lifts_the_table_whose_range_holds_it(tmp_path):
     # "CPA 1,7" is answered by a grading table ("1,0-1,99 ... Yếu") under a title that never says "xếp loại".
-    from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+    from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
     filler = " ".join(["điểm trung bình tích lũy xếp loại học lực"] * 6)
     (tmp_path / "kb_a__guide_01.md").write_text(f"# A\n\n## Hướng dẫn cổng\n\n{filler} trên cổng thông tin.\n",
                                                encoding="utf-8")
@@ -388,7 +388,7 @@ def test_a_grade_number_lifts_the_table_whose_range_holds_it(tmp_path):
 
 def test_a_three_decimal_grade_meets_the_range_it_rounds_into(tmp_path):
     # "2,5-3,19" then "3,2-3,59": 3,195 falls between the written bounds and must still meet a table.
-    from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+    from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
     filler = " ".join(["điểm trung bình tích lũy tốt nghiệp loại"] * 6)
     (tmp_path / "kb_a__guide_01.md").write_text(f"# A\n\n## Hướng dẫn\n\n{filler}.\n", encoding="utf-8")
     (tmp_path / "kb_b__rule_01.md").write_text(

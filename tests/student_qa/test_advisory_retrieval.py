@@ -2,8 +2,8 @@ from pathlib import Path
 from unittest.mock import patch
 import unittest
 
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 from app.schemas import RetrievalMode
 

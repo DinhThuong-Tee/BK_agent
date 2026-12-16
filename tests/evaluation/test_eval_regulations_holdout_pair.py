@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from skills.student_qa.scripts.regulations.retrieval import RetrievedPassage
-from skills.student_qa.scripts.regulations.search import RegulationsSearchTool
+from app.skill_runtime.student_qa.regulations.retrieval import RetrievedPassage
+from app.skill_runtime.student_qa.regulations.search import RegulationsSearchTool
 from scripts import eval_regulations_holdout_pair as pair
 
 

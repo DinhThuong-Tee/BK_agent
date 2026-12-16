@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 
 
 class GraphRAGAdapterEncodingTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
             adapter = MicrosoftGraphRAGAdapter(Path(root), output, True)
             done = SimpleNamespace(returncode=0, stdout="Nộp tại Ban Đào tạo\n", stderr="")
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-                 patch("skills.student_qa.scripts.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
                 self.assertEqual(adapter.query("thủ tục?"), ("Nộp tại Ban Đào tạo", None))
         kwargs = run.call_args.kwargs
         self.assertEqual(kwargs["encoding"], "utf-8")
@@ -29,8 +29,8 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             python = Path(folder) / "pythonw.exe"
             (Path(folder) / "graphrag.exe").write_bytes(b"")
-            with patch("skills.student_qa.scripts.regulations.graphrag_adapter.sys.executable", str(python)), \
-                 patch("skills.student_qa.scripts.regulations.graphrag_adapter.shutil.which", return_value="C:/other/graphrag.exe"):
+            with patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.sys.executable", str(python)), \
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.shutil.which", return_value="C:/other/graphrag.exe"):
                 self.assertEqual(MicrosoftGraphRAGAdapter._executable(), str(Path(folder) / "graphrag.exe"))
 
     def test_question_comes_after_the_options_and_cli_errors_stay_in_the_log(self):
@@ -42,8 +42,8 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
             failed = SimpleNamespace(returncode=1, stdout="",
                                      stderr="Traceback ...\nFileNotFoundError: C:\\Users\\sv\\settings.yaml\n")
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-                 patch("skills.student_qa.scripts.regulations.graphrag_adapter.subprocess.run", return_value=failed) as run, \
-                 self.assertLogs("skills.student_qa.scripts.regulations.graphrag_adapter", "WARNING") as logs:
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=failed) as run, \
+                 self.assertLogs("app.skill_runtime.student_qa.regulations.graphrag_adapter", "WARNING") as logs:
                 answer, message = adapter.query("-1 điểm có bị cảnh báo không?")
         command = run.call_args.args[0]
         self.assertEqual(command[-2:], ["--", "-1 điểm có bị cảnh báo không?"])  # (Q4)
@@ -73,8 +73,8 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
 
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
                  patch.dict("os.environ", {"GRAPHRAG_QUERY_FALLBACK_MODELS": "seller-b/deepseek-flash"}), \
-                 patch("skills.student_qa.scripts.regulations.graphrag_adapter.subprocess.run", side_effect=run), \
-                 self.assertLogs("skills.student_qa.scripts.regulations.graphrag_adapter", "WARNING"):
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", side_effect=run), \
+                 self.assertLogs("app.skill_runtime.student_qa.regulations.graphrag_adapter", "WARNING"):
                 self.assertEqual(adapter.query("thủ tục?"), ("Nộp tại Ban Đào tạo", None))
         self.assertIn("model: seller-a/deepseek-flash", staged[0])
         self.assertIn("model: seller-b/deepseek-flash", staged[1])

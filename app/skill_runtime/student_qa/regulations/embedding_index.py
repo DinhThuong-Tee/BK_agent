@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 
 from app.core.settings import ROOT
-from skills.student_qa.scripts.regulations.embedding_model import LocalE5Embedding, MODEL_REVISION, MODEL_SHA256
-from skills.student_qa.scripts.regulations.retrieval import Passage
+from app.skill_runtime.student_qa.regulations.embedding_model import LocalE5Embedding, MODEL_REVISION, MODEL_SHA256
+from app.skill_runtime.student_qa.regulations.retrieval import Passage
 
 
 DEFAULT_INDEX_PATH = ROOT / ".cache" / "embeddings" / "regulations.npz"

@@ -18,7 +18,7 @@ from app.main import app
 from app import chat_store
 from app.core.chat import api as chat_api
 from app.skill_runtime.custom_skills import skills
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings, ROOT
 from scripts.eval_regulations import load_cases
 

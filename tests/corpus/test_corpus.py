@@ -9,7 +9,7 @@ import yaml
 
 from scripts.rebuild_input import ROOT, ARCHIVE, sections, exclusion, token_chunk_count
 from scripts.corpus_builder_v4 import render_group, split_content
-from skills.student_qa.scripts.indexing.indexing_quality import validate_records, validate_relation_labels, ExtractionQualityError
+from app.skill_runtime.student_qa.indexing.indexing_quality import validate_records, validate_relation_labels, ExtractionQualityError
 
 
 class CorpusStructureTests(unittest.TestCase):

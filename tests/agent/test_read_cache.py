@@ -11,8 +11,8 @@ from app.core.agent import read_cache
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
-from skills.student_qa.scripts.runtime_service import service
-from skills.student_qa.scripts.retrieval import api as retrieval_api
+from app.skill_runtime.student_qa.runtime_service import service
+from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from tests.agent.test_agent_main_path import Decisions, ask, client, flag, regulations  # noqa: F401 (fixtures)
 from tests.student_qa.test_retrieval_api import searched
 

@@ -263,9 +263,9 @@ def _capturing_openai():
 class Runner:
     def __init__(self, judge_models: list[str]) -> None:
         from app.core.settings import AppSettings
-        from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
-        from skills.student_qa.scripts.service import StudentAdvisoryService
-        import skills.student_qa.scripts.service as service_module
+        from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+        from app.skill_runtime.student_qa.service import StudentAdvisoryService
+        import app.skill_runtime.student_qa.service as service_module
 
         self.factory = _capturing_openai()
         service_module.OpenAI = self.factory  # every answer call goes through the capturing client
@@ -275,7 +275,7 @@ class Runner:
         self.service = StudentAdvisoryService(self.config)
         if not self.service.retriever.warm():
             raise SystemExit("the E5 vector index is unavailable; the app method would silently be BM25")
-        import skills.student_qa.scripts.regulations.graphrag_adapter as graphrag_adapter
+        import app.skill_runtime.student_qa.regulations.graphrag_adapter as graphrag_adapter
         graphrag_adapter.GRAPH_TIMEOUT_SECONDS = 180  # the benchmark measures the answer, not the app's 45 s budget
         graphrag_adapter.GRAPH_QUEUE_SECONDS = 600    # wait for a slot instead of skipping the question
         self.graph = MicrosoftGraphRAGAdapter(self.config.root, self.config.output_dir, True)
@@ -325,7 +325,7 @@ class Runner:
                 "input_tokens": record.get("input_tokens", 0), "output_tokens": record.get("output_tokens", 0)}
 
     def graph_local(self, case: dict) -> dict:
-        from skills.student_qa.scripts.regulations.search import _DATA_REFS
+        from app.skill_runtime.student_qa.regulations.search import _DATA_REFS
 
         started = time.perf_counter()
         text, status = self.graph.query(case["question"])

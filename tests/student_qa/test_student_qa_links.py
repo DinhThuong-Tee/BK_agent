@@ -1,5 +1,5 @@
-"""Decoded copies of source links in an answer are put back exactly (skills/student_qa/scripts/links.py)."""
-from skills.student_qa.scripts.links import restore_links
+"""Decoded copies of source links in an answer are put back exactly (app/skill_runtime/student_qa/links.py)."""
+from app.skill_runtime.student_qa.links import restore_links
 
 CONTEXT = ("(Biểu mẫu xem tại đây) (https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_bieumau/Hoc_tap/"
            "mauphuctra-giangvienV2_2.docx)\nMẫu đơn: https://ctt.hust.edu.vn/Upload/Nguy%E1%BB%85n%20Vi%E1%BB%87t%20Ti"
@@ -36,19 +36,19 @@ PAGE_CONTEXT = (
 
 def test_form_file_link_becomes_the_page_that_lists_it():
     answer = "Mẫu đơn phúc tra: https://ctt-sis.hust.edu.vn/Content/BieuMau/DonPhucTraQuaEmail.doc (mục 11)."
-    from skills.student_qa.scripts.links import page_links
+    from app.skill_runtime.student_qa.links import page_links
     assert page_links(answer, PAGE_CONTEXT) == "Mẫu đơn phúc tra: https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao (mục 11)."
 
 
 def test_portal_links_regulation_pdf_and_pageless_files_unchanged():
-    from skills.student_qa.scripts.links import page_links
+    from app.skill_runtime.student_qa.links import page_links
     answer = ("Đăng ký: https://qldt.hust.edu.vn/ — Quy chế: https://ctt.hust.edu.vn/QCDT_2025.pdf — "
               "Mẫu: https://example.hust.edu.vn/a.docx")
     assert page_links(answer, PAGE_CONTEXT) == answer
 
 
 def test_corpus_codes_become_plain_words():
-    from skills.student_qa.scripts.links import public_wording
+    from app.skill_runtime.student_qa.links import public_wording
     assert public_wording("chỉ có từ nguồn THAM_KHAO (S011), chưa phải quy định hiện hành.") == \
         "chỉ có từ tài liệu tổng hợp tham khảo, chưa phải quy định hiện hành."
     assert public_wording("tải mẫu (S052) và nộp") == "tải mẫu và nộp"

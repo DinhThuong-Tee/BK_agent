@@ -5,9 +5,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from skills.student_qa.scripts.regulations.embedding_index import EmbeddingIndexError
-from skills.student_qa.scripts.regulations.retrieval import RetrievedPassage
-from skills.student_qa.scripts.regulations.context_selection import RegulationSelection
+from app.skill_runtime.student_qa.regulations.embedding_index import EmbeddingIndexError
+from app.skill_runtime.student_qa.regulations.retrieval import RetrievedPassage
+from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection
 from scripts import eval_regulations_holdout as gate
 
 

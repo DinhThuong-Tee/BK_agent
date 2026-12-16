@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 
 ROOT = Path(__file__).resolve().parents[2]
 

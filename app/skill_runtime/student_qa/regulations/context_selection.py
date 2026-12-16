@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever, RetrievedPassage
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever, RetrievedPassage
 
 
 ContextVariant = Literal["off", "a", "a2", "a3"]

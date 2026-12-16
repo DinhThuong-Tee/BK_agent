@@ -73,10 +73,10 @@ def test_the_listing_is_the_whole_folder_but_caches_and_empty_init_files(client)
     data = client.get("/v1/skills/builtin/student-qa/files").json()
     assert data["root"] == "skills/student_qa/"
     paths = {item["path"] for item in data["files"]}
-    assert {"SKILL.md", "CLAUDE.md", "__init__.py", "references/retrieval_api.md", "scripts/deepagents/prompt.md"} <= paths
-    assert "scripts/__init__.py" not in paths  # empty
-    assert client.get("/v1/skills/builtin/student-qa/files/scripts/deepagents/prompt.md").status_code == 200
-    assert client.get("/v1/skills/builtin/student-qa/files/scripts/__init__.py").status_code == 404
+    assert {"SKILL.md", "CLAUDE.md", "__init__.py", "references/retrieval_api.md"} <= paths
+    # Since 4g the DeepAgents prompt is with the code (app/skill_runtime/student_qa/deepagents/prompt.md), not here.
+    assert not any(path.startswith("scripts/") for path in paths)
+    assert client.get("/v1/skills/builtin/student-qa/files/scripts/deepagents/prompt.md").status_code == 404
 
 
 def test_download_is_a_zip_of_exactly_the_listed_files(client):

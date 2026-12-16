@@ -70,7 +70,7 @@ def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
          patch("builtins.__import__", side_effect=guarded_import), \
          patch("socket.create_connection", side_effect=AssertionError("unexpected network connection")), \
          patch("app.core.tasks.intents.OpenAI", side_effect=AssertionError("unexpected intent model")), \
-         patch("skills.student_qa.scripts.service.OpenAI", side_effect=AssertionError("unexpected answer model")):
+         patch("app.skill_runtime.student_qa.service.OpenAI", side_effect=AssertionError("unexpected answer model")):
         for name, question, expected_template in CASES:
             payload = {"question": question,
                        "session_id": str(uuid5(NAMESPACE_URL, "forms-session-" + name)),

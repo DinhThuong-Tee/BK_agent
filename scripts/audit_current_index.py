@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from skills.student_qa.scripts.indexing.indexing_quality import ExtractionQualityError, validate_records, validate_relation_labels
+from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, validate_records, validate_relation_labels
 
 
 def refs(value):

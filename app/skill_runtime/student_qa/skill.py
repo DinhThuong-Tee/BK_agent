@@ -1,7 +1,7 @@
 """Declaration of the built-in skill `student-qa` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill
 
-from skills.student_qa.scripts.agent_tools import SEARCH_REGULATIONS
+from app.skill_runtime.student_qa.agent_tools import SEARCH_REGULATIONS
 
 SKILL = Skill(
     id='student-qa',

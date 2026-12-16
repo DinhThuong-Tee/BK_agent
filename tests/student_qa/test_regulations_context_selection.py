@@ -4,13 +4,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from skills.student_qa.scripts.regulations.embedding_index import build_index
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.retrieval import RetrievedPassage
+from app.skill_runtime.student_qa.regulations.embedding_index import build_index
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import RetrievedPassage
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
-from skills.student_qa.scripts.regulations.context_selection import select_regulation_passages
+from app.skill_runtime.student_qa.regulations.context_selection import select_regulation_passages
 from scripts.eval_regulations_context import score_selection
 from tests.student_qa.test_hybrid_retrieval import FakeBM25, FakeEmbedding
 

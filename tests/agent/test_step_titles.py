@@ -5,7 +5,7 @@ from app.core import progress
 from app.core.tasks.task_agent import action_words, task_step
 from app.core.progress import Turn, reporting_to
 from app.core.tasks.intent_schema import Intent
-from skills.student_qa.scripts.service import found_detail
+from app.skill_runtime.student_qa.service import found_detail
 
 
 def test_a_step_gets_what_it_found_while_it_runs_and_only_then():

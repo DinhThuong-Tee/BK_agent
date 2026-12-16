@@ -16,8 +16,8 @@ from app.core.progress import report, reporting_to
 from app.core.settings import AppSettings
 from app.main import app
 from app.schemas import ChatResponse, RetrievalMode, RetrievalStatus
-from skills.student_qa.scripts import service as service_module
-from skills.student_qa.scripts.links import public_wording, streamable
+from app.skill_runtime.student_qa import service as service_module
+from app.skill_runtime.student_qa.links import public_wording, streamable
 
 BODY = {"question": "Điều kiện xét tốt nghiệp là gì?"}
 HEADERS: dict[str, str] = {}  # no Origin: a same-machine client (tests/core/test_local_origin.py covers the rule)

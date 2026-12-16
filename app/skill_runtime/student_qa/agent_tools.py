@@ -6,7 +6,7 @@ from pydantic import Field
 from app.core.progress import quoted
 from app.core.skills.api import AgentTool, ToolArguments
 from app.schemas import ChatResponse, RetrievalMode
-from skills.student_qa.scripts.retrieval.api import prefetch, recent_search, search_for_agent
+from app.skill_runtime.student_qa.retrieval.api import prefetch, recent_search, search_for_agent
 
 REGULATIONS_TITLE = 'Tra cứu quy chế sinh viên'  # also the step of the regulations answer (app/core/chat/api.py)
 NOT_FOUND = 'Mình chưa tìm thấy căn cứ trong quy chế và văn bản của Trường cho câu này.'
@@ -43,7 +43,7 @@ def answer(goal: str, arguments: dict, attachment: str = '') -> ChatResponse:
     passage: the same refusal as /hoi, never an answer from the GraphRAG summary alone. ``attachment`` (the file the
     chat holds) is shown to the answer model, not searched, as on the old chain (app/core/chat/api.py): a question
     about the file is answered from it even without a cited passage (T-DOC-01)."""
-    from skills.student_qa.scripts.runtime_service import service
+    from app.skill_runtime.student_qa.runtime_service import service
 
     query = str(arguments.get('query') or goal)
     searched = recent_search(query) or service.search(query, RetrievalMode.AUTO)

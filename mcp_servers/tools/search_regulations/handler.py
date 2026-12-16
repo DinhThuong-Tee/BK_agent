@@ -1,5 +1,5 @@
 """Tool ``search_regulations`` (skill student-qa), ``runs: app``: the BM25 and vector indexes live in the app's memory
-and GraphRAG runs from it, so the app searches (``POST /retrieval``, skills/student_qa/scripts/retrieval/api.py). Not
+and GraphRAG runs from it, so the app searches (``POST /retrieval``, app/skill_runtime/student_qa/retrieval/api.py). Not
 retried: a GraphRAG search calls a paid model.
 """
 from __future__ import annotations

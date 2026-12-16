@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from skills.student_qa.scripts.indexing.indexing_quality import ExtractionQualityError
-from skills.student_qa.scripts.indexing.json_graph_extraction import graph_schema, install_json_graph_extractor, json_to_records, json_transport, merge_grounded_endpoints
+from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError
+from app.skill_runtime.student_qa.indexing.json_graph_extraction import graph_schema, install_json_graph_extractor, json_to_records, json_transport, merge_grounded_endpoints
 
 TYPES = ['HocPhan', 'ToChuc']
 RELATIONS = {'YEU_CAU', 'QUAN_LY'}

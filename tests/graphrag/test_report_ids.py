@@ -2,7 +2,7 @@ import unittest
 
 import pandas as pd
 
-from skills.student_qa.scripts.indexing.full_index_quality import with_unique_report_ids
+from app.skill_runtime.student_qa.indexing.full_index_quality import with_unique_report_ids
 
 
 class ReportIdTests(unittest.TestCase):

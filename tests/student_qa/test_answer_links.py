@@ -8,8 +8,8 @@ from app.core.tasks.helpers import reply
 from app.schemas import Citation, RetrievalMode
 from app.skill_runtime.custom_skills import skills
 from app.core.links import MAX_SOURCE_LINKS, source_links
-from skills.student_qa.scripts.regulations.search import GRAPH_HEADER
-from skills.student_qa.scripts.service import StudentAdvisoryService, answer_links
+from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
+from app.skill_runtime.student_qa.service import StudentAdvisoryService, answer_links
 from app.skill_runtime.study_projects import project_advisor
 from tests.models.test_advisory_model_budget import FakeOpenAI, fake  # noqa: F401  (the fake model and its fixture)
 

@@ -7,23 +7,23 @@ import time
 
 OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests patch this name
 
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
-from skills.student_qa.scripts.regulations.routing import QuestionRouter
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 from app.schemas import ChatResponse, RetrievalMode
 from app.core.settings import ROOT as PROJECT_ROOT, AppSettings
 from app.contracts.regulations import RegulationSearchInput
-from skills.student_qa.scripts.regulations import RegulationsSearchTool
+from app.skill_runtime.student_qa.regulations import RegulationsSearchTool
 from app.core.pii import redact_user_text
 from app.core import progress, tracing
 from app.core.agent import system_prompt
-from skills.student_qa.scripts import ambiguity
+from app.skill_runtime.student_qa import ambiguity
 from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
 from app.core.links import source_links
-from skills.student_qa.scripts.links import page_links, public_wording, restore_links, streamable
-from skills.student_qa.scripts.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
+from app.skill_runtime.student_qa.links import page_links, public_wording, restore_links, streamable
+from app.skill_runtime.student_qa.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
                                                           EXTERNAL_NAME, GRAPH_HEADER)
 
 
@@ -368,7 +368,7 @@ NGỮ CẢNH:
     def answer_searched(self, question: str, searched, previous: str | None = None,
                         attachment: str | None = None, steering: bool = False) -> ChatResponse:
         """The answer from a search already made: ``answer`` after its search, and the agent loop's finish after
-        its search_regulations step (skills/student_qa/scripts/agent_tools.py), so the passages are not searched twice."""
+        its search_regulations step (app/skill_runtime/student_qa/agent_tools.py), so the passages are not searched twice."""
         # "Nghỉ học được không?": each reading's rules join the context, and the model answers them all (ambiguity.py).
         # A partly accented question ("nghi học được không") is read with its diacritics restored (skills review B).
         found = () if previous else (ambiguity.readings(question)

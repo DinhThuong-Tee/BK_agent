@@ -9,7 +9,7 @@ description: >
 skills: [student-qa]
 endpoint: { method: POST, path: /tools/get_source_document }
 handler: handler:run
-upstream: "app: GET /v1/sources/document (skills/student_qa/scripts/retrieval/sources.py source_document)"
+upstream: "app: GET /v1/sources/document (app/skill_runtime/student_qa/retrieval/sources.py source_document)"
 inputSchema:
   type: object
   properties:

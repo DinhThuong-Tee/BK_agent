@@ -76,7 +76,7 @@ class Citation(BaseModel):
     title: str | None = None
     url: str | None = None
     verified: bool | None = None
-    # Where the passage is in that original (skills/student_qa/scripts/regulations/source_anchor.py): a link that
+    # Where the passage is in that original (app/skill_runtime/student_qa/regulations/source_anchor.py): a link that
     # scrolls to it (a web page's text fragment, a direct PDF's #page=N) and the PDF page; None when not found.
     anchor_url: str | None = None
     page: int | None = None

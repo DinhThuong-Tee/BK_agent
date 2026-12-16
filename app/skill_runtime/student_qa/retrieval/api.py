@@ -61,7 +61,7 @@ class RetrievalResponse(BaseModel):
 
 def split_context(context: str) -> tuple[list[Passage], str | None]:
     """The search's context (search.py) as passages, and the GraphRAG summary after them."""
-    from skills.student_qa.scripts.regulations.search import GRAPH_HEADER
+    from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
 
     at = context.find(GRAPH_HEADER)
     evidence, graph = (context, None) if at < 0 else (context[:at], context[at + len(GRAPH_HEADER):].strip() or None)
@@ -83,7 +83,7 @@ def _recent_key(query: str) -> tuple:
 
 
 def retrieve(query: str) -> RetrievalResponse:
-    from skills.student_qa.scripts.runtime_service import service
+    from app.skill_runtime.student_qa.runtime_service import service
 
     started = time.monotonic()
     searched = service.search(query.strip(), RetrievalMode.AUTO)
@@ -131,13 +131,13 @@ def recent_search(query: str):
         return kept[1]
 
 
-# --- the agent loop's search_regulations tool (skills/student_qa/scripts/agent_tools.py) ---------------------------
+# --- the agent loop's search_regulations tool (app/skill_runtime/student_qa/agent_tools.py) ---------------------------
 
 def prefetch(query: str) -> None:
     """Start the passage search ``retrieve(query)`` will make (not GraphRAG), so it is ready when the agent loop's
     model asks for it (AgentTool.prefetch; regulations/search.py). Nothing is searched for an empty query."""
     from app.contracts.regulations import RegulationSearchInput
-    from skills.student_qa.scripts.runtime_service import service
+    from app.skill_runtime.student_qa.runtime_service import service
 
     if not query.strip():
         return

@@ -11,7 +11,7 @@ description: >
 skills: [student-qa]
 endpoint: { method: POST, path: /tools/search_regulations }
 handler: handler:run
-upstream: "app: POST /retrieval (skills/student_qa/scripts/retrieval/api.py retrieve)"
+upstream: "app: POST /retrieval (app/skill_runtime/student_qa/retrieval/api.py retrieve)"
 inputSchema:
   type: object
   properties:

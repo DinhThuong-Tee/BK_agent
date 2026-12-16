@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 from fastapi import HTTPException
 
-from skills.student_qa.scripts.regulations import source_anchor
-from skills.student_qa.scripts.regulations.source_anchor import locate
-from skills.student_qa.scripts.retrieval import sources
+from app.skill_runtime.student_qa.regulations import source_anchor
+from app.skill_runtime.student_qa.regulations.source_anchor import locate
+from app.skill_runtime.student_qa.retrieval import sources
 
 PAGE_URL = "https://ctsv.hust.edu.vn/so-tay-sv/101/dang-ky"
 PDF_URL = "https://ctt.hust.edu.vn/Upload/qd.pdf"

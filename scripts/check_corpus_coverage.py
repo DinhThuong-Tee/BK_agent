@@ -10,7 +10,7 @@ import tiktoken
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from scripts.source_refs import hit, reference
 
 ROOT = Path(__file__).resolve().parents[1]

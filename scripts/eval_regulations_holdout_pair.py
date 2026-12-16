@@ -21,9 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.contracts.regulations import RegulationSearchInput
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings, ROOT
-from skills.student_qa.scripts.regulations.context_selection import RegulationSelection
+from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection
 from scripts import eval_regulations as evaluator
 from scripts import eval_regulations_holdout as gate
 from scripts.eval_regulations import evaluate_case, load_cases
@@ -309,7 +309,7 @@ def run(cases_path: Path, output: Path, review_output: Path, mapping_output: Pat
                       "corpus_version": checked["corpus_version"],
                       "runner_sha256": gate._sha256(Path(__file__)),
                       "scorer_sha256": gate._sha256(ROOT / "scripts" / "eval_regulations.py"),
-                      "service_sha256": gate._sha256(ROOT / "skills" / "student_qa" / "scripts" / "service.py"),
+                      "service_sha256": gate._sha256(ROOT / "app" / "skill_runtime" / "student_qa" / "service.py"),
                       "locked_config": locked}
     parent = _retry_parent(Path(retry_invalid), Path(registry_dir), signature_data) if retry_invalid else None
     if parent:

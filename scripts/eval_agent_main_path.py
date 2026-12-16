@@ -60,7 +60,7 @@ from scripts import eval_regulations as regulations_eval  # noqa: E402
 from scripts import eval_skill_choice  # noqa: E402
 from scripts.source_refs import recall  # noqa: E402
 from skills import registry  # noqa: E402
-from skills.student_qa.scripts.regulations import graphrag_adapter  # noqa: E402
+from app.skill_runtime.student_qa.regulations import graphrag_adapter  # noqa: E402
 
 CHOICE_CASES = ROOT / "evals" / "agent" / "skill_choice.jsonl"
 QA_CASES = ROOT / "evals" / "regulations" / "real.jsonl"

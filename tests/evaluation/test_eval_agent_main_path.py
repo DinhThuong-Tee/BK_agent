@@ -4,7 +4,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from scripts import eval_agent_main_path as script
-from skills.student_qa.scripts.regulations import graphrag_adapter
+from app.skill_runtime.student_qa.regulations import graphrag_adapter
 
 METRICS = '''2026-12-16 09:38:11.0118 - INFO - graphrag_llm.metrics.log_metrics_writer - Metrics for openai/x/text-embedding-3-large: {
   "attempted_request_count": 1,

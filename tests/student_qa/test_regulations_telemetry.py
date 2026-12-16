@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import unittest
 
-from skills.student_qa.scripts.telemetry import record_regulations_trace, redact_regulation_question
+from app.skill_runtime.student_qa.telemetry import record_regulations_trace, redact_regulation_question
 
 
 class FakeObservation:

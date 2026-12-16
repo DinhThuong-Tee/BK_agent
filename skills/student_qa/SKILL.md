@@ -46,7 +46,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `stu
 - `mcp__student_qa__get_source_document`: Mở nguyên văn một văn bản nguồn của kho quy chế (tên tệp nguồn trong kết quả search_regulations), tùy chọn kèm đoạn cần đánh dấu.
 - `mcp__student_qa__search_regulations`: Tra cứu quy chế, quy định, thủ tục của Đại học Bách khoa Hà Nội: trả các đoạn văn bản khớp câu hỏi kèm nguồn.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/student_qa/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4f) có `mcp__mcp_servers__search_regulations`
 và `mcp__mcp_servers__get_source_document` (chuyển về app: chỉ mục và GraphRAG nằm trong app, cần app đang chạy).

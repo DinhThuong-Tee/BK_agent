@@ -127,7 +127,7 @@ API: `GET /v1/skills`, `POST /v1/skills` (`application/zip`),
 | Vị trí | Ai đọc | Vai trò |
 |---|---|---|
 | `user_skills/` | `app/skill_runtime/custom_skills/skills.py` | Gói local và ZIP của người dùng; trạng thái trong `user_skills/.skills.sqlite3`. |
-| `skills/student_qa/scripts/deepagents/` | `skills/student_qa/scripts/orchestrator.py` | `SKILL.md` của DeepAgents (`student-qa`), nhánh đang tắt. |
+| `app/skill_runtime/student_qa/deepagents/` | `app/skill_runtime/student_qa/orchestrator.py` | `SKILL.md` của DeepAgents (`student-qa`), nhánh đang tắt. |
 | `skills/<skill>/` | `app/core/chat/api.py`, `app/core/tasks/task_agent.py` | Mã Python của skill do ứng dụng sở hữu. Mỗi skill nối mã ở `scripts/skill.py`, mô tả ở `SKILL.md`; danh mục và ID giữ chỗ ở `registry.py`. |
 
 `user_skills/` là gói của người dùng (chỉ tư vấn, không chạy mã). `skill/` được đổi tên thành `user_skills/`

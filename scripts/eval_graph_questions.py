@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter  # noqa: E402
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter  # noqa: E402
 from scripts.check_entity_grounding import fold  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]

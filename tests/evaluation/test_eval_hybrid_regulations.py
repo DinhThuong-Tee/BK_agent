@@ -1,6 +1,6 @@
 from collections import Counter
 
-from skills.student_qa.scripts.regulations.retrieval import Passage, RetrievedPassage
+from app.skill_runtime.student_qa.regulations.retrieval import Passage, RetrievedPassage
 from scripts.eval_hybrid_regulations import acceptance, metrics, summarize
 
 

@@ -5,7 +5,7 @@ import pytest
 
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
 from app.contracts.regulations import RegulationSearchResult
-from skills.student_qa.scripts import ambiguity
+from app.skill_runtime.student_qa import ambiguity
 
 
 @pytest.mark.parametrize("question", ["nghỉ học được ko", "nghi hoc duoc ko", "Em muốn nghỉ học thì sao?"])
@@ -52,7 +52,7 @@ def result(name, extra_blocks=()):
 
 
 def test_each_reading_adds_its_own_passages_and_the_model_is_told_to_answer_all(tmp_path):
-    from skills.student_qa.scripts.service import StudentAdvisoryService
+    from app.skill_runtime.student_qa.service import StudentAdvisoryService
     service = StudentAdvisoryService.__new__(StudentAdvisoryService)
     searches = {"nghỉ học được ko": result("bao-luu")}
     for reading in ambiguity.TERMS[0].readings:
@@ -80,5 +80,5 @@ def test_student_wording_reaches_both_prompts():
     assert "rút lại đơn X đã nộp" in student_wording.STUDENT_WORDING
     template = Path(task_intents.__file__).with_name("intent_prompt.txt").read_text(encoding="utf-8")
     assert "{wording}" in template
-    from skills.student_qa.scripts import service
+    from app.skill_runtime.student_qa import service
     assert student_wording.STUDENT_WORDING in service.ANSWER_RULES

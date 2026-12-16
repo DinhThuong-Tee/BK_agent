@@ -45,7 +45,7 @@ class SourceIdValidationTests(unittest.TestCase):
 
     def test_outside_reference_context_is_never_marked_checked(self):
         from scripts.corpus_builder_v4 import section_context
-        from skills.student_qa.scripts.regulations.search import EXTERNAL_NAME, readable
+        from app.skill_runtime.student_qa.regulations.search import EXTERNAL_NAME, readable
         outside = dict(self.meta, source_id="tk-ktx-gia-phong-2026", title="Giá phòng KTX (báo)",
                        verification="nguon_ngoai", source_url="https://vnexpress.net/example", publisher="VnExpress")
         note, _ = section_context("Giá phòng", outside["source_id"], outside, "Nội dung.")

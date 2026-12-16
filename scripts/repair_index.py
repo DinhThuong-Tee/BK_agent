@@ -15,9 +15,9 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.indexing.full_index_quality import audit_full, repair_plan, with_unique_report_ids
-from skills.student_qa.scripts.indexing.indexing_quality import install_completion_guard, install_source_summarizer
-from skills.student_qa.scripts.indexing.json_graph_extraction import install_json_graph_extractor
+from app.skill_runtime.student_qa.indexing.full_index_quality import audit_full, repair_plan, with_unique_report_ids
+from app.skill_runtime.student_qa.indexing.indexing_quality import install_completion_guard, install_source_summarizer
+from app.skill_runtime.student_qa.indexing.json_graph_extraction import install_json_graph_extractor
 from scripts.index_entities import configure_console_streams, create_utf8_file_logger
 
 TABLES = ('documents', 'text_units', 'entities', 'relationships', 'communities', 'community_reports')

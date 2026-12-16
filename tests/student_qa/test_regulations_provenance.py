@@ -3,9 +3,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from app.contracts.regulations import RegulationSearchInput
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.schemas import Citation, RetrievalMode
-from skills.student_qa.scripts.regulations.search import RegulationsSearchTool
+from app.skill_runtime.student_qa.regulations.search import RegulationsSearchTool
 
 
 class GraphWithoutSources:

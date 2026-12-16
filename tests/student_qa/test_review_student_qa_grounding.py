@@ -7,9 +7,9 @@ from types import SimpleNamespace
 
 from app.contracts.regulations import RegulationSearchInput
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
-from skills.student_qa.scripts.regulations.search import ARCHIVE_NAME, GRAPH_HEADER, RegulationsSearchTool
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.search import ARCHIVE_NAME, GRAPH_HEADER, RegulationsSearchTool
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 
 
 class CountingGraph:

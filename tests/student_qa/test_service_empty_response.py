@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import unittest
 
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 
 
@@ -20,11 +20,11 @@ class ServiceEmptyResponseTests(unittest.TestCase):
             )
             client = SimpleNamespace(chat=SimpleNamespace(
                 completions=SimpleNamespace(create=lambda **_: response)))
-            with patch("skills.student_qa.scripts.service.OpenAI", return_value=client), patch.object(
+            with patch("app.skill_runtime.student_qa.service.OpenAI", return_value=client), patch.object(
                 type(service.config), "deepseek_api_key", property(lambda _: "test-key")
             ), patch.object(type(service.config), "advisory_model", property(lambda _: "test-model")), \
                     patch.dict("os.environ", {"ADVISORY_FALLBACK_MODELS": ""}), \
-                    self.assertLogs("skills.student_qa.scripts.service", level="WARNING") as captured:
+                    self.assertLogs("app.skill_runtime.student_qa.service", level="WARNING") as captured:
                 _, generated_by = service._generate("private-question", "private-context")
 
         self.assertEqual(generated_by, "grounded-fallback")
@@ -48,7 +48,7 @@ class ServiceEmptyResponseTests(unittest.TestCase):
             service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
             for env, expected in [({}, 4000), ({"ADVISORY_MAX_TOKENS": "6000"}, 6000),
                                   ({"ADVISORY_MAX_TOKENS": "500"}, 1600), ({"ADVISORY_MAX_TOKENS": "x"}, 4000)]:
-                with patch.dict("os.environ", env), patch("skills.student_qa.scripts.service.OpenAI", return_value=client), \
+                with patch.dict("os.environ", env), patch("app.skill_runtime.student_qa.service.OpenAI", return_value=client), \
                         patch.object(type(service.config), "deepseek_api_key", property(lambda _: "k")):
                     if not env:
                         import os
@@ -69,7 +69,7 @@ class ServiceEmptyResponseTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
             with patch.dict("os.environ", {"ADVISORY_MODEL": "rouyea98/deepseek-flash", "INTENT_DISABLE_THINKING": "true"}), \
-                    patch("skills.student_qa.scripts.service.OpenAI", return_value=client), \
+                    patch("app.skill_runtime.student_qa.service.OpenAI", return_value=client), \
                     patch.object(type(service.config), "deepseek_api_key", property(lambda _: "k")):
                 service._generate("q", "c")
         self.assertEqual(sent["extra_body"], {"thinking": {"type": "disabled"}})
@@ -92,9 +92,9 @@ class ServiceEmptyResponseTests(unittest.TestCase):
             client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
             with TemporaryDirectory() as temp:
                 service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
-                with patch.dict("os.environ", env), patch("skills.student_qa.scripts.service.OpenAI", return_value=client), \
+                with patch.dict("os.environ", env), patch("app.skill_runtime.student_qa.service.OpenAI", return_value=client), \
                         patch.object(type(service.config), "deepseek_api_key", property(lambda _: "secret-key")), \
-                        self.assertLogs("skills.student_qa.scripts.service", level="WARNING") as captured:
+                        self.assertLogs("app.skill_runtime.student_qa.service", level="WARNING") as captured:
                     self.assertEqual(service._generate("q", "c"), ("từ dự phòng", "deepseek"))
             self.assertEqual(called, ["main-model", "backup-model"])  # duplicate of the main model dropped
             self.assertTrue(any("advisory_model_fallback_used model=backup-model" in line for line in captured.output))
@@ -107,7 +107,7 @@ class ServiceEmptyResponseTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
             with patch.dict("os.environ", {"ADVISORY_MODEL": "a", "ADVISORY_FALLBACK_MODELS": "b"}), \
-                    patch("skills.student_qa.scripts.service.OpenAI", return_value=client), \
+                    patch("app.skill_runtime.student_qa.service.OpenAI", return_value=client), \
                     patch.object(type(service.config), "deepseek_api_key", property(lambda _: "k")):
                 _, generated_by = service._generate("q", "ngữ cảnh")
         self.assertEqual(generated_by, "grounded-fallback")

@@ -9,9 +9,9 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
-from skills.student_qa.scripts.orchestrator import RegulationsOrchestrator
+from app.skill_runtime.student_qa.orchestrator import RegulationsOrchestrator
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 
 

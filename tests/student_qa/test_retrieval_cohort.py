@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from skills.student_qa.scripts.regulations import retrieval
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations import retrieval
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 
 
 # Like the real forms page: it matches the question mainly through its title, its body is a link list.

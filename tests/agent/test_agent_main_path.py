@@ -23,9 +23,9 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.helpers import reply
 from app.main import app
 from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
-from skills.student_qa.scripts import service as service_module
-from skills.student_qa.scripts.retrieval import api as retrieval_api
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa import service as service_module
+from app.skill_runtime.student_qa.retrieval import api as retrieval_api
+from app.skill_runtime.student_qa.runtime_service import service
 from tests.student_qa.test_retrieval_api import searched
 
 

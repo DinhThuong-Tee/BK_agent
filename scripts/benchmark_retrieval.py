@@ -171,7 +171,7 @@ def build_runners(k: int):
     from app.contracts.regulations import RegulationSearchInput
     from app.core.settings import AppSettings
     from app.schemas import RetrievalMode
-    from skills.student_qa.scripts.service import StudentAdvisoryService
+    from app.skill_runtime.student_qa.service import StudentAdvisoryService
     from scripts.source_refs import reference
 
     import numpy as np

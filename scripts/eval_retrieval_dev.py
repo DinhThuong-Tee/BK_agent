@@ -14,16 +14,16 @@ labelled by the one file the judge named. Settings come from the environment too
 import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from skills.student_qa.scripts.regulations import search as search_mod, retrieval as retrieval_mod
+from app.skill_runtime.student_qa.regulations import search as search_mod, retrieval as retrieval_mod
 for arg in [a for a in sys.argv[1:] if not a.startswith("tag=")]:
     name, value = arg.split('=', 1)
     mod, attr = name.split('.')
-    import skills.student_qa.scripts.regulations.hybrid_retrieval as hybrid_mod
+    import app.skill_runtime.student_qa.regulations.hybrid_retrieval as hybrid_mod
     setattr({'search': search_mod, 'retrieval': retrieval_mod, 'hybrid': hybrid_mod}[mod], attr, eval(value))
 from app.core.chat.api import service
 from app.schemas import RetrievalMode
 from app.contracts.regulations import RegulationSearchInput
-from skills.student_qa.scripts import ambiguity
+from app.skill_runtime.student_qa import ambiguity
 from scripts.source_refs import recall, reference
 
 S = Path(__file__).resolve().parents[1] / 'reports' / 'eval_runs'

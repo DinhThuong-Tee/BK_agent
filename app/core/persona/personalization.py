@@ -6,7 +6,7 @@ these are the student's wishes inside the prompt's limits: they never lift a rul
 replace the sources of a regulations answer.
 
 The cohort and the level of study also steer the regulations search of a chat turn (``search_profile``, set per turn
-by ``chat_api.one_turn`` and read by ``skills/student_qa/scripts/regulations/retrieval.py``): a question that names no
+by ``chat_api.one_turn`` and read by ``app/skill_runtime/student_qa/regulations/retrieval.py``): a question that names no
 cohort ranks the rules of the student's own cohort first and keeps that cohort's past-cohort tables; a postgraduate or
 kỹ sư chuyên sâu student's own rules are no longer halved. Outside a chat turn (evals, ``POST /retrieval``) nothing is
 set and the search is the same for everyone. The major stays in the prompt only: the corpus's scope lines name schools

@@ -3,10 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from skills.student_qa.scripts import ambiguity
-from skills.student_qa.scripts.regulations import retrieval
-from skills.student_qa.scripts.regulations.search import ARCHIVE_NAME, EXTERNAL_NAME
-from skills.student_qa.scripts.service import STEERING, StudentAdvisoryService
+from app.skill_runtime.student_qa import ambiguity
+from app.skill_runtime.student_qa.regulations import retrieval
+from app.skill_runtime.student_qa.regulations.search import ARCHIVE_NAME, EXTERNAL_NAME
+from app.skill_runtime.student_qa.service import STEERING, StudentAdvisoryService
 from mcp_servers.services.timetable_lookup import lookup
 from mcp_servers.services.wayfinding import directions
 

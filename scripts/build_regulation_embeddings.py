@@ -10,9 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.regulations.embedding_index import DEFAULT_INDEX_PATH, build_index
-from skills.student_qa.scripts.regulations.embedding_model import DEFAULT_MODEL_DIR, LocalE5Embedding
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.embedding_index import DEFAULT_INDEX_PATH, build_index
+from app.skill_runtime.student_qa.regulations.embedding_model import DEFAULT_MODEL_DIR, LocalE5Embedding
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.core.settings import AppSettings
 
 

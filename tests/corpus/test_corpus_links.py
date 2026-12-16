@@ -49,7 +49,7 @@ def test_link_with_spaces_is_encoded():
 
 def test_citation_label_uses_registry_title_and_official_url(tmp_path):
     import json
-    from skills.student_qa.scripts.regulations.source_labels import label
+    from app.skill_runtime.student_qa.regulations.source_labels import label
     registry = tmp_path / "registry.json"
     registry.write_text(json.dumps({"qd5445-2025": {
         "verification": "DA_DOI_CHIEU",

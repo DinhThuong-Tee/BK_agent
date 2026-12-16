@@ -2,7 +2,7 @@
 (notes/can-quyet-dinh.md item 13, option b: the K65 appendices of QĐ 119/2021 back in the index)."""
 from pathlib import Path
 
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever, covered_cohorts, misses_old_cohort
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever, covered_cohorts, misses_old_cohort
 
 HEADER = "# HUST — Ngoại ngữ\n\n## {title}\n\n> Văn bản: {doc}; {validity}.\n> Áp dụng: đại học; khóa: {cohorts}; chương trình: CTĐT chuẩn.\n> Nguồn: {sid}.\n\n"
 BODY = "Yêu cầu chuẩn tiếng Anh theo số tín chỉ tích lũy và chuẩn đầu ra: khi xét tốt nghiệp đạt {level}. " * 6
@@ -44,7 +44,7 @@ def test_articles_of_past_cohort_rules_stay_in_the_results(tmp_path):
 from contextlib import contextmanager  # noqa: E402
 
 from app.core.persona.personalization import SearchProfile, search_profile  # noqa: E402
-from skills.student_qa.scripts.regulations.retrieval import scope_cohort_ranges  # noqa: E402
+from app.skill_runtime.student_qa.regulations.retrieval import scope_cohort_ranges  # noqa: E402
 
 
 @contextmanager

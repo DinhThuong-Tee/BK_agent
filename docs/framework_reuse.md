@@ -108,7 +108,7 @@ Wheel letta 0.34.12 là Letta Code (bản Node đóng gói). Wheel này không c
 
 ### 3.1 Kiểm trích dẫn (#3), không gọi model thêm
 
-File mới `skills/student_qa/scripts/citations.py`, khoảng 80 dòng:
+File mới `app/skill_runtime/student_qa/citations.py`, khoảng 80 dòng:
 
 1. `search.py:171-179` thêm số vào header: `[n] [Nguồn: … | …]`. Context và danh sách citation dựng từ **cùng** một danh sách đoạn; việc này cũng đóng #6.
 2. Prompt (`service.py`) thêm câu: "Mỗi câu nêu quy định kết thúc bằng [n] của đoạn làm căn cứ; không có đoạn nào thì không nêu." Đây là thay đổi prompt, nên gom vào lần eval trả phí RS 9 / Đ2.

@@ -7,7 +7,7 @@ import unittest
 from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
 from app.core.pii import redact_user_data, redact_user_text
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
-from skills.student_qa.scripts.service import StudentAdvisoryService
+from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings
 
 
@@ -53,7 +53,7 @@ class RegulationPIIBoundaryTests(unittest.TestCase):
             fake_client = SimpleNamespace(chat=SimpleNamespace(
                 completions=SimpleNamespace(create=fake_create)))
             with patch.object(service.regulations_tool, "search", return_value=search_result), patch(
-                "skills.student_qa.scripts.service.OpenAI", return_value=fake_client
+                "app.skill_runtime.student_qa.service.OpenAI", return_value=fake_client
             ), patch.object(type(service.config), "deepseek_api_key", property(lambda _: "test-key")):
                 response = service.answer("MSSV 2026123456, email sv@example.edu.vn: liên hệ CTSV?",
                                           RetrievalMode.LINEAR)

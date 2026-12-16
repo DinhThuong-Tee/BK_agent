@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 
 from app.db.repositories import project_store
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa.runtime_service import service
 from app.schemas import HealthResponse
 
 router = APIRouter()

@@ -115,7 +115,7 @@ def test_initialize_and_tools_list(client, regulations):
 
 
 def test_read_tool_forwards_to_the_app_without_approval(client, regulations, monkeypatch):
-    from skills.student_qa.scripts.retrieval import api as retrieval_api
+    from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 
     seen = {}
 

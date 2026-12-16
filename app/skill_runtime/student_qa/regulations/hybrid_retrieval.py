@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from threading import Lock, Thread
 
-from skills.student_qa.scripts.regulations.retrieval import (
+from app.skill_runtime.student_qa.regulations.retrieval import (
     OUTSIDE_MARKER, POSTGRAD_SOURCE, POSTGRAD_WEIGHT, LinearGraphRetriever, RetrievedPassage,
     cohort_factor, misses_old_cohort, names_engineer, names_postgrad, own_cohort)
 
@@ -56,9 +56,9 @@ class HybridRegulationRetriever:
             raise HybridNotReady("embedding index is loading")
         try:
             if self._index is None:
-                from skills.student_qa.scripts.regulations.embedding_index import (
+                from app.skill_runtime.student_qa.regulations.embedding_index import (
                     EmbeddingIndexError, build_index, load_index)
-                from skills.student_qa.scripts.regulations.embedding_model import LocalE5Embedding
+                from app.skill_runtime.student_qa.regulations.embedding_model import LocalE5Embedding
 
                 def embedder_or_load():
                     if self._embedder is not None:

@@ -1,4 +1,4 @@
-"""POST /retrieval and the agent's search_regulations tool (skills/student_qa/scripts/retrieval/, SKILL.md there)."""
+"""POST /retrieval and the agent's search_regulations tool (app/skill_runtime/student_qa/retrieval/, SKILL.md there)."""
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -10,9 +10,9 @@ from app.core.agent import tools as agent_tools
 from app.contracts.regulations import RegulationSearchResult
 from app.main import app
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
-from skills.student_qa.scripts.regulations.search import GRAPH_HEADER
-from skills.student_qa.scripts.retrieval import api
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
+from app.skill_runtime.student_qa.retrieval import api
+from app.skill_runtime.student_qa.runtime_service import service
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 

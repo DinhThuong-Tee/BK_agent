@@ -40,7 +40,7 @@ def test_a_failed_search_is_not_retried() -> None:
 
 @pytest.mark.parametrize("arguments", [{}, {"query": ""}, {"query": "x" * 2001}, {"query": "x", "mode": "graph"}])
 def test_bad_arguments_are_refused_by_the_schema_and_the_apps_model(arguments) -> None:
-    from skills.student_qa.scripts.retrieval.api import RetrievalRequest
+    from app.skill_runtime.student_qa.retrieval.api import RetrievalRequest
 
     run, seen = executor(lambda request: httpx.Response(200, json=ANSWER))
     assert run.call("search_regulations", arguments).error.code.value == "INVALID_INPUT" and seen == []

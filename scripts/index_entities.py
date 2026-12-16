@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.indexing.indexing_quality import audit_output, install_completion_guard, install_source_summarizer
+from app.skill_runtime.student_qa.indexing.indexing_quality import audit_output, install_completion_guard, install_source_summarizer
 
 
 def configure_console_streams() -> None:

@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock, patch
 
 import pandas as pd
 
-from skills.student_qa.scripts.indexing.full_index_quality import ancestor_closure, audit_full, invalid_report_ids, repair_plan
-from skills.student_qa.scripts.indexing.indexing_quality import ExtractionQualityError, install_completion_guard, validate_community_report
+from app.skill_runtime.student_qa.indexing.full_index_quality import ancestor_closure, audit_full, invalid_report_ids, repair_plan
+from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, install_completion_guard, validate_community_report
 from scripts.repair_index import execute, selective_report_runner, snapshot, within
 
 PAYLOAD = {'title': 'Study plan', 'summary': 'Course ZZ101 requires ZZ100.', 'rating': 4.0,

@@ -130,7 +130,7 @@ class SkillRoutingTests(unittest.TestCase):
         fake_agent = SimpleNamespace(answer=lambda question, conversation_id, mode: fallback)
         with patch("app.core.chat.api.settings", SimpleNamespace(agent_orchestrator_enabled=True)), \
              patch("app.core.chat.api.select_skills", return_value=([], "no_custom_match")), \
-             patch("skills.student_qa.scripts.orchestrator.RegulationsOrchestrator", return_value=fake_agent) as build:
+             patch("app.skill_runtime.student_qa.orchestrator.RegulationsOrchestrator", return_value=fake_agent) as build:
             response = self.ask("Điều kiện tốt nghiệp là gì?")
         self.assertEqual(response.json()["answer"], "Câu trả lời qua orchestrator")
         self.assertEqual(response.json()["generated_by"], "deepagents-regulations-prototype")

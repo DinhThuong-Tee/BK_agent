@@ -190,7 +190,7 @@ def test_an_empty_remote_reading_is_not_reported_as_missing_tesseract(monkeypatc
 # --- the regulations answer and the DeepAgents orchestrator also follow the router ---------------------------------
 
 def bare_service(config):
-    from skills.student_qa.scripts.service import StudentAdvisoryService
+    from app.skill_runtime.student_qa.service import StudentAdvisoryService
     service = StudentAdvisoryService.__new__(StudentAdvisoryService)
     service.linear = SimpleNamespace(public_names=lambda text: [])
     service.config = config
@@ -217,7 +217,7 @@ def test_the_regulations_answer_without_any_model_stops(on, monkeypatch):
 
 def test_the_orchestrator_model_comes_from_the_router(on):
     pytest.importorskip("langchain_openai")
-    from skills.student_qa.scripts.orchestrator import RegulationsOrchestrator
+    from app.skill_runtime.student_qa.orchestrator import RegulationsOrchestrator
     with pytest.raises(model_router.ModelFailed):
         RegulationsOrchestrator._configured_model()
     model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")

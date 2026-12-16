@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, patch
 
 import pandas as pd
 
-from skills.student_qa.scripts.indexing.indexing_quality import (
+from app.skill_runtime.student_qa.indexing.indexing_quality import (
     ExtractionQualityError, audit_output, install_completion_guard, validate_records,
     normalize_records, source_summary, install_source_summarizer,
 )

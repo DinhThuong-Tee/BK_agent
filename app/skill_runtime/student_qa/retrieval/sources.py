@@ -18,9 +18,9 @@ from pydantic import BaseModel, Field
 
 from app.core.http_guard import require_loopback_origin
 from app.core.settings import settings
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
-from skills.student_qa.scripts.regulations.source_anchor import locate
-from skills.student_qa.scripts.regulations.source_labels import label
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.source_anchor import locate
+from app.skill_runtime.student_qa.regulations.source_labels import label
 
 router = APIRouter(tags=["retrieval"])
 MAX_PASSAGES = 120  # around the cited one: a programme bundle has hundreds

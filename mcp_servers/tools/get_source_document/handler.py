@@ -1,5 +1,5 @@
 """Tool ``get_source_document`` (skill student-qa), ``runs: app``: the app's ``GET /v1/sources/document``
-(skills/student_qa/scripts/retrieval/sources.py), the document the chat's source panel shows. The file name is
+(app/skill_runtime/student_qa/retrieval/sources.py), the document the chat's source panel shows. The file name is
 checked by the schema as the app checks it (``kb_*.md``); an unknown one is the app's 404 (NOT_FOUND).
 """
 from __future__ import annotations

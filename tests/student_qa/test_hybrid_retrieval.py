@@ -5,9 +5,9 @@ import unittest
 
 import numpy as np
 
-from skills.student_qa.scripts.regulations.embedding_index import build_index
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.retrieval import Passage, RetrievedPassage
+from app.skill_runtime.student_qa.regulations.embedding_index import build_index
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import Passage, RetrievedPassage
 
 
 def unit(first: float, second: float = 0) -> np.ndarray:
@@ -100,7 +100,7 @@ class HybridRetrievalTests(unittest.TestCase):
         """Skills review 2026-12-08: a missing model re-read the index and started a new failing rebuild on every
         question. After a failure, questions use BM25 for the cooldown without touching the index again."""
         from unittest.mock import patch
-        from skills.student_qa.scripts.regulations import embedding_index, hybrid_retrieval
+        from app.skill_runtime.student_qa.regulations import embedding_index, hybrid_retrieval
         hybrid = HybridRegulationRetriever(self.bm25, self.path, enabled=True, auto_build=True,
                                            model_dir=Path(self.temp.name) / "missing")
         with patch.object(embedding_index, "load_index", wraps=embedding_index.load_index) as load:

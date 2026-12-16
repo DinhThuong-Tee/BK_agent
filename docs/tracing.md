@@ -29,7 +29,7 @@ Langfuse lỗi hay tắt thì lượt chat chạy y như cũ.
 - Langfuse ở **nơi khác** (Langfuse Cloud): chỉ tên bước, model, thời gian, số token, số đoạn/nguồn; không gửi chữ hay
   dữ liệu của sinh viên. `LANGFUSE_CAPTURE_CONTENT=true|false` trong `.env` ghi đè quy tắc này.
 - Mỗi trường chữ cắt ở 20.000 ký tự.
-- Đường DeepAgents cũ vẫn có trace riêng tối giản (`skills/student_qa/scripts/telemetry.py`).
+- Đường DeepAgents cũ vẫn có trace riêng tối giản (`app/skill_runtime/student_qa/telemetry.py`).
 
 ## Chạy Langfuse trên máy
 

@@ -14,9 +14,9 @@ from pathlib import Path
 from uuid import UUID
 
 from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
-from skills.student_qa.scripts.telemetry import record_regulations_trace
+from app.skill_runtime.student_qa.telemetry import record_regulations_trace
 from app.schemas import ChatResponse, RetrievalMode, RetrievalStatus
-from skills.student_qa.scripts.service import StudentAdvisoryService, answer_links
+from app.skill_runtime.student_qa.service import StudentAdvisoryService, answer_links
 from app.core.models import llm
 from app.core.models import client as routed_client
 from app.core.models import router as model_router

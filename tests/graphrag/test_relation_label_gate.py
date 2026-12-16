@@ -1,6 +1,6 @@
 import unittest
 
-from skills.student_qa.scripts.indexing.full_index_quality import unknown_relation_labels
+from app.skill_runtime.student_qa.indexing.full_index_quality import unknown_relation_labels
 
 LABELS = {"QUY_DINH", "YEU_CAU"}
 

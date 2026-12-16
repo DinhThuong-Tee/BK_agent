@@ -77,5 +77,5 @@ bịa) vẫn hiện nguyên địa chỉ nhưng chỉ là chữ, không phải t
 `app/` còn các façade để bảo toàn import và điểm monkeypatch cũ. Kiểm thử kiến trúc
 (`tests/structure/test_architecture_imports.py`) còn **2 ngoại lệ import**: `skill_bridge → registry` (có chủ ý) và
 `custom_skills.skills → registry`. Skill người dùng nằm ở `user_skills/`; hướng dẫn của orchestrator ở
-`skills/student_qa/scripts/deepagents/prompt.md`. Xem [cách thêm skill](local_skills.md) và
+`app/skill_runtime/student_qa/deepagents/prompt.md`. Xem [cách thêm skill](local_skills.md) và
 [việc còn lại](remaining_work.md).

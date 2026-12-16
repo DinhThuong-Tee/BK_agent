@@ -10,7 +10,7 @@ import unicodedata
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from skills.student_qa.scripts.indexing.indexing_quality import ExtractionQualityError, validate_records, validate_relation_labels
+from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, validate_records, validate_relation_labels
 
 
 class Entity(BaseModel):

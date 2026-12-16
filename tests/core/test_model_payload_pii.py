@@ -27,7 +27,7 @@ REVIEWED = {
     "app/skill_runtime/custom_skills/skill_router.py": "redact_user_data on the routing payload",
     "mcp_servers/services/document_reader/ocr.py": "an image cannot be redacted: sent only after the student agreed for that "
                                              "upload (428 before), and the question names where it goes",
-    "skills/student_qa/scripts/service.py": "redact_user_text on the question, the previous turn and the attachment",
+    "app/skill_runtime/student_qa/service.py": "redact_user_text on the question, the previous turn and the attachment",
     "app/skill_runtime/study_projects/project_advisor.py": "redact_user_text on the project context",
 }
 

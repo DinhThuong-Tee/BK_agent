@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from skills.student_qa.scripts.regulations.embedding_model import (
+from app.skill_runtime.student_qa.regulations.embedding_model import (
     DEFAULT_MODEL_DIR, EmbeddingModelError, LocalE5Embedding, verify_model_sha256,
 )
 

@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa.runtime_service import service
 from app.core.settings import settings
 from app.skill_runtime.connections.google_calendar import router as google_calendar_router
 from app.skill_runtime.student_requests.student_requests import router as student_requests_router
@@ -29,8 +29,8 @@ from app.core.models import ollama as ollama_setup
 from app.core.memory import routes as memory_routes
 from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, skill_api
 from app.core.persona import personalization_routes
-from skills.student_qa.scripts.retrieval import api as retrieval_api
-from skills.student_qa.scripts.retrieval import sources as source_routes
+from app.skill_runtime.student_qa.retrieval import api as retrieval_api
+from app.skill_runtime.student_qa.retrieval import sources as source_routes
 from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_routes
 
 

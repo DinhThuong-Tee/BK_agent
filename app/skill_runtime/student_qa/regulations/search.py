@@ -10,16 +10,16 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import replace
 
 from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
-from skills.student_qa.scripts.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
-from skills.student_qa.scripts.regulations.routing import QuestionRouter
+from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 from app.schemas import Citation, RetrievalMode, RetrievalStatus
 from app.core.persona.personalization import search_profile
 from app.core.pii import redact_user_text
 from app.core.routing_text import fold, rule_text
-from skills.student_qa.scripts.regulations.context_selection import RegulationSelection, select_regulation_passages
-from skills.student_qa.scripts.regulations.source_anchor import locate
-from skills.student_qa.scripts.regulations.source_labels import label
+from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection, select_regulation_passages
+from app.skill_runtime.student_qa.regulations.source_anchor import locate
+from app.skill_runtime.student_qa.regulations.source_labels import label
 
 
 # Students do not know the corpus codes ("THAM_KHAO", note "S011", file names); the model is told
@@ -226,7 +226,7 @@ class RegulationsSearchTool:
             graph_status = "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
         def header(item):
             # "Trang:" is the page the passage comes from, so a form is answered with the page that
-            # lists it (see skills/student_qa/scripts/links.py::page_links), not a bare file download.
+            # lists it (see app/skill_runtime/student_qa/links.py::page_links), not a bare file download.
             if ARCHIVE_MARKER in item.passage.source:
                 return f"[Nguồn: {ARCHIVE_NAME} | {item.passage.section}]"
             page = label(item.passage.source, item.passage.text).url

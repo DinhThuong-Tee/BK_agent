@@ -1,8 +1,8 @@
-"""Retrieval-path choice for regulation questions (skills/student_qa/scripts/regulations/routing.py)."""
+"""Retrieval-path choice for regulation questions (app/skill_runtime/student_qa/regulations/routing.py)."""
 import pytest
 
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts.regulations.routing import QuestionRouter
+from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 
 LINEAR, HYBRID, GRAPH = RetrievalMode.LINEAR, RetrievalMode.HYBRID, RetrievalMode.GRAPH
 

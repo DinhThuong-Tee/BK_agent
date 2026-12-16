@@ -1,6 +1,6 @@
 """Students' words find the articles (QUERY_ALIASES), and engineer-programme-only rules stay out of undergraduate
 answers (ENGINEER_ONLY). From the evaluation of 300 vague questions, 2026-11-20."""
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever, names_engineer
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever, names_engineer
 
 
 def corpus(tmp_path, files):

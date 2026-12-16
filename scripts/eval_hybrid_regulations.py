@@ -13,9 +13,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from skills.student_qa.scripts.regulations.embedding_index import DEFAULT_INDEX_PATH
-from skills.student_qa.scripts.regulations.hybrid_retrieval import HybridRegulationRetriever
-from skills.student_qa.scripts.regulations.retrieval import LinearGraphRetriever
+from app.skill_runtime.student_qa.regulations.embedding_index import DEFAULT_INDEX_PATH
+from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.core.settings import AppSettings
 from scripts.eval_regulations import load_cases
 from scripts.source_refs import reference

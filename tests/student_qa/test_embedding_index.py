@@ -5,8 +5,8 @@ import unittest
 
 import numpy as np
 
-from skills.student_qa.scripts.regulations.embedding_index import EmbeddingIndexError, build_index, load_index
-from skills.student_qa.scripts.regulations.retrieval import Passage
+from app.skill_runtime.student_qa.regulations.embedding_index import EmbeddingIndexError, build_index, load_index
+from app.skill_runtime.student_qa.regulations.retrieval import Passage
 
 
 def passage(pid: str, text: str) -> Passage:

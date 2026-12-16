@@ -13,7 +13,7 @@ from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
-from skills.student_qa.scripts.regulations.routing import QuestionRouter
+from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 from app.schemas import RetrievalMode
 from app.core.tasks.intent_schema import Intent
 

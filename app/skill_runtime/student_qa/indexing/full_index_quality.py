@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from skills.student_qa.scripts.indexing.indexing_quality import ExtractionQualityError, validate_community_report
+from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, validate_community_report
 
 
 def invalid_report_ids(reports):

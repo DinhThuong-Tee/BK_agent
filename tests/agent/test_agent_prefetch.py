@@ -19,10 +19,10 @@ from app.core.agent import tools as agent_tools
 from app.core.persona.personalization import SearchProfile, search_profile
 from app.core.skills.api import AgentTool, ToolArguments
 from app.schemas import RetrievalMode
-from skills.student_qa.scripts import agent_tools as qa_tools
-from skills.student_qa.scripts.regulations import search as search_module
-from skills.student_qa.scripts.retrieval import api as retrieval_api
-from skills.student_qa.scripts.runtime_service import service
+from app.skill_runtime.student_qa import agent_tools as qa_tools
+from app.skill_runtime.student_qa.regulations import search as search_module
+from app.skill_runtime.student_qa.retrieval import api as retrieval_api
+from app.skill_runtime.student_qa.runtime_service import service
 from tests.agent.test_agent_main_path import Decisions, ask, client, flag, regulations  # noqa: F401 - fixtures
 
 REAL_PREFETCH = agent_tools.prefetch  # imported before conftest swaps it for a no-op in each test
