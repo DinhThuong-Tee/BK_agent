@@ -71,15 +71,22 @@ class _LazyMcpServer:
     def __init__(self, results_dir):
         self._results_dir, self._client = results_dir, None
 
-    def post(self, *args, **kwargs):
+    def _built(self):
         if self._client is None:
             from app.core.mcp import server_link
             from app.main import app
             from mcp_servers.core import in_process
 
             self._client = in_process.client(app, self._results_dir, server_link.KEY)
+        return self._client
+
+    def post(self, *args, **kwargs):
         kwargs.pop("timeout", None)  # a TestClient has no per-request timeout
-        return self._client.post(*args, **kwargs)
+        return self._built().post(*args, **kwargs)
+
+    def get(self, *args, **kwargs):  # /readyz, for the MCP page's state of the server
+        kwargs.pop("timeout", None)
+        return self._built().get(*args, **kwargs)
 
 
 @pytest.fixture(scope="session")

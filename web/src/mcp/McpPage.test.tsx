@@ -53,6 +53,20 @@ describe("McpPage", () => {
     expect(screen.queryByText("Đang chờ bạn duyệt")).toBeNull();
   });
 
+  it("reads the MCP server mcp_servers: its state and its tools (đợt 2)", async () => {
+    const central = { name: "mcp_servers", url: "http://127.0.0.1:8001/mcp", always: "Luôn gọi được",
+      status: { running: true, ready: true, version: "1.0.0", served: 1, rejected: [], app_upstream: null },
+      tools: [{ name: "get_gpa", full_name: "mcp__mcp_servers__get_gpa", title: "GPA", description: "", skills: [],
+                group: "academic_progress", runs: "app", drafts: false, read_only: true, served: true }],
+      groups: [{ name: "academic_progress", title: "Tiến độ học tập", description: "", external: false }] };
+    server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,
+             "GET /v1/mcp/calls": () => ({ calls: [] }), "GET /v1/mcp/server": () => central });
+    render(<McpPage />);
+    const panel = await screen.findByRole("article", { name: "MCP server mcp_servers" });
+    expect(within(panel).getByText("Đang chạy · 1/1 tool được phục vụ · phiên bản 1.0.0")).toBeTruthy();
+    expect(within(panel).getByText("mcp__mcp_servers__get_gpa")).toBeTruthy();
+  });
+
   it("opens the whole tool in a popup from «Sửa» and closes it with «Hủy»", async () => {
     server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS, "GET /v1/mcp/calls": () => ({ calls: [] }) });
     render(<McpPage />);

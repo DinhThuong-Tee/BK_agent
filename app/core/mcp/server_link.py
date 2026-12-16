@@ -41,6 +41,7 @@ HEADER = "X-BK-Agent-Key"
 KEY = os.environ.get("MCP_APP_KEY", "").strip() or secrets.token_urlsafe(32)
 DOWN = (f"Server MCP mcp_servers chưa chạy ở {HOST}:{PORT}: mở lại app BK-Agent (app tự mở server), hoặc chạy "
         "`python -X utf8 -m mcp_servers.server`.")
+READY_TIMEOUT = 2.0
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 _state: dict = {"client": None, "process": None, "job": None, "stamp": None, "manifests": {}}
@@ -117,6 +118,19 @@ def call(tool: str, arguments: dict) -> dict:
     message = error.get("message") or body.get("detail") or f"HTTP {response.status_code}"
     hint = error.get("hint")
     return _failure(f"{message} {hint}".strip() if hint else str(message), str(error.get("error_code") or "UNAVAILABLE"))
+
+
+def readiness() -> dict | None:
+    """The server's ``/readyz`` (tools served, tools left out with why, the app upstream), or None when it does not
+    answer: the MCP page's status of the server. A short timeout, so the page never waits on a server that is down."""
+    import httpx
+
+    try:
+        response = _client().get("/readyz", timeout=READY_TIMEOUT)
+        body = response.json()
+    except (httpx.HTTPError, ValueError):
+        return None
+    return body if isinstance(body, dict) else None
 
 
 def _port_free() -> bool:

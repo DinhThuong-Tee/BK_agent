@@ -40,3 +40,12 @@ export function paramLabel(param: Param): string {
 }
 /** Lower-case words joined by single "_": the "__" of mcp__<server>__<tool> stays unambiguous (catalog.NAME). */
 export const NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
+// The MCP server mcp_servers (GET /v1/mcp/server, app/core/mcp/server_page.py): its tools from their tool.yaml and
+// its state from its own /readyz. served: null when the server does not answer. group: the «Cho agent ngoài gọi»
+// switch of the tool ("" = always callable, ping).
+export type ServerTool = { name: string; full_name: string; title: string; description: string; skills: string[];
+                           group: string; runs: "local" | "app"; drafts: boolean; read_only: boolean; served: boolean | null };
+export type SwitchGroup = { name: string; title: string; description: string; external: boolean };
+export type CentralServer = { name: string; url: string; always: string; tools: ServerTool[]; groups: SwitchGroup[];
+                              status: { running: boolean; ready: boolean; version: string | null; served: number;
+                                        rejected: { tool: string; reasons: string[] }[]; app_upstream: unknown } };

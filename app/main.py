@@ -27,7 +27,7 @@ from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
 from app.core.models import ollama as ollama_setup
 from app.core.memory import routes as memory_routes
-from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, skill_api
+from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, skill_api
 from app.core.persona import personalization_routes
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from app.skill_runtime.student_qa.retrieval import sources as source_routes
@@ -76,6 +76,7 @@ app.include_router(telegram_routes.router)
 app.include_router(ics_export.router)
 app.include_router(wayfinding_routes.router)
 app.include_router(mcp_routes.router)
+app.include_router(mcp_server_page.router)
 app.include_router(skill_api.router)
 app.include_router(mcp_drafts.router)
 mcp_client.attach(mcp_routes.forwarder(app))  # the agent loop calls MCP-only tools in process (docs/mcp_plan.md M4)

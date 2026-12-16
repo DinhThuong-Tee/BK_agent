@@ -42,7 +42,7 @@ ENGINE = {f"app.core.{name}" for name in (
     "chat.follow_up", "chat.main_path", "agent.runtime", "agent.tools", "agent.prompt_builder", "agent.system_prompt", "agent.answer", "agent.mcp_tools", "agent.calls", "agent.read_cache", "skills.bridge", "persona.identity",
     "memory.context", "memory.tool", "memory.review", "memory.recall")}
 COMPOSITION = {"app.main", "app.web_routes", "app.core.chat.api", "app.core.chat.routes", "app.core.chat.commands",
-               "app.core.models.routes", "app.core.persona.personalization_routes", "app.core.memory.routes", "app.core.mcp.routes", "app.core.mcp.skill_api", "app.core.mcp.drafts",
+               "app.core.models.routes", "app.core.persona.personalization_routes", "app.core.memory.routes", "app.core.mcp.routes", "app.core.mcp.server_page", "app.core.mcp.skill_api", "app.core.mcp.drafts",
                "skills.registry"}
 PACKAGE_KINDS = {"contracts": "contracts", "db": "platform", "agent": "platform"}
 

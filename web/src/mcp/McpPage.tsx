@@ -8,6 +8,7 @@ import { Shell } from "../layout/Shell";
 import { Icons } from "../layout/icons";
 import { ToolDialog } from "./ToolDialog";
 import { ToolEditor } from "./ToolEditor";
+import { McpServerPanel } from "./McpServerPanel";
 import { NAME, type Endpoint, type PendingCall, type RemoteTool, type Server, type Tool } from "./types";
 import { askConfirm } from "../layout/popup";
 
@@ -229,6 +230,7 @@ export function McpPage() {
           </div></div>
           <Explainer />
           <Approvals calls={calls} busy={busy} onStep={step} />
+          <McpServerPanel onMessage={setMessage} />
           <div className="connections-toolbar">
             <p className="mcp-muted">Thư mục <code>mcp_servers/</code> · {servers?.length ?? 0} server</p>
             <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>{Icons.mcp}<span>Thêm MCP server</span></button>

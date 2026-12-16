@@ -55,5 +55,9 @@ Nền trước đợt: 3417 test qua, 1 hỏng (`test_corpus_moved_links`, của
 - [x] B. Mô tả tool của vòng agent chuyển vào `tool.yaml` (khối `agent_prompt`: mô tả, inputSchema, thứ tự của
   31 tool đọc của server cũ; D28); `mcp_tools._build` không còn đọc server cũ. Prompt giống golden từng byte, cả khi
   không còn server cũ nào (`test_main_path_prompt_golden_needs_no_old_builtin_server`, so `bytes`); R15 đóng, không cần eval
-- [ ] C. Trang MCP đọc server mới (37 tool, trạng thái), test trang, E2E
+- [x] C. Trang MCP đọc server mới: `GET /v1/mcp/server` (`app/core/mcp/server_page.py`: 37 tool từ `tool.yaml`,
+  trạng thái từ `/readyz` của 8001, nhóm theo công tắc), `PUT /v1/mcp/server/switches/<nhóm>`; trang hiện
+  `McpServerPanel.tsx` (đang chạy/chưa chạy, tool bị loại, tool theo nhóm với công tắc, lệnh kết nối). Test:
+  `tests/core/test_mcp_server_page.py` (7), `McpServerPanel.test.tsx` (4), `McpPage.test.tsx` (+1); E2E
+  `tests/core/test_mcp_server_e2e.py` qua; golden tập route thêm hai route (có chủ đích)
 - [ ] D. Tag `pre-remove-old-servers`; gỡ tab MCP cũ và 13 server cũ; grep sạch; test, lint, E2E, vòng agent mẫu
