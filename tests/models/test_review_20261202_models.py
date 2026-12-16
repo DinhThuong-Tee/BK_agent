@@ -18,7 +18,7 @@ from app.core.models import router as model_router
 from app.core.tasks.helpers import reply
 from app.main import app
 from skills.custom_skills.scripts import skills
-from skills.document_reader.scripts import ocr
+from mcp_servers.services.document_reader import ocr
 from skills.study_projects.scripts import project_advisor
 from uuid import uuid4
 

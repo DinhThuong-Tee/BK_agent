@@ -7,7 +7,7 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from skills.document_reader.scripts import ocr
+from mcp_servers.services.document_reader import ocr
 from mcp_servers.services.personal_calendar.models import Lesson, parse_text
 
 

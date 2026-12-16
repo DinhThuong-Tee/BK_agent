@@ -10,7 +10,7 @@ description: >
 skills: [document-reader]
 endpoint: { method: POST, path: /tools/ocr_image }
 handler: handler:run
-upstream: "logic: skills/document_reader/scripts/ocr.read_image_bytes(allow_remote=False); Tesseract trên máy"
+upstream: "logic: mcp_servers/services/document_reader/ocr.read_image_bytes(allow_remote=False); Tesseract trên máy"
 inputSchema:
   type: object
   properties:

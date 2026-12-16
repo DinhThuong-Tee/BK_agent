@@ -1,4 +1,4 @@
-"""Reading images (skills/document_reader/scripts/ocr.py): plan items R6 (consent before the outside vision service)
+"""Reading images (mcp_servers/services/document_reader/ocr.py): plan items R6 (consent before the outside vision service)
 and R7 (a real OCR run on a sample image, no API)."""
 import io
 from types import SimpleNamespace
@@ -9,7 +9,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from skills.document_reader.scripts import ocr
+from mcp_servers.services.document_reader import ocr
 
 VISION_ENV = {"VISION_API_KEY": "test-key", "VISION_BASE_URL": "https://vision.example/v1", "VISION_MODEL": "reader"}
 

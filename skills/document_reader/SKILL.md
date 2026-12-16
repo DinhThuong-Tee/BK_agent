@@ -37,10 +37,11 @@ Code đọc dùng lại được của skill này là tool MCP của server `doc
 ## Code (`scripts/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__ocr_image`: chạy
-Tesseract trong tiến trình server, không bao giờ gửi ảnh cho model đọc ảnh; `api_tools.py` đã deprecated.
+Tesseract trong tiến trình server, không bao giờ gửi ảnh cho model đọc ảnh; `api_tools.py` đã deprecated. Code đọc ảnh
+(`ocr.py`) nằm ở `mcp_servers/services/document_reader/`.
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 
+- `api_tools.py`
 - `attachments.py`
-- `ocr.py`
 - `skill.py`

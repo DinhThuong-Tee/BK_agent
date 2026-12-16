@@ -15,7 +15,7 @@ import binascii
 from pydantic import Field
 
 from app.core.skills.api import AgentTool, ToolArguments, ToolRetry
-from skills.document_reader.scripts import ocr
+from mcp_servers.services.document_reader import ocr
 
 MAX_BYTES = 5 * 1024 * 1024
 

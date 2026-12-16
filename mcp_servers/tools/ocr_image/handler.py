@@ -1,6 +1,6 @@
 """Tool ``ocr_image`` (skill document-reader), ``runs: local``. Same as the app's ``ocr_image``
 (skills/document_reader/scripts/api_tools.py): only the local Tesseract reads the image
-(``ocr.read_image_bytes(allow_remote=False)``), never a vision model, since the student agrees to that per upload
+(``ocr.read_image_bytes(allow_remote=False)``, mcp_servers/services/document_reader/ocr.py), never a vision model, since the student agrees to that per upload
 only. What the app refused (``ToolRetry``, an ``HTTPException`` of the OCR) is an error here with the same words.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import binascii
 from fastapi import HTTPException
 
 from mcp_servers.core.errors import ErrorCode, ToolError
-from skills.document_reader.scripts import ocr
+from mcp_servers.services.document_reader import ocr
 
 MAX_BYTES = 5 * 1024 * 1024
 CODES = {413: ErrorCode.INVALID_INPUT, 415: ErrorCode.INVALID_INPUT, 422: ErrorCode.INVALID_INPUT,

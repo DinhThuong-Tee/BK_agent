@@ -9,7 +9,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app import chat_store
 from app.db.repositories import project_store
-from skills.document_reader.scripts.ocr import read_image_bytes
+from mcp_servers.services.document_reader.ocr import read_image_bytes
 from skills.study_projects.scripts.project_documents import MAX_UPLOAD_BYTES, extract_document
 
 
@@ -45,7 +45,7 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
         if len(text) > 30000:
             raise HTTPException(413, "Nội dung văn bản tối đa 30.000 ký tự.")
     elif media_type in {"image/png", "image/jpeg", "application/octet-stream", ""}:
-        # The page sends X-Allow-Remote-OCR: 1 only after the student agreed to a 428 question (ocr.py, plan R6).
+        # The page sends X-Allow-Remote-OCR: 1 only after the student agreed to a 428 question (mcp_servers/services/document_reader/ocr.py, plan R6).
         consent = {"allow_remote": True} if request.headers.get("x-allow-remote-ocr") == "1" else {}
         text = await run_in_threadpool(read_image_bytes, bytes(data), **consent)
     else:

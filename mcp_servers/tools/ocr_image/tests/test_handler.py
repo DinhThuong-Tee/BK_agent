@@ -15,7 +15,8 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.executor import Executor
 from mcp_servers.core.registry import load
 from mcp_servers.tools.ocr_image import handler
-from skills.document_reader.scripts import api_tools, ocr
+from mcp_servers.services.document_reader import ocr
+from skills.document_reader.scripts import api_tools
 
 
 def png(text: str = "IT1110 Tin hoc dai cuong") -> str:
