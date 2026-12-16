@@ -14,9 +14,32 @@ description: |
 
 Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện chat.
 
+## MCP server `mcp_servers`
+
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+
+| Bước | Tool | Tham số | Khi nào |
+|---|---|---|---|
+| 1 | `mcp__mcp_servers__list_user_skills` | — | Skill người dùng đã cài |
+| 2 | `mcp__mcp_servers__list_skills` | — | Mọi skill có sẵn (tool chung) |
+
+| error_code | Làm gì |
+|---|---|
+| `INVALID_INPUT` | Sửa theo `hint`, gọi lại một lần |
+| `NOT_FOUND` | Báo không thấy, không đoán |
+| `TIMEOUT` | Tool đọc: gọi lại một lần; tool nháp: không |
+| `UPSTREAM_ERROR` | App (cổng 8000) chưa chạy: báo sinh viên |
+| `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
+| `INTERNAL` | Báo lỗi, không gọi lại |
+
+| Script cũ | Tool mới |
+|---|---|
+| `skills/custom_skills/scripts/agent_tools.py` | `mcp__mcp_servers__list_user_skills` |
+| `skills/custom_skills/scripts/skill_routes.py` | `mcp__mcp_servers__list_skills` |
+
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill: dòng đầu là câu tóm tắt, rồi tới «Dùng khi» và «Không dùng khi»; cả đoạn đi vào prompt hiểu ý định (khối "Các skill").
+`description` ở đầu file là điều kiện gọi skill.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
@@ -37,23 +60,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Code đọc dùng lại được của skill này là tool MCP của server `custom_skills` (`mcp_servers/custom_skills/`, `http://127.0.0.1:8000/mcp/custom_skills`). Agent cần việc nào thì gọi tool đó, không chạy thẳng script:
+Tool MCP cũ của app (server `custom_skills`, `http://127.0.0.1:8000/mcp/custom_skills`), không chạy thẳng script: `mcp__custom_skills__list_user_skills`.
 
-- `mcp__custom_skills__list_user_skills`: Liệt kê các skill mở rộng (skill ZIP của người dùng) đang bật: id, tên, mô tả.
+## Code
 
-## Code (`app/skill_runtime/custom_skills/`)
-
-Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_user_skills`
-(chuyển về app, cần app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.
-
-Việc của từng tệp ghi ở docstring đầu tệp.
-
-- `agent_tools.py`
-- `routing.py`
-- `sandbox.py`
-- `script_runs.py`
-- `skill.py`
-- `skill_package.py`
-- `skill_router.py`
-- `skill_routes.py`
-- `skills.py`
+`app/skill_runtime/custom_skills/` (app); việc của từng tệp ghi ở docstring đầu tệp.
