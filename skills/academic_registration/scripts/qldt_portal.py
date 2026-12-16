@@ -347,7 +347,7 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
 
     def _my_timetable(self, wait_for_sign_in=0, should_stop=None):
         """Read only: the student's own table "Thời khoá biểu" (/students/learn/timetable), as its column titles and,
-        per row, each cell's lines (skills/timetable_lookup/scripts/portal_timetable.py reads them).
+        per row, each cell's lines (app/skill_runtime/timetable_lookup/portal_timetable.py reads them).
 
         The page opens in a tab of its own, closed afterwards, so a registration dialog waiting for reCAPTCHA in the
         main tab stays open. Nothing is clicked or typed; the script only reads the table's text."""

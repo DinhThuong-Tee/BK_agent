@@ -18,7 +18,7 @@ from app.core.tasks.intent_schema import Intent
 from skills.student_qa.scripts import service as service_module
 from skills.student_qa.scripts.retrieval import api as retrieval_api
 from skills.student_qa.scripts.runtime_service import service
-from skills.timetable_lookup.scripts import agent_tools as timetable_tools
+from app.skill_runtime.timetable_lookup import agent_tools as timetable_tools
 from tests.student_qa.test_retrieval_api import searched
 
 NOW = datetime(2026, 12, 3, 9, 30, tzinfo=LOCAL_TZ)

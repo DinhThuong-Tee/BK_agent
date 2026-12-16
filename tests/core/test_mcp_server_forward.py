@@ -43,7 +43,7 @@ from mcp_servers.tools.search_project_documents import handler as search_project
 from mcp_servers.tools.search_regulations import handler as search_regulations
 from skills.academic_registration.scripts import qldt_portal
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.timetable_lookup.scripts import portal_timetable
+from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}

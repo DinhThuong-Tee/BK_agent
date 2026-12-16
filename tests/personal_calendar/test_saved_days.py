@@ -95,7 +95,7 @@ def test_homnay_is_no_longer_a_command(saved):
 def test_a_plain_question_takes_the_keyword_route(saved):
     """«hôm nay học gì» reads the saved days and «xuất lịch học» offers the .ics, without the intent model."""
     from app.core.skills.api import Turn
-    from skills.timetable_lookup.scripts import routing
+    from app.skill_runtime.timetable_lookup import routing
     turn = Turn(question="hôm nay học gì")
     found = routing.match(turn)
     assert found is not None and found.label == "timetable"

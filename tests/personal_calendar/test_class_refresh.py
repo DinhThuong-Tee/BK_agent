@@ -23,7 +23,7 @@ from skills.academic_registration.scripts import task_registration
 from mcp_servers.services.academic_registration import timetable
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH
-from skills.timetable_lookup.scripts import task_refresh
+from app.skill_runtime.timetable_lookup import task_refresh
 from mcp_servers.services.timetable_lookup import compare
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
@@ -72,7 +72,7 @@ def say(http, session, text, **extra):
 
 def draft_refresh(session):
     """The agent loop's draft_timetable_file_refresh, its draft through the TaskAgent as the loop hands it over."""
-    from skills.timetable_lookup.scripts import agent_tools
+    from app.skill_runtime.timetable_lookup import agent_tools
     drafted = agent_tools.draft_file_refresh(agent_tools.NoArguments())
     assert drafted.intent == Intent(action="calendar_update", continuation=False, query=CLASS_REFRESH)
     request = ChatRequest(question="sửa lịch học theo file", session_id=session, request_id=str(uuid4()))

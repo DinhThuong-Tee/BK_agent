@@ -12,7 +12,7 @@ from app.core.skills.api import AgentTool, Skill, ToolArguments
 from skills import registry
 from app.skill_runtime.academic_progress import agent_tools as progress_tools
 from skills.custom_skills.scripts import agent_tools as user_skill_tools
-from skills.timetable_lookup.scripts import agent_tools as timetable_tools
+from app.skill_runtime.timetable_lookup import agent_tools as timetable_tools
 
 NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
 # The skills' reading tools in catalogue order (skills/registry.py), skill_view, the drafting tools, ask, finish.

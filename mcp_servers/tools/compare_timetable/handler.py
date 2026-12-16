@@ -1,5 +1,5 @@
 """Tool ``compare_timetable`` (skill timetable-lookup). Same result as the app's ``compare_timetable``
-(skills/timetable_lookup/scripts/api_tools.py, deprecated): compare.answer, the saved classes against the term's file.
+(app/skill_runtime/timetable_lookup/api_tools.py, deprecated): compare.answer, the saved classes against the term's file.
 """
 from __future__ import annotations
 

@@ -84,7 +84,7 @@ def test_only_the_compare_words_ask_for_it():
 
 
 def test_a_new_file_is_compared_once_at_the_next_turn(setup):
-    from skills.timetable_lookup.scripts import task_compare
+    from app.skill_runtime.timetable_lookup import task_compare
     write, events = setup
     events.append(saved("700001"))
     hook = task_compare.TimetableChangeNoticesMixin()
@@ -101,7 +101,7 @@ def test_a_new_file_is_compared_once_at_the_next_turn(setup):
 
 def test_a_plain_question_runs_the_comparison(setup):
     from app.core.skills.api import Turn
-    from skills.timetable_lookup.scripts import routing
+    from app.skill_runtime.timetable_lookup import routing
     write, events = setup
     write(row("700001", "IT1110", room="D9-105"))
     events.append(saved("700001"))

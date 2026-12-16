@@ -10,7 +10,7 @@ description: >
 skills: [timetable-lookup]
 endpoint: { method: POST, path: /tools/read_portal_timetable }
 handler: handler:run
-upstream: "app: POST /v1/tools/timetable-lookup/read_portal_timetable (skills/timetable_lookup/scripts/portal_timetable.read)"
+upstream: "app: POST /v1/tools/timetable-lookup/read_portal_timetable (app/skill_runtime/timetable_lookup/portal_timetable.read)"
 inputSchema:
   type: object
   properties: {}

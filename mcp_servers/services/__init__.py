@@ -7,7 +7,7 @@ does; no code here.
 - ``study_profile``: the private study graph, its reads, the registration checks and event occurrences (moved from
   app/skill_runtime/study_profile/ on 2026-12-16).
 - ``timetable_lookup``: the timetable file lookup, the saved classes of a day or week, and their comparison (moved
-  from skills/timetable_lookup/scripts/ on 2026-12-16).
+  from app/skill_runtime/timetable_lookup/ on 2026-12-16).
 - ``academic_progress``: the CPA estimate from the saved grades (moved from app/skill_runtime/academic_progress/).
 - ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
   skills/academic_registration/scripts/).

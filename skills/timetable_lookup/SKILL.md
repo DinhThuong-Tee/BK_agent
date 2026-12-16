@@ -31,7 +31,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
    (skill Chỉ đường, `mcp_servers/services/wayfinding/transfers.py`). Lịch cá nhân khác không hiện ở đây.
 5. «Xuất / tải lịch học» (hoặc «ics», «tải file»; tool `export_class_calendar`): nút «Tải tệp lịch học (.ics)» (action `file_download`) tới
    `GET /v1/calendar/classes.ics` của skill Lịch cá nhân; trang hỏi nơi lưu, app không gửi tệp đi đâu.
-6. Thời khóa biểu trên QLĐT (`scripts/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang
+6. Thời khóa biểu trên QLĐT (`app/skill_runtime/timetable_lookup/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang
    «Thời khoá biểu», `/students/learn/timetable`), đọc trong cửa sổ Chrome của app (`qldt_portal._my_timetable`, tab
    riêng, chỉ đọc). Chưa đăng nhập thì app đưa cửa sổ lên trước và chờ tối đa 2 phút, đăng nhập xong thì tự đọc tiếp;
    Dừng cắt lúc chờ. Câu trả lời là bảng lớp (thứ, giờ, tuần, phòng), các thay đổi QLĐT ghi cho buổi sắp tới, và lời
@@ -43,7 +43,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
    «Buổi học ngày dd-mm-yyyy, từ HH:MM … nghỉ» không có nhắc: ngày đó ghi vào ghi chú lịch «Nghỉ theo QLĐT: …» và
    bị bỏ khỏi chuỗi lặp (EXDATE, như ngày lễ); bản nháp ghi «dd/mm (nghỉ theo QLĐT)». Dòng có cả đổi phòng, đổi
    giờ, chuyển hay học bù chưa được đọc, chỉ hiện trong câu trả lời.
-8. Cập nhật lịch học theo QLĐT (`scripts/task_refresh.py`, như bản nháp sửa theo file nhưng nguồn là QLĐT): luôn đọc lại cổng,
+8. Cập nhật lịch học theo QLĐT (`app/skill_runtime/timetable_lookup/task_refresh.py`, như bản nháp sửa theo file nhưng nguồn là QLĐT): luôn đọc lại cổng,
    rồi lập bản nháp sửa phòng, giờ, tuần học và thêm các buổi QLĐT mới ghi «nghỉ» (không nhắc) cho lịch nhắc của lớp
    đã có trong lịch; giữ ID, tên, phút nhắc và bản sao Google. Lưu chỉ sau «Cho phép một lần». Lớp không còn trên
    QLĐT chỉ được nêu (gợi ý xóa), không tự xóa; lớp QLĐT không ghi lịch cố định thì không sửa. Lưu ý: lập bản nháp
@@ -55,17 +55,17 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   lưu còn buổi từ hôm nay (có mã lớp) với file TKB của kỳ trong `data/tkb`, báo đổi giờ, phòng, tuần học, trạng thái
   hủy, lớp không còn trong file và buổi file có thêm. Chỉ đọc, không sửa lịch: sửa thì qua tác vụ lịch (bản nháp →
   «Cho phép một lần»)
-- Bản nháp sửa theo file (`scripts/task_refresh.py`, tool `draft_timetable_file_refresh`, TaskAgent `calendar_update`
+- Bản nháp sửa theo file (`app/skill_runtime/timetable_lookup/task_refresh.py`, tool `draft_timetable_file_refresh`, TaskAgent `calendar_update`
   không gọi mô hình): bản nháp sửa phòng,
   giờ và tuần học của các lịch nhắc Telegram của lớp (còn buổi, có mã lớp) theo file TKB, dựng lại bằng đúng đường «đưa
   lớp vào lịch»; giữ ID, tên, phút nhắc và bản sao Google. Lưu chỉ sau «Cho phép một lần» (danh sách nằm trong hash
   xác nhận, khóa `class_refresh`); lịch đã đổi sau khi lập nháp thì bỏ qua. Lớp hủy/không còn trong file, lớp khác số
   buổi và lớp chỉ trong hồ sơ học tập không vào nháp
-- Tự báo (hook `turn_notices`, `scripts/task_compare.py`): khi file TKB mới nhất trong `data/tkb` đổi (tên, thời điểm
+- Tự báo (hook `turn_notices`, `app/skill_runtime/timetable_lookup/task_compare.py`): khi file TKB mới nhất trong `data/tkb` đổi (tên, thời điểm
   sửa, kích thước), lượt chat kế tiếp ở bất kỳ cuộc trò chuyện nào chạy phần đối chiếu và báo một lần các lớp đã lưu
   lệch với file (tối đa 8 dòng, rồi «xem lại: nhắn “đối chiếu lịch học”»). Dấu file đã xét lưu ở
   `data/timetable-compare-seen.json`; file khớp hay chưa lưu lớp nào thì im lặng
-- Route từ khóa (thứ tự 55, `scripts/routing.py`), chạy trước mô hình hiểu ý định: câu có mốc ngày/tuần và ý hỏi lịch
+- Route từ khóa (thứ tự 55, `app/skill_runtime/timetable_lookup/routing.py`), chạy trước mô hình hiểu ý định: câu có mốc ngày/tuần và ý hỏi lịch
   học («hôm nay học gì», «tuần 12 học những môn gì», «lịch học tuần này») chạy `saved_days`; «xuất / tải lịch học»
   ra nút tải `.ics`; «đối chiếu / so sánh / kiểm tra lịch học», «lịch học có bị đổi phòng / lớp nào bị hủy trong
   tkb mới» chạy phần đối chiếu (câu sửa «đổi phòng lịch học … thành …» không khớp). Câu tạo, sửa, xóa, nhắc, đưa lịch lên Google, «trong lịch của mình», lịch thi, học kỳ và tư
@@ -99,7 +99,7 @@ Logic tra TKB (`lookup.py`), lịch học đã lưu theo ngày/tuần (`saved_da
 (`compare.py`) nằm ở `mcp_servers/services/timetable_lookup/` (chuyển khỏi skill ngày 2026-12-16,
 `docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng sáu tool này: `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` (chạy trong tiến trình server, chỉ đọc), `mcp__mcp_servers__read_portal_timetable` (chuyển về app, cần app đang chạy), `mcp__mcp_servers__draft_portal_timetable_calendar` và `mcp__mcp_servers__draft_portal_timetable_refresh` (chuyển về app: bản nháp chờ «Cho phép một lần» trên trang MCP; chỉ chạy khi server `timetable_lookup` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
 
-`scripts/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
+`app/skill_runtime/timetable_lookup/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
 
 - `agent_tools.py`
 - `api_tools.py` (deprecated)

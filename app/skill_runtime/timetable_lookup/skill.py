@@ -5,19 +5,19 @@ main path, and a keyword route (routing.py) answers «hôm nay học gì» / «x
 /tkb and /homnay commands are gone (owner, 2026-12-11).
 """
 from app.core.skills.api import Route, Skill, Stage
-from skills.timetable_lookup.scripts import routing
-from skills.timetable_lookup.scripts.agent_tools import (DRAFT_PORTAL_TIMETABLE_CALENDAR, DRAFT_PORTAL_TIMETABLE_REFRESH,
+from app.skill_runtime.timetable_lookup import routing
+from app.skill_runtime.timetable_lookup.agent_tools import (DRAFT_PORTAL_TIMETABLE_CALENDAR, DRAFT_PORTAL_TIMETABLE_REFRESH,
                                                          DRAFT_TIMETABLE_FILE_REFRESH, EXPORT_CLASS_CALENDAR,
                                                          READ_PORTAL_TIMETABLE, READ_TIMETABLE)
-from skills.timetable_lookup.scripts.task_compare import TimetableChangeNoticesMixin
-from skills.timetable_lookup.scripts.task_refresh import ClassRefreshMixin
+from app.skill_runtime.timetable_lookup.task_compare import TimetableChangeNoticesMixin
+from app.skill_runtime.timetable_lookup.task_refresh import ClassRefreshMixin
 
 
 class TimetableTaskMixin(ClassRefreshMixin, TimetableChangeNoticesMixin):
     """The class refresh drafts (task_refresh.py) and the notice of a changed timetable file (task_compare.py)."""
 
 
-from skills.timetable_lookup.scripts.api_tools import CLASSES_ON, COMPARE_TIMETABLE
+from app.skill_runtime.timetable_lookup.api_tools import CLASSES_ON, COMPARE_TIMETABLE
 
 SKILL = Skill(
     id='timetable-lookup',

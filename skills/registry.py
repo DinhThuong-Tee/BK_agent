@@ -30,7 +30,7 @@ from skills.student_requests.scripts.skill import SKILL as STUDENT_REQUESTS
 from app.skill_runtime.student_workflows.skill import SKILL as STUDENT_WORKFLOWS
 from app.skill_runtime.study_profile.skill import SKILL as STUDY_PROFILE
 from app.skill_runtime.study_projects.skill import SKILL as STUDY_PROJECTS
-from skills.timetable_lookup.scripts.skill import SKILL as TIMETABLE_LOOKUP
+from app.skill_runtime.timetable_lookup.skill import SKILL as TIMETABLE_LOOKUP
 from app.skill_runtime.wayfinding.skill import SKILL as WAYFINDING
 
 STORE = Path(__file__).resolve().parent

@@ -137,7 +137,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
     # The owner's data/tkb files and the mark of the last one compared (timetable_lookup/task_compare.py) stay out.
     from mcp_servers.services.academic_registration import timetable
-    from skills.timetable_lookup.scripts import task_compare
+    from app.skill_runtime.timetable_lookup import task_compare
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
     monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")

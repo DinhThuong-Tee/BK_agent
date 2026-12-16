@@ -29,7 +29,7 @@ from mcp_servers.services.academic_registration import timetable
 from skills.personal_calendar.scripts import telegram_calendar
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
-from skills.timetable_lookup.scripts import portal_timetable
+from app.skill_runtime.timetable_lookup import portal_timetable
 from mcp_servers.services.timetable_lookup import compare
 from mcp_servers.services.wayfinding import next_class
 

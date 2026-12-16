@@ -132,7 +132,7 @@ Các order 10–72 đã dùng (`actions` trong các `SKILL.md`), nên skill mớ
 
 **Bản đầu của 3.1 và 3.2 (27/11/2026).** Hai skill chạy **chỉ bằng lệnh**: cờ mới `Skill.model_invocable=False` giữ chúng ngoài khối "Các skill" của prompt hiểu ý định, nên golden prompt không đổi; registry từ chối skill chỉ-lệnh nào khai action, dòng prompt hay route từ khóa. Chưa có action `progress_report` / `timetable_lookup`; chúng sẽ được thêm cùng lần eval Đ2.
 - Tiến độ học tập (`app/skill_runtime/academic_progress/progress.py`): đọc bảng quy đổi và quy tắc CPA từ văn bản đang ghi "hiện hành" trong `input/` (hiện là QĐ 5445 Điều 5 và Điều 7), tính CPA theo tín chỉ, tín chỉ tích lũy (môn khác F), liệt kê môn bị loại. Không có bảng thì từ chối, không đưa số. Ca đã có test: PRG-01, 02, 03, 06, 07. **Chưa làm:** GPA theo kỳ, học lại (PRG-08), ngưỡng theo khóa (PRG-09), giả định A1 (PRG-05), loại học phần ngoài CTĐT; bản đầu ghi rõ các giả định đó trong câu trả lời.
-- Tra thời khóa biểu (`skills/timetable_lookup/scripts/lookup.py`): đọc qua `academic_registration.timetable`, lọc theo mã lớp, mã học phần, thứ, buổi; tối đa 15 lớp; lớp TN hiện kèm lớp chính. Ca đã có test: TKB-01, 02, 03, 05, 06. **Chưa làm:** lọc lại trên kết quả trước (`last_lookup`), handoff sang đăng ký hay lịch (hiện chỉ gợi ý nhờ đăng ký).
+- Tra thời khóa biểu (`app/skill_runtime/timetable_lookup/lookup.py`): đọc qua `academic_registration.timetable`, lọc theo mã lớp, mã học phần, thứ, buổi; tối đa 15 lớp; lớp TN hiện kèm lớp chính. Ca đã có test: TKB-01, 02, 03, 05, 06. **Chưa làm:** lọc lại trên kết quả trước (`last_lookup`), handoff sang đăng ký hay lịch (hiện chỉ gợi ý nhờ đăng ký).
 - Ca bẫy định tuyến PRG-04 và TKB-04 chỉ kiểm được sau khi skill vào prompt (Đ2).
 
 ---
@@ -289,7 +289,7 @@ Không có bản nháp. Sinh viên sửa điểm trong câu là việc ghi dữ 
 ### 3.2. timetable-lookup (Tra cứu thời khóa biểu)
 
 **Skill:** `timetable-lookup` · **Mức rủi ro cả skill:** read_only
-**Gọi:** nhờ bằng lời · **Action:** `timetable_lookup` · **Mã:** `skills/timetable_lookup/scripts/` (`skill.py`, `lookup.py`); dùng lại `academic_registration/timetable.py` (`load`, `rows_from_table`, `missing_term_note`); `requires=("academic-registration",)`
+**Gọi:** nhờ bằng lời · **Action:** `timetable_lookup` · **Mã:** `app/skill_runtime/timetable_lookup/` (`skill.py`, `lookup.py`); dùng lại `academic_registration/timetable.py` (`load`, `rows_from_table`, `missing_term_note`); `requires=("academic-registration",)`
 **Loại đặc tả:** hành vi mong muốn
 
 #### 1. Tác nhân

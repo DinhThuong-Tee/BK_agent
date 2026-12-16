@@ -1,5 +1,5 @@
 """Tool ``classes_on`` (skill timetable-lookup). Same result as the app's ``classes_on``
-(skills/timetable_lookup/scripts/api_tools.py, deprecated): saved_days.answer on the saved calendars in data/.
+(app/skill_runtime/timetable_lookup/api_tools.py, deprecated): saved_days.answer on the saved calendars in data/.
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.tests.timetable_cases import SEMESTERS, use_timetable
 from mcp_servers.tools.compare_timetable import handler
-from skills.timetable_lookup.scripts import api_tools
+from app.skill_runtime.timetable_lookup import api_tools
 
 CONTEXT = SimpleNamespace(config=Config())
 

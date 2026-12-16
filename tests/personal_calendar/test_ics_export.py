@@ -79,7 +79,7 @@ def test_tkb_xuat_offers_the_download():
 
 def test_the_agent_loop_offers_the_download_without_a_draft():
     """export_class_calendar: the same button as «xuất lịch học»; the file stays on this computer, so no card."""
-    from skills.timetable_lookup.scripts import agent_tools
+    from app.skill_runtime.timetable_lookup import agent_tools
     with patch.object(ics, "class_events", return_value=[CLASS, UNTIMED]):
         drafted = agent_tools.export_calendar(agent_tools.NoArguments())
     assert drafted.intent is None and drafted.response.task_status == "done"
