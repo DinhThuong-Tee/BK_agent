@@ -13,6 +13,24 @@ describe("parseInline", () => {
       { kind: "strong", text: "Điều 6" }, { kind: "text", text: " và " }, { kind: "code", text: "QĐ" }]);
   });
 
+  it("ends a bare address before typographic quotes", () => {
+    expect(parseInline("trên trang “http://ctt-daotao.hust.edu.vn”\nBước 1")).toEqual([
+      { kind: "text", text: "trên trang “" },
+      { kind: "link", href: "http://ctt-daotao.hust.edu.vn/", label: "ctt-daotao.hust.edu.vn" },
+      { kind: "text", text: "”\nBước 1" },
+    ]);
+    expect(parseInline("«https://ctt.hust.edu.vn/a»")[1]).toMatchObject({ href: "https://ctt.hust.edu.vn/a" });
+  });
+
+  it("ends a bare address at an unbalanced closing parenthesis", () => {
+    const parts = parseInline("HLS ((https://www.facebook.com/hlshust)Trường Kinh tế (https://www.facebook.com/safcsemhust))");
+    expect(parts.filter(part => part.kind === "link").map(part => (part as { href: string }).href))
+      .toEqual(["https://www.facebook.com/hlshust", "https://www.facebook.com/safcsemhust"]);
+    expect(parts.map(part => ("text" in part ? part.text : part.label)).join(""))
+      .toBe("HLS ((facebook.com/hlshust)Trường Kinh tế (facebook.com/safcsemhust))");
+    expect(parseInline("https://vi.wikipedia.org/wiki/A_(b)")[0]).toMatchObject({ href: "https://vi.wikipedia.org/wiki/A_(b)" });
+  });
+
   it("keeps balanced parentheses in a named link's address", () => {
     const href = "https://ctt.hust.edu.vn/files/Bieu%20mau%20(kem%20Quy%20che).pdf";
     expect(parseInline(`Tải [tại đây](${href}).`)).toEqual([

@@ -42,7 +42,9 @@ export function shortUrl(href: string): string {
 
 // A named link goes to an http(s) address or to a page of this app ("/connections"; never "//host" or "/\host",
 // which browsers read as another site).
-const INLINE = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/(?![/\\])[^\s)\\]*)\)|(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]])/g;
+// A bare address ends before typographic quotes and brackets too (“http://…” in the corpus): kept inside, they
+// would become part of the host name (punycode, a dead link).
+const INLINE = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/(?![/\\])[^\s)\\]*)\)|(https?:\/\/[^\s<>"'“”‘’«»]*[^\s<>"'“”‘’«».,;:!?\]…])/g;
 
 /** A page of this app ("/connections", "/planner?tab=x"); API addresses (/v1/…) are not pages to open. */
 export function appPath(href: string): boolean {
@@ -55,17 +57,32 @@ function link(href: string, label: string): Inline {
   return url ? { kind: "link", href: url.href, label } : { kind: "text", text: label };
 }
 
+/** A bare address cut at its first ")" without a "(" in it: "(https://fb.com/x)Trường" links fb.com/x only. */
+function bareUrl(value: string): string {
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] === "(") depth++;
+    else if (value[i] === ")" && --depth < 0) return value.slice(0, i).replace(/[.,;:!?…]+$/, "");
+  }
+  return value;
+}
+
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = [];
   let start = 0;
-  for (const match of text.matchAll(INLINE)) {
-    const index = match.index ?? 0;
+  const pattern = new RegExp(INLINE);
+  for (let match = pattern.exec(text); match; pattern.lastIndex = start, match = pattern.exec(text)) {
+    const index = match.index;
     if (index > start) out.push({ kind: "text", text: text.slice(start, index) });
+    let length = match[0].length;
     if (match[1] !== undefined) out.push({ kind: "strong", text: match[1] });
     else if (match[2] !== undefined) out.push({ kind: "code", text: match[2] });
-    else if (match[5] !== undefined) out.push(link(match[5], shortUrl(match[5])));
-    else out.push(link(match[4], match[3]));
-    start = index + match[0].length;
+    else if (match[5] !== undefined) {
+      const href = bareUrl(match[5]);
+      length = href.length;
+      out.push(link(href, shortUrl(href)));
+    } else out.push(link(match[4], match[3]));
+    start = index + length;
   }
   if (start < text.length) out.push({ kind: "text", text: text.slice(start) });
   return out;
