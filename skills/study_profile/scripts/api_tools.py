@@ -2,6 +2,9 @@
 
 Read only: ``course_checks.academic_check`` (prerequisites, grades, the credit limit, the same check a registration
 draft makes) and the deadlines due in the next three days (``profile_query``'s rule). The private graph is only read.
+
+Deprecated (docs/mcp_server_plan.md, bước 4b): the MCP server ``mcp_servers`` serves both as tools
+``check_registration`` and ``upcoming_deadlines`` (mcp_servers/tools/); this file goes once the agent loop calls them (4h).
 """
 from __future__ import annotations
 

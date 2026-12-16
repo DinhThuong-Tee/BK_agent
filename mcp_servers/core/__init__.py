@@ -12,5 +12,7 @@
 - ``jobs``: long tools (``async_job``) run in the background, read at /jobs/{id}.
 - ``upstream``: the HTTP client back to the BK-Agent app at 127.0.0.1:8000 (timeout, retry only when idempotent,
   circuit breaker).
+- ``forward``: how a ``runs: app`` tool hands its work to the app: a read tool to ``/v1/tools/...``, a drafting tool
+  to the app's ``/mcp/<server>`` (draft, «Cho phép một lần» on the app's MCP page, receipt).
 - ``protocol``: MCP's JSON-RPC (initialize, ping, tools/list, tools/call) and the instructions built from the registry.
 """

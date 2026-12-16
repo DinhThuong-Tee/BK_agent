@@ -1,0 +1,31 @@
+name: upcoming_deadlines
+title: Hạn sắp tới
+version: 1.0.0
+description: >
+  Các hạn (deadline) đã lưu trong hồ sơ học tập rơi vào 3 ngày tới, sớm nhất trước. Dùng khi sinh viên hỏi sắp
+  tới có hạn nộp gì. Chỉ đọc hồ sơ trên máy; không đọc cổng QLĐT hay lịch Google, không nhắc gì. Không có hạn nào
+  thì deadlines rỗng và text nói vậy. Được dùng bởi skill: study-profile.
+skills: [study-profile]
+endpoint: { method: POST, path: /tools/upcoming_deadlines }
+handler: handler:run
+upstream: "logic: skills/study_profile/scripts/private_graph.schedule, schedule_times.readable_occurrences"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    deadlines:
+      type: array
+      items:
+        type: object
+        properties:
+          title: { type: string }
+          due: { type: string, description: ISO 8601 theo giờ Việt Nam, tới phút }
+        required: [title, due]
+    text: { type: string }
+  required: [deadlines, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 15
+runs: local

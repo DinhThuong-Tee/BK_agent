@@ -1,0 +1,34 @@
+name: read_graph
+title: Đọc hồ sơ học tập
+version: 1.0.0
+description: >
+  Đọc môn học, tín chỉ, tiên quyết, điểm và lịch đã lưu trong hồ sơ học tập trên máy (tối đa 25 mục, truncated=true
+  khi còn nữa). Dùng khi cần dữ kiện học tập sinh viên đã cung cấp. query rỗng = đọc toàn bộ; chỉ điền mã học phần
+  (ví dụ "MI1114"), không điền chữ: mã không khớp gì thì đọc toàn bộ. Không đọc cổng QLĐT, không ghi gì.
+  Được dùng bởi skill: study-profile.
+skills: [study-profile]
+endpoint: { method: POST, path: /tools/read_graph }
+handler: handler:run
+upstream: "logic: skills/study_profile/scripts/profile_query.query_local_graph; đọc data/private_graph.sqlite3"
+inputSchema:
+  type: object
+  properties:
+    query:
+      type: string
+      maxLength: 200
+      default: ""
+      description: 'Mã học phần, ví dụ "MI1114 IT3080"; rỗng = toàn bộ'
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    nodes:
+      type: array
+      items: { type: object }
+      description: Các mục của hồ sơ (id, kind, label, data, ...)
+    truncated: { type: boolean, description: true khi hồ sơ có hơn 25 mục khớp }
+    text: { type: string, description: Các mục dạng danh sách cho agent đọc }
+  required: [nodes, truncated, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 15
+runs: local

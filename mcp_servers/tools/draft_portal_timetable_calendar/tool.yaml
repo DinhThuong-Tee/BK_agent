@@ -1,0 +1,34 @@
+name: draft_portal_timetable_calendar
+title: Đưa thời khóa biểu QLĐT vào lịch (chờ duyệt)
+version: 1.0.0
+description: >
+  Đưa các lớp trong thời khóa biểu QLĐT của sinh viên vào lịch cá nhân, mỗi lớp một lịch nhắc hằng tuần theo tuần
+  học (codes = mã lớp 6 số hoặc mã học phần; rỗng = mọi lớp). Chỉ gọi khi sinh viên yêu cầu rõ, và sau
+  read_portal_timetable trong 30 phút qua. Lớp đã có trong lịch được bỏ qua. Lời gọi lập bản nháp rồi CHỜ sinh viên
+  bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); từ chối hay hết giờ thì PERMISSION_DENIED và
+  không lưu gì, không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được dùng bởi skill:
+  timetable-lookup.
+skills: [timetable-lookup]
+endpoint: { method: POST, path: /tools/draft_portal_timetable_calendar }
+handler: handler:run
+upstream: "app: POST /mcp/timetable_lookup tools/call (bản nháp /v1/drafts/timetable-lookup/draft_portal_timetable_calendar, duyệt trên trang MCP)"
+inputSchema:
+  type: object
+  properties:
+    codes:
+      type: array
+      items: { type: string }
+      maxItems: 30
+      default: []
+      description: Mã lớp 6 số hoặc mã học phần sinh viên nêu; rỗng = mọi lớp vừa đọc.
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string, description: Biên nhận sau khi sinh viên duyệt, hoặc lý do không có bản nháp }
+  required: [text]
+annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false }
+timeout_s: 240
+max_concurrency: 2
+runs: app
+approval: draft

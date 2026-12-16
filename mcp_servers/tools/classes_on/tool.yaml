@@ -1,0 +1,31 @@
+name: classes_on
+title: Lịch học đã lưu theo ngày
+version: 1.0.0
+description: >
+  Các buổi học trong một ngày hay một tuần từ lịch đã lưu trên máy: giờ, phòng, ngày nghỉ, chỗ chuyển lớp không kịp
+  đi bộ. Dùng khi sinh viên hỏi hôm nay, mai, tuần này hay tuần N học gì. Không mở cổng QLĐT (thời khóa biểu trên
+  cổng: read_portal_timetable), không tra file TKB của Trường (read_timetable). Chưa hiểu khoảng ngày hay chưa có
+  lịch đã lưu thì found=false và text nói cú pháp hoặc cách lưu. Được dùng bởi skill: timetable-lookup.
+skills: [timetable-lookup]
+endpoint: { method: POST, path: /tools/classes_on }
+handler: handler:run
+upstream: "logic: skills/timetable_lookup/scripts/saved_days.answer; đọc kho lịch SQLite trong data/"
+inputSchema:
+  type: object
+  properties:
+    when:
+      type: string
+      minLength: 1
+      maxLength: 60
+      default: hôm nay
+      description: '"hôm nay", "mai", "tuần này", "tuần sau", "tuần 12" hoặc "dd/mm"'
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Câu trả lời cho sinh viên (Markdown) }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 15
+runs: local

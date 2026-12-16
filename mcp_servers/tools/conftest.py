@@ -7,6 +7,7 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def _isolate_tool_data(tmp_path, monkeypatch):
+    from skills.academic_registration.scripts import timetable
     from skills.personal_calendar.scripts import telegram_calendar
     from skills.study_profile.scripts import private_graph
     from mcp_servers.services.wayfinding import render
@@ -14,3 +15,5 @@ def _isolate_tool_data(tmp_path, monkeypatch):
     monkeypatch.setattr(render, "OUT", tmp_path / "wayfinding" / "out")
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
     monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    monkeypatch.setattr(timetable, "FOLDER", tmp_path / "tkb")  # the term's timetable files (data/tkb)
+    timetable._cache.clear()

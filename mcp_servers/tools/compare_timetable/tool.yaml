@@ -1,0 +1,30 @@
+name: compare_timetable
+title: Đối chiếu lịch học với file TKB
+version: 1.0.0
+description: >
+  So các lớp đã lưu trên máy với file TKB của kỳ trong data/tkb: lớp nào đổi giờ, phòng, tuần học hay bị hủy.
+  Dùng khi sinh viên hỏi lịch đã lưu còn khớp TKB không. Chỉ đọc, không sửa lịch (sửa lịch là bản nháp riêng
+  trong chat, sinh viên duyệt). Thiếu file TKB hay chưa có lớp đã lưu thì found=false và text nói thiếu gì.
+  Được dùng bởi skill: timetable-lookup.
+skills: [timetable-lookup]
+endpoint: { method: POST, path: /tools/compare_timetable }
+handler: handler:run
+upstream: "logic: skills/timetable_lookup/scripts/compare.answer; đọc data/tkb và kho lịch trong data/"
+inputSchema:
+  type: object
+  properties:
+    semester:
+      type: string
+      maxLength: 10
+      default: ""
+      description: 'Kỳ, ví dụ "20261"; rỗng = kỳ của file TKB mới nhất'
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Kết quả đối chiếu cho sinh viên (Markdown) }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local

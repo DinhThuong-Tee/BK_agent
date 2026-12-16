@@ -49,6 +49,14 @@ SKILL_IMPORTS_LEFT = {
                                           "skills.study_profile.scripts.private_graph",
                                           "skills.study_profile.scripts.schedule_times"},
     "services/wayfinding/transfers.py": {"skills.personal_calendar.scripts.models"},
+    # bước 4b: the tools first call the skills' code; it moves to services/ once the owner confirms (as wayfinding).
+    "tools/check_registration/handler.py": {"skills.study_profile.scripts.course_checks"},
+    "tools/read_graph/handler.py": {"skills.study_profile.scripts.profile_query"},
+    "tools/upcoming_deadlines/handler.py": {"skills.study_profile.scripts.private_graph",
+                                            "skills.study_profile.scripts.schedule_times"},
+    "tools/classes_on/handler.py": {"skills.timetable_lookup.scripts.saved_days"},
+    "tools/compare_timetable/handler.py": {"skills.timetable_lookup.scripts.compare"},
+    "tools/read_timetable/handler.py": {"skills.timetable_lookup.scripts.lookup"},
 }
 
 

@@ -2,6 +2,9 @@
 
 Read only: the saved classes of a day or a week (``saved_days``) and the saved classes against the term's file
 (``compare``). Nothing is saved; the saved calendar and the semester's timetable file are only read.
+
+Deprecated (docs/mcp_server_plan.md, bước 4b): the MCP server ``mcp_servers`` serves both as tools
+``classes_on`` and ``compare_timetable`` (mcp_servers/tools/); this file goes once the agent loop calls them (4h).
 """
 from __future__ import annotations
 

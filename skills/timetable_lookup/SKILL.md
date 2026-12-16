@@ -95,6 +95,8 @@ Code đọc dùng lại được của skill này là tool MCP của server `tim
 
 ## Code (`scripts/`)
 
+Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4b) có cùng sáu tool này: `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` (chạy trong tiến trình server, chỉ đọc), `mcp__mcp_servers__read_portal_timetable` (chuyển về app, cần app đang chạy), `mcp__mcp_servers__draft_portal_timetable_calendar` và `mcp__mcp_servers__draft_portal_timetable_refresh` (chuyển về app: bản nháp chờ «Cho phép một lần» trên trang MCP; chỉ chạy khi server `timetable_lookup` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
+
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`

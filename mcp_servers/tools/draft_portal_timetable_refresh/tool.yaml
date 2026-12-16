@@ -1,0 +1,27 @@
+name: draft_portal_timetable_refresh
+title: Sửa lịch học theo QLĐT (chờ duyệt)
+version: 1.0.0
+description: >
+  Sửa lịch học đã lưu theo thời khóa biểu QLĐT: phòng, giờ, tuần học của các lớp đã có trong lịch, và bỏ nhắc các
+  buổi QLĐT ghi nghỉ. Chỉ gọi khi sinh viên yêu cầu, ngay sau read_portal_timetable. Lời gọi lập bản nháp rồi CHỜ
+  sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); không có gì cần sửa thì text nói vậy
+  và không có gì chờ duyệt; từ chối hay hết giờ thì PERMISSION_DENIED, không sửa gì. Cần app BK-Agent đang chạy.
+  Được dùng bởi skill: timetable-lookup.
+skills: [timetable-lookup]
+endpoint: { method: POST, path: /tools/draft_portal_timetable_refresh }
+handler: handler:run
+upstream: "app: POST /mcp/timetable_lookup tools/call (bản nháp /v1/drafts/timetable-lookup/draft_portal_timetable_refresh, duyệt trên trang MCP)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string, description: Biên nhận sau khi sinh viên duyệt, hoặc lý do không có bản nháp }
+  required: [text]
+annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false }
+timeout_s: 240
+max_concurrency: 2
+runs: app
+approval: draft
