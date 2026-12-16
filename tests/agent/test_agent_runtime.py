@@ -120,7 +120,7 @@ class AgentRuntimeTests(unittest.TestCase):
 
     def test_found_slot_also_goes_to_google_when_connected(self):
         # The drafted reminder names no channel: with Google connected it is mirrored there too, as in a typed request.
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         def decide(context, timeout):
             observations = context['observations']
             if not observations:

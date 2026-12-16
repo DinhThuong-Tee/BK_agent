@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import agent_data, telegram_calendar
 from skills.personal_calendar.scripts.agent_tools import DateRange
 from mcp_servers.services.study_profile import private_graph

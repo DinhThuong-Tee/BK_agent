@@ -1,7 +1,7 @@
 """Declaration of the built-in skill `connections` (see app/core/skills/api.py)."""
 from app.core.skills.api import Route, Skill, Stage, TaskAction
-from skills.connections.scripts import routing
-from skills.connections.scripts.agent_tools import OPEN_CONNECTIONS
+from app.skill_runtime.connections import routing
+from app.skill_runtime.connections.agent_tools import OPEN_CONNECTIONS
 
 SKILL = Skill(
     id='connections',

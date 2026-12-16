@@ -5,7 +5,7 @@ import socket
 import pytest
 
 from app.core.settings import ROOT
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.custom_skills.scripts import skills
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.student_requests.scripts import mail_providers

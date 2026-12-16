@@ -164,7 +164,7 @@ def test_a_context_tool_keeps_its_data_in_the_runs_scratch(monkeypatch):
 
 
 def test_read_schedule_reads_google_when_connected_even_with_scope_local(monkeypatch, tmp_path):
-    from skills.connections.scripts import google_calendar
+    from app.skill_runtime.connections import google_calendar
     from skills.personal_calendar.scripts import agent_data as calendar_data
     from skills.personal_calendar.scripts import agent_tools as calendar_tools
     token = tmp_path / 'token.bin'

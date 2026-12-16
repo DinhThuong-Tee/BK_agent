@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from requests import HTTPError
 from fastapi import HTTPException
 
-from skills.connections.scripts import google_calendar as google
+from app.skill_runtime.connections import google_calendar as google
 
 
 class GoogleCalendarTests(unittest.TestCase):

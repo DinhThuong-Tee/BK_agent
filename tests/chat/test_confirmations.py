@@ -16,7 +16,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatAction, ChatRequest, ChatResponseOut
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from mcp_servers.services.study_profile import private_graph
 
 NOW = datetime.fromisoformat("2026-10-22T10:00:00+07:00")

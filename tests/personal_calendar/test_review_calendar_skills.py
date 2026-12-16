@@ -8,7 +8,7 @@ from app.core.tasks import intents as task_intents
 from app.core.clock import LOCAL_TZ
 from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import EventDraft, Intent
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import agent_data
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times

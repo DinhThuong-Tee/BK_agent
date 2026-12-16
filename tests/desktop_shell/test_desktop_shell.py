@@ -17,7 +17,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.core.oauth import handoff as oauth_handoff
-from skills.connections.scripts import google_calendar as google
+from app.skill_runtime.connections import google_calendar as google
 from desktop import bridge, shell, shortcuts
 from desktop.single_instance import SingleInstance
 

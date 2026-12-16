@@ -19,7 +19,7 @@ from app.core.oauth import clients as oauth_clients
 from app.core.routing_text import fold
 from app.core.tasks.helpers import now_local
 from app.core.tasks.intent_schema import Intent
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.google_mirror import GOOGLE_OFF, GOOGLE_OVERWRITE_DECLINED, GOOGLE_OVERWRITE_NOW
 

@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.core.tasks import calendar_rules
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import course_checks
 from app.core.chat.routes import router

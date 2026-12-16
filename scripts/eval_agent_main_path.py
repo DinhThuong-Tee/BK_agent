@@ -70,7 +70,7 @@ OLD_ACTION_SKILL = {"advisory": "student-qa", "agent_run": "personal-calendar", 
 
 
 def isolate(stack: ExitStack, base: Path) -> None:
-    from skills.connections.scripts import google_calendar
+    from app.skill_runtime.connections import google_calendar
     from skills.custom_skills.scripts import sandbox, skills
     from skills.personal_calendar.scripts import telegram_calendar
     from mcp_servers.services.study_profile import private_graph

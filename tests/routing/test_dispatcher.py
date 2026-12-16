@@ -19,7 +19,8 @@ def isolated_chat_store(tmp_path, monkeypatch):
 
 
 def test_route_order_is_the_old_management_then_form_order():
-    owners = [(route.order, route.match.__module__.split(".")[1]) for route in registry.keyword_routes()]
+    owners = [(route.order, route.match.__module__.removeprefix("app.skill_runtime.").removeprefix("skills.").split(".")[0])
+              for route in registry.keyword_routes()]
     assert owners == [(10, "connections"), (20, "custom_skills"), (30, "study_projects"),
                       (40, "custom_skills"), (50, "student_requests"), (55, "timetable_lookup"), (60, "wayfinding")]
 

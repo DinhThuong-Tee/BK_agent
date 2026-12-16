@@ -13,7 +13,7 @@ from starlette.requests import Request
 
 from app.main import app
 from app.core import http_guard
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 
 
 def request(host: str, origin: str | None) -> Request:

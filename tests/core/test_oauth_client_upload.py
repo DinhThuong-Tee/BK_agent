@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth.clients import ClientConfigError
-from skills.connections.scripts import google_calendar as google
+from app.skill_runtime.connections import google_calendar as google
 from skills.student_requests.scripts import mail_providers, mail_send
 
 CAL_URI = google.REDIRECT_URI

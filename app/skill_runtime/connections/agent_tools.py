@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Literal
 
 from app.core.skills.api import AgentTool, Draft, Match, ToolArguments, Turn
-from skills.connections.scripts import routing
+from app.skill_runtime.connections import routing
 
 
 class ConnectionsCard(ToolArguments):

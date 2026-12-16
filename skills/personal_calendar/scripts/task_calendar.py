@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 from fastapi import HTTPException
 
 from app import chat_store
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import telegram_calendar, telegram_routes
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times

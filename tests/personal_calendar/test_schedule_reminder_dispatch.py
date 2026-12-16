@@ -15,7 +15,7 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from app.main import app

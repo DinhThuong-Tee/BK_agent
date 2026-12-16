@@ -17,7 +17,7 @@ from pydantic import Field, model_validator
 from app.core.clock import LOCAL_TZ
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import agent_data, telegram_calendar
 from mcp_servers.services.study_profile import schedule_times
 

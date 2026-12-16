@@ -14,7 +14,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.oauth import clients as oauth_clients
 from app.core.routing_text import fold
 from app.core.tasks.helpers import event_description, now_local, reply
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import calendar_preview, telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times

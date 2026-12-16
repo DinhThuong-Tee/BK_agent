@@ -16,7 +16,7 @@ from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
 from skills.academic_registration.scripts import task_registration
 from mcp_servers.services.academic_registration import timetable
-from skills.connections.scripts import google_calendar as google
+from app.skill_runtime.connections import google_calendar as google
 from skills.personal_calendar.scripts import google_mirror
 from skills.personal_calendar.scripts import telegram_calendar as tg
 from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin

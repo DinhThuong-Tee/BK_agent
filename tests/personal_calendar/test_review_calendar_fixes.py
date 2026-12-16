@@ -17,7 +17,7 @@ from requests.exceptions import ConnectionError as RequestsConnectionError
 
 from app import chat_store
 from app.core.tasks.intent_schema import Intent
-from skills.connections.scripts import google_calendar as google
+from app.skill_runtime.connections import google_calendar as google
 from skills.personal_calendar.scripts import telegram_calendar as tg
 from skills.personal_calendar.scripts import telegram_routes as routes
 from skills.personal_calendar.scripts import google_mirror

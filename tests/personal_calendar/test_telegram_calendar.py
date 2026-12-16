@@ -101,7 +101,7 @@ class TelegramCalendarTests(unittest.TestCase):
                 private_graph.DB_PATH = Path(self.temp.name) / (str(self.session) + '-graph.sqlite3')
                 intent = {'action': 'calendar_add', 'calendar_provider': provider, 'events': [
                     {'title': 'Đi học', 'day': '2026-10-24', 'start': '06:30', 'event_kind': 'class'}]}
-                with patch('skills.connections.scripts.google_calendar.read_calendar') as read, patch('skills.connections.scripts.google_calendar.publish_chat_events') as publish:
+                with patch('app.skill_runtime.connections.google_calendar.read_calendar') as read, patch('app.skill_runtime.connections.google_calendar.publish_chat_events') as publish:
                     result = self.ask(intent, 'Đi học lúc 6h30 ngày mai')
                     self.assertEqual(result.task_status, 'awaiting_confirmation')
                     self.assertIn('Telegram', result.answer)
@@ -116,7 +116,7 @@ class TelegramCalendarTests(unittest.TestCase):
     def test_create_confirm_list_delete_without_google(self):
         self.connect()
         request_id = uuid4()
-        with patch('skills.connections.scripts.google_calendar.publish_chat_events') as google:
+        with patch('app.skill_runtime.connections.google_calendar.publish_chat_events') as google:
             result = self.ask({'action': 'calendar_add', 'events': [{'title': 'Họp với thầy', 'day': '2026-10-23', 'start': '10:30'}]})
             self.assertEqual(result.task_status, 'awaiting_confirmation')
             self.assertFalse(tg.all_events())
@@ -140,7 +140,7 @@ class TelegramCalendarTests(unittest.TestCase):
         # "xóa lịch đi làm trên máy và gg calendar" (2026-12-15): nothing saved here, so Google is searched; still a
         # draft, and 'chốt' deletes on Google, not in the local calendar.
         self.connect()
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         token = Path(self.temp.name) / 'google-token.bin'
         token.write_bytes(b'x')
         remote = [{'id': 'g1', 'title': 'Đi làm', 'etag': 'v1', 'start': {'dateTime': '2026-10-24T08:00:00+07:00'},
@@ -166,7 +166,7 @@ class TelegramCalendarTests(unittest.TestCase):
         # Owner, 2026-12-15: one draft and one 'chốt' delete the local reminder and the Google-only events of the same
         # name; the Google copy of the local reminder is left to mirror_delete, not listed twice.
         self.connect()
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         with patch.object(google_calendar, 'has_session', return_value=False):
             self.ask({'action': 'calendar_add', 'events': [{'title': 'Đi làm', 'day': '2026-10-24', 'start': '08:00'}]})
             self.assertEqual(self.ask({'action': 'confirm'}, 'Chốt lịch').task_status, 'done')
@@ -192,7 +192,7 @@ class TelegramCalendarTests(unittest.TestCase):
             self.assertIn('Telegram tương ứng:\n• Đi làm — 2026-10-24 08:00', result.answer)
 
     def test_google_part_of_a_series_delete_is_one_target_per_series(self):
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         slot = {'start': {'dateTime': '2026-10-24T08:00:00+07:00'}, 'end': {'dateTime': '2026-10-24T08:30:00+07:00'}}
         remote = [{'id': f's_{day}', 'title': 'Đi làm', 'etag': 'v1', 'recurring_event_id': 's', **slot} for day in (1, 2, 3)]
         remote.append({'id': 'other', 'title': 'Họp', 'etag': 'v1', **slot})
@@ -339,7 +339,7 @@ class TelegramCalendarTests(unittest.TestCase):
             self.assertEqual(caught.exception.retry_after, 120)
 
     def test_explicit_google_provider_still_uses_google(self):
-        with patch('skills.connections.scripts.google_calendar.read_calendar', return_value=[]) as read, patch('skills.connections.scripts.google_calendar.TOKEN_FILE') as token:
+        with patch('app.skill_runtime.connections.google_calendar.read_calendar', return_value=[]) as read, patch('app.skill_runtime.connections.google_calendar.TOKEN_FILE') as token:
             token.is_file.return_value = True
             result = self.ask({'action': 'calendar_list', 'calendar_provider': 'google'}, 'Đọc lịch Google')
         read.assert_called_once()
@@ -503,7 +503,7 @@ class GoogleDraftToTelegramTests(unittest.TestCase):
 
     def test_nhac_qua_telegram_turns_the_google_draft_into_a_telegram_preview(self):
         event = {'title': 'Họp với thầy', 'day': '2026-10-23', 'start': '10:30', 'end': '11:00', 'reminder_minutes': 15}
-        with patch('skills.connections.scripts.google_calendar.has_session', return_value=False):
+        with patch('app.skill_runtime.connections.google_calendar.has_session', return_value=False):
             preview = self.ask({'action': 'calendar_add', 'calendar_provider': 'google', 'events': [event]},
                                'thêm họp với thầy vào Google Calendar')
             self.assertEqual(preview.task_status, 'awaiting_confirmation')
@@ -525,7 +525,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
     ask = TelegramCalendarTests.ask
 
     def test_listed_reminder_goes_to_google_after_chot(self):
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         self.connect()
         tg.save_events([self.event])
         self.ask({'action': 'calendar_list'}, 'Xem lịch')
@@ -545,7 +545,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
         self.assertEqual(saved['google_etag'], '"v1"')
 
     def test_a_late_chot_sends_nothing(self):
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         self.connect()
         tg.save_events([self.event])
         with patch.object(google_calendar, 'has_session', return_value=True), \
@@ -561,7 +561,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
     def test_the_request_is_a_card_and_a_typed_ok_sends_nothing(self):
         """The typed request is a calendar_mirror draft with the «Cho phép một lần» card; a typed "ok" does not
         send it (skills review 2026-12-08: "ok" within 15 minutes used to)."""
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         self.connect()
         tg.save_events([self.event])
         with patch.object(google_calendar, 'has_session', return_value=True), \
@@ -584,7 +584,7 @@ class BothChannelsAcrossFollowUpsTests(unittest.TestCase):
     ask = TelegramCalendarTests.ask
 
     def test_a_follow_up_after_a_refused_time_keeps_google(self):
-        from skills.connections.scripts import google_calendar
+        from app.skill_runtime.connections import google_calendar
         self.connect()
         past = {'title': 'Nghe nhạc', 'day': '2026-10-23', 'start': '10:00', 'reminder_minutes': 0}
         with patch.object(google_calendar, 'has_session', return_value=True):

@@ -21,7 +21,7 @@ import yaml
 from app.core.skills.api import AgentTool, IntentLine, Route, Skill, Stage, ToolArguments
 from skills.academic_progress.scripts.skill import SKILL as ACADEMIC_PROGRESS
 from skills.academic_registration.scripts.skill import SKILL as ACADEMIC_REGISTRATION
-from skills.connections.scripts.skill import SKILL as CONNECTIONS
+from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
 from skills.custom_skills.scripts.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
 from skills.personal_calendar.scripts.skill import SKILL as PERSONAL_CALENDAR

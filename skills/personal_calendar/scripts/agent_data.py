@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta
 
 from app.core.clock import LOCAL_TZ
-from skills.connections.scripts import google_calendar
+from app.skill_runtime.connections import google_calendar
 from skills.personal_calendar.scripts import telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times

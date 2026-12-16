@@ -35,10 +35,10 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Action `google_connect` → `TaskAgent.google_connect`
 - Action `telegram_pair` → `TaskAgent.telegram_pair`
 - Route từ khóa (thứ tự 10), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `scripts/agent_tools.py`): `open_connections` mở đúng thẻ mà
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/connections/agent_tools.py`): `open_connections` mở đúng thẻ mà
   route từ khóa mở (Kết nối, hoặc hộp thư); tool không kết nối hay ngắt gì, sinh viên tự bấm trên thẻ
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/connections/`)
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 

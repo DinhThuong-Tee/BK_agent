@@ -82,7 +82,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     if request.node.get_closest_marker("real_paths"):
         return  # the test only reads the default paths; it opens nothing
     from app import chat_store
-    from skills.connections.scripts import google_calendar
+    from app.skill_runtime.connections import google_calendar
     from skills.custom_skills.scripts import skills
     from skills.personal_calendar.scripts import telegram_calendar
     from skills.student_requests.scripts import mail_providers, mail_send
