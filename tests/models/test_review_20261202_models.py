@@ -17,7 +17,7 @@ from app.core.models import client as routed_client
 from app.core.models import router as model_router
 from app.core.tasks.helpers import reply
 from app.main import app
-from skills.custom_skills.scripts import skills
+from app.skill_runtime.custom_skills import skills
 from mcp_servers.services.document_reader import ocr
 from app.skill_runtime.study_projects import project_advisor
 from uuid import uuid4
@@ -331,7 +331,7 @@ def test_a_failing_ocr_model_answers_503_with_its_name(on, monkeypatch):
 
 
 def test_the_skill_router_runs_with_the_router_model_and_stops_when_it_fails(on, monkeypatch):
-    from skills.custom_skills.scripts import skill_router
+    from app.skill_runtime.custom_skills import skill_router
     model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")
     monkeypatch.setattr(skill_router, "enabled_skill_metadata", lambda: [{"id": "study-plan", "name": "Kế hoạch ôn thi",
                                                                           "description": "Lập kế hoạch ôn thi"}])

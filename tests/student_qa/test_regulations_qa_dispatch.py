@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app import chat_store
 from app.core.chat import api as chat_api
-from skills.custom_skills.scripts import skills
+from app.skill_runtime.custom_skills import skills
 from skills.student_qa.scripts.service import StudentAdvisoryService
 from app.core.settings import AppSettings, ROOT
 from scripts.eval_regulations import load_cases

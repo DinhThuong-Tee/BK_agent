@@ -8,7 +8,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from skills.custom_skills.scripts import skills
+from app.skill_runtime.custom_skills import skills
 from skills.registry import BUILTIN_IDS
 from app.main import app
 from skills import registry

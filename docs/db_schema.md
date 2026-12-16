@@ -9,7 +9,7 @@ kho lịch có migration đánh số (mục 2). Các kho còn lại vẫn chạy
 |---|---|---|
 | `data/chat.sqlite3` | `app/db/repositories/chat_store.py` (patch qua `app/chat_store.py`), `app/db/repositories/project_store.py` | `CHAT_DDL` mỗi lần mở; `_upgrade_sqlite` một lần cho mỗi tệp trong mỗi tiến trình |
 | `data/telegram-calendar.sqlite3` | `skills/personal_calendar/scripts/telegram_calendar.py` | migration đánh số `calendar_schema.py`, bảng `schema_version` |
-| `user_skills/.skills.sqlite3` | `skills/custom_skills/scripts/skills.py` | `SKILLS_DDL` mỗi lần mở; chép một lần từ `data/skills.sqlite3` cũ |
+| `user_skills/.skills.sqlite3` | `app/skill_runtime/custom_skills/skills.py` | `SKILLS_DDL` mỗi lần mở; chép một lần từ `data/skills.sqlite3` cũ |
 | `data/private_graph.sqlite3` | `mcp_servers/services/study_profile/private_graph.py` | `GRAPH_DDL` mỗi lần mở, bật `PRAGMA foreign_keys`; nâng tệp cũ bằng `scripts/migrate_private_graph.py` |
 
 Nếu đặt `CHAT_DATABASE_URL`, kho chat và dự án học tập chạy trên PostgreSQL. Phía PostgreSQL có migration riêng

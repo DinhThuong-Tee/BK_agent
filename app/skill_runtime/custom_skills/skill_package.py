@@ -186,7 +186,7 @@ def safe_path(name: str) -> bool:
 
 
 def _reserved_ids() -> frozenset[str]:
-    from skills.custom_skills.scripts.skills import reserved_skill_ids  # lazy: skills imports this module
+    from app.skill_runtime.custom_skills.skills import reserved_skill_ids  # lazy: skills imports this module
 
     return reserved_skill_ids()
 

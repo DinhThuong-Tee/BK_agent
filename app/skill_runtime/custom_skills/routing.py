@@ -57,7 +57,7 @@ def respond(turn: Turn, found: Match):
 def toggle_reply(skill_id: str, enabled: bool):
     """Same as the Skills page switch (PATCH /v1/skills/{id}); built-in skills have no switch."""
     from app.core.tasks.helpers import reply
-    from skills.custom_skills.scripts import skills
+    from app.skill_runtime.custom_skills import skills
     tag = [{"type": "builtin_skill", "skill_id": "custom-skills"}]
     status = skills.skill_status(skill_id)
     if status == "builtin" or skills.is_bundled(skill_id):

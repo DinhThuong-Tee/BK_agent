@@ -21,7 +21,7 @@ from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
-from skills.custom_skills.scripts import skills as custom_skills
+from app.skill_runtime.custom_skills import skills as custom_skills
 
 PLAIN = "Điều kiện xét tốt nghiệp là gì?"
 

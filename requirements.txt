@@ -15,7 +15,7 @@ pdfplumber>=0.11,<1
 google-genai>=1,<4
 google-auth-oauthlib>=1.2,<2
 playwright>=1.50,<2
-# Runs uploaded skills' scripts in WebAssembly (skills/custom_skills/scripts/sandbox.py).
+# Runs uploaded skills' scripts in WebAssembly (app/skill_runtime/custom_skills/sandbox.py).
 wasmtime>=51,<52
 # GraphRAG 3.x supports Python 3.13. It is optional at runtime: the API
 # continues serving LinearRAG results until the graph index is available.

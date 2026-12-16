@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from skills.custom_skills.scripts import routing, skills
+from app.skill_runtime.custom_skills import routing, skills
 from tests.skill_system.test_reserved_skill_ids import package
 
 SHIPPED = Path(__file__).resolve().parents[2] / "user_skills" / "study-plan"

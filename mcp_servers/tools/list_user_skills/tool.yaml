@@ -8,7 +8,7 @@ description: >
 skills: [custom-skills]
 endpoint: { method: POST, path: /tools/list_user_skills }
 handler: handler:run
-upstream: "app: POST /v1/tools/custom-skills/list_user_skills (skills/custom_skills/scripts/agent_tools.run)"
+upstream: "app: POST /v1/tools/custom-skills/list_user_skills (app/skill_runtime/custom_skills/agent_tools.run)"
 inputSchema:
   type: object
   properties: {}

@@ -6,7 +6,7 @@ from app.core.chat.api import ChatResponseOut
 from app.core.settings import AppSettings
 from app.core.tasks.helpers import reply
 from app.schemas import Citation, RetrievalMode
-from skills.custom_skills.scripts import skills
+from app.skill_runtime.custom_skills import skills
 from app.core.links import MAX_SOURCE_LINKS, source_links
 from skills.student_qa.scripts.regulations.search import GRAPH_HEADER
 from skills.student_qa.scripts.service import StudentAdvisoryService, answer_links

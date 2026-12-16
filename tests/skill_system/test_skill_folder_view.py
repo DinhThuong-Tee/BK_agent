@@ -123,7 +123,7 @@ def test_folder_view_refuses_unknown_skills_and_other_sites(client):
 @pytest.fixture
 def user_skills(tmp_path, monkeypatch):
     """A bundled extension package in a user_skills/ of its own."""
-    from skills.custom_skills.scripts import skills as skill_state
+    from app.skill_runtime.custom_skills import skills as skill_state
 
     monkeypatch.setattr(skill_state, "SKILL_ROOT", tmp_path)
     monkeypatch.setattr(skill_state, "DB_PATH", tmp_path / ".skills.sqlite3")

@@ -24,7 +24,7 @@ REVIEWED = {
     "app/core/models/llm.py": "client factory, no payload of its own",
     "app/core/models/client.py": "RoutedClient forwards a payload built by a caller above",
     "app/core/tracing.py": "wraps a client, no payload of its own",
-    "skills/custom_skills/scripts/skill_router.py": "redact_user_data on the routing payload",
+    "app/skill_runtime/custom_skills/skill_router.py": "redact_user_data on the routing payload",
     "mcp_servers/services/document_reader/ocr.py": "an image cannot be redacted: sent only after the student agreed for that "
                                              "upload (428 before), and the question names where it goes",
     "skills/student_qa/scripts/service.py": "redact_user_text on the question, the previous turn and the attachment",

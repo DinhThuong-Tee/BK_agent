@@ -1,6 +1,6 @@
 # Đề xuất: cho skill người dùng chạy script trong sandbox (giai đoạn C)
 
-Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu ở mục 8. Code: `skills/custom_skills/scripts/`
+Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu ở mục 8. Code: `app/skill_runtime/custom_skills/`
 `sandbox.py`, `script_runs.py`, `skill_package.py`; card `web/src/cards/ScriptRunCard.tsx`; test
 `tests/skill_system/test_skill_scripts.py`. Khác với bản đề xuất:
 - Runtime không nằm sẵn trong bản cài: lần chạy đầu tiên app tải bản CPython WASI 3.15.2 (khoảng 15 MB) từ địa chỉ cố
@@ -124,7 +124,7 @@ Mặc định script chỉ nhận `input` mà model của skill viết ra và si
 
 1. Thử nghiệm: chạy `python.wasm` bằng `wasmtime` trên Windows, đo thời gian khởi động và kiểm việc không mở được tệp
    ngoài preopen, không mở socket. Nếu khởi động quá chậm (vài giây) thì báo lại trước khi làm tiếp.
-2. `skills/custom_skills/scripts/sandbox.py`: chạy một script với giới hạn; test với script độc (đọc `.env`, mở socket,
+2. `app/skill_runtime/custom_skills/sandbox.py`: chạy một script với giới hạn; test với script độc (đọc `.env`, mở socket,
    vòng lặp vô hạn, cấp phát RAM lớn, in 10 MB, ghi ra ngoài thư mục tạm): mọi trường hợp đều bị chặn.
 3. `skill_package.py`: capability `script`, khối `scripts`, hash, giới hạn kích thước; trang Skills hiện mã và cảnh báo
    quét tĩnh.

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.core.routing_text import fold
 from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core import tracing
-from skills.custom_skills.scripts.skills import enabled_skill_metadata, log_skill_event
+from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, log_skill_event
 from app.core.pii import redact_user_data
 
 

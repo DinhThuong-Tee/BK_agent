@@ -44,7 +44,7 @@ from pydantic import BaseModel, ConfigDict
 from app.schemas import ChatRequest, ChatResponse, ChatResponseOut
 from app.core.settings import DOCUMENT_TEXT_LIMIT, settings
 from app.core.session_guard import session_guard
-from skills.custom_skills.scripts.skill_router import select_skills
+from app.skill_runtime.custom_skills.skill_router import select_skills
 
 logger = logging.getLogger("app.main")
 router = APIRouter()
@@ -397,7 +397,7 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
     replay = claim_advisory_request(request)
     if replay is not None:
         return replay
-    from skills.custom_skills.scripts.skills import execute_skills
+    from app.skill_runtime.custom_skills.skills import execute_skills
     advisory_question = agent.advisory_question(request)
     # No step line here (owner, 2026-11-30): picking a user skill is code for almost every question (skill_router
     # calls a model only when an enabled skill shares a word with it), so the line only added a step to read.

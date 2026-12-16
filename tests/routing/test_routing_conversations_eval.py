@@ -24,7 +24,7 @@ from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.helpers import reply
 from app.core.tasks.intent_schema import Intent
-from skills.custom_skills.scripts import skills as custom_skills
+from app.skill_runtime.custom_skills import skills as custom_skills
 
 NOW = datetime(2026, 11, 3, 10, 0, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
 

@@ -17,7 +17,7 @@ from app.core.sqlite_db import open_db
 from app.core.settings import ROOT
 from app.core.agent import system_prompt
 from app.core.pii import redact_user_text
-from skills.custom_skills.scripts.skill_package import (
+from app.skill_runtime.custom_skills.skill_package import (
     MAIN_FILES, MAX_ARCHIVE, MAX_FILES, MAX_UNCOMPRESSED,
     REFERENCE_DIRS, SKILL_ID, TEXT_SUFFIXES, SkillManifest, SkillReference,
     _folder_hash, _version_tuple, parse_skill, read_manifest, safe_path,
@@ -341,7 +341,7 @@ def execute_skills(skill_ids: list[str], user_request: str, method: str, reason:
         log_skill_event(method, skill_ids, reason, loaded, "unavailable", "model_not_configured")
         return reply("Chưa có model nào đang bật để chạy skill. Mở trang Cài đặt model để thêm hoặc bật một model.",
                      "unavailable")
-    from skills.custom_skills.scripts import script_runs
+    from app.skill_runtime.custom_skills import script_runs
     scripted = {skill_id: skill for skill_id, skill in zip(skill_ids, selected)
                 if skill.get("manifest") is not None and skill["manifest"].scripts}
     sections = "\n\n".join(
@@ -419,9 +419,9 @@ _ROUTE_EXPORTS = frozenset({
 
 
 def __getattr__(name: str):
-    """Resolve legacy endpoint exports only after skills.custom_skills.scripts.skills has initialized."""
+    """Resolve legacy endpoint exports only after app.skill_runtime.custom_skills.skills has initialized."""
     if name not in _ROUTE_EXPORTS:
         raise AttributeError(name)
     from importlib import import_module
 
-    return getattr(import_module("skills.custom_skills.scripts.skill_routes"), name)
+    return getattr(import_module("app.skill_runtime.custom_skills.skill_routes"), name)

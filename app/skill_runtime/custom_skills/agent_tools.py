@@ -12,7 +12,7 @@ from pydantic import Field, model_validator
 
 from app.core.chat.dispatcher import manager_reply
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext
-from skills.custom_skills.scripts.skills import enabled_skill_metadata, execute_skills
+from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills
 
 DESCRIPTION_CHARS = 300
 

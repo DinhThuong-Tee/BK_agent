@@ -41,7 +41,7 @@ Code đọc dùng lại được của skill này là tool MCP của server `cus
 
 - `mcp__custom_skills__list_user_skills`: Liệt kê các skill mở rộng (skill ZIP của người dùng) đang bật: id, tên, mô tả.
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/custom_skills/`)
 
 Server MCP `mcp_servers` (cổng 8001, `docs/mcp_server_plan.md` bước 4e) có `mcp__mcp_servers__list_user_skills`
 (chuyển về app, cần app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.

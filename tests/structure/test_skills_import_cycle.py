@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize("first,second", [
-    ("skills.custom_skills.scripts.skills", "skills.custom_skills.scripts.skill_routes"),
-    ("skills.custom_skills.scripts.skill_routes", "skills.custom_skills.scripts.skills"),
+    ("app.skill_runtime.custom_skills.skills", "app.skill_runtime.custom_skills.skill_routes"),
+    ("app.skill_runtime.custom_skills.skill_routes", "app.skill_runtime.custom_skills.skills"),
 ])
 def test_skills_and_routes_import_in_either_order(first, second):
     script = f"""
@@ -19,7 +19,7 @@ import importlib
 from unittest.mock import patch
 importlib.import_module({first!r})
 importlib.import_module({second!r})
-from skills.custom_skills.scripts import skills, skill_routes
+from app.skill_runtime.custom_skills import skills, skill_routes
 assert skill_routes.skill_state is skills
 assert skills.router is skill_routes.router
 for name in ('SkillEnabled', 'delete_skill', 'discard_skill_version',

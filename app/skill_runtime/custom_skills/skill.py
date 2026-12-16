@@ -1,7 +1,7 @@
 """Declaration of the built-in skill `custom-skills` (see app/core/skills/api.py)."""
 from app.core.skills.api import Route, Skill, Stage
-from skills.custom_skills.scripts import routing
-from skills.custom_skills.scripts.agent_tools import LIST_USER_SKILLS, OPEN_SKILLS, USE_USER_SKILL
+from app.skill_runtime.custom_skills import routing
+from app.skill_runtime.custom_skills.agent_tools import LIST_USER_SKILLS, OPEN_SKILLS, USE_USER_SKILL
 
 SKILL = Skill(
     id='custom-skills',

@@ -10,7 +10,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app.core.chat import commands
-from skills.custom_skills.scripts import skill_router, skills
+from app.skill_runtime.custom_skills import skill_router, skills
 from app.core.tasks.task_agent import reply
 from app.main import app
 from app.core.settings import AppSettings
@@ -34,8 +34,8 @@ class SkillRoutingTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        for target, value in [("skills.custom_skills.scripts.skills.DB_PATH", Path(self.temp.name) / "skills.sqlite3"),
-                              ("skills.custom_skills.scripts.skills.SKILL_ROOT", Path(self.temp.name) / "skill")]:
+        for target, value in [("app.skill_runtime.custom_skills.skills.DB_PATH", Path(self.temp.name) / "skills.sqlite3"),
+                              ("app.skill_runtime.custom_skills.skills.SKILL_ROOT", Path(self.temp.name) / "skill")]:
             override = patch(target, value)
             override.start()
             self.addCleanup(override.stop)
@@ -77,8 +77,8 @@ class SkillRoutingTests(unittest.TestCase):
     def test_selected_skill_loads_instructions_and_conditional_reference(self):
         # «/skill <id>» is gone (owner, 2026-12-11); the selector is the one way into a user skill.
         choice = skill_router.SkillChoice(selected=["study-plan"], clear_match=True, reason="Cần kế hoạch ôn thi")
-        with patch("skills.custom_skills.scripts.skill_router.decide", return_value=choice), \
-             patch("skills.custom_skills.scripts.skills.log_skill_event") as logged:
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", return_value=choice), \
+             patch("app.skill_runtime.custom_skills.skills.log_skill_event") as logged:
             response = self.ask("Giúp tôi ôn thi 2 tuần")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["answer"], "Đã lập kế hoạch học.")
@@ -95,7 +95,7 @@ class SkillRoutingTests(unittest.TestCase):
         def decide(question, catalog):
             seen.extend(catalog)
             return skill_router.SkillChoice(selected=["study-plan"], clear_match=True, reason="Người dùng cần kế hoạch học")
-        with patch("skills.custom_skills.scripts.skill_router.decide", side_effect=decide):
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", side_effect=decide):
             response = self.ask("Lập cho tôi kế hoạch ôn thi môn Giải tích trong 2 tuần")
         self.assertEqual(response.json()["answer"], "Đã lập kế hoạch học.")
         self.assertEqual(seen[0]["id"], "study-plan")
@@ -114,7 +114,7 @@ class SkillRoutingTests(unittest.TestCase):
     def test_regular_question_falls_back_to_rag(self):
         fallback = reply("Câu trả lời GraphRAG")
         fallback.retrieval.linear = True
-        with patch("skills.custom_skills.scripts.skill_router.decide", return_value=skill_router.SkillChoice(selected=[], clear_match=False, reason="Không phù hợp")), \
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", return_value=skill_router.SkillChoice(selected=[], clear_match=False, reason="Không phù hợp")), \
              patch("app.main.service.answer", return_value=fallback) as answer:
             response = self.ask("Quy định xét tốt nghiệp là gì?")
         self.assertEqual(response.json()["answer"], "Câu trả lời GraphRAG")
@@ -140,7 +140,7 @@ class SkillRoutingTests(unittest.TestCase):
         self.client.patch("/v1/skills/study-plan", json={"enabled": False})
         fallback = reply("Luồng mặc định")
         fallback.retrieval.linear = True
-        with patch("skills.custom_skills.scripts.skill_router.decide") as decide, patch("app.main.service.answer", return_value=fallback):
+        with patch("app.skill_runtime.custom_skills.skill_router.decide") as decide, patch("app.main.service.answer", return_value=fallback):
             response = self.ask("Lập kế hoạch ôn thi")
         self.assertEqual(response.json()["answer"], "Luồng mặc định")
         decide.assert_not_called()
@@ -149,7 +149,7 @@ class SkillRoutingTests(unittest.TestCase):
         self.client.patch("/v1/skills/study-plan", json={"enabled": False})
         fallback = reply("Luồng mặc định")
         fallback.retrieval.linear = True
-        with patch("skills.custom_skills.scripts.skill_router.decide") as decide, \
+        with patch("app.skill_runtime.custom_skills.skill_router.decide") as decide, \
              patch("app.main.service.answer", return_value=fallback) as answer:
             response = self.ask("/skill study-plan lập kế hoạch học")
         self.assertEqual(response.json()["answer"], "Luồng mặc định")
@@ -160,7 +160,7 @@ class SkillRoutingTests(unittest.TestCase):
     def test_slash_skill_with_unknown_id_goes_down_the_normal_chain(self):
         fallback = reply("Luồng GraphRAG")
         fallback.retrieval.linear = True
-        with patch("skills.custom_skills.scripts.skill_router.decide", return_value=skill_router.SkillChoice(
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", return_value=skill_router.SkillChoice(
                 selected=[], clear_match=False, reason="Không phù hợp")) as decide, \
              patch("app.main.service.answer", return_value=fallback):
             response = self.ask("/skill does-not-exist lập kế hoạch")
@@ -182,7 +182,7 @@ class SkillRoutingTests(unittest.TestCase):
 
     def test_multiple_matching_skills_are_combined(self):
         self.upload("exam-tips", "Mẹo ôn thi", "Hướng dẫn kỹ thuật ôn thi.", "Hướng dẫn riêng cho exam-tips")
-        with patch("skills.custom_skills.scripts.skill_router.decide", return_value=skill_router.SkillChoice(
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", return_value=skill_router.SkillChoice(
                 selected=["study-plan", "exam-tips"], clear_match=True, reason="Hai nhu cầu độc lập")):
             response = self.ask("Lập kế hoạch và cho tôi mẹo ôn thi")
         self.assertEqual(response.json()["answer"], "Đã lập kế hoạch học.")
@@ -193,7 +193,7 @@ class SkillRoutingTests(unittest.TestCase):
     def test_ambiguous_or_unknown_router_output_falls_back(self):
         fallback = reply("Luồng GraphRAG")
         fallback.retrieval.linear = True
-        with patch("skills.custom_skills.scripts.skill_router.decide", return_value=skill_router.SkillChoice(
+        with patch("app.skill_runtime.custom_skills.skill_router.decide", return_value=skill_router.SkillChoice(
                 selected=["not-installed"], clear_match=True, reason="Sai ID")), \
              patch("app.main.service.answer", return_value=fallback):
             response = self.ask("Câu hỏi bình thường")

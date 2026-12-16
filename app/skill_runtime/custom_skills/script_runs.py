@@ -27,8 +27,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.core import tracing
 from app.core.clock import LOCAL_TZ
 from app.core.http_guard import require_local_json
-from skills.custom_skills.scripts import sandbox
-from skills.custom_skills.scripts.skill_package import MAX_INPUT, input_errors
+from app.skill_runtime.custom_skills import sandbox
+from app.skill_runtime.custom_skills.skill_package import MAX_INPUT, input_errors
 
 PLAN_TTL = 600
 MAX_PLANS = 20
@@ -192,7 +192,7 @@ def _take(plan_id: str, nonce: str) -> Plan:
 
 def _current(plan: Plan):
     """The skill's folder when it is still enabled at the planned version with the same scripts; else 409."""
-    from skills.custom_skills.scripts import skills as skill_state
+    from app.skill_runtime.custom_skills import skills as skill_state
     skill = skill_state.get_enabled_skill(plan.skill_id, plan.request)
     if not skill or not skill.get("manifest") or skill["manifest"].version != plan.version:
         raise HTTPException(409, "Skill đã tắt hoặc đổi phiên bản từ lúc hiện thẻ; chưa chạy gì.")
@@ -257,7 +257,7 @@ def _note(session_id: UUID | None, plan: Plan, answer: str) -> None:
 
 @router.post("/{plan_id}/run", dependencies=[Depends(require_local_json)])
 def run_plan(plan_id: str, payload: RunRequest) -> dict:
-    from skills.custom_skills.scripts import skills as skill_state
+    from app.skill_runtime.custom_skills import skills as skill_state
     plan = _take(plan_id, payload.nonce)
     skill, files = _current(plan)
     try:

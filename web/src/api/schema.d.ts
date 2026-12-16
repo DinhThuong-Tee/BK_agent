@@ -2990,7 +2990,7 @@ export interface components {
         };
         /**
          * ScriptRunAction
-         * @description An uploaded skill asks to run one of its scripts (skills/custom_skills/scripts/script_runs.py). Nothing has run:
+         * @description An uploaded skill asks to run one of its scripts (app/skill_runtime/custom_skills/script_runs.py). Nothing has run:
          *     «Cho phép một lần» posts the nonce to /v1/skills/script-runs/{plan_id}/run, «Từ chối» to …/decline.
          */
         ScriptRunAction: {

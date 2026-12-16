@@ -28,7 +28,7 @@ from fastapi import HTTPException
 from app.core.chat import api as chat_api
 from app.core.tasks.helpers import reply
 from app.schemas import ChatRequest
-from skills.custom_skills.scripts import skills as custom_skills
+from app.skill_runtime.custom_skills import skills as custom_skills
 
 PENDING = {'id': 'p-1', 'intent': {'action': 'calendar_add'}, 'awaiting_confirmation': True}
 

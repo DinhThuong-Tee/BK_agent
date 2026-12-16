@@ -10,11 +10,11 @@ from pathlib import Path, PurePosixPath
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict
 
-from skills.custom_skills.scripts import skills as skill_state
-from skills.custom_skills.scripts.skill_package import content_hash
+from app.skill_runtime.custom_skills import skills as skill_state
+from app.skill_runtime.custom_skills.skill_package import content_hash
 from app.core.http_guard import require_local_json, require_loopback_origin
 
-# Look up mutable state through skills.custom_skills.scripts.skills so existing DB/root patches reach these routes.
+# Look up mutable state through app.skill_runtime.custom_skills.skills so existing DB/root patches reach these routes.
 router = APIRouter(prefix="/v1/skills", tags=["skills"])
 
 class SkillEnabled(BaseModel):
@@ -133,7 +133,7 @@ def review_skill_version(skill_id: str, version: str, request: Request):
         references.append({"path": reference.path, "when": reference.when, "content": content})
     # Every file a script run copies into the sandbox, in full, with what the code seems to try
     # (docs/user_skill_script_sandbox.md 6.1): publishing is what lets a run be asked for.
-    from skills.custom_skills.scripts import script_runs
+    from app.skill_runtime.custom_skills import script_runs
     scripts = []
     for path, data in script_runs.scripts_files(folder).items():
         source = data.decode("utf-8", errors="replace")

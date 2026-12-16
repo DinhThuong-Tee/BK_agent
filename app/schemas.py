@@ -208,7 +208,7 @@ class RouteOriginPickerAction(BaseModel):
 
 
 class ScriptRunAction(BaseModel):
-    """An uploaded skill asks to run one of its scripts (skills/custom_skills/scripts/script_runs.py). Nothing has run:
+    """An uploaded skill asks to run one of its scripts (app/skill_runtime/custom_skills/script_runs.py). Nothing has run:
     «Cho phép một lần» posts the nonce to /v1/skills/script-runs/{plan_id}/run, «Từ chối» to …/decline."""
     type: Literal["script_run"]
     plan_id: str

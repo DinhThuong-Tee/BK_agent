@@ -93,7 +93,7 @@ def allowed(source_kind: str, target_kind: str) -> bool:
 KNOWN_VIOLATIONS = {
     tuple(line.split())
     for line in """app.core.skills.bridge skills.registry
-skills.custom_skills.scripts.skills skills.registry""".splitlines()
+app.skill_runtime.custom_skills.skills skills.registry""".splitlines()
 }
 MAX_KNOWN_VIOLATIONS = 2
 
@@ -216,8 +216,8 @@ def test_legacy_monkeypatch_lookup_points() -> None:
     project_documents = importlib.import_module("app.skill_runtime.study_projects.project_documents")
     project_store = importlib.import_module("app.db.repositories.project_store")
     runtime_service = importlib.import_module("skills.student_qa.scripts.runtime_service")
-    skill_routes = importlib.import_module("skills.custom_skills.scripts.skill_routes")
-    skills = importlib.import_module("skills.custom_skills.scripts.skills")
+    skill_routes = importlib.import_module("app.skill_runtime.custom_skills.skill_routes")
+    skills = importlib.import_module("app.skill_runtime.custom_skills.skills")
 
     assert main.agent is chat_api.agent is chat_tasks.agent
     assert main.service is chat_api.service is runtime_service.service
@@ -247,8 +247,8 @@ def test_relative_imports_are_resolved() -> None:
     """F043: a violation written as "from ..x import y" used to be read as the absolute module "x" and pass."""
     tree = ast.parse("from ..tasks import task_agent")
     assert "app.core.tasks.task_agent" in imported_modules(tree, "app.core.chat.api")
-    tree = ast.parse("from ..scripts import skills\nfrom . import routing\nfrom .routing import match")
-    targets = imported_modules(tree, "skills.custom_skills.scripts.skill_routes")
-    assert {"skills.custom_skills.scripts.skills", "skills.custom_skills.scripts.routing"} <= targets
-    package = imported_modules(ast.parse("from .skills import router"), "skills.custom_skills.scripts", is_package=True)
-    assert "skills.custom_skills.scripts.skills" in package
+    tree = ast.parse("from ..custom_skills import skills\nfrom . import routing\nfrom .routing import match")
+    targets = imported_modules(tree, "app.skill_runtime.custom_skills.skill_routes")
+    assert {"app.skill_runtime.custom_skills.skills", "app.skill_runtime.custom_skills.routing"} <= targets
+    package = imported_modules(ast.parse("from .skills import router"), "app.skill_runtime.custom_skills", is_package=True)
+    assert "app.skill_runtime.custom_skills.skills" in package

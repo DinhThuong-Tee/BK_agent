@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import openai
 import pytest
 
-from skills.custom_skills.scripts import skills
+from app.skill_runtime.custom_skills import skills
 from app.skill_runtime.study_projects import project_advisor
 
 

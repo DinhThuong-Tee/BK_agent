@@ -22,7 +22,7 @@ from app.core.mcp import catalog as mcp_catalog
 from app.core.tasks import intents as task_intents
 from app.core.tasks.helpers import reply
 from app.main import app
-from skills.custom_skills.scripts import agent_tools as user_skill_tools
+from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
 from skills.student_qa.scripts import service as service_module
 from skills.student_qa.scripts.retrieval import api as retrieval_api
 from skills.student_qa.scripts.runtime_service import service

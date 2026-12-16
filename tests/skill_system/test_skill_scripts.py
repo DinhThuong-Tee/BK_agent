@@ -10,8 +10,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from skills.custom_skills.scripts import sandbox, skills
-from skills.custom_skills.scripts.skill_package import input_errors, schema_problem
+from app.skill_runtime.custom_skills import sandbox, skills
+from app.skill_runtime.custom_skills.skill_package import input_errors, schema_problem
 
 INSTALLED = Path(__file__).resolve().parents[2] / "data" / "python-wasi"
 needs_runtime = pytest.mark.skipif(not (INSTALLED / sandbox.VERSION / "python.wasm").is_file(),

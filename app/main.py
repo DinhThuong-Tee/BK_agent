@@ -10,9 +10,9 @@ from app.core.settings import settings
 from app.skill_runtime.connections.google_calendar import router as google_calendar_router
 from app.skill_runtime.student_requests.student_requests import router as student_requests_router
 from app.core.chat.routes import router as chat_routes
-from skills.custom_skills.scripts.skills import router as skills_router
-from skills.custom_skills.scripts.script_runs import router as script_runs_router
-from skills.custom_skills.scripts.skill_router import select_skills
+from app.skill_runtime.custom_skills.skills import router as skills_router
+from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
+from app.skill_runtime.custom_skills.skill_router import select_skills
 from skills.personal_calendar.scripts import ics_export, telegram_calendar, telegram_routes
 from skills.academic_registration.scripts.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes

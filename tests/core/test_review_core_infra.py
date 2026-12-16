@@ -80,7 +80,7 @@ def test_large_library_log_is_rotated_at_start(tmp_path):
 
 def test_skill_file_that_is_not_utf8_is_unavailable_not_a_500(tmp_path, monkeypatch):
     """F116: get_enabled_skill caught only OSError; a non-UTF-8 skill.md raised a 500."""
-    from skills.custom_skills.scripts import skills
+    from app.skill_runtime.custom_skills import skills
     (tmp_path / "skill.md").write_bytes(b"\xff\xfe h\xe9 not utf-8")
 
     @contextmanager
@@ -97,7 +97,7 @@ def test_skill_file_that_is_not_utf8_is_unavailable_not_a_500(tmp_path, monkeypa
 
 def test_catalogue_signature_follows_the_main_file(tmp_path, monkeypatch):
     """F060: a skill whose skill.md was deleted stayed in the cached catalogue."""
-    from skills.custom_skills.scripts import skills
+    from app.skill_runtime.custom_skills import skills
     monkeypatch.setattr(skills, "SKILL_ROOT", tmp_path)
     monkeypatch.setattr(skills, "DB_PATH", tmp_path / "missing.sqlite3")
     folder = tmp_path / "my-skill"
@@ -111,7 +111,7 @@ def test_catalogue_signature_follows_the_main_file(tmp_path, monkeypatch):
 
 def test_skill_selector_skips_the_model_when_no_skill_is_plausible(monkeypatch):
     """F036: every advisory question paid an intent-model call while any user skill was enabled."""
-    from skills.custom_skills.scripts import skill_router
+    from app.skill_runtime.custom_skills import skill_router
     catalog = [{"id": "cv-review", "name": "Sửa CV", "description": "Góp ý CV xin thực tập.", "activation": ["hồ sơ xin việc"]}]
     monkeypatch.setattr(skill_router, "enabled_skill_metadata", lambda: catalog)
     monkeypatch.setattr(skill_router, "settings", SimpleNamespace(intent_api_key="k"))

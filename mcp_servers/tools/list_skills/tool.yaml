@@ -8,7 +8,7 @@ description: >
   BK-Agent đang chạy. Tool lõi của BK-Agent, không thuộc skill nào.
 endpoint: { method: POST, path: /tools/list_skills }
 handler: handler:run
-upstream: "app: GET /v1/skills (skills/custom_skills/scripts/skill_routes.list_skills)"
+upstream: "app: GET /v1/skills (app/skill_runtime/custom_skills/skill_routes.list_skills)"
 inputSchema:
   type: object
   properties: {}

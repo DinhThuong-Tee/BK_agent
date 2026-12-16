@@ -14,8 +14,8 @@ from fastapi.testclient import TestClient
 from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
 from app.main import app
-from skills.custom_skills.scripts import skill_router
-from skills.custom_skills.scripts.skill_package import SkillManifest
+from app.skill_runtime.custom_skills import skill_router
+from app.skill_runtime.custom_skills.skill_package import SkillManifest
 
 
 def package(main="SKILL.md", **manifest):

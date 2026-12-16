@@ -83,7 +83,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
         return  # the test only reads the default paths; it opens nothing
     from app import chat_store
     from app.skill_runtime.connections import google_calendar
-    from skills.custom_skills.scripts import skills
+    from app.skill_runtime.custom_skills import skills
     from skills.personal_calendar.scripts import telegram_calendar
     from app.skill_runtime.student_requests import mail_providers, mail_send
     from mcp_servers.services.study_profile import private_graph
@@ -96,7 +96,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     skill_root.mkdir()
     monkeypatch.setattr(skills, "SKILL_ROOT", skill_root)
     # The script sandbox's runtime: never fetched in tests (tests/skill_system/test_skill_scripts.py uses the installed one).
-    from skills.custom_skills.scripts import sandbox
+    from app.skill_runtime.custom_skills import sandbox
     monkeypatch.setattr(sandbox, "RUNTIME_ROOT", data / "python-wasi")
     monkeypatch.setattr(mail_providers, "ROOT", base)  # token and client files live in ROOT / "data"
     from app.core.models import router as model_router

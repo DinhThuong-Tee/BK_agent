@@ -62,10 +62,10 @@ class SkillTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.db = patch("skills.custom_skills.scripts.skills.DB_PATH", Path(self.temp.name) / "skills.sqlite3")
+        self.db = patch("app.skill_runtime.custom_skills.skills.DB_PATH", Path(self.temp.name) / "skills.sqlite3")
         self.db.start()
         self.addCleanup(self.db.stop)
-        self.root = patch("skills.custom_skills.scripts.skills.SKILL_ROOT", Path(self.temp.name) / "skill")
+        self.root = patch("app.skill_runtime.custom_skills.skills.SKILL_ROOT", Path(self.temp.name) / "skill")
         self.root.start()
         self.addCleanup(self.root.stop)
         self.client = TestClient(app)
@@ -78,7 +78,7 @@ class SkillTests(unittest.TestCase):
         listed = self.client.get("/v1/skills").json()
         self.assertEqual(listed["skills"], [])
         self.assertEqual(len(listed["pending_versions"]), 1)
-        from skills.custom_skills.scripts import skills
+        from app.skill_runtime.custom_skills import skills
         self.assertIsNone(skills.get_enabled_skill("study-helper"))
         review = self.client.get("/v1/skills/study-helper/versions/1.0.0").json()
         self.assertIn("Giải thích ngắn gọn", review["instructions"])
@@ -94,7 +94,7 @@ class SkillTests(unittest.TestCase):
 
     def test_chat_switches_skills_and_says_missing_or_builtin(self):  # T-CS-05
         from app.core.skills.api import Turn
-        from skills.custom_skills.scripts import routing, skills
+        from app.skill_runtime.custom_skills import routing, skills
         # «/skill <id>» and its skill_response are gone (owner, 2026-12-11): the chat only switches skills on and off.
         self.assertFalse(hasattr(skills, "skill_response"))
         self.client.post("/v1/skills", content=package(), headers={"Content-Type": "application/zip"})
@@ -123,7 +123,7 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(self.client.get("/v1/skills").json()["pending_versions"], [])
 
     def test_folder_package_and_conditional_references(self):
-        from skills.custom_skills.scripts import skills
+        from app.skill_runtime.custom_skills import skills
 
         response = self.client.post("/v1/skills", content=folder_package(), headers={"Content-Type": "application/zip"})
         self.assertEqual(response.status_code, 201)
@@ -166,7 +166,7 @@ class SkillTests(unittest.TestCase):
 
     def test_rejects_names_windows_would_change_or_treat_as_devices(self):
         """U3: device names (whatever the extension), trailing dot/space, and names differing only in case."""
-        from skills.custom_skills.scripts.skill_package import safe_path
+        from app.skill_runtime.custom_skills.skill_package import safe_path
         for name in ("context/nul.md", "context/CON", "context/com1.txt", "context/Lpt9.md",
                      "context/ghi-chu.md.", "context/ghi-chu.md "):
             self.assertFalse(safe_path(name), name)
@@ -188,7 +188,7 @@ class SkillTests(unittest.TestCase):
         """2.3: read before every advisory answer; the folders and the database are read again only on change."""
         import os
         import time
-        from skills.custom_skills.scripts import skills
+        from app.skill_runtime.custom_skills import skills
         self.assertEqual(self.client.post("/v1/skills", content=package(), headers={"Content-Type": "application/zip"}).status_code, 201)
         self.client.post("/v1/skills/study-helper/versions/1.0.0/publish", json={})
         first = skills.enabled_skill_metadata()
@@ -201,7 +201,7 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(skills.enabled_skill_metadata(), [])
 
     def test_old_skill_record_becomes_folder(self):
-        from skills.custom_skills.scripts import skills
+        from app.skill_runtime.custom_skills import skills
 
         with skills.connection() as conn:
             conn.execute("INSERT INTO skills(id, version, name, description, instructions) VALUES (?, ?, ?, ?, ?)",

@@ -204,7 +204,7 @@ def test_a_greeting_with_a_question_still_goes_to_the_regulations(client):
 
 
 def test_a_user_skill_answer_gets_the_persona_prompt(monkeypatch):
-    from skills.custom_skills.scripts import skills
+    from app.skill_runtime.custom_skills import skills
     monkeypatch.setattr(system_prompt, "build_system_prompt", lambda system_message=None, now=None: "PERSONA " + system_message)
     monkeypatch.setattr(skills, "get_enabled_skill", lambda skill_id, question="": {
         "name": "Kế hoạch", "instructions": "Lập kế hoạch học.", "context": "", "loaded_files": ["skill.md"]})

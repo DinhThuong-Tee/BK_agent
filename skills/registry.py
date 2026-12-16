@@ -22,7 +22,7 @@ from app.core.skills.api import AgentTool, IntentLine, Route, Skill, Stage, Tool
 from app.skill_runtime.academic_progress.skill import SKILL as ACADEMIC_PROGRESS
 from skills.academic_registration.scripts.skill import SKILL as ACADEMIC_REGISTRATION
 from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
-from skills.custom_skills.scripts.skill import SKILL as CUSTOM_SKILLS
+from app.skill_runtime.custom_skills.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
 from skills.personal_calendar.scripts.skill import SKILL as PERSONAL_CALENDAR
 from skills.student_qa.scripts.skill import SKILL as STUDENT_QA

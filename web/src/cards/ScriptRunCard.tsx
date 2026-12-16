@@ -1,4 +1,4 @@
-// An uploaded skill asks to run one of its scripts (skills/custom_skills/scripts/script_runs.py). Nothing has run
+// An uploaded skill asks to run one of its scripts (app/skill_runtime/custom_skills/script_runs.py). Nothing has run
 // yet: the card shows the skill, the script, its code hash and the exact input, then «Cho phép một lần» posts the
 // plan's nonce to /v1/skills/script-runs/{id}/run. There is no "always allow" (decision Q3). «Từ chối và góp ý» drops
 // the plan, and feedback is sent as the next message. The script runs in the WebAssembly sandbox: no network, no
