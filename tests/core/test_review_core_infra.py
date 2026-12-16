@@ -64,17 +64,17 @@ def test_postgres_transcript_drops_nul(monkeypatch):
 
 def test_large_library_log_is_rotated_at_start(tmp_path):
     """F106: GraphRAG appends to logs/query.log and never rotates it."""
-    import run_local
+    from app.core import retention
     log = tmp_path / "query.log"
     log.write_bytes(b"x" * 50)
     (tmp_path / "query.log.1").write_bytes(b"old")
-    run_local.rotate_if_large(log, limit=10, backups=3)
+    assert retention.rotate_if_large(log, limit=10, backups=3)
     assert not log.exists()
     assert (tmp_path / "query.log.1").read_bytes() == b"x" * 50
     assert (tmp_path / "query.log.2").read_bytes() == b"old"
     small = tmp_path / "small.log"
     small.write_bytes(b"x")
-    run_local.rotate_if_large(small, limit=10)
+    assert not retention.rotate_if_large(small, limit=10)
     assert small.exists()
 
 

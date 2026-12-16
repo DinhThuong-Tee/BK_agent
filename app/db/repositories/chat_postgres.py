@@ -109,11 +109,25 @@ def prune_receipts(dsn, cutoff, keep_session="", keep_request=""):
         return cursor.rowcount
 
 
+def responses_since(dsn, since):
+    """Saved answers of the requests claimed at or after ``since`` (epoch seconds); see chat_store.responses_since."""
+    with _legacy_connection(dsn) as conn:
+        rows = conn.execute("""SELECT response FROM chat_receipts WHERE created_at >= to_timestamp(%s)
+            AND response IS NOT NULL""", (float(since),)).fetchall()
+    return [row[0] for row in rows]
+
+
 def put_attachment(dsn, session, attachment, text):
     with _legacy_connection(dsn) as conn:
         conn.execute("DELETE FROM chat_attachments WHERE expires < %s", (time.time(),))
         conn.execute("INSERT INTO chat_attachments(id, session, text, expires) VALUES (%s, %s, %s, %s)",
                      (attachment, session, _text(text), time.time() + 3600))
+
+
+def purge_attachments(dsn, now):
+    """Delete expired attachment text; see chat_store.purge_attachments."""
+    with _legacy_connection(dsn) as conn:
+        return conn.execute("DELETE FROM chat_attachments WHERE expires < %s", (float(now),)).rowcount
 
 
 def attachment_text(dsn, session, attachment):

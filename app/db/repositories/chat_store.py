@@ -188,6 +188,18 @@ def prune_receipts(keep=None, now=None) -> int:
                             (cutoff, keep_session, keep_request)).rowcount
 
 
+def responses_since(since) -> list[str]:
+    """The saved answers (JSON text) of the requests claimed at or after ``since`` (epoch seconds), every
+    conversation: what the chat could still show. Used by the wayfinding image cleanup to keep the images they use."""
+    if dsn := _legacy_store().postgres_url():
+        from app import chat_postgres
+        return chat_postgres.responses_since(dsn, since)
+    with _legacy_store().connection() as conn:
+        rows = conn.execute("SELECT response FROM receipts WHERE created_at >= ? AND response IS NOT NULL",
+                            (float(since),)).fetchall()
+    return [row[0] for row in rows]
+
+
 def _maybe_prune_receipts(session, request) -> None:
     """Prune on a claim, at most once an hour per process; a failure never blocks the request."""
     global _last_receipt_prune
@@ -211,6 +223,17 @@ def put_attachment(session, attachment, text):
     with _legacy_store().connection() as conn:
         conn.execute("DELETE FROM attachments WHERE expires < ?", (time.time(),))
         conn.execute("INSERT INTO attachments VALUES (?, ?, ?, ?)", (attachment, session, text, time.time() + 3600))
+
+
+def purge_attachments(now=None) -> int:
+    """Delete the attachment text (OCR, text files) whose hour has passed; put_attachment does it too, but only when
+    the next file comes, so the hourly cleanup (app/core/retention.py) calls this. Returns the rows deleted."""
+    now = time.time() if now is None else float(now)
+    if dsn := _legacy_store().postgres_url():
+        from app import chat_postgres
+        return chat_postgres.purge_attachments(dsn, now)
+    with _legacy_store().connection() as conn:
+        return conn.execute("DELETE FROM attachments WHERE expires < ?", (now,)).rowcount
 
 
 def attachment_text(session, attachment):

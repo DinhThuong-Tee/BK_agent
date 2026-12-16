@@ -67,6 +67,16 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "real_paths: check the default data paths, so do not redirect them")
 
 
+def _no_image_cleanup(now=None):
+    """Stands in for image_cleanup.run_due in tests (one function, so the worker's job list does not grow)."""
+    return 0
+
+
+def _no_retention(now=None):
+    """Stands in for retention.run_due in tests, like _no_image_cleanup."""
+    return None
+
+
 @pytest.fixture(autouse=True)
 def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     if request.node.get_closest_marker("real_paths"):
@@ -131,6 +141,16 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
     monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    # Route images go to a temporary folder, and the app's start does not clean any folder: its thread could outlive
+    # these patches. tests/wayfinding/test_image_cleanup.py runs the cleanup itself.
+    from skills.wayfinding.scripts import image_cleanup, render
+    monkeypatch.setattr(render, "OUT", data / "wayfinding" / "out")
+    monkeypatch.setattr(image_cleanup, "run_due", _no_image_cleanup)
+    # Nor the rest of data/ and logs/ (app/core/retention.py): tests/core/test_retention.py runs it on a temp folder.
+    from app.core import retention
+    monkeypatch.setattr(retention, "run_due", _no_retention)
+    monkeypatch.setattr(retention, "DATA_DIR", data)
+    monkeypatch.setattr(retention, "LOG_DIR", base / "logs")
     monkeypatch.setattr(skills, "DB_PATH", tmp_path / "skills.sqlite3")
     # The audit log handler stays open for the whole run, so it lives in a directory that outlives each test.
     monkeypatch.setattr(skills, "LOG_PATH", _session_dir / "skills.log")

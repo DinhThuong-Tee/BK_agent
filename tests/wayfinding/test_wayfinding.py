@@ -414,39 +414,6 @@ def test_an_earlier_event_in_an_unknown_place_does_not_hide_the_next_class(calen
     assert next_class.find().title == "Cà phê"
 
 
-def test_old_images_are_pruned(image_folder):
-    import os
-    image_folder.mkdir(parents=True, exist_ok=True)
-    for i in range(5):
-        path = image_folder / f"{i:020x}.png"
-        path.write_bytes(PNG_MAGIC)
-        os.utime(path, (1_000_000 + i, 1_000_000 + i))
-    (image_folder / "notes.txt").write_text("không phải ảnh", encoding="utf-8")
-    assert render.prune(keep=2) == 3
-    assert sorted(p.name for p in image_folder.iterdir()) == [f"{3:020x}.png", f"{4:020x}.png", "notes.txt"]
-
-
-def test_prune_keeps_the_images_used_last_and_the_basemap(image_folder):
-    """Skills review 2026-12-08: a cached image returned again kept its creation time, so prune removed images still
-    in use, the basemap included."""
-    import os
-    base, _ = render.basemap()
-    def route_image():
-        return directions.answer("TC-208 từ thư viện")[2][0]["image_url"].rsplit("/", 1)[1]
-
-    reused = route_image()
-    for path in image_folder.glob("*.png"):
-        os.utime(path, (1_000_000, 1_000_000))  # the basemap and the route image: both old
-    for i in range(3):
-        newer = image_folder / f"{i:020x}.png"
-        newer.write_bytes(PNG_MAGIC)
-        os.utime(newer, (2_000_000 + i, 2_000_000 + i))
-    assert route_image() == reused  # used again: newest now
-    render.prune(keep=2)
-    left = {p.stem for p in image_folder.glob("*.png")}
-    assert {base, reused} <= left and f"{2:020x}" in left and f"{0:020x}" not in left
-
-
 def test_labels_keep_off_the_route_and_gates_never_lose_their_name():
     from PIL import Image, ImageDraw
     draw = ImageDraw.Draw(Image.new("RGB", (render.WIDTH * render.SCALE, render.HEIGHT * render.SCALE)))

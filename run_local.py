@@ -8,23 +8,11 @@ from pathlib import Path
 
 import uvicorn
 
+from app.core import retention
+
 LOG_DIR = Path(__file__).resolve().parent / "logs"
-LOG_BYTES = 2_000_000
-LOG_BACKUPS = 3
-
-
-def rotate_if_large(path: Path, limit: int = LOG_BYTES, backups: int = LOG_BACKUPS) -> None:
-    """Roll a log another library appends to (GraphRAG's query.log) once it passes ``limit``; it never rotates."""
-    try:
-        if not path.is_file() or path.stat().st_size <= limit:
-            return
-        for index in range(backups - 1, 0, -1):
-            older = path.with_name(f"{path.name}.{index}")
-            if older.exists():
-                older.replace(path.with_name(f"{path.name}.{index + 1}"))
-        path.replace(path.with_name(f"{path.name}.1"))
-    except OSError:
-        pass  # a locked or missing log must not stop the app from starting
+LOG_BYTES = retention.LOG_BYTES  # app.log: 2 MB × 3 bản cũ (docs/data_retention.md)
+LOG_BACKUPS = retention.LOG_BACKUPS
 
 
 class RedactSecrets(logging.Filter):
@@ -51,7 +39,7 @@ def configure_logging(log_dir: Path = LOG_DIR, console: bool = True) -> None:
 
     ``console=False`` for the desktop window under pythonw.exe, which has no console."""
     log_dir.mkdir(parents=True, exist_ok=True)
-    rotate_if_large(log_dir / "query.log")
+    retention.rotate_if_large(log_dir / "query.log")  # cả mỗi giờ khi app chạy (retention.run_due)
     formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     file_handler = RotatingFileHandler(log_dir / "app.log", maxBytes=LOG_BYTES, backupCount=LOG_BACKUPS, encoding="utf-8")
     handlers: list[logging.Handler] = [file_handler, logging.StreamHandler()] if console else [file_handler]

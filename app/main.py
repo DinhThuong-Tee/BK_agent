@@ -31,11 +31,18 @@ from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as m
 from app.core.persona import personalization_routes
 from skills.student_qa.scripts.retrieval import api as retrieval_api
 from skills.student_qa.scripts.retrieval import sources as source_routes
-from skills.wayfinding.scripts import routes as wayfinding_routes
+from skills.wayfinding.scripts import image_cleanup, routes as wayfinding_routes
 
 
 @asynccontextmanager
 async def lifespan(app):
+    # Old route images go at start (own thread, not after the first reminder pass) and then hourly on the reminder
+    # worker's loop; run_due skips a call within the hour, so the worker's first pass does not repeat it.
+    threading.Thread(target=image_cleanup.run_due, name="wayfinding-cleanup", daemon=True).start()
+    telegram_calendar.add_background_job(image_cleanup.run_due)
+    # The same for the rest of data/ and logs/ that can grow (app/core/retention.py, docs/data_retention.md).
+    threading.Thread(target=retention.run_due, name="retention-cleanup", daemon=True).start()
+    telegram_calendar.add_background_job(retention.run_due)
     telegram_calendar.start_worker()
     # The vector index (rebuilt if input/ changed) and model load in the background, so the
     # server answers at once and the first question does not pay for loading them.

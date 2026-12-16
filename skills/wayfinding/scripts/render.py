@@ -1,7 +1,7 @@
 """Ảnh dẫn đường cho /chiduong (bước W2 của docs/wayfinding_plan.md): PNG vẽ bằng Pillow từ config/wayfinding/.
 
 Không gọi dịch vụ bản đồ nào. Ảnh lưu ở data/wayfinding/out/<id>.png; id là hash của tuyến, nên cùng một tuyến dùng
-lại ảnh cũ. Vẽ ở 2× rồi thu nhỏ để nét mịn. Nền sáng trung tính, đọc được ở cả giao diện sáng và tối.
+lại ảnh cũ (ảnh cũ được dọn bởi image_cleanup.py). Vẽ ở 2× rồi thu nhỏ để nét mịn. Nền sáng trung tính, đọc được ở cả giao diện sáng và tối.
 """
 from __future__ import annotations
 
@@ -29,7 +29,6 @@ SCALE = 2  # vẽ ở 2× rồi thu nhỏ
 PAD_M = 70.0
 MIN_SPAN_M = 320.0
 STYLE_VERSION = "7"
-KEEP_IMAGES = 200  # ảnh mới nhất được giữ trong data/wayfinding/out (khoảng 60 MB)
 
 COLORS = {
     "bg": "#f3f0e8", "green": "#d9e8cf", "pitch": "#cbe3bf", "water": "#b8d6ec",
@@ -232,7 +231,7 @@ def render(route: Route, dest: Destination, start_label: str, minutes: int, leng
     image = image_id(route, dest, start_label)
     target = OUT / f"{image}.png"
     if target.is_file():
-        _touch(target)
+        mark_used(target)
         return image
     pts = [p for piece in route.pieces for p in piece.geom] + list(dest.place.outline)
     frame = _Frame(pts)
@@ -275,8 +274,9 @@ def render(route: Route, dest: Destination, start_label: str, minutes: int, leng
     return image
 
 
-def _touch(target: Path) -> None:
-    """Một ảnh vừa được dùng lại: đặt lại giờ sửa để ``prune`` (xếp theo giờ sửa) xóa ảnh lâu không dùng trước."""
+def mark_used(target: Path) -> None:
+    """Một ảnh vừa được dùng lại (vẽ lại hay trang tải): đặt lại giờ sửa, là giờ «mở lần cuối» mà
+    ``image_cleanup`` đọc (giờ truy cập của tệp không đáng tin trên Windows)."""
     try:
         os.utime(target, None)
     except OSError:
@@ -295,31 +295,6 @@ def _save(canvas: Image.Image, target: Path) -> None:
         os.replace(tmp, target)
     finally:
         tmp.unlink(missing_ok=True)
-    prune()
-
-
-def prune(keep: int | None = None) -> int:
-    """Giữ ``KEEP_IMAGES`` ảnh dùng gần nhất trong thư mục ảnh (giờ sửa, đặt lại mỗi lần dùng lại: ``_touch``), xóa ảnh
-    lâu không dùng hơn (mỗi ảnh khoảng 300 KB); trả về số ảnh đã xóa. Thẻ cũ trong lịch sử chat mà ảnh đã bị xóa thì báo
-    «Không tải được ảnh», chỉ dẫn bằng chữ vẫn còn. Ảnh nền để ghim (``basemap_id``) không bao giờ bị xóa."""
-    keep = KEEP_IMAGES if keep is None else keep
-    try:
-        base = basemap_id()
-    except Exception:  # không đọc được ranh giới phường: không có ảnh nền nào để giữ
-        base = None
-    try:
-        files = sorted((f for f in OUT.glob("*.png") if IMAGE_ID.match(f.stem) and f.stem != base),
-                       key=lambda f: f.stat().st_mtime, reverse=True)
-    except OSError:
-        return 0
-    removed = 0
-    for old in files[keep:]:
-        try:
-            old.unlink()
-            removed += 1
-        except OSError:  # đang được đọc hay đã bị xóa: để lần sau
-            pass
-    return removed
 
 
 def _draw_base(draw: ImageDraw.ImageDraw, frame: _Frame, target: Place | None) -> None:
@@ -405,7 +380,7 @@ def _place_labels(draw: ImageDraw.ImageDraw, frame: _Frame, labels: _Labels, tar
 # ---- ảnh nền để ghim điểm đi (W3) -------------------------------------------------------------------------------
 
 def basemap_id() -> str:
-    """Id ảnh nền cả phường: đổi khi kiểu vẽ hoặc ranh giới đổi. ``prune`` không bao giờ xóa ảnh này."""
+    """Id ảnh nền cả phường: đổi khi kiểu vẽ hoặc ranh giới đổi. ``image_cleanup`` không bao giờ xóa ảnh này."""
     key = json.dumps([STYLE_VERSION, "basemap", places.ward_rings()], ensure_ascii=False)
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:20]
 
@@ -422,7 +397,7 @@ def basemap() -> tuple[str, dict[str, float]]:
     image = basemap_id()
     target = OUT / f"{image}.png"
     if target.is_file():
-        _touch(target)
+        mark_used(target)
         return image, bounds
     canvas = Image.new("RGB", (WIDTH * SCALE, HEIGHT * SCALE), COLORS["bg"])
     draw = ImageDraw.Draw(canvas)

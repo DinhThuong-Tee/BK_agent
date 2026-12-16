@@ -24,7 +24,7 @@ Skill chỉ đọc dữ liệu, không ghi gì ra ngoài, nên không có bướ
 Chốt thêm sau W5 (chủ dự án, 2026-12-02, theo đề xuất):
 
 7. Không làm tool `find_route` cho vòng agent (giữ quyết định 6).
-8. Giữ 200 ảnh mới nhất trong `data/wayfinding/out/` (`render.KEEP_IMAGES`); ảnh cũ hơn bị xóa sau mỗi lần vẽ.
+8. Ảnh trong `data/wayfinding/out/` được dọn bởi `image_cleanup.py` (2026-12-16, thay luật «giữ 200 ảnh mới nhất»): xóa ảnh lâu hơn `WAYFINDING_IMAGE_MAX_DAYS` ngày (mặc định 30) không được mở, và ảnh lâu không mở nhất khi thư mục vượt `WAYFINDING_IMAGE_MAX_MB` MB (mặc định 100); không xóa ảnh mà tin nhắn trong 24 giờ qua còn trỏ tới, ảnh nền để ghim, ảnh vừa vẽ trong 10 phút.
 9. «40/12 Tạ Quang Bửu» là nhà 12 trong ngõ 40.
 10. Số nhà chỉ ước lượng khi hai số bao quanh cách nhau ≤ 40 (`addresses.MAX_GAP`), hoặc một số gần lệch ≤ 8 (`NEAR_GAP`); xa hơn thì hỏi mốc.
 11. Nút «Vị trí của tôi» giữ trong cửa sổ desktop; WebView2 tự hỏi quyền, bị từ chối thì báo và bấm bản đồ.
@@ -66,7 +66,7 @@ Ghi nhận khi làm W4, W5 (2026-12-02):
 - «lớp tiếp theo» đọc lịch đã lưu trên máy (TKB đã nhập, lịch cá nhân): buổi sớm nhất có ghi phòng, bắt đầu từ 10 phút trước, trong 7 ngày. Skill khai báo `requires=('study-profile', 'personal-calendar')`.
 - 2026-12-08: «giữa các lớp» (`transfers.py`): cặp buổi học liền nhau ở hai tòa mà đi bộ lâu hơn giờ nghỉ; báo khi lịch học đã lưu đổi trong cuộc trò chuyện (`task_transfers.py`, hook `turn_notices`) và khi sinh viên hỏi «chỉ đường giữa các lớp». Lớp đã đăng ký đưa vào lịch nay mang phòng (`room`).
 - Không làm tool `find_route` cho vòng agent (quyết định 7): tool đổi danh sách công cụ mà model thấy, tức là đi qua model.
-- Ảnh trong `data/wayfinding/out/` giữ 200 ảnh mới nhất (`render.KEEP_IMAGES`), ảnh cũ hơn bị xóa sau mỗi lần vẽ.
+- Dọn ảnh (`image_cleanup.py`, quyết định 8): chạy lúc app khởi động (thread riêng) rồi mỗi giờ trên vòng lặp của worker nhắc lịch (`telegram_calendar.add_background_job`, gắn ở `app/main.py`). «Được mở» là giờ sửa của tệp, đặt lại khi tuyến được vẽ lại hoặc khi `GET /v1/wayfinding/image/{id}` trả ảnh (`render.mark_used`). Ảnh được tin nhắn 24 giờ qua trỏ tới đọc từ receipt của chat (`chat_store.responses_since`); không đọc được kho chat thì lần đó không xóa gì. Ảnh được giữ vẫn tính vào dung lượng, nên thư mục có thể tạm vượt M MB. Thẻ cũ mà ảnh đã bị xóa báo «Không tải được ảnh», chỉ dẫn bằng chữ vẫn còn.
 
 Duyệt mốc của trường (2026-12-02):
 

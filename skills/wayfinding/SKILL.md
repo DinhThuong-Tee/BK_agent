@@ -57,6 +57,7 @@ Việc của từng tệp ghi ở docstring đầu tệp.
 - `agent_tools.py`
 - `directions.py`
 - `graph.py`
+- `image_cleanup.py`
 - `next_class.py`
 - `places.py`
 - `render.py`
