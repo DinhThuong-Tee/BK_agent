@@ -248,6 +248,11 @@ def main(argv: list[str] | None = None) -> int:
             controller.open()
 
         backend = Backend()
+        # The MCP server mcp_servers (127.0.0.1:8001) opens and closes with the app; the agent loop reads through it
+        # with the app's own key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
+        from app.core.mcp import server_link
+
+        server_link.start()  # a port check and a Popen: no wait for the server itself
         STORAGE.mkdir(parents=True, exist_ok=True)
         log.info("Desktop: opening the window%s", " in the tray" if args.tray else "")
         try:
@@ -257,6 +262,7 @@ def main(argv: list[str] | None = None) -> int:
             log.info("Desktop: quitting, stopping the app server")
             desktop_events.unsubscribe(controller.on_turn)
             backend.stop()
+            server_link.stop()
             tray.stop()
         return 0
     finally:

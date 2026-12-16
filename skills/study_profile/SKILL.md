@@ -24,7 +24,7 @@ Tra cứu hoặc cập nhật dữ kiện học tập do sinh viên cung cấp; 
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
@@ -64,11 +64,11 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `index_document` → `TaskAgent.index_document`
 - Action `graph_query` → `TaskAgent.graph_query`
-- Tool chỉ đọc của vòng agent: `mcp__study_profile__read_graph`
+- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__read_graph`
 
 ## Tool MCP
 
-Tool MCP cũ của app (server `study_profile`, `http://127.0.0.1:8000/mcp/study_profile`), không chạy thẳng script: `mcp__study_profile__check_registration`, `mcp__study_profile__read_graph`, `mcp__study_profile__upcoming_deadlines`.
+Server cũ của app `http://127.0.0.1:8000/mcp/study_profile` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
 
 ## Code
 

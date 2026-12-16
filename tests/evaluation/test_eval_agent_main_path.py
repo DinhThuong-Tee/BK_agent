@@ -68,7 +68,7 @@ def test_the_summary_has_percentiles_and_graph_tokens_apart():
     graph = {'name': 'graphrag', 'seconds': 20.0, 'embedding_tokens': 65, 'prompt_tokens_estimate': 12_700,
              'completion_tokens_estimate': 300}
     decide = {'name': 'agent-decide', 'seconds': 2.0, 'prompt_tokens': 17_000, 'completion_tokens': 80,
-              'tool': 'mcp__student_qa__search_regulations'}
+              'tool': 'mcp__mcp_servers__search_regulations'}
     part = [{'seconds': seconds, 'tokens': 18_000, 'calls': [decide]} for seconds in (5, 6, 7)]
     part.append({'seconds': 30, 'tokens': 18_000, 'calls': [decide, graph]})
     summary = script.latency(part)
@@ -76,5 +76,5 @@ def test_the_summary_has_percentiles_and_graph_tokens_apart():
     assert summary['tokens_per_turn'] == 18_000 and summary['graph_queries_per_turn'] == 0.25
     assert summary['graph_tokens_per_turn_estimate'] == round(13_065 / 4)
     assert summary['all_tokens_per_turn_estimate'] == 18_000 + round(13_065 / 4)
-    assert summary['decided_tools'] == {'mcp__student_qa__search_regulations': 4}
+    assert summary['decided_tools'] == {'mcp__mcp_servers__search_regulations': 4}
     assert summary['per_turn_by_call']['agent-decide']['seconds_per_call'] == 2.0

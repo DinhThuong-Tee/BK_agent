@@ -17,7 +17,7 @@ Tổ chức không gian dự án, tài liệu và hỏi đáp trong ngữ cảnh
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Tool MCP
 
-Tool MCP cũ của app (server `study_projects`, `http://127.0.0.1:8000/mcp/study_projects`), không chạy thẳng script: `mcp__study_projects__get_project`, `mcp__study_projects__list_project_documents`, `mcp__study_projects__list_projects`, `mcp__study_projects__search_project_documents`.
+Server cũ của app `http://127.0.0.1:8000/mcp/study_projects` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
 
 ## Code
 

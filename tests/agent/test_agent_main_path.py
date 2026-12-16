@@ -6,7 +6,6 @@ user-skill selector. The one fixed command (/hoi), a typed "chốt"/"hủy" for 
 from __future__ import annotations
 
 import dataclasses
-from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -18,7 +17,6 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.chat import api as chat_api
 from app.core.chat import main_path
-from app.core.mcp import catalog as mcp_catalog
 from app.core.tasks import intents as task_intents
 from app.core.tasks.helpers import reply
 from app.main import app
@@ -261,10 +259,9 @@ def test_a_regulations_read_marked_last_is_answered_without_a_second_decision(cl
 
 
 def test_the_mcp_named_regulations_read_marked_last_also_skips_the_second_decision(client, flag, monkeypatch):
-    # The name the model sees on the main path (docs/mcp_plan.md M4), as tests/agent/test_agent_mcp_tools.py gets it.
-    monkeypatch.setattr(mcp_catalog, "MCP_ROOT", Path(__file__).resolve().parents[2] / "mcp_servers")
+    # The name the model sees on the main path (docs/mcp_server_plan.md bước 4h, tests/agent/test_agent_mcp_tools.py).
     regulations(monkeypatch)
-    decide = Decisions(("mcp__student_qa__search_regulations", {"query": "học lại"}, {"last": True, "step": "Tra cứu"}))
+    decide = Decisions(("mcp__mcp_servers__search_regulations", {"query": "học lại"}, {"last": True, "step": "Tra cứu"}))
     monkeypatch.setattr(agent_runtime, "decide", decide)
     result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
     assert result["answer"] == "Học lại theo Điều 10." and result["citations"] and len(decide.contexts) == 1

@@ -358,7 +358,7 @@ class NoArguments(agent_answer.agent_tools.Arguments):
 
 @pytest.fixture
 def marks_tool(monkeypatch):
-    """A verbatim read (like mcp__academic_progress__get_marks) next to the skills' own tools."""
+    """A verbatim read (like mcp__mcp_servers__get_marks) next to the skills' own tools."""
     from app.core.skills.api import AgentTool
     tool = AgentTool(name='read_marks', description='Đọc điểm.', arguments=NoArguments,
                      run=lambda args: {'text': MARKS}, title=lambda arguments: 'Đọc điểm',

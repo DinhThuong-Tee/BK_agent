@@ -32,7 +32,7 @@ server ngoài app».
   - `approvals`: các lời gọi tool ghi đang chờ duyệt.
   - `protocol`: JSON-RPC của MCP.
   - `routes`: API của trang (`/v1/mcp/…`) và endpoint MCP.
-  - `client`: client MCP nội bộ của vòng agent (mục «Agent của BK-Agent gọi tool MCP»).
+  - `client`: client MCP nội bộ của vòng agent cho server sinh viên thêm (mục «Agent của BK-Agent gọi tool MCP»).
   - `remote`: client Streamable HTTP cho MCP server ngoài app.
 - `app/core/agent/calls.py`: thẻ «Cho phép một lần» trong chat cho tool hỏi trước (mục «Server sinh viên thêm và server
   ngoài app»).
@@ -125,6 +125,12 @@ Trên đường chính (`AGENT_MAIN_PATH`), vòng agent dùng cùng tên tool v�
   `compose_message`, `show_waiting_draft`, …). Mail không bao giờ là tool MCP.
 - Khi tắt `AGENT_MAIN_PATH`, prompt cũ (`agent_decide_prompt_legacy.txt`) và tên cũ giữ nguyên.
 - Eval trước/sau: `evals/agent/runs/main_path_20261211_before_m4.json` và `…_after_m4.json`.
+
+Từ bước 4h (2026-12-16, `docs/mcp_server_plan.md`, `mcp_servers/DECISIONS.md` D21–D24) đoạn trên là lịch sử: vòng
+agent dùng tên của server `mcp_servers` (`mcp__mcp_servers__<tool>`), không còn dùng tool của các server `builtin`
+ở đây (chúng giữ cho client ngoài tới đợt sau). Tool đọc thuần và tool chỉ có ở server chạy trên server 8001
+(`app/core/mcp/server_link.py`, khóa riêng của app); tool lập nháp, tool cần giờ của lượt hay `scratch` và
+`search_regulations` vẫn chạy trong tiến trình. Server sinh viên thêm và server ngoài app giữ như mục dưới.
 
 ## Server sinh viên thêm và server ngoài app (2026-12-11)
 

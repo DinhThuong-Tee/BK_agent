@@ -16,7 +16,7 @@ Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện ch
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
@@ -53,14 +53,14 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Route từ khóa (thứ tự 20), chạy trước mô hình hiểu ý định
 - Route từ khóa (thứ tự 40), chạy trước mô hình hiểu ý định
 - Tool của vòng agent, chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md):
-  - `mcp__custom_skills__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
+  - `mcp__mcp_servers__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
   - `use_user_skill`: chạy một skill đang bật với nguyên lời sinh viên qua `execute_skills` (như bộ chọn cũ); script
     của gói chỉ chạy sau «Cho phép một lần». Lượt kết thúc bằng câu trả lời hoặc card của skill đó;
   - `open_skills`: mở thẻ Skills như route từ khóa (tải gói ZIP, bật, tắt, xóa); sinh viên tự bấm trên thẻ.
 
 ## Tool MCP
 
-Tool MCP cũ của app (server `custom_skills`, `http://127.0.0.1:8000/mcp/custom_skills`), không chạy thẳng script: `mcp__custom_skills__list_user_skills`.
+Server cũ của app `http://127.0.0.1:8000/mcp/custom_skills` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
 
 ## Code
 

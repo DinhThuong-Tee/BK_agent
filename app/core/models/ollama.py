@@ -34,6 +34,7 @@ import threading
 import time
 from pathlib import Path
 
+from app.core import win_job
 from app.core.models import router as model_router
 
 logger = logging.getLogger(__name__)
@@ -218,46 +219,16 @@ def launch() -> None:
 
 
 def _tie_to_app(process) -> None:
-    """Put Ollama in a Windows job that kills it, and the model runners it starts, when the job handle closes: when
-    the app stops, and also when its process is killed. A failure is only logged (``stop`` still ends it)."""
-    handle = getattr(process, "_handle", None)
-    if sys.platform != "win32" or handle is None:
-        return
-    import ctypes
-    from ctypes import wintypes
-
-    class Basic(ctypes.Structure):
-        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
-                    ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
-                    ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
-                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD), ("SchedulingClass", wintypes.DWORD)]
-
-    class Extended(ctypes.Structure):
-        _fields_ = [("BasicLimitInformation", Basic), ("IoInfo", ctypes.c_ulonglong * 6),
-                    ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
-                    ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
-
-    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-    kernel32.CreateJobObjectW.restype = wintypes.HANDLE
-    kernel32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
-    kernel32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
-    kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
-    job = kernel32.CreateJobObjectW(None, None)
-    info = Extended()
-    info.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
-    if not job or not kernel32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)) \
-            or not kernel32.AssignProcessToJobObject(job, wintypes.HANDLE(int(handle))):
-        logger.warning("Ollama could not be tied to the app (error %s)", ctypes.get_last_error())
-        return
-    _server["job"] = job  # kept open for the app's lifetime: closing it ends Ollama
+    """Put Ollama in a Windows job that ends it, and the model runners it starts, with the app (app/core/win_job.py)."""
+    job = win_job.tie(process, "Ollama")
+    if job is not None:
+        _server["job"] = job  # kept open for the app's lifetime: closing it ends Ollama
 
 
 def stop() -> None:
     """App shutdown: end the Ollama the app started (its job, or the process itself)."""
     job, process = _server.pop("job", None), _server.pop("process", None)
-    if job is not None:
-        import ctypes
-        ctypes.WinDLL("kernel32").CloseHandle(job)
+    win_job.close(job)
     if process is not None and process.poll() is None:
         try:
             process.terminate()

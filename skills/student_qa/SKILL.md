@@ -25,7 +25,7 @@ Tra cứu học vụ và đời sống sinh viên từ kho tài liệu, trả l�
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool».
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
@@ -54,17 +54,17 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Các bước
 
 1. `QuestionRouter` chọn đường `linear` (BM25 + E5), `graph` hoặc `hybrid` (thêm GraphRAG) theo từ khóa.
-2. Truy hồi các đoạn quy chế (tool `mcp__student_qa__search_regulations` khi chạy trong vòng agent).
+2. Truy hồi các đoạn quy chế (tool `mcp__mcp_servers__search_regulations` khi chạy trong vòng agent).
 3. Model `answer` viết câu trả lời chỉ từ các đoạn tìm được, luôn kèm nguồn; không đủ căn cứ thì nói rõ.
 
 ## Action và tool
 
 - Lệnh cố định: `/hoi`
-- Tool chỉ đọc của vòng agent: `mcp__student_qa__search_regulations`
+- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__search_regulations`
 
 ## Tool MCP
 
-Tool MCP cũ của app (server `student_qa`, `http://127.0.0.1:8000/mcp/student_qa`), không chạy thẳng script: `mcp__student_qa__get_source_document`, `mcp__student_qa__search_regulations`.
+Server cũ của app `http://127.0.0.1:8000/mcp/student_qa` còn phục vụ client ngoài trong lúc chuyển (gỡ ở đợt sau); vòng agent không dùng nó.
 
 ## Code
 

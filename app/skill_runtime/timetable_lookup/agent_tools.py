@@ -125,7 +125,7 @@ DRAFT_PORTAL_TIMETABLE_REFRESH = AgentTool(
 DRAFT_TIMETABLE_FILE_REFRESH = AgentTool(
     name='draft_timetable_file_refresh',
     description=('CHỈ khi sinh viên yêu cầu sửa lịch học đã lưu cho khớp file TKB của kỳ (đổi phòng, giờ, tuần học sau '
-                 'khi có file TKB mới, hay sau mcp__timetable_lookup__compare_timetable): lập bản nháp sửa các lịch nhắc của lớp đã lưu theo '
+                 'khi có file TKB mới, hay sau mcp__mcp_servers__compare_timetable): lập bản nháp sửa các lịch nhắc của lớp đã lưu theo '
                  'file, dừng ở thẻ «Cho phép một lần»; KHÔNG lưu. Lớp hủy hay không còn trong file không vào nháp. '
                  'Sửa theo QLĐT thì dùng draft_portal_timetable_refresh.'),
     arguments=NoArguments,

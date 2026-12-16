@@ -63,6 +63,30 @@ def _session_dir(tmp_path_factory):
     return tmp_path_factory.mktemp("isolated")
 
 
+class _LazyMcpServer:
+    """The MCP server mcp_servers in this process (mcp_servers/core/in_process.py), built at the first call of a run:
+    the agent loop's tools named mcp__mcp_servers__<tool> reach it through app/core/mcp/server_link.py, never the
+    real 127.0.0.1:8001 nor the owner's app on 8000."""
+
+    def __init__(self, results_dir):
+        self._results_dir, self._client = results_dir, None
+
+    def post(self, *args, **kwargs):
+        if self._client is None:
+            from app.core.mcp import server_link
+            from app.main import app
+            from mcp_servers.core import in_process
+
+            self._client = in_process.client(app, self._results_dir, server_link.KEY)
+        kwargs.pop("timeout", None)  # a TestClient has no per-request timeout
+        return self._client.post(*args, **kwargs)
+
+
+@pytest.fixture(scope="session")
+def _mcp_server(_session_dir):
+    return _LazyMcpServer(_session_dir / "mcp-results")
+
+
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_paths: check the default data paths, so do not redirect them")
 
@@ -78,7 +102,7 @@ def _no_retention(now=None):
 
 
 @pytest.fixture(autouse=True)
-def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
+def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatch):
     if request.node.get_closest_marker("real_paths"):
         return  # the test only reads the default paths; it opens nothing
     from app import chat_store
@@ -116,6 +140,8 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     memory_store.prompt_snapshot.set(None)
     from app.core.mcp import approvals as mcp_approvals, catalog as mcp_catalog
     monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
+    from app.core.mcp import server_link
+    monkeypatch.setitem(server_link._state, "client", _mcp_server)  # mcp_servers in this process
     # No background search ahead of the agent's first decision (goal 3b): it would load the real corpus and run on
     # after the test's patches are gone. tests/agent/test_agent_prefetch.py turns it on.
     from app.core.agent import tools as agent_tools

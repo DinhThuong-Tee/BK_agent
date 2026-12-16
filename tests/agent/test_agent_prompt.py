@@ -55,8 +55,8 @@ def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):
     sections = ['# Danh tính', '# Giới hạn và an toàn', '# Nhiệm vụ của lượt này', '## Danh mục tool', '# Các skill',
                 'Hôm nay là 03/12/2026', '# Ngày\n- Thứ Năm 03/12/2026 (hôm nay)']
     assert [text.index(section) for section in sections] == sorted(text.index(section) for section in sections)
-    assert '\n- student-qa · Hỏi đáp sinh viên (lệnh /hoi; tool: mcp__student_qa__search_regulations): ' in text
-    assert '\n- timetable-lookup · Tra cứu thời khóa biểu (tool: mcp__timetable_lookup__read_timetable, mcp__timetable_lookup__read_portal_timetable, mcp__timetable_lookup__draft_portal_timetable_calendar, mcp__timetable_lookup__draft_portal_timetable_refresh, draft_timetable_file_refresh, export_class_calendar): ' in text
+    assert '\n- student-qa · Hỏi đáp sinh viên (lệnh /hoi; tool: mcp__mcp_servers__search_regulations): ' in text
+    assert '\n- timetable-lookup · Tra cứu thời khóa biểu (tool: mcp__mcp_servers__read_timetable, mcp__mcp_servers__read_portal_timetable, mcp__mcp_servers__draft_portal_timetable_calendar, mcp__mcp_servers__draft_portal_timetable_refresh, draft_timetable_file_refresh, export_class_calendar): ' in text
     assert '\n- wayfinding · Chỉ đường (tool: show_directions): ' in text  # not for the intent model, but has a tool
     # The index (Hermes Agent) keeps «Không dùng khi»; «Dùng khi» comes from skill_view, not the prompt.
     assert '\n  Không dùng khi:\n  - nhờ app làm việc' in text and 'Dùng khi:' not in text

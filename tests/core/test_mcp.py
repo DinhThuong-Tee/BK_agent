@@ -306,10 +306,10 @@ def test_array_and_enum_params():
 
 
 @pytest.mark.real_paths
-def test_skill_md_names_exactly_its_mcp_tools():
-    """A skill's SKILL.md names the MCP tools of mcp_servers/<folder>/ (owner, 2026-12-09). While the tools move to
-    the server ``mcp_servers`` (owner, 2026-12-16, docs/mcp_server_plan.md) it may also name that server's tools,
-    and each of those must be a tool the new registry loads."""
+def test_skill_md_names_only_tools_of_mcp_servers():
+    """A skill's SKILL.md names its tools as the server ``mcp_servers`` serves them, ``mcp__mcp_servers__<tool>``: the
+    name an outside agent calls and, since bước 4h (owner, 2026-12-16; docs/mcp_server_plan.md), the name the app's
+    own agent loop calls too. The old servers at /mcp/<folder> are not named. Each name is a tool the registry loads."""
     import re
     from pathlib import Path
 
@@ -318,14 +318,9 @@ def test_skill_md_names_exactly_its_mcp_tools():
 
     root = Path(__file__).resolve().parents[2]
     new_server = {f"mcp__mcp_servers__{name}" for name in load(Config()).names()}
-    for server in catalog.list_servers():
-        skill_md = root / "skills" / server["name"] / "SKILL.md"
-        if not skill_md.is_file():
-            continue  # a server of the student's own, not a skill's
+    for skill_md in (root / "skills").glob("*/SKILL.md"):
         named = set(re.findall(r"`(mcp__[a-z0-9_]+)`", skill_md.read_text(encoding="utf-8")))
-        moved = {name for name in named if name.startswith("mcp__mcp_servers__")}
-        assert moved <= new_server, (server["name"], moved - new_server)
-        assert named - moved == {tool["full_name"] for tool in server["tools"]}, server["name"]
+        assert named <= new_server, (skill_md.parent.name, named - new_server)
     for folder in (root / "skills").iterdir():
         assert not list(folder.rglob("*.yaml")) or folder.name == "__pycache__", f"MCP tools live in mcp_servers/, not {folder}"
 

@@ -204,7 +204,7 @@ def prepare(client, case) -> str:
 def tool_skill(tool: str, arguments: dict) -> str:
     if tool == "skill_view":
         return str((arguments or {}).get("skill"))
-    # A skill tool by its catalogue name: on the main path its MCP name (docs/mcp_plan.md M4).
+    # A skill tool by its catalogue name: on the main path its MCP name (docs/mcp_server_plan.md bước 4h).
     return {"ask": "ask", "finish": "none"}.get(tool) or agent_tools.owner(tool) or f"<{tool}>"
 
 
@@ -464,6 +464,11 @@ def main() -> int:
         stack.enter_context(calls.patch)
         stack.enter_context(calls.graph_patch)
         from app.main import app
+        from app.core.mcp import server_link
+        from mcp_servers.core import in_process
+        # The tools named mcp__mcp_servers__<tool> reach the MCP server in this process, never the real :8001/:8000.
+        server = in_process.client(app, Path(directory) / "mcp-results", server_link.KEY)
+        stack.enter_context(patch.dict(server_link._state, {"client": server}))
         client = stack.enter_context(TestClient(app))
         if args.part in {"choice", "both"}:
             report["choice"] = run_choice(client, load(CHOICE_CASES)[args.start:][:args.limit], calls, args.start)

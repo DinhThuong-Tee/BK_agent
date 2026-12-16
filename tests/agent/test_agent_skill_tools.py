@@ -36,7 +36,8 @@ def test_flag_off_offers_the_tools_of_before():
 
 
 def test_flag_on_adds_the_main_path_tools(main_path):
-    catalog = agent_tools.catalog()
+    # The tools the server mcp_servers also has carry its name (app/core/agent/mcp_tools.py).
+    catalog = {name.removeprefix('mcp__mcp_servers__'): entry for name, entry in agent_tools.catalog().items()}
     assert MAIN_PATH | MAIN_PATH_DRAFTS <= set(catalog)
     # skill_view, then the drafting tools and ask/finish: the terminal tools stay last
     assert list(catalog)[-20:] == ['skill_view', 'draft_calendar', 'draft_calendar_change', 'draft_google_copy',

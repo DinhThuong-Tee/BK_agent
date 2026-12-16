@@ -15,9 +15,10 @@ On the main path the engine also offers the memory's tools (``app/core/memory/to
 ``memory`` (the student's USER.md / MEMORY.md on this computer, while the memory is on) and ``session_search`` (the
 saved conversations, SQLite only). Both are reads for the loop: ``memory`` writes nothing outside the machine.
 
-On the main path the skills' tools carry their MCP names (docs/mcp_plan.md M4, ``mcp_tools.py``): a tool whose
-skill's MCP server has a tool of the same name is ``mcp__<folder>__<tool>``, and the servers' other reading tools join
-the catalogue, called through the app's own MCP client. Every lookup here takes the name the catalogue shows."""
+On the main path the skills' tools carry their MCP names (docs/mcp_server_plan.md bước 4h, ``mcp_tools.py``): a tool
+the MCP server ``mcp_servers`` also has for its skill is ``mcp__mcp_servers__<tool>`` (a plain read then runs on that
+server, at 127.0.0.1:8001), and the server's other reading tools join the catalogue. Every lookup here takes the name
+the catalogue shows."""
 from __future__ import annotations
 
 import contextvars
@@ -110,7 +111,11 @@ def skill_tools() -> dict:
         offered = {tool.name: tool for tool in declared}
     else:
         rename = mcp_tools.renamer()
-        offered = {rename(tool.name): tool for tool in declared}
+        offered = {}
+        for tool in declared:
+            name = rename(tool.name)
+            twin_on_server = name != tool.name and mcp_tools.proxied(tool)
+            offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
         offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
     clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
     if clash:

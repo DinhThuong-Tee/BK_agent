@@ -30,7 +30,7 @@ Tạo, đọc, sửa, xóa và nhắc lịch cá nhân ngay trong chat; yêu c�
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app không có các tool này: nó dùng mục «Action và tool». Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»). Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
@@ -82,26 +82,26 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Action `calendar_list` → `TaskAgent.calendar_list`
 - Action `calendar_delete` → `TaskAgent.calendar` (lịch trên máy; Google đã kết nối thì cùng bản nháp xóa luôn các lịch
   cùng tên chỉ có trên Google, một lần «chốt» cho cả hai; trên máy không có thì tìm trên Google)
-- Action `calendar_mirror` → `TaskAgent.calendar_mirror` (từ tool `mcp__personal_calendar__draft_google_copy`, hoặc khi sinh viên gõ “đưa lịch
+- Action `calendar_mirror` → `TaskAgent.calendar_mirror` (từ tool `mcp__mcp_servers__draft_google_copy`, hoặc khi sinh viên gõ “đưa lịch
   số N / tất cả lịch cũ lên Google”: `mirror_request` đổi lượt đó thành action này; luôn qua card «Cho phép một lần»)
 - Tool của vòng agent (`app/skill_runtime/personal_calendar/agent_tools.py`):
-  - `mcp__personal_calendar__read_schedule`: đọc lịch đã lưu trên máy, và luôn đọc thêm Google khi đã kết nối (kể cả
+  - `mcp__mcp_servers__read_schedule`: đọc lịch đã lưu trên máy, và luôn đọc thêm Google khi đã kết nối (kể cả
     `scope=local`; lúc đó Google lỗi thì trả lịch trên máy kèm ghi chú). Với `scope=all`, Google không đọc được thì báo lại để
     đọc chỉ trên máy hoặc hỏi sinh viên kết nối lại, không bao giờ coi Google là rảnh;
-  - `mcp__personal_calendar__find_free_slots`: tính giờ trống bằng code (tối đa 24 khung, chia đều các ngày), mỗi khung có `slot_id`;
+  - `mcp__mcp_servers__find_free_slots`: tính giờ trống bằng code (tối đa 24 khung, chia đều các ngày), mỗi khung có `slot_id`;
   - `draft_calendar`: lập một bản nháp từ các `slot_id` vừa tính (không nhận giờ tự đặt), đọc lại lịch ngay trước
     khi hiện, rồi kết thúc lượt ở card «Cho phép một lần». Tool này không lưu lịch hay gửi nhắc;
-  - `mcp__personal_calendar__draft_calendar_change` (chỉ khi bật `AGENT_MAIN_PATH`): thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
+  - `mcp__mcp_servers__draft_calendar_change` (chỉ khi bật `AGENT_MAIN_PATH`): thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
     nói, với các trường mà mô hình hiểu ý định điền cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và
     hiện card «Cho phép một lần» như yêu cầu gõ tay.
-  - `mcp__personal_calendar__reminder_channels` (chỉ khi bật `AGENT_MAIN_PATH`): Google Calendar và Telegram đã kết nối chưa, và lịch nhắc
+  - `mcp__mcp_servers__reminder_channels` (chỉ khi bật `AGENT_MAIN_PATH`): Google Calendar và Telegram đã kết nối chưa, và lịch nhắc
     sắp tới nào đã có trên Google, nào chỉ nhắc qua Telegram. Dùng để trả lời "sao không nhắc qua Google", "đã kết
     nối chưa"; không mở thẻ Kết nối cho câu hỏi.
-  - `mcp__personal_calendar__draft_google_copy` (chỉ khi bật `AGENT_MAIN_PATH`): bản nháp đưa lịch nhắc chỉ ở Telegram lên Google Calendar
+  - `mcp__mcp_servers__draft_google_copy` (chỉ khi bật `AGENT_MAIN_PATH`): bản nháp đưa lịch nhắc chỉ ở Telegram lên Google Calendar
     (action `calendar_mirror` → `TaskAgent.calendar_mirror`, card «Cho phép một lần»).
 - Lịch mới không nêu kênh: Google đã kết nối thì nhắc qua Telegram và thêm vào Google Calendar; Google đã thiết lập
   nhưng chưa đăng nhập (hoặc phiên đã hết) thì chỉ Telegram, bản xem trước nói rõ, và đăng nhập Google rồi “tiếp tục”
-  trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu chỉ ở Telegram thì dùng `mcp__personal_calendar__draft_google_copy`; “tiếp tục”
+  trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu chỉ ở Telegram thì dùng `mcp__mcp_servers__draft_google_copy`; “tiếp tục”
   sau khi đăng nhập Google mà không có việc đang chờ thì app đề nghị đưa lịch vừa lưu lên Google một lần.
 - Lớp vừa đăng ký đưa vào lịch («đưa các lớp vừa đăng ký vào lịch»): mỗi buổi học trong tuần là một chuỗi lặp theo
   tuần học của thời khóa biểu (tuần năm học, `config/school_calendar.yaml`): bắt đầu ở buổi sắp tới, dừng ở buổi
@@ -112,4 +112,4 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Code
 
-`app/skill_runtime/personal_calendar/` (app), `mcp_servers/services/personal_calendar/` (tool); việc của từng tệp ghi ở docstring đầu tệp. Tool MCP cũ của app còn có `mcp__personal_calendar__export_ics`.
+`app/skill_runtime/personal_calendar/` (app), `mcp_servers/services/personal_calendar/` (tool); việc của từng tệp ghi ở docstring đầu tệp.

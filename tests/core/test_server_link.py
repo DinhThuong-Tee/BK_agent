@@ -1,0 +1,74 @@
+"""The app's link to the MCP server mcp_servers (app/core/mcp/server_link.py; docs/mcp_server_plan.md bước 4h).
+tests/conftest.py puts the server in this process; nothing here opens 127.0.0.1:8001."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from app.core.mcp import server_link
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_manifests_are_the_servers_tool_folders():
+    found = server_link.manifests()
+    folders = {path.parent.name for path in (ROOT / "mcp_servers" / "tools").glob("*/tool.yaml")}
+    assert set(found) == folders and "ping" in found
+    assert server_link.manifests() is found  # read again only when a file changes
+
+
+def test_a_call_gives_the_structured_result_or_the_error_code():
+    done = server_link.call("school_week", {"day": "2026-12-16"})
+    assert not done["failed"] and isinstance(done["data"], dict)
+    refused = server_link.call("school_week", {"day": "2026-02-30"})
+    assert refused["failed"] and refused["code"] == "INVALID_INPUT" and refused["text"]
+    assert server_link.call("no_such_tool", {})["failed"]
+
+
+def test_the_key_is_long_and_random_per_start():
+    assert len(server_link.KEY) >= 32
+
+
+class FakeProcess:
+    pid = 4242
+
+    def __init__(self):
+        self.ended = False
+
+    def poll(self):
+        return 0 if self.ended else None
+
+    def terminate(self):
+        self.ended = True
+
+    def wait(self, timeout=None):
+        return 0
+
+
+def test_start_hands_the_key_to_the_server_it_opens_and_stop_ends_it(monkeypatch):
+    opened = []
+
+    def popen(command, **options):
+        opened.append((command, options))
+        return FakeProcess()
+
+    monkeypatch.setattr(server_link, "_port_free", lambda: True)
+    monkeypatch.setattr(server_link.subprocess, "Popen", popen)
+    monkeypatch.setattr(server_link.win_job, "tie", lambda process, label: None)
+    monkeypatch.setitem(server_link._state, "process", None)
+    assert server_link.start()
+    command, options = opened[0]
+    assert command[-2:] == ["-m", "mcp_servers.server"] and options["env"]["MCP_APP_KEY"] == server_link.KEY
+    process = server_link._state["process"]
+    assert server_link.start() and len(opened) == 1  # already open
+    server_link.stop()
+    assert process.ended and server_link._state["process"] is None
+
+
+def test_a_busy_port_is_left_alone(monkeypatch):
+    def popen(*args, **kwargs):
+        raise AssertionError("no second server, never another port")
+
+    monkeypatch.setattr(server_link, "_port_free", lambda: False)
+    monkeypatch.setattr(server_link.subprocess, "Popen", popen)
+    monkeypatch.setitem(server_link._state, "process", None)
+    assert server_link.start() is False
