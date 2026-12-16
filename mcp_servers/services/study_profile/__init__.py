@@ -1,5 +1,5 @@
 """The study profile: the student's academic facts and saved schedule in data/private_graph.sqlite3. What each module
-does; no code here. Moved from skills/study_profile/scripts/ on 2026-12-16 (docs/mcp_server_plan.md, bước 4b); the app
+does; no code here. Moved from app/skill_runtime/study_profile/ on 2026-12-16 (docs/mcp_server_plan.md, bước 4b); the app
 still imports it (profile reads and writes, calendar mirroring, registration checks).
 
 - ``private_graph``: the evidence-labelled graph store (facts, indexed documents, schedule, conflicts).

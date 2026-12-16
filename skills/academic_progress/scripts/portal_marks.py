@@ -20,7 +20,7 @@ from app.core import progress as steps
 from app.core.routing_text import fold
 from app.core.tasks.intent_schema import AcademicFact, Intent
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
-from skills.study_profile.scripts.task_profile import PORTAL_MARKS
+from app.skill_runtime.study_profile.task_profile import PORTAL_MARKS
 
 FRESH_SECONDS = 30 * 60
 SEMESTER = re.compile(r"\d{5}")

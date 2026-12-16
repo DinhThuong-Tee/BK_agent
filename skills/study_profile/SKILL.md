@@ -56,7 +56,7 @@ Logic hồ sơ học tập (kho graph `private_graph.py`, đọc `profile_query.
 diễn ra `schedule_times.py`) nằm ở `mcp_servers/services/study_profile/` (chuyển khỏi skill ngày 2026-12-16,
 `docs/mcp_server_plan.md` bước 4b). Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`) có cùng ba tool này: `mcp__mcp_servers__check_registration`, `mcp__mcp_servers__read_graph`, `mcp__mcp_servers__upcoming_deadlines` (chạy trong tiến trình server, đọc hồ sơ trên máy). Vòng agent của app vẫn gọi tên cũ ở trên cho tới bước 4h; `api_tools.py` đã deprecated.
 
-`scripts/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
+`app/skill_runtime/study_profile/` chỉ còn phần app chạy (việc của từng tệp ghi ở docstring đầu tệp), sẽ chuyển ra khỏi skill ở đợt 4g:
 
 - `agent_data.py`
 - `api_tools.py` (deprecated)

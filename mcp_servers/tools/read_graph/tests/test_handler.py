@@ -11,7 +11,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.tests.timetable_cases import GRAPH_QUERIES, use_profile
 from mcp_servers.tools.read_graph import handler
-from skills.study_profile.scripts import agent_data
+from app.skill_runtime.study_profile import agent_data
 
 CONTEXT = SimpleNamespace(config=Config())
 

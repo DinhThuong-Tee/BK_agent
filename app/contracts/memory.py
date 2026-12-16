@@ -1,6 +1,6 @@
 """PLANNED, NOT USED: no runtime code builds or reads MemoryFact (only tests/structure/test_contracts.py).
 
-Its fields are a draft and do not match the stored data; study facts live in skills/study_profile/scripts (AcademicFact in app/core/tasks/intents.py).
+Its fields are a draft and do not match the stored data; study facts live in app/skill_runtime/study_profile (AcademicFact in app/core/tasks/intents.py).
 Do not take it as the schema of record (review F141).
 """
 from __future__ import annotations

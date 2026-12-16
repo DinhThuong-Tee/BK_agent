@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFINED_IN = ROOT / "skills" / "study_profile" / "scripts" / "profile_delete.py"
+DEFINED_IN = ROOT / "app" / "skill_runtime" / "study_profile" / "profile_delete.py"
 ALLOWED_CALLERS: set[Path] = set()
 
 

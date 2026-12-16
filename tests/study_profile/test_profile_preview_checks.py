@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import AcademicFact, Intent
 from mcp_servers.services.study_profile import private_graph
-from skills.study_profile.scripts.task_profile import StudyProfileTaskMixin
+from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
 
 NOW = datetime(2026, 11, 26, 10, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
 

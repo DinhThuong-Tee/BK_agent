@@ -1,5 +1,5 @@
 """Tool ``check_registration`` (skill study-profile). Same result as the app's ``check_registration``
-(skills/study_profile/scripts/api_tools.py, deprecated): course_checks.academic_check, the check a registration draft
+(app/skill_runtime/study_profile/api_tools.py, deprecated): course_checks.academic_check, the check a registration draft
 makes, with its findings as text.
 """
 from __future__ import annotations

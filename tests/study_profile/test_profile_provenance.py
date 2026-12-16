@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from skills.study_profile.scripts import task_profile
+from app.skill_runtime.study_profile import task_profile
 from mcp_servers.services.study_profile import course_checks, private_graph
 from mcp_servers.services.study_profile import profile_query
 
@@ -59,7 +59,7 @@ def test_the_profile_table_says_who_gave_each_fact(graph):
 def test_no_code_writes_a_portal_confirmed_fact():
     """A writer of `portal-confirmed` (a QLĐT grade import, say) must be added here on purpose, with its own test that
     only data read from the portal itself gets that source."""
-    readers = {"mcp_servers/services/study_profile/course_checks.py", "skills/study_profile/scripts/task_profile.py"}
+    readers = {"mcp_servers/services/study_profile/course_checks.py", "app/skill_runtime/study_profile/task_profile.py"}
     found = {path.relative_to(ROOT).as_posix() for folder in ("app", "skills", "desktop", "mcp_servers")
              for path in (ROOT / folder).rglob("*.py") if "portal-confirmed" in path.read_text(encoding="utf-8")}
     assert found == readers

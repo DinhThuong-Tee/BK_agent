@@ -1,5 +1,5 @@
 """Tool ``upcoming_deadlines`` (skill study-profile). Same result as the app's ``upcoming_deadlines``
-(skills/study_profile/scripts/api_tools.py, deprecated): the saved deadlines due from now to ``DEADLINE_DAYS`` ahead.
+(app/skill_runtime/study_profile/api_tools.py, deprecated): the saved deadlines due from now to ``DEADLINE_DAYS`` ahead.
 """
 from __future__ import annotations
 

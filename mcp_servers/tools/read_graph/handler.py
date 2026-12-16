@@ -1,5 +1,5 @@
 """Tool ``read_graph`` (skill study-profile). Same result as the app's ``read_graph``
-(skills/study_profile/scripts/agent_data.py: ``run`` and its ``render`` as the text): only the course codes the query
+(app/skill_runtime/study_profile/agent_data.py: ``run`` and its ``render`` as the text): only the course codes the query
 names, otherwise the whole profile, at most ``NODE_LIMIT`` nodes. The graph is read with profile_query.
 """
 from __future__ import annotations

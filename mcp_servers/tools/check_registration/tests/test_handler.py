@@ -11,7 +11,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.tests.timetable_cases import REGISTRATIONS, use_profile
 from mcp_servers.tools.check_registration import handler
-from skills.study_profile.scripts import api_tools
+from app.skill_runtime.study_profile import api_tools
 
 CONTEXT = SimpleNamespace(config=Config())
 

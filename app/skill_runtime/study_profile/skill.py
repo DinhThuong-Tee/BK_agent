@@ -1,10 +1,10 @@
 """Declaration of the built-in skill `study-profile` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill, TaskAction
 
-from skills.study_profile.scripts.task_profile import StudyProfileTaskMixin
-from skills.study_profile.scripts.agent_data import READ_GRAPH
+from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
+from app.skill_runtime.study_profile.agent_data import READ_GRAPH
 
-from skills.study_profile.scripts.api_tools import CHECK_REGISTRATION, UPCOMING_DEADLINES
+from app.skill_runtime.study_profile.api_tools import CHECK_REGISTRATION, UPCOMING_DEADLINES
 
 SKILL = Skill(
     id='study-profile',

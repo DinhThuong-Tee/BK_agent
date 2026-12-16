@@ -10,7 +10,7 @@ import pytest
 
 from mcp_servers.services.study_profile import private_graph as graph
 from mcp_servers.services.study_profile import profile_query
-from skills.study_profile.scripts import profile_delete
+from app.skill_runtime.study_profile import profile_delete
 from mcp_servers.services.study_profile import course_checks
 from mcp_servers.services.study_profile import schedule_times
 from scripts.migrate_private_graph import inspect_database, migrate
