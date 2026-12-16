@@ -2,7 +2,7 @@
 // collapsed by default so the answer stays in view. A title or a section opens the source panel (SourcePanel.tsx)
 // at that passage, highlighted; the ↗ beside the title opens the original, scrolled to the passage when the server
 // found it there (Citation.anchor_url). Port of the old chat.js sourceList.
-import { useCallback, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import type { Citation } from "../api/chat";
 import { safeUrl } from "./parse";
 import { SourcePanel } from "./SourcePanel";
@@ -38,10 +38,11 @@ export function groupSources(citations: Citation[]): SourceGroup[] {
   return [...groups.values()].sort((a, b) => Number(unverified(a.item)) - Number(unverified(b.item)));  // official first
 }
 
-export function Sources({ citations }: { citations: Citation[] }) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const Sources = memo(function Sources({ citations }: { citations: Citation[] }) {
   const [open, setOpen] = useState<Citation | null>(null);
   const close = useCallback(() => setOpen(null), []);
-  const groups = groupSources(citations);
+  const groups = useMemo(() => groupSources(citations), [citations]);
   if (!groups.length) return null;
   return (
     <>
@@ -77,4 +78,4 @@ export function Sources({ citations }: { citations: Citation[] }) {
       {open && <SourcePanel citation={open} onClose={close} />}
     </>
   );
-}
+});

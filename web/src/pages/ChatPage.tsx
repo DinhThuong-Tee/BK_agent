@@ -4,7 +4,7 @@
 // - a typed question carries the current draft only, never one shown earlier (W2);
 // - errors are Vietnamese and a failed turn keeps a "Thử lại" button that resends the same request_id (W3, W6);
 // - switching or starting a conversation happens in place.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   DELETE_CHAT, deleteQuestion, deleteSession, health, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat, streamChat,
   uploadAttachment,
@@ -33,6 +33,10 @@ const QUICK_TASKS = [
   { prompt: "Đăng ký học phần theo mã học phần: ", title: "Đăng ký học phần", hint: "Cung cấp mã học phần và học kỳ" },
 ];
 const HOME_RECENT = 4;
+/** Turns of a loaded history rendered at first; MORE more each time the student scrolls near the top. */
+export const WINDOW = 60;
+export const MORE = 40;
+const REVEAL_AT = 200;  // px from the top of the list
 const NOTICE_ICON = (
   <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M10 3.2 17.5 16H2.5Z" /><path d="M10 8.3v3.6M10 14h.01" />
@@ -74,6 +78,10 @@ export function ChatPage() {
     return params.get("new") === "1" ? chooseSession(projectId, null) : currentSession(projectId);
   });
   const [turns, setTurns] = useState<Turn[]>([]);
+  // The oldest turns of a long history are not rendered until the student scrolls up to them (WINDOW, then MORE at a
+  // time). Turns already shown stay mounted, so a card's state (a mail being edited) is never lost.
+  const [hidden, setHidden] = useState(0);
+  const revealFrom = useRef<number | null>(null);  // distance from the bottom to keep while earlier turns appear
   const [liveDraftId, setLiveDraftId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sessions, setSessions] = useState<Session[] | null>(null);
@@ -249,6 +257,7 @@ export function ChatPage() {
   useEffect(() => {
     let current = true;
     setTurns([]);
+    setHidden(0);
     touched.current = false;
     setLiveDraftId(null);
     let loaded: HistoryEntry[] = [];
@@ -258,6 +267,7 @@ export function ChatPage() {
       // History that arrives after the student already sent something goes before it, never over it.
       const earlier = historyTurns(data.messages);
       setTurns(shown => [...earlier, ...shown]);
+      setHidden(Math.max(0, earlier.length - WINDOW));
       if (!touched.current) setLiveDraftId(data.pending?.draft_id ?? null);
     }).catch(() => { /* a new or unknown conversation starts empty */ }).finally(() => {
       if (!current || started.current) return;
@@ -304,6 +314,20 @@ export function ChatPage() {
     const node = messages.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [turns]);
+  const showEarlier = useCallback(() => {
+    const node = messages.current;
+    if (revealFrom.current !== null) return;
+    revealFrom.current = node ? node.scrollHeight - node.scrollTop : 0;
+    setHidden(value => Math.max(0, value - MORE));
+  }, []);
+  useLayoutEffect(() => {  // earlier turns go above the ones in view, which stay where they were
+    const node = messages.current;
+    if (node && revealFrom.current !== null) node.scrollTop = node.scrollHeight - revealFrom.current;
+    revealFrom.current = null;
+  }, [hidden]);
+  const onScroll = () => {
+    if (hidden && (messages.current?.scrollTop ?? 0) < REVEAL_AT) showEarlier();
+  };
   useEffect(() => {
     if (!titleMenu) return;
     const close = (event: Event) => {
@@ -495,7 +519,7 @@ export function ChatPage() {
           {projectId && <a className="topbar-link" href={`/projects/${encodeURIComponent(projectId)}`}>Tổng quan dự án</a>}
         </header>
         {telegram?.delivery_review && <DeliveryReview review={telegram.delivery_review} onChange={refreshTelegram} />}
-        <div ref={messages} className="messages">
+        <div ref={messages} className="messages" onScroll={onScroll}>
           {!turns.length && !projectId && <ModelHint />}
           {home && (
             <article className={`message assistant welcome${projectId ? " in-project" : ""}`}>
@@ -508,7 +532,12 @@ export function ChatPage() {
               </div>
             </article>
           )}
-          {turns.map(turn => <Message key={turn.id} turn={turn} ctx={ctx} onRetry={retry} />)}
+          {hidden > 0 && (
+            <button type="button" className="chat-action chat-earlier" onClick={showEarlier}>
+              Hiện tin nhắn cũ hơn
+            </button>
+          )}
+          {(hidden ? turns.slice(hidden) : turns).map(turn => <Message key={turn.id} turn={turn} ctx={ctx} onRetry={retry} />)}
         </div>
         {/* Only the newest answer is read aloud by screen readers, not the whole history again (plan item W8). */}
         <p className="sr-only" role="status" aria-live="polite">{announcement}</p>

@@ -2,7 +2,7 @@
 // basemap()). Pressing the map (or the arrow keys, then Enter) picks a point; «Vị trí của tôi» asks the browser for
 // the device position. Either one sends "Chỉ đường đến <destination> từ <lat>,<lon>" as the student's next message: the
 // position never leaves this machine except in that message to the local app.
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import { memo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { CardProps } from "./types";
 
 type Point = { lat: number; lon: number };
@@ -15,7 +15,8 @@ export function command(destination: string, point: Point): string {
   return `Chỉ đường đến ${destination} từ ${point.lat.toFixed(6)},${point.lon.toFixed(6)}`;
 }
 
-export function RouteOriginPicker({ action, ctx }: CardProps<"route_origin_picker">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const RouteOriginPicker = memo(function RouteOriginPicker({ action, ctx }: CardProps<"route_origin_picker">) {
   const [point, setPoint] = useState<Point | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
@@ -77,4 +78,4 @@ export function RouteOriginPicker({ action, ctx }: CardProps<"route_origin_picke
       {note && <p className="chat-route-map-missing" role="status">{note}</p>}
     </figure>
   );
-}
+});

@@ -2,6 +2,7 @@
 // answer, also when the conversation is opened again (they are saved with it). Titles are built by the server from what
 // this turn does ("Tra cứu quy chế sinh viên: “…”", "Đọc lịch 01/12–07/12"), not fixed per stage (owner, 2026-11-30). Only
 // the titles are shown: the step's detail ("6 đoạn từ 2 văn bản: …") stays in the data but not on screen (owner, 2026-12-02).
+import { memo } from "react";
 import type { TurnStep } from "../api/chat";
 
 const MARKS: Record<TurnStep["state"], string> = { running: "◌", done: "✓", stopped: "■", waiting: "!" };
@@ -37,7 +38,8 @@ export function StepList({ steps }: { steps: TurnStep[] }) {
 }
 
 /** Under a finished answer: collapsed, opened with a click. */
-export function SavedSteps({ steps }: { steps: TurnStep[] }) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const SavedSteps = memo(function SavedSteps({ steps }: { steps: TurnStep[] }) {
   const work = steps.filter(step => step.kind === "tool_call");
   if (!work.length) return null;
   return (
@@ -46,4 +48,4 @@ export function SavedSteps({ steps }: { steps: TurnStep[] }) {
       <StepList steps={steps} />
     </details>
   );
-}
+});

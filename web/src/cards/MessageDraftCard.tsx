@@ -3,7 +3,7 @@
 // through MailSendBox («Xác nhận gửi»). Editing after the preview closes it: a new preview is needed before sending.
 // The server checks the message again (one plain address of any domain, no attachments); an address outside
 // hust.edu.vn gets a warning, as in the plan the server returns.
-import { useState, type FormEvent } from "react";
+import { memo, useState, type FormEvent } from "react";
 import { mailtoHref, type MailMessage } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
 import type { CardProps } from "./types";
@@ -20,7 +20,8 @@ export function schoolAddress(value: string): boolean {
   return plainAddress(value) && SCHOOL.test(value.trim());
 }
 
-export function MessageDraftCard({ action, ctx }: CardProps<"student_message_draft">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const MessageDraftCard = memo(function MessageDraftCard({ action, ctx }: CardProps<"student_message_draft">) {
   const [message, setMessage] = useState<MailMessage>({ to: action.to ?? "", subject: action.subject, body: action.body });
   const [reviewed, setReviewed] = useState<MailMessage | null>(null);
   const [status, setStatus] = useState("");
@@ -74,4 +75,4 @@ export function MessageDraftCard({ action, ctx }: CardProps<"student_message_dra
       <p className="chat-request-status" role="status">{status}</p>
     </section>
   );
-}
+});

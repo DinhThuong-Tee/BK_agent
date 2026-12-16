@@ -1,6 +1,6 @@
 // "Quản lý dự án / Skills / Kết nối" asked in the chat: a compact card with the common actions and a link to the
 // full page (the full pages own editing, documents and reviews; the old card copied all of that).
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { api, ApiError, json } from "../api/client";
 import { createProject, documentCount, listProjects, openProjectChat, type Project } from "../api/projects";
 import { loopbackChat } from "../chat/session";
@@ -119,7 +119,8 @@ function Connections({ say, ctx }: { say: (text: string) => void; ctx: CardConte
   </>;
 }
 
-export function ManagerCard({ action, ctx }: CardProps<"builtin_manager">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const ManagerCard = memo(function ManagerCard({ action, ctx }: CardProps<"builtin_manager">) {
   const [status, setStatus] = useState("");
   const say = useCallback((text: string) => setStatus(text), []);
   return (
@@ -133,4 +134,4 @@ export function ManagerCard({ action, ctx }: CardProps<"builtin_manager">) {
       <p className="chat-request-status" role="status">{status}</p>
     </section>
   );
-}
+});

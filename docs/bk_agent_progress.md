@@ -111,12 +111,61 @@ lượt hỏi gộp bớt một lần gọi model và lượt có hai tool đọ
 - Không đổi: quyết định và câu trả lời của các lượt một bước; chuỗi cũ (cờ tắt) giữ nguyên ngữ cảnh, thứ tự khóa và
   prompt `LEGACY`. Nội dung tin nhắn user giữ nguyên trừ thứ tự khóa và mục (4).
 
+### Hiệu năng giao diện web (goal 10 của [optimization_goals.md](optimization_goals.md), 2026-12-16)
+
+Số "trước" là `npm run build` trên `6db199e`, "sau" là trên commit của việc này (Vite 5.4.21, kB chưa nén / gzip).
+
+| Chunk | Trước | Sau | Nạp khi |
+|---|---|---|---|
+| `index-*.js` (chat, khung trang, card, React) | 349,97 / 110,81 | 271,72 / 88,84 | mọi trang |
+| `McpPage-*.js` | (trong `index`) | 19,81 / 6,35 | mở `/mcp` |
+| `SkillsPage-*.js` | (trong `index`) | 16,47 / 5,97 | mở `/skills` |
+| `ModelSettingsPage-*.js` | (trong `index`) | 12,36 / 4,54 | mở `/settings/models` |
+| `PersonalizationPage-*.js` | (trong `index`) | 8,51 / 3,35 | mở `/settings/personal` |
+| `ProjectsPage-*.js` | (trong `index`) | 6,45 / 2,77 | mở `/projects` |
+| `ConnectionsPage-*.js` | (trong `index`) | 6,33 / 2,72 | mở `/connections` |
+| `ProjectHomePage-*.js` | (trong `index`) | 5,55 / 2,09 | mở `/projects/<id>` |
+| `GoogleSetupPage-*.js` | (trong `index`) | 3,81 / 1,82 | mở `/connections/google` |
+| `ClientSetup-*.js` (dùng chung của Kết nối và MCP) | (trong `index`) | 3,18 / 1,65 | cùng trang dùng nó |
+| `index-*.css` | 115,12 / 22,56 | 115,33 / 22,64 | mọi trang |
+
+JS nạp ở trang chat: 349,97 → 271,72 kB (−22,4 %), gzip 110,81 → 88,84 kB (−19,8 %). CSS tăng 0,21 kB vì có luật mới
+cho danh sách tin nhắn; phần còn lại giống từng byte bản trước (đã so bằng `cmp` sau bước lazy-load), nên thứ tự cascade
+không đổi.
+
+Thời gian render, đo trong jsdom bằng một test tạm (không commit): ChatPage với lịch sử 300 lượt (mỗi câu trả lời có
+tiêu đề, danh sách lồng, bảng, code, link và một nguồn), ba lần chạy mỗi bản. Thời gian gồm cả `waitFor` của test quét
+DOM, nên chỉ dùng để so sánh, không phải số đo trên trình duyệt.
+
+| | Nạp lịch sử tới khi thấy câu cuối | Gửi một câu tới khi thấy câu trả lời | Số phần tử DOM |
+|---|---|---|---|
+| Trước (`6db199e`) | 379 / 504 / 436 ms | 2.974 / 3.036 / 3.257 ms | 7.699 |
+| Chỉ memo (cửa sổ tắt) | 427 / 449 / 415 ms | 2.532 / 3.033 / 2.789 ms | 7.699 |
+| Sau | 179 / 190 / 585 ms | 338 / 361 / 919 ms | 1.698 |
+
+- Đã làm: (1) `App.tsx` nạp bằng `React.lazy` tám trang (Skills, MCP, Trình kết nối, Kết nối Google, Cài đặt model,
+  Cá nhân hóa, Dự án, trang dự án); chỉ trang chat nằm trong bundle đầu. `Suspense` có dòng `sr-only` «Đang tải
+  trang…»; chunk không nạp được (tab cũ sau khi build lại) rơi vào `ErrorBoundary`, ở đó có nút «Tải lại trang».
+  `skills.css` và `mcp.css` chuyển lên `main.tsx` (sau `App`, trước `styles.css`), vì CSS của một chunk lazy sẽ đứng
+  sau `bk-ui.css` và làm đổi các luật trùng (`.mbtn`, `.connection-details`, …). (2) Danh sách tin nhắn: lịch sử nạp về
+  chỉ dựng 60 lượt cuối (`WINDOW`); cuộn cách đầu dưới 200px hoặc bấm «Hiện tin nhắn cũ hơn» thì dựng thêm 40 (`MORE`),
+  giữ nguyên vị trí cuộn. Lượt đã dựng không bị gỡ nên card đang sửa dở (mail, đơn) không mất trạng thái; vì vậy cách
+  làm là dựng dần từ cuối, không gỡ phần ra khỏi khung nhìn như một thư viện virtual list. Lượt ngoài khung nhìn dùng
+  `content-visibility: auto` (trình duyệt bỏ qua layout/paint), trừ hai lượt cuối và lượt có `.bk-select` (danh sách
+  thả xuống sẽ bị cắt). (3) Memo: `Markdown`, `Sources` (gom nhóm nguồn bằng `useMemo`), `SavedSteps`, `ActionCard` và
+  các card `RequestCard`, `ManagerCard`, `MessageDraftCard`, `RouteOriginPicker`, `ScriptRunCard`, `McpCallCard`;
+  `RouteMapCard` chỉ so `action` vì không đọc `ctx`. Câu trả lời thành component `Answer`, trong đó `linkPolicy` và
+  `cardCtx` dùng `useMemo`, nên khi `busy` đổi (mỗi lượt mới) markdown và nguồn của câu cũ không dựng lại.
+- Không thêm thư viện. Không có màu mới; CSS thêm chỉ có layout. Test mới: `src/App.test.tsx` (trang lazy, trang
+  không tìm thấy), hai test lịch sử dài trong `ChatPage.test.tsx`.
+
 ## Nhật ký
 
 > Các lệnh `/` cũ trừ `/hoi` đã bỏ ngày 2026-12-11; trong file này chúng được ghi bằng tên mô tả («lệnh TKB», «lệnh tiến độ», «lệnh gọi skill»…).
 
 Mới nhất ở trên. Mỗi dòng có dạng: ngày · bước · việc đã làm · số test pass · ghi chú.
 
+- 2026-12-16 · ngoài bước (goal 10, xong) · commit này · **Hiệu năng giao diện web** (mục «Hiệu năng giao diện web» ở trên, có bảng chunk trước/sau): tám trang cài đặt và dự án nạp lazy, JS của trang chat 349,97 → 271,72 kB (gzip 110,81 → 88,84); lịch sử dài chỉ dựng 60 lượt cuối, dựng thêm khi cuộn lên, lượt ngoài khung nhìn có `content-visibility: auto`; memo `Markdown`, `Sources`, `SavedSteps`, `ActionCard` và các card nặng. Lịch sử 300 lượt trong jsdom: gửi một câu 3,0 s → 0,34 s. CSS giữ thứ tự cascade (so từng byte). · vitest 180 passed (31 tệp), `npm run build` pass, pytest `tests/structure` 79 passed · không thêm thư viện
 - 2026-12-16 · ngoài bước (goal 11, xong) · commit này · **Dọn tài liệu còn nhắc lệnh `/` đã bỏ ngày 2026-12-11.** 16 tài liệu trong `docs/`, `web/src/styles/route-map.css` và một chú thích trong `SkillsPage.test.tsx` viết lại theo cách nhờ bằng lời hoặc trang của app; mục «Lệnh cố định» của [chat_agent.md](chat_agent.md) chỉ còn `/hoi` kèm bảng «Việc → cách nhờ». `SKILL.md` và `references/` không còn chỗ nào (chỉ `data/tkb`, là đường dẫn). Test mới `tests/structure/test_removed_commands.py` (2): báo lỗi khi `docs/` (trừ `archive/`, `task_briefs/`), `skills/*/SKILL.md`, `skills/*/references/` hay `web/src` nhắc lại các lệnh đó; phần lịch sử (nhật ký này, `improvement_plan.md`, `improvement_progress.md` của repo cũ) ghi lệnh cũ bằng tên mô tả («lệnh TKB», «lệnh tiến độ»…), có ghi chú ở đầu, ý nghĩa không đổi. Golden không đổi. · 2802 passed, 512 subtests (một lần chạy trước đó `test_enabled_catalogue_is_cached_until_the_skills_change` fail rồi pass khi chạy lại: test dựa vào mtime, không liên quan tài liệu) ·
 - 2026-12-16 · ngoài bước (goal 3a, xong) · `ecc8415` · **`PROTOCOL` cho model dùng `parallel`** (chủ dự án chọn cho sửa golden và chạy eval trả phí): golden `agent_system_prompt.txt` thêm một dòng; eval `main_path_20261216_parallel` không kém lần 14/12 (chọn skill 318 so với 319/350, QA đạt luật 59 so với 58/82). Bảng «Chi phí một lượt» đo lại 8 lượt: gọi model 24 → 22, token prompt 230.697 → 197.558 (−14,4 %), ngoài cache −28,2 %, chờ đọc tuần tự 7 → 6. 2799 passed, 512 subtests
 - 2026-12-16 · ngoài bước (goal 3a, tiếp) · `01d5f8d` · **Tool đọc độc lập chạy song song trong một bước** (`Decision.parallel`, `runtime._read_batch`): tối đa 3 lời gọi đọc thêm chạy cùng lúc với tool của quyết định, chỉ tool đọc; bảng «Chi phí một lượt» thêm cột «Chờ đọc tuần tự» và lượt kịch bản: 2 lần chờ đọc → 1, 3 quyết định → 2 cho cùng việc. `PROTOCOL`/golden không đổi nên model chưa dùng; bật cần eval trả phí (3b). 2799 passed, 512 subtests

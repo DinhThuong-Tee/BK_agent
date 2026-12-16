@@ -1,7 +1,7 @@
 // Forms and emails: pick a template, fill its fields, preview the draft, then download it, open the mail app or
 // (when switched on) send it from the student's mailbox. Port of studentRequestCard in the old app/web/chat.js.
 // Links come from the verified procedures table and only https ones become clickable.
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { memo, useEffect, useMemo, useState, type FormEvent } from "react";
 import { draft as makeDraft, mailtoHref, templates as loadTemplates, type Draft, type Template } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
 import type { CardProps } from "./types";
@@ -109,7 +109,8 @@ function TemplateForm({ item, onStatus, sessionId }: { item: Template; onStatus:
   </>;
 }
 
-export function RequestCard({ action, ctx }: CardProps<"student_request_form">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const RequestCard = memo(function RequestCard({ action, ctx }: CardProps<"student_request_form">) {
   const [choices, setChoices] = useState<Template[] | null>(null);
   const [chosen, setChosen] = useState<Template | null>(null);
   const [status, setStatus] = useState("");
@@ -135,4 +136,4 @@ export function RequestCard({ action, ctx }: CardProps<"student_request_form">) 
       <p className="chat-request-status" role="status">{choices === null ? "Đang tải mẫu đơn…" : status}</p>
     </section>
   );
-}
+});

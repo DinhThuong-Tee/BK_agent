@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ChatPage, draftOf } from "./ChatPage";
+import { ChatPage, draftOf, MORE, WINDOW } from "./ChatPage";
 
 const SESSION = "11111111-1111-4111-8111-111111111111";
 const answer = (text: string, actions: unknown[] = []) => ({
@@ -522,5 +522,41 @@ describe("a failed model", () => {
     expect(link!.closest("article.message")!.className).toContain("message-error");
     expect(screen.getByText("■")).toBeTruthy();  // stopped, not ✓
     expect(screen.queryByText("✓")).toBeNull();
+  });
+});
+
+describe("ChatPage long history (web goal 10)", () => {
+  const LONG = { pending: null, messages: Array.from({ length: 150 }, (_, index) => (
+    index % 2 ? { role: "assistant", text: `Trả lời ${index}`, payload: answer(`Trả lời ${index}`) }
+              : { role: "user", text: `Hỏi ${index}` })) };
+
+  it("renders the newest turns first and brings back older ones on request, keeping the ones shown", async () => {
+    server(() => new Response(JSON.stringify(answer("Đã trả lời"))), LONG);
+    const { container } = render(<ChatPage />);
+    await answered("Trả lời 149");
+    const shown = () => container.querySelectorAll(".messages > .message:not(.welcome)").length;
+    expect(shown()).toBe(WINDOW);
+    expect(screen.queryByText("Hỏi 0")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Hiện tin nhắn cũ hơn" }));
+    expect(shown()).toBe(WINDOW + MORE);
+    fireEvent.click(screen.getByRole("button", { name: "Hiện tin nhắn cũ hơn" }));
+    expect(shown()).toBe(WINDOW + 2 * MORE);
+    fireEvent.click(screen.getByRole("button", { name: "Hiện tin nhắn cũ hơn" }));
+    expect(shown()).toBe(150);
+    expect(screen.getByText("Hỏi 0")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Hiện tin nhắn cũ hơn" })).toBeNull();
+    typeAndSend("Câu mới");  // a new turn adds to the list, nothing is hidden again
+    await answered("Đã trả lời");
+    expect(screen.getByText("Hỏi 0")).toBeTruthy();
+  });
+
+  it("shows earlier turns when the list is scrolled near its top", async () => {
+    server(() => new Response(JSON.stringify(answer("Đã trả lời"))), LONG);
+    const { container } = render(<ChatPage />);
+    await answered("Trả lời 149");
+    const list = container.querySelector(".messages") as HTMLElement;
+    list.scrollTop = 0;
+    fireEvent.scroll(list);
+    await waitFor(() => expect(container.querySelectorAll(".messages > .message").length).toBe(WINDOW + MORE));
   });
 });

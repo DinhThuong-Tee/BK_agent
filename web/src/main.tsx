@@ -2,6 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { installDesktopLinks } from "./desktop";
+// The styles of the lazily loaded Skills and MCP pages, here rather than in the pages so they keep their place before
+// the layout styles below (bk-ui.css overrides some of their rules; a lazy chunk's CSS would land after it).
+import "./skills/skills.css";
+import "./mcp/mcp.css";
 // The stylesheets of the claude.ai-style layout (styles.css: light; theme-tokens.css: the --c-* tokens and the dark
 // theme), then the page and card styles.
 import "./styles/styles.css";

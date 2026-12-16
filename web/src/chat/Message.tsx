@@ -1,6 +1,7 @@
 // One turn of the conversation. Assistant answers render their markdown, sources, cards and the copy / read-aloud
 // row; a failed turn stays on screen with "Thử lại" (plan items W3 and W6).
-import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { Citation } from "../api/chat";
 import type { ChatAnswer, ChatBody, TurnStep } from "../api/chat";
 import { ActionCard } from "../cards/registry";
 import type { CardContext } from "../cards/types";
@@ -91,23 +92,31 @@ export const Message = memo(function Message({ turn, ctx, onRetry }: {
           )}
         </Frame>
       );
-    case "assistant": {
-      const payload = turn.payload;
-      const cardCtx = { ...ctx, live: turn.live };
-      // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
-      return (
-        <Frame role="assistant" className={payload?.generated_by === "model-error" ? "message-error" : ""}>
-          <div className="message-body"><Markdown text={turn.text} links={linkPolicy(payload)} /></div>
-          {payload && <>
-            {payload.steps?.length ? <SavedSteps steps={payload.steps} /> : null}
-            <Sources citations={payload.citations ?? []} />
-            {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
-            {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}
-            {/* The answering source (payload.answered_by) is not shown under the answer (owner, 2026-11-30). */}
-            <MessageTools text={turn.text} meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
-          </>}
-        </Frame>
-      );
-    }
+    case "assistant":
+      return <Answer turn={turn} ctx={ctx} />;
   }
 });
+
+const NO_CITATIONS: Citation[] = [];
+
+/** An answer. Its link policy and card context are kept between renders, so a change of ctx.busy (each new turn)
+ *  re-renders its cards but not its markdown or sources (both memoised). */
+function Answer({ turn, ctx }: { turn: Extract<Turn, { role: "assistant" }>; ctx: Omit<CardContext, "live"> }) {
+  const payload = turn.payload;
+  const links = useMemo(() => linkPolicy(payload), [payload]);
+  const cardCtx = useMemo(() => ({ ...ctx, live: turn.live }), [ctx, turn.live]);
+  // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
+  return (
+    <Frame role="assistant" className={payload?.generated_by === "model-error" ? "message-error" : ""}>
+      <div className="message-body"><Markdown text={turn.text} links={links} /></div>
+      {payload && <>
+        {payload.steps?.length ? <SavedSteps steps={payload.steps} /> : null}
+        <Sources citations={payload.citations ?? NO_CITATIONS} />
+        {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
+        {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}
+        {/* The answering source (payload.answered_by) is not shown under the answer (owner, 2026-11-30). */}
+        <MessageTools text={turn.text} meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
+      </>}
+    </Frame>
+  );
+}

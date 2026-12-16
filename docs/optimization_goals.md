@@ -29,7 +29,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 7 | Tách module dài trên 600 dòng | `/goal` | không | chưa |
 | 8 | Migration cho một kho SQLite | `/goal` | không | chưa |
 | 9 | Hợp nhất manifest corpus | `/goal` | không | chưa |
-| 10 | Hiệu năng giao diện web | `/goal` | không | chưa |
+| 10 | Hiệu năng giao diện web | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 11 | Dọn tài liệu còn nhắc lệnh `/` đã bỏ | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 12 | Dọn ảnh bản đồ chỉ đường cũ | `/goal` | không | chưa |
 | 13 | Dọn dữ liệu tạm khác trong `data/` | `/goal` | không | chưa |

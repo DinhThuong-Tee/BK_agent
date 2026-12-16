@@ -1,6 +1,6 @@
 // One card per action type the server can send (app/schemas.py ChatAction). The mapped type makes a new server
 // action a type error here until it has a card; ActionCard renders history replays without network calls.
-import { useState } from "react";
+import { memo, useState } from "react";
 import { api, ApiError, json } from "../api/client";
 import type { ActionType, ChatAction } from "../api/chat";
 import { loopbackChat } from "../chat/session";
@@ -92,7 +92,8 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
 };
 
 /** The card of one action; a "static" card replayed from history waits for "Mở lại" before it loads anything. */
-export function ActionCard({ action, ctx }: { action: ChatAction; ctx: CardContext }) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const ActionCard = memo(function ActionCard({ action, ctx }: { action: ChatAction; ctx: CardContext }) {
   const spec = CARDS[action.type] as CardSpec<ActionType> | undefined;
   const [reopened, setReopened] = useState(false);
   if (!spec) return null;  // an action type newer than this page: skip it rather than break the answer
@@ -106,4 +107,4 @@ export function ActionCard({ action, ctx }: { action: ChatAction; ctx: CardConte
     );
   }
   return <Card action={action as never} ctx={ctx} />;
-}
+});

@@ -1,7 +1,7 @@
 // The walking-route image of the wayfinding skill (skills/wayfinding/scripts/render.py): drawn on this machine from OSM data.
 // Pressing the image opens it full size inside the page (in <body>, so the chat's scroll box cannot clip it; focus
 // stays on its Đóng button and goes back to the image when it closes); the Google Maps button is only a link.
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { CardProps } from "./types";
 
@@ -11,7 +11,8 @@ export function metres(value: number): string {
   return `${Math.max(step, Math.round(value / step) * step)} m`;
 }
 
-export function RouteMapCard({ action }: CardProps<"route_map">) {
+// Memoised on the action alone: the map reads nothing from ctx, so a new turn (ctx.busy) does not redraw it.
+export const RouteMapCard = memo(function RouteMapCard({ action }: CardProps<"route_map">) {
   const [failed, setFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -46,4 +47,4 @@ export function RouteMapCard({ action }: CardProps<"route_map">) {
       )}
     </figure>
   );
-}
+}, (before, after) => before.action === after.action);

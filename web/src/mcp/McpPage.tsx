@@ -8,7 +8,6 @@ import { Shell } from "../layout/Shell";
 import { Icons } from "../layout/icons";
 import { ToolEditor } from "./ToolEditor";
 import { NAME, paramLabel, type Endpoint, type PendingCall, type Server, type Tool } from "./types";
-import "./mcp.css";
 import { askConfirm } from "../layout/popup";
 
 const encode = encodeURIComponent;

@@ -3,10 +3,11 @@
 // server, where the data goes and the exact arguments. «Cho phép một lần» sends a chat turn with mcp_call {call_id,
 // nonce, allow: true}; the agent then calls the tool and goes on from its result. «Từ chối» sends allow: false (with
 // the feedback, if any, as the turn's text). No "always allow". A card replayed from history has no buttons.
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { CardProps } from "./types";
 
-export function McpCallCard({ action, ctx }: CardProps<"mcp_call">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const McpCallCard = memo(function McpCallCard({ action, ctx }: CardProps<"mcp_call">) {
   const [answered, setAnswered] = useState<"allowed" | "declined" | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -53,4 +54,4 @@ export function McpCallCard({ action, ctx }: CardProps<"mcp_call">) {
       {answered === "declined" && <p className="chat-confirm-note" role="status">Đã từ chối; tool không được gọi.</p>}
     </section>
   );
-}
+});

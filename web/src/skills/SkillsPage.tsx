@@ -9,7 +9,6 @@ import { Icons } from "../layout/icons";
 import { Shell } from "../layout/Shell";
 import { SkillFolder, downloadPath, type SkillSource } from "./SkillFolder";
 import { SkillIcon } from "./SkillIcon";
-import "./skills.css";
 import { askConfirm } from "../layout/popup";
 
 export type SkillRow = { id: string; name: string; description: string; version?: string; enabled: boolean; builtin?: boolean };

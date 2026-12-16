@@ -3,14 +3,15 @@
 // plan's nonce to /v1/skills/script-runs/{id}/run. There is no "always allow" (decision Q3). «Từ chối và góp ý» drops
 // the plan, and feedback is sent as the next message. The script runs in the WebAssembly sandbox: no network, no
 // files of this computer. A card replayed from history has no buttons (the plan lived in the server's memory).
-import { useState } from "react";
+import { memo, useState } from "react";
 import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
 import type { CardProps } from "./types";
 
 type RunResult = { status: string; status_text: string; exit_code: number | null; seconds: number; answer: string };
 
-export function ScriptRunCard({ action, ctx }: CardProps<"script_run">) {
+// Memoised (web goal 10): re-renders only when its props change.
+export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardProps<"script_run">) {
   const [phase, setPhase] = useState<"open" | "running" | "done" | "declined">("open");
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState("");
@@ -78,4 +79,4 @@ export function ScriptRunCard({ action, ctx }: CardProps<"script_run">) {
       </>}
     </section>
   );
-}
+});

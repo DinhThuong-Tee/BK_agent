@@ -40,3 +40,11 @@
 .project-form input:focus-visible, .project-form textarea:focus-visible, .project-create-form input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .link-host { color:var(--muted); font-size:.85em; overflow-wrap:anywhere; }
 .link-unverified { overflow-wrap:anywhere; }  /* an address not in the sources: plain text (review F026) */
+
+/* Long conversations (ChatPage WINDOW): the button that brings back older turns, and turns out of view that skip
+   layout and paint until scrolled to. The two newest turns (the one being written) and any turn with a dropdown
+   (.bk-select, whose list would be clipped by the paint containment) are always rendered. */
+.messages > .chat-earlier { display:block; margin:0 auto 22px; }
+.messages > .message:not(:nth-last-child(-n+2)):not(:has(.bk-select)) {
+  content-visibility:auto; contain-intrinsic-size:auto 180px; overflow-clip-margin:8px;
+}

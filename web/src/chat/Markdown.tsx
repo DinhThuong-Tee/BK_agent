@@ -5,7 +5,7 @@
 // written from (ChatResponse.links, plus the citations' pages). Any other http(s) address is shown as plain text,
 // the address visible, so a link planted in an attached file or made up by the model cannot be clicked. A page of
 // this app ("/connections") stays clickable. A reply the app composed itself (links is null) keeps all its links.
-import { createContext, useContext, useMemo } from "react";
+import { createContext, memo, useContext, useMemo } from "react";
 import type { ChatAnswer } from "../api/chat";
 import { parseMarkdown, shortUrl, type Block, type Inline } from "./parse";
 
@@ -117,7 +117,8 @@ function BlockView({ block }: { block: Block }) {
 }
 
 /** ``links``: which outside addresses may be clickable (linkPolicy); by default none, only pages of this app. */
-export function Markdown({ text, links = NO_LINKS }: { text: string; links?: LinkPolicy }) {
+// Memoised: an answer already on screen is not rebuilt when the page around it renders again.
+export const Markdown = memo(function Markdown({ text, links = NO_LINKS }: { text: string; links?: LinkPolicy }) {
   const blocks = useMemo(() => parseMarkdown(text), [text]);
   return <Policy.Provider value={links}>{blocks.map((block, index) => <BlockView key={index} block={block} />)}</Policy.Provider>;
-}
+});
