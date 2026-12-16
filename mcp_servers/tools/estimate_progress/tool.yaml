@@ -10,7 +10,7 @@ description: >
 skills: [academic-progress]
 endpoint: { method: POST, path: /tools/estimate_progress }
 handler: handler:run
-upstream: "logic: skills/academic_progress/scripts/progress.answer; đọc data/private_graph.sqlite3 và kho văn bản input/"
+upstream: "logic: mcp_servers/services/academic_progress/progress.answer; đọc data/private_graph.sqlite3 và kho văn bản input/"
 inputSchema:
   type: object
   properties: {}

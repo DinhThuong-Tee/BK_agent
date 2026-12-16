@@ -9,7 +9,7 @@ import pytest
 
 from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
-from skills.academic_registration.scripts import class_table, timetable
+from mcp_servers.services.academic_registration import class_table, timetable
 
 HEADER = ["Kỳ", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Ghi_chú", "Thứ", "Thời_gian", "BĐ", "KT", "Kíp", "Tuần",
           "Phòng", "Cần_TN", "SLĐK", "SL_Max", "Loại_lớp"]

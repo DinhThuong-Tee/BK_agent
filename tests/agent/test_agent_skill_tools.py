@@ -68,7 +68,7 @@ def test_read_timetable_runs_the_tkb_lookup(main_path, monkeypatch):
 
 def test_estimate_progress_uses_saved_grades_only(main_path, monkeypatch):
     monkeypatch.setattr(progress_tools.progress, 'answer', lambda: ('Chưa có điểm nào', 'needs_information'))
-    monkeypatch.setattr(progress_tools.progress, 'command_answer',
+    monkeypatch.setattr(progress_tools.portal_summary, 'command_answer',
                         lambda: pytest.fail('the tool must not open the QLĐT window'))
     result = agent_tools.execute_read('estimate_progress', agent_tools.find('estimate_progress').arguments(), {}, NOW)
     assert result == {'found': False, 'text': 'Chưa có điểm nào'}

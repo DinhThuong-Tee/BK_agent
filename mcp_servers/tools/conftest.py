@@ -7,7 +7,7 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def _isolate_tool_data(tmp_path, monkeypatch):
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     from skills.personal_calendar.scripts import telegram_calendar
     from mcp_servers.services.study_profile import private_graph
     from mcp_servers.services.wayfinding import render

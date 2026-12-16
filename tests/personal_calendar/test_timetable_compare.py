@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from skills.academic_registration.scripts import timetable
+from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.timetable_lookup import compare, lookup
 from mcp_servers.services.wayfinding import next_class
 

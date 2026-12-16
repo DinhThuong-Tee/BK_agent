@@ -4,7 +4,7 @@ the current regulation's grade table, read from the corpus. It never opens the p
 """
 from __future__ import annotations
 
-from skills.academic_progress.scripts import progress
+from mcp_servers.services.academic_progress import progress
 
 
 def run(arguments: dict, context) -> dict:

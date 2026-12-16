@@ -19,7 +19,7 @@ from app.core.tasks import intent_schema
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.routing_text import rule_text
 from app.core.tasks.helpers import now_local, reply
-from skills.academic_registration.scripts import class_table, timetable
+from mcp_servers.services.academic_registration import class_table, timetable
 from skills.academic_registration.scripts.qldt_portal import portal
 from skills.academic_registration.scripts.task_courses import CourseRegistrationMixin
 from mcp_servers.services.study_profile import course_checks

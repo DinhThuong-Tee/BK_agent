@@ -3,7 +3,8 @@ time, week lists not paired with the weekdays, a credit limit that could not be 
 the chat registered before."""
 from unittest.mock import patch
 
-from skills.academic_registration.scripts import class_table, task_registration
+from skills.academic_registration.scripts import task_registration
+from mcp_servers.services.academic_registration import class_table
 from mcp_servers.services.study_profile import course_checks, private_graph
 from tests.registration.test_registration_draft_checks import agent  # noqa: F401 - fixture
 

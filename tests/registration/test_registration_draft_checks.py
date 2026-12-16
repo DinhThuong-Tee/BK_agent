@@ -16,7 +16,8 @@ from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
 from skills import registry
-from skills.academic_registration.scripts import task_registration, timetable
+from skills.academic_registration.scripts import task_registration
+from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import course_checks
 from tests.registration.test_class_registration import HEADER, SHEET, xlsx

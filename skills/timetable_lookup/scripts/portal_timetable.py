@@ -23,7 +23,8 @@ from app.core import school_calendar
 from app.core.clock import now_local
 from app.core.routing_text import fold
 from app.core.tasks.intent_schema import Intent
-from skills.academic_registration.scripts import task_registration, timetable
+from skills.academic_registration.scripts import task_registration
+from mcp_servers.services.academic_registration import timetable
 from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.models import is_class_event

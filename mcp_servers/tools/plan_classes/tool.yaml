@@ -10,7 +10,7 @@ description: >
 skills: [academic-registration]
 endpoint: { method: POST, path: /tools/plan_classes }
 handler: handler:run
-upstream: "logic: skills/academic_registration/scripts/class_table.plan_with_wishes, timetable.load; đọc data/tkb"
+upstream: "logic: mcp_servers/services/academic_registration/class_table.plan_with_wishes, timetable.load; đọc data/tkb"
 inputSchema:
   type: object
   properties:

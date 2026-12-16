@@ -1,5 +1,7 @@
-"""/tiendo: the school's per-term summary read from QLĐT (``portal.py``); when the portal cannot be read, CPA and
-accumulated credits computed from the courses the student saved (docs/skill_expansion_plan.md 3.1).
+"""CPA and accumulated credits computed from the courses the student saved (docs/skill_expansion_plan.md 3.1): the
+estimate behind the MCP tool ``estimate_progress`` and the fallback of /tiendo when the portal cannot be read (the
+portal part is skills/academic_progress/scripts/portal_summary.py). Moved from skills/academic_progress/scripts/ on
+2026-12-16 (docs/mcp_server_plan.md, bước 4c).
 
 Every number comes from code. The letter → 4-point table and the averaging and rounding rules are read from the
 published corpus (``input/``), in the section that is marked "hiện hành", and quoted with their article; without
@@ -14,17 +16,13 @@ thresholds by cohort, credits left to graduate, hypothetical grades.
 """
 from __future__ import annotations
 
-import contextvars
 import json
 import re
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
-from app.core import progress as steps
 from app.core.settings import settings
-from skills.academic_progress.scripts import portal
-from skills.academic_registration.scripts.qldt_portal import SIGN_IN_WAIT, portal as qldt
 from mcp_servers.services.study_profile import private_graph
 
 TABLE_HEADER = re.compile(r"^\|[^\n]*\bĐiểm chữ\s*\|\s*Điểm số\s*\|", re.MULTILINE)
@@ -247,53 +245,3 @@ def answer(rules_folder: Path | None = None) -> tuple[str, str]:
               "- Làm tròn nửa lên (0,005 → 0,01).",
               "", "**Nguồn**", *(f"- {citation}" for citation in report.citations)]
     return "\n".join(lines), "done"
-
-
-PORTAL_NOTES = {
-    "authentication_required": f"Mình đã mở cổng QLĐT trong cửa sổ Chrome và chờ {SIGN_IN_WAIT // 60} phút nhưng chưa "
-                               "thấy bạn đăng nhập. Bạn đăng nhập trong cửa sổ đó (không gửi mật khẩu vào chat) rồi nhắn "
-                               "lại để xem số liệu của Trường.",
-    "busy": "Cổng QLĐT đang làm một việc khác trong cửa sổ Chrome, nên mình chưa đọc được số liệu của Trường. "
-            "Bạn thử lại sau ít phút.",
-    "timeout": "Cổng QLĐT không phản hồi, nên mình chưa đọc được số liệu của Trường.",
-    "empty": "Cổng QLĐT chưa có học kỳ nào trong bảng điểm tổng hợp của bạn.",
-    "data": "Cổng QLĐT trả dữ liệu không đúng dạng bảng điểm tổng hợp, nên mình không dùng.",
-}
-PORTAL_UNREADABLE = "Mình chưa đọc được bảng điểm tổng hợp trên cổng QLĐT lúc này."
-
-
-def _stop_pressed() -> bool:
-    try:
-        steps.checkpoint()
-    except steps.Stopped:
-        return True
-    return False
-
-
-def command_answer(rules_folder: Path | None = None) -> tuple[str, str]:
-    """(text, status) of /tiendo: the portal's numbers; otherwise why not, then the estimate from saved grades."""
-    steps.report("Đọc bảng điểm tổng hợp trên cổng QLĐT")
-    result = qldt.run("aggregate_result")
-    if result.get("status") == "authentication_required":
-        # Wait in the window for the sign-in and go on by itself; Dừng is checked from the portal's thread.
-        steps.report("Chờ bạn đăng nhập QLĐT trong cửa sổ Chrome")
-        turn = contextvars.copy_context()
-        result = qldt.run("aggregate_result", SIGN_IN_WAIT, lambda: turn.run(_stop_pressed))
-        if result.get("status") == "stopped":
-            steps.checkpoint()  # raises Stopped: nothing was read or written
-        else:
-            steps.report("Đọc bảng điểm tổng hợp trên cổng QLĐT")
-    status = result.get("status")
-    if status == "finished":
-        try:
-            terms = portal.parse(result.get("body") or "")
-        except portal.PortalData:
-            status = "data"
-        else:
-            if terms:
-                steps.detail(f"{len(terms)} học kỳ")
-                return portal.render(terms) + "\n\nĐiểm từng môn, gồm cả các lần học lại: nhắn «xem điểm từng môn».", "done"
-            status = "empty"
-    note = PORTAL_NOTES.get(status, PORTAL_UNREADABLE)
-    text, local_status = answer(rules_folder)
-    return note + "\n\nDưới đây là phần tính từ điểm bạn đã lưu trong hồ sơ học tập.\n\n" + text, local_status

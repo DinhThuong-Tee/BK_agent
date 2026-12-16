@@ -19,7 +19,8 @@ from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
-from skills.academic_registration.scripts import task_registration, timetable
+from skills.academic_registration.scripts import task_registration
+from mcp_servers.services.academic_registration import timetable
 from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH
 from skills.timetable_lookup.scripts import task_refresh

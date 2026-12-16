@@ -61,7 +61,8 @@ Code đọc dùng lại được của skill này là tool MCP của server `aca
 Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_plan.md` bước 4c) có cùng bốn tool này:
 `mcp__mcp_servers__estimate_progress` (chạy trong tiến trình server, đọc hồ sơ trên máy), `mcp__mcp_servers__get_gpa`,
 `mcp__mcp_servers__get_marks`, `mcp__mcp_servers__get_program` (chuyển về app, đọc cổng trong cửa sổ Chrome của app, cần
-app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h.
+app đang chạy). Vòng agent của app vẫn gọi tên cũ cho tới bước 4h. Phần tính CPA từ điểm đã lưu nằm ở
+`mcp_servers/services/academic_progress/progress.py`; `portal_summary.py` giữ phần đọc bảng điểm tổng hợp trên QLĐT.
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 
@@ -69,5 +70,5 @@ Việc của từng tệp ghi ở docstring đầu tệp.
 - `portal.py`
 - `portal_marks.py`
 - `portal_program.py`
-- `progress.py`
+- `portal_summary.py`
 - `skill.py`

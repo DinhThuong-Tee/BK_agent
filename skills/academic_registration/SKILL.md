@@ -68,13 +68,13 @@ Server MCP mới `mcp_servers` (`http://127.0.0.1:8001/mcp`, `docs/mcp_server_pl
 `mcp__mcp_servers__plan_classes` (chạy trong tiến trình server, chỉ đọc file TKB) và
 `mcp__mcp_servers__draft_registration` (chuyển về app: bản nháp chờ «Cho phép một lần» rồi «Tiếp tục» trên trang MCP;
 chỉ chạy khi server `academic_registration` bật «Cho agent ngoài gọi», tắt thì PERMISSION_DENIED). Vòng agent của app
-vẫn gọi tên cũ cho tới bước 4h; `api_tools.py` đã deprecated.
+vẫn gọi tên cũ cho tới bước 4h; `api_tools.py` đã deprecated. Bảng lớp QLĐT, chọn tổ hợp lớp (`class_table.py`) và file
+TKB của kỳ (`timetable.py`) nằm ở `mcp_servers/services/academic_registration/`.
 
 Việc của từng tệp ghi ở docstring đầu tệp.
 
 - `agent_tools.py`
-- `class_table.py`
+- `api_tools.py`
 - `qldt_portal.py`
 - `skill.py`
 - `task_registration.py`
-- `timetable.py`

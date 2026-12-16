@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from mcp_servers.core.errors import ErrorCode, ToolError
-from skills.academic_registration.scripts import class_table, timetable
+from mcp_servers.services.academic_registration import class_table, timetable
 
 
 def _row(row: dict, by_code: dict) -> dict:

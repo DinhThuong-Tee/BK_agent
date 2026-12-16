@@ -10,9 +10,10 @@ from unittest.mock import patch
 import pytest
 from app.core.chat import commands
 from app.core.tasks.helpers import reply
-from skills.academic_progress.scripts import portal, progress
+from skills.academic_progress.scripts import portal, portal_summary
+from mcp_servers.services.academic_progress import progress
 from skills.academic_registration.scripts import qldt_portal
-from skills.academic_registration.scripts import timetable
+from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup
 
@@ -25,7 +26,7 @@ def client():
 
 def tiendo():
     """What the old «/tiendo» ran: the progress report (portal first, then the saved grades)."""
-    text, status = progress.command_answer()
+    text, status = portal_summary.command_answer()
     return {"answer": text, "task_status": status}
 
 
@@ -151,7 +152,7 @@ def test_tiendo_goes_on_by_itself_once_the_student_signs_in(client):
     import json
     answers = iter([{"status": "authentication_required"}, {"status": "finished", "body": json.dumps([TERM])}])
     with patch.object(qldt_portal.portal, "run", side_effect=lambda *args: next(answers)), \
-         patch.object(progress.steps, "report") as report:
+         patch.object(portal_summary.steps, "report") as report:
         result = tiendo()
     assert "| 20252 | 2,25 | 2,27 |" in result["answer"] and "gõ lại" not in result["answer"]
     assert [call.args[0] for call in report.call_args_list] == [

@@ -123,7 +123,7 @@ def class_row(code, course, kind, weekday="T2", start=1, companion=None, status=
 
 
 def test_a_tn_class_goes_with_the_main_class_it_names():  # #40
-    from skills.academic_registration.scripts import class_table
+    from mcp_servers.services.academic_registration import class_table
     table = [class_row("162560", "EE6868", "LT+BT", "T2"), class_row("162559", "EE6868", "LT+BT", "T3"),
              class_row("760816", "EE6868", "TN", "T4", companion="162559")]
     plan = class_table.plan_classes(["EE6868"], table)
@@ -133,7 +133,7 @@ def test_a_tn_class_goes_with_the_main_class_it_names():  # #40
 
 
 def test_a_cancelled_class_is_not_planned_and_is_flagged():  # #41
-    from skills.academic_registration.scripts import class_table
+    from mcp_servers.services.academic_registration import class_table
     table = [class_row("100001", "AC1000", "LT+BT", status="Hủy lớp"), class_row("100002", "AC1000", "LT+BT", "T3", status="Hoạt động")]
     plan = class_table.plan_classes(["AC1000"], table)
     assert [row["class_code"] for row in plan["selection"]] == ["100002"]
@@ -142,7 +142,7 @@ def test_a_cancelled_class_is_not_planned_and_is_flagged():  # #41
 
 
 def test_a_timetable_file_that_gives_no_class_is_named(tmp_path):  # #42
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     (tmp_path / "tkb_20261.csv").write_text("a,b\n1,2\n", encoding="utf-8")
     (tmp_path / "cu.xls").write_bytes(b"x")
     note = timetable.unreadable_note(folder=tmp_path)

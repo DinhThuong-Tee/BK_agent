@@ -85,7 +85,7 @@ def _issues(meetings):
 def parse(text):
     """Class rows from pasted text: the timetable sheet layout (header with Mã_lớp, Mã_HP) when
     present, otherwise the QLĐT web table; lines before the first class code are headers."""
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     sheet = timetable.parse_text(text or "")
     if sheet:
         return sheet

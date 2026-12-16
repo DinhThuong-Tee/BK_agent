@@ -15,7 +15,8 @@ agent loop calls the server (4h).
 from __future__ import annotations
 
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolRetry, ToolStop
-from skills.academic_progress.scripts import portal_marks, portal_program, progress
+from skills.academic_progress.scripts import portal_marks, portal_program, portal_summary
+from mcp_servers.services.academic_progress import progress
 
 
 class NoArguments(ToolArguments):
@@ -84,7 +85,7 @@ GET_GPA = _api_tool(
     'Lấy bảng điểm tổng hợp từng học kỳ của chính sinh viên trên cổng QLĐT (GPA, CPA, tín chỉ, mức cảnh báo). Chỉ '
     'đọc; chưa đăng nhập thì app chờ sinh viên đăng nhập trong cửa sổ Chrome của app. Đọc cổng không '
     'được thì text nói lý do rồi đưa phần tính từ điểm đã lưu trong hồ sơ. Không có arguments.',
-    progress.command_answer, 'Đọc bảng điểm tổng hợp trên QLĐT')
+    portal_summary.command_answer, 'Đọc bảng điểm tổng hợp trên QLĐT')
 GET_MARKS = _api_tool(
     'get_marks',
     'Lấy điểm từng môn của chính sinh viên trên ctt-sis (điểm quá trình, điểm thi, điểm chữ, cả các lần học lại). '

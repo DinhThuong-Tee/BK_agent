@@ -41,7 +41,7 @@ def saved(code, course="IT1110", room="TC-208", start="06:45:00", end="09:10:00"
 
 
 def use_timetable(monkeypatch, with_classes: bool = True, with_file: bool = True) -> None:
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     from mcp_servers.services.timetable_lookup import compare, lookup, saved_days
     from mcp_servers.services.wayfinding import next_class
 

@@ -48,16 +48,10 @@ SKILL_IMPORTS_LEFT = {
                                           "skills.personal_calendar.scripts.telegram_calendar"},
     "services/wayfinding/transfers.py": {"skills.personal_calendar.scripts.models"},
     "services/timetable_lookup/compare.py": {"skills.academic_registration.scripts.task_registration",
-                                             "skills.academic_registration.scripts.timetable",
                                              "skills.personal_calendar.scripts.models"},
-    "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration",
-                                            "skills.academic_registration.scripts.timetable"},
+    "services/timetable_lookup/lookup.py": {"skills.academic_registration.scripts.task_registration"},
     "services/timetable_lookup/saved_days.py": {"skills.personal_calendar.scripts.ics_export",
                                                 "skills.personal_calendar.scripts.models"},
-    # bước 4c: the tools first call the skills' code; it moves to services/ once the owner confirms (as 4a, 4b).
-    "tools/estimate_progress/handler.py": {"skills.academic_progress.scripts.progress"},
-    "tools/plan_classes/handler.py": {"skills.academic_registration.scripts.class_table",
-                                      "skills.academic_registration.scripts.timetable"},
 }
 
 

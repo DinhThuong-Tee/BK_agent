@@ -1,5 +1,5 @@
 """Tool ``get_gpa`` (skill academic-progress), ``runs: app``: the read needs the app's one Chrome window and the student's
-sign-in there. The app serves it at ``/v1/tools/academic-progress/get_gpa`` (skills/academic_progress/scripts/progress.command_answer).
+sign-in there. The app serves it at ``/v1/tools/academic-progress/get_gpa`` (skills/academic_progress/scripts/portal_summary.command_answer).
 The text is the portal's table as read: show it whole, do not retype its numbers.
 """
 from __future__ import annotations

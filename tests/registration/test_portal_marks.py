@@ -18,7 +18,7 @@ from app.core.skills.api import ToolRetry, ToolStop
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
-from skills.academic_progress.scripts import agent_tools, portal_marks, progress
+from skills.academic_progress.scripts import agent_tools, portal_marks, portal_summary
 from skills.academic_registration.scripts import qldt_portal, sis_pages
 from mcp_servers.services.study_profile import private_graph
 
@@ -137,7 +137,7 @@ def test_tiendo_diem_waits_for_the_sign_in_then_says_so():
 
 def test_plain_tiendo_still_reads_only_the_summary():
     with patch.object(qldt_portal.portal, "run", return_value={"status": "unavailable"}) as run:
-        progress.command_answer()
+        portal_summary.command_answer()
     assert [call.args[0] for call in run.call_args_list] == ["aggregate_result"]
 
 

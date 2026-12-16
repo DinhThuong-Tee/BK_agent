@@ -54,7 +54,7 @@ def weeks_of(text):
     text = re.sub(r"\s*([,\-])\s*", r"\1", text.replace("–", "-").replace("—", "-").replace(";", ",")).strip()
     if not re.fullmatch(r"[\d,\-]+", text):
         return None
-    from skills.academic_registration.scripts.class_table import week_list
+    from mcp_servers.services.academic_registration.class_table import week_list
     return week_list(text)
 
 

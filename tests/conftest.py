@@ -136,7 +136,7 @@ def _isolate_local_data(request, _session_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(mail_send, "SENT_FILE", tmp_path / "student-mail-sent.json")
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
     # The owner's data/tkb files and the mark of the last one compared (timetable_lookup/task_compare.py) stay out.
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     from skills.timetable_lookup.scripts import task_compare
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")

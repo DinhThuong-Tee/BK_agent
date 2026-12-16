@@ -8,6 +8,9 @@ does; no code here.
   skills/study_profile/scripts/ on 2026-12-16).
 - ``timetable_lookup``: the timetable file lookup, the saved classes of a day or week, and their comparison (moved
   from skills/timetable_lookup/scripts/ on 2026-12-16).
+- ``academic_progress``: the CPA estimate from the saved grades (moved from skills/academic_progress/scripts/).
+- ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
+  skills/academic_registration/scripts/).
 
 A service is plain functions over data: no MCP, no HTTP, no print. Tools in ``mcp_servers/tools/`` call it.
 """

@@ -13,7 +13,7 @@ from pydantic import Field
 
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.skills.api import AgentTool, ToolRetry, ToolArguments
-from skills.academic_registration.scripts import class_table, timetable
+from mcp_servers.services.academic_registration import class_table, timetable
 
 
 class Courses(ToolArguments):

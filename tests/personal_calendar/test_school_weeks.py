@@ -175,7 +175,7 @@ def test_a_message_without_a_class_table_keeps_the_model_events():
 
 def test_tkb_gives_the_dates_of_the_weeks_and_the_period_times(tmp_path, monkeypatch):
     import csv
-    from skills.academic_registration.scripts import timetable
+    from mcp_servers.services.academic_registration import timetable
     from mcp_servers.services.timetable_lookup import lookup
     monkeypatch.setattr(timetable, "FOLDER", tmp_path)
     header = ["Kỳ", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Ghi_chú", "Thứ", "Thời_gian", "BĐ", "KT", "Kíp", "Tuần",
