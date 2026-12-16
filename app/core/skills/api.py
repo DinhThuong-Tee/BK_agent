@@ -1,4 +1,4 @@
-"""The contract every built-in skill declares in its own ``skills/<folder>/scripts/skill.py`` as ``SKILL``.
+"""The contract every built-in skill declares in its own ``app/skill_runtime/<folder>/skill.py`` as ``SKILL``.
 
 ``skills/registry.py`` collects the declarations; nothing else needs editing to add a skill. A skill is
 plain data plus references to its own code:

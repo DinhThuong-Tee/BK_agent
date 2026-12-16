@@ -1,6 +1,6 @@
 # skills — một thư mục cho mỗi skill có sẵn
 
-Mỗi skill là một thư mục: `SKILL.md` (bắt buộc: mô tả, khi nào dùng, các bước, action và tool), `references/` (câu hỏi mẫu) và `scripts/` (code; `scripts/skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`). `registry.py` gom các khai báo. Tên tệp trong bảng dưới nằm trong `scripts/` của skill. Phần dùng chung cho mọi skill nằm ở `app/core/`:
+Mỗi skill là một thư mục: `SKILL.md` (bắt buộc: mô tả, khi nào dùng, các bước, action và tool), `references/` (câu hỏi mẫu); thư mục không có code (bước 4g). Code app còn chạy của skill nằm ở `app/skill_runtime/<thư mục>/` (`skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`); việc đọc dùng lại được là tool của server `mcp_servers` (`mcp_servers/README.md`), và mục đầu thân `SKILL.md` «MCP server `mcp_servers`» ghi tool nào gọi ở bước nào (`scripts/lint_skills.py` kiểm). `registry.py` gom các khai báo. Tên tệp trong bảng dưới nằm trong `app/skill_runtime/<thư mục>/`. Phần dùng chung cho mọi skill nằm ở `app/core/`:
 - định tuyến chat: `chat/api.py`, `chat/dispatcher.py`;
 - bộ máy tác vụ: `tasks/task_agent.py`;
 - mô hình hiểu ý định: `tasks/intents.py` và `tasks/intent_prompt.txt`.
@@ -21,13 +21,13 @@ Mỗi skill là một thư mục: `SKILL.md` (bắt buộc: mô tả, khi nào d
 
 ## Thêm một skill
 
-1. Tạo `skills/<thư_mục>/` có `__init__.py`, `SKILL.md`, `references/cau_hoi_mau.md` và `scripts/` (có `__init__.py` và `skill.py` với `SKILL = Skill(id=…, handler=…)`, chỉ phần nối mã).
+1. Tạo `skills/<thư_mục>/` có `__init__.py`, `SKILL.md`, `references/cau_hoi_mau.md`, và `app/skill_runtime/<thư_mục>/` (có `__init__.py` và `skill.py` với `SKILL = Skill(id=…, handler=…)`, chỉ phần nối mã). Thân `SKILL.md` mở đầu bằng mục «MCP server `mcp_servers`» (xem một skill có sẵn), rồi chạy `scripts/lint_skills.py`.
    Frontmatter của `SKILL.md` ghi `id`, `name`, `description` (câu tóm tắt, rồi `Dùng khi:` và `Không dùng khi:`; định dạng ở `skills/CLAUDE.md`), `lenh` (chỉ `student_qa`: `/hoi` là lệnh cố định duy nhất) và `actions` (các dòng mô tả action cho mô hình hiểu ý định); câu hỏi mẫu ghi trong `references/cau_hoi_mau.md` (định dạng ở `skills/CLAUDE.md`). Mô hình đọc danh sách này cho mỗi tin nhắn cần đoán ý; tin nhắn không khớp skill nào được coi là câu hỏi. Thiếu mô tả thì app không khởi động.
-2. Thêm skill đó vào `SKILLS` trong `registry.py`. Thứ tự trong danh sách là thứ tự hiển thị trên trang Skills; trang hiện mỗi thư mục một dòng và bấm vào thì xem được cây tệp của thư mục: chỉ SKILL.md và `references/` (`scripts/` không hiện). Mỗi thư mục chỉ có đúng một `SKILL.md`, ở gốc; tài liệu thêm cho agent đặt trong `references/`. Thư mục trong `skills/` mà không phải skill đã đăng ký thì app không khởi động.
+2. Thêm skill đó vào `SKILLS` trong `registry.py`. Thứ tự trong danh sách là thứ tự hiển thị trên trang Skills; trang hiện mỗi thư mục một dòng và bấm vào thì xem được cây tệp của thư mục (SKILL.md, `references/`; thư mục không có mã). Mỗi thư mục chỉ có đúng một `SKILL.md`, ở gốc; tài liệu thêm cho agent đặt trong `references/`. Thư mục trong `skills/` mà không phải skill đã đăng ký thì app không khởi động.
 3. Tùy loại skill, khai báo thêm:
    - **Câu lệnh nhận bằng từ khóa:** `routes=(Route(Stage.KEYWORD, thứ_tự, match, respond),)`. Thêm ca vào `evals/routing/*.jsonl` trước.
    - **Tác vụ qua mô hình hiểu ý định:** `actions=(TaskAction(tên, thứ_tự, method=…),)` và `agent_mixin=<lớp có phương thức method>` trong `skill.py`; dòng mô tả action ghi ở `actions` trong frontmatter `SKILL.md`. Dòng prompt mới làm đổi golden prompt, nên cần chạy eval trả phí (hỏi chủ dự án trước).
-   - **Tool cho vòng agent:** `agent_tools=(AgentTool(...),)`, code ở `scripts/agent_tools.py`: tool đọc, hoặc tool lập
+   - **Tool cho vòng agent:** `agent_tools=(AgentTool(...),)`, code ở `app/skill_runtime/<thư_mục>/agent_tools.py`: tool đọc, hoặc tool lập
      nháp (`drafts=True`, trả `Draft`) kết thúc lượt ở card xác nhận của TaskAgent (`skills/CLAUDE.md`).
    - **API riêng:** một router trong thư mục, include ở `app/main.py`.
 4. Nếu dùng mã của skill khác: `requires=(…)` trong `skill.py` và `SKILL_REQUIRES` trong `tests/structure/test_architecture_imports.py` (phải là DAG).

@@ -28,8 +28,9 @@ def test_every_skill_folder_declares_its_skill():
     for skill in registry.SKILLS:
         folder = SKILLSET / folder_of(skill)
         assert (folder / "SKILL.md").is_file(), folder
-        moved = (ROOT / "app" / "skill_runtime" / folder_of(skill) / "skill.py").is_file()  # TODO(4g): only this
-        assert moved != (folder / "scripts").exists(), folder
+        assert (ROOT / "app" / "skill_runtime" / folder_of(skill) / "skill.py").is_file(), folder
+        assert not (folder / "scripts").exists(), folder  # the code left the folder in 4g
+        assert not [path for path in folder.rglob("*.py") if path.name != "__init__.py"], folder
         assert (folder / "references").is_dir(), folder
 
 

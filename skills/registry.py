@@ -1,12 +1,15 @@
-"""The built-in skills, collected from each folder's ``scripts/skill.py`` (contract: app/core/skills/api.py).
+"""The built-in skills, collected from each ``app/skill_runtime/<folder>/skill.py`` (contract: app/core/skills/api.py).
 
 A skill is a folder ``skills/<folder>/``: ``SKILL.md`` (required; its YAML front matter holds the name, the
 description, the command and the intent-prompt lines, read here into the declarations; its body says the steps and
 tools). The description's first line is a one-sentence summary (Skills page, persona prompt); the rest says when to use
 the skill ("Dùng khi:") and when not ("Không dùng khi:", each case ending "→ <the right skill's name>"); the intent
 prompt gets all of it. ``references/cau_hoi_mau.md`` (examples that belong to the skill and ones that do not, for the
-intent prompt) and ``scripts/`` (the code, with ``skill.py`` = ``SKILL = Skill(...)``, code wiring only).
-Adding a skill: create that folder and list its ``SKILL`` in ``SKILLS`` below.
+intent prompt). The code is not in the folder (step 4g, docs/mcp_server_plan.md): reusable reads are tools of the MCP
+server ``mcp_servers``, and what the app runs is ``app/skill_runtime/<folder>/`` (``skill.py`` = ``SKILL = Skill(...)``,
+code wiring only).
+Adding a skill: create that folder and ``app/skill_runtime/<folder>/skill.py``, and list its ``SKILL`` in ``SKILLS``
+below.
 Display order on the Skills page is the order below. ``validate()`` runs at import and refuses duplicate IDs,
 an action owned by two skills, an unknown ``requires`` entry, a route that is not a callable KEYWORD route,
 two routes in the same (stage, order) slot, or an agent tool name declared twice.
@@ -169,8 +172,8 @@ def public_catalog() -> list[dict[str, object]]:
 
 
 # The Skills page's folder view (web/src/skills/): the files of a skill's folder, read only, and the ZIP of them.
-# Every part of the folder is listed and served, scripts/ included (owner, 2026-12-11; this replaces the decision of
-# 2026-12-04 and 2026-12-08 that built-in skills show no code). Only caches, hidden files and empty __init__.py files
+# Every part of the folder is listed and served (owner, 2026-12-11; this replaces the decision of 2026-12-04 and
+# 2026-12-08 that built-in skills show no code); since 4g a folder holds no code, only SKILL.md and references/. Only caches, hidden files and empty __init__.py files
 # are left out (``walk_files``, ``viewable``).
 VIEW_SUFFIXES = frozenset({".md", ".txt", ".yaml", ".yml", ".json", ".py", ".js", ".ts", ".ps1", ".sh", ".toml",
                            ".csv", ".html", ".css"})

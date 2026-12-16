@@ -40,7 +40,7 @@ server ngoài app».
 
 ## Tool MCP của các skill
 
-Code đọc dùng lại được của một skill được khai báo trong `scripts/skill.py` là `Skill.api_tools`. Cách khai báo dùng
+Code đọc dùng lại được của một skill được khai báo trong `app/skill_runtime/<skill>/skill.py` là `Skill.api_tools`. Cách khai báo dùng
 lại `AgentTool` (tên, mô tả, model tham số, `run`), nên vẫn là code của skill. Mỗi khai báo thành:
 
 1. một API `POST /v1/tools/<id skill>/<tool>`, thân JSON là tham số (`app/core/mcp/skill_api.py`). OpenAPI ghi
@@ -103,7 +103,7 @@ chỉ kiểm là object; model của endpoint kiểm phần còn lại, 422 tr�
 Không ra MCP:
 - **Tool chỉ mở thẻ hoặc soạn thư:** `compose_message`, `open_*`, `show_*`, `use_user_skill`, `draft_calendar`
   (chọn `slot_id` của lần tìm giờ trống trong cùng một run). Mail không bao giờ qua MCP.
-- **Phần còn lại của `scripts/`:** module nội bộ của các tool trên (parse trang, truy hồi, index, router, `skill.py`).
+- **Phần còn lại của code skill (`app/skill_runtime/<skill>/`, trước bước 4g là `scripts/`):** module nội bộ của các tool trên (parse trang, truy hồi, index, router, `skill.py`).
   Chúng không có đầu vào/đầu ra đứng riêng.
 
 ## Agent của BK-Agent gọi tool MCP (đợt M4, 2026-12-11)
@@ -161,8 +161,8 @@ thực.
   `resources/templates/list`, `prompts/list` và `prompts/get`; notification trả 202.
 - **Resource** (đợt M5): server của một skill có `skill: <id>` trong `server.yaml` (do `sync_mcp_tools.py` ghi, trang
   MCP giữ nguyên khi sửa). `resources/list`/`read` đi qua `GET /v1/skills/builtin/<id>/files[/<path>]`, nhưng chỉ
-  trả `SKILL.md` và `references/` (`protocol._documentation`): trang Skills hiện cả `scripts/` (chủ dự án,
-  2026-12-11), client MCP thì không bao giờ nhận mã. URI
+  trả `SKILL.md` và `references/` (`protocol._documentation`): trang Skills hiện mọi tệp của thư mục skill (chủ dự án,
+  2026-12-11; từ bước 4g thư mục không còn mã), client MCP thì không bao giờ nhận mã. URI
   `bk-agent://skill/<id>/<path>`; chỉ đọc được tệp của chính skill đó.
 - **Prompt** (đợt M5): `mcp_servers/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
   Chỉ còn `student_qa/prompts/hoi.yaml`: `/hoi` là lệnh cố định duy nhất (chủ dự án, 2026-12-11, bỏ prompt của
