@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from app import chat_store
 from app.core.mcp import approvals, catalog, protocol, routes
 from app.main import app
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
 REPO_SERVERS = Path(__file__).resolve().parents[2] / "mcp_servers"

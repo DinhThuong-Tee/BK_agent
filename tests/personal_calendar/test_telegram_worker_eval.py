@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from skills.personal_calendar.scripts import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
 
 
 class TelegramWorkerEval(unittest.TestCase):

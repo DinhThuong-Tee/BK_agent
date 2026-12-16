@@ -1,5 +1,5 @@
 """The busy intervals of the calendar's agent tools read this computer's calendars and Google at the same time
-(skills/personal_calendar/scripts/agent_data.py, 2026-12-16): the step waits for the slower read, not both."""
+(app/skill_runtime/personal_calendar/agent_data.py, 2026-12-16): the step waits for the slower read, not both."""
 from __future__ import annotations
 
 import contextvars
@@ -10,8 +10,8 @@ from datetime import date
 import pytest
 
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import agent_data, telegram_calendar
-from skills.personal_calendar.scripts.agent_tools import DateRange
+from app.skill_runtime.personal_calendar import agent_data, telegram_calendar
+from app.skill_runtime.personal_calendar.agent_tools import DateRange
 from mcp_servers.services.study_profile import private_graph
 
 DELAY = 0.3

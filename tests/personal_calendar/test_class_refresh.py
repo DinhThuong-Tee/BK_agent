@@ -21,8 +21,8 @@ from app.main import app
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
-from skills.personal_calendar.scripts import telegram_calendar
-from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH
+from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH
 from app.skill_runtime.timetable_lookup import task_refresh
 from mcp_servers.services.timetable_lookup import compare
 

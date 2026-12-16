@@ -86,8 +86,8 @@ def test_schedule_status_boundary(tmp_path, start, end, expected):
          patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW), \
-         patch("skills.personal_calendar.scripts.task_calendar.now_local", return_value=NOW), \
-         patch("skills.personal_calendar.scripts.task_calendar.telegram_calendar.all_events", return_value=[]):
+         patch("app.skill_runtime.personal_calendar.task_calendar.now_local", return_value=NOW), \
+         patch("app.skill_runtime.personal_calendar.task_calendar.telegram_calendar.all_events", return_value=[]):
         private_graph.index_event(existing, "user-confirmed")
         assert private_graph.check_schedule_conflicts([proposed])["status"] == expected
         response = chat_once("Thêm lịch Họp nhóm ngày 26/10 lúc " + start)
@@ -108,7 +108,7 @@ def test_missing_schedule_data_is_never_reported_as_clear(tmp_path):
          patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW), \
-         patch("skills.personal_calendar.scripts.task_calendar.now_local", return_value=NOW):
+         patch("app.skill_runtime.personal_calendar.task_calendar.now_local", return_value=NOW):
         report = private_graph.check_schedule_conflicts([broken])
         assert report["status"] == "insufficient_data"
         assert report["missing"]

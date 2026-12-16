@@ -19,8 +19,8 @@ from app.core.timeutil import PERIODS, period_span
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import task_registration
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import calendar_preview, task_calendar
-from skills.personal_calendar.scripts import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import calendar_preview, task_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
 from mcp_servers.services.study_profile import schedule_times
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")

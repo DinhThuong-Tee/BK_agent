@@ -12,7 +12,7 @@ does; no code here.
 - ``academic_registration``: the term's timetable files and the clash-free class planning (moved from
   app/skill_runtime/academic_registration/).
 - ``personal_calendar``: the event shape, the offline event grammar and the .ics file (moved from
-  skills/personal_calendar/scripts/; the calendar store and its worker stay in the app).
+  app/skill_runtime/personal_calendar/; the calendar store and its worker stay in the app).
 - ``document_reader``: reading text from an image (moved from app/skill_runtime/document_reader/).
 
 A service is plain functions over data: no MCP, no HTTP, no print (``document_reader.ocr`` still raises

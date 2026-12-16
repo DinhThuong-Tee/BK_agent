@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime
 
 from app.core.clock import LOCAL_TZ
-from skills.personal_calendar.scripts import agent_tools as calendar_tools
+from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
 
 NOW = datetime(2026, 11, 30, 7, 0, tzinfo=LOCAL_TZ)
 

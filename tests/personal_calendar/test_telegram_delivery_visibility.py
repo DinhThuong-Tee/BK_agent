@@ -9,8 +9,8 @@ from unittest.mock import patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from skills.personal_calendar.scripts import telegram_calendar as tg
-from skills.personal_calendar.scripts import telegram_routes as routes
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_routes as routes
 
 
 NOW = datetime.fromisoformat('2026-11-03T09:00:00+07:00')

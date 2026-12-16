@@ -11,7 +11,7 @@ from app.core.chat import commands
 from app.core.tasks.helpers import reply
 from app.schemas import ChatResponseOut
 from mcp_servers.services.personal_calendar import ics
-from skills.personal_calendar.scripts import ics_export, telegram_calendar
+from app.skill_runtime.personal_calendar import ics_export, telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup, saved_days
 

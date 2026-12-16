@@ -20,8 +20,8 @@ from app.core.routing_text import fold
 from app.core.tasks.helpers import now_local
 from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import telegram_calendar
-from skills.personal_calendar.scripts.google_mirror import GOOGLE_OFF, GOOGLE_OVERWRITE_DECLINED, GOOGLE_OVERWRITE_NOW
+from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar.google_mirror import GOOGLE_OFF, GOOGLE_OVERWRITE_DECLINED, GOOGLE_OVERWRITE_NOW
 
 # Set by before_intent for this turn only: a new reminder that names no channel also goes to Google (when connected).
 ALSO_GOOGLE_TURN = "calendar_also_google_turn"

@@ -9,7 +9,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import EventDraft, Intent
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import agent_data
+from app.skill_runtime.personal_calendar import agent_data
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 
@@ -140,7 +140,7 @@ def test_a_401_while_reading_asks_to_reconnect():  # #73
 
 
 def test_a_google_copy_deleted_on_google_is_forgotten_when_the_range_is_read(monkeypatch):  # #27
-    from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
+    from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
     kept = {"id": "keep", "title": "Còn", "day": "2026-11-26", "start": "09:00:00", "end": "10:00:00"}
     ghost = {"id": "ghost", "title": "Ma", "day": "2026-11-26", "start": "11:00:00", "end": "12:00:00"}
     later = {"id": "later", "title": "Ngoài khoảng", "day": "2026-12-20", "start": "11:00:00", "end": "12:00:00"}

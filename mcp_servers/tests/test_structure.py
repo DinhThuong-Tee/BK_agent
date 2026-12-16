@@ -47,8 +47,8 @@ def test_core_never_imports_the_app_or_skills() -> None:
 SKILL_CODE = ("skills", "app.skill_runtime")
 SKILL_IMPORTS_LEFT = {
     # The calendar store (and its Telegram worker) stays in the app; these services read it.
-    "services/wayfinding/next_class.py": {"skills.personal_calendar.scripts.telegram_calendar"},
-    "services/personal_calendar/ics.py": {"skills.personal_calendar.scripts.telegram_calendar"},
+    "services/wayfinding/next_class.py": {"app.skill_runtime.personal_calendar.telegram_calendar"},
+    "services/personal_calendar/ics.py": {"app.skill_runtime.personal_calendar.telegram_calendar"},
     # task_registration is the TaskAgent's registration mixin; registered_class_events stays with it.
     "services/timetable_lookup/compare.py": {"app.skill_runtime.academic_registration.task_registration"},
     "services/timetable_lookup/lookup.py": {"app.skill_runtime.academic_registration.task_registration"},

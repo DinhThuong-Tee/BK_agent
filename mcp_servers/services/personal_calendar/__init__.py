@@ -1,4 +1,4 @@
-"""The calendar's pure parts. What each module does; no code here. Moved from skills/personal_calendar/scripts/ on
+"""The calendar's pure parts. What each module does; no code here. Moved from app/skill_runtime/personal_calendar/ on
 2026-12-16 (docs/mcp_server_plan.md, bước 4d); the calendar store, its Telegram worker, the drafts and the Google
 copy stay in the app.
 

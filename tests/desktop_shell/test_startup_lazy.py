@@ -75,7 +75,7 @@ def test_the_lazy_openai_stands_for_the_sdk_class_until_a_test_replaces_it():
 
 def test_the_telegram_module_still_offers_httpx_for_tests_to_patch():
     import httpx
-    from skills.personal_calendar.scripts import telegram_calendar
+    from app.skill_runtime.personal_calendar import telegram_calendar
 
     assert telegram_calendar.httpx is httpx
 

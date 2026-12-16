@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
-from skills.personal_calendar.scripts import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
 from tests.personal_calendar import test_telegram_calendar as base
 
 

@@ -11,8 +11,8 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from skills.personal_calendar.scripts import telegram_calendar as tg
-from skills.personal_calendar.scripts import telegram_routes as routes
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_routes as routes
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent, reply
 from app.schemas import ChatRequest
@@ -457,7 +457,7 @@ class MissedReminderNoticeTests(unittest.TestCase):
     connect = TelegramCalendarTests.connect
 
     def notices(self, state, now):
-        with patch('skills.personal_calendar.scripts.calendar_turns.now_local', return_value=now):
+        with patch('app.skill_runtime.personal_calendar.calendar_turns.now_local', return_value=now):
             return TaskAgent().turn_notices(state)
 
     def test_a_reminder_missed_while_the_app_was_off_is_told_once(self):
@@ -488,7 +488,7 @@ class MissedReminderNoticeTests(unittest.TestCase):
         tg.save_events([self.event])
         later = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
         request = ChatRequest(question='x', session_id=self.session, request_id=uuid4())
-        with patch('skills.personal_calendar.scripts.calendar_turns.now_local', return_value=later):
+        with patch('app.skill_runtime.personal_calendar.calendar_turns.now_local', return_value=later):
             result = TaskAgent().add_turn_notices(request, reply('Câu trả lời.'))
         self.assertTrue(result.answer.startswith('Câu trả lời.\n\n⚠️'))
         with patch.object(tg, 'missed_for_chat', side_effect=RuntimeError('db')):
@@ -530,7 +530,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
         tg.save_events([self.event])
         self.ask({'action': 'calendar_list'}, 'Xem lịch')
         with patch.object(google_calendar, 'has_session', return_value=True), \
-                patch('skills.personal_calendar.scripts.google_mirror.now_local', return_value=self.now):
+                patch('app.skill_runtime.personal_calendar.google_mirror.now_local', return_value=self.now):
             preview = self.ask({'action': 'clarify', 'clarification': '?'}, 'Đưa lịch số 1 lên Google')
             self.assertEqual(preview.task_status, 'awaiting_confirmation', preview.answer)
             self.assertIn('Sẽ thêm 1 lịch vào Google Calendar', preview.answer)
@@ -549,7 +549,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
         self.connect()
         tg.save_events([self.event])
         with patch.object(google_calendar, 'has_session', return_value=True), \
-                patch('skills.personal_calendar.scripts.google_mirror.now_local', return_value=self.now):
+                patch('app.skill_runtime.personal_calendar.google_mirror.now_local', return_value=self.now):
             self.ask({'action': 'clarify', 'clarification': '?'}, 'Đưa tất cả lịch cũ lên Google')
         self.now += timedelta(minutes=30)  # the card's draft expires like every draft
         with patch.object(google_calendar, 'has_session', return_value=True), \
@@ -565,7 +565,7 @@ class MirrorOldRemindersTests(unittest.TestCase):
         self.connect()
         tg.save_events([self.event])
         with patch.object(google_calendar, 'has_session', return_value=True), \
-                patch('skills.personal_calendar.scripts.google_mirror.now_local', return_value=self.now):
+                patch('app.skill_runtime.personal_calendar.google_mirror.now_local', return_value=self.now):
             preview = self.ask({'action': 'clarify', 'clarification': '?'}, 'Đưa tất cả lịch cũ lên Google')
             self.assertEqual(preview.task_status, 'awaiting_confirmation', preview.answer)
             self.assertTrue(any(action.get('type') == 'confirm_draft' for action in preview.actions), preview.actions)

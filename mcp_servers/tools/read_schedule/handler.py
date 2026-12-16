@@ -1,6 +1,6 @@
 """Tool ``read_schedule`` (skill personal-calendar), ``runs: app``: Google Calendar is read with the app's own sign-in
 (its token never leaves the app), so the app serves it at ``/v1/tools/personal-calendar/read_schedule``
-(skills/personal_calendar/scripts/agent_tools.py ``read_schedule``). A Google read that fails with scope=all is the
+(app/skill_runtime/personal_calendar/agent_tools.py ``read_schedule``). A Google read that fails with scope=all is the
 app's 409 (``ToolRetry``): INVALID_INPUT with its words.
 """
 from __future__ import annotations

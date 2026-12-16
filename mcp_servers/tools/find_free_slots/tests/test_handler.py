@@ -40,7 +40,7 @@ def test_what_the_app_refuses_is_refused_first(arguments, words) -> None:
     {"from_day": "2026-12-20", "to_day": "2026-12-21"}, {**GOOD, "slot": "x"},
 ])
 def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) -> None:
-    from skills.personal_calendar.scripts.agent_tools import FreeSlots
+    from app.skill_runtime.personal_calendar.agent_tools import FreeSlots
 
     run, seen = executor(read(DATA))
     assert run.call("find_free_slots", arguments).error.code.value == "INVALID_INPUT" and seen == []
@@ -53,7 +53,7 @@ def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) ->
     {**GOOD, "duration_minutes": 720, "window_start": "00:00", "window_end": "23:59"},
 ])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
-    from skills.personal_calendar.scripts.agent_tools import FreeSlots
+    from app.skill_runtime.personal_calendar.agent_tools import FreeSlots
 
     FreeSlots(**arguments)
     assert not list(load(Config()).get("find_free_slots").input_validator.iter_errors(arguments))

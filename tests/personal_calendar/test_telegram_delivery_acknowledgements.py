@@ -3,7 +3,7 @@
 from datetime import timedelta
 from unittest.mock import patch
 
-from skills.personal_calendar.scripts import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
 from tests.personal_calendar.test_telegram_delivery_visibility import NOW, client, event
 
 

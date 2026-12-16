@@ -21,7 +21,7 @@ from app.core import local_secrets
 from app.core.clock import LOCAL_TZ
 from app.core.http_guard import require_local_json, require_loopback_origin
 from app.core.settings import settings
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 
 router = APIRouter(prefix="/v1/telegram", tags=["telegram"])
 pending = None  # the pairing in progress: bot, code, expiry, getUpdates offset

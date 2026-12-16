@@ -17,9 +17,9 @@ from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
 from app.skill_runtime.connections import google_calendar as google
-from skills.personal_calendar.scripts import google_mirror
-from skills.personal_calendar.scripts import telegram_calendar as tg
-from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
+from app.skill_runtime.personal_calendar import google_mirror
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup
 

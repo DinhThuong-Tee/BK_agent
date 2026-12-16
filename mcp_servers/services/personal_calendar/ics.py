@@ -1,5 +1,5 @@
 """Tệp lịch học (.ics, RFC 5545) để nhập vào ứng dụng lịch của điện thoại mà không cần Google. Chuyển khỏi
-skills/personal_calendar/scripts/ics_export.py ngày 2026-12-16 (docs/mcp_server_plan.md, bước 4d); route tải tệp
+app/skill_runtime/personal_calendar/ics_export.py ngày 2026-12-16 (docs/mcp_server_plan.md, bước 4d); route tải tệp
 ``GET /v1/calendar/classes.ics`` vẫn ở đó, trong app.
 
 Chỉ đọc các buổi học đã lưu trên máy (TKB đã ghi nhận ở hồ sơ học tập và lớp đã đưa vào lịch nhắc), mỗi lớp một
@@ -12,7 +12,7 @@ import re
 from datetime import datetime, timezone
 
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET, now_local
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
 

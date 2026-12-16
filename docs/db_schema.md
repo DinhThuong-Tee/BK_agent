@@ -8,7 +8,7 @@ kho lịch có migration đánh số (mục 2). Các kho còn lại vẫn chạy
 | Tệp | Module sở hữu | Cách tạo / nâng lược đồ |
 |---|---|---|
 | `data/chat.sqlite3` | `app/db/repositories/chat_store.py` (patch qua `app/chat_store.py`), `app/db/repositories/project_store.py` | `CHAT_DDL` mỗi lần mở; `_upgrade_sqlite` một lần cho mỗi tệp trong mỗi tiến trình |
-| `data/telegram-calendar.sqlite3` | `skills/personal_calendar/scripts/telegram_calendar.py` | migration đánh số `calendar_schema.py`, bảng `schema_version` |
+| `data/telegram-calendar.sqlite3` | `app/skill_runtime/personal_calendar/telegram_calendar.py` | migration đánh số `calendar_schema.py`, bảng `schema_version` |
 | `user_skills/.skills.sqlite3` | `app/skill_runtime/custom_skills/skills.py` | `SKILLS_DDL` mỗi lần mở; chép một lần từ `data/skills.sqlite3` cũ |
 | `data/private_graph.sqlite3` | `mcp_servers/services/study_profile/private_graph.py` | `GRAPH_DDL` mỗi lần mở, bật `PRAGMA foreign_keys`; nâng tệp cũ bằng `scripts/migrate_private_graph.py` |
 
@@ -56,7 +56,7 @@ Bên PostgreSQL các bảng này có tên khác: `chat_sessions`, `chat_receipts
 
 ### Migration của kho lịch
 
-Code nằm ở `skills/personal_calendar/scripts/calendar_schema.py`:
+Code nằm ở `app/skill_runtime/personal_calendar/calendar_schema.py`:
 
 - `MIGRATIONS` là danh sách `(số, tên, các câu lệnh)`. Migration 1 (`events_deliveries_chat_notices`) là lược đồ
   `CALENDAR_DDL` cũ, viết bằng `IF NOT EXISTS`.

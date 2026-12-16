@@ -12,9 +12,9 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.tasks import intents as task_intents
 from app.core.tasks import memory as task_memory
-from skills.personal_calendar.scripts import agent_data as calendar_data
-from skills.personal_calendar.scripts import agent_tools as calendar_tools
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import agent_data as calendar_data
+from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
+from app.skill_runtime.personal_calendar import telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest

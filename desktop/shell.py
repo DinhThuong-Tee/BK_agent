@@ -210,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
             message_box(r"Thiếu thư viện pywebview. Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt")
             return 1
         from app.core import desktop_events
-        from skills.personal_calendar.scripts import telegram_calendar
+        from app.skill_runtime.personal_calendar import telegram_calendar
         from desktop import autostart
         from desktop.bridge import DesktopApi, save_dialog
         from desktop.tray import Controller, build_icon

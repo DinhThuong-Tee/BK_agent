@@ -26,7 +26,7 @@ from app.core.tasks.helpers import prepare_events, reply
 from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
 from app.skill_runtime.timetable_lookup import portal_timetable

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.main import app
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from mcp_servers.services.wayfinding import directions, render
 from app.skill_runtime.wayfinding import image_cleanup
 

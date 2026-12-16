@@ -193,7 +193,7 @@ def test_the_old_chain_states_are_read_in_code():
 
 
 def test_a_typed_telegram_id_pairs_without_a_model(client, flag, monkeypatch):
-    from skills.personal_calendar.scripts import telegram_routes
+    from app.skill_runtime.personal_calendar import telegram_routes
     session = str(uuid4())
     chat_store.put_state(session, {"pending": None, "history": [], "awaiting_telegram_id": True,
                                    "calendar_saved_waiting_telegram": True})

@@ -13,7 +13,7 @@ from fastapi import HTTPException
 
 from app import chat_store
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import telegram_calendar, telegram_routes
+from app.skill_runtime.personal_calendar import telegram_calendar, telegram_routes
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 from app.core.tasks import calendar_rules
@@ -22,11 +22,11 @@ from app.core.clock import LOCAL_TZ
 from app.core.timeutil import rrule_parts, rrule_until
 from app.core.tasks.helpers import (WEEKDAY_LABELS, event_description, hours_text, now_local, prepare_events,
                                    recurrence_text, reply, schedule_table)
-from skills.personal_calendar.scripts import calendar_preview
-from skills.personal_calendar.scripts.calendar_turns import (ALLOW_CONFLICT_TURN, ALSO_GOOGLE_TURN,
+from app.skill_runtime.personal_calendar import calendar_preview
+from app.skill_runtime.personal_calendar.calendar_turns import (ALLOW_CONFLICT_TURN, ALSO_GOOGLE_TURN,
                                                              ONE_OCCURRENCE_TURN, CalendarTurnsMixin)
-from skills.personal_calendar.scripts.class_events import ClassEventsMixin
-from skills.personal_calendar.scripts.google_mirror import GOOGLE_OFF, GOOGLE_OFF_NOTE, GoogleMirrorMixin
+from app.skill_runtime.personal_calendar.class_events import ClassEventsMixin
+from app.skill_runtime.personal_calendar.google_mirror import GOOGLE_OFF, GOOGLE_OFF_NOTE, GoogleMirrorMixin
 
 # Listed items that are not Telegram reminders carry their origin in the listing.
 SOURCE_LABELS = {"study_profile": " · hồ sơ học tập", "google": " · đã đồng bộ Google"}

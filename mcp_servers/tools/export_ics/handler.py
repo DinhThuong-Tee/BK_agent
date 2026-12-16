@@ -1,5 +1,5 @@
 """Tool ``export_ics`` (skill personal-calendar), ``runs: app``: the app's ``GET /v1/calendar/classes.ics``
-(skills/personal_calendar/scripts/ics_export.py), the same file the calendar page downloads. A read, so the GET may
+(app/skill_runtime/personal_calendar/ics_export.py), the same file the calendar page downloads. A read, so the GET may
 be retried (core/upstream.py).
 """
 from __future__ import annotations

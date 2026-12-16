@@ -12,9 +12,9 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks import calendar_rules
 from app.core.routing_text import fold
 from app.core.tasks.intent_schema import Intent
-from skills.personal_calendar.scripts import calendar_preview
-from skills.personal_calendar.scripts import telegram_calendar as tg
-from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
+from app.skill_runtime.personal_calendar import calendar_preview
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 from mcp_servers.services.study_profile import private_graph
 from tests.personal_calendar import test_telegram_calendar as base
 

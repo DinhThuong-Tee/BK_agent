@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from app.core.tasks import task_agent as chat_tasks
 from app.core.tasks import helpers as task_helpers
-from skills.personal_calendar.scripts import task_calendar
+from app.skill_runtime.personal_calendar import task_calendar
 from app.core import clock
 
 

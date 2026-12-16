@@ -60,12 +60,12 @@ def draft_portal_calendar(args: PortalClasses) -> Draft:
 def draft_portal_refresh(args: NoArguments) -> Draft:
     if portal_timetable.last() is None:
         raise ToolRetry('Chưa có thời khóa biểu QLĐT đọc trong 30 phút qua: gọi read_portal_timetable trước.')
-    from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH_QLDT
+    from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH_QLDT
     return Draft(Intent(action='calendar_update', continuation=False, query=CLASS_REFRESH_QLDT), {'source': 'qldt'})
 
 
 def draft_file_refresh(args: NoArguments) -> Draft:
-    from skills.personal_calendar.scripts.task_calendar import CLASS_REFRESH
+    from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH
     return Draft(Intent(action='calendar_update', continuation=False, query=CLASS_REFRESH), {'source': 'file'})
 
 

@@ -151,7 +151,7 @@ def test_a_broken_listener_never_breaks_the_turn():
 # --- pause reminders -----------------------------------------------------------------------------------------------
 
 def test_paused_reminders_send_nothing():
-    from skills.personal_calendar.scripts import telegram_calendar
+    from app.skill_runtime.personal_calendar import telegram_calendar
 
     with patch.object(telegram_calendar, "tick") as tick:
         telegram_calendar.pause_reminders(True)

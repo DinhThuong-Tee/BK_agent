@@ -1,8 +1,8 @@
 """Declaration of the built-in skill `personal-calendar` (see app/core/skills/api.py)."""
 from app.core.skills.api import Skill, TaskAction
 
-from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
-from skills.personal_calendar.scripts.agent_tools import (DRAFT_CALENDAR, DRAFT_CALENDAR_CHANGE, DRAFT_GOOGLE_COPY,
+from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
+from app.skill_runtime.personal_calendar.agent_tools import (DRAFT_CALENDAR, DRAFT_CALENDAR_CHANGE, DRAFT_GOOGLE_COPY,
                                                          FIND_FREE_SLOTS, READ_SCHEDULE, REMINDER_CHANNELS)
 
 SKILL = Skill(

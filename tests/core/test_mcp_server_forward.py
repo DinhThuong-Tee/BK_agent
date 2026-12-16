@@ -42,7 +42,7 @@ from mcp_servers.tools.reminder_channels import handler as reminder_channels
 from mcp_servers.tools.search_project_documents import handler as search_project_documents
 from mcp_servers.tools.search_regulations import handler as search_regulations
 from app.skill_runtime.academic_registration import qldt_portal
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 

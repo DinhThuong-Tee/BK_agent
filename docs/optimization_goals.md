@@ -139,7 +139,7 @@ Goal: Bước 5 còn việc "xóa chuỗi cũ". Lập danh sách code chỉ ch�
 ### 15. Telegram worker không gửi trùng, không bỏ sót sau khởi động lại
 
 ```
-/goal Định nghĩa và kiểm bằng test chính sách gửi của worker nhắc Telegram (skills/personal_calendar/scripts/telegram_calendar.py) khi app tắt rồi mở lại: lời nhắc đến hạn lúc app tắt gửi bù hay ghi «bị lỡ» theo một ngưỡng rõ ràng, không lời nhắc nào gửi hai lần sau restart (khóa idempotent theo id + lần diễn ra). Patch đồng hồ, không gọi Telegram thật. Xong khi: test restart pass, chính sách ghi trong docs, toàn bộ pytest pass.
+/goal Định nghĩa và kiểm bằng test chính sách gửi của worker nhắc Telegram (app/skill_runtime/personal_calendar/telegram_calendar.py) khi app tắt rồi mở lại: lời nhắc đến hạn lúc app tắt gửi bù hay ghi «bị lỡ» theo một ngưỡng rõ ràng, không lời nhắc nào gửi hai lần sau restart (khóa idempotent theo id + lần diễn ra). Patch đồng hồ, không gọi Telegram thật. Xong khi: test restart pass, chính sách ghi trong docs, toàn bộ pytest pass.
 ```
 
 ### 16. Đồng bộ đầu mối trong mẫu đơn

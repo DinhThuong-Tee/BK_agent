@@ -9,7 +9,7 @@ from app import chat_store
 from app.core.codes import normalize_code
 from app.core.tasks.helpers import reply
 from app.skill_runtime.connections import google_calendar
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from mcp_servers.services.study_profile import private_graph
 
 # What a cancelled class's calendar entry keeps in its removal draft: enough to show it and to check it again.

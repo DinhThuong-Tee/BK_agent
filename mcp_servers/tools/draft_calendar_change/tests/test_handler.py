@@ -57,7 +57,7 @@ def test_bad_arguments_are_refused_before_the_app_is_called(arguments) -> None:
                                      "category": None, "reminder_minutes": None}]},
 ])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
-    from skills.personal_calendar.scripts.agent_tools import CalendarChange
+    from app.skill_runtime.personal_calendar.agent_tools import CalendarChange
 
     CalendarChange(**arguments)
     assert not list(load(Config()).get("draft_calendar_change").input_validator.iter_errors(arguments))

@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from app import chat_postgres, chat_store
 from app.core import retention
 from app.main import app
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 
 RUN_DUE = retention.run_due  # conftest thay run_due bằng hàm rỗng; giữ bản thật để test lịch chạy
 NOW = 1_500_000_000.0

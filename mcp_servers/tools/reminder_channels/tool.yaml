@@ -9,7 +9,7 @@ description: >
 skills: [personal-calendar]
 endpoint: { method: POST, path: /tools/reminder_channels }
 handler: handler:run
-upstream: "app: POST /v1/tools/personal-calendar/reminder_channels (skills/personal_calendar/scripts/agent_tools.reminder_channels)"
+upstream: "app: POST /v1/tools/personal-calendar/reminder_channels (app/skill_runtime/personal_calendar/agent_tools.reminder_channels)"
 inputSchema:
   type: object
   properties: {}

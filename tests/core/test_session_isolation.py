@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 

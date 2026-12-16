@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from skills.personal_calendar.scripts import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import telegram_calendar as tg
 
 
 NOW = datetime(2026, 11, 3, 7, 45, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))

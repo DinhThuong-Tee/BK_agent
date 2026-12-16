@@ -1,6 +1,6 @@
 """Tool ``find_free_slots`` (skill personal-calendar), ``runs: app``: the free time is computed from the same calendars
 as ``read_schedule``, Google included, by the app (``/v1/tools/personal-calendar/find_free_slots``,
-skills/personal_calendar/scripts/agent_tools.py ``find_free_slots``). Each call has its own scratch there, so a
+app/skill_runtime/personal_calendar/agent_tools.py ``find_free_slots``). Each call has its own scratch there, so a
 slot_id means nothing outside the app's chat: a draft takes the slot's day and times (``draft_calendar_change``).
 """
 from __future__ import annotations

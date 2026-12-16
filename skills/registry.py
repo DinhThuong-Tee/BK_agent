@@ -24,7 +24,7 @@ from app.skill_runtime.academic_registration.skill import SKILL as ACADEMIC_REGI
 from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
 from app.skill_runtime.custom_skills.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
-from skills.personal_calendar.scripts.skill import SKILL as PERSONAL_CALENDAR
+from app.skill_runtime.personal_calendar.skill import SKILL as PERSONAL_CALENDAR
 from app.skill_runtime.student_qa.skill import SKILL as STUDENT_QA
 from app.skill_runtime.student_requests.skill import SKILL as STUDENT_REQUESTS
 from app.skill_runtime.student_workflows.skill import SKILL as STUDENT_WORKFLOWS

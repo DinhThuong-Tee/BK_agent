@@ -9,7 +9,7 @@ description: >
 skills: [personal-calendar]
 endpoint: { method: POST, path: /tools/export_ics }
 handler: handler:run
-upstream: "app: GET /v1/calendar/classes.ics (skills/personal_calendar/scripts/ics_export.classes_ics)"
+upstream: "app: GET /v1/calendar/classes.ics (app/skill_runtime/personal_calendar/ics_export.classes_ics)"
 inputSchema:
   type: object
   properties: {}

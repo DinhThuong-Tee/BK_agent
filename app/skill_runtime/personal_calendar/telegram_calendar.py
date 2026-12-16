@@ -19,7 +19,7 @@ from app.core.settings import ROOT
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 from mcp_servers.services.personal_calendar.models import is_class_event
-from skills.personal_calendar.scripts import calendar_schema
+from app.skill_runtime.personal_calendar import calendar_schema
 from app.core.clock import LOCAL_TZ
 from app.core import clock as local_clock
 

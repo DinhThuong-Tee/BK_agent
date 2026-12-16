@@ -41,7 +41,7 @@ import desktop.shell as shell
 from run_local import configure_logging
 import webview
 from app.core import desktop_events
-from skills.personal_calendar.scripts import telegram_calendar
+from app.skill_runtime.personal_calendar import telegram_calendar
 from desktop import autostart
 from desktop.bridge import DesktopApi, save_dialog
 from desktop.tray import Controller, build_icon

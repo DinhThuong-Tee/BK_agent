@@ -11,7 +11,7 @@ description: >
 skills: [personal-calendar]
 endpoint: { method: POST, path: /tools/find_free_slots }
 handler: handler:run
-upstream: "app: POST /v1/tools/personal-calendar/find_free_slots (skills/personal_calendar/scripts/agent_tools.find_free_slots)"
+upstream: "app: POST /v1/tools/personal-calendar/find_free_slots (app/skill_runtime/personal_calendar/agent_tools.find_free_slots)"
 inputSchema:
   type: object
   properties:

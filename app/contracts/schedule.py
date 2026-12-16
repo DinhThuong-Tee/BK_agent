@@ -1,6 +1,6 @@
 """PLANNED, NOT USED: no runtime code builds or reads ScheduleEvent (only tests/structure/test_contracts.py).
 
-Its fields are a draft and do not match the stored data; the calendar keeps its own rows (skills/personal_calendar/scripts, EventDraft in app/core/tasks/intents.py).
+Its fields are a draft and do not match the stored data; the calendar keeps its own rows (app/skill_runtime/personal_calendar, EventDraft in app/core/tasks/intents.py).
 Do not take it as the schema of record (review F141).
 """
 from __future__ import annotations

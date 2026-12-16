@@ -41,7 +41,7 @@ def test_a_bad_range_is_refused_with_the_apps_words_before_it_is_called(argument
     {"from_day": "2026-12-20", "to_day": "2026-12-21", "other": 1},
 ])
 def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) -> None:
-    from skills.personal_calendar.scripts.agent_tools import DateRange
+    from app.skill_runtime.personal_calendar.agent_tools import DateRange
 
     run, seen = executor(read(DATA))
     assert run.call("read_schedule", arguments).error.code.value == "INVALID_INPUT" and seen == []
@@ -53,7 +53,7 @@ def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) ->
     {"from_day": "2026-12-20", "to_day": "2026-12-20"}, {"from_day": "2026-12-01", "to_day": "2026-12-31", "scope": "local"},
 ])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
-    from skills.personal_calendar.scripts.agent_tools import DateRange
+    from app.skill_runtime.personal_calendar.agent_tools import DateRange
 
     DateRange(**arguments)
     assert not list(load(Config()).get("read_schedule").input_validator.iter_errors(arguments))

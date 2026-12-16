@@ -1,9 +1,9 @@
 """The calendar preview table (T-CAL-12/13): rows by day and time, the weekday next to the date, saved rows marked,
 and other tables unchanged. No model, no stores: the saved schedule is given by hand."""
 from app.core.tasks.helpers import schedule_table
-from skills.personal_calendar.scripts import task_calendar
-from skills.personal_calendar.scripts.calendar_preview import preview_rows
-from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
+from app.skill_runtime.personal_calendar import task_calendar
+from app.skill_runtime.personal_calendar.calendar_preview import preview_rows
+from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 
 
 def event(event_id, title, day, start, **extra):

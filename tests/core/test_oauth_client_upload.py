@@ -116,7 +116,7 @@ def test_mail_setup_from_the_connections_page():
 
 
 def test_calendar_task_sees_an_uploaded_client_as_configured():
-    from skills.personal_calendar.scripts import task_calendar
+    from app.skill_runtime.personal_calendar import task_calendar
 
     assert "Chưa cấu hình" in str(task_calendar.CalendarTaskMixin.need_google(None))
     oauth_clients.save(google.CLIENT_FILE, {"web": {"client_id": "x", "client_secret": "y"}})

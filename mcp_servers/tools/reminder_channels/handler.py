@@ -1,6 +1,6 @@
 """Tool ``reminder_channels`` (skill personal-calendar), ``runs: app``: whether Google and Telegram are connected is
 the app's to say (its sign-ins), so the app serves it at ``/v1/tools/personal-calendar/reminder_channels``
-(skills/personal_calendar/scripts/agent_tools.py ``reminder_channels``).
+(app/skill_runtime/personal_calendar/agent_tools.py ``reminder_channels``).
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from app.core.tasks.helpers import event_description
 from app.skill_runtime.academic_registration import task_registration
-from skills.personal_calendar.scripts.task_calendar import CalendarTaskMixin
+from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 
 
 def event(**extra):
@@ -29,12 +29,12 @@ def test_google_times_are_shown_in_vietnam_time():  # #71
 
 
 def test_calendar_previews_and_google_lists_have_no_clickable_links(monkeypatch):  # #23, #71
-    from skills.personal_calendar.scripts import task_calendar
+    from app.skill_runtime.personal_calendar import task_calendar
     monkeypatch.setattr(task_calendar.private_graph, "schedule", lambda: [])
     mixin = CalendarTaskMixin()
     text = mixin.preview_table([event(id="e1", notes="https://phish.example")])
     assert "phish.example" in text
-    from skills.personal_calendar.scripts import class_events, google_mirror
+    from app.skill_runtime.personal_calendar import class_events, google_mirror
     for module in (task_calendar, google_mirror, class_events):  # the mixins CalendarTaskMixin is made of
         source = open(module.__file__, encoding="utf-8").read()
         for marker in ("preview_table(events)", "event_description(event)"):

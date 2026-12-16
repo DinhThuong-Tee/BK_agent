@@ -57,7 +57,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   cùng tên chỉ có trên Google, một lần «chốt» cho cả hai; trên máy không có thì tìm trên Google)
 - Action `calendar_mirror` → `TaskAgent.calendar_mirror` (từ tool `mcp__personal_calendar__draft_google_copy`, hoặc khi sinh viên gõ “đưa lịch
   số N / tất cả lịch cũ lên Google”: `mirror_request` đổi lượt đó thành action này; luôn qua card «Cho phép một lần»)
-- Tool của vòng agent (`scripts/agent_tools.py`):
+- Tool của vòng agent (`app/skill_runtime/personal_calendar/agent_tools.py`):
   - `mcp__personal_calendar__read_schedule`: đọc lịch đã lưu trên máy, và luôn đọc thêm Google khi đã kết nối (kể cả
     `scope=local`; lúc đó Google lỗi thì trả lịch trên máy kèm ghi chú). Với `scope=all`, Google không đọc được thì báo lại để
     đọc chỉ trên máy hoặc hỏi sinh viên kết nối lại, không bao giờ coi Google là rảnh;
@@ -94,7 +94,7 @@ Code dùng lại được của skill này là tool MCP của server `personal_c
 - `mcp__personal_calendar__read_schedule`: Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.
 - `mcp__personal_calendar__reminder_channels`: Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram).
 
-## Code (`scripts/`)
+## Code (`app/skill_runtime/personal_calendar/`)
 
 Server MCP `mcp_servers` (cổng 8001) có cùng sáu tool, tên `mcp__mcp_servers__<tool>`, chuyển về app
 (`docs/mcp_server_plan.md` bước 4d). `models.py` và phần dựng tệp `.ics` nằm ở `mcp_servers/services/personal_calendar/`.

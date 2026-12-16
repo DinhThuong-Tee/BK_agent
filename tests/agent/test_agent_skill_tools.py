@@ -151,8 +151,8 @@ def test_the_calendar_tools_belong_to_personal_calendar():
 
 
 def test_a_context_tool_keeps_its_data_in_the_runs_scratch(monkeypatch):
-    from skills.personal_calendar.scripts import agent_data as calendar_data
-    from skills.personal_calendar.scripts import agent_tools as calendar_tools
+    from app.skill_runtime.personal_calendar import agent_data as calendar_data
+    from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
     monkeypatch.setattr(calendar_data, 'schedule_snapshot', lambda args: [])
     run = {}
     args = calendar_tools.FreeSlots(from_day='2026-12-04', to_day='2026-12-04', duration_minutes=60,
@@ -165,8 +165,8 @@ def test_a_context_tool_keeps_its_data_in_the_runs_scratch(monkeypatch):
 
 def test_read_schedule_reads_google_when_connected_even_with_scope_local(monkeypatch, tmp_path):
     from app.skill_runtime.connections import google_calendar
-    from skills.personal_calendar.scripts import agent_data as calendar_data
-    from skills.personal_calendar.scripts import agent_tools as calendar_tools
+    from app.skill_runtime.personal_calendar import agent_data as calendar_data
+    from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
     token = tmp_path / 'token.bin'
     monkeypatch.setattr(google_calendar, 'TOKEN_FILE', token)
     seen = []

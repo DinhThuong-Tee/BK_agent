@@ -1211,7 +1211,7 @@ Xem trước: không tạo xem trước mới; `confirm` chỉ áp cho bản xem
 | 1 | Giữ nguyên `query`: mục tiêu + điều kiện ("3 buổi trống trong tuần, mỗi buổi 2 tiếng, không tối") | read\_only |
 | 2 | Lập kế hoạch bước; giới hạn `MAX_STEPS=6`, `MAX_SECONDS=90` (`agent_runtime.py`); state `agent_run` lưu bền sau mỗi bước | read\_only |
 | 3 | Đọc dữ liệu qua tool của skill: `read_schedule` (giờ bận, `personal-calendar`), `read_graph` (dữ kiện, `study-profile`) | read\_only |
-| 4 | Tính giờ trống/kế hoạch bằng code (`personal_calendar/scripts/agent_tools.free_slots`, tối đa 24 khung chia đều cho các ngày trong khoảng, các khung nối tiếp nhau trước rồi mới tới khung lệch 30 phút), không để LLM tự cộng giờ | read\_only |
+| 4 | Tính giờ trống/kế hoạch bằng code (`app/skill_runtime/personal_calendar/agent_tools.free_slots`, tối đa 24 khung chia đều cho các ngày trong khoảng, các khung nối tiếp nhau trước rồi mới tới khung lệch 30 phút), không để LLM tự cộng giờ | read\_only |
 | 5 | Thiếu thông tin → `needs_information`, hỏi một câu | read\_only |
 | 6 | Ra kết quả dạng đề xuất (danh sách khung giờ/kế hoạch) kèm câu `coverage` về nguồn đã đọc | draft |
 | 7 | Sinh viên muốn đặt lịch → tạo bản nháp `calendar_add` của `personal-calendar`. Một bản nháp cho cả loạt: `draft_calendar` nhận `slot_ids` (tối đa 8), từ chối khung không có trong kết quả mới nhất, đã qua hoặc chồng giờ nhau | draft |
