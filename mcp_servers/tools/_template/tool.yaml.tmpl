@@ -1,0 +1,20 @@
+name: {{name}}
+title: {{title}}
+version: 1.0.0
+description: >
+  TODO: tool làm gì (một câu, dòng này vào instructions của server).
+  Dùng khi: TODO. Không dùng khi: TODO. Được dùng bởi skill: {{skills_text}}.
+skills: [{{skills}}]
+endpoint: { method: POST, path: /tools/{{name}} }
+handler: handler:run
+inputSchema:
+  type: object
+  properties: {}
+  required: []
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties: {}
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: {{runs}}

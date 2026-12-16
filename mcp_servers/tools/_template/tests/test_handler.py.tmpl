@@ -1,0 +1,14 @@
+"""Tool {{name}}: TODO the behaviour this test pins (characterization test of the old code first)."""
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import pytest
+
+from mcp_servers.core.errors import ToolError
+from mcp_servers.tools.{{name}} import handler
+
+
+def test_{{name}}_is_not_written_yet() -> None:
+    with pytest.raises(ToolError):
+        handler.run({}, SimpleNamespace())

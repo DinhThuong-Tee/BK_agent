@@ -1,0 +1,134 @@
+# MCP server tập trung `mcp_servers` (folder-per-tool)
+
+Chủ dự án yêu cầu ngày 2026-12-16: chuyển logic Python của các skill sang một MCP server riêng, mỗi tool một thư
+mục tự chứa; skill chỉ còn `SKILL.md` và `references/`, ghi rõ tool nào gọi ở bước nào. Tài liệu này ghi quyết định,
+kiến trúc, chuẩn tool và tiến độ. Phần tab MCP hiện có của app (catalog YAML, duyệt trên trang MCP, server sinh viên
+thêm) vẫn ở [mcp_servers.md](mcp_servers.md) cho tới khi đợt chuyển tương ứng xong.
+
+## Quyết định (chủ dự án, 2026-12-16)
+
+| # | Câu hỏi | Chốt |
+|---|---|---|
+| S1 | Làm tới đâu? | Hướng B: skill không còn `scripts/`; code thành tool hoặc chuyển ra ngoài thư mục skill |
+| S2 | Bao nhiêu server, tên gì? | Một server tên `mcp_servers`; agent thấy `mcp__mcp_servers__<tool>`. Thay quyết định M4/M5 (mỗi skill một server) |
+| S3 | Giao thức | Giữ bản tự viết, không dùng gói `mcp` / FastMCP |
+| S4 | Chạy ở đâu? | Tiến trình riêng. Cổng **8001** cố định (mặc định Claude đề xuất, chủ dự án bảo «tiếp tục» mà không đổi): bận thì báo, không đổi cổng |
+| S5 | Client | Hai client: vòng agent của BK-Agent và Claude Code (`claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp`) |
+| S6 | Đổi tên tool đổi golden agent prompt? | Được: sinh lại golden và chạy eval trả phí (vẫn hỏi trước lúc chạy lệnh trả phí) |
+| S7 | Thêm tool nháp `draft_save_marks`, `draft_timetable_file_refresh`? | Để Claude chọn: **chưa thêm** (thêm hành vi mới, trái «không đổi hành vi nghiệp vụ»); làm đợt riêng sau khi chuyển xong |
+| S8 | Thay đổi đang dở | Commit theo nhóm trước khi chuyển (`336cc58` … `18d342a`) |
+
+Hai mặc định Claude đề xuất, chưa được trả lời riêng, áp dụng cho tới khi chủ dự án đổi: server sinh viên thêm trên
+trang MCP chuyển YAML sang `data/mcp_user_servers/` (ở đợt chuyển trang MCP), và chia tool thành «tự chạy / chuyển
+tiếp về app» (mục dưới).
+
+Quyết định cũ vẫn giữ: mail không bao giờ là tool MCP (`mail_send.py` prepare → «Xác nhận gửi» → confirm); mọi tác động
+ra ngoài qua bản nháp và «Cho phép một lần» mỗi lần; không agent framework trong runtime.
+
+## Kiểm kê (bước 1, tóm tắt)
+
+- `skills/*/scripts/` có khoảng 120 module, 20.400 dòng, chạy **trong tiến trình app**: tool vòng agent, mixin
+  TaskAgent, route từ khóa, router FastAPI, worker Telegram, sandbox WASI, bộ truy hồi. 7 module của `app/`/`desktop/`
+  và 157 tệp test import thẳng chúng. Không `SKILL.md` nào chạy script bằng python/bash.
+- 36 tool MCP đã có (13 server cũ), cộng `ping` mới. 12 tool chỉ mở thẻ chat (`draft_calendar`, `show_directions`,
+  `open_*`, `compose_message`, `use_user_skill`, `show_waiting_draft`, `draft_save_marks`,
+  `draft_timetable_file_refresh`, `export_class_calendar`) không thành tool MCP vì cần thẻ chat, phiên và
+  `draft_hash`.
+
+## Kiến trúc
+
+```
+mcp_servers/
+  server.py                 # python -X utf8 -m mcp_servers.server → 127.0.0.1:8001
+  core/  config errors logging sandbox registry executor jobs upstream protocol
+  api/   health (/healthz, /readyz) metrics (/metrics) jobs (/jobs/{id})
+  tools/_template/          # *.tmpl, scripts/new_tool.py chép ra
+  tools/<tool>/             # tool.yaml, handler.py, __init__.py, tests/
+  services/<miền>/          # (đợt chuyển) logic thuần từ skills/*/scripts
+  scripts/  new_tool (đã có), build_skill_map, lint_skills (bước 5)
+  tests/                    # registry, executor, sandbox, upstream, giao thức, server, cấu trúc
+  <server>/server.yaml …    # catalog cũ của tab MCP; app/core/mcp/catalog.py bỏ qua thư mục không có server.yaml
+```
+
+- `core/` và `api/` không import `app` hay `skills` (test `mcp_servers/tests/test_structure.py`): server là tiến trình
+  riêng, gọi app chỉ qua HTTP (`core/upstream.py`).
+- Executor là cổng duy nhất: `POST /mcp` (`tools/call`) và `POST /tools/<tool>` đi cùng một đường nên hành vi giống
+  hệt nhau.
+
+### Tự chạy hay chuyển tiếp về app (`runs` trong `tool.yaml`)
+
+| `runs` | Khi nào | Tool dự kiến |
+|---|---|---|
+| `local` | Logic thuần, hoặc chỉ đọc SQLite/tệp | `find_place`, `get_directions`, `next_class`, `plan_classes`, `check_registration`, `read_graph`, `upcoming_deadlines`, `classes_on`, `compare_timetable`, `ocr_image`, `estimate_progress`, `list_user_skills`, `search_project_documents`, `school_week`, `ping` |
+| `app` | Cần cửa sổ Chrome của cổng (hồ sơ Chrome bị khóa cho một tiến trình, `qldt_portal.launch_persistent_context`), trạng thái trong bộ nhớ app (bản đọc TKB 30 phút, phiên ẩn của bản nháp, lời gọi chờ duyệt, `scratch` của lượt), hoặc chỉ mục BM25 trong RAM | `get_gpa`, `get_marks`, `get_program`, `read_portal_timetable`, 5 tool nháp, `search_regulations`, `get_source_document`, `read_schedule`, `find_free_slots`, `reminder_channels`, `export_ics`, `read_timetable`, tool bọc GET (`list_projects`, `get_project`, `list_project_documents`, `list_request_templates`, `read_memory`, `list_skills`) |
+
+## Manifest `tool.yaml`
+
+Bắt buộc: `name` (trùng tên thư mục, snake_case, ≤ 40 ký tự, không `__`), `description` (≥ 20 ký tự: làm gì, khi
+nào dùng, khi nào không, skill liên quan), `inputSchema` (JSON Schema 2020-12, gốc `type: object`,
+`additionalProperties: false`), `endpoint` (`{method: POST, path: /tools/<tool>}`: route HTTP của server này, không
+vào `tools/list`). `handler` mặc định `handler:run`.
+
+Tùy chọn: `title`, `version`, `outputSchema`, `annotations`, `skills` (id skill dạng `wayfinding`, `personal-calendar`),
+`timeout_s` (mặc định 30, trần 600), `max_concurrency` (mặc định 4), `async_job`, `supports_dry_run` (cần thuộc tính
+`dry_run` boolean), `env_required`, `tags`, `deprecated`, `upstream` (ghi chỗ việc thật chạy). Riêng dự án: `runs:
+local | app`, `approval: none | draft` (`draft` không được `readOnlyHint: true`). Trường lạ là lỗi.
+
+Registry: chế độ runtime loại tool lỗi, ghi log và `/readyz` + `ping` liệt kê tool bị loại kèm lý do; `MCP_STRICT=true`
+(CI) thì lỗi là dừng khởi động (mã thoát 2).
+
+## Chuẩn tool
+
+- Input: kiểm kích thước (`max_input_bytes` 256 KB, cả header `Content-Length`) rồi schema, trước khi chạy gì.
+- Kết quả: `content` (chữ JSON) + `structuredContent`; dài hơn 100.000 ký tự thì ghi đủ vào
+  `data/mcp_results/<tool>-<request_id>.json` (xóa sau 24 giờ) và thêm `resource_link`.
+- Lỗi nghiệp vụ: `isError: true`, chữ gồm `error_code`, `message`, `hint`, `request_id`. Mã: `INVALID_INPUT`,
+  `NOT_FOUND`, `TIMEOUT`, `UPSTREAM_ERROR`, `PERMISSION_DENIED`, `INTERNAL`. Route HTTP trả 422/404/504/502/403/500.
+  Tool không có, bị loại, params sai dạng: lỗi JSON-RPC `-32602`. Không lộ stack trace; log ghi đủ.
+- Timeout từng tool; tool chạy quá giờ giữ chỗ cho tới khi thật sự xong (không dồn thread). Giới hạn đồng thời
+  từng tool (chờ chỗ tối đa 5 giây, rồi `TIMEOUT`).
+- Gọi về app: timeout; retry 2 lần có backoff chỉ khi idempotent (GET/HEAD, hoặc handler ghi rõ); circuit breaker
+  mở 30 giây sau 5 lỗi liền.
+- Tác vụ dài: `async_job` trả `job_id`, xem ở `GET /jobs/{id}` (chỉ trong bộ nhớ).
+- Đường dẫn: `context.path(...)` chỉ trong `data/`, chặn `..`, symlink và junction thoát ra ngoài.
+- Chỉ máy này: Host phải là `127.0.0.1:8001`/`localhost:8001`; Origin (nếu có) là của server hoặc trang app.
+- Log JSON ra stderr (`request_id`, `tool_name`, `duration_ms`, `status`, `error_code`), không ghi đối số hay kết
+  quả; stdout không dùng.
+- Bí mật chỉ từ biến môi trường (`env_required`), không bao giờ là tham số tool.
+
+## Các lệnh
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server                              # chạy server ở 127.0.0.1:8001
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider mcp_servers       # test của server
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --skill <id> [--runs app]
+```
+
+## Tiến độ
+
+| Bước | Việc | Trạng thái | Ghi chú |
+|---|---|---|---|
+| 1 | Kiểm kê | xong | Mục «Kiểm kê» |
+| 2–3 | Khung: registry, executor, chuẩn lỗi, sandbox, jobs, upstream, giao thức, health/metrics/jobs, `ping`, `_template`, `new_tool.py` | xong | 68 test `mcp_servers/`. Server chạy thật ở 8001; cổng bận thì thoát 1 |
+| 4a | Chuyển wayfinding (`find_place`, `get_directions`, `next_class`) | chưa | Đợt đầu: logic thuần, ít phụ thuộc |
+| 4b | study_profile, timetable_lookup | chưa | |
+| 4c | academic_progress, academic_registration | chưa | Đọc cổng là `runs: app` |
+| 4d | personal_calendar | chưa | `scratch` của lượt: vòng agent giữ chạy trong tiến trình (rủi ro R2) |
+| 4e | custom_skills, document_reader, study_projects, connections, student_workflows | chưa | |
+| 4f | student_qa, student_requests | chưa | Mail không thành tool |
+| 4g | Phần không thành tool ra `app/skill_runtime/` (mixin, route, router, thẻ chat, mail, sandbox, worker); xóa `scripts/` | chưa | Chỉ xóa sau khi test tương đương qua và chủ dự án xác nhận |
+| 4h | Vòng agent gọi qua HTTP tới 8001; `bk_agent.py` mở/tắt tiến trình MCP; trang MCP đọc server mới | chưa | Golden agent prompt + eval trả phí (S6) |
+| 5 | Lớp 1–5: SKILL.md có `mcp_server`/`mcp_tools`, `skills` của tool, instructions sinh tự động (đã có trong `protocol.instructions`), `build_skill_map.py`, `lint_skills.py` | chưa | |
+| 6 | Viết lại mọi SKILL.md (bảng bước, bảng lỗi, bảng «script cũ → tool mới») | chưa | |
+| 7 | Test: snapshot `tools/list`, regression so với code cũ, E2E hai client, kịch bản server không chạy | chưa | |
+| 8 | README bàn giao | chưa | |
+
+## Rủi ro
+
+- R1: tool `runs: app` chỉ chạy khi app đang chạy; `ping`/`readyz` báo trạng thái app (`app_upstream`).
+- R2: `read_schedule`/`find_free_slots` dùng `scratch` của lượt; vòng agent của app giữ bản trong tiến trình, client
+  ngoài gọi qua MCP. Lint phải giữ hai đường không lệch.
+- R3: thêm một bước loopback cho tool `runs: app` (vài ms).
+- R4: đợt chuyển lớn nhất của repo (khoảng 20.000 dòng, 157 tệp test); mỗi đợt một commit, toàn bộ test xanh.
+- R5: hai giao thức MCP song song (`app/core/mcp/protocol.py` cho tab MCP, `mcp_servers/core/protocol.py` cho server
+  mới) cho tới đợt 4h; chỉ server mới được thêm tool.

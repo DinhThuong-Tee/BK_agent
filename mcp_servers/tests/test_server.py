@@ -1,0 +1,105 @@
+"""The HTTP app: MCP over POST /mcp, the tools' own routes over the same executor, health, metrics, jobs, and the
+local-only guard. A tool with a bad manifest is left out and the server still serves the others."""
+from __future__ import annotations
+
+import pytest
+from fastapi.testclient import TestClient
+
+from mcp_servers.core.registry import load
+from mcp_servers.server import create_app
+
+
+@pytest.fixture
+def http(config, add_tool):
+    add_tool("echo")
+    add_tool("bad", name="other")
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        yield client
+
+
+def rpc(http, method, params=None, message_id=1):
+    message = {"jsonrpc": "2.0", "id": message_id, "method": method}
+    if params is not None:
+        message["params"] = params
+    return http.post("/mcp", json=message).json()
+
+
+def test_initialize_gives_generated_instructions(http) -> None:
+    answer = rpc(http, "initialize", {"protocolVersion": "2025-03-26"})["result"]
+    assert answer["protocolVersion"] == "2025-03-26" and answer["serverInfo"]["name"] == "mcp_servers"
+    assert "Skill wayfinding:\n- echo: Tool thử echo: trả lại chữ nhận được, chỉ dùng trong test." in answer["instructions"]
+
+
+def test_tools_list_hides_project_fields(http) -> None:
+    tools = rpc(http, "tools/list")["result"]["tools"]
+    assert [tool["name"] for tool in tools] == ["echo"]
+    assert set(tools[0]) == {"name", "description", "inputSchema", "outputSchema", "annotations"}
+
+
+def test_tools_call_and_http_route_agree(http) -> None:
+    by_mcp = rpc(http, "tools/call", {"name": "echo", "arguments": {"text": "hi"}})["result"]
+    by_http = http.post("/tools/echo", json={"text": "hi"}).json()
+    assert by_mcp["structuredContent"] == by_http["result"] == {"echo": "hi", "dry_run": False}
+    bad_mcp = rpc(http, "tools/call", {"name": "echo", "arguments": {"text": 1}})["result"]
+    bad_http = http.post("/tools/echo", json={"text": 1})
+    assert bad_mcp["isError"] is True and "INVALID_INPUT" in bad_mcp["content"][0]["text"]
+    assert bad_http.status_code == 422 and bad_http.json()["error"]["error_code"] == "INVALID_INPUT"
+
+
+def test_protocol_errors(http) -> None:
+    assert rpc(http, "tools/call", {"name": "nope"})["error"]["code"] == -32602
+    assert "bị loại" in rpc(http, "tools/call", {"name": "bad"})["error"]["message"]
+    assert rpc(http, "tools/call", {"arguments": {}})["error"]["code"] == -32602
+    assert rpc(http, "resources/list")["error"]["code"] == -32601
+    assert http.post("/mcp", content=b"{nope").json()["error"]["code"] == -32700
+    assert http.post("/mcp", json=[{"jsonrpc": "2.0", "id": 1, "method": "ping"}]).json()["error"]["code"] == -32600
+    assert rpc(http, "ping") == {"jsonrpc": "2.0", "id": 1, "result": {}}
+
+
+def test_notification_and_no_stream(http) -> None:
+    assert http.post("/mcp", json={"jsonrpc": "2.0", "method": "notifications/initialized"}).status_code == 202
+    assert http.get("/mcp").status_code == 405 and http.delete("/mcp").status_code == 405
+
+
+def test_only_local_callers(http) -> None:
+    assert http.post("/mcp", headers={"host": "evil.example"}, json={}).status_code == 403
+    assert http.post("/mcp", headers={"origin": "https://evil.example"}, json={}).status_code == 403
+    allowed = http.post("/mcp", headers={"origin": "http://127.0.0.1:8000"},
+                        json={"jsonrpc": "2.0", "id": 1, "method": "ping"})
+    assert allowed.status_code == 200
+
+
+def test_body_size_limit(http, config) -> None:
+    big = b'{"text": "' + b"x" * config.max_input_bytes + b'"}'
+    assert http.post("/tools/echo", content=big).status_code == 413
+    assert http.post("/mcp", content=big).status_code == 413
+
+
+def test_health_ready_metrics(http) -> None:
+    assert http.get("/healthz").json()["status"] == "ok"
+    ready = http.get("/readyz")
+    assert ready.status_code == 200 and ready.json()["tools"] == ["echo"]
+    assert ready.json()["rejected"][0]["tool"] == "bad" and ready.json()["app_upstream"] == "unused"
+    http.post("/tools/echo", json={})
+    assert 'mcp_tool_calls_total{tool="echo",status="ok"} 1' in http.get("/metrics").text
+    assert http.get("/jobs/unknown").status_code == 404
+
+
+def test_no_tool_is_not_ready(config) -> None:
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        assert client.get("/readyz").status_code == 503
+
+
+def test_async_tool_answers_202(config, add_tool) -> None:
+    add_tool("later", async_job=True, outputSchema=None)
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        answer = client.post("/tools/later", json={"text": "a"})
+        assert answer.status_code == 202
+        job_id = answer.json()["result"]["job_id"]
+        listed = rpc(client, "tools/list")["result"]["tools"][0]
+        assert "outputSchema" not in listed
+        for _ in range(50):
+            job = client.get(f"/jobs/{job_id}").json()
+            if job["status"] == "done":
+                break
+        assert job["result"]["result"]["echo"] == "a"

@@ -5,6 +5,8 @@ PyYAML>=6,<7
 python-dotenv>=1.2,<2
 psycopg[binary]>=3.2,<4
 httpx>=0.28,<1
+# The MCP server mcp_servers checks tool.yaml schemas and tool input/output against JSON Schema 2020-12.
+jsonschema>=4.23,<5
 # Imported directly by the mail and Google Calendar code (F131); they also came in through google-auth.
 requests>=2.32,<3
 urllib3>=2,<3

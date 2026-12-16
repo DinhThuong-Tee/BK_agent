@@ -1,0 +1,116 @@
+"""The client of ``runs: app`` tools back to the BK-Agent app at 127.0.0.1:8000 (docs/mcp_server_plan.md).
+
+Some tools cannot run in this process: the portal reads share the app's one Chrome window and its sign-in, and the
+drafts, approvals and the 30-minute portal reading live in the app's memory. Their handlers call the app here.
+
+- Every request has a timeout.
+- Only an idempotent request (GET/HEAD, or one the handler marks so) is retried, twice, with backoff, and only on a
+  connection error or a 5xx answer.
+- After ``FAILURES`` failures in a row the breaker opens for ``OPEN_S`` seconds: calls fail at once with
+  UPSTREAM_ERROR instead of piling up on an app that is down.
+- An HTTP error becomes a ``ToolError`` with the app's own ``detail`` as the message.
+"""
+from __future__ import annotations
+
+import threading
+import time
+from typing import Any, Callable
+
+import httpx
+
+from mcp_servers.core.errors import ErrorCode, ToolError
+
+FAILURES = 5
+OPEN_S = 30.0
+RETRIES = 2
+BACKOFF_S = 0.2
+APP_DOWN_HINT = "App BK-Agent (127.0.0.1:8000) chưa chạy hoặc không phản hồi: mở app rồi gọi lại; không tự làm thay."
+STATUS_CODES = {400: ErrorCode.INVALID_INPUT, 422: ErrorCode.INVALID_INPUT, 409: ErrorCode.INVALID_INPUT,
+                401: ErrorCode.PERMISSION_DENIED, 403: ErrorCode.PERMISSION_DENIED, 404: ErrorCode.NOT_FOUND,
+                408: ErrorCode.TIMEOUT, 504: ErrorCode.TIMEOUT}
+
+
+class Breaker:
+    def __init__(self, failures: int = FAILURES, open_s: float = OPEN_S, clock: Callable[[], float] = time.monotonic):
+        self._limit, self._open_s, self._clock = failures, open_s, clock
+        self._failures, self._opened = 0, None
+        self._lock = threading.Lock()
+
+    @property
+    def state(self) -> str:
+        with self._lock:
+            if self._opened is None:
+                return "closed"
+            return "open" if self._clock() - self._opened < self._open_s else "half-open"
+
+    def allow(self) -> bool:
+        return self.state != "open"
+
+    def success(self) -> None:
+        with self._lock:
+            self._failures, self._opened = 0, None
+
+    def failure(self) -> None:
+        with self._lock:
+            self._failures += 1
+            if self._failures >= self._limit:
+                self._opened = self._clock()
+
+
+def _detail(response: httpx.Response) -> str:
+    try:
+        data = response.json()
+    except ValueError:
+        return response.text[:500] or f"HTTP {response.status_code}"
+    detail = data.get("detail") if isinstance(data, dict) else None
+    return (detail if isinstance(detail, str) else str(detail or data))[:500]
+
+
+class AppClient:
+    def __init__(self, base_url: str, timeout_s: float, transport: httpx.BaseTransport | None = None,
+                 breaker: Breaker | None = None, sleep: Callable[[float], None] = time.sleep):
+        self._client = httpx.Client(base_url=base_url, timeout=timeout_s, transport=transport, follow_redirects=False)
+        self.breaker = breaker or Breaker()
+        self._sleep = sleep
+
+    def close(self) -> None:
+        self._client.close()
+
+    def call(self, method: str, path: str, *, query: dict | None = None, body: dict | None = None,
+             idempotent: bool | None = None, timeout_s: float | None = None) -> Any:
+        """The app's JSON answer (or text). Raises ToolError on failure."""
+        method = method.upper()
+        idempotent = method in ("GET", "HEAD") if idempotent is None else idempotent
+        attempts = 1 + (RETRIES if idempotent else 0)
+        for attempt in range(attempts):
+            if not self.breaker.allow():
+                raise ToolError(ErrorCode.UPSTREAM_ERROR, "App BK-Agent vừa lỗi nhiều lần liền; tạm ngừng gọi 30 giây.",
+                                APP_DOWN_HINT)
+            last = attempt == attempts - 1
+            try:
+                response = self._client.request(method, path, params=query, json=body,
+                                                **({"timeout": timeout_s} if timeout_s else {}))
+            except httpx.TimeoutException:
+                self.breaker.failure()
+                if last:
+                    raise ToolError(ErrorCode.TIMEOUT, "App BK-Agent không trả lời kịp.") from None
+            except httpx.TransportError:
+                self.breaker.failure()
+                if last:
+                    raise ToolError(ErrorCode.UPSTREAM_ERROR, "Không kết nối được app BK-Agent.", APP_DOWN_HINT) from None
+            else:
+                if response.status_code >= 500:
+                    self.breaker.failure()
+                    if last:
+                        code = STATUS_CODES.get(response.status_code, ErrorCode.UPSTREAM_ERROR)
+                        raise ToolError(code, f"App BK-Agent lỗi: {_detail(response)}")
+                else:
+                    self.breaker.success()
+                    if response.status_code >= 400:
+                        code = STATUS_CODES.get(response.status_code, ErrorCode.UPSTREAM_ERROR)
+                        raise ToolError(code, _detail(response))
+                    if "json" in response.headers.get("content-type", ""):
+                        return response.json()
+                    return response.text
+            self._sleep(BACKOFF_S * (3 ** attempt))
+        raise AssertionError("unreachable")  # the last attempt always returns or raises

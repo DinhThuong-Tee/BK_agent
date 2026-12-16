@@ -1,0 +1,143 @@
+"""The MCP server process ``mcp_servers`` (docs/mcp_server_plan.md):
+
+    .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server
+
+serves at http://127.0.0.1:8001:
+
+- ``POST /mcp``: MCP over Streamable HTTP, plain JSON answers (``core/protocol``); GET/DELETE answer 405 (no SSE
+  stream, no session);
+- ``POST /tools/<tool>``: each tool's own route (``endpoint`` in tool.yaml), the same executor as MCP;
+- /healthz, /readyz, /metrics, /jobs/{id} (``api/``).
+
+Only this machine may call it: the Host header must be the server's own address (no DNS rebinding) and an Origin, when
+sent, must be this server's or the app's page. A body over ``max_input_bytes`` is refused before it is read. The port
+is fixed: when 8001 is taken the server says so on stderr and exits 1; it never picks another (as the app's 8000).
+"""
+from __future__ import annotations
+
+import socket
+import sys
+from contextlib import asynccontextmanager
+from typing import Awaitable, Callable
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse, Response
+from starlette.concurrency import run_in_threadpool
+
+from mcp_servers.api import health, jobs, metrics
+from mcp_servers.core import logging as mcp_logging
+from mcp_servers.core import protocol
+from mcp_servers.core.config import HOST, PORT, Config, from_env
+from mcp_servers.core.errors import HTTP_STATUS
+from mcp_servers.core.executor import Executor, UnknownTool
+from mcp_servers.core.registry import Registry, RegistryError, Tool, load
+from mcp_servers.core.upstream import AppClient
+
+log = mcp_logging.get("server")
+
+
+def _refused(status: int, message: str) -> JSONResponse:
+    return JSONResponse({"detail": message}, status_code=status)
+
+
+def _tool_route(tool: Tool) -> Callable[[Request], Awaitable[Response]]:
+    async def call(request: Request) -> Response:
+        executor: Executor = request.app.state.executor
+        body = await request.body()
+        try:
+            arguments = protocol.parse(body) if body.strip() else {}
+        except ValueError:
+            return _refused(400, "Thân yêu cầu phải là JSON.")
+        try:
+            outcome = await run_in_threadpool(executor.call, tool.name, arguments)
+        except UnknownTool:
+            return _refused(404, f"Không có tool «{tool.name}».")
+        if outcome.job_id:
+            return JSONResponse(outcome.http_body(), status_code=202)
+        status = 200 if outcome.ok else HTTP_STATUS[outcome.error.code]
+        return JSONResponse(outcome.http_body(), status_code=status)
+
+    call.__name__ = f"tool_{tool.name}"
+    return call
+
+
+def create_app(config: Config | None = None, registry: Registry | None = None,
+               upstream: AppClient | None = None) -> FastAPI:
+    config = config or from_env()
+    registry = registry if registry is not None else load(config)
+    executor = Executor(registry, config, upstream)
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        yield
+        executor.close()
+
+    app = FastAPI(title="BK-Agent MCP tools", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    app.state.executor = executor
+
+    @app.middleware("http")
+    async def local_only(request: Request, call_next):
+        if request.headers.get("host", "") not in config.allowed_hosts:
+            return _refused(403, "Host không được phép.")
+        origin = request.headers.get("origin")
+        if origin and origin not in config.allowed_origins:
+            return _refused(403, "Origin không được phép.")
+        length = request.headers.get("content-length")
+        if length and (not length.isdigit() or int(length) > config.max_input_bytes):
+            return _refused(413, f"Thân yêu cầu quá {config.max_input_bytes} byte.")
+        return await call_next(request)
+
+    @app.post("/mcp")
+    async def mcp(request: Request) -> Response:
+        body = await request.body()
+        if len(body) > config.max_input_bytes:
+            return _refused(413, f"Thân yêu cầu quá {config.max_input_bytes} byte.")
+        try:
+            message = protocol.parse(body)
+        except (ValueError, UnicodeDecodeError):
+            return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "JSON không hợp lệ"))
+        answer = await run_in_threadpool(protocol.handle, message, executor)
+        if answer is None:
+            return Response(status_code=202)
+        return JSONResponse(answer)
+
+    @app.api_route("/mcp", methods=["GET", "DELETE"])
+    def mcp_no_stream() -> Response:
+        return Response(status_code=405, headers={"Allow": "POST"})
+
+    for tool in registry.tools.values():
+        endpoint = tool.manifest.endpoint
+        app.add_api_route(endpoint.path, _tool_route(tool), methods=[endpoint.method], include_in_schema=False)
+    for module in (health, metrics, jobs):
+        app.include_router(module.router)
+    return app
+
+
+def port_free(host: str = HOST, port: int = PORT) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        try:
+            probe.bind((host, port))
+        except OSError:
+            return False
+    return True
+
+
+def main() -> int:
+    mcp_logging.setup()
+    config = from_env()
+    try:
+        registry = load(config)
+    except RegistryError as failure:  # strict mode (CI): a bad tool stops the start
+        log.error("%s", failure)
+        return 2
+    if not port_free():
+        log.error("Cổng %s:%s đang bận: báo chủ dự án, không đổi cổng.", HOST, PORT)
+        return 1
+    import uvicorn  # only to serve; tests build the app without it
+
+    uvicorn.run(create_app(config, registry), host=HOST, port=PORT, log_config=None, access_log=False)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

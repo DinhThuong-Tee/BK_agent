@@ -1,0 +1,85 @@
+"""The registry: a good tool loads; a bad manifest leaves that tool out (runtime) or fails the start (strict)."""
+from __future__ import annotations
+
+from dataclasses import replace
+
+import pytest
+
+from mcp_servers.core.config import Config
+from mcp_servers.core.registry import RegistryError, load
+
+
+def test_a_good_tool_loads(config, add_tool) -> None:
+    add_tool("echo")
+    registry = load(config, env={})
+    assert registry.names() == ["echo"] and registry.rejected == {}
+    tool = registry.get("echo")
+    assert tool.run({"text": "a"}, type("C", (), {"dry_run": False})()) == {"echo": "a", "dry_run": False}
+    assert tool.timeout_s == 2
+
+
+@pytest.mark.parametrize("changes, reason", [
+    ({"description": None}, "description"),
+    ({"inputSchema": None}, "inputSchema"),
+    ({"endpoint": None}, "endpoint"),
+    ({"unknown_field": 1}, "unknown_field"),
+    ({"name": "other"}, "khác tên thư mục"),
+    ({"inputSchema": {"type": "object", "properties": {}}}, "additionalProperties: false"),
+    ({"inputSchema": {"type": "array", "additionalProperties": False}}, "type: object"),
+    ({"inputSchema": {"type": "object", "properties": {"a": {"type": "nope"}}, "additionalProperties": False}},
+     "JSON Schema 2020-12"),
+    ({"outputSchema": {"type": 5}}, "outputSchema"),
+    ({"endpoint": {"method": "POST", "path": "/v1/x"}}, "endpoint.path"),
+    ({"handler": "handler:missing"}, "không phải hàm"),
+    ({"env_required": ["MCP_TEST_SECRET"]}, "thiếu biến môi trường MCP_TEST_SECRET"),
+    ({"supports_dry_run": True}, "dry_run"),
+    ({"approval": "draft"}, "readOnlyHint"),
+    ({"skills": ["Not A Skill"]}, "id skill"),
+])
+def test_a_bad_manifest_leaves_only_that_tool_out(config, add_tool, changes, reason) -> None:
+    add_tool("good")
+    add_tool("bad", **changes)
+    registry = load(config, env={})
+    assert registry.names() == ["good"]
+    assert any(reason in line for line in registry.rejected["bad"]), registry.rejected
+
+
+def test_bad_names_and_files(config, add_tool, tools_dir) -> None:
+    add_tool("a__b")
+    add_tool("broken", raw_yaml="name: [")
+    add_tool("crash", code="raise RuntimeError('boom')")
+    (tools_dir / "empty").mkdir()
+    registry = load(config, env={})
+    assert registry.names() == []
+    assert "snake_case" in registry.rejected["a__b"][0]
+    assert "không đọc được" in registry.rejected["broken"][0]
+    assert "RuntimeError: boom" in registry.rejected["crash"][0]
+    assert registry.rejected["empty"] == ["thiếu tool.yaml"]
+
+
+def test_duplicate_endpoint_is_rejected(config, add_tool) -> None:
+    add_tool("first")
+    add_tool("second", endpoint={"method": "POST", "path": "/tools/first"})
+    registry = load(config, env={})
+    assert registry.names() == ["first"]
+    assert "trùng" in registry.rejected["second"][0]
+
+
+def test_env_required_present_and_template_skipped(config, add_tool, tools_dir) -> None:
+    add_tool("secret_user", env_required=["MCP_TEST_SECRET"])
+    (tools_dir / "_template").mkdir()
+    registry = load(config, env={"MCP_TEST_SECRET": "x"})
+    assert registry.names() == ["secret_user"] and registry.rejected == {}
+
+
+def test_strict_mode_fails_the_start(config, add_tool) -> None:
+    add_tool("good")
+    add_tool("bad", name="other")
+    with pytest.raises(RegistryError, match="bad"):
+        load(replace(config, strict=True), env={})
+
+
+def test_the_repo_tools_load_strictly() -> None:
+    """CI: every tool folder of the repo is valid (tools/_template is not a tool)."""
+    registry = load(replace(Config(), strict=True))
+    assert "ping" in registry.names()

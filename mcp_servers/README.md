@@ -7,6 +7,21 @@ chính skill đó (`SKILL.md`, `scripts/`, `references/`). Khi skill cần một
 Trang **MCP** của app (`/mcp`) đọc và ghi các tệp trong thư mục này. Bạn cũng có thể sửa tay; tệp lỗi được hiện trên
 trang và tool đó không được phục vụ.
 
+## Server mới `mcp_servers` (đang chuyển, từ 2026-12-16)
+
+Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng ở
+`http://127.0.0.1:8001/mcp`, mỗi tool một thư mục `tools/<tool>/` (`tool.yaml`, `handler.py`, `tests/`). Kế hoạch,
+chuẩn manifest, mã lỗi và tiến độ: [docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Các thư mục
+`<server>/server.yaml` bên dưới là catalog cũ của tab MCP; catalog bỏ qua thư mục không có `server.yaml` (`core/`,
+`api/`, `tools/`, `scripts/`, `tests/`), và chúng được chuyển dần sang `tools/<tool>/`.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server                                  # chạy server (cổng 8001 cố định)
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --skill <id-skill>   # thêm tool từ tools/_template
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider mcp_servers           # test của server
+claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp                     # nối Claude Code
+```
+
 ## Khái niệm
 
 - **MCP tool** là một lớp bọc quanh một API, để agent dễ gọi: có tên, mô tả (để agent biết khi nào cần gọi) và schema

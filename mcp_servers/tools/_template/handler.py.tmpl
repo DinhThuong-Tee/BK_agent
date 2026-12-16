@@ -1,0 +1,10 @@
+"""Tool ``{{name}}`` (see tool.yaml). Only glue: the work is a pure function of mcp_servers/services/ (``runs: local``)
+or a call to the app through ``context.upstream`` (``runs: app``). Raise ToolError for a business error; never print.
+"""
+from __future__ import annotations
+
+from mcp_servers.core.errors import ErrorCode, ToolError
+
+
+def run(arguments: dict, context) -> dict:
+    raise ToolError(ErrorCode.INTERNAL, "Tool {{name}} chưa được viết.")
