@@ -19,7 +19,7 @@ import time
 
 from app import chat_store
 from app.core.settings import settings
-from skills.wayfinding.scripts import render
+from mcp_servers.services.wayfinding import render
 
 logger = logging.getLogger(__name__)
 

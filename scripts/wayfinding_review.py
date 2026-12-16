@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from skills.wayfinding.scripts import places, render  # noqa: E402
+from mcp_servers.services.wayfinding import places, render  # noqa: E402
 
 PLACES = ROOT / "config" / "wayfinding" / "places.yaml"
 OUT = ROOT / "data" / "wayfinding" / "review" / "index.html"

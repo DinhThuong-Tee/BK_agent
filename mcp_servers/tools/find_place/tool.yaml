@@ -9,7 +9,7 @@ description: >
 skills: [wayfinding]
 endpoint: { method: POST, path: /tools/find_place }
 handler: handler:run
-upstream: "logic: skills/wayfinding/scripts/places.py, directions.where (chuyển sang services sau khi chủ dự án xác nhận)"
+upstream: "logic: mcp_servers/services/wayfinding/places.py, directions.where"
 inputSchema:
   type: object
   properties:

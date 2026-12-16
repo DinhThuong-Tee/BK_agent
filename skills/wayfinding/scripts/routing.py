@@ -27,7 +27,7 @@ FROM_TO = re.compile(r"\btu\b.+\b(?:di|chay|sang|qua|ra)\b.*\b(?:den|toi|sang|qu
 def destination(question: str):
     """The place a message asks the way to, or None (only places of the school, gates and named landmarks); True for
     «lớp tiếp theo» (the room of the next saved class)."""
-    from skills.wayfinding.scripts import directions, next_class, places
+    from mcp_servers.services.wayfinding import directions, next_class, places
     if next_class.PHRASE.search(question):
         return True
     target, _ = directions.split(question)
@@ -50,5 +50,5 @@ def match(turn: Turn) -> Match | None:
 
 
 def respond(turn: Turn, found: Match):
-    from skills.wayfinding.scripts import directions
+    from mcp_servers.services.wayfinding import directions
     return reply(*directions.answer(turn.question))

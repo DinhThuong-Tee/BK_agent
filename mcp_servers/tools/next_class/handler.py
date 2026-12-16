@@ -1,12 +1,12 @@
 """Tool ``next_class`` (skill wayfinding). Same result as the app's ``find_next_class``
 (skills/wayfinding/scripts/api_tools.py, deprecated). It reads the saved calendars in data/ itself (the study
 profile graph and the reminder store): both are SQLite files the app also opens; their first open in this process
-runs the same multi-process-safe setup as the app's (calendar_schema.migrate takes the write lock first). The code
-stays in skills/wayfinding/scripts/ until it moves to mcp_servers/services/ (docs/mcp_server_plan.md, bước 4a).
+runs the same multi-process-safe setup as the app's (calendar_schema.migrate takes the write lock first). The code is
+mcp_servers/services/wayfinding/next_class.py.
 """
 from __future__ import annotations
 
-from skills.wayfinding.scripts import next_class
+from mcp_servers.services.wayfinding import next_class
 
 NOTHING = "Chưa có buổi học nào có ghi phòng trong 7 ngày tới trong lịch đã lưu trên máy."
 

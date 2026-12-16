@@ -11,7 +11,8 @@ from fastapi.testclient import TestClient
 from app import chat_store
 from app.main import app
 from skills.personal_calendar.scripts import telegram_calendar
-from skills.wayfinding.scripts import directions, image_cleanup, render
+from mcp_servers.services.wayfinding import directions, render
+from skills.wayfinding.scripts import image_cleanup
 
 RUN_DUE = image_cleanup.run_due  # conftest thay run_due bằng hàm rỗng; giữ bản thật để test lịch chạy
 NOW = 1_500_000_000.0  # 2017: mọi giờ trong test đều trước giờ thật

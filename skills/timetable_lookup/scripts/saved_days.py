@@ -15,7 +15,7 @@ from app.core.clock import LOCAL_TZ, now_local
 from app.core.routing_text import fold
 from skills.personal_calendar.scripts import ics_export
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.wayfinding.scripts import next_class, transfers
+from mcp_servers.services.wayfinding import next_class, transfers
 
 WEEKDAYS = next_class.WEEKDAYS
 TODAY = re.compile(r"\b(?:hom nay|hnay|homnay)\b")

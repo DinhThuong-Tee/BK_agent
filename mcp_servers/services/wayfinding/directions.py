@@ -13,10 +13,10 @@ from urllib.parse import urlencode
 
 from app.core import progress
 from app.core.routing_text import fold
-from skills.wayfinding.scripts import graph as graph_mod
-from skills.wayfinding.scripts import addresses, next_class, places, render
-from skills.wayfinding.scripts.graph import Piece, Route
-from skills.wayfinding.scripts.places import Destination, Place, dist_m
+from mcp_servers.services.wayfinding import graph as graph_mod
+from mcp_servers.services.wayfinding import addresses, next_class, places, render
+from mcp_servers.services.wayfinding.graph import Piece, Route
+from mcp_servers.services.wayfinding.places import Destination, Place, dist_m
 
 log = logging.getLogger(__name__)
 
@@ -280,7 +280,7 @@ def answer(args: str) -> tuple[str, str] | tuple[str, str, list[dict]]:
     action ``route_map`` (ảnh dẫn đường); chưa biết điểm đi thì kèm ``route_origin_picker``. «lớp tiếp theo» là phòng
     của buổi học sắp tới trong lịch đã lưu trên máy (W5); «giữa các lớp» là các cặp buổi liền nhau không kịp đi bộ
     (``transfers``)."""
-    from skills.wayfinding.scripts import transfers  # transfers imports this module
+    from mcp_servers.services.wayfinding import transfers  # transfers imports this module
     if transfers.PHRASE.search(args):
         return transfers.answer()
     phrase = next_class.PHRASE.search(args)

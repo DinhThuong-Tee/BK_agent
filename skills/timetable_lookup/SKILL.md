@@ -28,7 +28,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 4. Không có mã lớp hay mã học phần mà có ngày hoặc tuần («hôm nay học gì», «mai», «tuần này | tuần sau | tuần N»,
    «24/11»): đọc các buổi học đã lưu trên máy (TKB đã ghi nhận, lớp đã đưa vào lịch; `saved_days.py`), không đọc
    file TKB. Câu trả lời ghi tuần năm học, ngày lễ trong khoảng đó và cảnh báo hai lớp liền nhau không kịp đi bộ
-   (skill Chỉ đường, `transfers.py`). Lịch cá nhân khác không hiện ở đây.
+   (skill Chỉ đường, `mcp_servers/services/wayfinding/transfers.py`). Lịch cá nhân khác không hiện ở đây.
 5. «Xuất / tải lịch học» (hoặc «ics», «tải file»; tool `export_class_calendar`): nút «Tải tệp lịch học (.ics)» (action `file_download`) tới
    `GET /v1/calendar/classes.ics` của skill Lịch cá nhân; trang hỏi nơi lưu, app không gửi tệp đi đâu.
 6. Thời khóa biểu trên QLĐT (`scripts/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang

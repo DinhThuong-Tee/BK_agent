@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Callable
 
-from skills.wayfinding.scripts.places import DATA, LAT0, M_LAT, M_LON, Place, dist_m
+from mcp_servers.services.wayfinding.places import DATA, LAT0, M_LAT, M_LON, Place, dist_m
 
 FOOT_OK = {"yes", "designated", "permissive"}
 SNAP_LIMIT_M = 120.0

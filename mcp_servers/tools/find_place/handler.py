@@ -1,10 +1,9 @@
 """Tool ``find_place`` (skill wayfinding). Same result as the app's ``find_place``
-(skills/wayfinding/scripts/api_tools.py, deprecated); the place data and its wording stay in
-skills/wayfinding/scripts/ until they move to mcp_servers/services/ (docs/mcp_server_plan.md, bước 4a).
+(skills/wayfinding/scripts/api_tools.py, deprecated); the places and their wording are mcp_servers/services/wayfinding/.
 """
 from __future__ import annotations
 
-from skills.wayfinding.scripts import directions, places
+from mcp_servers.services.wayfinding import directions, places
 
 
 def run(arguments: dict, context) -> dict:

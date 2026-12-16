@@ -9,7 +9,7 @@ import pytest
 
 from app.core.chat import commands
 from skills.timetable_lookup.scripts import lookup, saved_days
-from skills.wayfinding.scripts import next_class
+from mcp_servers.services.wayfinding import next_class
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 TODAY = date(2026, 11, 17)            # Thứ Ba, tuần 12

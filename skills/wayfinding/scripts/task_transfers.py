@@ -7,7 +7,7 @@ cũ; muốn xem lại thì nhắn «chỉ đường giữa các lớp». Một c
 """
 from __future__ import annotations
 
-from skills.wayfinding.scripts import next_class, transfers
+from mcp_servers.services.wayfinding import next_class, transfers
 
 SEEN = "class_transfers_signature"
 TOLD = "class_transfers_told"

@@ -16,9 +16,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from skills.wayfinding.scripts import places
-from skills.wayfinding.scripts.graph import Route
-from skills.wayfinding.scripts.places import Destination, Place
+from mcp_servers.services.wayfinding import places
+from mcp_servers.services.wayfinding.graph import Route
+from mcp_servers.services.wayfinding.places import Destination, Place
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "data" / "wayfinding" / "out"

@@ -10,7 +10,7 @@ description: >
 skills: [wayfinding]
 endpoint: { method: POST, path: /tools/get_directions }
 handler: handler:run
-upstream: "logic: skills/wayfinding/scripts/directions.answer (chuyển sang services sau khi chủ dự án xác nhận)"
+upstream: "logic: mcp_servers/services/wayfinding/directions.answer"
 inputSchema:
   type: object
   properties:

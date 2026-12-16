@@ -56,10 +56,10 @@ def test_folder_view_lists_the_files_and_serves_skill_md(client):
 def test_built_in_code_files_are_listed_and_served(client):
     """Owner, 2026-12-11 (replaces 2026-12-04 / 2026-12-08): a built-in skill shows every part, scripts/ included."""
     listing = {item["path"]: item for item in client.get("/v1/skills/builtin/wayfinding/files").json()["files"]}
-    assert listing["SKILL.md"]["text"] and listing["scripts/places.py"]["text"]
+    assert listing["SKILL.md"]["text"] and listing["scripts/routing.py"]["text"]
     assert all(set(item) == {"path", "size", "text"} for item in listing.values())
-    code = client.get("/v1/skills/builtin/wayfinding/files/scripts/places.py").json()["content"]
-    assert code == (ROOT / "skills" / "wayfinding" / "scripts" / "places.py").read_text(encoding="utf-8").replace("\r\n", "\n")
+    code = client.get("/v1/skills/builtin/wayfinding/files/scripts/routing.py").json()["content"]
+    assert code == (ROOT / "skills" / "wayfinding" / "scripts" / "routing.py").read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
 def test_the_listing_is_the_whole_folder_but_caches_and_empty_init_files(client):
@@ -87,8 +87,8 @@ def test_download_is_a_zip_of_exactly_the_listed_files(client):
     assert 'filename="wayfinding.zip"' in response.headers["content-disposition"]
     archive = zipfile.ZipFile(io.BytesIO(response.content))
     listed = {f"wayfinding/{item['path']}" for item in registry.folder_listing("wayfinding")}
-    assert set(archive.namelist()) == listed and "wayfinding/scripts/places.py" in listed
-    assert archive.read("wayfinding/scripts/places.py") == (ROOT / "skills" / "wayfinding" / "scripts" / "places.py").read_bytes()
+    assert set(archive.namelist()) == listed and "wayfinding/scripts/routing.py" in listed
+    assert archive.read("wayfinding/scripts/routing.py") == (ROOT / "skills" / "wayfinding" / "scripts" / "routing.py").read_bytes()
 
 
 def test_download_refuses_unknown_skills_and_other_sites(client):

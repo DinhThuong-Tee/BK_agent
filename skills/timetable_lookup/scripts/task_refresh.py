@@ -29,7 +29,7 @@ from skills.personal_calendar.scripts import telegram_calendar
 from skills.personal_calendar.scripts.models import is_class_event
 from skills.study_profile.scripts import private_graph
 from skills.timetable_lookup.scripts import compare, portal_timetable
-from skills.wayfinding.scripts import next_class
+from mcp_servers.services.wayfinding import next_class
 
 # What the draft keeps of a reminder before the change: shown, and checked again before writing.
 KEPT = ("id", "title", "day", "start", "end", "room", "recurrence", "excluded_starts", "notes", "class_code")

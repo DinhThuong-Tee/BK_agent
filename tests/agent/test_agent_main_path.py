@@ -294,7 +294,7 @@ def test_the_connections_and_projects_cards_are_the_agents(client, flag, monkeyp
 
 
 def test_directions_run_the_command_code(client, flag, monkeypatch):
-    from skills.wayfinding.scripts import directions
+    from mcp_servers.services.wayfinding import directions
     monkeypatch.setattr(agent_runtime, "decide", Decisions(("show_directions", {"destination": "D9", "origin": "cổng Parabol"})))
     result = ask(client, "Chỉ đường cho mình đến D9 từ cổng Parabol với", str(uuid4()))
     assert result["answer"] == directions.answer("D9 từ cổng Parabol")[0]

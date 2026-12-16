@@ -632,7 +632,7 @@ class CreateAnywayTests(unittest.TestCase):
 
 
 def test_the_floor_comes_from_the_room_number():
-    """As skills/wayfinding/scripts/places.floor_of counts it: floor 1 is the ground floor; no number, no floor."""
+    """As mcp_servers/services/wayfinding/places.floor_of counts it: floor 1 is the ground floor; no number, no floor."""
     assert [tg._floor(room) for room in ("D9-105", "TC-208", "D3-5-301", "D3-5 1004", "B1-302A")] == [1, 2, 3, 10, 3]
     assert [tg._floor(room) for room in ("Online", "Sân Mỹ Đình", "phòng họp CLB", "", None)] == [None] * 5
     text = tg.reminder_text({"title": "Họp CLB", "room": "Online"},

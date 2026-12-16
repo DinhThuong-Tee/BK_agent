@@ -19,8 +19,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from app.core.routing_text import fold
-from skills.wayfinding.scripts import graph as graph_mod
-from skills.wayfinding.scripts.places import DATA, dist_m
+from mcp_servers.services.wayfinding import graph as graph_mod
+from mcp_servers.services.wayfinding.places import DATA, dist_m
 
 MAX_GAP = 40    # hai số bao quanh cách nhau quá xa thì nội suy không còn đáng tin
 NEAR_GAP = 8    # chỉ có một phía: lấy số gần nếu lệch không quá chừng này

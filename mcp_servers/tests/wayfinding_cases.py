@@ -30,7 +30,7 @@ CALENDARS = {
 
 def use_saved(monkeypatch, name: str) -> None:
     """Calendar ``name`` as the saved events, and the clock at NOW, for next_class."""
-    from skills.wayfinding.scripts import next_class
+    from mcp_servers.services.wayfinding import next_class
 
     rows = [{"id": f"e{i}", "title": title, "day": day, "start": start, "end": end, "room": room,
              **({"event_kind": kind} if kind else {})}

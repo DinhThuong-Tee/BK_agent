@@ -8,7 +8,7 @@ from skills.student_qa.scripts.regulations import retrieval
 from skills.student_qa.scripts.regulations.search import ARCHIVE_NAME, EXTERNAL_NAME
 from skills.student_qa.scripts.service import STEERING, StudentAdvisoryService
 from skills.timetable_lookup.scripts import lookup
-from skills.wayfinding.scripts import directions
+from mcp_servers.services.wayfinding import directions
 
 
 @pytest.mark.parametrize("args, session", [

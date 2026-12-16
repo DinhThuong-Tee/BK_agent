@@ -13,7 +13,7 @@ from __future__ import annotations
 from pydantic import Field
 
 from app.core.skills.api import AgentTool, ToolArguments
-from skills.wayfinding.scripts import directions, next_class, places
+from mcp_servers.services.wayfinding import directions, next_class, places
 
 IMAGE_BASE = "http://127.0.0.1:8000"
 

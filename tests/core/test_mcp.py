@@ -307,17 +307,25 @@ def test_array_and_enum_params():
 
 @pytest.mark.real_paths
 def test_skill_md_names_exactly_its_mcp_tools():
-    """A skill folder keeps its code; its SKILL.md names the MCP tools of mcp_servers/<folder>/ (owner, 2026-12-09)."""
+    """A skill's SKILL.md names the MCP tools of mcp_servers/<folder>/ (owner, 2026-12-09). While the tools move to
+    the server ``mcp_servers`` (owner, 2026-12-16, docs/mcp_server_plan.md) it may also name that server's tools,
+    and each of those must be a tool the new registry loads."""
     import re
     from pathlib import Path
 
+    from mcp_servers.core.config import Config
+    from mcp_servers.core.registry import load
+
     root = Path(__file__).resolve().parents[2]
+    new_server = {f"mcp__mcp_servers__{name}" for name in load(Config()).names()}
     for server in catalog.list_servers():
         skill_md = root / "skills" / server["name"] / "SKILL.md"
         if not skill_md.is_file():
             continue  # a server of the student's own, not a skill's
         named = set(re.findall(r"`(mcp__[a-z0-9_]+)`", skill_md.read_text(encoding="utf-8")))
-        assert named == {tool["full_name"] for tool in server["tools"]}, server["name"]
+        moved = {name for name in named if name.startswith("mcp__mcp_servers__")}
+        assert moved <= new_server, (server["name"], moved - new_server)
+        assert named - moved == {tool["full_name"] for tool in server["tools"]}, server["name"]
     for folder in (root / "skills").iterdir():
         assert not list(folder.rglob("*.yaml")) or folder.name == "__pycache__", f"MCP tools live in mcp_servers/, not {folder}"
 

@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 from app.core.clock import now_local
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.wayfinding.scripts import places
+from mcp_servers.services.wayfinding import places
 
 PHRASE = re.compile(r"(?i)(?<![\w])(?:lớp học|lop hoc|lớp|lop|buổi học|buoi hoc|tiết học|tiet hoc|tiết|tiet|giờ học|gio hoc)"
                     r"\s+(?:tiếp theo|tiep theo|kế tiếp|ke tiep|sắp tới|sap toi|tiếp|tiep|sau)(?![\w])"

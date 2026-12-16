@@ -9,7 +9,7 @@ import pytest
 def _isolate_tool_data(tmp_path, monkeypatch):
     from skills.personal_calendar.scripts import telegram_calendar
     from skills.study_profile.scripts import private_graph
-    from skills.wayfinding.scripts import render
+    from mcp_servers.services.wayfinding import render
 
     monkeypatch.setattr(render, "OUT", tmp_path / "wayfinding" / "out")
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")

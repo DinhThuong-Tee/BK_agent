@@ -1,4 +1,4 @@
-"""GET /v1/wayfinding/image/{id}: the route image /chiduong drew (skills/wayfinding/scripts/render.py).
+"""GET /v1/wayfinding/image/{id}: the route image /chiduong drew (mcp_servers/services/wayfinding/render.py).
 
 Read only. The id is the 20-hex hash render.image_id made; anything else is a 404, so no path outside
 data/wayfinding/out/ can be asked for. Serving an image marks it opened (render.mark_used), so image_cleanup.py
@@ -9,7 +9,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
-from skills.wayfinding.scripts import render
+from mcp_servers.services.wayfinding import render
 
 router = APIRouter(prefix="/v1/wayfinding", tags=["wayfinding"])
 

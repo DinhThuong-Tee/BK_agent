@@ -181,7 +181,7 @@ class QuickRepliesAction(BaseModel):
 
 
 class RouteMapAction(BaseModel):
-    """The walking-route image of the wayfinding skill (skills/wayfinding/scripts/render.py), drawn on this machine from OSM data;
+    """The walking-route image of the wayfinding skill (mcp_servers/services/wayfinding/render.py), drawn on this machine from OSM data;
     ``maps_url`` is only a link the student may open."""
     type: Literal["route_map"]
     image_url: str

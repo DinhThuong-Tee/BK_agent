@@ -1,11 +1,11 @@
 """Tool ``get_directions`` (skill wayfinding). Same result as the app's ``get_directions``
 (skills/wayfinding/scripts/api_tools.py, deprecated). The route image is drawn into data/wayfinding/out, which the
-app serves at /v1/wayfinding/image/<id>; its address uses the app's fixed URL (``Config.app_url``). The routing code
-stays in skills/wayfinding/scripts/ until it moves to mcp_servers/services/ (docs/mcp_server_plan.md, bước 4a).
+app serves at /v1/wayfinding/image/<id>; its address uses the app's fixed URL (``Config.app_url``). The routing code is
+mcp_servers/services/wayfinding/directions.py.
 """
 from __future__ import annotations
 
-from skills.wayfinding.scripts import directions
+from mcp_servers.services.wayfinding import directions
 
 
 def run(arguments: dict, context) -> dict:

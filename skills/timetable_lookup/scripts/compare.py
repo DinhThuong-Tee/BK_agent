@@ -17,7 +17,7 @@ from app.core.routing_text import fold
 from app.core.timeutil import period_span, rrule_weekdays
 from skills.academic_registration.scripts import task_registration, timetable
 from skills.personal_calendar.scripts.models import is_class_event
-from skills.wayfinding.scripts import next_class
+from mcp_servers.services.wayfinding import next_class
 
 WORDS = ("doi chieu", "so sanh", "kiem tra thay doi", "cap nhat")
 DAY_NAMES = next_class.WEEKDAYS

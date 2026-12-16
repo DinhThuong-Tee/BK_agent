@@ -4,7 +4,7 @@ Bắt lỗi nối điểm vào mảnh rời của đồ thị: Sân vận độn
 mọi nơi (review skill 2026-12-08)."""
 import unittest
 
-from skills.wayfinding.scripts import graph, places
+from mcp_servers.services.wayfinding import graph, places
 
 
 class EveryPlaceIsReachable(unittest.TestCase):

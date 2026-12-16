@@ -11,8 +11,8 @@ from app.core.chat import api as chat_api
 from app.core.chat import commands
 from app.core.tasks import intents as task_intents
 from app.main import app
-from skills.wayfinding.scripts import addresses, directions, next_class, places, render
-from skills.wayfinding.scripts import graph as graph_mod
+from mcp_servers.services.wayfinding import addresses, directions, next_class, places, render
+from mcp_servers.services.wayfinding import graph as graph_mod
 
 
 @pytest.fixture(autouse=True)

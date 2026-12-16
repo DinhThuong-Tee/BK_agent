@@ -44,7 +44,7 @@ mcp_servers/
   api/   health (/healthz, /readyz) metrics (/metrics) jobs (/jobs/{id})
   tools/_template/          # *.tmpl, scripts/new_tool.py chép ra
   tools/<tool>/             # tool.yaml, handler.py, __init__.py, tests/
-  services/<miền>/          # (đợt chuyển) logic thuần từ skills/*/scripts
+  services/<miền>/          # logic thuần chuyển từ skills/*/scripts (wayfinding đã chuyển)
   scripts/  new_tool (đã có), build_skill_map, lint_skills (bước 5)
   tests/                    # registry, executor, sandbox, upstream, giao thức, server, cấu trúc
   <server>/server.yaml …    # catalog cũ của tab MCP; app/core/mcp/catalog.py bỏ qua thư mục không có server.yaml
@@ -110,7 +110,7 @@ Registry: chế độ runtime loại tool lỗi, ghi log và `/readyz` + `ping` 
 |---|---|---|---|
 | 1 | Kiểm kê | xong | Mục «Kiểm kê» |
 | 2–3 | Khung: registry, executor, chuẩn lỗi, sandbox, jobs, upstream, giao thức, health/metrics/jobs, `ping`, `_template`, `new_tool.py` | xong | 68 test `mcp_servers/`. Server chạy thật ở 8001; cổng bận thì thoát 1 |
-| 4a | Chuyển wayfinding (`find_place`, `get_directions`, `next_class`) | xong phần tool; chờ chủ dự án xác nhận để chuyển module logic | Ba thư mục tool, `runs: local`. Characterization test ghim kết quả code cũ, rồi so handler mới với `api_tools.py` cũ trên 9 địa điểm, 9 tuyến × 5 lịch mẫu, và đầu vào sai bị từ chối như pydantic cũ (80 test). `api_tools.py` ghi deprecated, không đổi. Handler còn gọi `skills/wayfinding/scripts/` (`places`, `directions`, `next_class`): chuyển chúng sang `mcp_servers/services/wayfinding/` là xóa tệp cũ, nên chờ xác nhận. Ảnh tuyến đường vẽ vào `data/wayfinding/out`, app 8000 phục vụ; `next_class` tự đọc hai kho SQLite (migration an toàn nhiều tiến trình) |
+| 4a | Chuyển wayfinding (`find_place`, `get_directions`, `next_class`) | xong | Ba thư mục tool, `runs: local`, characterization test + so tương đương với `api_tools.py` cũ (80 test). Chủ dự án xác nhận (2026-12-16): logic `places`, `graph`, `addresses`, `directions`, `render`, `next_class`, `transfers` chuyển sang `mcp_servers/services/wayfinding/` (không façade; app, `timetable_lookup`, test và tài liệu sửa theo). `skills/wayfinding/scripts/` còn phần app chạy (route từ khóa, `show_directions`, `api_tools.py` deprecated, route ảnh, dọn ảnh, hook) cho đợt 4g. Server còn import code skill ở `next_class`/`transfers` (lịch): ghi trong `SKILL_IMPORTS_LEFT` của `mcp_servers/tests/test_structure.py`, danh sách chỉ được giảm |
 | 4b | study_profile, timetable_lookup | chưa | |
 | 4c | academic_progress, academic_registration | chưa | Đọc cổng là `runs: app` |
 | 4d | personal_calendar | chưa | `scratch` của lượt: vòng agent giữ chạy trong tiến trình (rủi ro R2) |
@@ -124,6 +124,8 @@ Registry: chế độ runtime loại tool lỗi, ghi log và `/readyz` + `ping` 
 | 8 | README bàn giao | chưa | |
 
 ## Rủi ro
+
+- R0 (tiêu chí của chủ dự án, 2026-12-16: script dài thành server FastAPI, code hạn chế trong skill để tránh bị chèn mã độc): server không được chạy code nằm trong thư mục skill. Lúc chuyển còn vài import (`SKILL_IMPORTS_LEFT`, chỉ giảm); xong đợt 4g thì danh sách rỗng và `skills/` không còn `.py`. Skill tải lên vẫn chỉ chạy script trong sandbox WASI không mạng; cho script đó gọi API là quyết định riêng của chủ dự án.
 
 - R1: tool `runs: app` chỉ chạy khi app đang chạy; `ping`/`readyz` báo trạng thái app (`app_upstream`).
 - R2: `read_schedule`/`find_free_slots` dùng `scratch` của lượt; vòng agent của app giữ bản trong tiến trình, client

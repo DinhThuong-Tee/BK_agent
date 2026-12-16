@@ -9,7 +9,8 @@ import pytest
 
 from app.core.tasks import task_agent
 from skills.academic_registration.scripts import task_registration
-from skills.wayfinding.scripts import directions, next_class, task_transfers, transfers
+from mcp_servers.services.wayfinding import directions, next_class, transfers
+from skills.wayfinding.scripts import task_transfers
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 10, 1, 9, 0, tzinfo=TZ)

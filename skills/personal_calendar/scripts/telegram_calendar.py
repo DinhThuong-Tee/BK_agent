@@ -379,7 +379,7 @@ def delete_events(matches, series=False):
 
 
 # A HUST room code ends in its room number: D9-105, TC-208, D3-5-301 (floor = room number // 100; floor 1 is the ground
-# floor, as skills/wayfinding/scripts/places.floor_of counts it; that skill cannot be imported here).
+# floor, as mcp_servers/services/wayfinding/places.floor_of counts it; that skill cannot be imported here).
 ROOM_NUMBER = re.compile(r"(?<![\w])[A-Za-z]{1,3}\d{0,2}(?:-\d{1,2})?[-\s.]+(\d{3,4})[A-Za-z]?(?![\w])")
 
 
