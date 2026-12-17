@@ -414,3 +414,35 @@ def test_a_streamed_answer_cut_at_the_token_limit_says_so(main_path, monkeypatch
     (result, _), _, _ = listened(lambda: run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}),
                                              goal='TKB lớp IT3080'))
     assert result.answer == 'Lớp IT3080 học' + agent_answer.CUT_OFF and result.task_status == 'partial'
+
+
+def test_a_failed_tool_call_reaches_the_answer_model_with_its_message(main_path, monkeypatch):
+    """The model was asked what a tool reported and said "no error came back" (live trace 2026-12-17, the same two
+    calls): the failed call's message, as the mcp_servers server refused it, now reaches it."""
+    writer = Writer(monkeypatch, text='Ngày sai định dạng nên tool báo lỗi; 24/12/2026 là tuần 17.')
+    tool = 'mcp__mcp_servers__school_week'
+    result, state = run(monkeypatch, (tool, {'day': 'ngay-khong-hop-le'}), (tool, {'day': '2026-12-24'}),
+                        ('finish', {}), goal='Gọi school_week với ngày sai xem báo lỗi gì, rồi với 2026-12-24')
+    assert result.task_status == 'done' and state['agent_run']['status'] == 'completed'  # the run went on
+    payload = json.loads(writer.sent[0]['messages'][1]['content'])
+    [failed] = payload['failed_calls']
+    assert failed['tool'] == tool and failed['arguments'] == {'day': 'ngay-khong-hop-le'}
+    assert 'ngay-khong-hop-le' in failed['error'] and 'school_week' in failed['error']  # the server's own words
+    assert payload['failed_note'] == agent_answer.FAILED_NOTE and payload['results']  # the good call's result too
+    assert agent_answer.WRITE_TASK in writer.sent[0]['messages'][0]['content']  # the task itself is unchanged
+
+
+def test_without_a_failure_the_answer_model_gets_no_failed_calls(main_path, monkeypatch):
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: ('| IT3080 | Thứ 3 |', 'done'))
+    writer = Writer(monkeypatch)
+    run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('finish', {}), goal='Lớp IT3080 học khi nào?')
+    payload = json.loads(writer.sent[0]['messages'][1]['content'])
+    assert 'failed_calls' not in payload and 'failed_note' not in payload
+
+
+def test_quiet_tools_failures_are_not_the_answers_business():
+    trace = [{'tool': 'memory', 'error': 'Bộ nhớ đầy.'}, {'tool': 'skill_view', 'error': 'Không có tệp.'},
+             {'tool': 'read_timetable', 'arguments': {'query': 'A'}, 'error': 'Không thấy.'},
+             {'tool': 'read_timetable', 'arguments': {'query': 'B'}, 'result': {'text': 'ok'}}]
+    assert agent_answer.failed_calls(trace) == [{'tool': 'read_timetable', 'arguments': {'query': 'A'},
+                                                 'error': 'Không thấy.'}]

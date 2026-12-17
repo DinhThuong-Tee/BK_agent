@@ -9,6 +9,9 @@ The calendar loop without the flag shows the tools' results as they are (runtime
    first, then the agent model's part from the other results, told that the first part is already answered.
 A read marked ``AgentTool.verbatim`` (the ctt-sis marks, the QLĐT summary, the training programme) is shown as it is,
 after the skill's own answer: the agent model writes only from the other results, or not at all when there are none.
+A tool call of the run that failed (its ``error``, the tool's own words for the model) reaches the agent model as
+``failed_calls`` with ``FAILED_NOTE``, only when there is one: the model can say what the tool reported instead of
+"no result was returned" (2026-12-17); a turn without a failure sends what it always did.
 An answer the model stopped at ``MAX_TOKENS`` says so and ends ``partial``, never «Đã hoàn tất» (2026-12-15).
 The model is told the results are data and that nothing was saved or sent: actions still go through drafts. While the
 chat stream listens, the agent model's text is shown as it is written, its last words held back (``shown``).
@@ -60,6 +63,20 @@ ANSWERED_ABOVE = ('Phần của goal mà answered_above đã trả lời đứng
                   'nhắc lại, không nói là chưa làm được phần đó; chỉ viết phần từ results.')
 
 
+# Lower case after the first word: the note goes through redact_user_data, which takes two capitalised words
+# ("Lần gọi") for a person's name.
+FAILED_NOTE = ('failed_calls: các lần gọi tool trong lượt này bị lỗi, error là lời báo của chính tool; nhắc tới '
+               'chúng khi goal hỏi về lỗi đó, hoặc khi vì lỗi mà thiếu phần goal cần: nêu ngắn gọn tool đó báo gì, '
+               'không đoán thêm nguyên nhân; lần gọi lỗi đã được gọi lại thành công thì không cần nhắc, trừ khi goal hỏi.')
+QUIET_TOOLS = ('memory', 'skill_view')  # their failures are not the student's business (no memory talk in answers)
+
+
+def failed_calls(trace: list[dict]) -> list[dict]:
+    """The run's tool calls that failed, as the agent model reads them: tool, arguments, the tool's message."""
+    return [{key: item[key] for key in ('tool', 'arguments', 'error') if item.get(key) is not None}
+            for item in trace if item.get('error') and item.get('tool') and item['tool'] not in QUIET_TOOLS]
+
+
 def shown(partial: str) -> str:
     """The part of a growing answer that may be shown: the last STREAM_HOLD characters held back, cut at a space."""
     cut = len(partial) - STREAM_HOLD
@@ -90,7 +107,7 @@ def _read_stream(chunks, before: str) -> tuple[str, str | None]:
 
 
 def write(goal: str, results: list[str], answered_above: str | None = None, attachment: str = '',
-          earlier: list[str] | None = None):
+          earlier: list[str] | None = None, failed: list[dict] | None = None):
     """The agent model's answer from the shown results (``WRITE_TASK``); ``answered_above``: the part of the turn a
     skill already answered (shown first), so the model writes only the rest; ``attachment``: the text read from the
     file the chat holds (an image's OCR), which the step model saw too: without it, "đọc ảnh" was answered with
@@ -106,6 +123,8 @@ def write(goal: str, results: list[str], answered_above: str | None = None, atta
         data['earlier_results'] = earlier
     if answered_above:
         data.update(answered_above=answered_above, note=ANSWERED_ABOVE)
+    if failed:
+        data.update(failed_calls=failed, failed_note=FAILED_NOTE)
     streaming = progress.listening()
     before = answered_above + '\n\n' if answered_above else ''
     with tracing.naming('agent-answer'):
@@ -136,6 +155,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     """The ChatResponse of a main-path run that the model finished; ``attachment``: see ``write``; ``earlier``: what
     the conversation's earlier questions read (agent/read_cache.py ``for_answer``), for the agent model's part."""
     found = answering_tool(trace)
+    failed = failed_calls(trace)
     shown_reads = [item for item in trace
                    if item.get('result') is not None and agent_tools.shows_result(item['tool'])
                    and getattr(agent_tools.skill_tool(item['tool']), 'answer', None) is None]
@@ -150,7 +170,8 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     if not above:
         progress.report(progress.answer_title())  # the model's line for its finish, else "Soạn câu trả lời"
         progress.checkpoint()  # Dừng: the results are read, the answer model is not called yet
-        return progress.interruptible(lambda: write(goal, others, attachment=attachment, earlier=earlier))
+        return progress.interruptible(lambda: write(goal, others, attachment=attachment, earlier=earlier,
+                                                    failed=failed))
     if own is not None and not as_is and not others:
         return own
     # The app's own text (the tables as read: their links stay clickable) and the skill's answer, kept whole.
@@ -164,7 +185,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     progress.report('Soạn phần trả lời còn lại')
     progress.checkpoint()
     rest = progress.interruptible(lambda: write(goal, others, answered_above=above, attachment=attachment,
-                                                earlier=earlier))
+                                                earlier=earlier, failed=failed))
     if links is not None or own is None:
         links = list(dict.fromkeys([*(links or []), *source_links(*as_is), *(rest.links or [])]))
     status = rest.task_status if rest.task_status == 'partial' else shown_answer.task_status
