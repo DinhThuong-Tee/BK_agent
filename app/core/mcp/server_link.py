@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from app.core import win_job
+from app.core import tracing, win_job
 
 logger = logging.getLogger(__name__)
 
@@ -127,7 +127,20 @@ def _failure(text: str, code: str = "UNAVAILABLE") -> dict:
 
 def call(tool: str, arguments: dict) -> dict:
     """Run one tool of the server: ``{'failed', 'data', 'text', 'code'}``; ``data`` is its structured result,
-    ``text`` the message (and hint) of a failure."""
+    ``text`` the message (and hint) of a failure. In the turn's trace it is a span under the agent's tool span
+    (app/core/tracing.py ``within``): the request to 8001, its outcome, and a failure as ERROR with its message."""
+    with tracing.observe(f"{SERVER}/{tool}", as_type="tool", input=tracing.content(arguments),
+                         metadata={"server": SERVER, "endpoint": f"/tools/{tool}"}) as seen:
+        answer = _call(tool, arguments)
+        if answer["failed"]:
+            seen.update(level="ERROR", status_message=f"{answer['code']}: {tracing.redact(answer['text'])[:500]}"
+                        if tracing.full_content() else answer["code"], metadata={"code": answer["code"]})
+        else:
+            seen.update(output=tracing.content(answer["data"]))
+        return answer
+
+
+def _call(tool: str, arguments: dict) -> dict:
     import httpx
 
     manifest = manifests().get(tool) or {}

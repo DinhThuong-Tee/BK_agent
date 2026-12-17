@@ -317,7 +317,7 @@ def _answered_call(work, now, views, persist):
             try:
                 result = agent_tools.execute_read(name, tool.arguments.model_validate(call['arguments']), work, now)
             except (ToolRetry, ValidationError) as exc:
-                traced.update(level='ERROR', status_message=type(exc).__name__)
+                traced.update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': name, 'arguments': call['arguments'],
                               'error': str(exc) if isinstance(exc, ToolRetry) else 'Đầu vào không hợp lệ.'})
             else:
@@ -396,21 +396,22 @@ def _read_batch(calls, state, work, now) -> list[tuple]:
     """(result, kept entry, error) of each read, in order. The same call of a reusable tool in one of the last
     questions gets its kept result (agent/read_cache.py); the others run at the same time, each in a copy of the
     turn's context; one read alone runs as it always did."""
-    def one(name, arguments):
+    def one(name, arguments, traced=tracing.NOTHING):
         try:
-            return agent_tools.execute_read(name, arguments, work, now), None
+            with tracing.within(traced):  # what the tool runs (an MCP call, a search) nests under its span
+                return agent_tools.execute_read(name, arguments, work, now), None
         except Exception as exc:  # handed back with the read it belongs to
             return None, exc
 
     kept = [read_cache.reusable(state, name, arguments.model_dump(mode='json'), now) for name, arguments, *_ in calls]
     todo = [index for index, entry in enumerate(kept) if entry is None]
     if len(todo) == 1:
-        name, arguments = calls[todo[0]][:2]
-        ran = {todo[0]: progress.interruptible(lambda: one(name, arguments))}
+        name, arguments, traced = calls[todo[0]][:3]
+        ran = {todo[0]: progress.interruptible(lambda: one(name, arguments, traced))}
     elif todo:
         def all_reads():
             with ThreadPoolExecutor(max_workers=len(todo), thread_name_prefix='agent-read') as pool:
-                futures = {index: pool.submit(contextvars.copy_context().run, one, *calls[index][:2]) for index in todo}
+                futures = {index: pool.submit(contextvars.copy_context().run, one, *calls[index][:3]) for index in todo}
                 return {index: future.result() for index, future in futures.items()}
         ran = progress.interruptible(all_reads)
     else:
@@ -494,8 +495,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             break
         try:
             args = tool.arguments.model_validate(decision.arguments)
-        except ValidationError:
-            tool_trace[0].update(level='WARNING', status_message='invalid arguments')
+        except ValidationError as exc:
+            tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
             record(work, {'tool': decision.tool, 'error': 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng.'}, note)
             persist()
             continue
@@ -533,9 +534,11 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             try:
                 agent_tools.check_call(decision.tool, values)
             except ToolRetry as exc:
+                tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': decision.tool, 'arguments': values, 'error': str(exc)}, note)
                 persist()
                 continue
+            tool_trace[0].update(metadata={'awaiting_approval': True})
             card = agent_calls.ask(work, decision.tool, values, target, tool.description, now)
             work['status'] = 'awaiting_call'
             persist()
@@ -544,14 +547,17 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return result
         if agent_tools.drafts(decision.tool):  # draft_calendar, draft_registration, open_request_form: the run ends here
             try:
-                made = agent_tools.make_draft(decision.tool, args, work, now)
+                with tracing.within(tool_trace[0]):
+                    made = agent_tools.make_draft(decision.tool, args, work, now)
                 if made.intent is not None and made.intent.action == 'resume' and not state.get('pending'):
                     raise ToolRetry('Không có bản nháp nào đang chờ.')  # show_waiting_draft with nothing waiting
             except ToolRetry as exc:  # a slot that is not in the latest search: the model chooses again
+                tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': decision.tool, 'arguments': args.model_dump(mode='json'), 'error': str(exc)}, note)
                 persist()
                 continue
             except ToolStop as exc:  # the calendar changed under the draft: nothing is drafted
+                tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
                 work['status'] = 'needs_information'
                 persist()
                 return reply(str(exc), 'needs_information')
@@ -594,14 +600,14 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             if isinstance(error, ToolRetry):
                 # The tool's own words for the model (Google not readable: read this computer, or ask); the run goes
                 # on (T-WF-10, T-X-07). No upstream exception text or secret-bearing URLs enter the transcript.
-                traced.update(level='ERROR', status_message=type(error.__cause__ or error).__name__)
+                traced.update(level='ERROR', status_message=tracing.failure(error))
                 record(work, {'tool': name, 'arguments': call_args.model_dump(mode='json'), 'error': str(error)}, call_note)
                 if traced is not tool_trace[0]:
                     traced.end()
                 failed = True
                 continue
             if error is not None:
-                traced.update(level='ERROR', status_message=type(error).__name__)
+                traced.update(level='ERROR', status_message=tracing.failure(error))
                 # No upstream exception text or secret-bearing URLs enter the transcript.
                 for _, _, other, _ in calls[1:]:
                     other.end()  # the parallel reads' spans; the decision's own ends with the run

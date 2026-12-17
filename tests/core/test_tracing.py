@@ -37,11 +37,21 @@ def spans(monkeypatch):
         monkeypatch.setattr(tracing, "_client", client)
         monkeypatch.setattr(tracing, "_client_key", (public, "sk-lf-test", url))
 
+        made.append(client)
+
         def finished():
             client.flush()
             return {span.name: span for span in exporter.get_finished_spans()}
         return finished
-    return use
+    made = []
+    yield use
+    # Stop each client's upload threads: left running, they call time.monotonic, which a later test patches with a
+    # fixed list of values (test_agent_runtime's time budget) and then finds used up.
+    for client in made:
+        try:
+            client.shutdown()
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def attr(span, key):
@@ -96,7 +106,7 @@ def test_a_turn_records_init_steps_model_calls_and_tools_in_order(spans):
     assert found["agent-init"].end_time <= found["Đọc lịch 01/12–07/12 (trên máy)"].start_time
     assert attr(found["agent-decide"], "type") == "generation"
     assert attr(found["agent-decide"], "model.name") == "qwen2.5:7b"
-    assert json.loads(attr(found["agent-decide"], "usage_details")) == {"input": 12, "output": 3}
+    assert json.loads(attr(found["agent-decide"], "usage_details")) == {"input": 12, "output": 3, "total": 15}
     assert "read_schedule" in attr(found["agent-decide"], "output")
     assert attr(found["Đọc lịch 01/12–07/12 (trên máy)"], "output") == "3 lịch"
     assert "Tìm giờ học tối mai" in attr(turn, "input")

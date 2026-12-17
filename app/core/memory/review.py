@@ -138,4 +138,5 @@ def after_turn(session: str | None) -> None:
             with _running_lock:
                 _running.discard(session)
 
-    threading.Thread(target=work, name="memory-after-turn", daemon=True).start()
+    # In the turn's trace and session (app/core/tracing.py ``carried``), not a trace of its own.
+    threading.Thread(target=tracing.carried("memory-after-turn", work), name="memory-after-turn", daemon=True).start()

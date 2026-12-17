@@ -55,7 +55,7 @@ async def lifespan(app):
         await run_in_threadpool(telegram_calendar.stop_worker)
         await run_in_threadpool(close_portal)
         await run_in_threadpool(ollama_setup.stop)  # Ollama runs only with the app (data/ollama)
-        await run_in_threadpool(tracing.flush)  # the last turns' traces, before the process ends
+        await run_in_threadpool(tracing.shutdown)  # the last turns' traces, before the process ends
 
 
 app = FastAPI(title="BK-Agent API", version="0.2.0", lifespan=lifespan)
