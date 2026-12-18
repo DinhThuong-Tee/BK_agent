@@ -21,7 +21,8 @@ from app.core.tasks.helpers import now_local
 from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.connections import google_calendar
 from app.skill_runtime.personal_calendar import telegram_calendar
-from app.skill_runtime.personal_calendar.google_mirror import GOOGLE_OFF, GOOGLE_OVERWRITE_DECLINED, GOOGLE_OVERWRITE_NOW
+from app.skill_runtime.personal_calendar.google_mirror import (GOOGLE_OFF, GOOGLE_OVERWRITE_DECLINED, GOOGLE_OVERWRITE_NOW,
+                                                            GoogleMirrorMixin)
 
 # Set by before_intent for this turn only: a new reminder that names no channel also goes to Google (when connected).
 ALSO_GOOGLE_TURN = "calendar_also_google_turn"
@@ -112,16 +113,19 @@ class CalendarTurnsMixin:
         """Told once under the next answer: reminders missed while the app was off, paused or Telegram failed
         (skill_specs 7.3 E6/E8), and a Telegram error that is still there (told again only when it changes)."""
         notes = []
-        missed = telegram_calendar.missed_for_chat(now_local())
+        now = now_local()
+        missed = telegram_calendar.missed_for_chat(now)
         if missed:
             why = {'skipped': 'chưa gửi (app tắt, đang tạm dừng nhắc hoặc Telegram chưa kết nối lúc đó)',
                    'failed_exhausted': 'gửi lỗi 5 lần', 'unknown': 'chưa rõ đã tới Telegram chưa'}
             lines = [f"• {row['title']}: {datetime.fromisoformat(row['occurrence']).astimezone(LOCAL_TZ):%H:%M %d/%m} — "
                      f"{why.get(row['status'], row['status'])}" for row in missed[:10]]
             more = f"\n… và {len(missed) - 10} lần nhắc khác." if len(missed) > 10 else ''
-            # Google reminds even with this computer off: offer it for reminders that are Telegram-only.
+            # Google reminds even with this computer off: offer it for reminders that are Telegram-only and still have
+            # an occurrence ahead (a reminder already past has nothing left to put on Google).
             offer = ('\nĐể không lỡ khi máy tắt, nhắn “đưa tất cả lịch cũ lên Google” (Google nhắc cả khi máy tắt).'
-                     if google_calendar.has_session() and any(not event.get('google_copy') for event in telegram_calendar.all_events())
+                     if google_calendar.has_session() and any(not event.get('google_copy') and GoogleMirrorMixin.upcoming(event, now)
+                                                              for event in telegram_calendar.all_events())
                      else '')
             notes.append('⚠️ Có lời nhắc Telegram bạn có thể đã lỡ:\n' + '\n'.join(lines) + more + offer)
         error = telegram_calendar.last_error

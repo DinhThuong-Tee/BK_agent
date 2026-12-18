@@ -469,6 +469,19 @@ class MissedReminderNoticeTests(unittest.TestCase):
         self.assertIn('app tắt', first[0])
         self.assertEqual(self.notices({}, later), [])  # another chat is not told again
 
+    def test_the_google_offer_is_only_for_reminders_still_ahead(self):
+        tg.save_events([self.event])
+        later = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
+        offer = 'đưa tất cả lịch cũ lên Google'
+        with patch('app.skill_runtime.connections.google_calendar.has_session', return_value=True):
+            [note] = self.notices({}, later)
+            self.assertNotIn(offer, note)  # the missed reminder is past: nothing left to put on Google
+            tg.save_events([{**self.event, 'id': str(uuid4()), 'day': '2026-10-30'}])
+            with patch.object(tg, 'missed_for_chat', return_value=[{'title': 'Họp với thầy', 'status': 'skipped',
+                                                                       'occurrence': '2026-10-23T10:30:00+07:00'}]):
+                [note] = self.notices({}, later)
+        self.assertIn(offer, note)
+
     def test_a_sent_reminder_is_not_told(self):
         tg.save_events([self.event])
         self.connect()
