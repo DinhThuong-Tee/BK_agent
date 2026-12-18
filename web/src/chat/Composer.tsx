@@ -75,6 +75,9 @@ export const Composer = forwardRef<ComposerHandle, {
     if (!node) return;
     node.style.height = "auto";
     node.style.height = `${Math.min(node.scrollHeight, 170)}px`;
+    // A scrollbar only past 170 px: at a screen scale of 125% or a text size other than Vừa (layout/display.ts) the
+    // height rounds a fraction of a pixel below the text, and a scrollbar showed on a one-line box.
+    node.style.overflowY = node.scrollHeight > 171 ? "auto" : "hidden";
   }, [text]);
   useEffect(() => {
     if (!menuOpen) return;

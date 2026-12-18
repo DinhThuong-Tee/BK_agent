@@ -1,20 +1,28 @@
 // Conversation search (Ctrl+K): lists /v1/chat/sessions (a project's own in its chat); picking one opens it in the
 // chat page. The results are a plain list of buttons (Tab / arrow keys), not an ARIA listbox. The list comes a page
 // (50) at a time; "Xem thêm" loads the next. Each row can be deleted after askConfirm (layout/popup.ts).
+// Above the conversations, the commands that match (layout/commands.tsx, 2026-12-18): with an empty box the first few,
+// with ">" first only commands. Enter runs the first row; arrow keys move through commands and conversations alike.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { DELETE_CHAT, deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
+import { matchCommand, type Command } from "./commands";
 import { Icons } from "./icons";
 import { askConfirm } from "./popup";
 import { busyClass } from "./shimmer";
 
-export function SearchDialog({ open, projectId = null, onClose, onOpen, onDeleted }: {
+const FIRST_COMMANDS = 4;  // shown with an empty box
+const MAX_COMMANDS = 8;
+
+export function SearchDialog({ open, projectId = null, onClose, onOpen, onDeleted, commands = [] }: {
   open: boolean; projectId?: string | null; onClose: () => void; onOpen: (id: string) => void;
+  /** App actions listed above the conversations (layout/commands.tsx); running one closes the dialog. */
+  commands?: Command[];
   /** A conversation was deleted here (the chat page refreshes its list and leaves it if it was open). */
   onDeleted?: (id: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
-  const results = useRef<HTMLUListElement>(null);
+  const results = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [sessions, setSessions] = useState<Session[] | null>(null);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
@@ -64,14 +72,23 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
     }
   }, [open, load]);
 
+  const onlyCommands = query.trimStart().startsWith(">");
+  const commandQuery = onlyCommands ? query.trimStart().slice(1) : query;
+  const shownCommands = useMemo(() => {
+    const matching = commands.filter(command => matchCommand(command, commandQuery));
+    return matching.slice(0, commandQuery.trim() || onlyCommands ? MAX_COMMANDS : FIRST_COMMANDS);
+  }, [commands, commandQuery, onlyCommands]);
+  const runCommand = (command: Command) => { onClose(); command.run(); };
+
   const found = useMemo(() => {
+    if (onlyCommands) return [];
     const needle = query.trim().toLocaleLowerCase("vi");
     // Only the pages loaded so far are searched; "Xem thêm" brings older ones in.
     return (sessions ?? []).filter(item => item.title.toLocaleLowerCase("vi").includes(needle));
-  }, [query, sessions]);
+  }, [query, sessions, onlyCommands]);
 
   // Arrow keys move between the conversations themselves; the delete buttons are reached with Tab.
-  const rows = () => [...(results.current?.querySelectorAll<HTMLButtonElement>("button.search-result-open") ?? [])];
+  const rows = () => [...(results.current?.querySelectorAll<HTMLButtonElement>("button.search-command, button.search-result-open") ?? [])];
   const onFieldKey = (event: KeyboardEvent) => {
     if (event.key === "Enter") { event.preventDefault(); rows()[0]?.click(); }
     if (event.key === "ArrowDown") { event.preventDefault(); rows()[0]?.focus(); }
@@ -85,7 +102,8 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
   };
 
   // A failed load says so (with Thử lại) instead of "no conversations"; a list loaded earlier stays searchable.
-  const status = error && sessions === null ? null
+  const status = onlyCommands ? (shownCommands.length ? null : "Không có lệnh phù hợp")
+    : error && sessions === null ? null
     : sessions === null ? "Đang tải…"
     : found.length === 0 ? (sessions.length ? "Không có cuộc trò chuyện phù hợp" : "Chưa có cuộc trò chuyện nào") : null;
 
@@ -94,19 +112,31 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
             onClick={event => { if (event.target === dialog.current) onClose(); }}>
       <div className="search-field">
         {Icons.search}
-        <input ref={field} type="search" placeholder={projectId ? "Tìm cuộc trò chuyện trong dự án…" : "Tìm cuộc trò chuyện…"}
+        <input ref={field} type="search"
+               placeholder={projectId ? "Tìm cuộc trò chuyện trong dự án, hoặc gõ > để chạy lệnh…" : "Tìm cuộc trò chuyện, hoặc gõ > để chạy lệnh…"}
                aria-label="Tìm cuộc trò chuyện" autoComplete="off" value={query}
                onChange={event => setQuery(event.target.value)} onKeyDown={onFieldKey} />
       </div>
-      <div className="search-results">
-        {error && (
+      <div ref={results} className="search-results" onKeyDown={onResultsKey}>
+        {shownCommands.length > 0 && (
+          <div role="group" aria-label="Lệnh" className="search-commands">
+            <p className="search-section">Lệnh</p>
+            {shownCommands.map(command => (
+              <button key={command.id} type="button" className="search-command" onClick={() => runCommand(command)}>
+                {command.icon}<span>{command.label}</span><small>{command.group}</small>
+              </button>
+            ))}
+          </div>
+        )}
+        {!onlyCommands && shownCommands.length > 0 && <p className="search-section">Cuộc trò chuyện</p>}
+        {error && !onlyCommands && (
           <p className="search-empty" role="alert">
             {error} {sessions === null && <button type="button" className="search-retry" onClick={load}>Thử lại</button>}
           </p>
         )}
         {status && <p className={busyClass("search-empty", status)}>{status}</p>}
         {found.length > 0 && (
-          <ul ref={results} className="search-result-list" aria-label="Kết quả tìm kiếm" onKeyDown={onResultsKey}>
+          <ul className="search-result-list" aria-label="Kết quả tìm kiếm">
             {found.map(item => (
               <li key={item.id} className="search-result-row">
                 <button type="button" className="search-result-open" onClick={() => onOpen(item.id)}>{Icons.chat}<span>{item.title}</span></button>
@@ -116,7 +146,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
             ))}
           </ul>
         )}
-        {sessions !== null && nextOffset !== null && (
+        {!onlyCommands && sessions !== null && nextOffset !== null && (
           <button type="button" className="search-more" disabled={loadingMore} onClick={loadMore}>
              {loadingMore ? <span className="shimmer">Đang tải…</span> : "Xem thêm cuộc trò chuyện cũ hơn"}
           </button>

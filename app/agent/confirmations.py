@@ -28,6 +28,41 @@ def draft_hash(pending: dict) -> str:
     return hash_payload(draft_payload(pending))
 
 
+CALENDAR_OPS = {"calendar_add": "add", "calendar_update": "update", "calendar_delete": "delete"}
+MAX_CHANGES = 20
+
+
+def _when(value, day=None) -> str | None:
+    """An event time as local ISO text. A reminder on this computer keeps ``day`` and a time ("09:00:00"), a Google
+    event ``{"dateTime"|"date": …}``, and an older record a whole ISO string."""
+    if isinstance(value, dict):
+        value = value.get("dateTime") or value.get("date")
+    if not isinstance(value, str) or not value:
+        return None
+    if "T" not in value and len(value) <= 8 and isinstance(day, str) and day:
+        value = f"{day[:10]}T{value}"
+    return value[:40]
+
+
+def draft_changes(pending: dict) -> list[dict]:
+    """The calendar events a draft adds, changes or deletes, for the confirm card's list and week view: only title
+    and times, read from the snapshot the hash covers (``prepared`` / ``delete_targets``). Other drafts: []."""
+    intent = pending.get("intent") or {}
+    op = CALENDAR_OPS.get(intent.get("action"))
+    if op is None:
+        return []
+    events = pending.get("delete_targets") if op == "delete" else pending.get("prepared")
+    changes = []
+    for event in events or []:
+        if not isinstance(event, dict) or not str(event.get("title") or "").strip():
+            continue
+        changes.append({"op": op, "title": str(event["title"])[:200],
+                        "start": _when(event.get("start"), event.get("day")),
+                        "end": _when(event.get("end"), event.get("end_day") or event.get("day")),
+                        "weekly": bool(event.get("recurrence") or event.get("weekdays"))})
+    return changes[:MAX_CHANGES]
+
+
 def confirm_action(pending: dict, now: datetime) -> dict:
     """Start (or restart) the confirmation window and describe the buttons for this draft."""
     pending["expires_at"] = (now + DRAFT_TTL).isoformat()
@@ -39,7 +74,8 @@ def confirm_action(pending: dict, now: datetime) -> dict:
     dropped = "Xác nhận hủy học phần" if intent.get("action") == "course_register" else "Xác nhận hủy lớp"
     label = "Chốt thay thế" if conflict else ("Xác nhận xóa" if deleting else (dropped if dropping else "Xác nhận"))
     return {"type": "confirm_draft", "draft_id": pending["id"], "expires_at": pending["expires_at"],
-            "draft_hash": draft_hash(pending), "confirm_label": label, "danger": conflict or deleting or dropping}
+            "draft_hash": draft_hash(pending), "confirm_label": label, "danger": conflict or deleting or dropping,
+            "changes": draft_changes(pending)}
 
 
 def allow_label(confirm_label: str) -> str:

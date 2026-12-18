@@ -11,6 +11,8 @@ export type ActionOf<T extends ActionType> = Extract<ChatAction, { type: T }>;
 export type Citation = Schemas["Citation"];
 /** One step of a turn (app/core/progress.py): shown while it runs and saved with the answer. */
 export type TurnStep = Schemas["TurnStep"];
+/** One calendar event a draft adds, changes or deletes (app/agent/confirmations.draft_changes). */
+export type DraftChange = Schemas["DraftChange"];
 
 export type ChatBody = {
   question: string;

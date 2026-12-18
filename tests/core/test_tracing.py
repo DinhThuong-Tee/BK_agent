@@ -174,3 +174,24 @@ def test_the_chat_endpoint_traces_each_turn(spans):
     step = "Tra cứu quy chế sinh viên: “Điều kiện xét tốt nghiệp là gì?”"
     assert step in found and attr(found[step], "output") == "2 đoạn từ 1 văn bản: Quy chế đào tạo"
     assert "Cần đủ tín chỉ." in attr(found["chat-turn"], "output")
+
+
+def test_no_trace_link_without_tracing_or_away_from_this_machine(monkeypatch, spans):
+    """The chat links a trace only in a local Langfuse, and never waits on the network for it inside a turn."""
+    monkeypatch.delenv("LANGFUSE_ENABLED", raising=False)
+    assert tracing.trace_url() is None
+    spans("https://cloud.langfuse.com")
+    assert tracing.trace_url() is None
+
+
+def test_the_trace_link_needs_the_project_id_looked_up_in_the_background(monkeypatch, spans):
+    spans()
+    client = tracing.client()
+    monkeypatch.setattr(tracing, "_project", {})
+    monkeypatch.setattr(client, "get_current_trace_id", lambda: "abc123")
+    asked = []
+    monkeypatch.setattr(tracing, "_look_up_project", lambda lf, base: asked.append(base))
+    assert tracing.trace_url() is None  # first turn: asked in the background, no link yet
+    assert asked == [tracing.base_url().rstrip("/")]
+    tracing._project[asked[0]] = "proj1"
+    assert tracing.trace_url() == f"{asked[0]}/project/proj1/traces/abc123"

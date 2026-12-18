@@ -16,7 +16,8 @@ Titles say what this turn actually did, built from its own data, not a fixed sen
 "Tra cứu quy chế sinh viên: “điều kiện tốt nghiệp”", "Đọc lịch 01/12–07/12". ``detail`` adds what the step found once it is
 known ("5 đoạn từ 2 văn bản: Quy chế đào tạo…", "3 lịch"): counts and document names, never the student's own data
 (no event names, grades or file text). The chat shows only "Đang suy nghĩ…" while the turn runs, and the steps,
-collapsed, under the finished answer (web/src/chat/Steps.tsx).
+collapsed, under the finished answer (web/src/chat/Steps.tsx). A step that took ``SLOW_MS`` or more carries ``ms``; a
+read the agent's tool refused is closed ``failed`` with the tool's own words (``failed``), and the run goes on.
 
 Stopping: ``checkpoint`` raises ``Stopped`` once the student pressed Dừng. Callers put checkpoints only where nothing
 has been written yet (before the request is claimed, before the answer model, between agent steps), never inside an
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import contextvars
 import threading
+import time
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -39,6 +41,7 @@ from app.core import tracing
 Sink = Callable[[str, Any], None]  # (kind, payload): "status" (text), "answer" (text) or "step" (a step dict)
 _sink: ContextVar[Sink | None] = ContextVar("chat_progress_sink", default=None)
 APPROVAL_TITLE = "Chờ bạn duyệt"
+SLOW_MS = 1000  # a step this long or longer shows its time in the chat; quicker ones do not
 T = TypeVar("T")
 
 
@@ -54,6 +57,8 @@ class Turn:
         self.stop = threading.Event()
         self.model: str | None = None  # the source and model that answered (model_router), shown under the answer
         self.resumable = False  # a stopped turn kept work that "tiếp tục" continues (keep_for_resume)
+        self.trace_url: str | None = None  # the turn's trace in a local Langfuse (tracing.trace_url)
+        self._started = 0.0  # when the running step began (time.monotonic)
         self._lock = threading.Lock()
 
     def begin(self, title: str, kind: str = "tool_call", detail: str | None = None) -> list[dict]:
@@ -64,6 +69,7 @@ class Turn:
             if detail:
                 step["detail"] = detail[:300]
             self.steps.append(step)
+            self._started = time.monotonic()
             return [*changed, dict(step)]
 
     def describe(self, detail: str) -> list[dict]:
@@ -74,18 +80,33 @@ class Turn:
             self.steps[-1]["detail"] = detail[:300]
             return [dict(self.steps[-1])]
 
+    def fail(self, reason: str) -> list[dict]:
+        """Close the running step as failed, with the tool's own words; returns it for the stream."""
+        with self._lock:
+            changed = self._close("failed")
+            if changed and reason:
+                self.steps[-1]["detail"] = changed[0]["detail"] = reason[:300]
+            return changed
+
     def _close(self, state: str) -> list[dict]:
         if self.steps and self.steps[-1]["state"] == "running":
-            self.steps[-1]["state"] = state
-            return [dict(self.steps[-1])]
+            step = self.steps[-1]
+            step["state"] = state
+            took = int((time.monotonic() - self._started) * 1000)
+            if took >= SLOW_MS:
+                step["ms"] = took
+            return [dict(step)]
         return []
 
     def snapshot(self, actions: Iterable[dict] | None = None, final: str = "done") -> list[dict]:
         """The steps as saved with the answer: nothing left running, plus "Chờ bạn duyệt" for a draft to confirm."""
         with self._lock:
             steps = [dict(step) for step in self.steps]
+            took = int((time.monotonic() - self._started) * 1000)
         if steps and steps[-1]["state"] == "running":
             steps[-1]["state"] = final
+            if took >= SLOW_MS:
+                steps[-1]["ms"] = took
         if any(isinstance(action, dict) and action.get("type") == "confirm_draft" for action in actions or ()):
             steps.append({"id": len(steps) + 1, "kind": "approval_request", "title": APPROVAL_TITLE, "state": "waiting"})
         return steps
@@ -143,6 +164,22 @@ def plan(items: list[str]) -> None:
     if turn is not None:
         for step in turn.begin(title, kind="plan"):
             _send("step", step)
+
+
+def failed(reason: str) -> None:
+    """The running step's read failed or was refused (the tool's own words, never upstream error text): it shows as
+    failed under the answer, and the next ``report`` opens the step after it."""
+    turn = _turn.get()
+    if turn is not None:
+        for step in turn.fail(reason):
+            _send("step", step)
+
+
+def note_trace(url: str | None) -> None:
+    """This turn's trace in a local Langfuse, saved with the answer (``with_steps``) for the chat's «Mở trace»."""
+    turn = _turn.get()
+    if turn is not None and url:
+        turn.trace_url = url
 
 
 def detail(text: str) -> None:
@@ -245,6 +282,8 @@ def with_steps(payload: dict, final: str = "done") -> dict:
     extra = {"steps": found} if found else {}
     if turn is not None and turn.model:
         extra["answered_by"] = turn.model
+    if turn is not None and turn.trace_url:
+        extra["trace_url"] = turn.trace_url
     return {**payload, **extra} if extra else payload
 
 

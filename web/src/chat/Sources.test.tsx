@@ -68,3 +68,24 @@ describe("Sources", () => {
     expect(await screen.findByRole("alert")).toBeTruthy();
   });
 });
+
+describe("the pinned source panel (2026-12-18)", () => {
+  it("docks as a column without a scrim, remembers it, and makes room for the chat", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify(documentReply)));
+    render(<Sources citations={[cite({})]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Quy chế đào tạo 2025" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Ghim khung nguồn" }));
+    const panel = screen.getByRole("dialog", { name: "Nguồn: Quy chế đào tạo 2025" });
+    expect(panel.className).toContain("docked");
+    expect(panel.getAttribute("aria-modal")).toBe("false");
+    expect(document.querySelector(".source-panel-scrim")).toBeNull();
+    expect(document.body.classList.contains("source-docked")).toBe(true);
+    expect(localStorage.getItem("bk-source-pinned")).toBe("1");
+    fireEvent.keyDown(screen.getByRole("separator"), { key: "ArrowLeft" });
+    expect(Number(localStorage.getItem("bk-source-width"))).toBeGreaterThan(0);
+    fireEvent.keyDown(document, { key: "Escape" });  // docked: Esc outside the panel leaves it open
+    expect(screen.queryByRole("dialog")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
+    expect(document.body.classList.contains("source-docked")).toBe(false);
+  });
+});

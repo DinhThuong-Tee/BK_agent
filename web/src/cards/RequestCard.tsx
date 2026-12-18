@@ -4,6 +4,7 @@
 import { memo, useEffect, useMemo, useState, type FormEvent } from "react";
 import { draft as makeDraft, mailtoHref, templates as loadTemplates, type Draft, type Template } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
+import { MailSummary } from "./MailSummary";
 import type { CardProps } from "./types";
 import { busyClass } from "../layout/shimmer";
 
@@ -42,9 +43,9 @@ function DraftPreview({ item, values, result, onEdit, onStatus, sessionId }: {
   useEffect(() => () => { if (download) URL.revokeObjectURL(download); }, [download]);
   return (
     <div className="chat-request-preview">
-      <p className="chat-request-recipient">
-        {result.to ? `Người nhận: ${result.recipient_name} <${result.to}>\n${result.subject}` : requestPlace({ ...item, ...result })}
-      </p>
+      {result.to
+        ? <MailSummary to={result.to} name={result.recipient_name} subject={result.subject ?? ""} body={result.body} />
+        : <p className="chat-request-recipient">{requestPlace({ ...item, ...result })}</p>}
       <pre className="chat-request-body">{result.body}</pre>
       {result.notice && <p className="chat-request-notice">{result.notice}</p>}
       {result.form_url && <RequestLink text="Tải mẫu đơn chính thức" url={result.form_url} className="chat-action chat-request-official" />}

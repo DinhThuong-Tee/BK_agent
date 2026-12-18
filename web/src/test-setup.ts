@@ -7,6 +7,8 @@ afterEach(() => {
   resetPopups();
   localStorage.clear();
   delete document.documentElement.dataset.theme;
+  delete document.documentElement.dataset.text;
+  delete document.documentElement.dataset.density;
 });
 
 // jsdom has no <dialog> methods.

@@ -3,8 +3,10 @@
 // shown is confirmed: a draft that changed since (another hash) is refused by the server. There is no "always allow"
 // (decision Q3). Từ chối opens a box: the feedback is sent as a message about the open draft, so it is revised;
 // "Chỉ hủy" drops it. Typing "chốt" or "hủy" still works. Only the conversation's current draft has buttons (W4).
+// A calendar draft lists what it changes and shows the week it lands in (WeekPreview.tsx, 2026-12-18): display only.
 import { useEffect, useState } from "react";
 import type { CardProps } from "./types";
+import { ChangeList, WeekPreview } from "./WeekPreview";
 
 const clock = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
@@ -49,6 +51,10 @@ export function ConfirmCard({ action, ctx }: CardProps<"confirm_draft">) {
   };
   return (
     <section className={`chat-confirm${action.danger ? " danger" : ""}`} aria-label="Duyệt bản nháp">
+      {action.changes?.length ? <>
+        <ChangeList changes={action.changes} />
+        <WeekPreview changes={action.changes} />
+      </> : null}
       <p className="chat-confirm-time">
         {expired ? "Bản nháp đã hết hạn. Hãy yêu cầu lập lại."
           : `Hết hạn lúc ${clock.format(expiresAt)} (${remaining(expiresAt, now)}). Bạn cũng có thể gõ “chốt” hoặc “hủy”.`}

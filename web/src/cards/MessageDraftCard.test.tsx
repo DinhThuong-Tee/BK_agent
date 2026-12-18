@@ -47,7 +47,10 @@ describe("MessageDraftCard", () => {
     fireEvent.change(screen.getByLabelText("Người nhận *"), { target: { value: "an@hust.edu.vn" } });
     fireEvent.click(screen.getByRole("button", { name: "Xem trước email" }));
     expect(screen.getByRole("link", { name: "Mở ứng dụng email" }).getAttribute("href")).toContain("mailto:an@hust.edu.vn");
-    expect(screen.queryByText(/Đính kèm/)).toBeNull();
+    expect(screen.queryByText(/Đính kèm ảnh/)).toBeNull();  // no file field: a free email has no attachments
+    const summary = screen.getByLabelText("Tóm tắt email");  // the summary over the body
+    expect(summary.textContent).toContain("Tớian@hust.edu.vn");
+    expect(summary.textContent).toContain("Đính kèmkhông có");
     fireEvent.click(await screen.findByRole("button", { name: "Chuẩn bị gửi" }));
     fireEvent.click(await screen.findByRole("button", { name: "Xác nhận gửi tới an@hust.edu.vn" }));
     await screen.findByText(/Đã gửi lúc 10:00 04\/12\/2026/);

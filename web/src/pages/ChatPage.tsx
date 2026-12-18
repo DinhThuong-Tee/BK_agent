@@ -19,6 +19,8 @@ import { AUTO, ModelPicker, type ModelChoices } from "../chat/ModelPicker";
 import { api } from "../api/client";
 import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestion } from "../chat/session";
 import { DeliveryReview, TelegramDialog, telegramStatus, type TelegramStatus } from "../chat/Telegram";
+import { TodayCard } from "../chat/TodayCard";
+import { EmptyState } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
 import { Shell } from "../layout/Shell";
 import { NAME_KEY, store } from "../layout/storage";
@@ -403,6 +405,7 @@ export function ChatPage() {
   }), [ask, busy, liveDraftId, sessionId, liveQuestion, answeredQuestions]);
 
   const stop = useCallback(() => stopCurrent.current?.(), []);
+  const insertText = useCallback((text: string) => composer.current?.insert(text), []);
   useEffect(() => {  // Esc stops the running turn (the title menu's own Esc only closes the menu)
     if (!busy) return;
     const onKey = (event: KeyboardEvent) => {
@@ -449,6 +452,8 @@ export function ChatPage() {
           <a className="mbtn" href="/connections">Để sau</a>
         </div>
       )}
+      {/* «Hôm nay»: the school week, today's events and the next reminders (chat/TodayCard.tsx); not while the app is unreachable. */}
+      {!healthText.error && <TodayCard onInsert={insertText} busy={busy} />}
       <div className="home-cards">
         <section className="home-card" aria-label="Việc nhanh">
           <h2>Việc nhanh</h2>
@@ -470,7 +475,9 @@ export function ChatPage() {
                 </li>
               ))}
             </ul>
-          ) : <p className="home-empty">{sessionsError || "Chưa có cuộc trò chuyện nào. Hỏi một câu để bắt đầu."}</p>}
+          ) : sessionsError
+            ? <EmptyState tone="error" actions={[{ label: "Thử lại", onClick: () => void refreshSessions() }]}>{sessionsError}</EmptyState>
+            : <EmptyState actions={[{ label: "Hỏi một câu", onClick: () => composer.current?.focus() }]}>Chưa có cuộc trò chuyện nào.</EmptyState>}
           <button type="button" className="home-card-link" onClick={openSearch} aria-keyshortcuts="Control+K">
             <span>Tìm mọi cuộc trò chuyện</span><kbd>Ctrl K</kbd></button>
         </section>
@@ -504,7 +511,10 @@ export function ChatPage() {
     <section className="conversation-history" aria-label="Các cuộc trò chuyện cũ">
       <h2>{showAll ? "Lịch sử" : "Gần đây"}</h2>
       <div className="conversation-list">
-        {sessions === null ? (sessionsError ? <p className="conversation-empty">{sessionsError}</p> : null)
+        {sessions === null ? (sessionsError ? (
+            <p className="conversation-empty">{sessionsError}{" "}
+              <button type="button" className="conversation-history-toggle" onClick={() => void refreshSessions()}>Thử lại</button></p>
+          ) : null)
           : !sessions.length ? <p className="conversation-empty">Chưa có cuộc trò chuyện nào</p>
           : <>
             {showAll && <button type="button" className="conversation-history-toggle" onClick={() => setShowAll(false)}>← Thu gọn</button>}
@@ -533,7 +543,7 @@ export function ChatPage() {
   return (
     <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar}
            status={<span className={busyClass(`app-menu-health${healthText.error ? " error" : ""}`, healthText.text)}>{healthText.text}</span>}
-           onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete}>
+           onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete} onInsert={insertText}>
       <section className={`chat-panel${projectId ? " in-project" : ""}${home ? " is-home" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
         <header className="topbar">
           <div className="chat-title-wrap">

@@ -2,7 +2,11 @@
 // 2026-12-15). Top to bottom: the logo, new conversation, search (Ctrl+K), the pages (chat and projects, then the
 // "Cài đặt" group), the page's own extra content (the chat page's conversation list), the theme choice, and at the
 // bottom the student's avatar, name and status (a link to Cá nhân hóa). Under 860px the sidebar is an icon rail.
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+// Ctrl+K lists commands beside the conversations (layout/commands.tsx); the skills for its "Dùng skill …" commands are
+// read from GET /v1/skills when it first opens on the chat page (``onInsert``).
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { api } from "../api/client";
+import { buildCommands, type SkillEntry } from "./commands";
 import { Icons } from "./icons";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
@@ -31,7 +35,7 @@ export function initials(name: string): string {
   return words.length ? words.map(word => Array.from(word)[0].toUpperCase()).join("") : "SV";
 }
 
-export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, projectId = null, children }: {
+export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, onInsert, projectId = null, children }: {
   active: NavPath; className?: string; status?: ReactNode; children: ReactNode;
   /** In a project's chat, the search lists that project's conversations only (others belong to another chat). */
   projectId?: string | null;
@@ -42,8 +46,11 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   onOpenChat?: (sessionId: string) => void;
   /** A conversation was deleted from the search dialog. */
   onDeletedChat?: (sessionId: string) => void;
+  /** The chat page: put text in the composer (Ctrl+K's /hoi and skill commands). */
+  onInsert?: (text: string) => void;
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [skills, setSkills] = useState<SkillEntry[] | null>(null);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const userName = store.get(NAME_KEY, "").trim();
 
@@ -64,6 +71,17 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
     setTheme(mode);
   };
   const shownName = userName || "Sinh viên";
+
+  useEffect(() => {  // once, the first time Ctrl+K opens where a skill can be put in the box
+    if (!searchOpen || !onInsert || skills !== null) return;
+    setSkills([]);
+    api<{ skills?: (SkillEntry & { enabled?: boolean })[]; builtins?: (SkillEntry & { enabled?: boolean })[] }>("/v1/skills")
+      .then(data => setSkills([...(data.builtins ?? []), ...(data.skills ?? [])].filter(item => item.enabled !== false)))
+      .catch(() => { /* the other commands stay */ });
+  }, [searchOpen, onInsert, skills]);
+  const commands = useMemo(() => buildCommands({
+    pages: NAV, newChat: () => (onNewChat ? onNewChat() : openChat(null)), chooseTheme, insert: onInsert, skills: skills ?? [],
+  }), [onNewChat, onInsert, skills]);  // chooseTheme only sets state and applies the theme
 
   return (
     <>
@@ -110,7 +128,7 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
         </aside>
         {children}
       </main>
-      <SearchDialog open={searchOpen} projectId={projectId} onClose={() => setSearchOpen(false)}
+      <SearchDialog open={searchOpen} projectId={projectId} commands={commands} onClose={() => setSearchOpen(false)}
                     onOpen={id => { setSearchOpen(false); (onOpenChat ?? openChat)(id); }} onDeleted={onDeletedChat} />
     </>
   );

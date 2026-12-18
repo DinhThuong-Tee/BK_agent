@@ -227,6 +227,17 @@ class ConfirmDraftAction(BaseModel):
     draft_hash: str | None = None       # absent in answers stored before Phase 5
     confirm_label: str = "Xác nhận"
     danger: bool = False
+    # What the draft changes, for the card's summary (app/agent/confirmations.draft_changes): calendar events only.
+    changes: list[DraftChange] = Field(default_factory=list)
+
+
+class DraftChange(BaseModel):
+    """One calendar event a draft adds, changes or deletes, as the confirm card lists it (times in local ISO)."""
+    op: Literal["add", "update", "delete"]
+    title: str
+    start: str | None = None
+    end: str | None = None
+    weekly: bool = False  # a series repeated every week (only its first time is listed)
 
 
 class PendingDraftAction(BaseModel):
@@ -340,9 +351,12 @@ class TurnStep(BaseModel):
     id: int
     kind: Literal["tool_call", "approval_request", "plan"]
     title: str
-    state: Literal["running", "done", "stopped", "waiting"]
+    # failed: the agent's tool refused or could not read (its own words in ``detail``); the run went on without it.
+    state: Literal["running", "done", "stopped", "waiting", "failed"]
     # What the step found, when known ("5 đoạn từ 2 văn bản", "3 lịch"): counts and names, never the student's data.
     detail: str | None = None
+    # How long the step took, only when it took a second or more (progress.SLOW_MS): the chat shows "1,4 giây".
+    ms: int | None = None
 
 
 class ChatResponseOut(ChatResponse):
@@ -352,6 +366,8 @@ class ChatResponseOut(ChatResponse):
     steps: list[TurnStep] | None = None
     # The source and model that answered, e.g. "Groq · llama-3.3-70b-versatile" (model router; stream only).
     answered_by: str | None = None
+    # The turn's trace in Langfuse, only when Langfuse runs on this machine (tracing.trace_url; docs/tracing.md).
+    trace_url: str | None = None
 
 
 class HealthResponse(BaseModel):

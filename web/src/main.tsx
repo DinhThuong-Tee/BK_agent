@@ -16,6 +16,8 @@ import "./styles/route-map.css";
 import "./chat/chat.css";
 // Giao diện BK (trang chủ, thanh bên trắng, khung câu trả lời): nạp cuối để đè lên các lớp trên.
 import "./styles/bk-ui.css";
+// Phần thêm (bước có thời gian, thẻ duyệt, Ctrl+K, «Hôm nay», Nguồn ghim, cỡ chữ): sau bk-ui.css để đè lên nó.
+import "./styles/bk-extras.css";
 
 installDesktopLinks();  // no-op outside the BK-Agent desktop window
 

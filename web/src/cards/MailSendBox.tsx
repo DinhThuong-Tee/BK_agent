@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { startOAuth } from "../desktop";
 import { Select } from "../layout/Select";
+import { MailSummary } from "./MailSummary";
 import {
   mailAttachment, mailConfirm, mailConnect, mailDisconnect, mailPrepare, mailPrepareMessage, mailStatus,
   type MailMessage, type MailPlan, type MailReceipt, type MailStatus,
@@ -113,10 +114,9 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
         <button type="button" className="chat-action" disabled={working !== null} onClick={prepare}>Chuẩn bị gửi</button>
         {plan && (
           <div className="chat-request-confirm">
-            <pre className="chat-request-body">{[
-              `Từ: ${plan.from} · ${plan.provider}`, `Tới: ${plan.to}`, `Tiêu đề: ${plan.subject}`,
-              `Tệp đính kèm: ${plan.attachments.length ? plan.attachments.map(item => `${item.name} (${Math.ceil(item.size / 1000)} kB)`).join(", ") : "không có"}`,
-              "", plan.body].join("\n")}</pre>
+            <MailSummary from={`${plan.from} · ${plan.provider}`} to={plan.to} subject={plan.subject} body={plan.body}
+                         attachments={plan.attachments} />
+            <pre className="chat-request-body">{plan.body}</pre>
             <p className="chat-request-notice">
               {plan.summary}. Bản xác nhận dùng một lần, hết hạn sau {Math.round(plan.expires_in / 60)} phút.{plan.warning ? ` ${plan.warning}` : ""}
             </p>

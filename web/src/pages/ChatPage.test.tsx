@@ -520,8 +520,8 @@ describe("a failed model", () => {
     const link = screen.getAllByRole("link", { name: "Cài đặt model" }).find(item => item.closest("article.message"));
     expect(link?.getAttribute("href")).toBe("/settings/models");
     expect(link!.closest("article.message")!.className).toContain("message-error");
-    expect(screen.getByText("■")).toBeTruthy();  // stopped, not ✓
-    expect(screen.queryByText("✓")).toBeNull();
+    expect(document.querySelector(".turn-step.stopped")).toBeTruthy();  // stopped, not done
+    expect(document.querySelector(".turn-step.done")).toBeNull();
   });
 });
 

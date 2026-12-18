@@ -86,6 +86,42 @@ def client():
         return _client
 
 
+_project: dict[str, str | None] = {}  # base url → Langfuse project id, looked up once in the background
+
+
+def local_server() -> bool:
+    """Langfuse runs on this machine: the only place the chat links to (a trace there may carry full text)."""
+    return (urlparse(base_url()).hostname or "") in ("localhost", "127.0.0.1", "::1")
+
+
+def _look_up_project(lf: Any, base: str) -> None:
+    try:
+        found = lf.api.projects.get()
+        _project[base] = found.data[0].id if found.data else None
+    except Exception:  # noqa: BLE001 - Langfuse down: no link this time, asked again on a later turn
+        _project.pop(base, None)
+
+
+def trace_url() -> str | None:
+    """The current turn's trace in a local Langfuse (``project/<id>/traces/<trace id>``), or None: tracing off,
+    Langfuse elsewhere, or the project id not known yet. Never waits on the network inside a turn: the project id is
+    asked for once in a background thread, so the first turn after a start may have no link."""
+    lf = client()
+    if lf is None or not local_server():
+        return None
+    base = base_url().rstrip("/")
+    try:
+        trace_id = lf.get_current_trace_id()
+    except Exception:  # noqa: BLE001
+        return None
+    if base not in _project:
+        _project[base] = None
+        threading.Thread(target=_look_up_project, args=(lf, base), name="langfuse-project", daemon=True).start()
+        return None
+    project = _project.get(base)
+    return f"{base}/project/{project}/traces/{trace_id}" if project and trace_id else None
+
+
 def flush() -> None:
     if _client is not None:
         try:

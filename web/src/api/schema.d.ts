@@ -2204,6 +2204,8 @@ export interface components {
             steps?: components["schemas"]["TurnStep"][] | null;
             /** Answered By */
             answered_by?: string | null;
+            /** Trace Url */
+            trace_url?: string | null;
         };
         /** Citation */
         Citation: {
@@ -2271,6 +2273,8 @@ export interface components {
              * @default false
              */
             danger: boolean;
+            /** Changes */
+            changes?: components["schemas"]["DraftChange"][];
         };
         /** ConfirmRequest */
         ConfirmRequest: {
@@ -2408,6 +2412,28 @@ export interface components {
             event_id: string;
             /** Occurrence */
             occurrence: string;
+        };
+        /**
+         * DraftChange
+         * @description One calendar event a draft adds, changes or deletes, as the confirm card lists it (times in local ISO).
+         */
+        DraftChange: {
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "add" | "update" | "delete";
+            /** Title */
+            title: string;
+            /** Start */
+            start?: string | null;
+            /** End */
+            end?: string | null;
+            /**
+             * Weekly
+             * @default false
+             */
+            weekly: boolean;
         };
         /** DraftRequest */
         DraftRequest: {
@@ -3395,9 +3421,11 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "running" | "done" | "stopped" | "waiting";
+            state: "running" | "done" | "stopped" | "waiting" | "failed";
             /** Detail */
             detail?: string | null;
+            /** Ms */
+            ms?: number | null;
         };
         /** UserSkillBadge */
         UserSkillBadge: {

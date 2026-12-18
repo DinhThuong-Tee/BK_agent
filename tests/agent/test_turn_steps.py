@@ -343,3 +343,40 @@ def test_a_confirmation_with_another_hash_is_refused():
     assert confirmations.refusal(pending, "d1", "0" * 64, now) == (confirmations.CHANGED, False)
     pending["prepared"] = [{"title": "Học"}, {"title": "Thêm buổi"}]  # the draft changed after it was shown
     assert confirmations.refusal(pending, "d1", shown["draft_hash"], now) == (confirmations.CHANGED, False)
+
+
+# --- failed steps, step times and the trace link (2026-12-18, web/src/chat/Steps.tsx) ---------------------------------
+
+def test_a_refused_read_closes_its_step_failed_with_the_tools_words():
+    turn = Turn()
+    seen = []
+    with reporting_to(lambda kind, payload: seen.append((kind, payload)), turn):
+        report("Đọc lịch Google")
+        progress.failed("Google chưa kết nối")
+        report("Đọc lịch trên máy")
+    assert [(step["title"], step["state"]) for step in turn.snapshot()] == [
+        ("Đọc lịch Google", "failed"), ("Đọc lịch trên máy", "done")]
+    assert turn.steps[0]["detail"] == "Google chưa kết nối"
+    assert ("step", {"id": 1, "kind": "tool_call", "title": "Đọc lịch Google", "state": "failed",
+                     "detail": "Google chưa kết nối"}) in seen
+
+
+def test_only_a_step_of_a_second_or_more_carries_its_time():
+    turn = Turn()
+    clock = iter([100.0, 100.2, 100.2, 102.7])
+    with patch.object(progress.time, "monotonic", lambda: next(clock)), reporting_to(noop, turn):
+        report("Nhanh")   # begins at 100.0
+        report("Chậm")    # closes Nhanh at 100.2 (200 ms), begins at 100.2
+        steps = turn.snapshot()  # Chậm still running at 102.7: 2 500 ms
+    assert "ms" not in steps[0]
+    assert steps[1]["ms"] == 2500
+
+
+def test_the_trace_link_is_saved_with_the_answer():
+    turn = Turn()
+    with reporting_to(noop, turn):
+        report("Tìm trong quy chế")
+        progress.note_trace("http://localhost:3000/project/p1/traces/t1")
+        saved = progress.with_steps({"answer": "x", "actions": []})
+    assert saved["trace_url"] == "http://localhost:3000/project/p1/traces/t1"
+    progress.note_trace("http://localhost:3000/x")  # outside a turn: nothing happens

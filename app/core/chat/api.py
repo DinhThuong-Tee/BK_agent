@@ -147,6 +147,7 @@ def serialize_session(func):
                           str(request.request_id) if request.request_id else None,
                           picked_model=request.model, command=(commands.parse(request.question) or (None,))[0],
                           attachment=bool(request.attachment_id), project=bool(request.project_id)) as trace:
+            turn_progress.note_trace(tracing.trace_url())
             result = one_turn(func, request, http_request)
             tracing.finish(trace, result)
             return result
@@ -559,6 +560,7 @@ def chat_stream(request: ChatRequest, http_request: Request) -> StreamingRespons
                     answer["steps"] = answer.get("steps") or turn.snapshot(answer.get("actions"),
                                                                            final="stopped" if failed else "done")
                     answer["answered_by"] = answer.get("answered_by") or turn.model
+                    answer["trace_url"] = answer.get("trace_url") or turn.trace_url
                     events.put(("final", answer))
                     # The desktop window may be hidden: it shows a notification for a long turn or a draft to approve.
                     desktop_events.turn_done(time.monotonic() - started, answer.get("actions"))

@@ -635,6 +635,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                 # The tool's own words for the model (Google not readable: read this computer, or ask); the run goes
                 # on (T-WF-10, T-X-07). No upstream exception text or secret-bearing URLs enter the transcript.
                 traced.update(level='ERROR', status_message=tracing.failure(error))
+                progress.failed(str(error))  # the tool's own words, shown on its step (never upstream error text)
                 record(work, {'tool': name, 'arguments': call_args.model_dump(mode='json'), 'error': str(error)}, call_note)
                 if traced is not tool_trace[0]:
                     traced.end()
@@ -642,6 +643,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                 continue
             if error is not None:
                 traced.update(level='ERROR', status_message=tracing.failure(error))
+                progress.failed('Không đọc được dữ liệu này')
                 # No upstream exception text or secret-bearing URLs enter the transcript.
                 for _, _, other, _ in calls[1:]:
                     other.end()  # the parallel reads' spans; the decision's own ends with the run

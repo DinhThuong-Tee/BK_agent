@@ -112,7 +112,7 @@ function Answer({ turn, ctx }: { turn: Extract<Turn, { role: "assistant" }>; ctx
       {!payload?.actions?.some(action => action.type === "ask_user") &&
         <div className="message-body"><Markdown text={turn.text} links={links} /></div>}
       {payload && <>
-        {payload.steps?.length ? <SavedSteps steps={payload.steps} /> : null}
+        {payload.steps?.length ? <SavedSteps steps={payload.steps} traceUrl={payload.trace_url} /> : null}
         <Sources citations={payload.citations ?? NO_CITATIONS} />
         {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
         {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}

@@ -6,6 +6,7 @@
 import { memo, useState, type FormEvent } from "react";
 import { mailtoHref, type MailMessage } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
+import { MailSummary } from "./MailSummary";
 import type { CardProps } from "./types";
 import { busyClass } from "../layout/shimmer";
 
@@ -59,7 +60,7 @@ export const MessageDraftCard = memo(function MessageDraftCard({ action, ctx }: 
       </form>
       {reviewed && (
         <div className="chat-request-preview">
-          <p className="chat-request-recipient">{`Người nhận: ${reviewed.to}\n${reviewed.subject}`}</p>
+          <MailSummary to={reviewed.to} subject={reviewed.subject} body={reviewed.body} attachments={[]} />
           {!schoolAddress(reviewed.to) &&
             <p className="chat-request-warning">Người nhận không thuộc email của Trường: kiểm tra kỹ địa chỉ trước khi gửi.</p>}
           <pre className="chat-request-body">{reviewed.body}</pre>

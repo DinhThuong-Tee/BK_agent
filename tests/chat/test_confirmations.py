@@ -164,3 +164,18 @@ def test_a_draft_names_the_card_buttons_not_typed_words():
     replacing = confirmations.confirm_action({"id": "d3", "intent": {"action": "index_document"}, "graph_conflict": [1]}, NOW)
     assert confirmations.button_wording("Thay thế (cần nhắn 'chốt thay thế'):\n• MI1110", replacing) == (
         "Thay thế (bấm «Chốt thay thế (một lần)» bên dưới):\n• MI1110")
+
+
+def test_a_calendar_draft_lists_its_changes_for_the_card():
+    """The confirm card lists what a calendar draft adds or deletes (web/src/cards/WeekPreview.tsx): title and times only."""
+    adding = {"id": "d1", "intent": {"action": "calendar_add"}, "prepared": [
+        {"id": "e1", "title": "Ôn thi", "day": "2026-12-20", "start": "09:00:00", "end": "10:30:00",
+         "recurrence": ["RRULE:FREQ=WEEKLY"], "notes": "riêng tư"}]}
+    action = confirmations.confirm_action(adding, NOW)
+    assert action["changes"] == [{"op": "add", "title": "Ôn thi", "start": "2026-12-20T09:00:00",
+                                  "end": "2026-12-20T10:30:00", "weekly": True}]
+    deleting = {"id": "d2", "intent": {"action": "calendar_delete"}, "delete_targets": [REMOTE]}
+    assert confirmations.draft_changes(deleting) == [{"op": "delete", "title": "Viết báo cáo",
+                                                      "start": "2026-10-23T14:00:00+07:00", "end": None, "weekly": False}]
+    assert confirmations.draft_changes({"id": "d3", "intent": {"action": "class_register"}}) == []
+    assert TypeAdapter(ChatAction).validate_python(action).changes[0].weekly is True  # the published schema takes it

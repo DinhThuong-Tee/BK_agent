@@ -1,11 +1,13 @@
 // Cá nhân hóa (owner, 2026-12-02; app/core/persona/personalization.py): what the agent calls the student, what it knows about
 // them, how long its answers are and any wishes of their own. Saved on this machine and added to the system prompt of
-// every model that writes to the student; it never lifts the prompt's limits.
+// every model that writes to the student; it never lifts the prompt's limits. «Hiển thị» (DisplaySection.tsx) is only
+// this browser's text size and density, saved at once, not with the form.
 import { useEffect, useState, type ChangeEvent } from "react";
 import { api } from "../api/client";
 import { Select } from "../layout/Select";
 import { Shell } from "../layout/Shell";
 import { MemorySection } from "./MemorySection";
+import { DisplaySection } from "./DisplaySection";
 import { NAME_KEY, store } from "../layout/storage";
 import { busyClass } from "../layout/shimmer";
 
@@ -117,6 +119,7 @@ export function PersonalizationPage() {
                 <button type="submit" className="mbtn primary" disabled={!changed || saving}>{saving ? <span className="shimmer">Đang lưu…</span> : "Lưu"}</button>
               </div>
             </form>
+            <DisplaySection />
             <MemorySection />
           </>)}
         </div>

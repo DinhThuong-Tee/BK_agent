@@ -1,0 +1,145 @@
+/* Phần thêm của giao diện BK (2026-12-18), nạp sau bk-ui.css trong main.tsx: các bước có biểu tượng, thời gian và bước
+   lỗi (chat/Steps.tsx); danh sách thay đổi và lịch tuần trong thẻ duyệt (cards/ConfirmCard.tsx, cards/WeekPreview.tsx);
+   dòng tóm tắt thư (cards/MessageDraftCard.tsx); lệnh trong Ctrl+K (layout/SearchDialog.tsx); khối «Hôm nay» ở trang
+   chủ (chat/TodayCard.tsx); khung Nguồn ghim thành cột (chat/SourcePanel.tsx); cỡ chữ và độ dày đặc (layout/display.ts);
+   trạng thái rỗng và lỗi có hành động (layout/EmptyState.tsx). Màu chỉ lấy từ biến (sáng: styles.css, tối:
+   theme-tokens.css). */
+
+/* ---- Các bước của một lượt ---- */
+.turn-step { align-items:flex-start; }
+.turn-step-mark { display:inline-flex; justify-content:center; padding-top:2px; }
+.turn-step.done .turn-step-mark { color:var(--ok); }
+.turn-step.plan .turn-step-mark { color:var(--muted); }
+.turn-step.failed { color:var(--warn-ink); }
+.turn-step.failed .turn-step-mark { color:var(--warn-ink); }
+.turn-step-reason { color:var(--muted); font-size:12.5px; }
+.turn-step-time { flex:none; margin-left:auto; padding-left:12px; color:var(--faint); font-size:12px; font-variant-numeric:tabular-nums; }
+.turn-steps .turn-steps-list { max-width:640px; }
+.turn-steps-failed { color:var(--warn-ink); }
+.turn-steps-time { color:var(--faint); }
+.turn-steps-trace { display:inline-block; margin-top:2px; color:var(--accent); font-size:12.5px; text-decoration:none; }
+.turn-steps-trace:hover { text-decoration:underline; }
+
+/* ---- Tóm tắt email (cards/MailSummary.tsx) ---- */
+.mail-summary { display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 8px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:12.5px; }
+.mail-summary > div { display:flex; gap:6px; min-width:0; }
+.mail-summary-subject { flex-basis:100%; }
+.mail-summary dt { flex:none; color:var(--muted); }
+.mail-summary dd { margin:0; min-width:0; color:var(--ink); overflow-wrap:anywhere; }
+.mail-summary-subject dd { font-weight:600; }
+.mail-summary-flag { margin-left:6px; padding:1px 6px; border:1px solid var(--warn-line); border-radius:999px; color:var(--warn-ink); background:var(--warn-bg); font-size:11.5px; }
+
+/* ---- Thẻ duyệt lịch: thay đổi và lịch tuần (cards/WeekPreview.tsx) ---- */
+.draft-changes { display:grid; gap:4px; margin:0 0 10px; padding:0; list-style:none; font-size:13px; }
+.draft-change { display:flex; align-items:baseline; gap:8px; min-width:0; }
+.draft-change-mark { flex:none; width:18px; height:18px; border-radius:6px; text-align:center; font:700 13px/18px var(--sans); }
+.draft-change.add .draft-change-mark { color:var(--ok); background:var(--ok-bg); }
+.draft-change.update .draft-change-mark { color:var(--accent); background:var(--accent-soft); }
+.draft-change.delete .draft-change-mark { color:var(--warn-ink); background:var(--warn-bg); }
+.draft-change.delete strong { text-decoration:line-through; }
+.draft-change-when { color:var(--muted); font-size:12.5px; }
+.week-preview { margin:0 0 10px; }
+.week-preview-head { margin:0 0 6px; color:var(--muted); font-size:12.5px; }
+.week-preview-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.week-preview-day { display:flex; flex-direction:column; gap:3px; min-width:0; min-height:64px; padding:5px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+.week-preview-label { color:var(--muted); font-size:11.5px; font-weight:600; }
+.week-preview-label small { font-weight:400; }
+.week-preview-event { overflow:hidden; padding:2px 5px; border-radius:5px; color:var(--ink-2); background:var(--chip-bg); font-size:11.5px; line-height:1.35; text-overflow:ellipsis; white-space:nowrap; }
+.week-preview-event b { font-weight:600; font-variant-numeric:tabular-nums; }
+.week-preview-event.add { color:var(--ok); background:var(--ok-bg); box-shadow:inset 2px 0 0 var(--ok); }
+.week-preview-event.update { color:var(--accent); background:var(--accent-soft); box-shadow:inset 2px 0 0 var(--accent); }
+.week-preview-event.delete { color:var(--warn-ink); background:var(--warn-bg); text-decoration:line-through; }
+@media (max-width:640px) { .week-preview-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* ---- Cỡ chữ và độ dày đặc (layout/display.ts; index.html đặt thuộc tính trước khi vẽ) ----
+   Chữ trong app viết bằng px, nên cỡ chữ dùng zoom của body (WebView2/Chromium). Zoom cũng nhân các đơn vị vh/dvh,
+   nên các khung cao bằng màn hình chia lại cho --vz để không tràn. */
+:root { --vz:1; }
+:root[data-text="small"] { --vz:.92; }
+:root[data-text="large"] { --vz:1.1; }
+:root[data-text="larger"] { --vz:1.22; }
+:root[data-text] body { zoom:var(--vz); }
+:root[data-text] .app-menu,
+:root[data-text] .shell:not(.connections-shell),
+:root[data-text] .project-home-shell { height:calc(100dvh / var(--vz)); }
+:root[data-text] .shell,
+:root[data-text] .chat-panel,
+:root[data-text] .connections-panel { min-height:calc(100vh / var(--vz)); }
+:root[data-text] .skill-tree { max-height:calc(100dvh / var(--vz) - 140px); }
+
+:root[data-density="compact"] .messages { padding-top:16px; padding-bottom:20px; }
+:root[data-density="compact"] .message { margin-bottom:14px; }
+:root[data-density="compact"] .message-body p,
+:root[data-density="compact"] .message-body li { line-height:1.5; }
+:root[data-density="compact"] .app-menu { gap:6px; padding-top:10px; padding-bottom:8px; }
+:root[data-density="compact"] .app-side-btn { height:32px; }
+:root[data-density="compact"] .app-nav a { padding-top:5px; padding-bottom:5px; }
+:root[data-density="compact"] .conversation-item { padding-top:4px; padding-bottom:4px; }
+:root[data-density="compact"] .home-cards { gap:10px; }
+:root[data-density="compact"] .home-card { gap:6px; padding:12px; }
+:root[data-density="compact"] .model-card { padding:14px 16px; }
+
+/* Cá nhân hóa → Hiển thị (pages/DisplaySection.tsx) */
+.display-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.display-options button { display:inline-flex; align-items:baseline; gap:6px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; color:var(--ink-2); background:var(--card); font:500 13px/1.2 var(--sans); cursor:pointer; }
+.display-options button:hover { border-color:var(--line-strong); }
+.display-options button[aria-checked="true"] { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); font-weight:600; }
+.display-sample { font-weight:700; }
+.display-options [data-size="small"] .display-sample { font-size:12px; }
+.display-options [data-size="normal"] .display-sample { font-size:14px; }
+.display-options [data-size="large"] .display-sample { font-size:16px; }
+.display-options [data-size="larger"] .display-sample { font-size:18px; }
+
+/* ---- Lệnh trong Ctrl+K (layout/SearchDialog.tsx, layout/commands.tsx) ---- */
+.search-section { margin:6px 10px 4px; color:var(--muted); font:600 11.5px/1.4 var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.search-commands { padding-bottom:4px; border-bottom:1px solid var(--line); margin-bottom:4px; }
+.search-results .search-command small { flex:none; margin-left:auto; color:var(--faint); font-size:12px; }
+
+/* ---- Trạng thái rỗng và lỗi có hành động (layout/EmptyState.tsx) ---- */
+.empty-box { display:grid; gap:8px; padding:12px 14px; border:1px dashed var(--line-strong); border-radius:12px; color:var(--muted); background:transparent; font-size:13px; }
+.empty-box.error { border-style:solid; border-color:var(--warn-line); color:var(--warn-ink); background:var(--warn-bg); }
+.empty-box-title { margin:0; color:var(--ink); font-weight:600; }
+.empty-box.error .empty-box-title { color:var(--warn-ink); }
+.empty-box-text p { margin:0; }
+.empty-box-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.empty-box-actions .mbtn { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; font-size:13px; }
+.empty-box-actions .mbtn svg { width:15px; height:15px; }
+.empty-box-command { display:flex; align-items:center; gap:8px; min-width:0; padding:6px 6px 6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--code-bg); }
+.empty-box-command code { flex:1; min-width:0; overflow-x:auto; color:var(--ink); font:12.5px/1.5 var(--mono); white-space:nowrap; }
+.empty-box-copy { flex:none; padding:4px 10px; border:1px solid var(--line); border-radius:6px; color:var(--ink-2); background:var(--card); font:500 12px/1.3 var(--sans); cursor:pointer; }
+.empty-box-copy:hover { border-color:var(--line-strong); }
+.empty-box-loading { margin:0; color:var(--muted); font-size:13px; }
+
+/* ---- «Hôm nay» ở trang chủ (chat/TodayCard.tsx) ---- */
+.today-card { margin-bottom:14px; }
+.today-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+.today-head h2 { display:flex; align-items:center; gap:8px; margin:0; }
+.today-head h2 svg { color:var(--accent); }
+.today-head h2 span::first-letter { text-transform:uppercase; }
+.today-week { margin:0; color:var(--muted); font-size:13px; font-weight:500; }
+.today-retry { padding:0; border:0; color:var(--warn-ink); background:none; font:500 13px/1.4 var(--sans); cursor:pointer; }
+.today-off { margin:0; padding:6px 10px; border-radius:8px; color:var(--warn-ink); background:var(--warn-bg); font-size:13px; }
+.today-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.today-col { display:grid; align-content:start; gap:8px; min-width:0; }
+.today-col h3 { margin:0; color:var(--muted); font:600 11.5px/1.4 var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.today-list { display:grid; gap:4px; margin:0; padding:0; list-style:none; font-size:13.5px; }
+.today-list li { display:flex; gap:10px; min-width:0; padding:6px 8px; border-radius:8px; background:var(--chip-bg); }
+.today-list b { flex:none; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+.today-list span { min-width:0; overflow:hidden; color:var(--ink-2); text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:640px) { .today-cols { grid-template-columns:minmax(0,1fr); } }
+
+/* ---- Khung Nguồn ghim thành cột bên phải (chat/SourcePanel.tsx) ---- */
+.source-panel-pin { flex:none; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:0; border-radius:8px; color:var(--muted); background:transparent; cursor:pointer; }
+.source-panel-pin:hover { color:var(--ink); background:var(--hover); }
+.source-panel-pin[aria-pressed="true"] { color:var(--accent); background:var(--accent-soft); }
+.source-panel.docked { position:fixed; top:0; right:0; bottom:0; z-index:40; height:100vh; height:calc(100dvh / var(--vz)); max-width:calc(100vw - 280px); box-shadow:none; }
+.source-panel-resize { position:absolute; top:0; bottom:0; left:-4px; width:8px; cursor:col-resize; touch-action:none; }
+.source-panel-resize::after { content:""; position:absolute; top:0; bottom:0; left:3px; width:2px; background:transparent; transition:background .15s; }
+.source-panel-resize:hover::after, .source-panel-resize:focus-visible::after { background:var(--accent); }
+.source-panel-resize:focus-visible { outline:0; }
+/* Cuộc trò chuyện chừa chỗ cho cột nguồn. */
+body.source-docked .shell { padding-right:var(--source-w, 480px); }
+@media (max-width:860px) {
+  .source-panel.docked { max-width:100vw; width:100vw !important; }
+  body.source-docked .shell { padding-right:0; }
+}

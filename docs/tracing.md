@@ -35,6 +35,10 @@ chat-turn (agent)            input: tin nhắn · output: câu trả lời, ngu�
   nằm dưới nó.
 - Ngoài lượt chat (API `POST /retrieval`, nút kiểm tra kết nối model) mỗi lần gọi vẫn thành trace riêng, không có
   session: đó không phải cuộc trò chuyện.
+- **Link trong chat (2026-12-18):** khi Langfuse chạy trên máy (`localhost`), `tracing.trace_url()` cho địa chỉ
+  `…/project/<id>/traces/<trace id>` của lượt; `progress.note_trace` lưu nó cùng câu trả lời (`trace_url`), và trang chat
+  hiện «Mở trace ↗» dưới «Đã làm N bước». Mã project được hỏi một lần trong thread nền, nên lượt đầu sau khi mở app có thể
+  chưa có link; lượt chat không bao giờ chờ mạng vì việc này. Langfuse ở nơi khác thì không có link.
 
 Mã: [app/core/tracing.py](../app/core/tracing.py) (module duy nhất nói chuyện với Langfuse). Gắn vào:
 `chat_api.serialize_session` (trace của lượt), `progress.report`/`detail` (bước), `routed_client.RoutedClient.create`

@@ -24,4 +24,11 @@ export const Icons = {
   upload: icon(<path d="M10 12.5v-9M6.5 7 10 3.5 13.5 7M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1" />),
   download: icon(<path d="M10 3.5v9M6.5 9 10 12.5 13.5 9M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1" />),
   trash: icon(<path d="M3.5 5.5h13M8 5.5V4h4v1.5M5.5 5.5l.8 10.2a1.5 1.5 0 0 0 1.5 1.3h4.4a1.5 1.5 0 0 0 1.5-1.3l.8-10.2M8.5 8.5v5.5M11.5 8.5v5.5" />),
+  // Ctrl+K commands, the source panel and «Hôm nay» (2026-12-18).
+  text: icon(<path d="M3 15.5 7 4.5l4 11M4.4 12h5.2M12.5 15.5l2.5-6.5 2.5 6.5M13.3 13.5h3.4" />),
+  density: icon(<path d="M3.5 5h13M3.5 8.5h13M3.5 12h13M3.5 15.5h13" />),
+  pin: icon(<path d="M7.5 3.5h5l-.8 4.3 2.8 2.7v1.5h-9v-1.5l2.8-2.7ZM10 12v4.5" />),
+  unpin: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" /><path d="M12.5 3.8v12.4" /></>),
+  calendar: icon(<><rect x="3" y="4.5" width="14" height="12" rx="2" /><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" /></>),
+  refresh: icon(<path d="M15.5 8A5.8 5.8 0 0 0 4.7 6.3M4.5 12a5.8 5.8 0 0 0 10.8 1.7M4.5 3.5v3h3M15.5 16.5v-3h-3" />),
 };
