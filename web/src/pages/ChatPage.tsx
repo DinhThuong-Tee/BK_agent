@@ -8,7 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import {
   DELETE_CHAT, deleteQuestion, deleteSession, health, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat, streamChat,
   uploadAttachment,
-  type ChatAnswer, type ChatBody, type HistoryEntry, type Session, type TurnStep,
+  type AnsweredQuestion, type ChatAnswer, type ChatBody, type HistoryEntry, type Session, type TurnStep, type WaitingQuestion,
 } from "../api/chat";
 import { getProject, type Project } from "../api/projects";
 import type { CardContext } from "../cards/types";
@@ -60,6 +60,12 @@ export function draftOf(answer: ChatAnswer | undefined): string | null {
   return action && "draft_id" in action ? action.draft_id : null;
 }
 
+/** The question card an answer leaves waiting (ask_user), or null. */
+export function questionOf(answer: ChatAnswer | undefined): WaitingQuestion | null {
+  const action = (answer?.actions ?? []).find(item => item.type === "ask_user");
+  return action && action.type === "ask_user" ? { question_id: action.question_id, expires_at: action.expires_at, expired: false } : null;
+}
+
 function historyTurns(entries: HistoryEntry[]): Turn[] {
   // A hidden question is one the page sent itself to go on after a sign-in («resume»): only its answer shows.
   return entries.flatMap((entry, index): Turn[] => entry.hidden ? [] : [entry.role === "user"
@@ -84,6 +90,9 @@ export function ChatPage() {
   const [hidden, setHidden] = useState(0);
   const revealFrom = useRef<number | null>(null);  // distance from the bottom to keep while earlier turns appear
   const [liveDraftId, setLiveDraftId] = useState<string | null>(null);
+  // The agent's question card that still waits (cards/AskUserCard.tsx) and how the last ones closed (GET …/messages).
+  const [liveQuestion, setLiveQuestion] = useState<WaitingQuestion | null>(null);
+  const [answeredQuestions, setAnsweredQuestions] = useState<Record<string, AnsweredQuestion>>({});
   const [busy, setBusy] = useState(false);
   const [sessions, setSessions] = useState<Session[] | null>(null);
   const [sessionsError, setSessionsError] = useState("");
@@ -105,6 +114,7 @@ export function ChatPage() {
   const resumeAfterTelegram = useRef(false);
   const sessionRef = useRef(sessionId);
   const draftRef = useRef(liveDraftId);
+  const questionRef = useRef(liveQuestion);
   const counter = useRef(0);
   const messages = useRef<HTMLDivElement>(null);
   const composer = useRef<ComposerHandle>(null);
@@ -119,6 +129,7 @@ export function ChatPage() {
   pickerRef.current = pickerShown;
   sessionRef.current = sessionId;
   draftRef.current = liveDraftId;
+  questionRef.current = liveQuestion;
 
   const nextId = () => `t${++counter.current}`;
   const push = (...added: Turn[]) => { touched.current = true; setTurns(current => [...current, ...added]); };
@@ -145,8 +156,18 @@ export function ChatPage() {
     return status;
   }, []);
 
+  /** The question card the server still waits on, and the last answers, read again after a turn that may have closed
+   *  it in a way the page cannot tell (a typed message, a refused answer). */
+  const refreshQuestions = useCallback((session: string) => {
+    loadHistory(session, projectId).then(data => {
+      if (sessionRef.current !== session) return;
+      setLiveQuestion(data.question ?? null);
+      setAnsweredQuestions(data.answered_questions ?? {});
+    }).catch(() => { /* the cards keep what they show */ });
+  }, [projectId]);
+
   const ask = useCallback(async (question: string, options: {
-    file?: File | null; replay?: ChatBody; control?: Pick<ChatBody, "control" | "draft_id" | "draft_hash" | "mcp_call">;
+    file?: File | null; replay?: ChatBody; control?: Pick<ChatBody, "control" | "draft_id" | "draft_hash" | "mcp_call" | "ask_user">;
     /** Show the question even though it is a replay (the conversation's history does not have it). */
     echo?: boolean;
     /** Go on with the waiting work after a sign-in: no message shows, the server saves the question hidden. */
@@ -222,6 +243,9 @@ export function ChatPage() {
       setTurns(current => current.filter(turn => turn.id !== typing)
         .concat({ id: nextId(), role: "assistant", text: answer.answer, payload: answer, live: true }));
       setLiveDraftId(draftOf(answer));
+      const asked = questionOf(answer);
+      if (asked) setLiveQuestion(asked);
+      else if (questionRef.current || body.ask_user) refreshQuestions(session);
       setAnnouncement(answer.answer);
       refreshSessions();
     } catch (error) {
@@ -233,8 +257,9 @@ export function ChatPage() {
         ? "Đã dừng chờ. BK-Agent có thể vẫn đang xử lý; nếu xong, câu trả lời có trong cuộc trò chuyện này khi bạn mở lại."
         : `${(error as Error).message}${sent ? " Bấm “Thử lại” (yêu cầu không bị làm hai lần) hoặc nhắn “tiếp tục” để kiểm tra." : ""}`;
       setTurns(current => current.filter(turn => turn.id !== typing).concat({
-        id: nextId(), role: "error", retry: sent && !stopped ? body : undefined, text: message, stopped,
+        id: nextId(), role: "error", retry: sent && !stopped && !body.ask_user ? body : undefined, text: message, stopped,
       }));
+      if (body.ask_user) refreshQuestions(session);  // a refused answer: the card opens again if it still waits
     } finally {
       waiting.current = null;
       stopCurrent.current = null;
@@ -243,7 +268,7 @@ export function ChatPage() {
       composer.current?.focus();
     }
     return uploaded;
-  }, [notice, projectId, refreshSessions]);
+  }, [notice, projectId, refreshSessions, refreshQuestions]);
 
   // Load the conversation; on the first load also act on what brought the student here (OAuth return, a request
   // interrupted by a reload, the question typed on the project page).
@@ -261,6 +286,8 @@ export function ChatPage() {
     setHidden(0);
     touched.current = false;
     setLiveDraftId(null);
+    setLiveQuestion(null);
+    setAnsweredQuestions({});
     let loaded: HistoryEntry[] = [];
     loadHistory(sessionId, projectId).then(data => {
       if (!current) return;
@@ -269,7 +296,11 @@ export function ChatPage() {
       const earlier = historyTurns(data.messages);
       setTurns(shown => [...earlier, ...shown]);
       setHidden(Math.max(0, earlier.length - WINDOW));
-      if (!touched.current) setLiveDraftId(data.pending?.draft_id ?? null);
+      if (!touched.current) {
+        setLiveDraftId(data.pending?.draft_id ?? null);
+        setLiveQuestion(data.question ?? null);
+        setAnsweredQuestions(data.answered_questions ?? {});
+      }
     }).catch(() => { /* a new or unknown conversation starts empty */ }).finally(() => {
       if (!current || started.current) return;
       started.current = true;
@@ -363,12 +394,13 @@ export function ChatPage() {
   };
 
   const ctx: Omit<CardContext, "live"> = useMemo(() => ({
-    liveDraftId, busy, sessionId,
+    liveDraftId, busy, sessionId, liveQuestion, answeredQuestions,
     control: (control, draft, label) => ask(label, { control: { control, draft_id: draft.draft_id, draft_hash: draft.draft_hash ?? undefined } }),
     answerCall: (answer, label) => ask(label, { control: { mcp_call: answer } }),
+    answerQuestion: (answer, label) => ask(label, { control: { ask_user: answer } }),
     ask: question => { ask(question); },
     openTelegram: resume => { resumeAfterTelegram.current = resume; setTelegramOpen(true); },
-  }), [ask, busy, liveDraftId, sessionId]);
+  }), [ask, busy, liveDraftId, sessionId, liveQuestion, answeredQuestions]);
 
   const stop = useCallback(() => stopCurrent.current?.(), []);
   useEffect(() => {  // Esc stops the running turn (the title menu's own Esc only closes the menu)
@@ -543,7 +575,9 @@ export function ChatPage() {
         {/* Only the newest answer is read aloud by screen readers, not the whole history again (plan item W8). */}
         <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
         <Composer ref={composer} projectId={projectId} busy={busy} onNotice={notice} onStop={stop}
-                  placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…" : asked ? "Trả lời BK-Agent…" : "Bạn cần giúp gì hôm nay?"}
+                  placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…"
+                    : liveQuestion && !liveQuestion.expired ? "Trả lời câu hỏi ở trên, hoặc nhắn điều bạn muốn…"
+                    : asked ? "Trả lời BK-Agent…" : "Bạn cần giúp gì hôm nay?"}
                   onSend={(question, file) => ask(question, { file })}
                   modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
         {homeBelow}

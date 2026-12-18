@@ -3,6 +3,8 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app import chat_store
+from app.core.agent import questions as agent_questions
+from app.core.clock import now_local
 from app.db.repositories import project_store
 from app.core.http_guard import require_loopback_origin
 from app.core.session_guard import session_guard
@@ -36,9 +38,13 @@ def conversation_messages(session_id: UUID, request: Request, project_id: UUID |
         raise HTTPException(404, NOT_HERE)
     # ``pending`` names the one draft that can still be confirmed, so the web client replays older Xác nhận/Hủy
     # cards as static history instead of offering buttons for drafts that are already done or replaced.
-    pending = chat_store.get_state(str(session_id)).get("pending") or {}
+    state = chat_store.get_state(str(session_id))
+    pending = state.get("pending") or {}
     current = {"draft_id": pending["id"], "expires_at": pending.get("expires_at")} if pending.get("id") else None
-    return {"session_id": str(session_id), "messages": chat_store.transcript(str(session_id)), "pending": current}
+    # ``question`` names the one ask_user card still waiting and ``answered_questions`` the answers of the last ones
+    # (app/core/agent/questions.py), so a reloaded page shows each card waiting or read only with its answer.
+    return {"session_id": str(session_id), "messages": chat_store.transcript(str(session_id)), "pending": current,
+            **agent_questions.for_history(state, now_local())}
 
 
 @router.delete("/sessions/{session_id}")

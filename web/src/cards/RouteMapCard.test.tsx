@@ -5,7 +5,7 @@ import { metres } from "./RouteMapCard";
 import type { CardContext } from "./types";
 
 const ctx = (extra: Partial<CardContext> = {}): CardContext => ({
-  live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), ask: vi.fn(), openTelegram: vi.fn(), ...extra });
+  live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), openTelegram: vi.fn(), ...extra });
 
 const action = {
   type: "route_map" as const,

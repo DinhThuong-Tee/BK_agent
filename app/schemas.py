@@ -4,7 +4,7 @@ from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class RetrievalMode(StrEnum):
@@ -21,6 +21,72 @@ class McpCallAnswer(BaseModel):
     call_id: UUID
     nonce: str = Field(pattern=r"^[0-9a-f]{64}$")
     allow: bool
+
+
+QuestionType = Literal["single_choice", "multi_choice", "text", "number", "confirm"]
+CHOICE_TYPES = ("single_choice", "multi_choice")
+
+
+class AskOption(BaseModel):
+    """One choice of an ``ask_user`` question (app/core/agent/questions.py)."""
+    model_config = ConfigDict(extra="forbid")
+    label: str = Field(min_length=1, max_length=80)
+    description: str | None = Field(default=None, max_length=200)
+    recommended: bool = False
+
+
+class AskQuestion(BaseModel):
+    """One question of an ``ask_user`` card. Choice questions have 2–4 options (at most one recommended), and the
+    student may always type their own answer («Khác…»); ``min``/``max`` belong to a number question only."""
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    question: str = Field(min_length=1, max_length=300)
+    header: str | None = Field(default=None, max_length=24)
+    type: QuestionType = "text"
+    options: list[AskOption] = Field(default_factory=list, max_length=4)
+    placeholder: str | None = Field(default=None, max_length=80)
+    min: float | None = None
+    max: float | None = None
+    required: bool = True
+
+    @field_validator("options")
+    @classmethod
+    def _distinct_labels(cls, value: list[AskOption]) -> list[AskOption]:
+        if len({option.label.strip().casefold() for option in value}) != len(value):
+            raise ValueError("Các lựa chọn phải có label khác nhau.")
+        if sum(option.recommended for option in value) > 1:
+            raise ValueError("Chỉ một lựa chọn được đánh dấu recommended.")
+        return value
+
+    @model_validator(mode="after")
+    def _fits_type(self):
+        if self.type in CHOICE_TYPES and not 2 <= len(self.options) <= 4:
+            raise ValueError("Câu hỏi lựa chọn cần 2–4 options.")
+        if self.type not in CHOICE_TYPES and self.options:
+            raise ValueError("Chỉ single_choice và multi_choice có options.")
+        if (self.min is not None or self.max is not None) and self.type != "number":
+            raise ValueError("min/max chỉ dùng cho câu hỏi number.")
+        if self.min is not None and self.max is not None and self.min > self.max:
+            raise ValueError("min phải nhỏ hơn hoặc bằng max.")
+        return self
+
+
+class QuestionAnswer(BaseModel):
+    """The student's answer to one question: ``value`` (an option label, labels, text, a number or yes/no) and/or
+    ``other``, the words typed in «Khác…». Neither: not answered (allowed when the question is not required)."""
+    model_config = ConfigDict(extra="forbid")
+    value: bool | float | str | list[str] | None = None
+    other: str | None = Field(default=None, max_length=1_000)
+
+
+class AskUserAnswer(BaseModel):
+    """The student's answer to the agent's ``ask_user`` card: the question card's id, then one answer per question id,
+    or ``skipped`` («Bỏ qua»). Checked against the waiting questions before the run goes on
+    (app/core/agent/questions.py)."""
+    model_config = ConfigDict(extra="forbid")
+    question_id: UUID
+    answers: dict[str, QuestionAnswer] = Field(default_factory=dict, max_length=4)
+    skipped: bool = False
 
 
 class ChatRequest(BaseModel):
@@ -57,6 +123,8 @@ class ChatRequest(BaseModel):
     model: str | None = Field(default=None, max_length=80, pattern=r"^[A-Za-z0-9._-]{1,80}$")
     # The answer to the agent's waiting MCP call (an ``mcp_call`` card's button); the run goes on from it.
     mcp_call: McpCallAnswer | None = None
+    # The answer to the agent's waiting question (an ``ask_user`` card's Gửi / Bỏ qua); the run goes on from it.
+    ask_user: AskUserAnswer | None = None
     # Sent by the page itself to go on with the waiting work after a sign-in (Google, Telegram): it runs as typed
     # "tiếp tục" but is saved hidden, so the conversation shows no message the student did not write.
     resume: bool = False
@@ -248,10 +316,20 @@ class McpCallAction(BaseModel):
     expires_at: str
 
 
+class AskUserAction(BaseModel):
+    """The agent stopped to ask the student 1–4 questions (app/core/agent/questions.py). The card answers with a
+    chat turn carrying ``ask_user`` {question_id, answers | skipped}; the run goes on with that answer as the result
+    of its ``ask_user`` call. Only one question card waits per conversation."""
+    type: Literal["ask_user"]
+    question_id: str
+    questions: list[AskQuestion] = Field(min_length=1, max_length=4)
+    expires_at: str
+
+
 ChatAction = Annotated[
     SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectTelegramAction | ConnectGoogleAction
     | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
-    | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction,
+    | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction,
     Field(discriminator="type"),
 ]
 

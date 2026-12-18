@@ -12,6 +12,9 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
 - while the run asked the student something (``needs_information``), the message answers it: the run goes on;
 - while the run's own draft waits, the message continues that run ("thêm 1 buổi nữa"); the draft stays unless the
   run drafts a new one;
+- an ``ask_user`` card's Gửi / «Bỏ qua» (``request.ask_user``, already checked by chat/api.py) continues the run that
+  asked, with the answer in ``questions.ANSWER`` (agent/questions.py); while a card waits, any typed message (even
+  "tiếp tục") goes to that run as the answer;
 - an ``mcp_call`` card's button (``request.mcp_call``) continues the run that waits on that call, which runs it only
   when the id and nonce match (agent/calls.py); a card whose run has moved on only says so;
 - while the chat waits for a Telegram ID (a calendar saved before Telegram was connected), a typed ID pairs it;
@@ -23,6 +26,7 @@ A chat without a session or a request id keeps the old chain.
 from __future__ import annotations
 
 from app.core.agent import calls as agent_calls
+from app.core.agent import questions as agent_questions
 from app.core.agent import tools as agent_tools
 from app.core.routing_text import fold
 from app.core.tasks import intents as task_intents
@@ -52,10 +56,20 @@ def control_intent(question: str, state: dict) -> Intent | None:
     return Intent(action=control)
 
 
-def turn_intent(question: str, state: dict, call_answer=None) -> Intent:
+CLOSED_QUESTION = 'Câu hỏi này đã đóng (cuộc trò chuyện đã sang việc khác), nên câu trả lời không được dùng.'
+
+
+def turn_intent(question: str, state: dict, call_answer=None, question_answer=None) -> Intent:
     """The turn's intent, in code: no model reads the message before the agent loop does."""
     run = state.get('agent_run') or {}
     pending = state.get('pending') or {}
+    card = agent_questions.waiting(state)
+    if question_answer is not None:  # a question card's answer goes to the run that asked, or nowhere
+        if card is not None and card['id'] == str(question_answer.question_id):
+            return Intent(action='agent_run', continuation=True, query=question)
+        return Intent(action='clarify', clarification=CLOSED_QUESTION)
+    if card is not None and call_answer is None and not pending:
+        return Intent(action='agent_run', continuation=True, query=question)  # typed instead of the card: the answer
     if call_answer is not None:  # before "chốt": the card's «Cho phép một lần» is not the waiting draft's
         if run.get('status') == 'awaiting_call' and (run.get('call') or {}).get('id') == str(call_answer.call_id):
             return Intent(action='agent_run', continuation=True, query=question)
@@ -78,11 +92,13 @@ def turn_intent(question: str, state: dict, call_answer=None) -> Intent:
 
 def answer(request, state: dict, agent):
     """The turn's answer from the agent loop, through ``agent.handle`` (chat_api.agent, so its patches apply)."""
-    token = FORCED_INTENT.set(turn_intent(request.question, state, request.mcp_call))
+    token = FORCED_INTENT.set(turn_intent(request.question, state, request.mcp_call, request.ask_user))
     answered = agent_calls.ANSWER.set(request.mcp_call.model_dump(mode='json') if request.mcp_call else None)
+    replied = agent_questions.ANSWER.set(request.ask_user.model_dump(mode='json') if request.ask_user else None)
     try:
         result = agent.handle(request)
     finally:
+        agent_questions.ANSWER.reset(replied)
         agent_calls.ANSWER.reset(answered)
         FORCED_INTENT.reset(token)
     actions = result.actions

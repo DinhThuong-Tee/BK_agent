@@ -23,10 +23,22 @@ export type ChatBody = {
   attachment_id?: string;
   /** The answer to the agent's waiting MCP call (an mcp_call card's button). */
   mcp_call?: McpCallAnswer;
+  /** The answer to the agent's waiting question (an ask_user card's Gửi / Bỏ qua). */
+  ask_user?: AskUserAnswer;
   /** Sent by the page to go on after a sign-in (Google, Telegram): saved hidden, never shown as a message. */
   resume?: boolean;
 };
 export type McpCallAnswer = { call_id: string; nonce: string; allow: boolean };
+/** One question of an ask_user card, and the student's answer to it (app/schemas.py). */
+export type AskQuestion = Schemas["AskQuestion"];
+export type QuestionAnswer = { value?: boolean | number | string | string[] | null; other?: string | null };
+export type AskUserAnswer = { question_id: string; answers?: Record<string, QuestionAnswer>; skipped?: boolean };
+/** The ask_user card still waiting in the conversation (GET …/messages: question). */
+export type WaitingQuestion = { question_id: string; expires_at: string; expired: boolean };
+/** How one of the last cards closed: answered on the card, skipped, by a typed message, or after the timeout. */
+export type AnsweredQuestion = {
+  status: "answered" | "skipped" | "message" | "timed_out"; answers: Record<string, QuestionAnswer>; at: string;
+};
 export type HistoryEntry = { role: "user" | "assistant"; text: string; payload?: ChatAnswer; hidden?: boolean };
 export type PendingDraft = { draft_id: string; expires_at: string | null };
 export type Session = { id: string; title: string };
@@ -157,7 +169,8 @@ export const deleteQuestion = (title: string, projectId: string | null) =>
   + (projectId ? " Dự án và tài liệu của dự án vẫn được giữ nguyên." : "");
 
 export const loadHistory = (sessionId: string, projectId: string | null) =>
-  api<{ messages: HistoryEntry[]; pending: PendingDraft | null }>(
+  api<{ messages: HistoryEntry[]; pending: PendingDraft | null; question?: WaitingQuestion | null;
+        answered_questions?: Record<string, AnsweredQuestion> }>(
     `/v1/chat/sessions/${encodeURIComponent(sessionId)}/messages${projectQuery(projectId)}`);
 
 export const REMOTE_OCR_DECLINED = "Chưa gửi ảnh ra ngoài. Bạn có thể nhập nội dung bằng văn bản.";

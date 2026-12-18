@@ -20,6 +20,7 @@ from skills import registry
 from app.core.chat import dispatcher
 from app.core.skills.api import Turn
 from app.skill_runtime.student_requests import student_requests  # patch point: the form route calls it through this module
+from app.core.tasks import task_agent as task_agent_module
 from app.core.tasks.task_agent import FORCED_INTENT, agent, credential_refusal, reply
 from app.skill_runtime.student_qa.agent_tools import REGULATIONS_TITLE
 from app.core.http_guard import require_local_json
@@ -27,6 +28,7 @@ from app.core import progress as turn_progress
 from app.core.progress import checkpoint, interruptible, quoted, report, reporting_to
 from app.skill_runtime.student_qa.runtime_service import service
 from app.core import desktop_events, pii, tracing
+from app.core.agent import questions as agent_questions
 from app.core.agent import system_prompt
 from app.core.chat import commands
 from app.core.chat import follow_up
@@ -286,10 +288,33 @@ def answer_without_turn(request: ChatRequest) -> ChatResponse:
     return result
 
 
+def answer_question(request: ChatRequest) -> ChatResponse:
+    """An ``ask_user`` card's Gửi / «Bỏ qua» (app/core/agent/questions.py): checked here, inside the session lock,
+    before anything runs: the question must wait in this conversation's run, not have expired, and every answer must
+    fit its question; otherwise the turn is refused with its HTTP status (404 not here, 409 already answered, 410
+    expired, 422 not valid) and nothing is recorded. A resent request_id is not checked again: it replays its first
+    answer (TaskAgent's receipt). The run then goes on with the answer as the result of its ``ask_user`` call."""
+    if not request.session_id or not request.request_id or request.project_id:
+        raise HTTPException(422, "Câu trả lời cho thẻ câu hỏi cần session_id và request_id của cuộc trò chuyện.")
+    session = str(request.session_id)
+    if project_store.project_for_session(session):
+        raise HTTPException(409, "Cuộc trò chuyện này thuộc dự án. Hãy mở lại trong dự án.")
+    state = chat_store.get_state(session)
+    if chat_store.receipt(session, str(request.request_id)) is None:
+        refused = agent_questions.refusal(state, request.ask_user, task_agent_module.now_local())
+        if refused is not None:
+            raise HTTPException(refused.status, refused.message)
+    if not main_path.takes(request, state):  # the question cards are the main path's
+        raise HTTPException(409, agent_questions.CLOSED)
+    return main_path.answer(request, state, agent)
+
+
 @router.post("/v1/chat", response_model=ChatResponseOut, tags=["chat"])
 @serialize_session
 def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
     require_local_json(http_request)
+    if request.ask_user is not None:  # a question card's answer: no command, small talk or project route reads it
+        return answer_question(request)
     refused = credential_refusal(request.question)
     if refused is not None:
         return refused  # before every route: a password is neither stored nor sent to a model (review F006)
@@ -333,12 +358,15 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
         return result
     if request.session_id and project_store.project_for_session(str(request.session_id)):
         raise HTTPException(409, "Cuộc trò chuyện này thuộc dự án. Hãy mở lại trong dự án.")
-    pending = chat_store.get_state(str(request.session_id)).get('pending') if request.session_id else None
+    session_state = chat_store.get_state(str(request.session_id)) if request.session_id else {}
+    pending = session_state.get('pending')
     checked_pending = bool(pending)
     # "Xin chào", "bạn là ai", "cảm ơn": the answer model replies with the persona (streamed), before the intent model,
     # the skill router and the regulations search (docs/system_prompt.md). None of these words confirms or cancels a
     # draft.
-    small_talk = None if request.attachment_id else persona.small_talk_kinds(request.question)
+    # While a question card waits, every typed message goes to the run that asked (app/core/agent/questions.py).
+    asking = agent_questions.waiting(session_state) is not None and main_path.takes(request, session_state)
+    small_talk = None if request.attachment_id or asking else persona.small_talk_kinds(request.question)
     if small_talk:
         replay = claim_advisory_request(request)
         if replay is not None:

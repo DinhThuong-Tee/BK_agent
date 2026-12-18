@@ -108,7 +108,9 @@ function Answer({ turn, ctx }: { turn: Extract<Turn, { role: "assistant" }>; ctx
   // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
   return (
     <Frame role="assistant" className={payload?.generated_by === "model-error" ? "message-error" : ""}>
-      <div className="message-body"><Markdown text={turn.text} links={links} /></div>
+      {/* A question card shows the questions itself: their words stay in the answer for the copy and the history. */}
+      {!payload?.actions?.some(action => action.type === "ask_user") &&
+        <div className="message-body"><Markdown text={turn.text} links={links} /></div>}
       {payload && <>
         {payload.steps?.length ? <SavedSteps steps={payload.steps} /> : null}
         <Sources citations={payload.citations ?? NO_CITATIONS} />

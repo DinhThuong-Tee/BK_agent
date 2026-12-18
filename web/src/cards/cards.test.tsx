@@ -8,7 +8,7 @@ import { ActionCard, CARDS } from "./registry";
 import type { CardContext } from "./types";
 
 const ctx = (extra: Partial<CardContext> = {}): CardContext => ({
-  live: true, liveDraftId: "d1", busy: false, control: vi.fn(), answerCall: vi.fn(), ask: vi.fn(), openTelegram: vi.fn(), ...extra });
+  live: true, liveDraftId: "d1", busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), openTelegram: vi.fn(), ...extra });
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("card registry", () => {

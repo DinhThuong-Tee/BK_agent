@@ -46,6 +46,8 @@ def request_fingerprint(request):
         payload["draft_hash"] = request.draft_hash
     if getattr(request, "mcp_call", None) is not None:  # the answer to an mcp_call card (only on that button)
         payload["mcp_call"] = request.mcp_call.model_dump(mode="json")
+    if getattr(request, "ask_user", None) is not None:  # the answer to an ask_user card (only on its Gửi / Bỏ qua)
+        payload["ask_user"] = request.ask_user.model_dump(mode="json")
     if request.conversation:
         payload["conversation"] = request.conversation
     return hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()

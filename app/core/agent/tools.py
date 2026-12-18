@@ -1,4 +1,4 @@
-"""The agent loop's tools: the engine's own (``skill_view``, ``ask``, ``finish``) and those the skills declare.
+"""The agent loop's tools: the engine's own (``skill_view``, ``ask`` / ``ask_user``, ``finish``) and those the skills declare.
 
 The skills' tools (``Skill.agent_tools``, app/core/skills/api.py) are read through the bridge: tools that read
 (the calendar, the regulations, the study profile …) and tools that draft (``draft_calendar``: the run ends in the
@@ -31,6 +31,7 @@ from pydantic import Field, model_validator
 from app import chat_store
 from app.core.memory import store as memory_store
 from app.core.agent import mcp_tools
+from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
@@ -76,6 +77,8 @@ TOOLS = {
                        'khi» và SKILL.md (các bước, action, tool nào dùng lúc nào); file = một tệp references/ được liệt kê trong kết quả (câu hỏi mẫu). Gọi '
                        'khi cần biết skill đó làm việc thế nào trước khi chọn bước tiếp theo.', SkillView),
     'ask': Tool('Hỏi đúng thông tin còn thiếu hoặc làm rõ yêu cầu ngoài công cụ được cấp.', Ask, True),
+    # The main path's question card (agent/questions.py); the calendar loop (flag off) keeps the plain ``ask``.
+    'ask_user': Tool(agent_questions.DESCRIPTION, agent_questions.AskUser, True),
     'finish': Tool('Kết thúc, hiển thị dữ liệu công cụ đã đọc. Không khai báo thao tác thành công.', Finish, True),
 }
 
@@ -151,7 +154,7 @@ def check_call(name: str, arguments: dict) -> None:
 
 def find(name: str) -> Tool | None:
     """The tool the model named, engine or skill: its arguments model and whether it ends the run."""
-    if name in TOOLS:
+    if name in TOOLS and (name != 'ask_user' or main_path()):
         return TOOLS[name]
     if name in (memory := memory_tools()):
         return memory[name]
@@ -174,14 +177,20 @@ def shows_result(name: str) -> bool:
     return bool(tool and not tool.drafts)
 
 
+def asking_tool() -> str:
+    """The tool that asks the student: the question card on the main path, the plain question otherwise."""
+    return 'ask_user' if main_path() else 'ask'
+
+
 def catalog():
-    """The skills' reading tools, then skill_view, the skills' drafting tools, ask and finish (terminal ones last)."""
+    """The skills' reading tools, then skill_view, the skills' drafting tools, ask_user (ask with the flag off) and
+    finish (terminal ones last)."""
     tools = skill_tools()
     entries = ([(name, tool.description, tool.arguments, False) for name, tool in tools.items() if not tool.drafts]
                + [(name, tool.description, tool.arguments, False) for name, tool in memory_tools().items()]
                + [('skill_view', TOOLS['skill_view'].description, TOOLS['skill_view'].arguments, False)]
                + [(name, tool.description, tool.arguments, True) for name, tool in tools.items() if tool.drafts]
-               + [(name, TOOLS[name].description, TOOLS[name].arguments, True) for name in ('ask', 'finish')])
+               + [(name, TOOLS[name].description, TOOLS[name].arguments, True) for name in (asking_tool(), 'finish')])
     return {name: {'description': description, 'parameters': arguments.model_json_schema(), 'terminal': terminal}
             for name, description, arguments, terminal in entries}
 
@@ -240,4 +249,4 @@ def render_result(name, result):
     if name == 'session_search':
         return memory_tool.render_search(result)
     tool = skill_tool(name)
-    return tool.render(result) if tool and not tool.drafts else ''  # skill_view, memory, ask, finish, drafts: nothing
+    return tool.render(result) if tool and not tool.drafts else ''  # skill_view, memory, ask(_user), finish, drafts: nothing

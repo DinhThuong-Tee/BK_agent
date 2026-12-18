@@ -68,6 +68,10 @@ ANSWERED_ABOVE = ('Phần của goal mà answered_above đã trả lời đứng
 FAILED_NOTE = ('failed_calls: các lần gọi tool trong lượt này bị lỗi, error là lời báo của chính tool; nhắc tới '
                'chúng khi goal hỏi về lỗi đó, hoặc khi vì lỗi mà thiếu phần goal cần: nêu ngắn gọn tool đó báo gì, '
                'không đoán thêm nguyên nhân; lần gọi lỗi đã được gọi lại thành công thì không cần nhắc, trừ khi goal hỏi.')
+# Lower case after the first word, as FAILED_NOTE.
+ASKED_NOTE = ('student_answers: sinh viên vừa trả lời câu hỏi của app trong lượt này (thẻ ask_user); câu trả lời phải '
+              'theo đúng lựa chọn đó. skipped, timed_out hay câu hỏi không được trả lời: nói rõ một câu mặc định nào '
+              'đã được chọn thay cho sinh viên.')
 QUIET_TOOLS = ('memory', 'skill_view')  # their failures are not the student's business (no memory talk in answers)
 
 
@@ -75,6 +79,11 @@ def failed_calls(trace: list[dict]) -> list[dict]:
     """The run's tool calls that failed, as the agent model reads them: tool, arguments, the tool's message."""
     return [{key: item[key] for key in ('tool', 'arguments', 'error') if item.get(key) is not None}
             for item in trace if item.get('error') and item.get('tool') and item['tool'] not in QUIET_TOOLS]
+
+
+def student_answers(trace: list[dict]) -> list[dict]:
+    """What the student answered on the run's question cards (agent/questions.py), for the agent model."""
+    return [item['result'] for item in trace if item.get('tool') == 'ask_user' and item.get('result')]
 
 
 def shown(partial: str) -> str:
@@ -107,7 +116,7 @@ def _read_stream(chunks, before: str) -> tuple[str, str | None]:
 
 
 def write(goal: str, results: list[str], answered_above: str | None = None, attachment: str = '',
-          earlier: list[str] | None = None, failed: list[dict] | None = None):
+          earlier: list[str] | None = None, failed: list[dict] | None = None, asked: list[dict] | None = None):
     """The agent model's answer from the shown results (``WRITE_TASK``); ``answered_above``: the part of the turn a
     skill already answered (shown first), so the model writes only the rest; ``attachment``: the text read from the
     file the chat holds (an image's OCR), which the step model saw too: without it, "đọc ảnh" was answered with
@@ -125,6 +134,8 @@ def write(goal: str, results: list[str], answered_above: str | None = None, atta
         data.update(answered_above=answered_above, note=ANSWERED_ABOVE)
     if failed:
         data.update(failed_calls=failed, failed_note=FAILED_NOTE)
+    if asked:  # only when the run asked: a turn without a card sends what it always did
+        data.update(student_answers=asked, student_answers_note=ASKED_NOTE)
     streaming = progress.listening()
     before = answered_above + '\n\n' if answered_above else ''
     with tracing.naming('agent-answer'):
@@ -156,6 +167,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     the conversation's earlier questions read (agent/read_cache.py ``for_answer``), for the agent model's part."""
     found = answering_tool(trace)
     failed = failed_calls(trace)
+    asked = student_answers(trace)
     shown_reads = [item for item in trace
                    if item.get('result') is not None and agent_tools.shows_result(item['tool'])
                    and getattr(agent_tools.skill_tool(item['tool']), 'answer', None) is None]
@@ -171,7 +183,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
         progress.report(progress.answer_title())  # the model's line for its finish, else "Soạn câu trả lời"
         progress.checkpoint()  # Dừng: the results are read, the answer model is not called yet
         return progress.interruptible(lambda: write(goal, others, attachment=attachment, earlier=earlier,
-                                                    failed=failed))
+                                                    failed=failed, asked=asked))
     if own is not None and not as_is and not others:
         return own
     # The app's own text (the tables as read: their links stay clickable) and the skill's answer, kept whole.
@@ -185,7 +197,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     progress.report('Soạn phần trả lời còn lại')
     progress.checkpoint()
     rest = progress.interruptible(lambda: write(goal, others, answered_above=above, attachment=attachment,
-                                                earlier=earlier, failed=failed))
+                                                earlier=earlier, failed=failed, asked=asked))
     if links is not None or own is None:
         links = list(dict.fromkeys([*(links or []), *source_links(*as_is), *(rest.links or [])]))
     status = rest.task_status if rest.task_status == 'partial' else shown_answer.task_status

@@ -39,12 +39,13 @@ def test_flag_on_adds_the_main_path_tools(main_path):
     # The tools the server mcp_servers also has carry its name (app/core/agent/mcp_tools.py).
     catalog = {name.removeprefix('mcp__mcp_servers__'): entry for name, entry in agent_tools.catalog().items()}
     assert MAIN_PATH | MAIN_PATH_DRAFTS <= set(catalog)
-    # skill_view, then the drafting tools and ask/finish: the terminal tools stay last
+    # skill_view, then the drafting tools and ask_user/finish: the terminal tools stay last (no plain ask)
+    assert 'ask' not in catalog
     assert list(catalog)[-20:] == ['skill_view', 'draft_calendar', 'draft_calendar_change', 'draft_google_copy',
                                    'draft_registration', 'draft_portal_timetable_calendar', 'draft_portal_timetable_refresh',
                                    'draft_timetable_file_refresh', 'export_class_calendar', 'show_directions',
                                    'open_request_form', 'compose_message', 'draft_save_marks', 'show_waiting_draft', 'open_projects',
-                                   'open_connections', 'use_user_skill', 'open_skills', 'ask', 'finish']
+                                   'open_connections', 'use_user_skill', 'open_skills', 'ask_user', 'finish']
     for name in MAIN_PATH:
         assert catalog[name]['terminal'] is False and catalog[name]['parameters']['type'] == 'object'
     assert all(catalog[name]['terminal'] for name in MAIN_PATH_DRAFTS)
@@ -141,8 +142,9 @@ def test_command_only_skills_offer_tools_only_on_the_main_path():
 
 
 def test_the_calendar_tools_belong_to_personal_calendar():
-    # 5d: the engine keeps only skill_view, ask and finish; the calendar trio is the skill's (Skill.agent_tools).
-    assert set(agent_tools.TOOLS) == {'skill_view', 'ask', 'finish'}
+    # 5d: the engine keeps only skill_view, ask (ask_user on the main path) and finish; the calendar trio is the skill's (Skill.agent_tools).
+    assert set(agent_tools.TOOLS) == {'skill_view', 'ask', 'ask_user', 'finish'}
+    assert 'ask_user' not in agent_tools.catalog() and agent_tools.find('ask_user') is None  # flag off: plain ask
     owners = {tool.name: skill.id for skill in registry.SKILLS for tool in skill.agent_tools}
     assert {owners[name] for name in ('read_schedule', 'find_free_slots', 'draft_calendar')} == {'personal-calendar'}
     catalog = agent_tools.catalog()

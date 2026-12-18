@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { ActionOf, ActionType, McpCallAnswer } from "../api/chat";
+import type { ActionOf, ActionType, AnsweredQuestion, AskUserAnswer, McpCallAnswer, WaitingQuestion } from "../api/chat";
 
 /** What a card may do in the chat around it. */
 export type CardContext = {
@@ -15,6 +15,12 @@ export type CardContext = {
   control(control: "confirm" | "cancel", draft: { draft_id: string; draft_hash?: string | null }, label: string): void;
   /** Answer an mcp_call card: a chat turn with mcp_call {call_id, nonce, allow}; ``label`` is the turn's text. */
   answerCall(answer: McpCallAnswer, label: string): void;
+  /** The ask_user card still waiting in this conversation (null: none): only it takes an answer. */
+  liveQuestion: WaitingQuestion | null;
+  /** How the last cards closed, by question id: a card replayed from history shows its answer, read only. */
+  answeredQuestions: Record<string, AnsweredQuestion>;
+  /** Answer an ask_user card: a chat turn with ask_user {question_id, answers | skipped}; ``label`` is the turn's text. */
+  answerQuestion(answer: AskUserAnswer, label: string): void;
   /** Send a chat message as if the student typed it. */
   ask(question: string): void;
   /** Open the Telegram dialog; ``resume`` continues the waiting task once paired. */

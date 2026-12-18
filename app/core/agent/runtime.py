@@ -17,6 +17,7 @@ from app.core import progress, tracing
 from app.core.agent import answer as agent_answer
 from app.core.agent import calls as agent_calls
 from app.core.agent import prompt_builder
+from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
 from app.core.agent import system_prompt
 from app.core.agent import tools as agent_tools
@@ -66,7 +67,7 @@ def used_tokens(response, prompt: str, user: str) -> int:
 # Step lines in the chat (progress.report): each tool named with the range or size the model chose for it this time,
 # and what it found as the step's detail. Counts only, never the student's events or grades. The skills' tools write
 # their lines themselves (AgentTool.title / found: "Đọc lịch 01/12–07/12 (máy và Google)", "Lập bản nháp lịch: 3 buổi").
-TOOL_TITLES = {'ask': 'Hỏi lại bạn', 'finish': 'Tổng hợp kết quả', 'skill_view': 'Đọc hướng dẫn skill'}
+TOOL_TITLES = {'ask': 'Hỏi lại bạn', 'ask_user': 'Hỏi lại bạn', 'finish': 'Tổng hợp kết quả', 'skill_view': 'Đọc hướng dẫn skill'}
 
 
 def tool_title(tool: str, arguments: dict) -> str:
@@ -231,13 +232,16 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
                                        'task_status': result.task_status})
             return result
     except progress.Stopped as stopped:  # Dừng, or the model failed (router.ModelFailed is a Stopped)
-        kept = {key: state.get(key) for key in ('agent_run', 'agent_run_history', 'memory_snapshot', read_cache.KEY)}
+        kept = {key: state.get(key) for key in ('agent_run', 'agent_run_history', 'memory_snapshot', read_cache.KEY,
+                                                agent_questions.ANSWERED)}
         state.clear()
         state.update(before)
         if kept['memory_snapshot'] is not None:  # a memory write stays done (docs/memory.md): so does its snapshot
             state['memory_snapshot'] = kept['memory_snapshot']
         if kept[read_cache.KEY] is not None:  # the earlier questions' reads moved there at the start of this turn
             state[read_cache.KEY] = kept[read_cache.KEY]
+        if kept[agent_questions.ANSWERED] is not None:  # a question answered this turn stays answered
+            state[agent_questions.ANSWERED] = kept[agent_questions.ANSWERED]
         work = kept['agent_run'] or {}
         if work.get('trace'):
             # The reads that finished stay with the run, so "tiếp tục" goes on from them instead of starting over;
@@ -270,7 +274,10 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
         if open_draft and not keep_draft:
             state['pending'] = None
         work = old
-        if user_text and not (agent_calls.ANSWER.get() or {}).get('allow'):  # «Cho phép một lần» is no new goal
+        if agent_questions.stale(work):  # the card was answered meanwhile: the agent never runs twice for it
+            return reply(agent_questions.ALREADY, 'needs_information')
+        if (user_text and not (agent_calls.ANSWER.get() or {}).get('allow')  # «Cho phép một lần» is no new goal
+                and agent_questions.ANSWER.get() is None):  # nor is a question card's answer: it is the ask's result
             work['followup'] = user_text[:TURN_TEXT_LIMIT]
         # Read-only observations can be recomputed; do not replay any terminal action.
         work['status'] = 'running'
@@ -292,6 +299,7 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     views = []
     tool_trace = [tracing.NOTHING]  # the step's tool in the trace; ended by the next step or when the run returns
     _answered_call(work, now, views, persist)
+    _answered_question(state, work, now, persist, user_text)
     try:
         return _loop(agent, work, state, session, now, image_text, started, persist, seen, views, tool_trace)
     finally:
@@ -324,6 +332,20 @@ def _answered_call(work, now, views, persist):
                 traced.update(output=tracing.content(result))
                 record(work, {'tool': name, 'arguments': call['arguments'], 'result': result})
                 views.append(agent_tools.render_result(name, result))
+    persist()
+
+
+def _answered_question(state, work, now, persist, typed):
+    """The question card the run waited on (agent/questions.py): its answer, a skip, the message typed instead or a
+    timeout becomes the result of the run's ``ask_user`` call, in the trace with the time the student took."""
+    card, result, outcome = agent_questions.take(state, work, now, typed)
+    if card is None:
+        return
+    with tracing.observe('ask_user', as_type='tool', input=tracing.content({'questions': card['questions']}),
+                         metadata={'question_id': card['id'], 'outcome': outcome,
+                                   'wait_seconds': agent_questions.wait_seconds(card, now)}) as traced:
+        traced.update(output=tracing.content(result))
+    record(work, {'tool': 'ask_user', 'arguments': {'questions': card['questions']}, 'result': result})
     persist()
 
 
@@ -362,7 +384,7 @@ def _main_context(work, state, image_text, turn, remaining_steps) -> dict:
     return context
 
 
-NOT_PARALLEL = {'memory', 'ask', 'finish'}  # memory writes this computer's notes; ask and finish end the step
+NOT_PARALLEL = {'memory', 'ask', 'ask_user', 'finish'}  # memory writes this computer's notes; the others end the step
 
 
 def _extra_reads(decision, work, seen, note) -> list[tuple]:
@@ -377,7 +399,7 @@ def _extra_reads(decision, work, seen, note) -> list[tuple]:
         if (tool is None or tool.terminal or extra.tool in NOT_PARALLEL or agent_tools.asks_first(extra.tool) is not None
                 or extra.tool == decision.tool and extra.arguments == decision.arguments):
             record(work, {'tool': extra.tool, 'arguments': extra.arguments,
-                          'error': 'Chỉ chạy song song được tool đọc trong danh mục (không phải bản nháp, memory, ask, finish).'}, note)
+                          'error': 'Chỉ chạy song song được tool đọc trong danh mục (không phải bản nháp, memory, ask_user, finish).'}, note)
             continue
         if signature in seen:
             continue  # already read in this run: its result is in the observations
@@ -477,6 +499,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             # done, so the answer follows from what was read instead of a "stopped to avoid a loop" message.
             decision = Decision(tool='finish')
             signature = None
+        if decision.tool == 'ask' and agent_tools.main_path():  # the old plain question: a card with one text answer
+            decision = Decision(tool='ask_user', step=decision.step, arguments={'questions': [
+                {'id': 'answer', 'question': str(decision.arguments.get('question') or '')[:300], 'type': 'text'}]})
         tool = agent_tools.find(decision.tool)
         # Main-path finish is no step of its own: its line names the answer step that follows (agent_answer.compose).
         answers = decision.tool == 'finish' and agent_tools.main_path()
@@ -505,6 +530,15 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             persist()
             # The question is model-written: no address in it is clickable (review F026).
             return reply(args.question + '\nChưa lưu lịch hay thực hiện đăng ký.', 'needs_information', links=[])
+        if decision.tool == 'ask_user':  # the run waits for the student's answer on its card (agent/questions.py)
+            card = agent_questions.ask(work, args, now)
+            work['status'] = 'needs_information'
+            tool_trace[0].update(output=tracing.content({'questions': card['questions']}),
+                                 metadata={'awaiting_answer': True, 'question_id': card['question_id']})
+            persist()
+            result = reply(agent_questions.text(args), 'needs_information', links=[])  # model-written: no links
+            result.actions.append(card)
+            return result
         if decision.tool == 'finish' and agent_tools.main_path():
             tool_trace[0].end()
             goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))

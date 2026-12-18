@@ -5,6 +5,7 @@ import { api, ApiError, json } from "../api/client";
 import type { ActionType, ChatAction } from "../api/chat";
 import { loopbackChat } from "../chat/session";
 import { startOAuth, type ConnectResult } from "../desktop";
+import { AskUserCard } from "./AskUserCard";
 import { ConfirmCard, PendingDraftNote } from "./ConfirmCard";
 import { ManagerCard } from "./ManagerCard";
 import { McpCallCard } from "./McpCallCard";
@@ -89,6 +90,7 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
   script_run: { Card: ScriptRunCard, replay: "interactive" },  // replayed: shown without buttons (ctx.live false)
   file_download: { Card: FileDownload, replay: "interactive" },  // a link; the file is built when it is pressed
   mcp_call: { Card: McpCallCard, replay: "interactive" },  // replayed: shown without buttons (ctx.live false)
+  ask_user: { Card: AskUserCard, replay: "interactive" },  // live while it is ctx.liveQuestion, even replayed
 };
 
 /** The card of one action; a "static" card replayed from history waits for "Mở lại" before it loads anything. */
