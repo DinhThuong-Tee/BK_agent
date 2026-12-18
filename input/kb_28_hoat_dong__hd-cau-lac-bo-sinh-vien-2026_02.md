@@ -22,7 +22,7 @@ CLB Phân Tích Kinh Doanh - HBAC ((https://www.facebook.com/hbac.bkhn)Trường
 
 CLB Robot thông minh và Nhà máy số: ADC - AI Robot and Digital factory HUST (https://www.facebook.com/adc.hust.vn)
 
-CLB Sáng tạo sinh viên Sinno - (http://sinno.soict.ai/)SOICT Innovation CLUB (https://www.facebook.com/SINNOclub/) (Trường CNTT&TT) (http://sinno.soict.ai/)
+CLB Sáng tạo sinh viên Sinno - (https://soict.hust.edu.vn/sinno.html)SOICT Innovation CLUB (https://www.facebook.com/SINNOclub/) (Trường CNTT&TT) (https://soict.hust.edu.vn/sinno.html)
 
 CLB SÁNG TẠO VÀ KHỞI NGHIỆP HUST - HIEC (https://www.facebook.com/hiec.vn/)
 

@@ -15,7 +15,7 @@ Tư vấn hỗ trợ về xét cấp học bổng, việc làm cho sinh viên.
 |---|---|
 | Đơn vị | Link website |
 | Trường CNTT&TT | https://soict.hust.edu.vn/lich-truc-co-van-hoc-tap.html |
-| Trường Cơ khí | https://sme.hust.edu.vn/tin-tuc-thong-bao/thong-bao/sme-lich-truc-co-van-hoc-tap-cho-sinh-vien-truong-co-khi.html |
+| Trường Cơ khí | https://sme.hust.edu.vn/vi/sinh-vien/sinh-vien-truong-co-khi/sinh-vien-can-biet-20.html |
 | Trường Điện - Điện tử | Các email liên hệ: hoa.tranthikim@hust.edu.vn (mã EE), yen.hoangthihong@hust.edu.vn (mã ET/AC), ngoc.phamphuc@hust.edu.vn (Phó trưởng VP phụ trách công tác sinh viên). |
 | Trường Hoá và KHSS | https://scls.hust.edu.vn/vi/sinh-vien/tu-van-hoc-tap/lien-he-ban-co-van-hoc-tap-scls-29.html |
 | Trường Vật liệu | https://smse.hust.edu.vn/vi/sinh-vien/sinh-vien-truong-vat-lieu/thong-bao-lich-truc-co-van-hoc-tap-truong-vat-lieu-hoc-ky-2024-2-13.html |

@@ -13,6 +13,6 @@ HUST have regularly collaborated with Industry to co-organized Career counseling
 Every year, HUST introduce the internship and field trips opportunities to students and help students find relevant companies. Feedback from the receiving companies also helps HUST to evaluate the training quality and and graduates' employability when joining the labor market.
 Besides, HUST also cooperates with businesses (SamSung, Unilever, DenSo Vietnam, Panasonic, Schneider, etc) to organize vocational skill courses for final year students such as CVs writing skills, interview skills, company culture adaptation skills, etc.
 Recruitment information is regularly updated through a wide range of channels such as website, social networks, student forums, etc.
-A job portal (http://www.work.hust.edu.vn) for HUST students and graduates was launched in 2018, providing them with information about all current vacancies and job offers from Industry, information about career orientation and recruitment events from leading enterprises.
+A job portal (https://work.hust.edu.vn) for HUST students and graduates was launched in 2018, providing them with information about all current vacancies and job offers from Industry, information about career orientation and recruitment events from leading enterprises.
 
 Ghi chú biên tập: trang tiếng Anh, sửa lần cuối 23/02/2021; chép nguyên văn; chưa xác nhận đơn vị phụ trách hiện nay.

@@ -1,4 +1,4 @@
-"""Links of pages that moved off ctt.hust.edu.vn (closed 2026-12): config/moved_links.json and the builder's rewrite."""
+"""Links that moved (ctt.hust.edu.vn closed 2026-12, old http:// and www. addresses of school sites, a host typo): config/moved_links.json and the builder's rewrite."""
 from __future__ import annotations
 
 import json
@@ -26,14 +26,18 @@ def test_without_the_table_nothing_changes(tmp_path):
     assert moved_links(f"Xem {OLD}", {}) == f"Xem {OLD}"
 
 
-def test_the_table_maps_ctt_links_to_https_pages_of_the_school():
+def test_the_table_maps_old_school_links_to_https_pages_of_the_school():
     table = json.loads(MOVED_LINKS.read_text(encoding="utf-8"))
     assert table["links"]
     for old, item in table["links"].items():
-        assert old.startswith(("https://ctt.hust.edu.vn/", "http://ctt.hust.edu.vn/")), old
         new = item["new"]
-        assert is_hust_url(new) or new.startswith("https://storage.googleapis.com/hust-files/"), new
         assert item["check"], old
+        if old.startswith(("https://ctt.hust.edu.vn/", "http://ctt.hust.edu.vn/")):
+            assert is_hust_url(new) or new.startswith("https://storage.googleapis.com/hust-files/"), new
+        elif re.match(r"https?://ww\.facebook\.com/", old):   # a typo of the host, nothing else changes
+            assert new == re.sub(r"^https?://ww\.", "https://www.", old), old
+        else:   # an old or dead address (http://, a www. host that is gone, a club site) and its https school page
+            assert re.match(r"https?://", old) and is_hust_url(new), old
 
 
 def test_no_moved_source_still_names_ctt_as_its_page():

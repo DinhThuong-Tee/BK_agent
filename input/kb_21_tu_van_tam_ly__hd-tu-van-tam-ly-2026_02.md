@@ -17,4 +17,4 @@ Phòng 101 - C1 (Mở cửa theo lịch làm việc các ngày trong tuần)
 SĐT: 19001510
 Email: ssu@hust.edu.vn
 Cổng thông tin (mục hoạt động): http://ctt.hust.edu.vn
-Fanpage: http://ww.facebook.com/phongtuvantamlydhbkhn
+Fanpage: https://www.facebook.com/phongtuvantamlydhbkhn

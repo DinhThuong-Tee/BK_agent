@@ -160,7 +160,15 @@ SPECS = {
     "hd-email-sinh-vien-2025": {
         "topic": "18_he_thong_so", "label": "Tài khoản email sinh viên (sổ tay CTSV)",
         "sections": [("Nhận, đăng nhập và sử dụng email @sis.hust.edu.vn", None, None)],
-        "notes": {0: "tên và mã số trong ví dụ (\"Trần Bách Khoa\", 202512345) là ví dụ mẫu của bài."},
+        "notes": {0: "tên và mã số trong ví dụ (\"Trần Bách Khoa\", 202512345) là ví dụ mẫu của bài. "
+                     "Link cấp lại mật khẩu https://ctt.hust.edu.vn/account/resetpassword đã ngừng (HTTP 404, kiểm "
+                     "2026-12-17; ctt.hust.edu.vn đóng từ 12/2026) và chưa có trang thay thế. Bài «Ban Đào tạo – Hướng "
+                     "dẫn thủ tục, biểu mẫu, thắc mắc về học tập, học phí» (sổ tay mục 69, dòng 33) ghi: quên mật khẩu "
+                     "thì đăng nhập bằng tài khoản email Office 365; thắc mắc về tài khoản Office 365 liên hệ Trung tâm "
+                     "Chuyển đổi số, văn phòng 905A - TV Tạ Quang Bửu, điện thoại 024 38682203, email "
+                     "office.cdt@hust.edu.vn. Bài này (tạo 9/2025) ghi Trung tâm ở phòng 817, SĐT 024.3868.1643, "
+                     "024.3868.2203, email office-bknic@hust.edu.vn: khác bài mục 69 và danh bạ «Phòng ban – Trung tâm» "
+                     "của hust.edu.vn (cùng ghi 905A, office.cdt@hust.edu.vn)."},
         "validity": "chua_xac_nhan_hieu_luc",
         "must": ["@sis.hust.edu.vn", "outlook.office.com"],
     },

@@ -32,4 +32,4 @@ Chỉ truy cập website chính thức của trường (www.nhaphoc.hust.edu.vn,
 
 Không chuyển khoản cho bất kỳ tài khoản cá nhân nào. Học phí hoặc phí ký túc xá chỉ nộp qua kênh chính thức của trường (thường qua ngân hàng hoặc cổng thanh toán được chỉ định).
 
-Nếu nhận được tin nhắn đáng ngờ, liên hệ trực tiếp với Ban CTSV (thông tin liên hệ của các đơn vị bạn xem tại đây (https://www.hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html)) của Đại học Bách Khoa Hà Nội để xác minh.
+Nếu nhận được tin nhắn đáng ngờ, liên hệ trực tiếp với Ban CTSV (thông tin liên hệ của các đơn vị bạn xem tại đây (https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html)) của Đại học Bách Khoa Hà Nội để xác minh.

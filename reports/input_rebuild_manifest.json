@@ -5,8 +5,8 @@
   "original_tokens": 74492,
   "original_700_overlap_100_chunks": 141,
   "budget": 640,
-  "active_files": 2341,
-  "active_tokens": 1156720,
+  "active_files": 2344,
+  "active_tokens": 1158331,
   "section_status": {
     "scope": 35,
     "indexed": 2039,
@@ -11884,8 +11884,8 @@
       ]
     },
     "kb_17_don_vi_lien_he__hd-lien-he-don-vi-2026_05.md": {
-      "tokens": 617,
-      "sha256": "058d14e94d33b1b52d373cec4061533935be74452b4a580b825fa2264a746a18",
+      "tokens": 605,
+      "sha256": "dbc55aa06ee1758b551510ef82d7477df33d742429c6e8b3d29839164a7b7b8e",
       "topic": "17_don_vi_lien_he",
       "source_ids": [
         "hd-lien-he-don-vi-2026"
@@ -11900,22 +11900,30 @@
       ]
     },
     "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_01.md": {
-      "tokens": 584,
-      "sha256": "970d55939da6a52b014a29b6e7d789a9602dc24ebc7bf3e34ec33470272a109c",
+      "tokens": 568,
+      "sha256": "4173917fe9e50768c0b7202c187718e6920d5816ddc38ed9f67d27b0abe560f6",
       "topic": "17_don_vi_lien_he",
       "source_ids": [
         "hd-phong-ban-trung-tam-2026"
       ]
     },
     "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_02.md": {
-      "tokens": 572,
-      "sha256": "d67164064ac55bb75a6c8017dbe205df0b0fb4b0390d6049edadb76adcbc19de",
+      "tokens": 616,
+      "sha256": "722f72f6ad7e4cf7baef59c9e8330f4e890d2d2a1ca97eacd420351cef2b3068",
       "topic": "17_don_vi_lien_he",
       "source_ids": [
         "hd-phong-ban-trung-tam-2026"
       ]
     },
     "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_03.md": {
+      "tokens": 215,
+      "sha256": "df33672d7a3e1f094958ac8e4b0f73e0d34ccb5d0930438a3ae9df11394c39a2",
+      "topic": "17_don_vi_lien_he",
+      "source_ids": [
+        "hd-phong-ban-trung-tam-2026"
+      ]
+    },
+    "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_04.md": {
       "tokens": 621,
       "sha256": "06058154e72ae69a2a49cfbad96ce27cbdebe1984c7ce1f32063750a5fc815a6",
       "topic": "17_don_vi_lien_he",
@@ -11923,7 +11931,7 @@
         "hd-phong-ban-trung-tam-2026"
       ]
     },
-    "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_04.md": {
+    "kb_17_don_vi_lien_he__hd-phong-ban-trung-tam-2026_05.md": {
       "tokens": 483,
       "sha256": "c946edbf895efae6cd72ae63ffc710ad9a446b4bf88351aba0a69177aa935286",
       "topic": "17_don_vi_lien_he",
@@ -11980,8 +11988,8 @@
       ]
     },
     "kb_17_don_vi_lien_he__hd-thu-tuc-ban-dao-tao-2026_07.md": {
-      "tokens": 599,
-      "sha256": "7a5dcf237d9ebc097250ea4cd9c5bf93413c5c25e75619c6ec18cc681d392913",
+      "tokens": 608,
+      "sha256": "a173bed1699bf75c874c567c5156bfc29626bbfdfee916ba490e5b67fc375cb6",
       "topic": "17_don_vi_lien_he",
       "source_ids": [
         "hd-thu-tuc-ban-dao-tao-2026"
@@ -12333,16 +12341,32 @@
       ]
     },
     "kb_18_he_thong_so__hd-email-sinh-vien-2025_01.md": {
-      "tokens": 599,
-      "sha256": "2833fdfe0e01494737c714df3eadbaa88931e3efdebca8e91e5ecd38da56b94a",
+      "tokens": 596,
+      "sha256": "9bfd9633770fc9f48ffb7643a0684bbbda35d90cb4c9c74f449acd3369814940",
       "topic": "18_he_thong_so",
       "source_ids": [
         "hd-email-sinh-vien-2025"
       ]
     },
     "kb_18_he_thong_so__hd-email-sinh-vien-2025_02.md": {
-      "tokens": 367,
-      "sha256": "6c2d9beb9814032e6caefcb339c36598cffef98eeb70a6414afc8fb7c783a2b8",
+      "tokens": 612,
+      "sha256": "945197a68b37a4edcd3afd6eae941d3e01a7b7f65ec16fad9ac97cdb52b57977",
+      "topic": "18_he_thong_so",
+      "source_ids": [
+        "hd-email-sinh-vien-2025"
+      ]
+    },
+    "kb_18_he_thong_so__hd-email-sinh-vien-2025_03.md": {
+      "tokens": 615,
+      "sha256": "82a57248e0d89d56b058f3e7772b5e42f958ef353070f73ed40ca49e0c599fbb",
+      "topic": "18_he_thong_so",
+      "source_ids": [
+        "hd-email-sinh-vien-2025"
+      ]
+    },
+    "kb_18_he_thong_so__hd-email-sinh-vien-2025_04.md": {
+      "tokens": 507,
+      "sha256": "4d42135081683969fdc7cee78ae79ef784c06cc404d1034b7e788fdfe749ff03",
       "topic": "18_he_thong_so",
       "source_ids": [
         "hd-email-sinh-vien-2025"
@@ -12458,7 +12482,7 @@
     },
     "kb_19_nha_o__hd-ktx-nha-tro-2026_01.md": {
       "tokens": 596,
-      "sha256": "3e7ea70d310dc121cb18b86abc6e326fecf2e77d8bfbaa71c3803c35a9eea71f",
+      "sha256": "ea55a6412c4ac59955d9555af7bc0e6f00f9f4cef8ea750b42bbf780734f57bd",
       "topic": "19_nha_o",
       "source_ids": [
         "hd-ktx-nha-tro-2026"
@@ -12490,7 +12514,7 @@
     },
     "kb_19_nha_o__hd-tim-nha-tro-2026_01.md": {
       "tokens": 610,
-      "sha256": "1f9b1b4a0e5c88f72ffb7d50924111c6338c6392ec9bf13c16e97882e6ea569a",
+      "sha256": "68ef684c4b0136178671fbcb8bf6ce85e843f8d0b6efe9040ced877d79f6d059",
       "topic": "19_nha_o",
       "source_ids": [
         "hd-tim-nha-tro-2026"
@@ -12659,7 +12683,7 @@
     },
     "kb_21_tu_van_tam_ly__hd-tu-van-tam-ly-2026_02.md": {
       "tokens": 392,
-      "sha256": "ee483f34532fad098e554b3adf2f8b20d2bb6f449e790191c9bc3a35b523dcfa",
+      "sha256": "9a9748862db8c943f46ecb7c298237b8fed7d7c8b8ce6ef80dde1119162d9cd8",
       "topic": "21_tu_van_tam_ly",
       "source_ids": [
         "hd-tu-van-tam-ly-2026"
@@ -13196,8 +13220,8 @@
       ]
     },
     "kb_25_viec_lam__hd-canh-giac-lua-dao-2026_02.md": {
-      "tokens": 624,
-      "sha256": "a5ef49471930d4853ebd58ba0a7e3449a623e07a6a46a21a42a142b9c5bc66c4",
+      "tokens": 623,
+      "sha256": "9c59d2a61b2dbb9e08b218ea726b0eefef87112d42b226ceb6eb927a0d023d2c",
       "topic": "25_viec_lam",
       "source_ids": [
         "hd-canh-giac-lua-dao-2026"
@@ -13220,8 +13244,8 @@
       ]
     },
     "kb_25_viec_lam__hd-ho-tro-viec-lam-2021_01.md": {
-      "tokens": 474,
-      "sha256": "993c0d4856f217378517d3ecab98dca2dc6f4b97f6ad19ee2ddbe193d6ef14e5",
+      "tokens": 473,
+      "sha256": "eff71a2f603fcf2c96f4699eb33347525e6268e79f70008151c39e5757fe3346",
       "topic": "25_viec_lam",
       "source_ids": [
         "hd-ho-tro-viec-lam-2021"
@@ -13541,8 +13565,8 @@
       ]
     },
     "kb_28_hoat_dong__hd-cau-lac-bo-sinh-vien-2026_02.md": {
-      "tokens": 609,
-      "sha256": "5506c56857a8d9df1794ee7493d399463255ab322f0adc3a813b982b33b55cb6",
+      "tokens": 618,
+      "sha256": "98c0c5993a5fd54f93c21cbea4fa59cf34b42ff69d4fea76ed925ff3ad7c22c4",
       "topic": "28_hoat_dong",
       "source_ids": [
         "hd-cau-lac-bo-sinh-vien-2026"
@@ -22584,7 +22608,7 @@
     {
       "source_id": "hd-canh-giac-lua-dao-2026",
       "heading": "Nhận diện và phòng tránh lừa đảo nhắm vào tân sinh viên — Góc cảnh giác: các hình thức lừa đảo sinh viên (sổ tay CTSV)",
-      "body_sha256": "12279c7d2b407e40d5a757a899b3165b548bfb15520a715132b9300c55bc87a5",
+      "body_sha256": "c3044036be5c4db44c429fcb037ddc7c96f8ec5f71d2ba04e73bed5d8a6e67df",
       "status": "indexed",
       "topic": "25_viec_lam"
     },
@@ -22598,7 +22622,7 @@
     {
       "source_id": "hd-cau-lac-bo-sinh-vien-2026",
       "heading": "Tên và trang liên hệ các CLB học thuật, nghiên cứu khoa học — Danh sách CLB sinh viên (hust.edu.vn)",
-      "body_sha256": "d64e6b2423e7a8909ca3a5d357d5f2fcd4d6815888c03da841a098de6ced282b",
+      "body_sha256": "c3d26c57b50995538d92b1707d793eeea6f207280592ebb92d3dcad2cf0ebd6f",
       "status": "indexed",
       "topic": "28_hoat_dong"
     },
@@ -29787,7 +29811,7 @@
     {
       "source_id": "hd-email-sinh-vien-2025",
       "heading": "Nhận, đăng nhập và sử dụng email @sis.hust.edu.vn — Tài khoản email sinh viên (sổ tay CTSV)",
-      "body_sha256": "b3c6e1f8693c1fa2a397a1277f2d1145135930eba72cebc53737eec388ab5bcc",
+      "body_sha256": "66b924502c3864b2d45154971c1fb7dbb00a16c559015d0cefe1f22ceecaf88d",
       "status": "indexed",
       "topic": "18_he_thong_so"
     },
@@ -29815,7 +29839,7 @@
     {
       "source_id": "hd-ho-tro-viec-lam-2021",
       "heading": "Hỗ trợ hướng nghiệp, việc làm của Trường: hội thảo, ngày hội việc làm, kỹ năng CV, cổng work.hust.edu.vn (Career Services) — Hướng nghiệp và hỗ trợ việc làm (hust.edu.vn, tiếng Anh)",
-      "body_sha256": "8c4ddc10759ede3a15182907060c23a942de099ce1a8b98b9586afebfc6b909b",
+      "body_sha256": "0f68856736ac51381a151003fb2cd744659f19d6b42f10bd37568836603cf84f",
       "status": "indexed",
       "topic": "25_viec_lam"
     },
@@ -30200,7 +30224,7 @@
     {
       "source_id": "hd-ktx-nha-tro-2026",
       "heading": "Đăng ký ở Ký túc xá Bách khoa và KTX Pháp Vân — Ký túc xá và nhà trọ (sổ tay CTSV)",
-      "body_sha256": "2bc47ead47e1cd98d95c0e59e69fea9eccc64948f743301a93412cc5a9175a73",
+      "body_sha256": "c16494b57010c4953d05bd3dfb9d315e6071d64e586d89ae2fd40bf9b54e11fb",
       "status": "indexed",
       "topic": "19_nha_o"
     },
@@ -30249,7 +30273,7 @@
     {
       "source_id": "hd-lien-he-don-vi-2026",
       "heading": "Trường/khoa quản ngành và lịch trực cố vấn học tập — Liên hệ, giải đáp thắc mắc (sổ tay CTSV)",
-      "body_sha256": "f3677c908cb55439abe828e9b509d6317af4d7c2600609031bcc105b6e276718",
+      "body_sha256": "ba5c377d3367d26c32f9558b77196adfbfffe501f6354aab950bb05686b9ed37",
       "status": "indexed",
       "topic": "17_don_vi_lien_he"
     },
@@ -31271,7 +31295,7 @@
     {
       "source_id": "hd-phong-ban-trung-tam-2026",
       "heading": "Phòng, điện thoại, email Văn phòng Đại học và các Ban (Ban Đào tạo, Ban Công tác sinh viên, Ban Tài chính - Kế hoạch, Ban Hợp tác đối ngoại, Ban Cơ sở vật chất…) — Danh bạ Văn phòng – Ban – Trung tâm (hust.edu.vn)",
-      "body_sha256": "9dfcbdd01aadf29d8a96856980cc395f797850f3011724db4beec8a8a4d0e95d",
+      "body_sha256": "9c3aa7b5596b39928bf37573362a7f86f81ca5cd81015ed0f2582152681915c9",
       "status": "indexed",
       "topic": "17_don_vi_lien_he"
     },
@@ -31698,7 +31722,7 @@
     {
       "source_id": "hd-thu-tuc-ban-dao-tao-2026",
       "heading": "Hạng mục thủ tục 1. Miễn học phần thông thường 2. Miễn học phần ngoại ngữ 3. Miễn học: nơi nộp, email người tiếp nhận, mẫu đơn (TT 08.–08.: [Miễn điểm]) — Thủ tục, thắc mắc học tập và học phí gửi Ban Đào tạo (sổ tay CTSV)",
-      "body_sha256": "f5c5c20346e02bc7a10fece98049c43e61b2bbb75ebf5a7b0656c7fa013b14b4",
+      "body_sha256": "a6eddb75b42e03d6b41adbbbcdbee331733adc01c266f3ab619a9931e41154e4",
       "status": "indexed",
       "topic": "17_don_vi_lien_he"
     },
@@ -32097,7 +32121,7 @@
     {
       "source_id": "hd-tim-nha-tro-2026",
       "heading": "Tìm chỗ ở: KTX Bách khoa, nhà ở sinh viên Pháp Vân - Tứ Hiệp, nhóm nhà trọ và mục Nhà trọ trên ứng dụng iCTSV — Hướng dẫn tìm nhà trọ (sổ tay CTSV)",
-      "body_sha256": "62f7cfa00a0e859a362cd98d26e4033a50bca318d4c81117f767d8ec9281da25",
+      "body_sha256": "4834f3c54358e9052b3fbf2831c0433b540f495c93acdfd021b73f36f37ef84c",
       "status": "indexed",
       "topic": "19_nha_o"
     },
@@ -32244,7 +32268,7 @@
     {
       "source_id": "hd-tu-van-tam-ly-2026",
       "heading": "Đối tượng, cách đăng ký tham vấn và thông tin liên hệ — Phòng Tư vấn học tập và tâm lý sinh viên (sổ tay CTSV)",
-      "body_sha256": "b860720dbb9d9a35609103cc93adce4ec0618b6ba4dd5beb780e53ce86163e97",
+      "body_sha256": "794465dcbe21bf43d87e9630d7ff7ae333318961d284f3bf30cd81c7f8bc4e7e",
       "status": "indexed",
       "topic": "21_tu_van_tam_ly"
     },

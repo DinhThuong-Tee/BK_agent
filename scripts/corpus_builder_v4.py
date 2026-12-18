@@ -329,7 +329,8 @@ MOVED_LINKS = ROOT / "config/moved_links.json"
 
 
 def load_moved_links(path: Path = MOVED_LINKS) -> dict[str, str]:
-    """Checked {old link: new link} for pages that moved (ctt.hust.edu.vn closed 2026-12); {} without the file."""
+    """Checked {old link: new link} for pages that moved (ctt.hust.edu.vn closed 2026-12, old http:// and www.
+    addresses of school sites, a host typo); {} without the file."""
     if not path.is_file():
         return {}
     return {old: item["new"] for old, item in json.loads(path.read_text(encoding="utf-8"))["links"].items()}

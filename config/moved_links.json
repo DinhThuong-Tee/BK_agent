@@ -1,6 +1,6 @@
 {
  "checked_on": "2026-12-03",
- "note": "ctt.hust.edu.vn ngừng hoạt động; link trong chữ của nguồn chính thức được scripts/corpus_builder_v4.py thay khi dựng input/. Importer vẫn chép nguyên văn trang đã lưu. Chỉ ghi link đã kiểm; link chưa tìm được thì để nguyên.",
+ "note": "ctt.hust.edu.vn ngừng hoạt động; link trong chữ của nguồn chính thức được scripts/corpus_builder_v4.py thay khi dựng input/. Importer vẫn chép nguyên văn trang đã lưu. Chỉ ghi link đã kiểm; link chưa tìm được thì để nguyên. Từ 2026-12-16 bảng còn ghi link trang trường cũ (http://, tên miền www. không còn) chuyển sang địa chỉ https hiện tại, và một lỗi chính tả tên miền (ww.facebook.com) có địa chỉ đúng ngay trong cùng trang.",
  "links": {
   "https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=3179": {
    "new": "https://e.hust.edu.vn/students/news/huong-dan-kiem-tra-dieu-kien-tot-nghiep-3179-post-qoXbMK9zolHDvK2NzvRz",
@@ -65,6 +65,58 @@
   "https://ctt.hust.edu.vn/Upload/Nguyen%20Viet%20Tien/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc": {
    "new": "https://storage.googleapis.com/hust-files/info-portal/files/M%E1%BA%ABu-Gi%E1%BA%A5y-thanh-to%C3%A1n-ra-tr%C6%B0%E1%BB%9Dng.doc",
    "check": "cùng đường dẫn trên storage của e.hust (HTTP 200, không phải trang HTML)"
+  },
+  "http://hust.edu.vn/phong-khoa-hoc-cong-nghe": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/ban-khoa-hoc-cong-nghe.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://hust.edu.vn/web/vi/phong-hop-tac-quoc-te": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/ban-hop-tac-doi-ngoai.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://hust.edu.vn/web/vi/ban-quan-ly-cac-du-an-au-tu": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/ban-xuc-tien-dau-tu-va-phat-trien-ha-tang.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://hust.edu.vn/web/vi/phong-to-chuc-can-bo": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/ban-to-chuc-nhan-su.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://hust.edu.vn/web/vi/phong-hanh-chinh-tong-hop": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/van-phong-dai-hoc.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://hust.edu.vn/web/vi/phong-ke-hoach-tai-vu": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/ban-tai-chinh-ke-hoach.html",
+   "check": "bản https của link cũ tự chuyển tới đây (curl -L, HTTP 200, 2026-12-16); http:// bị ngắt kết nối"
+  },
+  "http://ktx.hust.edu.vn": {
+   "new": "https://ktx.hust.edu.vn",
+   "check": "http:// trả 404, https:// trả 200 (2026-12-16); cùng trang đã ghi https://ktx.hust.edu.vn/ ở chỗ khác"
+  },
+  "http://www.work.hust.edu.vn": {
+   "new": "https://work.hust.edu.vn",
+   "check": "tên miền www.work.hust.edu.vn không còn (DNS), https://work.hust.edu.vn trả 200 (2026-12-16); bài cảnh giác lừa đảo dùng work.hust.edu.vn"
+  },
+  "https://www.hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html": {
+   "new": "https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html",
+   "check": "tên miền www.hust.edu.vn không còn (DNS), bỏ www. thì trả 200 (2026-12-16)"
+  },
+  "http://ww.facebook.com/phongtuvantamlydhbkhn": {
+   "new": "https://www.facebook.com/phongtuvantamlydhbkhn",
+   "check": "lỗi chính tả tên miền (ww.); cùng trang hd-tu-van-tam-ly-2026 ghi đúng https://www.facebook.com/phongtuvantamlydhbkhn"
+  },
+  "https://clc.hust.edu.vn/thu-tuc-hau-kiem-cac-chung-chi-quoc-te/": {
+   "new": "https://clc.hust.edu.vn/thu-tuc-xac-thuc-ket-qua-va-cac-chung-chi-quoc-te-quoc-gia/",
+   "check": "bài cũ trả 404; bài «Thủ tục xác thực kết quả và các chứng chỉ quốc tế, quốc gia», mục «Nộp & Hậu kiểm chứng chỉ quốc tế» của CLC, có thủ tục hậu kiểm (chủ dự án tìm, kiểm HTTP 200 và nội dung 2026-12-16); Sổ tay sinh viên (sv-ctt.hust.edu.vn, mục 69 Ban Đào tạo, dòng 08) trỏ đúng link này (2026-12-17)"
+  },
+  "https://sme.hust.edu.vn/tin-tuc-thong-bao/thong-bao/sme-lich-truc-co-van-hoc-tap-cho-sinh-vien-truong-co-khi.html": {
+   "new": "https://sme.hust.edu.vn/vi/sinh-vien/sinh-vien-truong-co-khi/sinh-vien-can-biet-20.html",
+   "check": "bài thông báo cũ trả 404; lịch trực cố vấn học tập nay ở bài «Sinh viên cần biết» mục 1.2 Ban Cố vấn học tập, có ảnh lich-truc-cvht.png (chủ dự án tìm, kiểm HTTP 200 và nội dung 2026-12-16)"
+  },
+  "http://sinno.soict.ai/": {
+   "new": "https://soict.hust.edu.vn/sinno.html",
+   "check": "sinno.soict.ai không kết nối được; trang CLB SINNO trên soict.hust.edu.vn, ghi fanpage facebook.com/SINNOclub (chủ dự án tìm, kiểm HTTP 200 và nội dung 2026-12-16)"
   }
  }
 }
