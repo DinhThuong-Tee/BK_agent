@@ -7,6 +7,7 @@ import { Select } from "../layout/Select";
 import { Shell } from "../layout/Shell";
 import { MemorySection } from "./MemorySection";
 import { NAME_KEY, store } from "../layout/storage";
+import { busyClass } from "../layout/shimmer";
 
 export type Style = "default" | "concise" | "detailed";
 export type Level = "" | "dai_hoc" | "ky_su_chuyen_sau" | "thac_si" | "tien_si";
@@ -67,7 +68,7 @@ export function PersonalizationPage() {
             <p>Cho BK-Agent biết về bạn và cách bạn muốn được trả lời. Chỉ lưu trên máy này; các quy tắc an toàn và
               việc trích nguồn quy chế vẫn giữ nguyên.</p>
           </div></div>
-          {state === null ? <p className="empty-state">{message || "Đang tải…"}</p> : (<>
+          {state === null ? <p className={busyClass("empty-state", message || "Đang tải…")}>{message || "Đang tải…"}</p> : (<>
             <form onSubmit={event => { event.preventDefault(); void save(); }}>
               <section className="model-card" aria-labelledby="you-title">
                 <h2 id="you-title">Về bạn</h2>
@@ -111,9 +112,9 @@ export function PersonalizationPage() {
               </section>
 
               <div className="model-dialog-actions">
-                {message ? <span role="status" className="model-small">{message}</span> : <span />}
+                {message ? <span role="status" className={busyClass("model-small", message)}>{message}</span> : <span />}
                 <button type="button" className="mbtn" disabled={!changed || saving} onClick={() => take(state)}>Hoàn tác</button>
-                <button type="submit" className="mbtn primary" disabled={!changed || saving}>{saving ? "Đang lưu…" : "Lưu"}</button>
+                <button type="submit" className="mbtn primary" disabled={!changed || saving}>{saving ? <span className="shimmer">Đang lưu…</span> : "Lưu"}</button>
               </div>
             </form>
             <MemorySection />

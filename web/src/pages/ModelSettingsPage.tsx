@@ -9,6 +9,7 @@ import { OllamaSetup, type Ollama } from "../chat/ModelHint";
 import { Select } from "../layout/Select";
 import { Shell } from "../layout/Shell";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 export type ModelType = "llm" | "embedding" | "ocr";
 export type Options = {
@@ -292,7 +293,7 @@ export function ModelSettingsPage() {
             <p className="section-label">TÙY CHỈNH</p><h1>Cài đặt model</h1>
             <p>Model AI mà BK-Agent dùng: thêm một model có key API, hoặc tải Ollama để chạy model ngay trên máy.</p>
           </div></div>
-          {state === null ? <p className="empty-state">{message || "Đang tải…"}</p> : <>
+          {state === null ? <p className={busyClass("empty-state", message || "Đang tải…")}>{message || "Đang tải…"}</p> : <>
             {!state.active && (
               <p className="model-alert" role="status">Chế độ dev: app đang dùng model trong .env (MODEL_SOURCE=env). Các model dưới đây
                 chỉ được dùng khi bỏ dòng đó và khởi động lại app.</p>

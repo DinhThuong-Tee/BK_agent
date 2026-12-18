@@ -59,7 +59,7 @@ export function SourcePanel({ citation, onClose }: { citation: Citation; onClose
         </header>
         <div className="source-panel-body">
           {error && <p className="source-panel-note" role="alert">{error}</p>}
-          {!doc && !error && <p className="source-panel-note">Đang mở văn bản…</p>}
+          {!doc && !error && <p className="source-panel-note shimmer">Đang mở văn bản…</p>}
           {doc && !doc.focus && <p className="source-panel-note">Kho văn bản đã cập nhật nên không còn đoạn được dẫn; dưới đây là văn bản hiện tại.</p>}
           {doc && doc.before > 0 && <p className="source-panel-note">… {doc.before} đoạn phía trước không hiện ở đây.</p>}
           {doc?.passages.map(passage => {

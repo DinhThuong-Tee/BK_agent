@@ -209,6 +209,8 @@ body { background:var(--c-bg-ffffff); }
   /* Giao diện BK (styles/bk-ui.css): nền nhấn nhạt, khung câu trả lời, thẻ tối, thẻ lưu ý. */
   --accent-soft:#e8efff; --frame-line:#1e293b; --hero:#0f172a; --on-hero:#f8fafc; --hero-muted:#a5b1c6; --hero-track:#2a3650;
   --warn-bg:#fff7e8; --warn-line:#f3d7a1; --warn-ink:#8a4b0b; --ok-bg:#e3f6e8; --chip-bg:#f1f4f9; --card-shadow:0 1px 2px #0f172a0b;
+  /* Shimmer of running lines: base text, then the light band blue → violet → cyan that sweeps across it. */
+  --shimmer-base:#334155; --shimmer-1:#2563eb; --shimmer-2:#9333ea; --shimmer-3:#0891b2;
   --serif:"Palatino Linotype",Palatino,"Iowan Old Style","Book Antiqua","Times New Roman",serif;
   --sans:Inter,"Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --display:Inter,"Segoe UI Variable Display","Segoe UI",ui-sans-serif,system-ui,sans-serif;
@@ -411,17 +413,30 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
 .turn-step { display:flex; align-items:baseline; gap:8px; }
 .turn-step-mark { width:14px; flex:none; text-align:center; color:var(--muted); }
 .turn-step.running { color:var(--ink); }
-.turn-step.running .turn-step-mark { animation:turn-step-pulse 1.2s ease-in-out infinite; }
+/* A filled ● at 11px, centred on the 13px text (owner, 2026-12-16). */
+.turn-step.running .turn-step-mark { font-size:11px; line-height:0; }
 .turn-step.stopped .turn-step-mark, .turn-step.waiting .turn-step-mark { color:var(--ink); }
-@keyframes turn-step-pulse { 50% { opacity:.3; } }
-@media (prefers-reduced-motion: reduce) { .turn-step.running .turn-step-mark { animation:none; } }
 .turn-steps { margin:6px 0; font-size:13px; color:var(--muted); }
 .turn-steps summary { cursor:pointer; width:max-content; }
 .turn-steps .turn-steps-list { margin-top:6px; }
 .turn-step-text { display:grid; gap:1px; min-width:0; }
 /* The one line a running turn shows (Message.tsx). */
-.chat-thinking { color:var(--muted); animation:turn-step-pulse 1.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .chat-thinking { animation:none; } }
+.chat-thinking { color:var(--muted); }
+/* Shimmer: every line of work still running ("Đang …") moves — a lighter band sweeps across the text (owner,
+   2026-12-16). Applied by class here for the chat lines, and by `.shimmer` (layout/shimmer.ts) everywhere else. A running
+   step's whole row shimmers, so its filled ● takes the same band as the text, which runs on from it (owner, 2026-12-16). */
+.shimmer, .turn-step.running, .chat-thinking, .chat-writing, .chat-stopping {
+  width:fit-content; max-width:100%;
+  /* One tile is twice the line wide and repeats, so the band of colour never stops: it leaves on the right as the
+     next one comes in on the left. */
+  background:linear-gradient(90deg, var(--shimmer-base) 0 25%, var(--shimmer-1) 38%, var(--shimmer-2) 50%,
+    var(--shimmer-3) 62%, var(--shimmer-base) 75% 100%) 0 0 / 200% 100% repeat-x;
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  animation:bk-shimmer 2s linear infinite;
+}
+@keyframes bk-shimmer { from { background-position:200% 0; } to { background-position:0 0; } }
+/* No prefers-reduced-motion exception: with Windows "Animation effects" off, WebView2 reports reduce and the line
+   would sit still, and the owner wants every running line to move. The band is soft and moves sideways only. */
 .chat-stopping { margin:6px 0 0; }
 .chat-confirm-hash { margin:4px 0; font-size:12px; color:var(--muted); }
 .chat-confirm-hash code { font-size:12px; }

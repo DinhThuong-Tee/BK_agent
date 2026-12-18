@@ -3,6 +3,7 @@
 // changes a background review proposes. Each change saves at once.
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
+import { busyClass } from "../layout/shimmer";
 
 type Target = "user" | "memory";
 interface Store { entries: string[]; usage: string; limit: number }
@@ -81,7 +82,7 @@ export function MemorySection() {
       setMessage((error as Error).message);
     }
   };
-  if (state === null) return message ? <p className="model-small">{message}</p> : null;
+  if (state === null) return message ? <p className={busyClass("model-small", message)}>{message}</p> : null;
 
   const saveTo = (path: string) => (entries: string[], done: string) => send(path, "PUT", { entries }, done);
 
@@ -127,7 +128,7 @@ export function MemorySection() {
         <StoreCard key={project.id} title={`Dự án «${project.name}»`} note={PROJECT_NOTE} store={project}
                    enabled={state.enabled} save={saveTo(`/v1/memory/project/${encodeURIComponent(project.id)}`)} />
       ))}
-      {message && <p role="status" className="model-small">{message}</p>}
+      {message && <p role="status" className={busyClass("model-small", message)}>{message}</p>}
     </section>
   );
 }

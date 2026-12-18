@@ -108,7 +108,7 @@ export function ToolEditor({ server, tool, endpoints, onSaved, onCancel }: {
       {error && <p className="connection-message" role="alert">{error}</p>}
       <div className="mcp-actions">
         <button type="button" className="mbtn ghost" onClick={onCancel}>Hủy</button>
-        <button type="submit" className="mbtn primary" disabled={busy}>{busy ? "Đang lưu…" : "Lưu tool"}</button>
+        <button type="submit" className="mbtn primary" disabled={busy}>{busy ? <span className="shimmer">Đang lưu…</span> : "Lưu tool"}</button>
       </div>
     </form>
   );

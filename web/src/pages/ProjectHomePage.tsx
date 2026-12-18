@@ -7,6 +7,7 @@ import {
   type Project, type ProjectDocument, type ProjectSession,
 } from "../api/projects";
 import { Shell } from "../layout/Shell";
+import { busyClass } from "../layout/shimmer";
 
 const NO_INSTRUCTIONS = "Thêm hướng dẫn để điều chỉnh cách trợ lý hỗ trợ bạn.";
 
@@ -67,12 +68,12 @@ export function ProjectHomePage() {
     <Shell active="/projects">
       <section className="project-home-panel">
         <header className="project-home-topbar">
-          <nav aria-label="Đường dẫn"><a href="/projects">Dự án</a><span>/</span><span>{project?.name ?? "Đang tải…"}</span></nav>
+          <nav aria-label="Đường dẫn"><a href="/projects">Dự án</a><span>/</span>{project ? <span>{project.name}</span> : <span className="shimmer">Đang tải…</span>}</nav>
           <a href={`/projects?edit=${encodeURIComponent(projectId)}`}>Chỉnh sửa dự án</a>
         </header>
         <div className="project-home-content">
           <div className="project-home-heading">
-            <h1>{project?.name ?? "Đang tải dự án…"}</h1>
+            <h1>{project?.name ?? <span className="shimmer">Đang tải dự án…</span>}</h1>
             <p>{project ? project.student_goal || project.subject || "Không gian học tập của bạn" : ""}</p>
           </div>
           <div className="project-home-grid">
@@ -88,7 +89,7 @@ export function ProjectHomePage() {
                 <div className="project-section-header"><h2>Gần đây</h2>
                   <button type="button" onClick={() => openProjectChat(projectId)}>＋ Cuộc trò chuyện mới</button></div>
                 <div className="project-recent-list">
-                  {sessions === null ? <p className="project-muted">Đang tải…</p>
+                  {sessions === null ? <p className="project-muted shimmer">Đang tải…</p>
                     : !sessions.length ? <p className="project-muted">Chưa có cuộc trò chuyện nào trong dự án. Hãy đặt câu hỏi ở trên.</p>
                     : sessions.map(session => (
                       <button key={session.id} type="button" className="project-recent-item" title={session.title}
@@ -135,7 +136,7 @@ export function ProjectHomePage() {
               </section>
             </aside>
           </div>
-          <p id="project-home-status" role="status" className={status.error ? "error" : undefined}>{status.text}</p>
+          <p id="project-home-status" role="status" className={status.error ? "error" : busyClass("", status.text).trim() || undefined}>{status.text}</p>
         </div>
       </section>
     </Shell>

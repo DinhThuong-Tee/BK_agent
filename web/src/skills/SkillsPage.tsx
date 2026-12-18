@@ -10,6 +10,7 @@ import { Shell } from "../layout/Shell";
 import { SkillFolder, downloadPath, type SkillSource } from "./SkillFolder";
 import { SkillIcon } from "./SkillIcon";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 export type SkillRow = { id: string; name: string; description: string; version?: string; enabled: boolean; builtin?: boolean };
 export type BuiltinSkill = SkillRow & { command?: string | null; folder?: string };
@@ -135,7 +136,7 @@ export function SkillsPage() {
             <p className="skill-section-note">Mỗi skill là một thư mục trong <code>user_skills/</code>; «Xem» mở toàn bộ tệp, kể cả mã; «Tải về» lưu thư mục thành tệp ZIP.</p>
           </>}
           <div className="connection-list" aria-live="polite">
-            {skills === null ? <p className="empty-state">Đang tải skills…</p>
+            {skills === null ? <p className="empty-state shimmer">Đang tải skills…</p>
               : !shown.skills.length && !shown.pending.length
                 ? (shown.builtins.length ? null
                   : <p className="empty-state">{term ? "Không tìm thấy skill phù hợp." : "Chưa có skill nào. Bấm “Thêm skill” để tải gói ZIP lên."}</p>)
@@ -182,7 +183,7 @@ export function SkillsPage() {
                 </>}
           </div>
           </>}
-          <p className="connection-message" role="status">{message}</p>
+          <p className={busyClass("connection-message", message)} role="status">{message}</p>
           <dialog ref={dialog} className="bk-dialog skill-review-dialog" aria-labelledby="skill-review-title" onClose={() => setReview(null)}>
             {review && <>
               <div className="bk-dialog-head">

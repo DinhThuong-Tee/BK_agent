@@ -423,7 +423,7 @@ describe("ChatPage steps and Dừng (bước 3)", () => {
     typeAndSend("Tìm giờ học tối mai");
     await waitFor(() => expect(stream).not.toBeNull());
     send("step", step(1, "Đọc lịch", "running"));
-    expect(await screen.findByText("Đang đọc lịch")).toBeTruthy();  // a running step reads "Đang …"
+    expect(await screen.findByText("Đang đọc lịch…")).toBeTruthy();  // a running step reads "Đang …" and ends in "…"
     send("step", step(1, "Đọc lịch", "done"));
     send("step", step(2, "Đang tìm giờ trống…", "running"));
     expect(await screen.findByText("Đang tìm giờ trống…")).toBeTruthy();
@@ -454,10 +454,10 @@ describe("ChatPage steps and Dừng (bước 3)", () => {
     const search = { ...step(1, "Tra cứu quy chế sinh viên: “Điều kiện tốt nghiệp?”", "running") };
     send("step", search);
     // A running step reads "Đang …" (owner, 2026-12-02: «Đang tra cứu quy chế sinh viên»).
-    expect(await screen.findByText("Đang tra cứu quy chế sinh viên: “Điều kiện tốt nghiệp?”")).toBeTruthy();
+    expect(await screen.findByText("Đang tra cứu quy chế sinh viên: “Điều kiện tốt nghiệp?”…")).toBeTruthy();
     send("step", { ...search, detail: "6 đoạn từ 2 văn bản: Quy chế đào tạo; Sổ tay CTSV" });
     // Only the titles show (owner, 2026-12-02): the detail line is not on screen.
-    expect(await screen.findByText("Đang tra cứu quy chế sinh viên: “Điều kiện tốt nghiệp?”")).toBeTruthy();
+    expect(await screen.findByText("Đang tra cứu quy chế sinh viên: “Điều kiện tốt nghiệp?”…")).toBeTruthy();
     expect(screen.queryByText("6 đoạn từ 2 văn bản: Quy chế đào tạo; Sổ tay CTSV")).toBeNull();
   });
 

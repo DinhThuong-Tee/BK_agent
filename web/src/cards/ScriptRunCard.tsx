@@ -69,7 +69,7 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
         </div>
       )}
       {phase === "running" && (
-        <p className="chat-confirm-note" role="status">Đang chạy script… <button type="button" className="chat-action" onClick={stop}>Dừng</button></p>
+        <p className="chat-confirm-note" role="status"><span className="shimmer">Đang chạy script…</span> <button type="button" className="chat-action" onClick={stop}>Dừng</button></p>
       )}
       {phase === "declined" && <p className="chat-confirm-note">Đã từ chối; script không chạy.</p>}
       {error && <p className="chat-request-status" role="status">{error}</p>}

@@ -5,7 +5,7 @@ import { SavedSteps, stepLabel } from "./Steps";
 describe("stepLabel", () => {
   it("names a running tool step with Đang and a done one plainly", () => {
     const step = { id: 1, kind: "tool_call" as const, title: "Đọc lịch 01/12–07/12", state: "running" as const };
-    expect(stepLabel(step)).toBe("Đang đọc lịch 01/12–07/12");
+    expect(stepLabel(step)).toBe("Đang đọc lịch 01/12–07/12…");
     expect(stepLabel({ ...step, state: "done" })).toBe("Đọc lịch 01/12–07/12");
   });
 

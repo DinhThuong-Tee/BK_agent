@@ -6,6 +6,7 @@ import { startOAuth, type ConnectResult } from "../desktop";
 import { Shell } from "../layout/Shell";
 import { MailSetup } from "./ClientSetup";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 type Row = {
   id: string; name: string; description: string; icon: ReactNode; connected: boolean;
@@ -137,7 +138,7 @@ export function ConnectionsPage() {
             </label>
           </div>
           <div id="connection-list" className="connection-list" role="tabpanel" aria-labelledby={`tab-${tab}`} aria-live="polite">
-            {rows === null ? <p className="empty-state">Đang tải các kết nối…</p>
+            {rows === null ? <p className="empty-state shimmer">Đang tải các kết nối…</p>
               : !shown.length
                 ? <p className="empty-state">{term ? "Không tìm thấy kết nối phù hợp."
                     : tab === "yours" ? "Chưa có kết nối nào. Chọn “Khám phá” để bắt đầu." : "Chưa có kết nối phù hợp."}</p>
@@ -167,7 +168,7 @@ export function ConnectionsPage() {
             setMessage(done);
             load().catch(error => setMessage((error as Error).message));
           }} />}
-          <p className="connection-message" role="status">{message}</p>
+          <p className={busyClass("connection-message", message)} role="status">{message}</p>
           <div className="connection-help"><span aria-hidden="true">✳</span><div>
             <strong>Kết nối theo cách của bạn</strong>
             <p>Chỉ cấp quyền cho dịch vụ bạn muốn sử dụng. Bạn có thể ngắt kết nối bất cứ lúc nào.</p>

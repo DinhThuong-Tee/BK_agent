@@ -7,6 +7,7 @@ import { loopbackChat } from "../chat/session";
 import { startOAuth, type ConnectResult } from "../desktop";
 import type { CardContext, CardProps } from "./types";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 type SkillRow = { id: string; name: string; enabled: boolean; builtin?: boolean };
 type SkillList = { skills: SkillRow[]; builtins?: SkillRow[]; pending_versions?: { id: string; name: string; version: string }[] };
@@ -131,7 +132,7 @@ export const ManagerCard = memo(function ManagerCard({ action, ctx }: CardProps<
           : action.manager === "skills" ? <Skills say={say} /> : <Connections say={say} ctx={ctx} />}
       </div>
       <a className="chat-request-link" href={PAGES[action.manager]}>Mở trang quản lý đầy đủ →</a>
-      <p className="chat-request-status" role="status">{status}</p>
+      <p className={busyClass("chat-request-status", status)} role="status">{status}</p>
     </section>
   );
 });

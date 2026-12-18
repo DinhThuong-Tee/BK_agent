@@ -23,6 +23,7 @@ import { Icons } from "../layout/icons";
 import { Shell } from "../layout/Shell";
 import { NAME_KEY, store } from "../layout/storage";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 const THINKING = "Đang suy nghĩ…";
 const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lịch cá nhân của tôi tuần này", "Soạn đơn xin phúc tra điểm"];
@@ -489,7 +490,7 @@ export function ChatPage() {
               <button type="button" className="conversation-history-toggle" onClick={() => setShowAll(true)}>Xem tất cả</button>}
             {showAll && sessionsNext !== null &&
               <button type="button" className="conversation-history-toggle" disabled={loadingMore} onClick={loadMoreSessions}>
-                {loadingMore ? "Đang tải…" : "Xem thêm"}</button>}
+                {loadingMore ? <span className="shimmer">Đang tải…</span> : "Xem thêm"}</button>}
           </>}
       </div>
     </section>
@@ -499,7 +500,7 @@ export function ChatPage() {
 
   return (
     <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar}
-           status={<span className={`app-menu-health${healthText.error ? " error" : ""}`}>{healthText.text}</span>}
+           status={<span className={busyClass(`app-menu-health${healthText.error ? " error" : ""}`, healthText.text)}>{healthText.text}</span>}
            onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete}>
       <section className={`chat-panel${projectId ? " in-project" : ""}${home ? " is-home" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
         <header className="topbar">

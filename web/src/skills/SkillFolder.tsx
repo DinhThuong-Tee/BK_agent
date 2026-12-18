@@ -7,6 +7,7 @@ import { api } from "../api/client";
 import { Icons } from "../layout/icons";
 import { Markdown } from "../chat/Markdown";
 import { buildTree, formatSize, isMainFile, parentsOf, splitFrontMatter, type SkillFile, type TreeNode } from "./tree";
+import { busyClass } from "../layout/shimmer";
 
 export type SkillSource = "builtin" | "installed";
 export type SkillFolderData = { id: string; name: string; description: string; command?: string | null; folder: string;
@@ -53,7 +54,7 @@ function Viewer({ file, opened, source, setSource }: {
   file: SkillFile; opened: Opened | null; source: boolean; setSource: (value: boolean) => void;
 }) {
   if (!file.text) return <p className="empty-state">Tệp này không xem được ở đây ({formatSize(file.size)}).</p>;
-  if (opened === null) return <p className="empty-state">Đang mở tệp…</p>;
+  if (opened === null) return <p className="empty-state shimmer">Đang mở tệp…</p>;
   const content = opened.content ?? "";
   const markdown = file.path.endsWith(".md");
   const { front, body } = markdown ? splitFrontMatter(content) : { front: "", body: content };
@@ -121,7 +122,7 @@ export function SkillFolder({ skillId, source: kind = "builtin", onBack }: {
   return (
     <div className="skill-folder">
       <button type="button" className="back-link skill-folder-back" onClick={onBack}>← Tất cả skill</button>
-      {!data ? <p className="empty-state" role="status">{error || "Đang mở thư mục skill…"}</p> : <>
+      {!data ? <p className={busyClass("empty-state", error || "Đang mở thư mục skill…")} role="status">{error || "Đang mở thư mục skill…"}</p> : <>
         <div className="skill-folder-heading">
           <div className="skill-folder-title">
             <h2>{data.name}</h2>

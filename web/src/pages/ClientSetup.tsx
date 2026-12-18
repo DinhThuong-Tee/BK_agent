@@ -2,6 +2,7 @@
 // stores it encrypted). Google Calendar and Gmail: the JSON file from Google Cloud Console.
 import { useState, type ReactNode } from "react";
 import { api, json } from "../api/client";
+import { busyClass } from "../layout/shimmer";
 
 const ORIGIN = "http://127.0.0.1:8000";
 export const REDIRECT = {
@@ -51,12 +52,12 @@ export function ClientFileUpload({ endpoint, onSaved }: { endpoint: string; onSa
   return (
     <div className="client-setup">
       <label className={`mbtn primary client-file${busy ? " busy" : ""}`}>
-        {busy ? "Đang kiểm tra…" : "Chọn tệp JSON…"}
+        {busy ? <span className="shimmer">Đang kiểm tra…</span> : "Chọn tệp JSON…"}
         <input type="file" accept=".json,application/json" disabled={busy} aria-label="Chọn tệp JSON của OAuth client"
                style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
                onChange={event => { void choose(event.target.files?.[0]); event.target.value = ""; }} />
       </label>
-      {message && <p className="client-setup-status" role="status">{message}</p>}
+      {message && <p className={busyClass("client-setup-status", message)} role="status">{message}</p>}
     </div>
   );
 }

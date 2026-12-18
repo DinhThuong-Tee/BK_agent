@@ -124,11 +124,11 @@ export function ProjectsPage() {
                   <label className="sr-only" htmlFor="new-project-name">Tên dự án</label>
                   <input ref={nameField} id="new-project-name" maxLength={120} required placeholder="Tên dự án, ví dụ Giải tích 1"
                          value={newName} onChange={event => setNewName(event.target.value)} />
-                  <button type="submit" disabled={submitting}>{submitting ? "Đang tạo…" : "Tạo"}</button>
+                  <button type="submit" disabled={submitting}>{submitting ? <span className="shimmer">Đang tạo…</span> : "Tạo"}</button>
                 </form>
               )}
               <div className="project-list" aria-live="polite">
-                {projects === null ? <p className="empty-state">Đang tải dự án…</p>
+                {projects === null ? <p className="empty-state shimmer">Đang tải dự án…</p>
                   : !projects.length ? <p className="empty-state">Chưa có dự án. Tạo dự án đầu tiên để bắt đầu.</p>
                   : projects.map(project => (
                     <button key={project.id} type="button" className={`project-item${project.id === editing?.id ? " active" : ""}`}

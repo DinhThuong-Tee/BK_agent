@@ -68,7 +68,7 @@ export const RouteOriginPicker = memo(function RouteOriginPicker({ action, ctx }
         <span>{point ? "Đã chọn điểm xanh lá." : `Bấm vào nơi bạn đang đứng để chỉ đường đến ${action.target_label}.`}</span>
         <span className="chat-route-picker-buttons">
           <button type="button" className="chat-action" disabled={ctx.busy || locating} onClick={here}>
-            {locating ? "Đang lấy vị trí…" : "Vị trí của tôi"}
+            {locating ? <span className="shimmer">Đang lấy vị trí…</span> : "Vị trí của tôi"}
           </button>
           <button type="button" className="chat-action" disabled={!point || ctx.busy} onClick={() => point && send(point)}>
             Chỉ đường từ điểm đã chọn

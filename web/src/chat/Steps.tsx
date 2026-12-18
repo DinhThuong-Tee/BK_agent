@@ -5,21 +5,19 @@
 import { memo } from "react";
 import type { TurnStep } from "../api/chat";
 
-const MARKS: Record<TurnStep["state"], string> = { running: "◌", done: "✓", stopped: "■", waiting: "!" };
+const MARKS: Record<TurnStep["state"], string> = { running: "●", done: "✓", stopped: "■", waiting: "!" };
 const STATES: Record<TurnStep["state"], string> = {
   running: "đang làm", done: "xong", stopped: "đã dừng", waiting: "chờ bạn",
 };
 
-/** "Đang tra cứu quy chế sinh viên: “…”" while it runs, "Tra cứu quy chế sinh viên: “…”" once done. The agent's plan
+/** "Đang tra cứu quy chế sinh viên: “…”…" while it runs, "Tra cứu quy chế sinh viên: “…”" once done. The agent's plan
  * ("Kế hoạch: Đọc lịch → Tìm giờ trống") is what it means to do, so it reads the same while it runs. */
 export function stepLabel(step: TurnStep): string {
   if (step.kind === "plan") return step.title;
   const plain = step.title.replace(/^Đang\s+/u, "").replace(/…$/u, "").trim();
   if (!plain) return step.title;
-  if (step.state === "running") {
-    if (/^Đang\s/u.test(step.title)) return step.title;
-    return "Đang " + plain[0].toLocaleLowerCase("vi") + plain.slice(1);
-  }
+  // "…" only while it runs: the step the turn is on ends in "…", and loses it when the turn moves on (owner, 2026-12-16).
+  if (step.state === "running") return "Đang " + plain[0].toLocaleLowerCase("vi") + plain.slice(1) + "…";
   return plain[0].toLocaleUpperCase("vi") + plain.slice(1);
 }
 

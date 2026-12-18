@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { DELETE_CHAT, deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
 import { Icons } from "./icons";
 import { askConfirm } from "./popup";
+import { busyClass } from "./shimmer";
 
 export function SearchDialog({ open, projectId = null, onClose, onOpen, onDeleted }: {
   open: boolean; projectId?: string | null; onClose: () => void; onOpen: (id: string) => void;
@@ -103,7 +104,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
             {error} {sessions === null && <button type="button" className="search-retry" onClick={load}>Thử lại</button>}
           </p>
         )}
-        {status && <p className="search-empty">{status}</p>}
+        {status && <p className={busyClass("search-empty", status)}>{status}</p>}
         {found.length > 0 && (
           <ul ref={results} className="search-result-list" aria-label="Kết quả tìm kiếm" onKeyDown={onResultsKey}>
             {found.map(item => (
@@ -117,7 +118,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
         )}
         {sessions !== null && nextOffset !== null && (
           <button type="button" className="search-more" disabled={loadingMore} onClick={loadMore}>
-            {loadingMore ? "Đang tải…" : "Xem thêm cuộc trò chuyện cũ hơn"}
+             {loadingMore ? <span className="shimmer">Đang tải…</span> : "Xem thêm cuộc trò chuyện cũ hơn"}
           </button>
         )}
       </div>

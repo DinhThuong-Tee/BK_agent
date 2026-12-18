@@ -5,6 +5,7 @@ import { memo, useEffect, useMemo, useState, type FormEvent } from "react";
 import { draft as makeDraft, mailtoHref, templates as loadTemplates, type Draft, type Template } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
 import type { CardProps } from "./types";
+import { busyClass } from "../layout/shimmer";
 
 function RequestLink({ text, url, className = "chat-action" }: { text: string; url?: string | null; className?: string }) {
   return url?.startsWith("https://")
@@ -133,7 +134,7 @@ export const RequestCard = memo(function RequestCard({ action, ctx }: CardProps<
         </div>
       )}
       {chosen && <TemplateForm key={chosen.id} item={chosen} onStatus={setStatus} sessionId={ctx.sessionId} />}
-      <p className="chat-request-status" role="status">{choices === null ? "Đang tải mẫu đơn…" : status}</p>
+      <p className={busyClass("chat-request-status", choices === null ? "Đang tải mẫu đơn…" : status)} role="status">{choices === null ? "Đang tải mẫu đơn…" : status}</p>
     </section>
   );
 });

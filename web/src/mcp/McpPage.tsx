@@ -12,6 +12,7 @@ import { ToolEditor } from "./ToolEditor";
 import { McpServerPanel } from "./McpServerPanel";
 import { NAME, type Endpoint, type PendingCall, type RemoteTool, type Server, type Tool } from "./types";
 import { askConfirm } from "../layout/popup";
+import { busyClass } from "../layout/shimmer";
 
 const encode = encodeURIComponent;
 const POLL_MS = 2000;
@@ -66,7 +67,7 @@ function Approvals({ calls, busy, onStep }: { calls: PendingCall[]; busy: string
               ? <div className="mcp-preview"><Markdown text={call.preview} /></div>
               : <pre className="skill-code">{JSON.stringify(call.arguments, null, 2)}</pre>}
             {running
-              ? <p className="mcp-muted" role="status">Đang thực hiện…</p>
+              ? <p className="mcp-muted shimmer" role="status">Đang thực hiện…</p>
               : call.status === "continue"
               ? <>
                 <div className="mcp-preview mcp-next"><Markdown text={call.outcome?.text ?? ""} /></div>
@@ -237,10 +238,10 @@ export function McpPage() {
             <p className="mcp-muted">Server của bạn (thư mục <code>mcp_servers/</code>) · {servers?.length ?? 0} server</p>
             <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>{Icons.mcp}<span>Thêm MCP server</span></button>
           </div>
-          {message && <p className="connection-message" role="status">{message}</p>}
+          {message && <p className={busyClass("connection-message", message)} role="status">{message}</p>}
           {editing?.kind === "server" && !editing.server &&
             <ServerForm server={null} onSaved={saved} onCancel={() => setEditing(null)} />}
-          {servers === null ? <p className="empty-state">Đang tải MCP server…</p>
+          {servers === null ? <p className="empty-state shimmer">Đang tải MCP server…</p>
             : !servers.length ? <p className="empty-state">Chưa có MCP server nào. Bấm «Thêm MCP server» để tạo.</p>
             : servers.map(server => (
               <article key={server.name} className="mcp-server" aria-label={`MCP server ${server.name}`}>

@@ -7,6 +7,7 @@ import { memo, useState, type FormEvent } from "react";
 import { mailtoHref, type MailMessage } from "../api/studentRequests";
 import { MailSendBox } from "./MailSendBox";
 import type { CardProps } from "./types";
+import { busyClass } from "../layout/shimmer";
 
 const ADDRESS = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 const SCHOOL = /@([A-Za-z0-9-]+\.)*hust\.edu\.vn$/i;
@@ -72,7 +73,7 @@ export const MessageDraftCard = memo(function MessageDraftCard({ action, ctx }: 
           <button type="button" className="chat-action" onClick={() => { setReviewed(null); setStatus(""); }}>Sửa nội dung</button>
         </div>
       )}
-      <p className="chat-request-status" role="status">{status}</p>
+      <p className={busyClass("chat-request-status", status)} role="status">{status}</p>
     </section>
   );
 });
