@@ -102,7 +102,7 @@ def read_skill(folder: Path) -> SkillDoc:
         start = text.index(SECTION)
         end = text.find("\n## ", start + len(SECTION))
         section = text[start:end if end != -1 else len(text)]
-    doc = SkillDoc(folder.name, str(front.get("id", "")), str(front.get("name", "")), text, section)
+    doc = SkillDoc(folder.name, str(front.get("id", "")), str(front.get("title") or front.get("name", "")), text, section)
     for table in _tables(section or ""):
         header = [cell.lower() for cell in table[0]]
         if "tool" in header and "tham số" in header:

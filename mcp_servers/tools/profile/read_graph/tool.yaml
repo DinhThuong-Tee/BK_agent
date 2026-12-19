@@ -5,8 +5,8 @@ description: >
   Đọc môn học, tín chỉ, tiên quyết, điểm và lịch đã lưu trong hồ sơ học tập trên máy (tối đa 25 mục, truncated=true
   khi còn nữa). Dùng khi cần dữ kiện học tập sinh viên đã cung cấp. query rỗng = đọc toàn bộ; chỉ điền mã học phần
   (ví dụ "MI1114"), không điền chữ: mã không khớp gì thì đọc toàn bộ. Không đọc cổng QLĐT, không ghi gì.
-  Được dùng bởi skill: study-profile.
-skills: [study-profile]
+  Được dùng bởi skill: study-profile, exam-planning.
+skills: [study-profile, exam-planning]
 endpoint: { method: POST, path: /tools/read_graph }
 handler: handler:run
 upstream: "logic: mcp_servers/services/study_profile/profile_query.query_local_graph; đọc data/private_graph.sqlite3"

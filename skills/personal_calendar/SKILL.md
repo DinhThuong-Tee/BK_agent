@@ -87,7 +87,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
     `scope=local`; lúc đó Google lỗi thì trả lịch trên máy kèm ghi chú). Với `scope=all`, Google không đọc được thì báo lại để
     đọc chỉ trên máy hoặc hỏi sinh viên kết nối lại, không bao giờ coi Google là rảnh;
   - `mcp__calendar__find_free_slots`: tính giờ trống bằng code (tối đa 24 khung, chia đều các ngày), mỗi khung có `slot_id`;
-  - `draft_calendar`: lập một bản nháp từ các `slot_id` vừa tính (không nhận giờ tự đặt), đọc lại lịch ngay trước
+    `strategy=spread` là của kế hoạch ôn thi (skill `exam-planning`);
+  - `draft_calendar`: lập một bản nháp tối đa 14 buổi từ các `slot_id` vừa tính (không nhận giờ tự đặt), tên chung `title` hoặc `sessions` mỗi buổi một tên, đọc lại lịch ngay trước
     khi hiện, rồi kết thúc lượt ở card «Cho phép một lần». Tool này không lưu lịch hay gửi nhắc;
   - `mcp__calendar__draft_calendar_change` (chỉ khi bật `AGENT_MAIN_PATH`): thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
     nói, với các trường mà mô hình hiểu ý định điền cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và

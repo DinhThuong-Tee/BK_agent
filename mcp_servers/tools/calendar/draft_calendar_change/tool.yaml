@@ -11,8 +11,8 @@ description: >
   trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không
   có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì
   PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được
-  dùng bởi skill: personal-calendar.
-skills: [personal-calendar]
+  dùng bởi skill: personal-calendar, exam-planning.
+skills: [personal-calendar, exam-planning]
 endpoint: { method: POST, path: /tools/draft_calendar_change }
 handler: handler:run
 upstream: "app: POST /v1/mcp/server/drafts tools/call (bản nháp /v1/drafts/personal-calendar/draft_calendar_change, duyệt trên trang MCP)"

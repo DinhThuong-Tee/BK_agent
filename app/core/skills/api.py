@@ -198,6 +198,10 @@ class Skill:
     # and left out of the intent prompt's "Các skill" block, so adding the skill leaves the golden prompt unchanged
     # until a paid eval adds it (OpenClaw disable-model-invocation).
     model_invocable: bool = True
+    # A skill that is steps over other skills' tools (exam-planning): listed to the agent loop's model although it
+    # declares no tool of its own, and once a run opened its SKILL.md the answer model gets those steps too
+    # (app/core/agent/answer.py): the answer is a plan made by them, not only what the tools returned.
+    agent_guide: bool = False
 
     @property
     def summary(self) -> str:

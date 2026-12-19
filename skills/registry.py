@@ -10,6 +10,7 @@ server ``mcp_servers``, and what the app runs is ``app/skill_runtime/<folder>/``
 code wiring only).
 Adding a skill: create that folder and ``app/skill_runtime/<folder>/skill.py``, and list its ``SKILL`` in ``SKILLS``
 below.
+``title`` in the front matter, when given, is the name people see (``name`` is then the skill's id).
 Display order on the Skills page is the order below. ``validate()`` runs at import and refuses duplicate IDs,
 an action owned by two skills, an unknown ``requires`` entry, a route that is not a callable KEYWORD route,
 two routes in the same (stage, order) slot, or an agent tool name declared twice.
@@ -27,6 +28,7 @@ from app.skill_runtime.academic_registration.skill import SKILL as ACADEMIC_REGI
 from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
 from app.skill_runtime.custom_skills.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
+from app.skill_runtime.exam_planning.skill import SKILL as EXAM_PLANNING
 from app.skill_runtime.personal_calendar.skill import SKILL as PERSONAL_CALENDAR
 from app.skill_runtime.student_qa.skill import SKILL as STUDENT_QA
 from app.skill_runtime.student_requests.skill import SKILL as STUDENT_REQUESTS
@@ -86,7 +88,7 @@ def _described(skills: tuple[Skill, ...]) -> tuple[Skill, ...]:
         if skill.model_invocable and not ("\nDùng khi:" in description and "\nKhông dùng khi:" in description):
             raise RegistryError(f"{folder.name}/SKILL.md: the description must say “Dùng khi:” and “Không dùng khi:”")
         described.append(replace(
-            skill, name=entry["name"], description=description,
+            skill, name=entry.get("title") or entry["name"], description=description,
             intent_lines=tuple(IntentLine(item["order"], item["text"]) for item in entry.get("actions") or ())))
         ENTRIES[skill.id] = entry
     return tuple(described)
@@ -103,7 +105,7 @@ ENTRIES: dict[str, dict] = {}  # SKILL.md entries (with their examples) by id, f
 
 
 SKILLS: tuple[Skill, ...] = _described((
-    STUDENT_QA, PERSONAL_CALENDAR, ACADEMIC_REGISTRATION, TIMETABLE_LOOKUP, WAYFINDING, STUDENT_REQUESTS,
+    STUDENT_QA, PERSONAL_CALENDAR, EXAM_PLANNING, ACADEMIC_REGISTRATION, TIMETABLE_LOOKUP, WAYFINDING, STUDENT_REQUESTS,
     STUDY_PROFILE, ACADEMIC_PROGRESS, STUDENT_WORKFLOWS, STUDY_PROJECTS, CONNECTIONS, CUSTOM_SKILLS, DOCUMENT_READER,
 ))
 BY_ID = {skill.id: skill for skill in SKILLS}
@@ -137,10 +139,10 @@ def agent_skill_entries() -> tuple[dict, ...]:
     """The skills the agent loop's model may choose (docs/agent_main_path_plan.md 5c): id, name, the one-line summary,
     its «Không dùng khi» list, the command and the skill's own tool names. «Dùng khi» and the steps are not here: the
     model reads them with ``skill_view`` (``skill_document``), as in Hermes Agent. A command-only skill is listed only
-    when it offers tools; the loop never gets one of its commands to run."""
+    when it offers tools or is an ``agent_guide``; the loop never gets one of its commands to run."""
     return tuple({"id": skill.id, "name": skill.name, "summary": skill.summary, "not_for": skill.not_for,
                   "command": ENTRIES[skill.id].get("lenh"), "tools": [tool.name for tool in skill.agent_tools]}
-                 for skill in SKILLS if skill.model_invocable or skill.agent_tools)
+                 for skill in SKILLS if skill.model_invocable or skill.agent_tools or skill.agent_guide)
 
 
 def skill_files(skill_id: str) -> tuple[str, ...]:

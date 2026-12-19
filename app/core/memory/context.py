@@ -27,6 +27,8 @@ logger = logging.getLogger(__name__)
 TAIL_MESSAGES = 16        # recent messages given verbatim
 TAIL_CHARS = 12_000       # and at most this many characters of them
 MESSAGE_CHARS = 2_000     # of one message
+PLAN_HEADING = "## Kế hoạch ôn thi"  # an exam plan (skills/exam_planning/SKILL.md): the next turns edit and draft its
+PLAN_CHARS = 6_000                  # rows, so it is kept whole up to this; TAIL_CHARS still bounds the whole tail
 COMPACT_AT_MESSAGES = 24  # messages after the summary that start a compaction
 COMPACT_AT_CHARS = 16_000
 COMPACT_AT_TOKENS = 5_000  # estimated (``estimate_tokens``): the char rule's twin for text that tokenises densely
@@ -77,7 +79,7 @@ def conversation(session: str | None) -> dict:
         return {"summary": None, "recent": []}
     recent, used = [], 0
     for _, role, text in reversed(rows[-TAIL_MESSAGES:]):
-        clipped = _clip(text)
+        clipped = _clip(text, PLAN_CHARS if role == "assistant" and PLAN_HEADING in (text or "") else MESSAGE_CHARS)
         if recent and used + len(clipped) > TAIL_CHARS:
             break
         recent.append({"role": role, "text": clipped})

@@ -148,6 +148,24 @@ class AgentRuntimeTests(unittest.TestCase):
         self.assertEqual([event['day'] for event in events], ['2026-10-24', '2026-10-25', '2026-10-26'])
         self.assertEqual(len(state['agent_run']['trace'][-1]['result']['slots']), 3)
 
+    def test_an_exam_plan_is_one_draft_with_a_title_per_session(self):
+        # skills/exam_planning/SKILL.md step 5: the spread search, then sessions; nothing is saved before the card.
+        def decide(context, timeout):
+            if not context['observations']:
+                return self.decision('find_free_slots', from_day='2026-10-24', to_day='2026-10-26', duration_minutes=90,
+                                     window_start='19:00', window_end='22:00', strategy='spread', max_minutes_per_day=90)
+            return self.decision('draft_calendar', sessions=[
+                {'slot_id': '2026-10-24T19:00', 'title': 'Giải tích – chương 1 (học mới)', 'description': '10 bài tập'},
+                {'slot_id': '2026-10-25T19:00', 'title': 'Vật lý – chương 2 (ôn lại)'}])
+        with patch.object(calendar_store, 'save_events') as save:
+            result, state = self.run_agent(decide)
+        save.assert_not_called()
+        self.assertEqual(result.task_status, 'awaiting_confirmation')
+        for shown in ('Giải tích – chương 1 (học mới)', 'Vật lý – chương 2 (ôn lại)', '10 bài tập'):
+            self.assertIn(shown, result.answer)
+        self.assertEqual([event['title'] for event in state['pending']['intent']['events']],
+                         ['Giải tích – chương 1 (học mới)', 'Vật lý – chương 2 (ôn lại)'])
+
     def test_overlapping_sessions_are_refused(self):
         # Candidate slots step 30 minutes, so 08:00–10:00 and 08:30–10:30 overlap.
         decide = self.three_sessions(lambda slots: {'slot_ids': [slots[0]['slot_id'], slots[1]['slot_id']]})

@@ -1441,7 +1441,7 @@ export interface paths {
         put?: never;
         /**
          * Lịch cá nhân: find_free_slots
-         * @description Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống.
+         * @description Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống. Kế hoạch ôn thi: strategy=spread kèm max_minutes_per_day.
          */
         post: operations["tool_personal_calendar_find_free_slots"];
         delete?: never;
@@ -2545,6 +2545,18 @@ export interface components {
             window_end: string;
             /** Weekdays */
             weekdays?: number[];
+            /**
+             * Strategy
+             * @description earliest: khung sớm trước, cho một hay vài buổi hẹn; spread: kế hoạch ôn thi, các khung không chồng nhau, rải đều trong ngày và trên cả khoảng, kèm usable_minutes
+             * @default earliest
+             * @enum {string}
+             */
+            strategy: "earliest" | "spread";
+            /**
+             * Max Minutes Per Day
+             * @description chỉ với spread: số phút tối đa mỗi ngày
+             */
+            max_minutes_per_day?: number | null;
         };
         /** GoogleCopy */
         GoogleCopy: {

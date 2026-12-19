@@ -6,8 +6,8 @@ description: >
   thì đọc cả Google (scope=all bắt buộc đọc Google: không đọc được thì INVALID_INPUT kèm lời nhắc). Dùng khi sinh viên
   hỏi lịch đã lưu, lịch nhắc của mình. Chỉ đọc. Trả events (title, start, end), tối đa 100 mục, và coverage nói đã
   đọc nguồn nào: trả lời đúng theo coverage, không coi Google là trống khi chưa đọc được. Lịch học theo tuần từ
-  thời khóa biểu: classes_on. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.
-skills: [personal-calendar]
+  thời khóa biểu: classes_on. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar, exam-planning.
+skills: [personal-calendar, exam-planning]
 endpoint: { method: POST, path: /tools/read_schedule }
 handler: handler:run
 upstream: "app: POST /v1/tools/personal-calendar/read_schedule (app/skill_runtime/personal_calendar/agent_tools.read_schedule)"

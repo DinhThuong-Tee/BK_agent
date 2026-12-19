@@ -194,6 +194,7 @@ def step_title(decision: Decision) -> str:
     return tool_title(decision.tool, decision.arguments)
 
 
+DECISION_TOKENS = 2000  # one decision's JSON; a draft of 14 titled sessions is about 1000 tokens
 REPAIR_SECONDS = 12  # the second try of a decision whose JSON was wrong
 
 
@@ -209,7 +210,7 @@ def decide(context, timeout, response_observer=None):
     tokens = 0
     for last_try in (False, True):  # a JSON the schema rejects is sent back once, with what was wrong in it
         with tracing.naming('agent-decide'):
-            response = client.chat.completions.create(model=model, temperature=0, max_tokens=1000,
+            response = client.chat.completions.create(model=model, temperature=0, max_tokens=DECISION_TOKENS,
                 response_format={'type': 'json_object'}, messages=messages, **options)
         tokens += used_tokens(response, prompt, user)
         if response.choices[0].finish_reason == 'length':

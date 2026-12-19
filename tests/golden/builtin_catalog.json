@@ -18,6 +18,15 @@
   "builtin": true
  },
  {
+  "id": "exam-planning",
+  "version": "1.0.0",
+  "name": "Kế hoạch ôn thi",
+  "description": "Lập kế hoạch ôn thi cuối kỳ: chia giờ ôn nhiều môn trước ngày thi theo giờ trống thật; không dùng để đặt một buổi hẹn đơn lẻ.",
+  "activation": [],
+  "enabled": true,
+  "builtin": true
+ },
+ {
   "id": "academic-registration",
   "version": "1.0.0",
   "name": "Đăng ký học HUST",

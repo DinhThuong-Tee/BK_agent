@@ -13,6 +13,7 @@ bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_s
 | `connections` (Kết nối dịch vụ) | — | `ping` |
 | `custom-skills` (Quản lý skill mở rộng) | `list_user_skills` | `list_skills` |
 | `document-reader` (Đọc ảnh và tài liệu) | `ocr_image` | — |
+| `exam-planning` (Kế hoạch ôn thi) | `draft_calendar_change`, `find_free_slots`, `read_graph`, `read_schedule` | — |
 | `personal-calendar` (Lịch cá nhân) | `draft_calendar_change`, `draft_google_copy`, `export_ics`, `find_free_slots`, `read_schedule`, `reminder_channels` | — |
 | `student-qa` (Hỏi đáp sinh viên) | `get_source_document`, `search_regulations` | — |
 | `student-requests` (Soạn đơn và email) | `list_request_templates` | — |
@@ -30,11 +31,11 @@ bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_s
 | `mcp__academic__get_gpa` | academic-progress | app | none | academic | — |
 | `mcp__academic__get_marks` | academic-progress | app | none | academic | — |
 | `mcp__academic__get_program` | academic-progress | app | none | academic | — |
-| `mcp__calendar__draft_calendar_change` | personal-calendar | app | draft | calendar | all_matches, calendar_provider, delete_series, events, from_day, **operation**, query, target_index, to_day |
+| `mcp__calendar__draft_calendar_change` | personal-calendar, exam-planning | app | draft | calendar | all_matches, calendar_provider, delete_series, events, from_day, **operation**, query, target_index, to_day |
 | `mcp__calendar__draft_google_copy` | personal-calendar | app | draft | calendar | query |
 | `mcp__calendar__export_ics` | personal-calendar | app | none | calendar | — |
-| `mcp__calendar__find_free_slots` | personal-calendar | app | none | calendar | **duration_minutes**, **from_day**, scope, **to_day**, weekdays, window_end, window_start |
-| `mcp__calendar__read_schedule` | personal-calendar | app | none | calendar | **from_day**, scope, **to_day** |
+| `mcp__calendar__find_free_slots` | personal-calendar, exam-planning | app | none | calendar | **duration_minutes**, **from_day**, max_minutes_per_day, scope, strategy, **to_day**, weekdays, window_end, window_start |
+| `mcp__calendar__read_schedule` | personal-calendar, exam-planning | app | none | calendar | **from_day**, scope, **to_day** |
 | `mcp__calendar__reminder_channels` | personal-calendar | app | none | calendar | — |
 | `mcp__campus__find_place` | wayfinding | local | none | campus | **text** |
 | `mcp__campus__get_directions` | wayfinding | local | none | campus | **destination**, origin |
@@ -48,7 +49,7 @@ bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_s
 | `mcp__documents__search_project_documents` | study-projects | app | none | documents | limit, **project_id**, **question** |
 | `mcp__documents__search_regulations` | student-qa | app | none | documents | **query** |
 | `mcp__profile__check_registration` | study-profile | local | none | profile | **course_codes**, semester |
-| `mcp__profile__read_graph` | study-profile | local | none | profile | query |
+| `mcp__profile__read_graph` | study-profile, exam-planning | local | none | profile | query |
 | `mcp__profile__read_memory` | Chung | app | none | profile | — |
 | `mcp__profile__upcoming_deadlines` | study-profile | local | none | profile | — |
 | `mcp__system__list_skills` | Chung | app | none | system | — |

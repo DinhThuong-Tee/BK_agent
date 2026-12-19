@@ -3,8 +3,9 @@ free slots from real data, and draft events on chosen slots.
 
 Moved here from the engine (app/core/agent/tools.py), unchanged in what the model sees. ``find_free_slots`` keeps
 the slots it computed in the run's scratch (ToolContext), and ``draft_calendar`` accepts only those: the model cannot
-invent a time. The draft re-reads the same calendars before it is shown, and goes through the TaskAgent's
-«Cho phép một lần» card like a typed request; nothing here saves an event or sends a reminder.
+invent a time. ``strategy='spread'`` is the exam plan's search (skills/exam_planning/SKILL.md).
+The draft re-reads the same calendars before it is shown, and goes through the TaskAgent's «Cho phép một lần» card like
+a typed request; nothing here saves an event or sends a reminder.
 """
 from __future__ import annotations
 
@@ -22,12 +23,16 @@ from app.skill_runtime.personal_calendar import agent_data, calendar_store
 from mcp_servers.services.study_profile import schedule_times
 
 MAX_SLOTS = 24
+MAX_SPREAD_SLOTS = 62  # strategy=spread: two a day over the longest range, four a day over two weeks
+MAX_SESSIONS = 14      # of one draft: what one decision of the agent model can write (runtime.DECISION_TOKENS)
 MAX_EVENTS = 100
 GOOGLE_UNREADABLE = ('Không đọc được lịch Google (chưa kết nối hoặc hết hạn). Nếu người dùng không yêu cầu Google thì '
                      'đọc lại với scope=local và nói rõ chỉ đối chiếu lịch trên máy; nếu họ cần Google thì ask để họ '
                      'kết nối lại. Không coi Google là rảnh.')
 SLOT_REFUSED = ('slot_id không có trong kết quả giờ trống hiện tại, đã qua, hoặc các khung chọn chồng nhau; chọn lại '
                 'từ kết quả mới nhất.')
+TOO_MANY_SESSIONS = ('Một bản nháp tối đa {limit} buổi, lời gọi này có {count} buổi; chưa lập bản nháp nào. Chia theo tuần '
+                     'thành {drafts} bản: lập bản đầu ngay bây giờ với các buổi sớm nhất và nói rõ còn mấy bản.')
 SLOT_CHANGED = 'Chưa xác minh lại được khoảng trống hoặc lịch vừa thay đổi. Chưa lưu lịch; hãy tìm lại giờ trống.'
 
 
@@ -48,6 +53,19 @@ class FreeSlots(DateRange):
     window_start: time = time(8)
     window_end: time = time(22)
     weekdays: list[int] = Field(default_factory=list, max_length=7)
+    strategy: Literal['earliest', 'spread'] = Field(default='earliest', description=(
+        'earliest: khung sớm trước, cho một hay vài buổi hẹn; spread: kế hoạch ôn thi, các khung không chồng nhau, rải đều '
+        'trong ngày và trên cả khoảng, kèm usable_minutes'))
+    max_minutes_per_day: int | None = Field(default=None, ge=1, le=1440, description='chỉ với spread: số phút tối đa mỗi ngày')
+
+    @model_validator(mode='after')
+    def validate_daily_limit(self):
+        if self.max_minutes_per_day is not None:
+            if self.strategy != 'spread':
+                raise ValueError('max_minutes_per_day chỉ dùng với strategy=spread.')
+            if self.max_minutes_per_day < self.duration_minutes:
+                raise ValueError('max_minutes_per_day phải từ duration_minutes trở lên.')
+        return self
 
     @model_validator(mode='after')
     def validate_window(self):
@@ -60,11 +78,20 @@ class FreeSlots(DateRange):
         return self
 
 
+class DraftSession(ToolArguments):
+    slot_id: str = Field(min_length=1, max_length=60)
+    title: str = Field(default='', max_length=200)  # '' takes the draft's common title
+    description: str = Field(default='', max_length=2000)
+
+
 class CalendarDraft(ToolArguments):
     # One slot, or several for "3 buổi ôn thi" (skill_specs 7.6 agent_run step 7): one draft for the whole set.
+    # ``sessions``: each with its own title and description (an exam plan). More than MAX_SESSIONS is a ToolRetry
+    # (``draft_calendar``), not a schema error: the loop tells the model only that a schema error is one.
     slot_id: str | None = Field(default=None, min_length=1, max_length=60)
-    slot_ids: list[str] = Field(default_factory=list, max_length=8)
-    title: str = Field(min_length=1, max_length=200)
+    slot_ids: list[str] = Field(default_factory=list, max_length=100)
+    sessions: list[DraftSession] = Field(default_factory=list, max_length=100)
+    title: str = Field(default='', max_length=200)
     reminder_minutes: int = Field(default=15, ge=0, le=1440)
     room: str = Field(default='', max_length=200)
     calendar_provider: Literal['local', 'google'] = 'local'
@@ -72,12 +99,20 @@ class CalendarDraft(ToolArguments):
     @model_validator(mode='after')
     def one_or_more_slots(self):
         if not self.chosen():
-            raise ValueError('Cần slot_id hoặc slot_ids.')
+            raise ValueError('Cần slot_id, slot_ids hoặc sessions.')
+        if any(not self.words(slot_id)[0] for slot_id in self.chosen()):
+            raise ValueError('Cần title chung, hoặc title riêng cho mọi buổi trong sessions.')
         return self
 
     def chosen(self):
         """The slot ids in order, each once."""
-        return list(dict.fromkeys(([self.slot_id] if self.slot_id else []) + self.slot_ids))
+        return list(dict.fromkeys(([self.slot_id] if self.slot_id else []) + self.slot_ids
+                                  + [session.slot_id for session in self.sessions]))
+
+    def words(self, slot_id: str) -> tuple[str, str]:
+        """(title, description) of a chosen slot: its session's own, else the draft's common title and no description."""
+        own = next((session for session in self.sessions if session.slot_id == slot_id), None)
+        return (own.title.strip() if own else '') or self.title.strip(), own.description.strip() if own else ''
 
 
 def coverage(scope: str) -> str:
@@ -98,18 +133,14 @@ def busy(args):
         raise
 
 
-def free_slots(args, busy_intervals, now):
-    """Free slots spread over every day of the range: back-to-back slots first, then the 30-minute offsets, taken
-    in rounds (each day's first, then each day's second…, at most MAX_SLOTS // days rounds, and at least 2). A round
-    that does not fit takes evenly spaced days, so a month's search reaches its last week too. Before, the first
-    day filled all 12 places (T-WF-08), and later a 31-day range stopped after 12 days (skills review 2026-12-08)."""
+def day_slots(args, busy_intervals, now) -> list[tuple[list[datetime], list[datetime]]]:
+    """For each day of the range (of ``weekdays``): its back-to-back free starts, and the other free starts on the
+    30-minute grid (those overlap a back-to-back one)."""
     duration = timedelta(minutes=args.duration_minutes)
     intervals = [(datetime.fromisoformat(item['start']), datetime.fromisoformat(item['end'])) for item in busy_intervals]
     days = [args.from_day + timedelta(days=offset) for offset in range((args.to_day - args.from_day).days + 1)]
-    days = [day for day in days if not args.weekdays or day.weekday() in args.weekdays]
-    share = max(2, MAX_SLOTS // max(1, len(days)))
     per_day = []
-    for current in days:
+    for current in (day for day in days if not args.weekdays or day.weekday() in args.weekdays):
         candidates = []
         candidate = datetime.combine(current, args.window_start, LOCAL_TZ)
         limit = datetime.combine(current, args.window_end, LOCAL_TZ)
@@ -122,7 +153,47 @@ def free_slots(args, busy_intervals, now):
             if last_end is None or start >= last_end:
                 separate.append(start)
                 last_end = start + duration
-        per_day.append(separate + [start for start in candidates if start not in separate])
+        per_day.append((separate, [start for start in candidates if start not in separate]))
+    return per_day
+
+
+def evenly(items: list, count: int) -> list:
+    """``count`` of the items, evenly spaced, the first and the last among them."""
+    if count >= len(items):
+        return list(items)
+    if count <= 1:
+        return items[:count]
+    return [items[round(index * (len(items) - 1) / (count - 1))] for index in range(count)]
+
+
+def spread_slots(args, busy_intervals, now) -> tuple[list[dict], int]:
+    """(slots, usable minutes) for a plan over the whole range (strategy=spread). No two slots overlap; a day offers at
+    most ``max_minutes_per_day`` of them, spaced over its free time, and every day has the same share of the places.
+    The minutes count every session that fits, also those beyond the places shown, so the plan's feasibility check
+    does not depend on MAX_SPREAD_SLOTS. A slot's id is its own time: the same search in a later turn gives the same
+    ids, which an agreed plan still names."""
+    duration = timedelta(minutes=args.duration_minutes)
+    per_day = [separate for separate, _ in day_slots(args, busy_intervals, now)]
+    share = max(1, MAX_SPREAD_SLOTS // max(1, len(per_day)))
+    chosen, sessions = [], 0
+    for starts in per_day:
+        allowed = len(starts)
+        if args.max_minutes_per_day is not None:
+            allowed = min(allowed, args.max_minutes_per_day // args.duration_minutes)
+        sessions += allowed
+        chosen += evenly(starts, min(allowed, share))
+    return ([{'slot_id': start.strftime('%Y-%m-%dT%H:%M'), 'day': start.date().isoformat(), 'start': start.strftime('%H:%M'),
+              'end': (start + duration).strftime('%H:%M')} for start in chosen], sessions * args.duration_minutes)
+
+
+def free_slots(args, busy_intervals, now):
+    """Free slots spread over every day of the range: back-to-back slots first, then the 30-minute offsets, taken
+    in rounds (each day's first, then each day's second…, at most MAX_SLOTS // days rounds, and at least 2). A round
+    that does not fit takes evenly spaced days, so a month's search reaches its last week too. Before, the first
+    day filled all 12 places (T-WF-08), and later a 31-day range stopped after 12 days (skills review 2026-12-08)."""
+    duration = timedelta(minutes=args.duration_minutes)
+    per_day = [separate + others for separate, others in day_slots(args, busy_intervals, now)]
+    share = max(2, MAX_SLOTS // max(1, len(per_day)))
     chosen = []
     for round_index in range(share):
         offered = [starts[round_index] for starts in per_day if len(starts) > round_index]
@@ -155,16 +226,23 @@ def read_schedule(args: DateRange, context: ToolContext) -> dict:
 
 
 def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
-    slots = free_slots(args, busy(args), context.now)
+    found = {}
+    if args.strategy == 'spread':
+        slots, found['usable_minutes'] = spread_slots(args, busy(args), context.now)
+    else:
+        slots = free_slots(args, busy(args), context.now)
     context.scratch['slots'] = {item['slot_id']: item for item in slots}
     context.scratch['slot_scope'] = args.scope
     context.scratch['slot_range'] = {'from_day': str(args.from_day), 'to_day': str(args.to_day)}
-    return {'slots': slots, 'coverage': coverage(args.scope)}
+    return {'slots': slots, **found, 'coverage': coverage(args.scope)}
 
 
 def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
     """The chosen slots as one calendar_add draft, after checking they came from the latest search, are still ahead,
     do not overlap each other, and are still free in the same calendars."""
+    count = len(args.chosen())
+    if count > MAX_SESSIONS:
+        raise ToolRetry(TOO_MANY_SESSIONS.format(limit=MAX_SESSIONS, count=count, drafts=-(-count // MAX_SESSIONS)))
     zone = context.now.tzinfo
     span = lambda item: (datetime.fromisoformat(item['day'] + 'T' + item['start']).replace(tzinfo=zone),
                          datetime.fromisoformat(item['day'] + 'T' + item['end']).replace(tzinfo=zone))
@@ -176,17 +254,20 @@ def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
     if any(not slot or span(slot)[0] <= context.now for slot in slots) or overlapping:
         raise ToolRetry(SLOT_REFUSED)
     try:  # re-read the same coverage before presenting the draft, including Google
+        # One read from the first to the last day: the slots are of one search, so at most 31 days apart.
+        days = sorted(slot['day'] for slot in slots)
+        taken = agent_data.schedule_snapshot(DateRange(from_day=days[0], to_day=days[-1], scope=context.scratch['slot_scope']))
         for slot in slots:
-            interval = DateRange(from_day=slot['day'], to_day=slot['day'], scope=context.scratch['slot_scope'])
             left, right = span(slot)
             if any(left < datetime.fromisoformat(item['end']) and right > datetime.fromisoformat(item['start'])
-                   for item in agent_data.schedule_snapshot(interval)):
+                   for item in taken):
                 raise ValueError('Khoảng trống vừa thay đổi; cần tìm lại trước khi lập bảng.')
     except Exception as exc:
         raise ToolStop(SLOT_CHANGED) from exc
     intent = Intent(action='calendar_add', continuation=False, calendar_provider=args.calendar_provider,
-                    events=[{'title': args.title, 'day': slot['day'], 'start': slot['start'], 'end': slot['end'],
-                             'room': args.room, 'reminder_minutes': args.reminder_minutes} for slot in slots])
+                    events=[{'title': title, 'notes': description, 'day': slot['day'], 'start': slot['start'],
+                             'end': slot['end'], 'room': args.room, 'reminder_minutes': args.reminder_minutes}
+                            for slot, (title, description) in zip(slots, map(args.words, args.chosen()))])
     return Draft(intent, {'slots': slots})
 
 
@@ -279,7 +360,7 @@ def _range_title(title: str, arguments: dict, *, google_if_connected: bool = Fal
 
 
 def _draft_title(arguments: dict) -> str:
-    count = len(arguments.get('slot_ids') or []) or (1 if arguments.get('slot_id') else 0)
+    count = len(arguments.get('sessions') or arguments.get('slot_ids') or []) or (1 if arguments.get('slot_id') else 0)
     return 'Lập bản nháp lịch' + (f': {count} buổi' if count else '')
 
 
@@ -299,7 +380,9 @@ def render_slots(result: dict) -> str:
     lines = ['| Ngày | Bắt đầu | Kết thúc |', '|---|---|---|']
     lines += [f"| {slot['day']} | {slot['start']} | {slot['end']} |" for slot in result.get('slots', [])]
     return (('Các khoảng trống dự kiến:\n' + '\n'.join(lines) if result.get('slots')
-             else 'Không tìm thấy khoảng trống phù hợp.') + '\n' + result['coverage'])
+             else 'Không tìm thấy khoảng trống phù hợp.')
+            + (f"\nTổng giờ trống dùng được: {result['usable_minutes'] / 60:g} giờ ({result['usable_minutes']} phút)."
+               if 'usable_minutes' in result else '') + '\n' + result['coverage'])
 
 
 READ_SCHEDULE = AgentTool(
@@ -312,7 +395,8 @@ READ_SCHEDULE = AgentTool(
 )
 FIND_FREE_SLOTS = AgentTool(
     name='find_free_slots',
-    description='Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống.',
+    description=('Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống. Kế hoạch ôn thi: strategy=spread '
+                 'kèm max_minutes_per_day.'),
     arguments=FreeSlots, run=find_free_slots, uses_context=True,
     title=lambda arguments: _range_title('Tìm giờ trống', arguments),
     found=lambda result: f"{len(result.get('slots', []))} khoảng trống",
@@ -320,7 +404,8 @@ FIND_FREE_SLOTS = AgentTool(
 )
 DRAFT_CALENDAR = AgentTool(
     name='draft_calendar',
-    description='Lập bảng chờ người dùng chốt từ slot_id vừa tính; KHÔNG lưu lịch hay gửi thông báo.',
+    description=('Lập bảng chờ người dùng chốt từ slot_id vừa tính; KHÔNG lưu lịch hay gửi thông báo. Các buổi cùng tên: '
+                 f'slot_ids + title; mỗi buổi một tên: sessions (slot_id, title, description). Tối đa {MAX_SESSIONS} buổi.'),
     arguments=CalendarDraft, run=draft_calendar, uses_context=True, drafts=True,
     title=_draft_title,
 )

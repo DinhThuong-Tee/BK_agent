@@ -155,7 +155,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Google Calendar khi đã kết nối) theo đúng ngày giờ sinh viên đã nói. Chỉ gọi khi sinh viên yêu cầu. add: events (title, day, start và end hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays + repeat_until). update/delete: query = tên lịch, hoặc target_index, kèm from_day/to_day nếu biết; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì find_free_slots trước rồi hỏi sinh viên chọn. Lời gọi lập bản nháp (app tìm lịch, kiểm tra trùng) rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Google Calendar khi đã kết nối) theo đúng ngày giờ sinh viên đã nói. Chỉ gọi khi sinh viên yêu cầu. add: events (title, day, start và end hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays + repeat_until). update/delete: query = tên lịch, hoặc target_index, kèm from_day/to_day nếu biết; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì find_free_slots trước rồi hỏi sinh viên chọn. Lời gọi lập bản nháp (app tìm lịch, kiểm tra trùng) rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar, exam-planning.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -698,7 +698,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Tính giờ trống từ lịch thật đã lưu (scope=all: cả Google Calendar) trong khoảng 1–31 ngày, cho một buổi duration_minutes phút, trong khung window_start–window_end (mặc định 08:00–22:00), chỉ các thứ trong weekdays nếu có (0=thứ Hai…6=Chủ nhật). Dùng khi sinh viên cần chọn giờ cho một buổi học, ôn thi, hẹn. Chỉ đọc, tối đa 24 khoảng, trải đều các ngày. Không tự đoán giờ trống. Muốn lưu thì hỏi sinh viên chọn khoảng nào rồi gọi draft_calendar_change (operation=add) với đúng day/start/end của khoảng đó; slot_id chỉ dùng trong chat của app. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Tính giờ trống từ lịch thật đã lưu (scope=all: cả Google Calendar) trong khoảng 1–31 ngày, cho một buổi duration_minutes phút, trong khung window_start–window_end (mặc định 08:00–22:00), chỉ các thứ trong weekdays nếu có (0=thứ Hai…6=Chủ nhật). strategy=earliest (mặc định): chọn giờ cho một hay vài buổi học, hẹn; tối đa 24 khoảng. strategy=spread: lập kế hoạch ôn thi; tối đa 62 khoảng không chồng nhau, rải đều trong ngày và trên cả khoảng ngày, không quá max_minutes_per_day mỗi ngày, kèm usable_minutes (tổng phút xếp được). Chỉ đọc. Không tự đoán giờ trống. Muốn lưu thì hỏi sinh viên chọn khoảng nào rồi gọi draft_calendar_change (operation=add) với đúng day/start/end của khoảng đó; slot_id chỉ dùng trong chat của app. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar, exam-planning.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -712,11 +712,26 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "type": "string"
           },
+          "max_minutes_per_day": {
+            "description": "Chỉ với strategy=spread, từ duration_minutes trở lên; bỏ trống = không giới hạn",
+            "maximum": 1440,
+            "minimum": 1,
+            "type": "integer"
+          },
           "scope": {
             "default": "local",
             "enum": [
               "local",
               "all"
+            ],
+            "type": "string"
+          },
+          "strategy": {
+            "default": "earliest",
+            "description": "earliest = khung sớm trước, cho buổi hẹn; spread = rải đều cả khoảng, cho kế hoạch ôn thi",
+            "enum": [
+              "earliest",
+              "spread"
             ],
             "type": "string"
           },
@@ -785,6 +800,10 @@
           "text": {
             "description": "Bảng khoảng trống (Markdown) và coverage",
             "type": "string"
+          },
+          "usable_minutes": {
+            "description": "Chỉ với strategy=spread: tổng phút xếp được, đã tính giới hạn mỗi ngày",
+            "type": "integer"
           }
         },
         "required": [
@@ -1544,7 +1563,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Đọc môn học, tín chỉ, tiên quyết, điểm và lịch đã lưu trong hồ sơ học tập trên máy (tối đa 25 mục, truncated=true khi còn nữa). Dùng khi cần dữ kiện học tập sinh viên đã cung cấp. query rỗng = đọc toàn bộ; chỉ điền mã học phần (ví dụ \"MI1114\"), không điền chữ: mã không khớp gì thì đọc toàn bộ. Không đọc cổng QLĐT, không ghi gì. Được dùng bởi skill: study-profile.",
+      "description": "Đọc môn học, tín chỉ, tiên quyết, điểm và lịch đã lưu trong hồ sơ học tập trên máy (tối đa 25 mục, truncated=true khi còn nữa). Dùng khi cần dữ kiện học tập sinh viên đã cung cấp. query rỗng = đọc toàn bộ; chỉ điền mã học phần (ví dụ \"MI1114\"), không điền chữ: mã không khớp gì thì đọc toàn bộ. Không đọc cổng QLĐT, không ghi gì. Được dùng bởi skill: study-profile, exam-planning.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1667,7 +1686,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Đọc lịch trường/cá nhân đã lưu trên máy trong một khoảng 1–31 ngày (from_day..to_day); Google Calendar đã kết nối thì đọc cả Google (scope=all bắt buộc đọc Google: không đọc được thì INVALID_INPUT kèm lời nhắc). Dùng khi sinh viên hỏi lịch đã lưu, lịch nhắc của mình. Chỉ đọc. Trả events (title, start, end), tối đa 100 mục, và coverage nói đã đọc nguồn nào: trả lời đúng theo coverage, không coi Google là trống khi chưa đọc được. Lịch học theo tuần từ thời khóa biểu: classes_on. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Đọc lịch trường/cá nhân đã lưu trên máy trong một khoảng 1–31 ngày (from_day..to_day); Google Calendar đã kết nối thì đọc cả Google (scope=all bắt buộc đọc Google: không đọc được thì INVALID_INPUT kèm lời nhắc). Dùng khi sinh viên hỏi lịch đã lưu, lịch nhắc của mình. Chỉ đọc. Trả events (title, start, end), tối đa 100 mục, và coverage nói đã đọc nguồn nào: trả lời đúng theo coverage, không coi Google là trống khi chưa đọc được. Lịch học theo tuần từ thời khóa biểu: classes_on. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar, exam-planning.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {

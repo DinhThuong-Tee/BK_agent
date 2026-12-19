@@ -43,6 +43,12 @@ def agent_skill_entries() -> tuple[dict, ...]:
     return registry().agent_skill_entries()
 
 
+def agent_guide(skill_id: str) -> bool:
+    """Whether the skill's steps also go to the answer model (``Skill.agent_guide``)."""
+    skill = registry().get(skill_id)
+    return bool(skill and skill.agent_guide)
+
+
 def skill_files(skill_id: str) -> tuple[str, ...]:
     return registry().skill_files(skill_id)
 

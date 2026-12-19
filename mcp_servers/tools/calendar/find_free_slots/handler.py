@@ -16,4 +16,9 @@ def run(arguments: dict, context) -> dict:
     check_range(arguments)
     if arguments.get("window_start", "08:00") >= arguments.get("window_end", "22:00"):
         raise ToolError(ErrorCode.INVALID_INPUT, "Khung tìm giờ trống phải kết thúc trong cùng ngày.")
+    daily = arguments.get("max_minutes_per_day")
+    if daily is not None and arguments.get("strategy", "earliest") != "spread":
+        raise ToolError(ErrorCode.INVALID_INPUT, "max_minutes_per_day chỉ dùng với strategy=spread.")
+    if daily is not None and daily < arguments["duration_minutes"]:
+        raise ToolError(ErrorCode.INVALID_INPUT, "max_minutes_per_day phải từ duration_minutes trở lên.")
     return forward.read_tool(context, "personal-calendar", "find_free_slots", arguments, UPSTREAM_TIMEOUT_S)

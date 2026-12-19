@@ -1,14 +1,15 @@
 name: find_free_slots
 title: Tìm giờ trống
-version: 1.0.0
+version: 1.1.0
 description: >
   Tính giờ trống từ lịch thật đã lưu (scope=all: cả Google Calendar) trong khoảng 1–31 ngày, cho một buổi
   duration_minutes phút, trong khung window_start–window_end (mặc định 08:00–22:00), chỉ các thứ trong weekdays nếu
-  có (0=thứ Hai…6=Chủ nhật). Dùng khi sinh viên cần chọn giờ cho một buổi học, ôn thi, hẹn. Chỉ đọc, tối đa 24
-  khoảng, trải đều các ngày. Không tự đoán giờ trống. Muốn lưu thì hỏi sinh viên chọn khoảng nào rồi gọi
+  có (0=thứ Hai…6=Chủ nhật). strategy=earliest (mặc định): chọn giờ cho một hay vài buổi học, hẹn; tối đa 24 khoảng.
+  strategy=spread: lập kế hoạch ôn thi; tối đa 62 khoảng không chồng nhau, rải đều trong ngày và trên cả khoảng ngày,
+  không quá max_minutes_per_day mỗi ngày, kèm usable_minutes (tổng phút xếp được). Chỉ đọc. Không tự đoán giờ trống. Muốn lưu thì hỏi sinh viên chọn khoảng nào rồi gọi
   draft_calendar_change (operation=add) với đúng day/start/end của khoảng đó; slot_id chỉ dùng trong chat của app.
-  Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.
-skills: [personal-calendar]
+  Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar, exam-planning.
+skills: [personal-calendar, exam-planning]
 endpoint: { method: POST, path: /tools/find_free_slots }
 handler: handler:run
 upstream: "app: POST /v1/tools/personal-calendar/find_free_slots (app/skill_runtime/personal_calendar/agent_tools.find_free_slots)"
@@ -27,6 +28,16 @@ inputSchema:
       default: []
       items: { type: integer, minimum: 0, maximum: 6 }
       description: 0=thứ Hai … 6=Chủ nhật; rỗng = mọi ngày
+    strategy:
+      type: string
+      enum: [earliest, spread]
+      default: earliest
+      description: earliest = khung sớm trước, cho buổi hẹn; spread = rải đều cả khoảng, cho kế hoạch ôn thi
+    max_minutes_per_day:
+      type: integer
+      minimum: 1
+      maximum: 1440
+      description: Chỉ với strategy=spread, từ duration_minutes trở lên; bỏ trống = không giới hạn
   required: [from_day, to_day, duration_minutes]
   additionalProperties: false
 outputSchema:
@@ -41,6 +52,7 @@ outputSchema:
           day: { type: string }
           start: { type: string }
           end: { type: string }
+    usable_minutes: { type: integer, description: 'Chỉ với strategy=spread: tổng phút xếp được, đã tính giới hạn mỗi ngày' }
     coverage: { type: string }
     text: { type: string, description: Bảng khoảng trống (Markdown) và coverage }
   required: [text]
@@ -51,7 +63,8 @@ runs: app
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 11
-  description: Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống.
+  description: 'Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống. Kế hoạch ôn thi: strategy=spread kèm
+    max_minutes_per_day.'
   inputSchema:
     type: object
     properties:
@@ -79,6 +92,15 @@ agent_prompt:
         type: array
         items:
           type: integer
+      strategy:
+        type: string
+        enum:
+        - earliest
+        - spread
+        description: mặc định earliest
+      max_minutes_per_day:
+        type: integer
+        description: chỉ với spread
     additionalProperties: false
     required:
     - from_day

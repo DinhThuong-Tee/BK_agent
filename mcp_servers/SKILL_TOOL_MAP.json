@@ -116,6 +116,54 @@
       ],
       "shared_used": []
     },
+    "exam-planning": {
+      "folder": "exam_planning",
+      "name": "Kế hoạch ôn thi",
+      "tools": [
+        "draft_calendar_change",
+        "find_free_slots",
+        "read_graph",
+        "read_schedule"
+      ],
+      "steps": [
+        {
+          "tool": "mcp__calendar__read_schedule",
+          "params": [
+            "from_day",
+            "to_day",
+            "scope"
+          ]
+        },
+        {
+          "tool": "mcp__profile__read_graph",
+          "params": [
+            "query"
+          ]
+        },
+        {
+          "tool": "mcp__calendar__find_free_slots",
+          "params": [
+            "from_day",
+            "to_day",
+            "duration_minutes",
+            "window_start",
+            "window_end",
+            "weekdays",
+            "scope",
+            "strategy",
+            "max_minutes_per_day"
+          ]
+        },
+        {
+          "tool": "mcp__calendar__draft_calendar_change",
+          "params": [
+            "operation",
+            "events"
+          ]
+        }
+      ],
+      "shared_used": []
+    },
     "personal-calendar": {
       "folder": "personal_calendar",
       "name": "Lịch cá nhân",
@@ -439,7 +487,8 @@
       "full_name": "mcp__calendar__draft_calendar_change",
       "title": "Thêm / sửa / xóa lịch (chờ duyệt)",
       "skills": [
-        "personal-calendar"
+        "personal-calendar",
+        "exam-planning"
       ],
       "runs": "app",
       "approval": "draft",
@@ -489,7 +538,8 @@
       "full_name": "mcp__calendar__find_free_slots",
       "title": "Tìm giờ trống",
       "skills": [
-        "personal-calendar"
+        "personal-calendar",
+        "exam-planning"
       ],
       "runs": "app",
       "approval": "none",
@@ -497,7 +547,9 @@
       "params": [
         "duration_minutes",
         "from_day",
+        "max_minutes_per_day",
         "scope",
+        "strategy",
         "to_day",
         "weekdays",
         "window_end",
@@ -513,7 +565,8 @@
       "full_name": "mcp__calendar__read_schedule",
       "title": "Đọc lịch đã lưu",
       "skills": [
-        "personal-calendar"
+        "personal-calendar",
+        "exam-planning"
       ],
       "runs": "app",
       "approval": "none",
@@ -730,7 +783,8 @@
       "full_name": "mcp__profile__read_graph",
       "title": "Đọc hồ sơ học tập",
       "skills": [
-        "study-profile"
+        "study-profile",
+        "exam-planning"
       ],
       "runs": "local",
       "approval": "none",

@@ -27,6 +27,8 @@ def test_the_apps_slots_are_the_result() -> None:
     ({**GOOD, "to_day": "2027-01-30"}, "Khoảng tìm lịch phải từ 1 đến 31 ngày."),
     ({**GOOD, "window_start": "18:00", "window_end": "13:00"}, "Khung tìm giờ trống phải kết thúc trong cùng ngày."),
     ({**GOOD, "window_start": "22:00"}, "Khung tìm giờ trống phải kết thúc trong cùng ngày."),
+    ({**GOOD, "max_minutes_per_day": 180}, "max_minutes_per_day chỉ dùng với strategy=spread."),
+    ({**GOOD, "strategy": "spread", "max_minutes_per_day": 60}, "max_minutes_per_day phải từ duration_minutes trở lên."),
 ])
 def test_what_the_app_refuses_is_refused_first(arguments, words) -> None:
     run, seen = executor(read(DATA))
@@ -38,6 +40,7 @@ def test_what_the_app_refuses_is_refused_first(arguments, words) -> None:
     {**GOOD, "duration_minutes": 0}, {**GOOD, "duration_minutes": 721}, {**GOOD, "weekdays": [7]},
     {**GOOD, "weekdays": [0] * 8}, {**GOOD, "window_start": "08:00:30"}, {**GOOD, "window_end": "24:00"},
     {"from_day": "2026-12-20", "to_day": "2026-12-21"}, {**GOOD, "slot": "x"},
+    {**GOOD, "strategy": "latest"},
 ])
 def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) -> None:
     from app.skill_runtime.personal_calendar.agent_tools import FreeSlots
@@ -50,6 +53,7 @@ def test_bad_arguments_are_refused_by_the_schema_and_the_old_model(arguments) ->
 
 @pytest.mark.parametrize("arguments", [
     GOOD, {**GOOD, "scope": "all", "window_start": "07:30", "window_end": "21:00", "weekdays": [5, 6]},
+    {**GOOD, "strategy": "earliest"}, {**GOOD, "strategy": "spread", "max_minutes_per_day": 180},
     {**GOOD, "duration_minutes": 720, "window_start": "00:00", "window_end": "23:59"},
 ])
 def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:

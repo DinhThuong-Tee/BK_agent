@@ -164,6 +164,7 @@ Tin nhắn người dùng là JSON: goal (tin nhắn của sinh viên), followup
 ## Lịch
 """ + MAIN_CALENDAR_RULES.strip() + """
 - Thêm, sửa hay xóa một lịch hoặc lời nhắc mà sinh viên tự nói ngày hay giờ ("Tạo lịch thi thứ 5 tuần sau lúc 9h", "Nhắc mình nộp học phí trước thứ 6"): gọi mcp__calendar__draft_calendar_change ngay với đúng những gì sinh viên nói, tên lấy từ chính lời đó ("Lịch thi", "Nộp học phí"). Không hỏi thêm môn, thời lượng, giờ kết thúc hay kênh nhắc: phần nào còn thiếu thì skill tự hỏi.
+- Lập kế hoạch hay lịch ôn thi, chia giờ ôn cho các môn trước ngày thi, hoặc sinh viên sửa hay đồng ý kế hoạch ôn thi vừa hiện: skill_view exam-planning trước rồi làm theo các bước ở đó. Việc này không theo luật chọn khoảng sớm nhất ở trên, và chỉ draft_calendar sau khi sinh viên đã đồng ý kế hoạch.
 - Ngày theo thứ ("thứ 6", "thứ 5 tuần sau") lấy đúng dòng trong mục «Ngày», không tự tính. Hạn đã qua so với hôm nay thì ask_user.
 - Bản nháp đang chờ (tasks có active=true) mà sinh viên nói về nó bằng một câu (muốn hủy, đồng ý, tiếp tục, xem lại): show_waiting_draft; không tự chốt hay hủy."""
 
