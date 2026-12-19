@@ -122,6 +122,30 @@ def test_google_connect_in_the_window_finishes_in_the_system_browser(tmp_path):
     google.destinations.clear()
 
 
+@pytest.mark.parametrize("origin", ["http://bk-agent.localhost", "http://bk-agent.localhost:8000"])
+def test_google_connect_on_the_browser_address_goes_through_127_and_comes_back(origin, tmp_path):
+    client_file = tmp_path / "client.json"
+    client_file.write_text(json.dumps({"web": {"client_id": "id.apps.googleusercontent.com", "client_secret": "s"}}),
+                           encoding="utf-8")
+    app = FastAPI()
+    app.include_router(google.router)
+    app.include_router(oauth_handoff.router)
+    with patch.object(google, "CLIENT_FILE", client_file), patch.object(google, "TOKEN_FILE", tmp_path / "t.bin"), \
+            TestClient(app, base_url=origin) as tab:
+        started = tab.post("/v1/google/connect", json={"return_to": "/connections"}, headers={"Origin": origin})
+        assert "set-cookie" not in started.headers
+        url = started.json()["url"]
+        assert url.startswith("http://127.0.0.1:8000/v1/desktop/oauth/")
+        provider = tab.get(url, follow_redirects=False).headers["location"]
+        state = parse_qs(urlparse(provider).query)["state"][0]
+        flow = Mock()
+        flow.credentials.has_scopes.return_value = True
+        with patch.object(google, "new_flow", return_value=flow), patch.object(google, "save_credentials"):
+            done = tab.get(f"http://127.0.0.1:8000/v1/google/callback?state={state}&code=x", follow_redirects=False)
+    assert done.status_code == 303 and done.headers["location"] == f"{origin}/connections?google=connected"
+    assert not oauth_handoff.tickets
+
+
 def test_mail_connect_offers_a_handoff_with_its_own_cookie():
     from app.skill_runtime.student_requests import mail_send
 
@@ -204,7 +228,7 @@ def test_save_zip_writes_only_a_zip_under_a_zip_name(tmp_path):
 
 def test_bridge_exposes_only_the_page_methods():
     public = {name for name in dir(bridge.DesktopApi(ask_save_path=lambda n: None)) if not name.startswith("_")}
-    assert public == {"open_external", "save_text", "save_zip"}
+    assert public == {"open_external", "open_web", "save_text", "save_zip"}
 
 
 # --- single instance, port, server ---------------------------------------------------------------------------------
@@ -255,6 +279,58 @@ def test_backend_starts_in_a_thread_and_stops_through_the_lifespan():
     backend.stop(timeout=20)
     assert not backend.thread.is_alive()
     assert events == ["start", "stop"] and backend.error is None
+
+
+def free_port() -> int:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+def test_backend_also_serves_the_browser_address_and_frees_both_ports():
+    import httpx
+
+    app = FastAPI()
+    app.get("/ping")(lambda: "ok")
+    port, web_port = free_port(), free_port()
+    backend = shell.Backend(app, port=port, web_port=web_port)
+    backend.start()
+    assert backend.wait_ready(timeout=20) and backend.on_web_port
+    for number in (port, web_port):
+        assert httpx.get(f"http://127.0.0.1:{number}/ping", trust_env=False).json() == "ok"
+    assert backend.web_url() == f"http://bk-agent.localhost:{web_port}"
+    backend.stop(timeout=20)
+    assert shell.port_free("127.0.0.1", port) and shell.port_free("127.0.0.1", web_port)
+
+
+def test_a_taken_web_port_leaves_the_app_running_on_its_own():
+    with socket.socket() as taken:
+        taken.bind(("127.0.0.1", 0))
+        taken.listen()
+        backend = shell.Backend(FastAPI(), port=free_port(), web_port=taken.getsockname()[1])
+        backend.start()
+        assert backend.wait_ready(timeout=20) and not backend.on_web_port
+        assert backend.web_url() == f"http://bk-agent.localhost:{backend.port}"
+        backend.stop(timeout=20)
+
+
+def test_the_browser_address_has_no_port_on_80_and_matches_the_guard():
+    from app.core import http_guard
+
+    backend = shell.Backend(FastAPI(), web_port=shell.WEB_PORT)
+    assert backend.web_url() == "http://bk-agent.localhost:8000"
+    backend.on_web_port = True
+    assert backend.web_url() == "http://bk-agent.localhost" and shell.WEB_HOST == http_guard.WEB_HOST
+
+
+def test_open_web_only_opens_pages_of_this_app():
+    opener = Mock()
+    api = bridge.DesktopApi(opener=opener, web_url=lambda: "http://bk-agent.localhost")
+    assert api.open_web("/settings/personal?theme=dark") is True
+    opener.assert_called_once_with("http://bk-agent.localhost/settings/personal?theme=dark")
+    for path in ("//evil.example", ".evil.example/", "@evil.example/", "https://evil.example", None):
+        assert api.open_web(path) is False
+    assert opener.call_count == 1
 
 
 def test_backend_reports_a_failed_start():

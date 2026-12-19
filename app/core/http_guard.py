@@ -1,4 +1,4 @@
-"""Requests the local app accepts: only from its own page, opened as 127.0.0.1 or localhost on this port.
+"""Requests the local app accepts: only from its own page, opened as 127.0.0.1, localhost or bk-agent.localhost.
 
 There is no login (single local user), so these checks are what keeps another website open in the same browser
 from driving the API: no CORS headers are sent, the Origin must be the app's own, and Fetch Metadata must not
@@ -13,14 +13,22 @@ REFUSED = "Chỉ thao tác từ ứng dụng BK-Agent trên máy này."
 # writes; without a Host check a DNS-rebinding page (evil.example re-resolved to 127.0.0.1) could read every GET
 # (chat history, Telegram ID, mailbox address). "testserver" is Starlette TestClient's default host: a web page
 # cannot make the browser send it unless the machine's own DNS resolves that name.
-TRUSTED_HOSTS = ("127.0.0.1", "localhost", "testserver")
+# The name shown in the browser (owner, 2026-12-19): browsers send every *.localhost name to this machine, no DNS or
+# hosts file. The desktop shell serves it on port 80 too (desktop/shell.py), so the address has no port.
+WEB_HOST = "bk-agent.localhost"
+TRUSTED_HOSTS = ("127.0.0.1", "localhost", WEB_HOST, "testserver")
 
 
 def require_loopback_origin(request: Request) -> None:
-    """The app's own page (127.0.0.1 or localhost on the request's port); no other site."""
+    """The app's own page: the very address the request came to, or 127.0.0.1 / localhost on its port; no other site.
+
+    On WEB_HOST only the exact address counts: when another program holds port 80, its page there is not ours."""
     port = request.url.port or 8000
     origin = request.headers.get("origin")
-    if origin and origin not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"):
+    allowed = {f"http://{request.url.netloc}"}
+    if request.url.hostname != WEB_HOST:
+        allowed |= {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
+    if origin and origin not in allowed:
         raise HTTPException(403, REFUSED)
     if request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none"):
         raise HTTPException(403, REFUSED)
@@ -39,6 +47,20 @@ def require_page_click(request: Request) -> None:
     require_local_json(request)
     if not request.headers.get("origin"):
         raise HTTPException(403, "Chỉ duyệt được bằng nút trên trang BK-Agent.")
+
+
+def web_origin(request: Request) -> str | None:
+    """The address to bring the browser back to after OAuth when the page is open on WEB_HOST (port 80, or 8000 when
+    80 was taken); None on any other host."""
+    if request.url.hostname != WEB_HOST or request.url.port not in (None, 80, 8000):
+        return None
+    return f"http://{WEB_HOST}" + (":8000" if request.url.port == 8000 else "")
+
+
+def require_oauth_start(request: Request) -> None:
+    """Where /connect may be called: 127.0.0.1, or WEB_HOST, whose flow goes on through the handoff link."""
+    if web_origin(request) is None:
+        require_oauth_host(request)
 
 
 def require_oauth_host(request: Request) -> None:

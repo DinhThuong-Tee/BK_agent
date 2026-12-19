@@ -49,7 +49,7 @@ from app.core.clock import now_local
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
-from app.core.http_guard import require_local_json, require_oauth_host
+from app.core.http_guard import require_local_json, require_oauth_start, web_origin
 from app.core.settings import ROOT, settings
 from app.skill_runtime.student_requests import mail_providers, message_rules, procedures
 from app.skill_runtime.student_requests.mail_providers import Attachment, Outgoing, ProviderError
@@ -192,7 +192,7 @@ class ConnectRequest(BaseModel):
 @router.post("/{provider_id}/connect", dependencies=[Depends(require_local_json)])
 def connect(provider_id: str, request: Request, payload: ConnectRequest | None = None) -> JSONResponse:
     require_enabled()
-    require_oauth_host(request)
+    require_oauth_start(request)
     provider = _provider(provider_id)
     try:
         url, state, verifier = mail_providers.begin(provider)
@@ -203,7 +203,10 @@ def connect(provider_id: str, request: Request, payload: ConnectRequest | None =
         oauth_pending.add(state, provider.id, verifier, return_to)
     # The desktop window opens the provider in the system browser through this one-time link (oauth_handoff.py).
     handoff = oauth_handoff.offer(state, cookie=STATE_COOKIE, cookie_path=COOKIE_PATH, provider_url=url,
-                                  query_key="mail", return_to=return_to)
+                                  query_key="mail", return_to=return_to,
+                                  back_to=web_origin(request))
+    if web_origin(request):  # this tab goes through 127.0.0.1, where the state cookie belongs, and comes back
+        return JSONResponse({"url": oauth_handoff.browser_url(handoff), "handoff": handoff})
     response = JSONResponse({"url": url, "handoff": handoff})
     response.set_cookie(STATE_COOKIE, state, max_age=600, httponly=True, samesite="lax", path=COOKIE_PATH)
     return response

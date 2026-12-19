@@ -3,11 +3,13 @@
 Started by ``bk_agent.py`` (the Desktop / Start Menu shortcuts run it with the venv's pythonw.exe, so there is no
 console). The port stays 8000: the Google and mail OAuth redirects are registered for http://127.0.0.1:8000
 (docs/desktop_agent_plan.md, ràng buộc 4.1). When the port is taken the app says so and stops; it never picks
-another one.
+another one. The same server also answers on port 80 for the browser address http://bk-agent.localhost (owner,
+2026-12-19); when port 80 is taken the app runs on and the browser gets http://bk-agent.localhost:8000.
 """
 from __future__ import annotations
 
 import ctypes
+import errno
 import logging
 import os
 import socket
@@ -19,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOST, PORT = "127.0.0.1", 8000
 URL = f"http://{HOST}:{PORT}/"
+WEB_HOST, WEB_PORT = "bk-agent.localhost", 80  # http_guard.WEB_HOST: the browser's address, without a port
 START_URL = URL + "?new=1"  # the chat page opens a new conversation when the window first loads
 TITLE = "BK-Agent"
 APP_ID = "BKAgent.Desktop"
@@ -87,6 +90,36 @@ def port_free(host: str = HOST, port: int = PORT) -> bool:
     return True
 
 
+def bind(host: str, port: int) -> socket.socket:
+    """A socket on ``host:port`` that no other program can share; OSError when it is taken."""
+    sock = socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        sock.bind((host, port))
+    except OSError:
+        sock.close()
+        raise
+    return sock
+
+
+def bind_web(port: int) -> list[socket.socket]:
+    """The loopback sockets of the browser address, or [] when another program holds the port. Browsers may try ::1
+    first for a *.localhost name, so it is taken too; a machine without IPv6 does with 127.0.0.1."""
+    sockets: list[socket.socket] = []
+    for host in (HOST, "::1"):
+        try:
+            sockets.append(bind(host, port))
+        except OSError as error:
+            if host == "::1" and error.errno in (errno.EADDRNOTAVAIL, errno.EAFNOSUPPORT):
+                continue
+            for sock in sockets:
+                sock.close()
+            log.warning("Desktop: port %s is taken (%s); the browser address keeps port %s", port, error, PORT)
+            return []
+    return sockets
+
+
 def message_box(text: str, error: bool = True) -> None:
     """A Windows message box: under pythonw.exe there is no console to print to."""
     log.error(text) if error else log.info(text)
@@ -114,8 +147,12 @@ class Backend:
     """uvicorn in a daemon thread; ``stop`` asks it to exit, which runs the app's lifespan shutdown
     (``telegram_calendar.stop_worker`` and the QLĐT browser close in app/main.py)."""
 
-    def __init__(self, app: str = "app.main:app", host: str = HOST, port: int = PORT):
+    def __init__(self, app: str = "app.main:app", host: str = HOST, port: int = PORT,
+                 web_port: int | None = None):
         import uvicorn
+
+        self.host, self.port, self.web_port = host, port, web_port
+        self.on_web_port = False
 
         # log_config=None keeps run_local's handlers; access_log off: OAuth callback URLs carry one-time codes.
         self.server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, access_log=False, log_config=None))
@@ -123,11 +160,24 @@ class Backend:
         self.error: BaseException | None = None
 
     def _run(self) -> None:
+        sockets: list[socket.socket] = []
         try:
-            self.server.run()
+            sockets.append(bind(self.host, self.port))
+            web = bind_web(self.web_port) if self.web_port else []
+            self.on_web_port = bool(web)
+            sockets += web
+            self.server.run(sockets=sockets)
         except BaseException as error:  # SystemExit from a failed startup included
             self.error = error
             log.exception("Desktop: the app server stopped with an error")
+        finally:
+            for sock in sockets:
+                sock.close()
+
+    def web_url(self) -> str:
+        """The address for the system browser, without a trailing slash."""
+        port = self.web_port if self.on_web_port else self.port
+        return f"http://{WEB_HOST}" + ("" if port == 80 else f":{port}")
 
     def start(self) -> None:
         self.thread.start()
@@ -217,7 +267,8 @@ def main(argv: list[str] | None = None) -> int:
 
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True  # window.open and the like, if the page's hook misses
         webview.settings["ALLOW_DOWNLOADS"] = True  # fallback for a download the page's hook does not catch
-        bridge = DesktopApi()
+        backend = Backend(web_port=WEB_PORT)
+        bridge = DesktopApi(web_url=backend.web_url)
         window = webview.create_window(TITLE, html=splash_page(), js_api=bridge, width=1280, height=860,
                                        min_size=(720, 520), text_select=True, background_color="#faf9f5",
                                        hidden=args.tray, maximized=True)
@@ -247,7 +298,6 @@ def main(argv: list[str] | None = None) -> int:
             controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
             controller.open()
 
-        backend = Backend()
         # The MCP server mcp_servers (127.0.0.1:8001) opens and closes with the app; the agent loop reads through it
         # with the app's own key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
         from app.core.mcp import server_link

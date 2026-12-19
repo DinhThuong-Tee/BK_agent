@@ -1,6 +1,7 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only three things: open a link outside the window, save a text file the page offers for download (the form draft
+Only four things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
+address the shell serves there), save a text file the page offers for download (the form draft
 .txt, the class timetable .ics), and save a skill's folder as a .zip (the Skills page's «Tải về»). Every argument
 comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
 path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
@@ -68,9 +69,21 @@ class DesktopApi:
     """Exposed to the page as ``window.pywebview.api``. pywebview skips names that start with ``_``."""
 
     def __init__(self, ask_save_path: Callable[[str], str | None] | None = None,
-                 opener: Callable[[str], None] = _open_with_system):
+                 opener: Callable[[str], None] = _open_with_system,
+                 web_url: Callable[[], str] | None = None):
         self._ask_save_path = ask_save_path
         self._opener = opener
+        self._web_url = web_url  # shell.Backend.web_url: known only once the server has its ports
+
+    def open_web(self, path: str) -> bool:
+        """Open ``path`` of this app in the system browser, at the app's browser address."""
+        from app.core.desktop_events import safe_page_path
+
+        target = safe_page_path(path)
+        if target is None or self._web_url is None:
+            log.warning("Desktop: refused to open a page on the web")
+            return False
+        return self.open_external(self._web_url() + target)
 
     def open_external(self, url: str) -> bool:
         target = external_target(url)

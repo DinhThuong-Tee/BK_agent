@@ -21,7 +21,7 @@ from app.core import local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
-from app.core.http_guard import require_local_json, require_loopback_origin, require_oauth_host
+from app.core.http_guard import require_local_json, require_loopback_origin, require_oauth_start, web_origin
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET
 from app.core.settings import ROOT
 
@@ -186,7 +186,7 @@ class ConnectOptions(BaseModel):
 @router.post("/connect", dependencies=[Depends(require_local_json)])
 def connect(request: Request, payload: ConnectOptions):
     require_local_json(request)
-    require_oauth_host(request)
+    require_oauth_start(request)
     with lock:
         # A single local user; bound pending authorization attempts and their TTL.
         for key in pending.ensure_room():
@@ -199,7 +199,10 @@ def connect(request: Request, payload: ConnectOptions):
         destinations[state] = payload.return_to
     # The desktop window opens the provider in the system browser through this one-time link (oauth_handoff.py).
     handoff = oauth_handoff.offer(state, cookie="google_oauth_state", cookie_path="/v1/google", provider_url=url,
-                                  query_key="google", return_to=payload.return_to)
+                                  query_key="google", return_to=payload.return_to,
+                                  back_to=web_origin(request))
+    if web_origin(request):  # this tab goes through 127.0.0.1, where the state cookie belongs, and comes back
+        return JSONResponse({"url": oauth_handoff.browser_url(handoff), "handoff": handoff})
     response = JSONResponse({"url": url, "handoff": handoff})
     response.set_cookie("google_oauth_state", state, max_age=600, httponly=True, samesite="lax", path="/v1/google")
     return response

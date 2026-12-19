@@ -7,7 +7,9 @@ one-time ``handoff`` link: the system browser opens it, receives the same state 
 provider. The callback records its result here and shows a short "go back to the app" page; the app window polls
 ``/v1/desktop/oauth/<ticket>/result`` and then opens the page the flow came from with the usual ``?google=``/``?mail=``.
 
-A flow started in an ordinary browser never opens the handoff link and works exactly as before.
+A flow started in an ordinary browser on 127.0.0.1 never opens the handoff link and works exactly as before. On
+http://bk-agent.localhost (``http_guard.WEB_HOST``) the state cookie would stay on that name, so ``/connect`` sends the
+tab itself through the link on 127.0.0.1 (``browser_url``) and ``finish`` sends it back to the page it came from.
 Kept in memory, like ``oauth_state.PendingStates``: a restart simply means connecting again.
 """
 from __future__ import annotations
@@ -25,6 +27,7 @@ from app.core.http_guard import require_oauth_host
 
 router = APIRouter(prefix="/v1/desktop/oauth", tags=["desktop"])
 PREFIX = "/v1/desktop/oauth"
+CALLBACK_BASE = "http://127.0.0.1:8000"  # where the registered redirect URIs live, so where the cookie must be set
 TTL = 600
 LIMIT = 20
 RESULTS = ("connected", "denied", "failed")
@@ -41,6 +44,7 @@ class Handoff:
     expires: float
     opened: bool = False
     result: str | None = None
+    back_to: str | None = None  # http_guard.web_origin: the same tab returns there; None: the window polls the result
 
 
 lock = threading.Lock()
@@ -53,7 +57,7 @@ def _prune(now: float) -> None:
 
 
 def offer(state: str, *, cookie: str, cookie_path: str, provider_url: str, query_key: str, return_to: str,
-          now: float | None = None) -> str:
+          back_to: str | None = None, now: float | None = None) -> str:
     """Register a flow that may be finished in the system browser; returns the local handoff path."""
     now = time.monotonic() if now is None else now
     with lock:
@@ -61,20 +65,30 @@ def offer(state: str, *, cookie: str, cookie_path: str, provider_url: str, query
         if len(tickets) >= LIMIT:
             raise HTTPException(429, "Quá nhiều lượt kết nối. Thử lại sau 10 phút.")
         ticket = secrets.token_urlsafe(32)
-        tickets[ticket] = Handoff(state, cookie, cookie_path, provider_url, query_key, return_to, now + TTL)
+        tickets[ticket] = Handoff(state, cookie, cookie_path, provider_url, query_key, return_to, now + TTL,
+                                  back_to=back_to)
     return f"{PREFIX}/{ticket}"
 
 
-def finish(state: str, result: str, now: float | None = None) -> HTMLResponse | None:
+def browser_url(path: str) -> str:
+    """The handoff link for a tab that is not on 127.0.0.1."""
+    return CALLBACK_BASE + path
+
+
+def finish(state: str, result: str, now: float | None = None) -> HTMLResponse | RedirectResponse | None:
     """Called by an OAuth callback. When the flow went through the system browser, record ``result`` for the app
-    window and return the page that browser should show; otherwise None (the callback redirects as before)."""
+    window and return the page that browser should show (or the way back to WEB_HOST); otherwise None (the callback redirects as before)."""
     now = time.monotonic() if now is None else now
     with lock:
         _prune(now)
-        item = next((item for item in tickets.values() if item.state == state and item.opened), None)
+        ticket, item = next(((key, item) for key, item in tickets.items() if item.state == state and item.opened),
+                            (None, None))
         if item is None:
             return None
         item.result = result if result in RESULTS else "failed"
+        if item.back_to:
+            tickets.pop(ticket)  # nobody polls: the tab itself goes back
+            return RedirectResponse(f"{item.back_to}{item.return_to}?{item.query_key}={item.result}", status_code=303)
     return done_page(item.result)
 
 

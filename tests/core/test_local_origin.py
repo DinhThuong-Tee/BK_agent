@@ -36,6 +36,23 @@ def test_other_origins_are_refused(origin):
     assert caught.value.status_code == 403
 
 
+@pytest.mark.parametrize("host", ["bk-agent.localhost", "bk-agent.localhost:8000", "localhost"])
+def test_the_browser_address_accepts_its_own_page(host):
+    http_guard.require_page_click(request(host, f"http://{host}"))
+
+
+@pytest.mark.parametrize("host, origin", [
+    ("bk-agent.localhost:8000", "http://bk-agent.localhost"),  # port 80 may belong to another program
+    ("127.0.0.1:8000", "http://bk-agent.localhost"),
+    ("bk-agent.localhost", "http://evil.localhost"),
+    ("bk-agent.localhost", "http://127.0.0.1:3000"),
+])
+def test_the_browser_address_refuses_every_other_page(host, origin):
+    with pytest.raises(HTTPException) as caught:
+        http_guard.require_local_json(request(host, origin))
+    assert caught.value.status_code == 403
+
+
 @pytest.mark.parametrize("path, body", [("/v1/google/connect", {"return_to": "/connections"}),
                                         ("/v1/student-requests/mail/gmail/connect", None)])
 def test_oauth_connect_from_localhost_points_to_127(path, body, monkeypatch):
@@ -51,7 +68,8 @@ def test_oauth_connect_from_localhost_points_to_127(path, body, monkeypatch):
     assert "http://127.0.0.1:8000" in response.json()["detail"]
 
 
-@pytest.mark.parametrize("host, status", [("evil.example:8000", 400), ("localhost:8000", 307), ("127.0.0.1:8000", 307)])
+@pytest.mark.parametrize("host, status", [("evil.example:8000", 400), ("localhost:8000", 307),
+                                          ("bk-agent.localhost", 307), ("evil.localhost", 400), ("127.0.0.1:8000", 307)])
 def test_a_foreign_host_cannot_read_the_api(host, status):
     """F002: a DNS-rebinding page sends its own Host; even a GET (chat history, IDs) must be refused."""
     client = TestClient(app)

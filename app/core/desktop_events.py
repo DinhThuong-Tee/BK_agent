@@ -53,3 +53,16 @@ def turn_done(seconds: float, actions: Iterable[dict] | None = None) -> None:
             listener(event)
         except Exception:  # noqa: BLE001 - a notification must never cost the student the answer
             logger.exception("desktop turn listener failed")
+
+
+MAX_PATH = 2000
+
+
+def safe_page_path(path: object) -> str | None:
+    """``path`` when the window may load it: a path of this app ("/…", with its query), never another site ("//host",
+    "/\\host"), a scheme, a backslash or a control character. None otherwise."""
+    if not isinstance(path, str) or not path.startswith("/") or len(path) > MAX_PATH:
+        return None
+    if path.startswith("//") or "\\" in path or any(ord(ch) < 32 or ord(ch) == 127 for ch in path):
+        return None
+    return path
