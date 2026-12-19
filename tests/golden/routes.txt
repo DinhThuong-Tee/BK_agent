@@ -30,6 +30,7 @@ GET /v1/chat/sessions
 GET /v1/chat/sessions/{session_id}/messages
 GET /v1/desktop/oauth/{ticket}
 GET /v1/desktop/oauth/{ticket}/result
+GET /v1/desktop/status
 GET /v1/google/callback
 GET /v1/google/status
 GET /v1/mcp/calls
@@ -66,6 +67,7 @@ POST /v1/chat
 POST /v1/chat/attachments
 POST /v1/chat/stop
 POST /v1/chat/stream
+POST /v1/desktop/show
 POST /v1/drafts/academic-registration/draft_registration
 POST /v1/drafts/personal-calendar/draft_calendar_change
 POST /v1/drafts/personal-calendar/draft_google_copy

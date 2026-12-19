@@ -27,6 +27,9 @@ export const Icons = {
   // Ctrl+K commands, the source panel and «Hôm nay» (2026-12-18).
   text: icon(<path d="M3 15.5 7 4.5l4 11M4.4 12h5.2M12.5 15.5l2.5-6.5 2.5 6.5M13.3 13.5h3.4" />),
   density: icon(<path d="M3.5 5h13M3.5 8.5h13M3.5 12h13M3.5 15.5h13" />),
+  // «Mở trên web» (a globe) / «Mở trong app» (a window), layout/SurfaceSwitch.tsx.
+  web: icon(<><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3Z" /></>),
+  app: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 7.5h15M5 5.5h.01M7 5.5h.01" /></>),
   pin: icon(<path d="M7.5 3.5h5l-.8 4.3 2.8 2.7v1.5h-9v-1.5l2.8-2.7ZM10 12v4.5" />),
   unpin: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" /><path d="M12.5 3.8v12.4" /></>),
   calendar: icon(<><rect x="3" y="4.5" width="14" height="12" rx="2" /><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" /></>),

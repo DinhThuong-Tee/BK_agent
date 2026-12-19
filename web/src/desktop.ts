@@ -6,6 +6,8 @@
  * - <a download> (the form draft, a skill's folder as .zip) is saved through the app's own Save dialog.
  * - OAuth: Google refuses sign-in in embedded windows, so the provider page opens in the system browser through the
  *   one-time handoff link from /connect (app/core/oauth/handoff.py); the window waits for the result.
+ * - «Mở trên web» / «Mở trong app» (layout/SurfaceSwitch.tsx): the same page, conversation and display settings on
+ *   the other side; the window opens the browser through its bridge, a browser tab asks the server to show the window.
  */
 import { api } from "./api/client";
 import { showToast } from "./layout/popup";
@@ -13,6 +15,8 @@ import { showToast } from "./layout/popup";
 export type DesktopApi = {
   open_external(url: string): Promise<boolean>;
   save_text(name: string, text: string): Promise<string>;
+  /** A page of this app in the system browser, at http://bk-agent.localhost (desktop/shell.py knows the port). */
+  open_web?(path: string): Promise<boolean>;
   /** A .zip file as base64 (the Skills page's «Tải về»); "" when cancelled or refused. */
   save_zip?(name: string, data: string): Promise<string>;
 };
@@ -101,4 +105,47 @@ export async function startOAuth(result: ConnectResult, wait = { poll: POLL_MS, 
     if (state.done && state.next) { window.location.assign(state.next); return; }
   }
   throw new Error("Hết thời gian chờ đăng nhập trong trình duyệt. Hãy kết nối lại.");
+}
+
+// --- «Mở trên web» / «Mở trong app» (owner, 2026-12-18; layout/SurfaceSwitch.tsx) ----------------------------------
+// The window and the browser are two views of the same server: the history is there, but which conversation is open
+// and the display settings are kept per browser. So the address carries them: ?session_id= (the chat page already
+// takes it) and theme / text / density, which index.html saves before the first paint and takes out.
+
+/** Query keys of this page that are not worth carrying (one-time results such as ?google=, ?new=1). */
+const KEEP = new Set(["project_id"]);
+
+/** The path to show on the other side: this page, its project, the open conversation and the display settings. */
+export function surfacePath(location: { pathname: string; search: string }, sessionId: string | null,
+                            display: Record<string, string>): string {
+  const current = new URLSearchParams(location.search);
+  const params = new URLSearchParams();
+  for (const [key, value] of current) if (KEEP.has(key)) params.append(key, value);
+  if (sessionId) params.set("session_id", sessionId);
+  for (const [key, value] of Object.entries(display)) params.set(key, value);
+  const query = params.toString();
+  return location.pathname + (query ? `?${query}` : "");
+}
+
+/** In the desktop window: open ``path`` of this app in the system browser. The window stays as it is (owner). */
+export async function openOnWeb(bridge: DesktopApi, path: string): Promise<void> {
+  const opened = bridge.open_web
+    ? await bridge.open_web(path) : await bridge.open_external(new URL(path, window.location.origin).href);
+  if (!opened) {
+    throw new Error("Không mở được trình duyệt.");
+  }
+}
+
+/** In a browser: ask the desktop window to show ``path`` (POST /v1/desktop/show, app/core/desktop_routes.py). */
+export async function openInApp(path: string): Promise<void> {
+  await api<{ shown: boolean }>("/v1/desktop/show", { method: "POST", body: JSON.stringify({ path }) });
+}
+
+/** In a browser: whether this server runs inside the desktop app (only then there is a window to show). */
+export async function appIsRunning(): Promise<boolean> {
+  try {
+    return (await api<{ in_app?: boolean }>("/v1/desktop/status")).in_app === true;
+  } catch {
+    return false;
+  }
 }

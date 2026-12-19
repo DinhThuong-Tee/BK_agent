@@ -3,7 +3,8 @@ or a draft waits for approval while the window is hidden or in the background (d
 
 Nothing on the server depends on a listener: in a browser, in tests and in scripts none is registered and ``turn_done``
 does nothing. Listeners get no message text, only the duration and whether approval is needed, so a notification on
-the lock screen never shows what the student asked.
+the lock screen never shows what the student asked. The second kind of event, at the end, is «Mở trong app»: a
+browser tab asks the window to show a page of this app (``show_page``).
 """
 from __future__ import annotations
 
@@ -55,7 +56,13 @@ def turn_done(seconds: float, actions: Iterable[dict] | None = None) -> None:
             logger.exception("desktop turn listener failed")
 
 
+# --- «Mở trong app» from a browser tab (owner, 2026-12-18) -------------------------------------------------------
+# The page in a browser asks the server to show the same page in the desktop window (POST /v1/desktop/show,
+# app/core/desktop_routes.py). Only the desktop shell subscribes, so ``in_app`` is False when the server runs alone
+# (uvicorn): there is no window to show, and the browser hides its button.
 MAX_PATH = 2000
+PageListener = Callable[[str], None]
+_page_listeners: list[PageListener] = []
 
 
 def safe_page_path(path: object) -> str | None:
@@ -66,3 +73,39 @@ def safe_page_path(path: object) -> str | None:
     if path.startswith("//") or "\\" in path or any(ord(ch) < 32 or ord(ch) == 127 for ch in path):
         return None
     return path
+
+
+def subscribe_pages(listener: PageListener) -> None:
+    with _lock:
+        if listener not in _page_listeners:
+            _page_listeners.append(listener)
+
+
+def unsubscribe_pages(listener: PageListener) -> None:
+    with _lock:
+        if listener in _page_listeners:
+            _page_listeners.remove(listener)
+
+
+def in_app() -> bool:
+    """True when this server runs inside the desktop app (its window listens)."""
+    with _lock:
+        return bool(_page_listeners)
+
+
+def show_page(path: str) -> bool:
+    """Ask the desktop window to load ``path`` and come forward. False when the path is refused, no window listens,
+    or the window failed (logged)."""
+    target = safe_page_path(path)
+    if target is None:
+        return False
+    with _lock:
+        listeners = list(_page_listeners)
+    shown = False
+    for listener in listeners:
+        try:
+            listener(target)
+            shown = True
+        except Exception:  # noqa: BLE001 - the browser tab gets an error, the app keeps running
+            logger.exception("desktop page listener failed")
+    return shown

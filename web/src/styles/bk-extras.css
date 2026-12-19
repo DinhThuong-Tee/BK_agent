@@ -143,3 +143,21 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
   .source-panel.docked { max-width:100vw; width:100vw !important; }
   body.source-docked .shell { padding-right:0; }
 }
+
+/* ---- «Mở trên web» / «Mở trong app» (layout/SurfaceSwitch.tsx) ----
+   Trong thanh tiêu đề của trang chat (sau «Tổng quan dự án» nếu có), ở các trang khác và trang chủ chat thì ở góc trên
+   bên phải vùng nội dung; cuộn theo trang. Dưới 720px chỉ còn biểu tượng. */
+.shell { position:relative; }
+.surface-corner { position:absolute; top:14px; right:20px; z-index:20; }
+.surface-switch { display:inline-flex; flex:none; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--line-strong);
+  border-radius:9px; color:var(--ink-2); background:var(--card); font:500 13px/1.2 var(--sans); white-space:nowrap; cursor:pointer; }
+.surface-switch svg { flex:none; width:16px; height:16px; color:var(--muted); }
+.surface-switch:hover:not(:disabled) { color:var(--ink); background:var(--hover); }
+.surface-switch:disabled { opacity:.5; cursor:not-allowed; }
+.surface-switch:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.topbar .surface-switch { margin-left:auto; }
+.topbar .topbar-link + .surface-switch { margin-left:0; }
+@media (max-width:720px) {
+  .surface-switch span { display:none; }
+  .surface-switch { padding:7px; }
+}

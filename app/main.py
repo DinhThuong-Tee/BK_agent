@@ -25,6 +25,7 @@ from app.core.http_guard import TRUSTED_HOSTS
 from app.core import retention, tracing
 from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
+from app.core import desktop_routes
 from app.core.models import ollama as ollama_setup
 from app.core.memory import routes as memory_routes
 from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, skill_api
@@ -62,6 +63,7 @@ app = FastAPI(title="BK-Agent API", version="0.2.0", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(TRUSTED_HOSTS))  # blocks DNS rebinding (F002)
 app.include_router(google_calendar_router)
 app.include_router(oauth_handoff.router)
+app.include_router(desktop_routes.router)
 app.include_router(model_routes.router)
 app.include_router(personalization_routes.router)
 app.include_router(memory_routes.router)

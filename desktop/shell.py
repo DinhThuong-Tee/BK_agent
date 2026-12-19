@@ -286,13 +286,14 @@ def main(argv: list[str] | None = None) -> int:
             window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE),
             state_file=ROOT / "data" / "desktop-state.json",
             reminders_paused=telegram_calendar.reminders_paused.is_set, pause_reminders=telegram_calendar.pause_reminders,
-            autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled)
+            autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=URL)
         window.events.closing += controller.on_closing
         tray = build_icon(controller, ICON, TITLE)
         icon_holder.append(tray)
         threading.Thread(target=tray.run, name="bk-agent-tray", daemon=True).start()
         show_signal.listen(controller.open)
         desktop_events.subscribe(controller.on_turn)
+        desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
 
         def failed() -> None:
             controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
@@ -311,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             log.info("Desktop: quitting, stopping the app server")
             desktop_events.unsubscribe(controller.on_turn)
+            desktop_events.unsubscribe_pages(controller.show_page)
             backend.stop()
             server_link.stop()
             tray.stop()

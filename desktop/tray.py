@@ -40,7 +40,8 @@ class Controller:
     def __init__(self, window, *, notify: Callable[[str], None], foreground: Callable[[], bool],
                  bring_forward: Callable[[], object], state_file: Path,
                  reminders_paused: Callable[[], bool], pause_reminders: Callable[[bool], None],
-                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None]):
+                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None],
+                 app_url: str = "http://127.0.0.1:8000/"):
         self.window = window
         self.notify = notify
         self.foreground = foreground
@@ -50,6 +51,7 @@ class Controller:
         self.pause_reminders = pause_reminders
         self.autostart_enabled = autostart_enabled
         self.set_autostart = set_autostart
+        self.app_url = app_url
         self.quitting = False
 
     # --- window -----------------------------------------------------------------------------------------------
@@ -67,6 +69,12 @@ class Controller:
         self.window.show()
         self.window.maximize()  # un-minimize straight to full screen, as the window starts
         self.bring_forward()
+
+    def show_page(self, path: str) -> None:
+        """«Mở trong app» from a browser tab (app/core/desktop_events.py show_page, which checked ``path``): load the
+        same page of this app in the window, then show it as the tray's Mở BK-Agent does."""
+        self.window.load_url(self.app_url.rstrip("/") + path)
+        self.open()
 
     def quit(self) -> None:
         log.info("Desktop: Thoát hẳn from the tray")
