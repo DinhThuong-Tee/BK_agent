@@ -22,11 +22,11 @@ Mở thẻ quản lý kết nối Google Calendar, Telegram và hộp thư Gmail
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__ping` | — | Chỉ kiểm tra server; kết nối hay ngắt làm trên thẻ hoặc trang Kết nối, không qua MCP |
+| 1 | `mcp__system__ping` | — | Chỉ kiểm tra server; kết nối hay ngắt làm trên thẻ hoặc trang Kết nối, không qua MCP |
 
 | error_code | Làm gì |
 |---|---|

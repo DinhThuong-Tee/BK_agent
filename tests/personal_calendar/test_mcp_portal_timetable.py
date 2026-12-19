@@ -18,12 +18,12 @@ from tests.personal_calendar.test_portal_timetable import READ, changed_read
 from tests.personal_calendar.test_portal_timetable import clock  # noqa: F401  (autouse: the clock and an empty read)
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-GROUP = "timetable_lookup"
+GROUP = "timetable"  # the sub-server of the portal timetable tools
 
 
 @pytest.fixture
 def client():
-    server_link.set_switch(GROUP, True)  # the test's copy of switches.yaml (tests/conftest.py)
+    server_link.set_switch(GROUP, True)  # the test's copy of servers.yaml (tests/conftest.py)
     return TestClient(app)
 
 
@@ -59,7 +59,7 @@ def saved() -> dict:
 def test_the_tools_are_drafting_tools_of_the_timetable_group(client):
     manifests = server_link.manifests()
     for name in ("draft_portal_timetable_calendar", "draft_portal_timetable_refresh"):
-        assert manifests[name]["approval"] == "draft" and manifests[name]["switch"] == GROUP
+        assert manifests[name]["approval"] == "draft" and manifests[name]["server"] == GROUP
         assert manifests[name]["skills"] == ["timetable-lookup"]  # the draft: /v1/drafts/timetable-lookup/<name>
 
 

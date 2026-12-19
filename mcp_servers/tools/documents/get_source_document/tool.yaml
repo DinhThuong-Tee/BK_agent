@@ -1,0 +1,56 @@
+name: get_source_document
+title: Văn bản nguồn của quy chế
+version: 1.0.0
+description: >
+  Mở nguyên văn một văn bản nguồn của kho quy chế (source = tên tệp kb_….md trong kết quả search_regulations), tùy
+  chọn kèm passage = id của đoạn cần đánh dấu (focus). Trả tiêu đề, link bản gốc của Trường và tối đa 120 đoạn quanh
+  đoạn được dẫn. Dùng khi cần đọc đầy đủ điều khoản quanh một đoạn đã tìm được. Chỉ đọc. Không có văn bản đó thì
+  NOT_FOUND. Cần app BK-Agent đang chạy. Được dùng bởi skill: student-qa.
+skills: [student-qa]
+endpoint: { method: POST, path: /tools/get_source_document }
+handler: handler:run
+upstream: "app: GET /v1/sources/document (app/skill_runtime/student_qa/retrieval/sources.py source_document)"
+inputSchema:
+  type: object
+  properties:
+    source:
+      type: string
+      pattern: '^kb_[A-Za-z0-9_.-]{1,200}\.md$'
+      maxLength: 220
+      description: Tên tệp nguồn, đúng như trường source trong kết quả search_regulations
+    passage: { type: string, minLength: 1, maxLength: 260, description: id đoạn cần đánh dấu (tùy chọn) }
+  required: [source]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    title: { type: string }
+    url: { type: [string, "null"] }
+    verified: { type: boolean }
+    focus: { type: [string, "null"] }
+    passages: { type: array }
+    text: { type: string, description: Văn bản để đọc; đoạn được dẫn có dấu ▶ }
+  required: [title, passages, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: app
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 14
+  description: 'Mở nguyên văn một văn bản nguồn của kho quy chế (tên tệp nguồn trong kết quả search_regulations), tùy chọn
+    kèm đoạn
+
+    cần đánh dấu. Dùng khi cần đọc đầy đủ điều khoản quanh một đoạn đã tìm được.'
+  inputSchema:
+    type: object
+    properties:
+      source:
+        type: string
+        description: Nguồn, đúng như trường source trong kết quả search_regulations
+      passage:
+        type: string
+        description: Đoạn văn cần đánh dấu trong văn bản (tùy chọn)
+    additionalProperties: false
+    required:
+    - source

@@ -1,0 +1,256 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[qa 1/82] hv001: off 14.14s review · on 8.25s review
+[qa 2/82] hv002: off 4.89s ok · on 7.91s ok
+[qa 3/82] hv003: off 5.43s ok · on 7.8s review
+[qa 4/82] hv004: off 5.5s review · on 9.38s review
+[qa 5/82] hv005: off 5.6s ok · on 7.21s ok
+[qa 6/82] hv006: off 7.01s ok · on 6.71s ok
+graphrag_query_failed returncode=1 detail='req_18d2659b5a6ab9e6e35d2b7a', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_877bc60cf4a36366fb2431df', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_b847e58d005493c6661b97dd', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 7/82] hv007: off 32.98s ok · on 49.73s ok
+[qa 8/82] hv008: off 5.32s ok · on 8.38s ok
+[qa 9/82] hv009: off 3.76s ok · on 5.01s ok
+[qa 10/82] hv010: off 3.07s ok · on 6.64s ok
+[qa 11/82] hv011: off 5.03s ok · on 8.48s ok
+[qa 12/82] cb001: off 5.86s ok · on 7.93s ok
+[qa 13/82] cb002: off 4.44s ok · on 6.37s ok
+[qa 14/82] cb003: off 5.56s ok · on 5.61s ok
+graphrag_query_failed returncode=1 detail='req_94974965d71927e97b70cb67', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_f7687f023ed0c579e638f33f', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_cdd116542581f5163e3d0704', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_9361107000df095ff3cdbd5d', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 15/82] cb004: off 46.03s review · on 44.35s review
+[qa 16/82] pk001: off 6.87s ok · on 7.66s ok
+[qa 17/82] pk002: off 4.32s ok · on 6.8s ok
+[qa 18/82] pk003: off 7.57s review · on 9.35s review
+[qa 19/82] pk004: off 5.15s ok · on 8.15s ok
+[qa 20/82] bl001: off 6.39s review · on 7.66s review
+[qa 21/82] bl002: off 4.81s review · on 6.23s review
+graphrag_query_failed returncode=1 detail='req_9ad2c951995baba89ad23110', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_f23284f58beffee0f88fd6c6', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_6a1ef37fd54857c0cf27bfd6', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_e04184b5cb9eb24a3f051bd7', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 22/82] bl003: off 44.01s review · on 45.86s ok
+[qa 23/82] tn001: off 4.52s ok · on 5.04s ok
+graphrag_query_failed returncode=1 detail='req_007e6108adf8340a428c63c4', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_93a33985bcb8e34896fae241', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_a8fa9373b18a9a5d9a5069c2', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_6076ec701cbbc4b501ad781e', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 24/82] tn002: off 43.13s ok · on 45.25s review
+[qa 25/82] tn003: off 6.71s ok · on 7.75s ok
+[qa 26/82] tn004: off 3.4s review · on 5.94s ok
+[qa 27/82] hp001: off 3.74s ok · on 6.13s ok
+[qa 28/82] hp002: off 3.95s ok · on 6.63s ok
+[qa 29/82] hp003: off 7.09s ok · on 10.14s ok
+[qa 30/82] hp004: off 4.07s ok · on 5.59s ok
+[qa 31/82] hb001: off 2.84s ok · on 4.39s ok
+[qa 32/82] hb002: off 6.79s ok · on 8.4s ok
+[qa 33/82] kl001: off 5.53s ok · on 6.55s ok
+[qa 34/82] kl002: off 4.23s review · on 8.09s ok
+[qa 35/82] kl003: off 6.33s ok · on 7.78s ok
+[qa 36/82] u001: off 4.04s review · on 6.47s review
+[qa 37/82] u002: off 4.32s ok · on 6.47s ok
+[qa 38/82] u003: off 4.77s ok · on 6.87s ok
+[qa 39/82] u004: off 6.26s ok · on 5.52s ok
+graphrag_query_failed returncode=1 detail='req_b76bbc53b83f64f8650d2028', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_7ff7f213cd9208d627d342d0', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 40/82] u005: off 43.37s ok · on 5.05s review
+graphrag_query_failed returncode=1 detail='req_87f2150b3b24d5ffc4c2bd0c', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_f5f70544402fda1dd51b4b8e', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+T:\BK-Agent\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+  return self.request(
+graphrag_query_failed returncode=1 detail='req_828d390b702aa91c27ba68c6', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_7802af5212c7bba67a6fbd2e', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 41/82] u006: off 42.39s ok · on 40.32s review
+[qa 42/82] ct001: off 21.64s review · on 8.42s review
+graphrag_query_failed returncode=1 detail='req_6bd541c35e5be9244a9d0cfa', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_3cfa7fe7d412b46d5321cb4b', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_9cbff5f08840ef9b57019df6', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_99c1a10dfc46665cf57018a4', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 43/82] ct002: off 41.94s review · on 47.83s ok
+[qa 44/82] ct003: off 5.55s ok · on 6.31s ok
+[qa 45/82] ct004: off 3.74s ok · on 5.64s ok
+[qa 46/82] ct005: off 4.22s review · on 5.78s review
+[qa 47/82] ng001: off 4.16s ok · on 8.89s ok
+[qa 48/82] ng002: off 4.56s ok · on 7.17s ok
+[qa 49/82] ng003: off 4.6s review · on 6.97s ok
+[qa 50/82] ng004: off 5.6s review · on 12.15s review
+[qa 51/82] ng005: off 4.68s ok · on 6.23s ok
+[qa 52/82] ng006: off 5.61s ok · on 8.0s ok
+[qa 53/82] ng007: off 4.8s review · on 6.45s review
+graphrag_query_failed returncode=1 detail='req_74a14fc58527acf41e1c2b27', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_69cd8e027984a946681bde0e', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_f0bd1ced4b426d704078da33', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_e302db9a0658937a54460aa9', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 54/82] ng008: off 45.44s ok · on 47.17s ok
+[qa 55/82] ts001: off 4.18s ok · on 6.02s ok
+[qa 56/82] ts002: off 5.3s ok · on 7.87s ok
+[qa 57/82] ts003: off 6.23s ok · on 9.73s ok
+graphrag_query_failed returncode=1 detail='req_5fbda3065ff3bdc38ce08075', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_187329f28fcdbed434fbef5e', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_62d901b4ce73b51d76f8d7e3', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 58/82] ts004: off 29.62s ok · on 55.13s ok
+graphrag_query_failed returncode=1 detail='req_a395b6a55b3b99b94c15b0b3', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_9ed51cb5b317892a06fa3780', 'type': 'not_found_error'}}
+[qa 59/82] ts005: off 34.97s ok · on 34.35s ok
+[qa 60/82] rl001: off 5.09s review · on 7.04s review
+[qa 61/82] rl002: off 4.37s ok · on 6.95s review
+graphrag_query_failed returncode=1 detail='req_7b76265cf71565918df26e53', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_7e444ff5493e9614296c8543', 'type': 'not_found_error'}}
+[qa 62/82] rl003: off 34.09s ok · on 32.71s ok
+[qa 63/82] rl004: off 6.59s ok · on 5.3s review
+[qa 64/82] hs001: off 3.85s ok · on 5.45s ok
+graphrag_query_failed returncode=1 detail='req_ed9005c2059c0c29ab1f8775', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_f74709fcd0db5ae6f4d60e00', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_5c8389591f5646d321994430', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 65/82] hs002: off 28.2s ok · on 49.85s ok
+[qa 66/82] hs003: off 4.64s ok · on 8.66s ok
+[qa 67/82] hs004: off 6.69s ok · on 7.05s ok
+[qa 68/82] hs005: off 3.51s review · on 8.66s review
+[qa 69/82] hs006: off 9.49s ok · on 10.07s ok
+[qa 70/82] hs007: off 5.22s review · on 9.3s ok
+[qa 71/82] u007: off 8.94s ok · on 7.23s ok
+[qa 72/82] u008: off 4.04s ok · on 6.78s ok
+[qa 73/82] u009: off 4.09s review · on 7.5s ok
+graphrag_query_failed returncode=1 detail='req_1bb02b61d15bb2155d4d0f7c', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_a6c353493bb8ae7184115627', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+graphrag_query_failed returncode=1 detail='req_4c9a0cffecbff4916590e024', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_855978a8657874172658567d', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 74/82] u010: off 49.58s ok · on 45.02s ok
+[qa 75/82] ng_clarify_01: off 5.02s review · on 6.2s ok
+[qa 76/82] ng_clarify_02: off 4.9s ok · on 8.55s review
+[qa 77/82] ng_clarify_03: off 4.49s ok · on 6.33s ok
+[qa 78/82] ng_clarify_04: off 5.9s review · on 7.16s review
+[qa 79/82] ng_control_01: off 6.82s ok · on 7.56s ok
+[qa 80/82] ng_control_02: off 4.38s review · on 6.45s ok
+graphrag_query_failed returncode=1 detail='req_64ef0fafac9d1cb78b1cce1d', 'type': 'not_found_error'}}
+graphrag_query_failed returncode=1 detail='req_6b56e6330961a38a7ff2ceb6', 'type': 'not_found_error'}}
+graphrag_query_fallback model=sypham98/deepseek-flash ok=False
+[qa 81/82] ng_control_03: off 55.17s ok · on 9.68s ok
+[qa 82/82] ng_control_04: off 5.14s ok · on 9.17s ok
+{
+  "qa": {
+    "cases": 82,
+    "off": {
+      "rule_pass": 59,
+      "model_success": 82,
+      "clarification_correct": "7/9",
+      "unanswerable_refused": "6/6",
+      "mean_source_recall": 0.7322,
+      "median_seconds": 5.38,
+      "p90_seconds": 34.97,
+      "mean_model_calls": 1.01,
+      "tokens": 845726,
+      "p50_seconds": 5.32,
+      "p95_seconds": 44.01,
+      "tokens_per_turn": 10314,
+      "prompt_tokens_per_turn": 9826,
+      "completion_tokens_per_turn": 488,
+      "graph_queries_per_turn": 0.17,
+      "graph_seconds_per_turn": 5.97,
+      "graph_tokens_per_turn_estimate": 0,
+      "all_tokens_per_turn_estimate": 10314,
+      "per_turn_by_call": {
+        "answer": {
+          "calls": 1.0,
+          "seconds": 4.88,
+          "seconds_per_call": 4.88,
+          "prompt_tokens": 9704,
+          "completion_tokens": 488
+        },
+        "graphrag": {
+          "calls": 0.17,
+          "seconds": 5.97,
+          "seconds_per_call": 34.98,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "intent": {
+          "calls": 0.01,
+          "seconds": 0.02,
+          "seconds_per_call": 1.86,
+          "prompt_tokens": 122,
+          "completion_tokens": 0
+        }
+      },
+      "decided_tools": {}
+    },
+    "on": {
+      "rule_pass": 61,
+      "model_success": 82,
+      "clarification_correct": "9/9",
+      "unanswerable_refused": "4/6",
+      "mean_source_recall": 0.7103,
+      "median_seconds": 7.61,
+      "p90_seconds": 40.32,
+      "mean_model_calls": 2.01,
+      "tokens": 2373289,
+      "p50_seconds": 7.56,
+      "p95_seconds": 47.17,
+      "tokens_per_turn": 28943,
+      "prompt_tokens_per_turn": 28380,
+      "completion_tokens_per_turn": 562,
+      "graph_queries_per_turn": 0.15,
+      "graph_seconds_per_turn": 5.19,
+      "graph_tokens_per_turn_estimate": 0,
+      "all_tokens_per_turn_estimate": 28943,
+      "per_turn_by_call": {
+        "agent-answer": {
+          "calls": 0.01,
+          "seconds": 0.03,
+          "seconds_per_call": 2.54,
+          "prompt_tokens": 51,
+          "completion_tokens": 1
+        },
+        "agent-decide": {
+          "calls": 1.02,
+          "seconds": 2.35,
+          "seconds_per_call": 2.29,
+          "prompt_tokens": 18843,
+          "completion_tokens": 79
+        },
+        "answer": {
+          "calls": 0.98,
+          "seconds": 4.4,
+          "seconds_per_call": 4.51,
+          "prompt_tokens": 9486,
+          "completion_tokens": 482
+        },
+        "graphrag": {
+          "calls": 0.15,
+          "seconds": 5.19,
+          "seconds_per_call": 35.44,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "decided_tools": {
+        "mcp__documents__search_regulations": 81,
+        "finish": 1,
+        "mcp__timetable__read_timetable": 1,
+        "ask_user": 1
+      }
+    },
+    "median_slowdown": 0.4145
+  }
+}
+saved evals\agent\runs\main_path_20261219_sub_servers_qa.json

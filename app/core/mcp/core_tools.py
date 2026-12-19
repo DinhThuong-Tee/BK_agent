@@ -1,5 +1,5 @@
 """Tools of the app's own core as API / MCP tools: served at POST /v1/tools/core/<name> (skill_api.py) and wrapped by
-the tool school_week of the MCP server mcp_servers (mcp_servers/tools/school_week/; docs/mcp_plan.md M1). Same shape as ``Skill.api_tools``; read only.
+the tool school_week of the MCP server mcp_servers (mcp_servers/tools/system/school_week/; docs/mcp_plan.md M1). Same shape as ``Skill.api_tools``; read only.
 
 - ``school_week``: which week of the HUST school year a date is in, and the days off that week
   (``app/core/school_calendar``, from config/school_calendar.yaml).

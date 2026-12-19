@@ -18,6 +18,7 @@ connection raises, so a test that forgets a mock fails instead of calling a paid
 import os
 import shutil
 import socket
+from dataclasses import replace
 
 os.environ["CHAT_DATABASE_URL"] = ""
 # The local Langfuse listens on loopback, which the socket guard below allows: tests never send it traces
@@ -66,8 +67,9 @@ def _session_dir(tmp_path_factory):
 
 class _LazyMcpServer:
     """The MCP server mcp_servers in this process (mcp_servers/core/in_process.py), built at the first call of a run:
-    the agent loop's tools named mcp__mcp_servers__<tool> reach it through app/core/mcp/server_link.py, never the
-    real 127.0.0.1:8001 nor the owner's app on 8000."""
+    the agent loop's tools named mcp__<sub-server>__<tool> reach it through app/core/mcp/server_link.py, never the
+    real 127.0.0.1:8001 nor the owner's app on 8000. It reads the sub-servers' switches from the test's copy of
+    servers.yaml (``server_link.SERVERS``), as the app does, so a switch a test turns on counts on both sides."""
 
     def __init__(self, results_dir):
         self._results_dir, self._client = results_dir, None
@@ -79,6 +81,10 @@ class _LazyMcpServer:
             from mcp_servers.core import in_process
 
             self._client = in_process.client(app, self._results_dir, server_link.KEY)
+        from app.core.mcp import server_link
+
+        executor = self._client.app.state.executor
+        executor.config = replace(executor.config, servers_file=server_link.SERVERS)
         return self._client
 
     def post(self, *args, **kwargs):
@@ -150,10 +156,11 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
     from app.core.mcp import server_link
     monkeypatch.setitem(server_link._state, "client", _mcp_server)  # mcp_servers in this process
-    # The «Cho agent ngoài gọi» switches: a copy, so the MCP page's switch in a test never turns a real group on.
-    switches_copy = tmp_path / "mcp-switches.yaml"
-    shutil.copyfile(server_link.SWITCHES, switches_copy)
-    monkeypatch.setattr(server_link, "SWITCHES", switches_copy)
+    # The sub-servers and their «Cho agent ngoài gọi» switches: a copy, so the MCP page's switch in a test never
+    # turns a real sub-server on.
+    servers_copy = tmp_path / "mcp-servers.yaml"
+    shutil.copyfile(server_link.SERVERS, servers_copy)
+    monkeypatch.setattr(server_link, "SERVERS", servers_copy)
     # No background search ahead of the agent's first decision (goal 3b): it would load the real corpus and run on
     # after the test's patches are gone. tests/agent/test_agent_prefetch.py turns it on.
     from app.core.agent import tools as agent_tools

@@ -261,7 +261,7 @@ def test_a_regulations_read_marked_last_is_answered_without_a_second_decision(cl
 def test_the_mcp_named_regulations_read_marked_last_also_skips_the_second_decision(client, flag, monkeypatch):
     # The name the model sees on the main path (docs/mcp_server_plan.md bước 4h, tests/agent/test_agent_mcp_tools.py).
     regulations(monkeypatch)
-    decide = Decisions(("mcp__mcp_servers__search_regulations", {"query": "học lại"}, {"last": True, "step": "Tra cứu"}))
+    decide = Decisions(("mcp__documents__search_regulations", {"query": "học lại"}, {"last": True, "step": "Tra cứu"}))
     monkeypatch.setattr(agent_runtime, "decide", decide)
     result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
     assert result["answer"] == "Học lại theo Điều 10." and result["citations"] and len(decide.contexts) == 1
@@ -408,7 +408,7 @@ def test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name(client, flag,
     calls, real = [], server_link.call
     monkeypatch.setattr(server_link, "call", lambda name, arguments, **kw: calls.append(name) or real(name, arguments, **kw))
     monkeypatch.setattr(agent_answer, "write", lambda goal, results, *args, **kwargs: reply("Tuần học: " + " ".join(results)[:200], "done"))
-    decide = Decisions(("mcp__mcp_servers__school_week", {"day": "2026-12-10"}, {"step": "Xem tuần học"}), ("finish", {}))
+    decide = Decisions(("mcp__system__school_week", {"day": "2026-12-10"}, {"step": "Xem tuần học"}), ("finish", {}))
     monkeypatch.setattr(agent_runtime, "decide", decide)
     result = ask(client, "Ngày 10/12/2026 là tuần học thứ mấy?", str(uuid4()))
     assert calls == ["school_week"]

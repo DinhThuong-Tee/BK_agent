@@ -5,6 +5,11 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
+> **Cập nhật 2026-12-18 (D31, `docs/mcp_server_plan.md` S11–S14):** server `mcp_servers` chia thành 7 server con
+> theo chủ đề (`mcp_servers/servers.yaml`, tool ở `mcp_servers/tools/<server con>/<tool>/`, endpoint
+> `http://127.0.0.1:8001/mcp/<server con>`); tên agent là `mcp__<server con>__<tool>`, `switches.yaml` và trường
+> `switch:` đã bỏ, công tắc «Cho agent ngoài gọi» theo server con. Các đoạn bên dưới nói «nhóm công tắc» là lịch sử.
+>
 > **Cập nhật đợt 2 (2026-12-17, `mcp_servers/DECISIONS.md` D28–D30):** 13 server đi kèm app của tab này
 > (`academic_progress`, `bk_agent`, `bk_memory`, …), dấu `builtin` và `scripts/sync_mcp_tools.py` đã bị gỡ. Tool của
 > skill có sẵn giờ là tool của server tập trung `mcp_servers` (cổng 8001, `mcp_servers/tools/<tool>/`; kết nối

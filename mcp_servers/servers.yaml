@@ -1,0 +1,40 @@
+# Các MCP server con của server mcp_servers, mỗi server con một chủ đề (chủ dự án, 2026-12-18; docs/mcp_server_plan.md
+# S11–S14). Tool của server con nằm ở mcp_servers/tools/<server con>/<tool>/; agent thấy mcp__<server con>__<tool>,
+# agent ngoài kết nối riêng từng server con ở http://127.0.0.1:8001/mcp/<server con>. «Cho agent ngoài gọi» (external)
+# theo từng server con: tắt thì agent ngoài (Claude Code…) gọi tool của nó bị PERMISSION_DENIED; vòng agent của app
+# không bị chặn (D22). Trang MCP của app ghi tệp này (PUT /v1/mcp/server/switches/<server con>); sửa tay cũng được.
+academic:
+  title: Điểm và tiến độ học tập
+  description: Đọc GPA, CPA, tín chỉ tích lũy, điểm rèn luyện và cảnh báo từng kỳ trên cổng QLĐT, điểm từng môn gồm cả các
+    lần học lại và chương trình đào tạo trên ctt-sis, trong cửa sổ Chrome bạn đã đăng nhập; ước tính CPA từ các môn đã
+    lưu theo quy chế hiện hành.
+  external: false
+profile:
+  title: Hồ sơ và trí nhớ cá nhân
+  description: Hồ sơ học tập do sinh viên cung cấp (môn đã học, điều kiện đăng ký, hạn sắp tới) và trí nhớ dài hạn của
+    BK-Agent về sinh viên (USER.md, MEMORY.md). Chỉ đọc; dữ liệu cá nhân nên mặc định agent ngoài không gọi được.
+  external: false
+timetable:
+  title: Thời khóa biểu và đăng ký lớp
+  description: Tra lớp trong file thời khóa biểu của kỳ, so sánh, đọc TKB trên cổng, chọn lớp không trùng lịch và lập bản
+    nháp đăng ký/hủy lớp; bản nháp chỉ chạy sau «Cho phép một lần».
+  external: false
+calendar:
+  title: Lịch cá nhân và nhắc lịch
+  description: Đọc lịch, tìm giờ rảnh, kênh nhắc, xuất tệp .ics, lập bản nháp sửa lịch và chép lên Google Calendar; bản
+    nháp chỉ chạy sau «Cho phép một lần».
+  external: false
+campus:
+  title: Khuôn viên và chỉ đường
+  description: Tìm tòa, phòng, mốc trong phường Bách Khoa, chỉ đường đi bộ kèm tầng của phòng, và chỗ học tiết tới. Dữ
+    liệu bản đồ OpenStreetMap có sẵn trên máy; chỉ đọc.
+  external: false
+documents:
+  title: Quy chế, đơn từ và tài liệu
+  description: Tra quy chế kèm nguồn, mở văn bản gốc, mẫu đơn và thủ tục, đọc ảnh/tệp đính kèm, dự án học tập và tài liệu
+    trong dự án. Mail không bao giờ là tool MCP.
+  external: false
+system:
+  title: Lõi BK-Agent
+  description: 'Công cụ của lõi app: kiểm tra server (ping, luôn gọi được), tuần năm học, danh sách skill và skill mở rộng.'
+  external: false

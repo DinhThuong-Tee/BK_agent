@@ -1,0 +1,60 @@
+name: draft_registration
+title: Đăng ký / hủy lớp, học phần (chờ duyệt)
+version: 1.0.0
+description: >
+  Đăng ký hoặc hủy lớp trên cổng QLĐT cho chính sinh viên (kind=class, items = mã lớp 6 chữ số; hoặc chỉ mã học
+  phần để app tự chọn lớp không trùng lịch), hoặc đăng ký/hủy học phần ở trang Đăng ký học phần của ctt-sis
+  (kind=course, items = mã học phần). Chỉ gọi khi sinh viên yêu cầu rõ. Lời gọi lập bản nháp (app kiểm mã, bảng lớp,
+  trùng giờ) rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); sau đó app mở cổng
+  trong Chrome, sinh viên đăng nhập (và tích reCAPTCHA ở QLĐT) rồi bấm «Tiếp tục» trên trang MCP (mỗi bước tới 15
+  phút); kết quả là kết quả đọc từ cổng (cột «KQ đăng ký»). Có nhiều phương án xếp lớp thì kết quả là câu hỏi chọn
+  phương án, không có gì chờ duyệt: gọi plan_classes rồi gọi lại với mã lớp cụ thể. Bảng đăng ký trên ctt-sis có học
+  phần ngoài bản nháp thì kết quả là bảng đó, chờ duyệt lại. Từ chối, hết giờ hay nhóm academic_registration chưa
+  bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không đăng ký gì; không gọi lại khi sinh viên chưa yêu cầu lại.
+  semester dạng 20261 nếu sinh viên nói kỳ. Cần app BK-Agent đang chạy. Được dùng bởi skill: academic-registration.
+skills: [academic-registration]
+endpoint: { method: POST, path: /tools/draft_registration }
+handler: handler:run
+upstream: "app: POST /v1/mcp/server/drafts tools/call (bản nháp /v1/drafts/academic-registration/draft_registration, duyệt và «Tiếp tục» trên trang MCP)"
+inputSchema:
+  type: object
+  properties:
+    kind:
+      type: string
+      enum: [class, course]
+      default: class
+      description: class = lớp trên QLĐT; course = học phần trên ctt-sis
+    operation:
+      type: string
+      enum: [register, cancel]
+      default: register
+    semester:
+      type: [string, "null"]
+      maxLength: 40
+      description: 'Kỳ, ví dụ "20261", nếu sinh viên nói; null như không có'
+    items:
+      type: array
+      maxItems: 30
+      default: []
+      items:
+        type: object
+        properties:
+          course_code: { type: [string, "null"], minLength: 1, maxLength: 30 }
+          class_code: { type: [string, "null"], minLength: 1, maxLength: 30 }
+          title: { type: [string, "null"], maxLength: 200 }
+        anyOf:
+          - { properties: { course_code: { type: string } }, required: [course_code] }
+          - { properties: { class_code: { type: string } }, required: [class_code] }
+        additionalProperties: false
+      description: Mỗi mục có course_code hoặc class_code (hoặc cả hai)
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string, description: Kết quả đọc từ cổng sau khi sinh viên duyệt, hoặc câu hỏi / lý do không có bản nháp }
+  required: [text]
+annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true }
+timeout_s: 3600
+max_concurrency: 1
+runs: app
+approval: draft

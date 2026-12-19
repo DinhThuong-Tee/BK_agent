@@ -17,14 +17,14 @@ Tổ chức không gian dự án, tài liệu và hỏi đáp trong ngữ cảnh
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__list_projects` | — | Các dự án học tập |
-| 2 | `mcp__mcp_servers__get_project` | `project_id` | Một dự án |
-| 3 | `mcp__mcp_servers__list_project_documents` | `project_id` | Tài liệu của dự án |
-| 4 | `mcp__mcp_servers__search_project_documents` | `project_id`, `question`, `limit` | Tìm đoạn trong tài liệu |
+| 1 | `mcp__documents__list_projects` | — | Các dự án học tập |
+| 2 | `mcp__documents__get_project` | `project_id` | Một dự án |
+| 3 | `mcp__documents__list_project_documents` | `project_id` | Tài liệu của dự án |
+| 4 | `mcp__documents__search_project_documents` | `project_id`, `question`, `limit` | Tìm đoạn trong tài liệu |
 
 | error_code | Làm gì |
 |---|---|
@@ -37,8 +37,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/study_projects/scripts/project_routes.py` | `mcp__mcp_servers__list_projects`, `mcp__mcp_servers__get_project`, `mcp__mcp_servers__list_project_documents` |
-| `skills/study_projects/scripts/api_tools.py` | `mcp__mcp_servers__search_project_documents` |
+| `skills/study_projects/scripts/project_routes.py` | `mcp__documents__list_projects`, `mcp__documents__get_project`, `mcp__documents__list_project_documents` |
+| `skills/study_projects/scripts/api_tools.py` | `mcp__documents__search_project_documents` |
 
 ## Khi nào dùng
 

@@ -1,0 +1,203 @@
+[choice 237/352] h076: expect student-qa · off student-qa · on student-qa
+[choice 238/352] h077: expect student-qa · off student-qa · on student-qa
+[choice 239/352] h078: expect student-qa · off student-qa · on student-qa
+[choice 240/352] h079: expect student-qa · off student-qa · on student-qa
+[choice 241/352] h080: expect student-qa · off student-qa · on student-qa
+[choice 242/352] g001: expect study-projects · off study-projects · on study-projects
+[choice 243/352] g003: expect study-projects · off study-projects · on study-projects
+[choice 244/352] g004: expect study-projects · off study-projects · on study-projects
+[choice 245/352] g005: expect study-projects · off study-projects · on study-projects
+[choice 246/352] g006: expect study-projects · off study-projects · on study-projects
+[choice 247/352] g007: expect custom-skills · off custom-skills · on custom-skills
+[choice 248/352] g008: expect custom-skills · off custom-skills · on custom-skills
+[choice 249/352] g009: expect custom-skills · off custom-skills · on custom-skills
+[choice 250/352] g010: expect custom-skills · off custom-skills · on custom-skills
+[choice 251/352] g011: expect custom-skills · off custom-skills · on custom-skills
+[choice 252/352] g012: expect personal-calendar · off connections · on personal-calendar
+[choice 253/352] g013: expect connections · off connections · on connections
+[choice 254/352] g014: expect connections · off connections · on connections
+[choice 255/352] g015: expect personal-calendar · off connections · on personal-calendar
+[choice 256/352] g016: expect connections · off connections · on connections
+[choice 257/352] g017: expect personal-calendar · off connections · on personal-calendar
+[choice 258/352] g018: expect student-requests · off student-requests · on student-requests
+[choice 259/352] g019: expect student-requests · off student-requests · on student-requests
+[choice 260/352] g020: expect student-requests · off student-requests · on student-requests
+[choice 261/352] g021: expect student-requests · off student-requests · on student-requests
+[choice 262/352] g022: expect student-requests · off student-requests · on student-requests
+[choice 263/352] g023: expect student-requests · off student-requests · on student-requests
+[choice 264/352] g024: expect student-requests · off student-requests · on student-requests
+[choice 265/352] g025: expect student-requests · off student-requests · on student-requests
+[choice 266/352] g026: expect student-requests · off student-requests · on student-requests
+[choice 267/352] g027: expect student-requests · off student-requests · on student-requests
+[choice 268/352] g028: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 269/352] g029: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 270/352] g030: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 271/352] g031: expect academic-registration · off academic-registration · on academic-registration
+[choice 272/352] g032: expect academic-registration · off ask · on academic-registration
+[choice 273/352] g033: expect study-profile · off study-profile · on study-profile
+[choice 274/352] g034: expect study-profile · off ask · on study-profile
+[choice 275/352] g035: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 276/352] g036: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 277/352] g037: expect personal-calendar · off ask · on personal-calendar
+[choice 278/352] g038: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 279/352] g039: expect personal-calendar · off personal-calendar · on timetable-lookup
+[choice 280/352] g040: expect study-profile · off ask · on study-profile
+[choice 281/352] g041: expect student-qa · off student-qa · on student-qa
+[choice 282/352] g042: expect student-qa · off student-qa · on student-qa
+[choice 283/352] g043: expect student-qa · off student-qa · on student-qa
+[choice 284/352] g044: expect student-qa · off student-qa · on student-qa
+[choice 285/352] g045: expect student-qa · off student-qa · on student-qa
+[choice 286/352] g046: expect student-qa · off student-qa · on student-qa
+[choice 287/352] g047: expect student-qa · off student-qa · on student-qa
+[choice 288/352] g048: expect student-qa · off student-qa · on student-qa
+[choice 289/352] g049: expect student-qa · off student-qa · on student-qa
+[choice 290/352] g050: expect student-qa · off student-qa · on student-qa
+[choice 291/352] g051: expect student-qa · off student-qa · on student-qa
+[choice 292/352] g052: expect student-qa · off student-qa · on student-qa
+[choice 293/352] g053: expect student-qa · off student-qa · on student-qa
+[choice 294/352] g055: expect student-qa · off student-qa · on student-qa
+[choice 295/352] g056: expect student-qa · off student-qa · on student-qa
+[choice 296/352] g057: expect student-qa · off student-qa · on student-qa
+[choice 297/352] g058: expect student-qa · off student-qa · on student-qa
+[choice 298/352] g059: expect student-qa · off student-qa · on student-qa
+[choice 299/352] g060: expect student-qa · off student-qa · on student-qa
+[choice 300/352] sk-academic-registration-01: expect academic-registration · off academic-registration · on academic-registration
+[choice 301/352] sk-academic-registration-02: expect academic-registration · off academic-registration · on academic-registration
+[choice 302/352] sk-academic-registration-03: expect academic-registration · off academic-registration · on academic-registration
+[choice 303/352] sk-academic-registration-04: expect student-qa · off student-qa · on student-qa
+[choice 304/352] sk-academic-registration-05: expect student-requests · off student-requests · on student-requests
+[choice 305/352] sk-connections-01: expect connections · off connections · on connections
+[choice 306/352] sk-connections-02: expect personal-calendar · off connections · on personal-calendar
+[choice 307/352] sk-connections-04: expect student-qa · off student-qa · on student-qa
+[choice 308/352] sk-connections-05: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 309/352] sk-custom-skills-02: expect custom-skills · off custom-skills · on custom-skills
+[choice 310/352] sk-custom-skills-03: expect student-qa · off student-qa · on student-qa
+[choice 313/352] sk-document-reader-03: expect student-qa · off student-qa · on none
+[choice 314/352] sk-personal-calendar-01: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 315/352] sk-personal-calendar-02: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 316/352] sk-personal-calendar-03: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 317/352] sk-personal-calendar-04: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 318/352] sk-personal-calendar-05: expect personal-calendar · off ask · on <session_search>
+[choice 319/352] sk-personal-calendar-07: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 320/352] sk-personal-calendar-08: expect student-qa · off student-qa · on student-qa
+[choice 321/352] sk-personal-calendar-09: expect student-workflows · off personal-calendar · on personal-calendar
+[choice 322/352] sk-student-qa-01: expect student-qa · off student-qa · on student-qa
+[choice 323/352] sk-student-qa-02: expect student-qa · off student-qa · on student-qa
+[choice 324/352] sk-student-qa-03: expect student-qa · off student-qa · on student-qa
+[choice 325/352] sk-student-qa-04: expect student-qa · off student-qa · on student-qa
+[choice 326/352] sk-student-qa-05: expect student-qa · off student-qa · on student-qa
+[choice 327/352] sk-student-qa-06: expect student-qa · off student-qa · on student-qa
+[choice 328/352] sk-student-qa-07: expect student-qa · off student-qa · on student-qa
+[choice 329/352] sk-student-qa-08: expect student-qa · off student-qa · on <ask_user>
+[choice 330/352] sk-student-qa-09: expect student-qa · off student-qa · on <ask_user>
+[choice 331/352] sk-student-qa-10: expect student-qa · off student-qa · on student-requests
+[choice 332/352] sk-student-qa-11: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 333/352] sk-student-qa-12: expect student-requests · off student-requests · on student-requests
+[choice 334/352] sk-student-qa-13: expect academic-registration · off academic-registration · on academic-registration
+[choice 335/352] sk-student-requests-02: expect student-requests · off student-requests · on student-requests
+[choice 336/352] sk-student-requests-03: expect student-requests · off student-requests · on student-requests
+[choice 337/352] sk-student-requests-04: expect student-qa · off student-qa · on student-qa
+[choice 338/352] sk-student-requests-05: expect student-qa · off student-qa · on student-qa
+[choice 339/352] sk-student-requests-06: expect student-qa · off student-qa · on student-qa
+[choice 340/352] sk-student-workflows-01: expect student-workflows · off student-workflows · on student-workflows
+[choice 341/352] sk-student-workflows-02: expect student-workflows · off student-workflows · on student-workflows
+[choice 342/352] sk-student-workflows-03: expect student-workflows · off student-workflows · on student-workflows
+[choice 343/352] sk-student-workflows-04: expect student-workflows · off student-qa · on none
+[choice 344/352] sk-student-workflows-05: expect student-workflows · off personal-calendar · on personal-calendar
+[choice 345/352] sk-student-workflows-06: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 346/352] sk-study-profile-01: expect study-profile · off study-profile · on study-profile
+[choice 347/352] sk-study-profile-02: expect study-profile · off study-profile · on study-profile
+[choice 348/352] sk-study-profile-03: expect study-profile · off study-profile · on study-profile
+[choice 349/352] sk-study-profile-04: expect student-qa · off student-qa · on student-qa
+[choice 350/352] sk-study-projects-01: expect study-projects · off study-projects · on study-projects
+[choice 351/352] sk-study-projects-02: expect study-projects · off study-projects · on study-projects
+[choice 352/352] sk-study-projects-03: expect student-qa · off student-qa · on student-qa
+{
+  "choice": {
+    "cases": 114,
+    "skipped": 2,
+    "off": {
+      "right": 102,
+      "rate": 0.8947,
+      "model_calls": 45,
+      "errors": 0
+    },
+    "on": {
+      "right": 104,
+      "rate": 0.9123,
+      "model_calls": 115,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 6,
+        "off": 5,
+        "on": 6
+      },
+      "connections": {
+        "total": 4,
+        "off": 4,
+        "on": 4
+      },
+      "custom-skills": {
+        "total": 6,
+        "off": 6,
+        "on": 6
+      },
+      "personal-calendar": {
+        "total": 21,
+        "off": 15,
+        "on": 18
+      },
+      "student-qa": {
+        "total": 44,
+        "off": 44,
+        "on": 40
+      },
+      "student-requests": {
+        "total": 14,
+        "off": 14,
+        "on": 14
+      },
+      "student-workflows": {
+        "total": 6,
+        "off": 3,
+        "on": 3
+      },
+      "study-profile": {
+        "total": 6,
+        "off": 4,
+        "on": 6
+      },
+      "study-projects": {
+        "total": 7,
+        "off": 7,
+        "on": 7
+      }
+    },
+    "on_tools": {
+      "mcp__documents__search_regulations": 40,
+      "open_projects": 6,
+      "mcp__documents__list_projects": 1,
+      "mcp__system__list_user_skills": 2,
+      "open_skills": 4,
+      "mcp__calendar__reminder_channels": 4,
+      "open_connections": 4,
+      "open_request_form": 11,
+      "compose_message": 4,
+      "mcp__calendar__draft_calendar_change": 10,
+      "mcp__timetable__draft_registration": 5,
+      "mcp__profile__read_graph": 6,
+      "mcp__calendar__read_schedule": 4,
+      "ask_user": 3,
+      "mcp__timetable__classes_on": 1,
+      "mcp__timetable__plan_classes": 1,
+      "finish": 2,
+      "session_search": 1,
+      "mcp__calendar__find_free_slots": 2,
+      "code": 2,
+      "show_waiting_draft": 1
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261219_sub_servers_choice_236.json

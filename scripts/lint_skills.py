@@ -5,13 +5,15 @@ docs/mcp_server_plan.md):
 
 Exit 0 when clean, 1 with one line per problem. Checked, for each ``skills/<folder>/SKILL.md``:
 
-- the section «MCP server `mcp_servers`» exists and names the preflight ``mcp__mcp_servers__ping``;
+- the section «MCP server `mcp_servers`» exists and names the preflight ``mcp__system__ping``;
 - its steps table (``| Bước | Tool | Tham số | Khi nào |``) has rows, each with a full tool name
-  ``mcp__mcp_servers__<tool>`` of a tool in ``mcp_servers/tools/``; the arguments named in «Tham số» are properties
-  of the tool's ``inputSchema`` and include every required one;
+  ``mcp__<server>__<tool>`` of a tool in ``mcp_servers/tools/<server>/`` (the sub-server it sits in, owner
+  2026-12-18); the arguments named in «Tham số» are properties of the tool's ``inputSchema`` and include every
+  required one;
 - its error table (``| error_code | ... |``) covers the six error codes of the server;
 - its migration table (``| Script cũ | Tool mới |``) exists, and every tool it names exists;
-- every ``mcp__mcp_servers__<tool>`` anywhere in the file is a tool of the server;
+- every ``mcp__<server>__<tool>`` anywhere in the file whose ``<server>`` is a sub-server (or the old name
+  ``mcp_servers``) is a tool of that sub-server;
 - both ways between skills and tools: a tool whose ``tool.yaml`` lists the skill in ``skills`` is in its steps
   table, and a tool of its steps table lists the skill (or is shared: ``skills: []``);
 - the skill folder has no ``scripts/`` (the code is in app/skill_runtime/ since 4g), the text has no command running
@@ -75,8 +77,8 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
         problems.append(f"skills/{doc.folder}/scripts/ còn tồn tại: code của skill nằm ở app/skill_runtime/{doc.folder}/")
     if doc.section is None:
         return problems + [f"{where}: thiếu mục «{skill_map.SECTION}»"]
-    if f"`{skill_map.PREFIX}ping`" not in doc.section:
-        problems.append(f"{where}: mục server không có bước kiểm tra trước `{skill_map.PREFIX}ping`")
+    if f"`{skill_map.PING}`" not in doc.section:
+        problems.append(f"{where}: mục server không có bước kiểm tra trước `{skill_map.PING}`")
     if not doc.steps:
         problems.append(f"{where}: thiếu bảng các bước (| Bước | Tool | Tham số | Khi nào |)")
     for step in doc.steps:
@@ -84,6 +86,9 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
         if manifest is None:
             problems.append(f"{where}: bảng các bước gọi «{step.tool}», không phải tool đầy đủ của server")
             continue
+        if step.server != manifest.get("server"):
+            problems.append(f"{where}: bảng các bước ghi mcp__{step.server}__{step.tool}, tool ở server con "
+                            f"«{manifest.get('server')}»: {skill_map.full_name(step.tool, manifest)}")
         schema = manifest.get("inputSchema") or {}
         known, required = set(schema.get("properties", {})), set(schema.get("required", []))
         if unknown := [name for name in step.params if name not in known]:
@@ -98,8 +103,10 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
         problems.append(f"{where}: bảng error_code thiếu {', '.join(missing_codes)}")
     if not doc.migration:
         problems.append(f"{where}: thiếu bảng chuyển đổi (| Script cũ | Tool mới |)")
-    named = set(skill_map.TOOL_NAME.findall(doc.text))
-    if unknown_tools := sorted(named - set(tools)):
+    servers = {manifest.get("server") for manifest in tools.values()} | {"mcp_servers"}
+    named = {(server, name) for server, name in skill_map.TOOL_NAME.findall(doc.text) if server in servers}
+    if unknown_tools := sorted(f"mcp__{server}__{name}" for server, name in named
+                               if (tools.get(name) or {}).get("server") != server):
         problems.append(f"{where}: nhắc tool không có trên server: {', '.join(unknown_tools)}")
     in_steps = {step.tool for step in doc.steps}
     for name, manifest in tools.items():
@@ -126,7 +133,7 @@ def lint(tools_dir: Path = skill_map.TOOLS, skills_dir: Path = skill_map.SKILLS,
     for name, manifest in tools.items():
         for skill in manifest.get("skills") or []:
             if skill not in ids:
-                problems.append(f"mcp_servers/tools/{name}/tool.yaml: skill «{skill}» không có")
+                problems.append(f"mcp_servers/tools/{manifest.get('server')}/{name}/tool.yaml: skill «{skill}» không có")
     if check_map:
         problems += [f"{path.relative_to(skill_map.ROOT).as_posix()} cũ: chạy "
                      "`python -X utf8 -m mcp_servers.scripts.build_skill_map`"

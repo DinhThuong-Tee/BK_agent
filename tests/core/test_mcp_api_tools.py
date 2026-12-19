@@ -85,9 +85,13 @@ def test_these_tools_run_on_mcp_servers_for_the_app_agent_without_approval(tool,
     assert approvals.waiting() == []
 
 
-def test_outside_agents_reach_only_switched_on_groups():
-    """Without the app's key a call is an outside agent's: bk_agent is on, bk_memory (personal data) is off."""
+def test_outside_agents_reach_only_switched_on_sub_servers():
+    """Without the app's key a call is an outside agent's: every sub-server starts off (S13), ping is always callable;
+    a sub-server the student switches on (the test's copy of servers.yaml) lets its tools in, the others stay off."""
     outside = server_link._state["client"]
+    assert outside.post("/tools/ping", json={}).status_code == 200
+    assert outside.post("/tools/school_week", json={}).status_code == 403
+    server_link.set_switch("system", True)
     assert outside.post("/tools/school_week", json={}).status_code == 200
     refused = outside.post("/tools/read_memory", json={})
     assert refused.status_code == 403 and refused.json()["error"]["error_code"] == "PERMISSION_DENIED"

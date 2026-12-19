@@ -6,8 +6,9 @@
 writes ``mcp_servers/SKILL_TOOL_MAP.json`` and ``mcp_servers/SKILL_TOOL_MAP.md`` from two sources that must agree
 (``scripts/lint_skills.py`` checks that they do):
 
-- each ``tools/<tool>/tool.yaml``: ``skills`` names the skills that use the tool; an empty list is a shared tool
-  («Chung»: ``ping``, ``school_week``, ``list_skills``, ``read_memory``) any skill may call;
+- each ``tools/<server>/<tool>/tool.yaml``: ``skills`` names the skills that use the tool; an empty list is a shared
+  tool («Chung»: ``ping``, ``school_week``, ``list_skills``, ``read_memory``) any skill may call; the folder
+  ``<server>`` is its topic sub-server, so its full name is ``mcp__<server>__<tool>``;
 - each ``skills/<folder>/SKILL.md``: its section «MCP server `mcp_servers`» has the steps table
   (``| Bước | Tool | Tham số | Khi nào |``), whose rows name the tools the skill calls, in order, with their arguments.
 
@@ -31,8 +32,9 @@ SKILLS = ROOT / "skills"
 OUT_JSON = ROOT / "mcp_servers" / "SKILL_TOOL_MAP.json"
 OUT_MD = ROOT / "mcp_servers" / "SKILL_TOOL_MAP.md"
 SECTION = "## MCP server `mcp_servers`"
-PREFIX = "mcp__mcp_servers__"
-TOOL_NAME = re.compile(r"`mcp__mcp_servers__([a-z0-9_]+)`")
+# ``mcp__<server>__<tool>``: a sub-server's name has no double underscore, so the split is unambiguous.
+TOOL_NAME = re.compile(r"`mcp__([a-z][a-z0-9]*(?:_[a-z0-9]+)*)__([a-z0-9_]+)`")
+PING = "mcp__system__ping"
 TICKED = re.compile(r"`([^`]+)`")
 
 
@@ -41,6 +43,11 @@ class Step:
     tool: str
     params: list[str]
     when: str
+    server: str = ""  # the sub-server the SKILL.md names (``mcp__<server>__<tool>``); "" when the cell has no full name
+
+
+def full_name(name: str, manifest: dict) -> str:
+    return f"mcp__{manifest.get('server', '')}__{name}"
 
 
 @dataclass
@@ -57,10 +64,13 @@ class SkillDoc:
 
 
 def manifests(tools_dir: Path = TOOLS) -> dict[str, dict]:
+    """{tool: its tool.yaml plus ``server``, the sub-server folder it sits in}."""
     found = {}
-    for folder in sorted(tools_dir.iterdir()):
-        if folder.is_dir() and not folder.name.startswith(("_", ".")) and (folder / "tool.yaml").is_file():
-            found[folder.name] = yaml.safe_load((folder / "tool.yaml").read_text(encoding="utf-8")) or {}
+    for path in sorted(tools_dir.glob("*/*/tool.yaml")):
+        if path.parent.parent.name.startswith(("_", ".")):
+            continue
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        found[path.parent.name] = {**data, "server": path.parent.parent.name}
     return found
 
 
@@ -102,7 +112,8 @@ def read_skill(folder: Path) -> SkillDoc:
                     continue
                 name = TOOL_NAME.search(row[tool_at])
                 params = [] if row[params_at] in ("", "—", "-") else TICKED.findall(row[params_at])
-                doc.steps.append(Step(name.group(1) if name else row[tool_at], params, row[when_at]))
+                doc.steps.append(Step(name.group(2) if name else row[tool_at], params, row[when_at],
+                                      name.group(1) if name else ""))
         elif header[0] == "error_code":
             doc.errors = [row[0].strip("`") for row in table[1:]]
         elif header[0] == "script cũ":
@@ -126,7 +137,7 @@ def build(tools: dict[str, dict], docs: list[SkillDoc]) -> dict:
         skills[doc.id] = {
             "folder": doc.folder, "name": doc.name,
             "tools": sorted(name for name, manifest in tools.items() if doc.id in (manifest.get("skills") or [])),
-            "steps": [{"tool": PREFIX + step.tool, "params": step.params} for step in doc.steps],
+            "steps": [{"tool": f"mcp__{step.server}__{step.tool}", "params": step.params} for step in doc.steps],
             "shared_used": [name for name in called if name in shared],
         }
     return {
@@ -134,9 +145,9 @@ def build(tools: dict[str, dict], docs: list[SkillDoc]) -> dict:
         "generated_by": "mcp_servers/scripts/build_skill_map.py",
         "shared": shared,
         "skills": skills,
-        "tools": {name: {"full_name": PREFIX + name, "title": manifest.get("title", ""),
+        "tools": {name: {"full_name": full_name(name, manifest), "title": manifest.get("title", ""),
                          "skills": list(manifest.get("skills") or []), "runs": manifest.get("runs", "local"),
-                         "approval": manifest.get("approval", "none"), "switch": manifest.get("switch"),
+                         "approval": manifest.get("approval", "none"), "server": manifest.get("server", ""),
                          "params": sorted((manifest.get("inputSchema") or {}).get("properties", {})),
                          "required": list((manifest.get("inputSchema") or {}).get("required", []))}
                   for name, manifest in tools.items()},
@@ -145,20 +156,21 @@ def build(tools: dict[str, dict], docs: list[SkillDoc]) -> dict:
 
 def render_md(data: dict) -> str:
     lines = ["# Bản đồ skill ↔ tool của server `mcp_servers`", "",
-             "Sinh bằng `python -X utf8 -m mcp_servers.scripts.build_skill_map` từ `tools/*/tool.yaml` (trường `skills`) và",
+             "Sinh bằng `python -X utf8 -m mcp_servers.scripts.build_skill_map` từ `tools/<server con>/*/tool.yaml` (trường",
+             "`skills`; thư mục cha là server con, tên tool `mcp__<server con>__<tool>`) và",
              "bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_skills.py` kiểm hai nguồn khớp nhau.", "",
              "## Theo skill", "", "| Skill | Tool riêng | Tool chung dùng trong các bước |", "|---|---|---|"]
     for skill_id, entry in data["skills"].items():
         own = ", ".join(f"`{name}`" for name in entry["tools"]) or "—"
         used = ", ".join(f"`{name}`" for name in entry["shared_used"]) or "—"
         lines.append(f"| `{skill_id}` ({entry['name']}) | {own} | {used} |")
-    lines += ["", "## Theo tool", "", "| Tool | Skill | Chạy | Duyệt | Công tắc | Tham số (bắt buộc in đậm) |",
+    lines += ["", "## Theo tool", "", "| Tool | Skill | Chạy | Duyệt | Server con | Tham số (bắt buộc in đậm) |",
               "|---|---|---|---|---|---|"]
     for name, tool in data["tools"].items():
         params = ", ".join(f"**{p}**" if p in tool["required"] else p for p in tool["params"]) or "—"
         skills = ", ".join(tool["skills"]) or "Chung"
         lines.append(f"| `{tool['full_name']}` | {skills} | {tool['runs']} | {tool['approval']} | "
-                     f"{tool['switch'] or '—'} | {params} |")
+                     f"{tool['server'] or '—'} | {params} |")
     return "\n".join(lines) + "\n"
 
 

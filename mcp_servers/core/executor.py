@@ -2,7 +2,7 @@
 call ``Executor.call``, so they behave the same.
 
 1. size of the arguments (``max_input_bytes``), then the input schema: a bad call never reaches the handler; then
-   the student's «Cho agent ngoài gọi» switch the tool names (``switch``, core/switches.py): off is PERMISSION_DENIED,
+   the student's «Cho agent ngoài gọi» switch of the tool's sub-server (core/switches.py): off is PERMISSION_DENIED,
    except for a ``trusted`` call (the app's own agent loop, ``Config.app_key``; the app never asked its switches);
 2. a slot of the tool's ``max_concurrency`` (waits at most 5 s, else TIMEOUT: the tool is busy);
 3. the handler on the pool, waited for at most the tool's ``timeout_s``. A handler that runs over keeps its slot until
@@ -194,10 +194,10 @@ class Executor:
         return arguments
 
     def _checked_switch(self, tool: Tool) -> None:
-        server = tool.manifest.switch
-        if server and not switches.is_on(self.config.switch_file, server):
-            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Nhóm {server} của BK-Agent chưa bật «Cho agent ngoài gọi», "
-                            f"nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
+        server = tool.server
+        if not tool.manifest.always_callable and not switches.is_on(self.config.servers_file, server):
+            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Server con {server} của BK-Agent chưa bật «Cho agent ngoài "
+                            f"gọi», nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
 
     def _run(self, tool: Tool, arguments: dict, outcome: Outcome) -> Outcome:
         slot = self._slots[tool.name]

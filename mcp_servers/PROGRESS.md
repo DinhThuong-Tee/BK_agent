@@ -67,5 +67,5 @@ Nền trước đợt: 3417 test qua, 1 hỏng (`test_corpus_moved_links`, của
   đã đổi; grep không còn tham chiếu mồ côi (còn lại là lịch sử: DECISIONS, PROGRESS, bảng tiến độ). Kết quả: pytest
   3447 qua, 1 hỏng (`test_corpus_moved_links`, D27); `lint_skills.py` 13 skill, 37 tool, 0 lỗi; vitest 33 tệp, 189 test
   qua; `tsc` sạch; E2E `tests/core/test_mcp_server_e2e.py` qua; vòng agent mẫu
-  (`test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name`: lượt chat gọi `mcp__mcp_servers__school_week`
+  (`test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name`: lượt chat gọi `mcp__system__school_week`
   qua `server_link`, rồi `finish`) qua; prompt vòng agent giống golden từng byte

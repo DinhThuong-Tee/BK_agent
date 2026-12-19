@@ -16,17 +16,17 @@ Tra một lớp hay các lớp của một học phần trong file thời khóa 
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»). Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»). Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__school_week` | `day` | Tuần học của một ngày (tool chung) |
-| 2 | `mcp__mcp_servers__read_timetable` | `query` | Tra lớp, mã môn trong TKB của trường |
-| 3 | `mcp__mcp_servers__classes_on` | `when` | Lịch học đã lưu của một ngày (qua MCP không có nút tải `.ics`: tệp lấy bằng tool export_ics) |
-| 4 | `mcp__mcp_servers__compare_timetable` | `semester` | So TKB đã lưu với TKB mới của trường |
-| 5 | `mcp__mcp_servers__read_portal_timetable` | — | Đọc TKB trên cổng QLĐT |
-| 6 | `mcp__mcp_servers__draft_portal_timetable_calendar` | `codes` | Nháp đưa TKB cổng vào lịch |
-| 7 | `mcp__mcp_servers__draft_portal_timetable_refresh` | — | Nháp tải lại TKB từ cổng |
+| 1 | `mcp__system__school_week` | `day` | Tuần học của một ngày (tool chung) |
+| 2 | `mcp__timetable__read_timetable` | `query` | Tra lớp, mã môn trong TKB của trường |
+| 3 | `mcp__timetable__classes_on` | `when` | Lịch học đã lưu của một ngày (qua MCP không có nút tải `.ics`: tệp lấy bằng tool export_ics) |
+| 4 | `mcp__timetable__compare_timetable` | `semester` | So TKB đã lưu với TKB mới của trường |
+| 5 | `mcp__timetable__read_portal_timetable` | — | Đọc TKB trên cổng QLĐT |
+| 6 | `mcp__timetable__draft_portal_timetable_calendar` | `codes` | Nháp đưa TKB cổng vào lịch |
+| 7 | `mcp__timetable__draft_portal_timetable_refresh` | — | Nháp tải lại TKB từ cổng |
 
 | error_code | Làm gì |
 |---|---|
@@ -39,8 +39,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/timetable_lookup/scripts/api_tools.py` | `mcp__mcp_servers__classes_on`, `mcp__mcp_servers__compare_timetable` |
-| `skills/timetable_lookup/scripts/agent_tools.py` | `mcp__mcp_servers__read_timetable`, `mcp__mcp_servers__read_portal_timetable`, `mcp__mcp_servers__draft_portal_timetable_calendar`, `mcp__mcp_servers__draft_portal_timetable_refresh` |
+| `skills/timetable_lookup/scripts/api_tools.py` | `mcp__timetable__classes_on`, `mcp__timetable__compare_timetable` |
+| `skills/timetable_lookup/scripts/agent_tools.py` | `mcp__timetable__read_timetable`, `mcp__timetable__read_portal_timetable`, `mcp__timetable__draft_portal_timetable_calendar`, `mcp__timetable__draft_portal_timetable_refresh` |
 
 ## Khi nào dùng
 
@@ -59,8 +59,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
    (skill Chỉ đường, `mcp_servers/services/wayfinding/transfers.py`). Lịch cá nhân khác không hiện ở đây.
 5. «Xuất / tải lịch học» (hoặc «ics», «tải file»; tool `export_class_calendar`): nút «Tải tệp lịch học (.ics)» (action `file_download`) tới
    `GET /v1/calendar/classes.ics` của skill Lịch cá nhân; trang hỏi nơi lưu, app không gửi tệp đi đâu.
-   Nút này chỉ có trên giao diện web của app: qua MCP, `mcp__mcp_servers__classes_on` không có nút tải; client MCP
-   gọi `mcp__mcp_servers__export_ics` để lấy tệp `.ics`.
+   Nút này chỉ có trên giao diện web của app: qua MCP, `mcp__timetable__classes_on` không có nút tải; client MCP
+   gọi `mcp__calendar__export_ics` để lấy tệp `.ics`.
 6. Thời khóa biểu trên QLĐT (`app/skill_runtime/timetable_lookup/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang
    «Thời khoá biểu», `/students/learn/timetable`), đọc trong cửa sổ Chrome của app (`qldt_portal._my_timetable`, tab
    riêng, chỉ đọc). Chưa đăng nhập thì app đưa cửa sổ lên trước và chờ tối đa 2 phút, đăng nhập xong thì tự đọc tiếp;
@@ -83,11 +83,11 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Đối chiếu (`compare`), bản nháp sửa theo file (`draft_timetable_file_refresh`), tự báo khi file TKB đổi
   (hook `turn_notices`) và route từ khóa (thứ tự 55): chi tiết ở `references/action_va_tool.md`
-- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__read_timetable(query)`, tra file TKB của kỳ; `mcp__mcp_servers__read_portal_timetable()`, đọc
+- Tool chỉ đọc của vòng agent: `mcp__timetable__read_timetable(query)`, tra file TKB của kỳ; `mcp__timetable__read_portal_timetable()`, đọc
   thời khóa biểu trên QLĐT, chỉ chờ đăng nhập 60 giây (một lượt agent có 120 giây). Tool lập nháp
-  `mcp__mcp_servers__draft_portal_timetable_calendar(codes)`: chỉ gọi khi sinh viên yêu cầu đưa các lớp vào lịch, sau
-  `mcp__mcp_servers__read_portal_timetable`; `mcp__mcp_servers__draft_portal_timetable_refresh()`: chỉ khi sinh viên yêu cầu cập nhật lịch học đã lưu
-  theo QLĐT, sau `mcp__mcp_servers__read_portal_timetable`; `draft_timetable_file_refresh()`: chỉ khi sinh viên yêu cầu
+  `mcp__timetable__draft_portal_timetable_calendar(codes)`: chỉ gọi khi sinh viên yêu cầu đưa các lớp vào lịch, sau
+  `mcp__timetable__read_portal_timetable`; `mcp__timetable__draft_portal_timetable_refresh()`: chỉ khi sinh viên yêu cầu cập nhật lịch học đã lưu
+  theo QLĐT, sau `mcp__timetable__read_portal_timetable`; `draft_timetable_file_refresh()`: chỉ khi sinh viên yêu cầu
   sửa lịch học đã lưu theo file TKB của kỳ. Lượt dừng ở thẻ «Cho phép một lần». `export_class_calendar()`: nút tải
   tệp `.ics` các lớp đã lưu (chỉ tạo tệp trên máy, không có thẻ duyệt). Các tool
   này chỉ có khi bật `AGENT_MAIN_PATH`

@@ -5,7 +5,8 @@
 
 serves at http://127.0.0.1:8001:
 
-- ``POST /mcp``: MCP over Streamable HTTP, plain JSON answers (``core/protocol``); GET/DELETE answer 405 (no SSE
+- ``POST /mcp/<server>``: MCP over Streamable HTTP, plain JSON answers (``core/protocol``), for the tools of one
+  topic sub-server (``servers.yaml``; owner, 2026-12-18); ``POST /mcp``: every tool. GET/DELETE answer 405 (no SSE
   stream, no session);
 - ``POST /tools/<tool>``: each tool's own route (``endpoint`` in tool.yaml), the same executor as MCP;
 - /healthz, /readyz, /metrics, /jobs/{id} (``api/``).
@@ -107,8 +108,7 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
             return _refused(413, f"Thân yêu cầu quá {body_limit} byte.")
         return await call_next(request)
 
-    @app.post("/mcp")
-    async def mcp(request: Request) -> Response:
+    async def answer(request: Request, server: str | None) -> Response:
         body = await request.body()
         if len(body) > body_limit:
             return _refused(413, f"Thân yêu cầu quá {body_limit} byte.")
@@ -116,12 +116,23 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
             message = protocol.parse(body)
         except (ValueError, UnicodeDecodeError):
             return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "JSON không hợp lệ"))
-        answer = await run_in_threadpool(protocol.handle, message, executor, trusted(request, config))
-        if answer is None:
+        reply = await run_in_threadpool(protocol.handle, message, executor, trusted(request, config), server)
+        if reply is None:
             return Response(status_code=202)
-        return JSONResponse(answer)
+        return JSONResponse(reply)
+
+    @app.post("/mcp")
+    async def mcp(request: Request) -> Response:
+        return await answer(request, None)
+
+    @app.post("/mcp/{server}")
+    async def mcp_server(server: str, request: Request) -> Response:
+        if server not in registry.servers():
+            return _refused(404, f"Không có server con «{server}».")
+        return await answer(request, server)
 
     @app.api_route("/mcp", methods=["GET", "DELETE"])
+    @app.api_route("/mcp/{server}", methods=["GET", "DELETE"])
     def mcp_no_stream() -> Response:
         return Response(status_code=405, headers={"Allow": "POST"})
 

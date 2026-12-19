@@ -18,14 +18,14 @@ description: |
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__get_gpa` | — | GPA/CPA trên cổng QLĐT |
-| 2 | `mcp__mcp_servers__get_marks` | — | Bảng điểm trên cổng |
-| 3 | `mcp__mcp_servers__get_program` | — | Chương trình đào tạo trên cổng |
-| 4 | `mcp__mcp_servers__estimate_progress` | — | Ước tính tiến độ từ điểm đã lưu |
+| 1 | `mcp__academic__get_gpa` | — | GPA/CPA trên cổng QLĐT |
+| 2 | `mcp__academic__get_marks` | — | Bảng điểm trên cổng |
+| 3 | `mcp__academic__get_program` | — | Chương trình đào tạo trên cổng |
+| 4 | `mcp__academic__estimate_progress` | — | Ước tính tiến độ từ điểm đã lưu |
 
 | error_code | Làm gì |
 |---|---|
@@ -38,7 +38,7 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/academic_progress/scripts/agent_tools.py` | `mcp__mcp_servers__get_gpa`, `mcp__mcp_servers__get_marks`, `mcp__mcp_servers__get_program`, `mcp__mcp_servers__estimate_progress` |
+| `skills/academic_progress/scripts/agent_tools.py` | `mcp__academic__get_gpa`, `mcp__academic__get_marks`, `mcp__academic__get_program`, `mcp__academic__estimate_progress` |
 
 ## Khi nào dùng
 
@@ -48,16 +48,16 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Các bước
 
 1. Chạy bằng tool của vòng agent (`AGENT_MAIN_PATH`), không qua mô hình hiểu ý định.
-2. Tiến độ (`mcp__mcp_servers__get_gpa`): đọc bảng điểm cá nhân tổng hợp trên QLĐT trong cửa sổ của app và trả tóm tắt tiến độ từng kỳ.
-3. Điểm từng môn (`mcp__mcp_servers__get_marks`): đọc trang «Điểm học phần» trên ctt-sis (`StudentCourseMarks.aspx`, tab riêng, đăng nhập riêng)
+2. Tiến độ (`mcp__academic__get_gpa`): đọc bảng điểm cá nhân tổng hợp trên QLĐT trong cửa sổ của app và trả tóm tắt tiến độ từng kỳ.
+3. Điểm từng môn (`mcp__academic__get_marks`): đọc trang «Điểm học phần» trên ctt-sis (`StudentCourseMarks.aspx`, tab riêng, đăng nhập riêng)
    và hiện mỗi lần học một dòng: học kỳ, mã, tên, tín chỉ, lớp, điểm quá trình, điểm thi, điểm chữ; môn học lại ghi
    «lần k/n» và lần điểm cao nhất. Dòng không đúng dạng (học kỳ 5 chữ số, mã học phần) được đếm, không đoán. Chỉ đọc.
 4. Lưu điểm vào hồ sơ (tool `draft_save_marks`, `portal_marks.save_intent`): chỉ khi sinh viên yêu cầu, dùng lần đọc
-   của `mcp__mcp_servers__get_marks` trong 30 phút gần nhất, mỗi môn lấy lần có điểm chữ cao nhất
+   của `mcp__academic__get_marks` trong 30 phút gần nhất, mỗi môn lấy lần có điểm chữ cao nhất
    (cùng điểm thì lần sau), lập bản nháp `index_document` của hồ sơ học tập (tên, tín chỉ, điểm chữ). Chỉ ghi sau khi
    sinh viên «chốt»; điểm khác điểm đã lưu thì cần «chốt thay thế». Môn chưa có điểm chữ A+–F (đang học, «R»…)
    không được lưu.
-5. Chương trình đào tạo (`mcp__mcp_servers__get_program`): đọc trang «Chương trình đào tạo» trên ctt-sis (`StudentProgram.aspx`, tab
+5. Chương trình đào tạo (`mcp__academic__get_program`): đọc trang «Chương trình đào tạo» trên ctt-sis (`StudentProgram.aspx`, tab
    riêng, cùng đăng nhập với trang điểm) và hiện bảng từng loại học phần (số môn, số môn đã đạt, tín chỉ và tín chỉ đạt
    đúng như trang ghi), rồi các môn bắt buộc chưa có điểm đạt (D trở lên) xếp theo kỳ học. Không đọc được ô «Bắt buộc»
    thì không gọi môn nào là bắt buộc mà liệt kê mọi môn chưa đạt và nói rõ; nhóm có ít dòng hơn số trang ghi thì báo.
@@ -65,10 +65,10 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Tool chỉ đọc chỉ có ở MCP (vòng agent gọi qua server `mcp_servers`): `mcp__mcp_servers__get_gpa`, `get_marks`, `get_program`
+- Tool chỉ đọc chỉ có ở MCP (vòng agent gọi qua server `mcp_servers`): `mcp__academic__get_gpa`, `get_marks`, `get_program`
 - Tool lập nháp của vòng agent: `draft_save_marks` (bản nháp `index_document` của hồ sơ học tập, qua «chốt» của
   TaskAgent; cần `get_marks` trước)
-- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__estimate_progress`, chỉ tính từ điểm đã lưu, không mở cổng QLĐT; chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md)
+- Tool chỉ đọc của vòng agent: `mcp__academic__estimate_progress`, chỉ tính từ điểm đã lưu, không mở cổng QLĐT; chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md)
 - Dùng code của skill: `study-profile`, `academic-registration`
 
 ## Code

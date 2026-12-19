@@ -2,6 +2,8 @@
 accepts 2025-03-26 and 2024-11-05). Written here, not with the ``mcp`` package (owner, 2026-12-16: keep the app's own
 protocol code, no new dependency).
 
+- One endpoint per topic sub-server (``/mcp/<server>``: its tools only, owner 2026-12-18) and ``/mcp`` with every
+  tool; ``server`` below is the sub-server, None for every tool.
 - ``initialize`` gives the server's ``instructions``, built from the registry (``instructions``), never by hand.
 - ``tools/list`` gives each tool's name, title, description, input schema, output schema (not for an async tool: its
   call answers with a job id) and annotations; the manifest's ``endpoint`` and project fields stay inside.
@@ -37,15 +39,19 @@ def summary(tool: Tool) -> str:
     return (text if end < 0 else text[:end + 1])[:200]
 
 
-def instructions(registry: Registry) -> str:
-    """The server's instructions, grouped by the skills that use each tool (a tool of no skill under «Chung»)."""
+def instructions(registry: Registry, server: str | None = None) -> str:
+    """The instructions of the server (or of one sub-server), grouped by the skills that use each tool (a tool of no
+    skill under «Chung»)."""
     groups: dict[str, list[str]] = {}
-    for tool in sorted(registry.tools.values(), key=lambda tool: tool.name):
+    for tool in registry.of(server):
         line = f"- {tool.name}: {summary(tool)}"
         for skill in tool.manifest.skills or [GENERAL]:
             groups.setdefault(skill, []).append(line)
-    lines = [f"Server {SERVER_NAME} {VERSION}: tool của các skill BK-Agent. Gọi `ping` trước để biết tool nào đang có; "
-             "chỉ gọi tool theo bước của SKILL.md, không tự viết code thay thế. Lỗi trả error_code, message, hint."]
+    head = (f"Server con {server} của {SERVER_NAME} {VERSION}" if server else f"Server {SERVER_NAME} {VERSION}")
+    ping = ("Gọi `ping` (server con system) trước để biết tool nào đang có" if server and server != "system"
+            else "Gọi `ping` trước để biết tool nào đang có")
+    lines = [f"{head}: tool của các skill BK-Agent. {ping}; chỉ gọi tool theo bước của SKILL.md, không tự viết code thay "
+             "thế. Lỗi trả error_code, message, hint."]
     for skill in sorted(groups, key=lambda name: (name == GENERAL, name)):
         lines += ["", f"Skill {skill}:" if skill != GENERAL else f"{GENERAL}:", *groups[skill]]
     return "\n".join(lines)
@@ -65,20 +71,26 @@ def tool_entry(tool: Tool) -> dict:
     return entry
 
 
-def initialize(registry: Registry, params: object) -> dict:
+def initialize(registry: Registry, params: object, server: str | None = None) -> dict:
     asked = params.get("protocolVersion") if isinstance(params, dict) else None
     return {"protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": SERVER_NAME, "title": "BK-Agent MCP tools", "version": VERSION},
-            "instructions": instructions(registry)}
+            "serverInfo": {"name": server or SERVER_NAME,
+                           "title": f"BK-Agent MCP tools · {server}" if server else "BK-Agent MCP tools",
+                           "version": VERSION},
+            "instructions": instructions(registry, server)}
 
 
-def call_tool(executor: Executor, params: object, message_id, trusted: bool = False) -> dict:
+def call_tool(executor: Executor, params: object, message_id, trusted: bool = False, server: str | None = None) -> dict:
     if not isinstance(params, dict) or not isinstance(params.get("name"), str):
         return error(message_id, INVALID_PARAMS, "tools/call cần params.name")
     arguments = params.get("arguments", {})
     if not isinstance(arguments, dict):
         return error(message_id, INVALID_PARAMS, "params.arguments phải là object")
+    tool = executor.registry.get(params["name"])
+    if server and tool is not None and tool.server != server:
+        return error(message_id, INVALID_PARAMS, f"Không có tool «{params['name']}» ở server con {server} "
+                     f"(tool này ở server con {tool.server})")
     try:
         outcome = executor.call(params["name"], arguments, trusted=trusted)
     except UnknownTool as unknown:
@@ -87,22 +99,22 @@ def call_tool(executor: Executor, params: object, message_id, trusted: bool = Fa
     return result(message_id, outcome.mcp_result(executor.config.max_output_chars))
 
 
-def handle(message: object, executor: Executor, trusted: bool = False) -> dict | None:
-    """One JSON-RPC message -> its answer, or None for a notification. ``trusted``: the app's own call (no switch)."""
+def handle(message: object, executor: Executor, trusted: bool = False, server: str | None = None) -> dict | None:
+    """One JSON-RPC message -> its answer, or None for a notification. ``trusted``: the app's own call (no switch);
+    ``server``: the sub-server of the endpoint (None: ``/mcp``, every tool)."""
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
         return error(message.get("id") if isinstance(message, dict) else None, INVALID_REQUEST, "Yêu cầu JSON-RPC 2.0 sai")
     if "id" not in message:
         return None
     message_id, method, params = message["id"], message["method"], message.get("params")
     if method == "initialize":
-        return result(message_id, initialize(executor.registry, params))
+        return result(message_id, initialize(executor.registry, params, server))
     if method == "ping":
         return result(message_id, {})
     if method == "tools/list":
-        return result(message_id, {"tools": [tool_entry(tool) for tool in
-                                             sorted(executor.registry.tools.values(), key=lambda tool: tool.name)]})
+        return result(message_id, {"tools": [tool_entry(tool) for tool in executor.registry.of(server)]})
     if method == "tools/call":
-        return call_tool(executor, params, message_id, trusted)
+        return call_tool(executor, params, message_id, trusted, server)
     return error(message_id, METHOD_NOT_FOUND, f"Không hỗ trợ {method}")
 
 

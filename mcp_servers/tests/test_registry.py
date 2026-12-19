@@ -75,7 +75,7 @@ def test_bad_names_and_files(config, add_tool, tools_dir) -> None:
     add_tool("a__b")
     add_tool("broken", raw_yaml="name: [")
     add_tool("crash", code="raise RuntimeError('boom')")
-    (tools_dir / "empty").mkdir()
+    (tools_dir / "test" / "empty").mkdir()
     registry = load(config, env={})
     assert registry.names() == []
     assert "snake_case" in registry.rejected["a__b"][0]
@@ -97,6 +97,26 @@ def test_env_required_present_and_template_skipped(config, add_tool, tools_dir) 
     (tools_dir / "_template").mkdir()
     registry = load(config, env={"MCP_TEST_SECRET": "x"})
     assert registry.names() == ["secret_user"] and registry.rejected == {}
+
+
+def test_tools_sit_in_the_folder_of_a_sub_server(config, add_tool, tools_dir) -> None:
+    """S11–S14 (owner, 2026-12-18): tools/<server>/<tool>/, the server one of servers.yaml; a tool's name is unique
+    across sub-servers (its endpoint /tools/<tool> is)."""
+    add_tool("echo")
+    add_tool("near", server="other")
+    add_tool("lost", server="nowhere")
+    add_tool("twin", server="other")
+    add_tool("twin", endpoint={"method": "POST", "path": "/tools/twin_again"})  # other/ is read first
+    (tools_dir / "flat").mkdir()
+    (tools_dir / "flat" / "tool.yaml").write_text("name: flat\n", encoding="utf-8")
+    registry = load(config, env={})
+    assert registry.names() == ["echo", "near", "twin"]
+    assert registry.get("echo").server == "test" and registry.get("twin").server == "other"
+    assert registry.servers() == {"other": ["near", "twin"], "test": ["echo"]}
+    assert [tool.name for tool in registry.of("other")] == ["near", "twin"] and len(registry.of(None)) == 3
+    assert "không phải server con" in registry.rejected["lost"][0]
+    assert "phải nằm trong thư mục tool" in registry.rejected["flat"][0]
+    assert "trùng với tool ở server con «other»" in registry.rejected["twin"][0]
 
 
 def test_strict_mode_fails_the_start(config, add_tool) -> None:

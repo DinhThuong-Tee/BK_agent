@@ -18,13 +18,13 @@ Chỉ đường đi bộ tới một tòa hay phòng trong phường Bách Khoa 
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__find_place` | `text` | Hỏi một nơi ở đâu |
-| 2 | `mcp__mcp_servers__next_class` | — | Đích là «lớp tiếp theo»: lấy phòng của buổi sắp tới |
-| 3 | `mcp__mcp_servers__get_directions` | `destination`, `origin` | Chỉ đường; `found=false` thì hỏi điểm đi rồi gọi lại với `origin` |
+| 1 | `mcp__campus__find_place` | `text` | Hỏi một nơi ở đâu |
+| 2 | `mcp__campus__next_class` | — | Đích là «lớp tiếp theo»: lấy phòng của buổi sắp tới |
+| 3 | `mcp__campus__get_directions` | `destination`, `origin` | Chỉ đường; `found=false` thì hỏi điểm đi rồi gọi lại với `origin` |
 
 | error_code | Làm gì |
 |---|---|
@@ -37,7 +37,7 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/wayfinding/scripts/api_tools.py` | `mcp__mcp_servers__find_place`, `mcp__mcp_servers__get_directions`, `mcp__mcp_servers__next_class` |
+| `skills/wayfinding/scripts/api_tools.py` | `mcp__campus__find_place`, `mcp__campus__get_directions`, `mcp__campus__next_class` |
 
 ## Khi nào dùng
 

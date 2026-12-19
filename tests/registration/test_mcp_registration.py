@@ -32,7 +32,7 @@ class Portal:
 
 @pytest.fixture
 def portal(monkeypatch):
-    server_link.set_switch("academic_registration", True)  # the test's copy of switches.yaml (tests/conftest.py)
+    server_link.set_switch("timetable", True)  # the test's copy of servers.yaml (tests/conftest.py)
     stand_in = Portal()
     monkeypatch.setattr(task_registration, "portal", stand_in)
     return stand_in

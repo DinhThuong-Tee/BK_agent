@@ -48,7 +48,7 @@ def draft_save_marks(args: NoArguments) -> Draft:
     before the student confirms, and a mark other than the saved one needs «chốt thay thế»."""
     attempts = portal_marks.last()
     if attempts is None:
-        raise ToolRetry('Chưa có điểm đọc trên ctt-sis trong 30 phút qua: gọi mcp__mcp_servers__get_marks trước.')
+        raise ToolRetry('Chưa có điểm đọc trên ctt-sis trong 30 phút qua: gọi mcp__academic__get_marks trước.')
     intent, note = portal_marks.save_intent(attempts)
     if intent is None:
         raise ToolStop(note)
@@ -59,7 +59,7 @@ DRAFT_SAVE_MARKS = AgentTool(
     name='draft_save_marks',
     description=('CHỈ khi sinh viên yêu cầu lưu điểm vừa đọc trên ctt-sis vào hồ sơ học tập (để tính CPA khi không đọc '
                  'được cổng): lập bản nháp lưu mỗi môn một dòng với lần điểm chữ cao nhất, dừng ở thẻ xác nhận; KHÔNG '
-                 'lưu. Cần mcp__mcp_servers__get_marks trong 30 phút qua. Không có arguments.'),
+                 'lưu. Cần mcp__academic__get_marks trong 30 phút qua. Không có arguments.'),
     arguments=NoArguments,
     run=draft_save_marks,
     title=lambda arguments: 'Lập bản nháp lưu điểm vào hồ sơ học tập',

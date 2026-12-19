@@ -11,8 +11,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_manifests_are_the_servers_tool_folders():
     found = server_link.manifests()
-    folders = {path.parent.name for path in (ROOT / "mcp_servers" / "tools").glob("*/tool.yaml")}
-    assert set(found) == folders and "ping" in found
+    folders = {path.parent.name: path.parent.parent.name for path in (ROOT / "mcp_servers" / "tools").glob("*/*/tool.yaml")
+               if not path.parent.parent.name.startswith("_")}
+    assert set(found) == set(folders) and "ping" in found
+    assert all(found[name]["server"] == server for name, server in folders.items())
+    assert server_link.server_names() == set(folders.values()) == set(server_link.servers())
     assert server_link.manifests() is found  # read again only when a file changes
 
 

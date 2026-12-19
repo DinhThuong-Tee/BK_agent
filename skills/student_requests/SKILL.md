@@ -22,11 +22,11 @@ Chọn mẫu, điền thông tin và xem trước đơn/email với đầu mối
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__list_request_templates` | — | Danh sách mẫu đơn; mail chỉ gửi trên thẻ «Xác nhận gửi», không qua MCP |
+| 1 | `mcp__documents__list_request_templates` | — | Danh sách mẫu đơn; mail chỉ gửi trên thẻ «Xác nhận gửi», không qua MCP |
 
 | error_code | Làm gì |
 |---|---|
@@ -39,7 +39,7 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/student_requests/scripts/student_requests.py` | `mcp__mcp_servers__list_request_templates` |
+| `skills/student_requests/scripts/student_requests.py` | `mcp__documents__list_request_templates` |
 
 ## Khi nào dùng
 

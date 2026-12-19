@@ -2,15 +2,18 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { McpServerPanel } from "./McpServerPanel";
 
-const tool = (name: string, group: string, drafts = false, served: boolean | null = true) => ({
-  name, full_name: `mcp__mcp_servers__${name}`, title: name, description: `Mô tả ${name}`, skills: [], group,
+const tool = (name: string, server: string, drafts = false, served: boolean | null = true, always = false) => ({
+  name, full_name: `mcp__${server}__${name}`, title: name, description: `Mô tả ${name}`, skills: [], server, always,
   runs: "local", drafts, read_only: !drafts, served });
+const sub = (name: string, title: string, external: boolean, description = "") => ({
+  name, title, description, external, url: `http://127.0.0.1:8001/mcp/${name}` });
 const STATE = {
-  name: "mcp_servers", url: "http://127.0.0.1:8001/mcp", always: "Luôn gọi được",
+  name: "mcp_servers", url: "http://127.0.0.1:8001/mcp",
   status: { running: true, ready: true, version: "1.0.0", served: 3, rejected: [], app_upstream: null },
-  tools: [tool("ping", ""), tool("get_gpa", "academic_progress"), tool("draft_registration", "academic_registration", true)],
-  groups: [{ name: "academic_progress", title: "Tiến độ học tập", description: "Đọc GPA", external: false },
-           { name: "academic_registration", title: "Đăng ký học HUST", description: "", external: true }],
+  tools: [tool("ping", "system", false, true, true), tool("get_gpa", "academic"),
+          tool("draft_registration", "timetable", true)],
+  servers: [sub("academic", "Điểm và tiến độ học tập", false, "Đọc GPA"), sub("timetable", "Thời khóa biểu", true),
+            sub("system", "Lõi BK-Agent", false)],
 };
 
 type Seen = { url: string; init?: RequestInit };
@@ -30,21 +33,23 @@ function server(routes: Record<string, () => unknown>) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("McpServerPanel", () => {
-  it("shows that the server runs and lists its tools by switch group", async () => {
+  it("shows that the server runs and lists its tools by sub-server", async () => {
     server({ "GET /v1/mcp/server": () => STATE });
     render(<McpServerPanel onMessage={() => {}} />);
-    expect(await screen.findByText("Đang chạy · 3/3 tool được phục vụ · phiên bản 1.0.0")).toBeTruthy();
-    expect(screen.getByText("3 tool")).toBeTruthy();
-    const progress = screen.getByRole("region", { name: "Nhóm academic_progress" });
-    expect(within(progress).getByText("mcp__mcp_servers__get_gpa")).toBeTruthy();
-    expect(within(progress).getByText("chỉ đọc")).toBeTruthy();
-    expect((within(progress).getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
-    const registration = screen.getByRole("region", { name: "Nhóm academic_registration" });
-    expect(within(registration).getByText("nháp · cần duyệt")).toBeTruthy();
-    expect((within(registration).getByRole("checkbox") as HTMLInputElement).checked).toBe(true);
-    const always = screen.getByRole("region", { name: "Nhóm luôn gọi được" });
-    expect(within(always).getByText("mcp__mcp_servers__ping")).toBeTruthy();
-    expect(within(always).queryByRole("checkbox")).toBeNull();
+    expect(await screen.findByText("Đang chạy · 3 server con · 3/3 tool được phục vụ · phiên bản 1.0.0")).toBeTruthy();
+    const academic = screen.getByRole("region", { name: "Server con academic" });
+    expect(within(academic).getByText("Đọc GPA")).toBeTruthy();
+    expect(within(academic).getByText("http://127.0.0.1:8001/mcp/academic")).toBeTruthy();
+    expect(within(academic).getByText("1 tool")).toBeTruthy();
+    expect(within(academic).getByText("mcp__academic__get_gpa")).toBeTruthy();
+    expect(within(academic).getByText("chỉ đọc")).toBeTruthy();
+    expect((within(academic).getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
+    const timetable = screen.getByRole("region", { name: "Server con timetable" });
+    expect(within(timetable).getByText("nháp · cần duyệt")).toBeTruthy();
+    expect((within(timetable).getByRole("checkbox") as HTMLInputElement).checked).toBe(true);
+    const system = screen.getByRole("region", { name: "Server con system" });
+    expect(within(system).getByText("mcp__system__ping")).toBeTruthy();
+    expect(within(system).getByText("luôn gọi được")).toBeTruthy();
     expect(screen.queryByText("Mô tả get_gpa")).toBeNull();  // the list shows only the tool's name, as the page does
   });
 
@@ -63,20 +68,26 @@ describe("McpServerPanel", () => {
     expect(screen.getByText(/inputSchema sai/)).toBeTruthy();
   });
 
-  it("turns a group's switch on and copies the connect command", async () => {
+  it("turns a sub-server's switch on and copies the connect commands", async () => {
     const said: string[] = [];
     const seen = server({ "GET /v1/mcp/server": () => STATE,
-      "PUT /v1/mcp/server/switches/academic_progress": () => STATE.groups[0] });
+      "PUT /v1/mcp/server/switches/academic": () => STATE.servers[0] });
     const writeText = vi.fn();
     Object.assign(navigator, { clipboard: { writeText } });
     render(<McpServerPanel onMessage={text => said.push(text)} />);
-    const progress = await screen.findByRole("region", { name: "Nhóm academic_progress" });
-    fireEvent.click(within(progress).getByRole("checkbox"));
-    await waitFor(() => expect(said).toContain("Agent ngoài đã gọi được nhóm academic_progress."));
+    const academic = await screen.findByRole("region", { name: "Server con academic" });
+    fireEvent.click(within(academic).getByRole("checkbox"));
+    await waitFor(() => expect(said).toContain("Agent ngoài đã gọi được server con academic."));
     const put = seen.find(item => item.init?.method === "PUT");
     expect(JSON.parse(String(put?.init?.body))).toEqual({ external: true });
+    fireEvent.click(within(academic).getByRole("button", { name: "Sao chép lệnh" }));
+    expect(writeText).toHaveBeenCalledWith("claude mcp add --transport http academic http://127.0.0.1:8001/mcp/academic");
     fireEvent.click(screen.getByRole("button", { name: "Sao chép lệnh kết nối" }));
-    expect(writeText).toHaveBeenCalledWith("claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp");
+    expect(writeText).toHaveBeenLastCalledWith([
+      "claude mcp add --transport http academic http://127.0.0.1:8001/mcp/academic",
+      "claude mcp add --transport http timetable http://127.0.0.1:8001/mcp/timetable",
+      "claude mcp add --transport http system http://127.0.0.1:8001/mcp/system",
+    ].join("\n"));
   });
 
   it("says when the page cannot read the server", async () => {

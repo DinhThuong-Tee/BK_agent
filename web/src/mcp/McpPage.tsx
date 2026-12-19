@@ -228,8 +228,8 @@ export function McpPage() {
       <section className="connections-panel">
         <div className="connections-content">
           <div className="connections-heading"><div>
-            <p className="section-label">CHUẨN HÓA TOOL</p><h1>MCP</h1>
-            <p>Quản lý MCP server và MCP tool: chuẩn hóa API của app thành tool mà agent nào cũng gọi được.</p>
+            <h1>MCP</h1>
+            <p>Quản lý MCP server và MCP tool.</p>
           </div></div>
           <Explainer />
           <Approvals calls={calls} busy={busy} onStep={step} />

@@ -26,6 +26,8 @@ import os
 os.environ["CHAT_DATABASE_URL"] = ""  # set before app.core.settings loads .env, as tests/conftest.py does
 os.environ["LANGFUSE_ENABLED"] = "false"
 os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+# No memory review, skill review or dreaming after the eval's turns: more paid calls, and they write the memory.
+os.environ["MEMORY_BACKGROUND"] = "false"
 
 import argparse  # noqa: E402
 import dataclasses  # noqa: E402
@@ -33,6 +35,7 @@ import functools  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
 import re  # noqa: E402
+import shutil  # noqa: E402
 import statistics  # noqa: E402
 import sys  # noqa: E402
 import tempfile  # noqa: E402
@@ -75,15 +78,19 @@ def isolate(stack: ExitStack, base: Path) -> None:
     from app.skill_runtime.personal_calendar import telegram_calendar
     from mcp_servers.services.study_profile import private_graph
     from app.core.agent import prompt_builder
+    from app.core.memory import store as memory_store
     from app.core.persona import personalization
 
     data = base / "data"
     data.mkdir(parents=True)
+    # A copy of the owner's memory: the prompt holds what the app's holds, and the ``memory`` tool writes only here.
+    if memory_store.MEMORY_DIR.is_dir():
+        shutil.copytree(memory_store.MEMORY_DIR, data / "memories")
     (base / "user_skills").mkdir()
     for target, name, value in [
         (skills, "SKILL_ROOT", base / "user_skills"), (sandbox, "RUNTIME_ROOT", data / "python-wasi"),
         (personalization, "SETTINGS_FILE", data / "personalization.json"),
-        (prompt_builder, "SOUL_FILE", data / "SOUL.md"),
+        (prompt_builder, "SOUL_FILE", data / "SOUL.md"), (memory_store, "MEMORY_DIR", data / "memories"),
         (google_calendar, "CLIENT_FILE", data / "google-calendar-client.json"),
         (google_calendar, "TOKEN_FILE", data / "google-calendar-token.bin"),
         (telegram_calendar, "TOKEN_FILE", data / "telegram-token.bin"),
@@ -466,7 +473,7 @@ def main() -> int:
         from app.main import app
         from app.core.mcp import server_link
         from mcp_servers.core import in_process
-        # The tools named mcp__mcp_servers__<tool> reach the MCP server in this process, never the real :8001/:8000.
+        # The tools named mcp__<sub-server>__<tool> reach the MCP server in this process, never the real :8001/:8000.
         server = in_process.client(app, Path(directory) / "mcp-results", server_link.KEY)
         stack.enter_context(patch.dict(server_link._state, {"client": server}))
         client = stack.enter_context(TestClient(app))

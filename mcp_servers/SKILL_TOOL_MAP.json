@@ -19,19 +19,19 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__get_gpa",
+          "tool": "mcp__academic__get_gpa",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__get_marks",
+          "tool": "mcp__academic__get_marks",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__get_program",
+          "tool": "mcp__academic__get_program",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__estimate_progress",
+          "tool": "mcp__academic__estimate_progress",
           "params": []
         }
       ],
@@ -46,7 +46,7 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__plan_classes",
+          "tool": "mcp__timetable__plan_classes",
           "params": [
             "course_codes",
             "semester",
@@ -55,7 +55,7 @@
           ]
         },
         {
-          "tool": "mcp__mcp_servers__draft_registration",
+          "tool": "mcp__timetable__draft_registration",
           "params": [
             "operation",
             "kind",
@@ -72,7 +72,7 @@
       "tools": [],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__ping",
+          "tool": "mcp__system__ping",
           "params": []
         }
       ],
@@ -88,11 +88,11 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__list_user_skills",
+          "tool": "mcp__system__list_user_skills",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__list_skills",
+          "tool": "mcp__system__list_skills",
           "params": []
         }
       ],
@@ -108,7 +108,7 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__ocr_image",
+          "tool": "mcp__documents__ocr_image",
           "params": [
             "image_base64"
           ]
@@ -129,7 +129,7 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__read_schedule",
+          "tool": "mcp__calendar__read_schedule",
           "params": [
             "from_day",
             "to_day",
@@ -137,7 +137,7 @@
           ]
         },
         {
-          "tool": "mcp__mcp_servers__find_free_slots",
+          "tool": "mcp__calendar__find_free_slots",
           "params": [
             "from_day",
             "to_day",
@@ -147,15 +147,15 @@
           ]
         },
         {
-          "tool": "mcp__mcp_servers__reminder_channels",
+          "tool": "mcp__calendar__reminder_channels",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__export_ics",
+          "tool": "mcp__calendar__export_ics",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__draft_calendar_change",
+          "tool": "mcp__calendar__draft_calendar_change",
           "params": [
             "operation",
             "events",
@@ -163,7 +163,7 @@
           ]
         },
         {
-          "tool": "mcp__mcp_servers__draft_google_copy",
+          "tool": "mcp__calendar__draft_google_copy",
           "params": [
             "query"
           ]
@@ -180,13 +180,13 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__search_regulations",
+          "tool": "mcp__documents__search_regulations",
           "params": [
             "query"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__get_source_document",
+          "tool": "mcp__documents__get_source_document",
           "params": [
             "source",
             "passage"
@@ -203,7 +203,7 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__list_request_templates",
+          "tool": "mcp__documents__list_request_templates",
           "params": []
         }
       ],
@@ -215,17 +215,17 @@
       "tools": [],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__read_memory",
+          "tool": "mcp__profile__read_memory",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__school_week",
+          "tool": "mcp__system__school_week",
           "params": [
             "day"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__list_skills",
+          "tool": "mcp__system__list_skills",
           "params": []
         }
       ],
@@ -245,17 +245,17 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__read_graph",
+          "tool": "mcp__profile__read_graph",
           "params": [
             "query"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__upcoming_deadlines",
+          "tool": "mcp__profile__upcoming_deadlines",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__check_registration",
+          "tool": "mcp__profile__check_registration",
           "params": [
             "course_codes",
             "semester"
@@ -275,23 +275,23 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__list_projects",
+          "tool": "mcp__documents__list_projects",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__get_project",
+          "tool": "mcp__documents__get_project",
           "params": [
             "project_id"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__list_project_documents",
+          "tool": "mcp__documents__list_project_documents",
           "params": [
             "project_id"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__search_project_documents",
+          "tool": "mcp__documents__search_project_documents",
           "params": [
             "project_id",
             "question",
@@ -314,41 +314,41 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__school_week",
+          "tool": "mcp__system__school_week",
           "params": [
             "day"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__read_timetable",
+          "tool": "mcp__timetable__read_timetable",
           "params": [
             "query"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__classes_on",
+          "tool": "mcp__timetable__classes_on",
           "params": [
             "when"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__compare_timetable",
+          "tool": "mcp__timetable__compare_timetable",
           "params": [
             "semester"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__read_portal_timetable",
+          "tool": "mcp__timetable__read_portal_timetable",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__draft_portal_timetable_calendar",
+          "tool": "mcp__timetable__draft_portal_timetable_calendar",
           "params": [
             "codes"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__draft_portal_timetable_refresh",
+          "tool": "mcp__timetable__draft_portal_timetable_refresh",
           "params": []
         }
       ],
@@ -366,17 +366,17 @@
       ],
       "steps": [
         {
-          "tool": "mcp__mcp_servers__find_place",
+          "tool": "mcp__campus__find_place",
           "params": [
             "text"
           ]
         },
         {
-          "tool": "mcp__mcp_servers__next_class",
+          "tool": "mcp__campus__next_class",
           "params": []
         },
         {
-          "tool": "mcp__mcp_servers__get_directions",
+          "tool": "mcp__campus__get_directions",
           "params": [
             "destination",
             "origin"
@@ -387,60 +387,63 @@
     }
   },
   "tools": {
-    "check_registration": {
-      "full_name": "mcp__mcp_servers__check_registration",
-      "title": "Kiểm điều kiện đăng ký",
+    "estimate_progress": {
+      "full_name": "mcp__academic__estimate_progress",
+      "title": "Tính tiến độ học tập từ hồ sơ",
       "skills": [
-        "study-profile"
+        "academic-progress"
       ],
       "runs": "local",
       "approval": "none",
-      "switch": "study_profile",
-      "params": [
-        "course_codes",
-        "semester"
-      ],
-      "required": [
-        "course_codes"
-      ]
-    },
-    "classes_on": {
-      "full_name": "mcp__mcp_servers__classes_on",
-      "title": "Lịch học đã lưu theo ngày",
-      "skills": [
-        "timetable-lookup"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "timetable_lookup",
-      "params": [
-        "when"
-      ],
+      "server": "academic",
+      "params": [],
       "required": []
     },
-    "compare_timetable": {
-      "full_name": "mcp__mcp_servers__compare_timetable",
-      "title": "Đối chiếu lịch học với file TKB",
+    "get_gpa": {
+      "full_name": "mcp__academic__get_gpa",
+      "title": "Bảng điểm tổng hợp trên QLĐT",
       "skills": [
-        "timetable-lookup"
+        "academic-progress"
       ],
-      "runs": "local",
+      "runs": "app",
       "approval": "none",
-      "switch": "timetable_lookup",
-      "params": [
-        "semester"
+      "server": "academic",
+      "params": [],
+      "required": []
+    },
+    "get_marks": {
+      "full_name": "mcp__academic__get_marks",
+      "title": "Điểm từng môn trên ctt-sis",
+      "skills": [
+        "academic-progress"
       ],
+      "runs": "app",
+      "approval": "none",
+      "server": "academic",
+      "params": [],
+      "required": []
+    },
+    "get_program": {
+      "full_name": "mcp__academic__get_program",
+      "title": "Chương trình đào tạo trên ctt-sis",
+      "skills": [
+        "academic-progress"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "academic",
+      "params": [],
       "required": []
     },
     "draft_calendar_change": {
-      "full_name": "mcp__mcp_servers__draft_calendar_change",
+      "full_name": "mcp__calendar__draft_calendar_change",
       "title": "Thêm / sửa / xóa lịch (chờ duyệt)",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "draft",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [
         "all_matches",
         "calendar_provider",
@@ -457,95 +460,40 @@
       ]
     },
     "draft_google_copy": {
-      "full_name": "mcp__mcp_servers__draft_google_copy",
+      "full_name": "mcp__calendar__draft_google_copy",
       "title": "Đưa lịch nhắc lên Google (chờ duyệt)",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "draft",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [
         "query"
       ],
       "required": []
     },
-    "draft_portal_timetable_calendar": {
-      "full_name": "mcp__mcp_servers__draft_portal_timetable_calendar",
-      "title": "Đưa thời khóa biểu QLĐT vào lịch (chờ duyệt)",
-      "skills": [
-        "timetable-lookup"
-      ],
-      "runs": "app",
-      "approval": "draft",
-      "switch": "timetable_lookup",
-      "params": [
-        "codes"
-      ],
-      "required": []
-    },
-    "draft_portal_timetable_refresh": {
-      "full_name": "mcp__mcp_servers__draft_portal_timetable_refresh",
-      "title": "Sửa lịch học theo QLĐT (chờ duyệt)",
-      "skills": [
-        "timetable-lookup"
-      ],
-      "runs": "app",
-      "approval": "draft",
-      "switch": "timetable_lookup",
-      "params": [],
-      "required": []
-    },
-    "draft_registration": {
-      "full_name": "mcp__mcp_servers__draft_registration",
-      "title": "Đăng ký / hủy lớp, học phần (chờ duyệt)",
-      "skills": [
-        "academic-registration"
-      ],
-      "runs": "app",
-      "approval": "draft",
-      "switch": "academic_registration",
-      "params": [
-        "items",
-        "kind",
-        "operation",
-        "semester"
-      ],
-      "required": []
-    },
-    "estimate_progress": {
-      "full_name": "mcp__mcp_servers__estimate_progress",
-      "title": "Tính tiến độ học tập từ hồ sơ",
-      "skills": [
-        "academic-progress"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "academic_progress",
-      "params": [],
-      "required": []
-    },
     "export_ics": {
-      "full_name": "mcp__mcp_servers__export_ics",
+      "full_name": "mcp__calendar__export_ics",
       "title": "Xuất lịch học (.ics)",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [],
       "required": []
     },
     "find_free_slots": {
-      "full_name": "mcp__mcp_servers__find_free_slots",
+      "full_name": "mcp__calendar__find_free_slots",
       "title": "Tìm giờ trống",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [
         "duration_minutes",
         "from_day",
@@ -561,272 +509,15 @@
         "duration_minutes"
       ]
     },
-    "find_place": {
-      "full_name": "mcp__mcp_servers__find_place",
-      "title": "Tìm địa điểm trong khu Bách khoa",
-      "skills": [
-        "wayfinding"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "wayfinding",
-      "params": [
-        "text"
-      ],
-      "required": [
-        "text"
-      ]
-    },
-    "get_directions": {
-      "full_name": "mcp__mcp_servers__get_directions",
-      "title": "Chỉ đường đi bộ trong khu Bách khoa",
-      "skills": [
-        "wayfinding"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "wayfinding",
-      "params": [
-        "destination",
-        "origin"
-      ],
-      "required": [
-        "destination"
-      ]
-    },
-    "get_gpa": {
-      "full_name": "mcp__mcp_servers__get_gpa",
-      "title": "Bảng điểm tổng hợp trên QLĐT",
-      "skills": [
-        "academic-progress"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "academic_progress",
-      "params": [],
-      "required": []
-    },
-    "get_marks": {
-      "full_name": "mcp__mcp_servers__get_marks",
-      "title": "Điểm từng môn trên ctt-sis",
-      "skills": [
-        "academic-progress"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "academic_progress",
-      "params": [],
-      "required": []
-    },
-    "get_program": {
-      "full_name": "mcp__mcp_servers__get_program",
-      "title": "Chương trình đào tạo trên ctt-sis",
-      "skills": [
-        "academic-progress"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "academic_progress",
-      "params": [],
-      "required": []
-    },
-    "get_project": {
-      "full_name": "mcp__mcp_servers__get_project",
-      "title": "Thông tin một dự án học tập",
-      "skills": [
-        "study-projects"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "study_projects",
-      "params": [
-        "project_id"
-      ],
-      "required": [
-        "project_id"
-      ]
-    },
-    "get_source_document": {
-      "full_name": "mcp__mcp_servers__get_source_document",
-      "title": "Văn bản nguồn của quy chế",
-      "skills": [
-        "student-qa"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "student_qa",
-      "params": [
-        "passage",
-        "source"
-      ],
-      "required": [
-        "source"
-      ]
-    },
-    "list_project_documents": {
-      "full_name": "mcp__mcp_servers__list_project_documents",
-      "title": "Tài liệu của một dự án",
-      "skills": [
-        "study-projects"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "study_projects",
-      "params": [
-        "project_id"
-      ],
-      "required": [
-        "project_id"
-      ]
-    },
-    "list_projects": {
-      "full_name": "mcp__mcp_servers__list_projects",
-      "title": "Danh sách dự án học tập",
-      "skills": [
-        "study-projects"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "study_projects",
-      "params": [],
-      "required": []
-    },
-    "list_request_templates": {
-      "full_name": "mcp__mcp_servers__list_request_templates",
-      "title": "Mẫu đơn và email sinh viên",
-      "skills": [
-        "student-requests"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "student_requests",
-      "params": [],
-      "required": []
-    },
-    "list_skills": {
-      "full_name": "mcp__mcp_servers__list_skills",
-      "title": "Danh sách skill của BK-Agent",
-      "skills": [],
-      "runs": "app",
-      "approval": "none",
-      "switch": "bk_agent",
-      "params": [],
-      "required": []
-    },
-    "list_user_skills": {
-      "full_name": "mcp__mcp_servers__list_user_skills",
-      "title": "Skill mở rộng đang bật",
-      "skills": [
-        "custom-skills"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "custom_skills",
-      "params": [],
-      "required": []
-    },
-    "next_class": {
-      "full_name": "mcp__mcp_servers__next_class",
-      "title": "Lớp tiếp theo",
-      "skills": [
-        "wayfinding"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "wayfinding",
-      "params": [],
-      "required": []
-    },
-    "ocr_image": {
-      "full_name": "mcp__mcp_servers__ocr_image",
-      "title": "Đọc chữ trong ảnh",
-      "skills": [
-        "document-reader"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "document_reader",
-      "params": [
-        "image_base64"
-      ],
-      "required": [
-        "image_base64"
-      ]
-    },
-    "ping": {
-      "full_name": "mcp__mcp_servers__ping",
-      "title": "Kiểm tra server MCP",
-      "skills": [],
-      "runs": "local",
-      "approval": "none",
-      "switch": null,
-      "params": [],
-      "required": []
-    },
-    "plan_classes": {
-      "full_name": "mcp__mcp_servers__plan_classes",
-      "title": "Xếp lớp không trùng lịch",
-      "skills": [
-        "academic-registration"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "academic_registration",
-      "params": [
-        "cohort",
-        "course_codes",
-        "semester",
-        "wishes"
-      ],
-      "required": [
-        "course_codes"
-      ]
-    },
-    "read_graph": {
-      "full_name": "mcp__mcp_servers__read_graph",
-      "title": "Đọc hồ sơ học tập",
-      "skills": [
-        "study-profile"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "study_profile",
-      "params": [
-        "query"
-      ],
-      "required": []
-    },
-    "read_memory": {
-      "full_name": "mcp__mcp_servers__read_memory",
-      "title": "Trí nhớ dài hạn của BK-Agent",
-      "skills": [],
-      "runs": "app",
-      "approval": "none",
-      "switch": "bk_memory",
-      "params": [],
-      "required": []
-    },
-    "read_portal_timetable": {
-      "full_name": "mcp__mcp_servers__read_portal_timetable",
-      "title": "Đọc thời khóa biểu trên QLĐT",
-      "skills": [
-        "timetable-lookup"
-      ],
-      "runs": "app",
-      "approval": "none",
-      "switch": "timetable_lookup",
-      "params": [],
-      "required": []
-    },
     "read_schedule": {
-      "full_name": "mcp__mcp_servers__read_schedule",
+      "full_name": "mcp__calendar__read_schedule",
       "title": "Đọc lịch đã lưu",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [
         "from_day",
         "scope",
@@ -837,55 +528,161 @@
         "to_day"
       ]
     },
-    "read_timetable": {
-      "full_name": "mcp__mcp_servers__read_timetable",
-      "title": "Tra thời khóa biểu của Trường",
-      "skills": [
-        "timetable-lookup"
-      ],
-      "runs": "local",
-      "approval": "none",
-      "switch": "timetable_lookup",
-      "params": [
-        "query"
-      ],
-      "required": [
-        "query"
-      ]
-    },
     "reminder_channels": {
-      "full_name": "mcp__mcp_servers__reminder_channels",
+      "full_name": "mcp__calendar__reminder_channels",
       "title": "Kênh nhắc lịch",
       "skills": [
         "personal-calendar"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "personal_calendar",
+      "server": "calendar",
       "params": [],
       "required": []
     },
-    "school_week": {
-      "full_name": "mcp__mcp_servers__school_week",
-      "title": "Tra tuần học",
-      "skills": [],
+    "find_place": {
+      "full_name": "mcp__campus__find_place",
+      "title": "Tìm địa điểm trong khu Bách khoa",
+      "skills": [
+        "wayfinding"
+      ],
       "runs": "local",
       "approval": "none",
-      "switch": "bk_agent",
+      "server": "campus",
       "params": [
-        "day"
+        "text"
       ],
+      "required": [
+        "text"
+      ]
+    },
+    "get_directions": {
+      "full_name": "mcp__campus__get_directions",
+      "title": "Chỉ đường đi bộ trong khu Bách khoa",
+      "skills": [
+        "wayfinding"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "campus",
+      "params": [
+        "destination",
+        "origin"
+      ],
+      "required": [
+        "destination"
+      ]
+    },
+    "next_class": {
+      "full_name": "mcp__campus__next_class",
+      "title": "Lớp tiếp theo",
+      "skills": [
+        "wayfinding"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "campus",
+      "params": [],
       "required": []
     },
+    "get_project": {
+      "full_name": "mcp__documents__get_project",
+      "title": "Thông tin một dự án học tập",
+      "skills": [
+        "study-projects"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "documents",
+      "params": [
+        "project_id"
+      ],
+      "required": [
+        "project_id"
+      ]
+    },
+    "get_source_document": {
+      "full_name": "mcp__documents__get_source_document",
+      "title": "Văn bản nguồn của quy chế",
+      "skills": [
+        "student-qa"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "documents",
+      "params": [
+        "passage",
+        "source"
+      ],
+      "required": [
+        "source"
+      ]
+    },
+    "list_project_documents": {
+      "full_name": "mcp__documents__list_project_documents",
+      "title": "Tài liệu của một dự án",
+      "skills": [
+        "study-projects"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "documents",
+      "params": [
+        "project_id"
+      ],
+      "required": [
+        "project_id"
+      ]
+    },
+    "list_projects": {
+      "full_name": "mcp__documents__list_projects",
+      "title": "Danh sách dự án học tập",
+      "skills": [
+        "study-projects"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "documents",
+      "params": [],
+      "required": []
+    },
+    "list_request_templates": {
+      "full_name": "mcp__documents__list_request_templates",
+      "title": "Mẫu đơn và email sinh viên",
+      "skills": [
+        "student-requests"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "documents",
+      "params": [],
+      "required": []
+    },
+    "ocr_image": {
+      "full_name": "mcp__documents__ocr_image",
+      "title": "Đọc chữ trong ảnh",
+      "skills": [
+        "document-reader"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "documents",
+      "params": [
+        "image_base64"
+      ],
+      "required": [
+        "image_base64"
+      ]
+    },
     "search_project_documents": {
-      "full_name": "mcp__mcp_servers__search_project_documents",
+      "full_name": "mcp__documents__search_project_documents",
       "title": "Tìm trong tài liệu dự án",
       "skills": [
         "study-projects"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "study_projects",
+      "server": "documents",
       "params": [
         "limit",
         "project_id",
@@ -897,14 +694,14 @@
       ]
     },
     "search_regulations": {
-      "full_name": "mcp__mcp_servers__search_regulations",
+      "full_name": "mcp__documents__search_regulations",
       "title": "Tra cứu quy chế sinh viên",
       "skills": [
         "student-qa"
       ],
       "runs": "app",
       "approval": "none",
-      "switch": "student_qa",
+      "server": "documents",
       "params": [
         "query"
       ],
@@ -912,17 +709,220 @@
         "query"
       ]
     },
+    "check_registration": {
+      "full_name": "mcp__profile__check_registration",
+      "title": "Kiểm điều kiện đăng ký",
+      "skills": [
+        "study-profile"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "profile",
+      "params": [
+        "course_codes",
+        "semester"
+      ],
+      "required": [
+        "course_codes"
+      ]
+    },
+    "read_graph": {
+      "full_name": "mcp__profile__read_graph",
+      "title": "Đọc hồ sơ học tập",
+      "skills": [
+        "study-profile"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "profile",
+      "params": [
+        "query"
+      ],
+      "required": []
+    },
+    "read_memory": {
+      "full_name": "mcp__profile__read_memory",
+      "title": "Trí nhớ dài hạn của BK-Agent",
+      "skills": [],
+      "runs": "app",
+      "approval": "none",
+      "server": "profile",
+      "params": [],
+      "required": []
+    },
     "upcoming_deadlines": {
-      "full_name": "mcp__mcp_servers__upcoming_deadlines",
+      "full_name": "mcp__profile__upcoming_deadlines",
       "title": "Hạn sắp tới",
       "skills": [
         "study-profile"
       ],
       "runs": "local",
       "approval": "none",
-      "switch": "study_profile",
+      "server": "profile",
       "params": [],
       "required": []
+    },
+    "list_skills": {
+      "full_name": "mcp__system__list_skills",
+      "title": "Danh sách skill của BK-Agent",
+      "skills": [],
+      "runs": "app",
+      "approval": "none",
+      "server": "system",
+      "params": [],
+      "required": []
+    },
+    "list_user_skills": {
+      "full_name": "mcp__system__list_user_skills",
+      "title": "Skill mở rộng đang bật",
+      "skills": [
+        "custom-skills"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "system",
+      "params": [],
+      "required": []
+    },
+    "ping": {
+      "full_name": "mcp__system__ping",
+      "title": "Kiểm tra server MCP",
+      "skills": [],
+      "runs": "local",
+      "approval": "none",
+      "server": "system",
+      "params": [],
+      "required": []
+    },
+    "school_week": {
+      "full_name": "mcp__system__school_week",
+      "title": "Tra tuần học",
+      "skills": [],
+      "runs": "local",
+      "approval": "none",
+      "server": "system",
+      "params": [
+        "day"
+      ],
+      "required": []
+    },
+    "classes_on": {
+      "full_name": "mcp__timetable__classes_on",
+      "title": "Lịch học đã lưu theo ngày",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "timetable",
+      "params": [
+        "when"
+      ],
+      "required": []
+    },
+    "compare_timetable": {
+      "full_name": "mcp__timetable__compare_timetable",
+      "title": "Đối chiếu lịch học với file TKB",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "timetable",
+      "params": [
+        "semester"
+      ],
+      "required": []
+    },
+    "draft_portal_timetable_calendar": {
+      "full_name": "mcp__timetable__draft_portal_timetable_calendar",
+      "title": "Đưa thời khóa biểu QLĐT vào lịch (chờ duyệt)",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "app",
+      "approval": "draft",
+      "server": "timetable",
+      "params": [
+        "codes"
+      ],
+      "required": []
+    },
+    "draft_portal_timetable_refresh": {
+      "full_name": "mcp__timetable__draft_portal_timetable_refresh",
+      "title": "Sửa lịch học theo QLĐT (chờ duyệt)",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "app",
+      "approval": "draft",
+      "server": "timetable",
+      "params": [],
+      "required": []
+    },
+    "draft_registration": {
+      "full_name": "mcp__timetable__draft_registration",
+      "title": "Đăng ký / hủy lớp, học phần (chờ duyệt)",
+      "skills": [
+        "academic-registration"
+      ],
+      "runs": "app",
+      "approval": "draft",
+      "server": "timetable",
+      "params": [
+        "items",
+        "kind",
+        "operation",
+        "semester"
+      ],
+      "required": []
+    },
+    "plan_classes": {
+      "full_name": "mcp__timetable__plan_classes",
+      "title": "Xếp lớp không trùng lịch",
+      "skills": [
+        "academic-registration"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "timetable",
+      "params": [
+        "cohort",
+        "course_codes",
+        "semester",
+        "wishes"
+      ],
+      "required": [
+        "course_codes"
+      ]
+    },
+    "read_portal_timetable": {
+      "full_name": "mcp__timetable__read_portal_timetable",
+      "title": "Đọc thời khóa biểu trên QLĐT",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "app",
+      "approval": "none",
+      "server": "timetable",
+      "params": [],
+      "required": []
+    },
+    "read_timetable": {
+      "full_name": "mcp__timetable__read_timetable",
+      "title": "Tra thời khóa biểu của Trường",
+      "skills": [
+        "timetable-lookup"
+      ],
+      "runs": "local",
+      "approval": "none",
+      "server": "timetable",
+      "params": [
+        "query"
+      ],
+      "required": [
+        "query"
+      ]
     }
   }
 }

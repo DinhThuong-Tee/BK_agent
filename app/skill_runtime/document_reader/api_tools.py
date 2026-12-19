@@ -1,6 +1,6 @@
 """The OCR as an API / MCP tool (``Skill.api_tools``; tools of mcp_servers in mcp_servers/tools/, docs/mcp_plan.md M1, Q4).
 
-Deprecated: the server mcp_servers has ``ocr_image`` (mcp_servers/tools/ocr_image/, bước 4e of
+Deprecated: the server mcp_servers has ``ocr_image`` (mcp_servers/tools/documents/ocr_image/, bước 4e of
 docs/mcp_server_plan.md), the same reading; this stays until the agent loop calls that server (4h).
 
 Only the local Tesseract reads the image (``ocr.read_image_bytes(allow_remote=False)``): an image sent through MCP is

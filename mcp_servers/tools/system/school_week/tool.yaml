@@ -1,0 +1,42 @@
+name: school_week
+title: Tra tuần học
+version: 1.0.0
+description: >
+  Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày
+  nghỉ trong tuần đó, theo kế hoạch năm học chính thức (config/school_calendar.yaml). day bỏ trống = hôm nay. Ngày
+  ngoài mọi năm học có kế hoạch thì found=false và text nói vậy. Chỉ đọc, không cần app đang chạy. Tool lõi của
+  BK-Agent, không thuộc skill nào.
+endpoint: { method: POST, path: /tools/school_week }
+handler: handler:run
+upstream: "logic: app/core/mcp/core_tools.school_week (app/core/school_calendar, config/school_calendar.yaml)"
+inputSchema:
+  type: object
+  properties:
+    day: { type: [string, "null"], pattern: '^\d{4}-\d{2}-\d{2}$', description: YYYY-MM-DD; bỏ trống = hôm nay }
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    day: { type: string }
+    school_year: { type: string }
+    week: { type: integer }
+    days_off: { type: object }
+    text: { type: string }
+  required: [found, day, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 10
+runs: local
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 6
+  description: Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các
+    ngày nghỉ trong tuần đó, theo kế hoạch năm học chính thức.
+  inputSchema:
+    type: object
+    properties:
+      day:
+        type: string
+        description: Ngày cần tra; bỏ trống = hôm nay; định dạng YYYY-MM-DD
+    additionalProperties: false

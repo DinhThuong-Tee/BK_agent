@@ -358,7 +358,7 @@ class NoArguments(agent_answer.agent_tools.Arguments):
 
 @pytest.fixture
 def marks_tool(monkeypatch):
-    """A verbatim read (like mcp__mcp_servers__get_marks) next to the skills' own tools."""
+    """A verbatim read (like mcp__academic__get_marks) next to the skills' own tools."""
     from app.core.skills.api import AgentTool
     tool = AgentTool(name='read_marks', description='Đọc điểm.', arguments=NoArguments,
                      run=lambda args: {'text': MARKS}, title=lambda arguments: 'Đọc điểm',
@@ -420,7 +420,7 @@ def test_a_failed_tool_call_reaches_the_answer_model_with_its_message(main_path,
     """The model was asked what a tool reported and said "no error came back" (live trace 2026-12-17, the same two
     calls): the failed call's message, as the mcp_servers server refused it, now reaches it."""
     writer = Writer(monkeypatch, text='Ngày sai định dạng nên tool báo lỗi; 24/12/2026 là tuần 17.')
-    tool = 'mcp__mcp_servers__school_week'
+    tool = 'mcp__system__school_week'
     result, state = run(monkeypatch, (tool, {'day': 'ngay-khong-hop-le'}), (tool, {'day': '2026-12-24'}),
                         ('finish', {}), goal='Gọi school_week với ngày sai xem báo lỗi gì, rồi với 2026-12-24')
     assert result.task_status == 'done' and state['agent_run']['status'] == 'completed'  # the run went on

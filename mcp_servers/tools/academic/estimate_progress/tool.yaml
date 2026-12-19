@@ -1,0 +1,37 @@
+name: estimate_progress
+title: Tính tiến độ học tập từ hồ sơ
+version: 1.0.0
+description: >
+  Tính CPA, tín chỉ đã tính và tín chỉ tích lũy từ điểm sinh viên đã lưu trong hồ sơ học tập, theo bảng quy đổi và
+  quy tắc CPA của quy chế hiện hành trong kho văn bản (có trích nguồn). Dùng khi sinh viên hỏi CPA/tiến độ mà không
+  cần số liệu chính thức, hoặc khi cổng QLĐT không đọc được. Không phải số liệu chính thức của Trường; không mở cổng
+  QLĐT (số liệu trên cổng: get_gpa). Nêu lại các giả định trong text khi trả lời; found=false thì text nói thiếu dữ
+  kiện gì. Được dùng bởi skill: academic-progress.
+skills: [academic-progress]
+endpoint: { method: POST, path: /tools/estimate_progress }
+handler: handler:run
+upstream: "logic: mcp_servers/services/academic_progress/progress.answer; đọc data/private_graph.sqlite3 và kho văn bản input/"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Bảng tính, giả định và nguồn (Markdown) }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 0
+  description: Tính CPA, tín chỉ đã tính và tín chỉ tích lũy từ điểm sinh viên đã lưu trong hồ sơ (không phải số liệu chính
+    thức của Trường; không mở cổng QLĐT). Không có arguments. Nêu lại các giả định trong text khi trả lời; found=false thì
+    text nói thiếu dữ kiện gì.
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

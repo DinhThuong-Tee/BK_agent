@@ -1,14 +1,15 @@
 """The app's link to the MCP server ``mcp_servers`` (its own process at 127.0.0.1:8001; docs/mcp_server_plan.md, bước 4h).
 
-The agent loop calls the server's reading tools over HTTP (``call``) under the names an outside agent uses,
-``mcp__mcp_servers__<tool>`` (app/core/agent/mcp_tools.py). Each call carries ``KEY`` in the ``X-BK-Agent-Key`` header:
+The server's tools are split into topic sub-servers (owner, 2026-12-18; ``mcp_servers/servers.yaml``, folders
+``mcp_servers/tools/<server>/<tool>/``). The agent loop calls the reading tools over HTTP (``call``) under the names an
+outside agent uses, ``mcp__<server>__<tool>`` (app/core/agent/mcp_tools.py). Each call carries ``KEY`` in the ``X-BK-Agent-Key`` header:
 a random key made at each start of the app and handed only to the server process the app starts (``start``, env
 ``MCP_APP_KEY``), so the student's «Cho agent ngoài gọi» switches, which stop outside agents, do not stop the app's own
 loop (owner, 2026-12-16). A developer who runs the server by hand sets the same ``MCP_APP_KEY`` for both processes;
 without it the server treats the app as an outside client. The key is never logged nor sent anywhere else.
 
-``manifests()`` reads the tools' ``tool.yaml`` files (name, skills, schema, approval, timeout) without importing the
-server's code: the server is another process. A failure (server down, error_code from the tool) comes back as data
+``manifests()`` reads the tools' ``tool.yaml`` files (name, skills, schema, approval, timeout; ``server``: the
+sub-server folder it sits in) without importing the server's code: the server is another process. A failure (server down, error_code from the tool) comes back as data
 for the loop to tell the model; it never raises.
 
 ``start``/``stop``: the desktop shell (desktop/shell.py) opens the server with the app, without a window and in a
@@ -34,8 +35,9 @@ logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOLS_DIR = ROOT / "mcp_servers" / "tools"
-SWITCHES = ROOT / "mcp_servers" / "switches.yaml"  # «Cho agent ngoài gọi» of each group (mcp_servers/core/switches.py)
-SERVER = "mcp_servers"
+# The sub-servers, each with its «Cho agent ngoài gọi» switch (mcp_servers/core/switches.py).
+SERVERS = ROOT / "mcp_servers" / "servers.yaml"
+SERVER = "mcp_servers"  # the process; its tools are named after their sub-server
 HOST, PORT = "127.0.0.1", 8001
 URL = f"http://{HOST}:{PORT}"
 HEADER = "X-BK-Agent-Key"
@@ -52,59 +54,67 @@ _lock = threading.Lock()
 def _stamp() -> tuple:
     found = []
     if TOOLS_DIR.is_dir():
-        for path in sorted(TOOLS_DIR.glob("*/tool.yaml")):
+        for path in sorted(TOOLS_DIR.glob("*/*/tool.yaml")):
+            if path.parent.parent.name.startswith(("_", ".")):
+                continue
             info = path.stat()
-            found.append((path.parent.name, info.st_mtime_ns, info.st_size))
+            found.append((path.parent.parent.name, path.parent.name, info.st_mtime_ns, info.st_size))
     return tuple(found)
 
 
 def manifests() -> dict[str, dict]:
-    """{tool name: its tool.yaml}, read again only when a file changed. A file that does not parse is left out (the
-    server refuses it too and says why on /readyz)."""
+    """{tool name: its tool.yaml plus ``server``, its sub-server}, read again only when a file changed. A file that
+    does not parse is left out (the server refuses it too and says why on /readyz)."""
     stamp = _stamp()
     with _lock:
         if _state["stamp"] != stamp:
             found = {}
-            for folder, _, _ in stamp:
+            for server, folder, _, _ in stamp:
                 try:
-                    data = yaml.safe_load((TOOLS_DIR / folder / "tool.yaml").read_text(encoding="utf-8"))
+                    data = yaml.safe_load((TOOLS_DIR / server / folder / "tool.yaml").read_text(encoding="utf-8"))
                 except (OSError, yaml.YAMLError):
                     continue
-                if isinstance(data, dict) and data.get("name") == folder:
-                    found[folder] = data
+                if isinstance(data, dict) and data.get("name") == folder and folder not in found:
+                    found[folder] = {**data, "server": server}
             _state.update(stamp=stamp, manifests=found)
         return _state["manifests"]
 
 
-def switch_groups() -> dict[str, dict]:
-    """{group: {title, description, external}} of the server's switch file, read as the server reads it; {} when it
-    cannot be read (every group then counts as off)."""
+def servers() -> dict[str, dict]:
+    """{sub-server: {title, description, external}} of ``servers.yaml``, read as the server reads it; {} when it
+    cannot be read (every switch then counts as off)."""
     try:
-        data = yaml.safe_load(SWITCHES.read_text(encoding="utf-8"))
+        data = yaml.safe_load(SERVERS.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError, UnicodeDecodeError):
         return {}
     return {name: entry for name, entry in data.items() if isinstance(entry, dict)} if isinstance(data, dict) else {}
 
 
-def switch_on(group: str) -> bool:
-    return switch_groups().get(group, {}).get("external") is True
+def server_names() -> set[str]:
+    """The sub-servers: those of ``servers.yaml`` and those a tool sits in (an agent name ``mcp__<server>__<tool>``
+    with one of them is a tool of mcp_servers, never of a server the student made)."""
+    return set(servers()) | {manifest["server"] for manifest in manifests().values()}
 
 
-def set_switch(group: str, on: bool) -> dict:
-    """Turn one group's switch on or off (the MCP page); the file's comment and the other groups stay. KeyError for a
-    group the file does not have."""
+def switch_on(server: str) -> bool:
+    return servers().get(server, {}).get("external") is True
+
+
+def set_switch(server: str, on: bool) -> dict:
+    """Turn one sub-server's switch on or off (the MCP page); the file's comment and the other sub-servers stay.
+    KeyError for a sub-server the file does not have."""
     with _lock:
-        text = SWITCHES.read_text(encoding="utf-8")
-        groups = yaml.safe_load(text)
-        if not isinstance(groups, dict) or not isinstance(groups.get(group), dict):
-            raise KeyError(group)
-        groups[group]["external"] = bool(on)
+        text = SERVERS.read_text(encoding="utf-8")
+        found = yaml.safe_load(text)
+        if not isinstance(found, dict) or not isinstance(found.get(server), dict):
+            raise KeyError(server)
+        found[server]["external"] = bool(on)
         header = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
-        temporary = SWITCHES.with_suffix(".yaml.tmp")
-        temporary.write_text(header + yaml.safe_dump(groups, allow_unicode=True, sort_keys=False, width=120),
+        temporary = SERVERS.with_suffix(".yaml.tmp")
+        temporary.write_text(header + yaml.safe_dump(found, allow_unicode=True, sort_keys=False, width=120),
                              encoding="utf-8")
-        os.replace(temporary, SWITCHES)
-    return groups[group]
+        os.replace(temporary, SERVERS)
+    return found[server]
 
 
 def use(client) -> None:
@@ -129,8 +139,9 @@ def call(tool: str, arguments: dict) -> dict:
     """Run one tool of the server: ``{'failed', 'data', 'text', 'code'}``; ``data`` is its structured result,
     ``text`` the message (and hint) of a failure. In the turn's trace it is a span under the agent's tool span
     (app/core/tracing.py ``within``): the request to 8001, its outcome, and a failure as ERROR with its message."""
+    sub_server = (manifests().get(tool) or {}).get("server") or ""
     with tracing.observe(f"{SERVER}/{tool}", as_type="tool", input=tracing.content(arguments),
-                         metadata={"server": SERVER, "endpoint": f"/tools/{tool}"}) as seen:
+                         metadata={"server": SERVER, "sub_server": sub_server, "endpoint": f"/tools/{tool}"}) as seen:
         answer = _call(tool, arguments)
         if answer["failed"]:
             seen.update(level="ERROR", status_message=f"{answer['code']}: {tracing.redact(answer['text'])[:500]}"

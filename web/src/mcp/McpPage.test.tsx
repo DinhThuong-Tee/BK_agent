@@ -54,17 +54,18 @@ describe("McpPage", () => {
   });
 
   it("reads the MCP server mcp_servers: its state and its tools (đợt 2)", async () => {
-    const central = { name: "mcp_servers", url: "http://127.0.0.1:8001/mcp", always: "Luôn gọi được",
+    const central = { name: "mcp_servers", url: "http://127.0.0.1:8001/mcp",
       status: { running: true, ready: true, version: "1.0.0", served: 1, rejected: [], app_upstream: null },
-      tools: [{ name: "get_gpa", full_name: "mcp__mcp_servers__get_gpa", title: "GPA", description: "", skills: [],
-                group: "academic_progress", runs: "app", drafts: false, read_only: true, served: true }],
-      groups: [{ name: "academic_progress", title: "Tiến độ học tập", description: "", external: false }] };
+      tools: [{ name: "get_gpa", full_name: "mcp__academic__get_gpa", title: "GPA", description: "", skills: [],
+                server: "academic", always: false, runs: "app", drafts: false, read_only: true, served: true }],
+      servers: [{ name: "academic", title: "Điểm và tiến độ học tập", description: "", external: false,
+                  url: "http://127.0.0.1:8001/mcp/academic" }] };
     server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,
              "GET /v1/mcp/calls": () => ({ calls: [] }), "GET /v1/mcp/server": () => central });
     render(<McpPage />);
     const panel = await screen.findByRole("article", { name: "MCP server mcp_servers" });
-    expect(within(panel).getByText("Đang chạy · 1/1 tool được phục vụ · phiên bản 1.0.0")).toBeTruthy();
-    expect(within(panel).getByText("mcp__mcp_servers__get_gpa")).toBeTruthy();
+    expect(within(panel).getByText("Đang chạy · 1 server con · 1/1 tool được phục vụ · phiên bản 1.0.0")).toBeTruthy();
+    expect(within(panel).getByText("mcp__academic__get_gpa")).toBeTruthy();
   });
 
   it("opens the whole tool in a popup from «Sửa» and closes it with «Hủy»", async () => {
@@ -149,7 +150,7 @@ describe("McpPage", () => {
   });
 
   it("shows a draft's preview and, once allowed, its receipt", async () => {
-    const draft = { ...CALL, id: "d1", full_name: "mcp__mcp_servers__draft_calendar_change", drafts: true,
+    const draft = { ...CALL, id: "d1", full_name: "mcp__calendar__draft_calendar_change", drafts: true,
                     preview: "| Nội dung | Giờ |\n|---|---|\n| Họp nhóm | 14:00–15:00 |", status: "pending" };
     const seen = server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,
                           "GET /v1/mcp/calls": () => ({ calls: [draft] }),
@@ -163,7 +164,7 @@ describe("McpPage", () => {
   });
 
   it("asks for «Tiếp tục» while a registration waits for the student on QLĐT", async () => {
-    const waiting = { ...CALL, id: "r1", full_name: "mcp__mcp_servers__draft_registration", drafts: true,
+    const waiting = { ...CALL, id: "r1", full_name: "mcp__timetable__draft_registration", drafts: true,
                       preview: "Các lớp sẽ đăng ký", status: "continue",
                       outcome: { text: "Tích ô reCAPTCHA trong cửa sổ Chrome", status: "waiting" } };
     const seen = server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,

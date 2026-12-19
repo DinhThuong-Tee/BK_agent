@@ -3,7 +3,7 @@ name: tra-cuu-quy-che
 description: Tra cứu quy chế, quy định, thủ tục, mốc thời gian, mức phí và đầu mối của Đại học Bách khoa Hà Nội. Gọi khi người dùng hỏi kiến thức về quy chế hay thủ tục của Trường (không phải nhờ app làm một việc). Trả các đoạn văn bản khớp kèm nguồn; tự viết câu trả lời từ các đoạn đó.
 metadata:
   api: POST http://127.0.0.1:8000/retrieval
-  agent_tool: mcp__mcp_servers__search_regulations
+  agent_tool: mcp__documents__search_regulations
 ---
 
 # Tra cứu quy chế sinh viên
@@ -24,7 +24,7 @@ xem lịch hay điểm của chính họ. Các việc đó có công cụ riêng
 
 ## Cách gọi
 
-Trong vòng lặp agent của BK-Agent: công cụ `mcp__mcp_servers__search_regulations` với `{"query": "<câu hỏi>"}`. Khung chat hiện bước
+Trong vòng lặp agent của BK-Agent: công cụ `mcp__documents__search_regulations` với `{"query": "<câu hỏi>"}`. Khung chat hiện bước
 «Đang tra cứu quy chế sinh viên: “<câu hỏi>”».
 
 Từ ngoài app (agent khác, script) trên cùng máy, khi BK-Agent đang chạy:

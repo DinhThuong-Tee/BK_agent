@@ -131,7 +131,7 @@ POST /v1/tools/timetable-lookup/read_timetable
 POST /v1/tools/wayfinding/find_place
 POST /v1/tools/wayfinding/get_directions
 POST /v1/tools/wayfinding/next_class
-PUT /v1/mcp/server/switches/{group}
+PUT /v1/mcp/server/switches/{server}
 PUT /v1/mcp/servers/{name}
 PUT /v1/mcp/servers/{name}/tools/{tool}
 PUT /v1/memory/project/{project_id}

@@ -2,14 +2,15 @@
 
 Three kinds:
 - **Twins.** A skill's agent tool (``Skill.agent_tools``) that the MCP server ``mcp_servers`` also has, for that skill
-  (its tool.yaml lists the skill), is offered as ``mcp__mcp_servers__<tool>``, the name an outside agent calls. A plain
+  (its tool.yaml lists the skill), is offered as ``mcp__<server>__<tool>``, the name an outside agent calls: ``<server>``
+  is the topic sub-server the tool sits in (``mcp_servers/servers.yaml``, owner 2026-12-18). A plain
   read (no turn context, no prefetch, no answer of its own) runs on the server over HTTP (``PROXIED``,
   app/core/mcp/server_link.py) and its structured result, the same keys the skill's own run gave, is the observation.
   The rest still run in process through the skill's code: a read that keeps the run's scratch (``find_free_slots`` ->
   ``draft_calendar_change``) or the turn's time, the regulations search (prefetch, kept reads, its own answer), and
   every drafting tool, which ends at the chat's «Cho phép một lần» card, never on the MCP page (owner, 2026-12-16).
 - **MCP only.** A reading tool of ``mcp_servers`` (``approval: none``) that no agent tool serves is offered as
-  ``mcp__mcp_servers__<tool>`` and runs on the server. ``EXCLUDED`` lists those the loop does without, and why. The
+  ``mcp__<server>__<tool>`` and runs on the server. ``EXCLUDED`` lists those the loop does without, and why. The
   server not running is a ToolRetry the model reports; it never stops the turn.
 - **Ask first** (owner, 2026-12-11): a write tool of a server the student made on the MCP page, and every tool of a
   server outside the app (``remote_url``, app/core/mcp/remote.py: the arguments leave the computer, and a server's
@@ -37,7 +38,6 @@ from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import AgentTool, ToolArguments, ToolRetry
 
 PREFIX = 'mcp__'
-SERVER = server_link.SERVER
 
 # Tools of mcp_servers the loop does not get: what they do is already in the loop's own context or tools.
 EXCLUDED = {
@@ -75,13 +75,13 @@ def _twin(name: str, folder: str | None, manifests: dict) -> bool:
 
 
 def renamer():
-    """``rename(name)``: the name the loop shows for a skill's agent tool, ``mcp__mcp_servers__<tool>`` when the
+    """``rename(name)``: the name the loop shows for a skill's agent tool, ``mcp__<server>__<tool>`` when the
     server has that tool for its skill. The folders are read once here, so one catalogue costs one read."""
     folders = skill_bridge.agent_tool_folders()
     manifests = server_link.manifests()
 
     def rename(name: str) -> str:
-        return full_name(SERVER, name) if _twin(name, folders.get(name), manifests) else name
+        return full_name(manifests[name]['server'], name) if _twin(name, folders.get(name), manifests) else name
 
     return rename
 
@@ -166,8 +166,9 @@ def _server_tool(manifest: dict) -> AgentTool:
     else:
         tool = {'input_schema': manifest.get('inputSchema') or {'type': 'object', 'properties': {}},
                 'description': ' '.join(str(manifest.get('description') or '').split())}
-    return AgentTool(name=full_name(SERVER, name), description=tool['description'],
-                     arguments=_arguments(SERVER, {**tool, 'name': name}), run=run, main_path_only=True, verbatim=verbatim,
+    server = manifest['server']
+    return AgentTool(name=full_name(server, name), description=tool['description'],
+                     arguments=_arguments(server, {**tool, 'name': name}), run=run, main_path_only=True, verbatim=verbatim,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 
@@ -217,8 +218,9 @@ def owner(name: str) -> str | None:
     """The skill id an MCP name belongs to: the first skill its tool.yaml lists for mcp_servers (None for a shared
     tool), the server's skill for a student server's tool, None for an unknown name."""
     parts = split(name)
-    if parts and parts[0] == SERVER:
-        skills = (server_link.manifests().get(parts[1]) or {}).get('skills') or ()
+    manifest = server_link.manifests().get(parts[1]) if parts else None
+    if manifest and manifest['server'] == parts[0]:
+        skills = manifest.get('skills') or ()
         return skills[0] if skills else None
     found = next((server for server in mcp_client.servers() if parts and server['name'] == parts[0]), None)
     return found['skill'] if found else None
@@ -245,13 +247,14 @@ def _build(served: set[str]) -> None:
     if _only['key'] == key:
         return
     folders = skill_bridge.agent_tool_folders()
+    taken = server_link.server_names() | {server_link.SERVER}
     offered, ask = {}, {}
     for name, manifest in sorted(manifests.items(), key=_order):
         if name in EXCLUDED or manifest.get('approval', 'none') != 'none':
             continue
         if name in served and _twin(name, folders.get(name), manifests):
             continue
-        offered[full_name(SERVER, name)] = _server_tool(manifest)
+        offered[full_name(manifest['server'], name)] = _server_tool(manifest)
     for server in servers:
         if server['remote_url']:
             for tool in server['remote_tools']:
@@ -260,7 +263,7 @@ def _build(served: set[str]) -> None:
                 ask[name] = {'server': server['name'], 'server_title': server['title'], 'tool': tool['name'],
                              'where': urlsplit(server['remote_url']).hostname or ''}
             continue
-        if server['name'] == SERVER:  # a student folder may not take the server's name
+        if server['name'] in taken:  # a student folder may not take a sub-server's name
             continue
         for tool in server['tools']:
             if mcp_client.drafts(tool):

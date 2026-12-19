@@ -1,0 +1,205 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[choice 119/236] ad10: expect student-qa · off student-qa · on student-qa
+[choice 120/236] ad11: expect student-qa · off student-qa · on student-qa
+[choice 121/236] ad12: expect student-qa · off student-qa · on student-qa
+[choice 122/236] fm22: expect student-requests · off student-requests · on student-requests
+[choice 123/236] fm23: expect student-requests · off student-requests · on student-requests
+[choice 124/236] fm24: expect student-requests · off student-requests · on student-requests
+[choice 125/236] fm25: expect student-requests · off student-requests · on student-requests
+[choice 126/236] fm26: expect student-requests · off student-requests · on student-requests
+[choice 127/236] fm27: expect student-requests · off student-requests · on student-requests
+[choice 128/236] fm28: expect student-requests · off student-requests · on student-requests
+[choice 129/236] fm29: expect student-requests · off student-requests · on student-requests
+[choice 130/236] fm30: expect student-qa · off student-qa · on student-qa
+[choice 131/236] dn01: expect student-qa · off personal-calendar · on personal-calendar
+[choice 132/236] dn02: expect student-qa · off ask · on personal-calendar
+[choice 133/236] dn03: expect student-qa · off personal-calendar · on personal-calendar
+[choice 134/236] dn04: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 135/236] dn05: expect student-qa · off student-qa · on student-qa
+[choice 136/236] dn06: expect student-requests · off student-requests · on student-requests
+[choice 137/236] rt02: expect student-qa · off student-qa · on student-qa
+[choice 138/236] rt04: expect student-qa · off student-qa · on student-qa
+[choice 139/236] rt09: expect student-qa · off student-qa · on student-qa
+[choice 140/236] rt12: expect student-qa · off student-qa · on connections
+[choice 141/236] wf01: expect wayfinding · off wayfinding · on wayfinding
+[choice 142/236] wf02: expect wayfinding · off wayfinding · on wayfinding
+[choice 143/236] wf03: expect wayfinding · off wayfinding · on wayfinding
+[choice 144/236] wf04: expect wayfinding · off wayfinding · on wayfinding
+[choice 145/236] wf05: expect wayfinding · off wayfinding · on wayfinding
+[choice 146/236] wf06: expect wayfinding · off wayfinding · on wayfinding
+[choice 147/236] wf07: expect wayfinding · off wayfinding · on wayfinding
+[choice 148/236] wf08: expect wayfinding · off wayfinding · on wayfinding
+[choice 149/236] wf09: expect wayfinding · off wayfinding · on wayfinding
+[choice 150/236] wf10: expect wayfinding · off wayfinding · on wayfinding
+[choice 151/236] wf11: expect wayfinding · off wayfinding · on wayfinding
+[choice 152/236] wf12: expect wayfinding · off wayfinding · on wayfinding
+[choice 153/236] wfn01: expect student-qa · off student-qa · on student-qa
+[choice 154/236] wfn02: expect student-qa · off student-qa · on student-qa
+[choice 155/236] wfn03: expect student-qa · off student-qa · on student-qa
+[choice 156/236] wfn04: expect student-qa · off student-qa · on student-qa
+[choice 157/236] wfn05: expect student-qa · off student-qa · on student-qa
+[choice 158/236] wfn06: expect student-qa · off ask · on timetable-lookup
+[choice 159/236] wfn07: expect student-qa · off student-qa · on student-qa
+[choice 160/236] wfn08: expect student-qa · off student-qa · on wayfinding
+[choice 161/236] wfn09: expect student-qa · off student-qa · on wayfinding
+[choice 162/236] h001: expect study-projects · off study-projects · on study-projects
+[choice 163/236] h002: expect study-projects · off study-projects · on study-projects
+[choice 164/236] h003: expect study-projects · off study-projects · on study-projects
+[choice 165/236] h004: expect study-projects · off study-projects · on study-projects
+[choice 166/236] h005: expect study-projects · off study-projects · on study-projects
+[choice 167/236] h006: expect study-projects · off study-projects · on study-projects
+[choice 168/236] h007: expect study-projects · off study-projects · on study-projects
+[choice 169/236] h008: expect study-projects · off study-projects · on study-projects
+[choice 170/236] h009: expect custom-skills · off custom-skills · on custom-skills
+[choice 171/236] h010: expect custom-skills · off custom-skills · on custom-skills
+[choice 172/236] h011: expect custom-skills · off custom-skills · on custom-skills
+[choice 173/236] h012: expect custom-skills · off custom-skills · on custom-skills
+[choice 174/236] h013: expect custom-skills · off custom-skills · on custom-skills
+[choice 175/236] h014: expect custom-skills · off custom-skills · on custom-skills
+[choice 176/236] h015: expect personal-calendar · off connections · on personal-calendar
+[choice 177/236] h016: expect connections · off connections · on connections
+[choice 178/236] h017: expect connections · off connections · on connections
+[choice 179/236] h018: expect personal-calendar · off connections · on personal-calendar
+[choice 180/236] h019: expect personal-calendar · off connections · on personal-calendar
+[choice 181/236] h020: expect personal-calendar · off connections · on personal-calendar
+[choice 182/236] h021: expect personal-calendar · off connections · on personal-calendar
+[choice 183/236] h022: expect connections · off connections · on connections
+[choice 184/236] h023: expect student-requests · off student-requests · on student-requests
+[choice 185/236] h024: expect student-requests · off student-requests · on student-requests
+[choice 186/236] h025: expect student-requests · off student-requests · on student-requests
+[choice 187/236] h026: expect student-requests · off student-requests · on student-requests
+[choice 188/236] h027: expect student-requests · off student-requests · on student-requests
+[choice 189/236] h028: expect student-requests · off student-requests · on student-requests
+[choice 190/236] h029: expect student-requests · off student-requests · on student-requests
+[choice 191/236] h030: expect student-requests · off student-requests · on student-requests
+[choice 192/236] h031: expect student-requests · off student-requests · on student-requests
+[choice 193/236] h032: expect student-requests · off student-requests · on student-requests
+[choice 194/236] h033: expect student-requests · off student-requests · on student-requests
+[choice 195/236] h034: expect student-requests · off student-requests · on student-requests
+[choice 196/236] h035: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 197/236] h036: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 198/236] h037: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 199/236] h038: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 200/236] h039: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 201/236] h040: expect academic-registration · off academic-registration · on academic-registration
+[choice 202/236] h041: expect academic-registration · off academic-registration · on academic-registration
+[choice 203/236] h042: expect study-profile · off study-profile · on study-profile
+[choice 204/236] h043: expect study-profile · off study-profile · on study-profile
+[choice 205/236] h044: expect connections · off connections · on connections
+[choice 206/236] h045: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 207/236] h046: expect personal-calendar · off ask · on personal-calendar
+[choice 208/236] h047: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 209/236] h048: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 210/236] h049: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 211/236] h050: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 212/236] h051: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 213/236] h052: expect study-profile · off ask · on study-profile
+[choice 214/236] h053: expect student-qa · off student-qa · on student-qa
+[choice 215/236] h054: expect student-qa · off student-qa · on student-qa
+[choice 216/236] h055: expect student-qa · off student-qa · on student-qa
+[choice 217/236] h056: expect student-qa · off student-qa · on student-qa
+[choice 218/236] h057: expect student-qa · off student-qa · on student-qa
+[choice 219/236] h058: expect student-qa · off student-qa · on student-qa
+[choice 220/236] h059: expect student-qa · off student-qa · on student-qa
+[choice 221/236] h060: expect student-qa · off student-qa · on student-qa
+[choice 222/236] h061: expect student-qa · off student-qa · on academic-progress
+[choice 223/236] h062: expect student-qa · off student-qa · on student-qa
+[choice 224/236] h063: expect student-qa · off student-qa · on student-qa
+[choice 225/236] h064: expect student-qa · off student-qa · on student-qa
+[choice 226/236] h065: expect student-qa · off student-qa · on student-qa
+[choice 227/236] h066: expect student-qa · off student-qa · on student-qa
+[choice 228/236] h067: expect student-qa · off student-qa · on student-qa
+[choice 229/236] h068: expect student-qa · off student-qa · on student-qa
+[choice 230/236] h069: expect student-qa · off student-qa · on student-requests
+[choice 231/236] h070: expect student-qa · off student-qa · on student-qa
+[choice 232/236] h071: expect student-qa · off student-qa · on student-qa
+[choice 233/236] h072: expect student-qa · off student-qa · on student-qa
+[choice 234/236] h073: expect student-qa · off student-qa · on student-qa
+[choice 235/236] h074: expect student-qa · off student-qa · on student-qa
+[choice 236/236] h075: expect student-qa · off student-qa · on student-qa
+{
+  "choice": {
+    "cases": 118,
+    "skipped": 0,
+    "off": {
+      "right": 107,
+      "rate": 0.9068,
+      "model_calls": 27,
+      "errors": 0
+    },
+    "on": {
+      "right": 107,
+      "rate": 0.9068,
+      "model_calls": 118,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      },
+      "connections": {
+        "total": 4,
+        "off": 4,
+        "on": 4
+      },
+      "custom-skills": {
+        "total": 6,
+        "off": 6,
+        "on": 6
+      },
+      "personal-calendar": {
+        "total": 18,
+        "off": 12,
+        "on": 16
+      },
+      "student-qa": {
+        "total": 44,
+        "off": 40,
+        "on": 35
+      },
+      "student-requests": {
+        "total": 21,
+        "off": 21,
+        "on": 21
+      },
+      "study-profile": {
+        "total": 3,
+        "off": 2,
+        "on": 3
+      },
+      "study-projects": {
+        "total": 8,
+        "off": 8,
+        "on": 8
+      },
+      "wayfinding": {
+        "total": 12,
+        "off": 12,
+        "on": 12
+      }
+    },
+    "on_tools": {
+      "mcp__documents__search_regulations": 35,
+      "open_request_form": 15,
+      "compose_message": 7,
+      "mcp__calendar__draft_calendar_change": 12,
+      "open_connections": 5,
+      "show_directions": 13,
+      "mcp__timetable__read_portal_timetable": 1,
+      "mcp__campus__find_place": 1,
+      "open_projects": 6,
+      "mcp__documents__list_projects": 2,
+      "mcp__system__list_user_skills": 3,
+      "open_skills": 3,
+      "mcp__calendar__reminder_channels": 5,
+      "ask_user": 2,
+      "mcp__timetable__draft_registration": 2,
+      "mcp__profile__read_graph": 3,
+      "mcp__calendar__read_schedule": 2,
+      "mcp__academic__get_program": 1
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261219_sub_servers_choice_118.json

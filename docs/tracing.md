@@ -10,10 +10,10 @@ chat-turn (agent)            input: tin nhắn · output: câu trả lời, ngu�
 ├─ <bước khung chat hiện>    mỗi progress.report là một span, kèm dòng "tìm được gì"
 ├─ agent-run (agent)         vòng lặp agent
 │  ├─ agent-decide (generation)   input: messages đủ · output: {reasoning, content} · token (input, cache, output, suy luận, total) · giây
-│  ├─ mcp__mcp_servers__school_week (tool)   input: tham số · output: kết quả
+│  ├─ mcp__system__school_week (tool)   input: tham số · output: kết quả
 │  │  └─ mcp_servers/school_week (tool)       lời gọi tới tiến trình mcp_servers (8001): tham số, kết quả, mã lỗi
 │  ├─ agent-decide (generation)
-│  ├─ mcp__mcp_servers__school_week (tool)   level ERROR · status: "ToolRetry: <lời của tool>"; vòng agent đi tiếp
+│  ├─ mcp__system__school_week (tool)   level ERROR · status: "ToolRetry: <lời của tool>"; vòng agent đi tiếp
 │  ├─ search_regulations (tool)
 │  │  └─ regulations-search (retriever)      câu tìm, các đoạn và nguồn
 │  ├─ agent-decide (generation)              tool "finish"

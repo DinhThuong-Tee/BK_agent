@@ -36,8 +36,10 @@ def test_flag_off_offers_the_tools_of_before():
 
 
 def test_flag_on_adds_the_main_path_tools(main_path):
-    # The tools the server mcp_servers also has carry its name (app/core/agent/mcp_tools.py).
-    catalog = {name.removeprefix('mcp__mcp_servers__'): entry for name, entry in agent_tools.catalog().items()}
+    # The tools the server mcp_servers also has carry their sub-server's name, mcp__<server>__<tool>
+    # (app/core/agent/mcp_tools.py).
+    catalog = {name.split('__', 2)[2] if name.startswith('mcp__') else name: entry
+               for name, entry in agent_tools.catalog().items()}
     assert MAIN_PATH | MAIN_PATH_DRAFTS <= set(catalog)
     # skill_view, then the drafting tools and ask_user/finish: the terminal tools stay last (no plain ask)
     assert 'ask' not in catalog

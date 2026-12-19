@@ -25,12 +25,12 @@ Chọn lớp không trùng lịch từ thời khóa biểu và tự tích, gửi
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»). Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»). Tool `draft_*` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP, mỗi lần.
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__plan_classes` | `course_codes`, `semester`, `cohort`, `wishes` | Xếp lớp không trùng giờ từ TKB của trường |
-| 2 | `mcp__mcp_servers__draft_registration` | `operation`, `kind`, `items`, `semester` | Nháp đăng ký/hủy lớp trên cổng QLĐT |
+| 1 | `mcp__timetable__plan_classes` | `course_codes`, `semester`, `cohort`, `wishes` | Xếp lớp không trùng giờ từ TKB của trường |
+| 2 | `mcp__timetable__draft_registration` | `operation`, `kind`, `items`, `semester` | Nháp đăng ký/hủy lớp trên cổng QLĐT |
 
 | error_code | Làm gì |
 |---|---|
@@ -43,8 +43,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/academic_registration/scripts/api_tools.py` | `mcp__mcp_servers__plan_classes` |
-| `skills/academic_registration/scripts/agent_tools.py` | `mcp__mcp_servers__draft_registration` |
+| `skills/academic_registration/scripts/api_tools.py` | `mcp__timetable__plan_classes` |
+| `skills/academic_registration/scripts/agent_tools.py` | `mcp__timetable__draft_registration` |
 
 ## Khi nào dùng
 
@@ -72,7 +72,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `course_register` → `TaskAgent.registration`
 - Action `class_register` → `TaskAgent.registration`
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/academic_registration/agent_tools.py`): `mcp__mcp_servers__draft_registration` lập bản nháp
+- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/academic_registration/agent_tools.py`): `mcp__timetable__draft_registration` lập bản nháp
   đăng ký hoặc hủy lớp / học phần từ mã sinh viên nêu, rồi đi đúng `TaskAgent.registration` như yêu cầu gõ tay
   (kiểm mã, bảng lớp, trùng giờ, bản xem trước, «Cho phép một lần»). Tool không mở cổng QLĐT. Học phần vẫn chỉ là
   danh sách việc cần làm.

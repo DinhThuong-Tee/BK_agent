@@ -1,0 +1,46 @@
+name: read_timetable
+title: Tra thời khóa biểu của Trường
+version: 1.0.0
+description: >
+  Tra thời khóa biểu của Trường từ file TKB đã tải về data/tkb: giờ, phòng, tuần học, trạng thái của lớp. query:
+  mã lớp 6 số và/hoặc mã học phần (ví dụ "IT3080"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ "20261").
+  Dùng khi sinh viên hỏi một lớp hay học phần học lúc nào, ở đâu. found=false thì text nói thiếu gì; không tự đoán
+  lịch học. Không đăng ký lớp, không đọc cổng QLĐT. Được dùng bởi skill: timetable-lookup.
+skills: [timetable-lookup]
+endpoint: { method: POST, path: /tools/read_timetable }
+handler: handler:run
+upstream: "logic: mcp_servers/services/timetable_lookup/lookup.answer; đọc file TKB trong data/tkb (cache theo giờ sửa tệp)"
+inputSchema:
+  type: object
+  properties:
+    query:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: 'Mã lớp và/hoặc mã học phần, ví dụ "IT3080 chiều thứ 3 20261"'
+  required: [query]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Câu trả lời cho sinh viên (Markdown) }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 27
+  description: 'Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp. query: mã lớp 6 số và/hoặc
+    mã học phần (ví dụ "IT3080"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ "20261"). found=false thì text nói thiếu
+    gì; không tự đoán lịch học. Không đăng ký lớp.'
+  inputSchema:
+    type: object
+    properties:
+      query:
+        type: string
+    additionalProperties: false
+    required:
+    - query

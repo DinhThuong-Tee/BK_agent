@@ -23,6 +23,7 @@ def readyz(request: Request) -> JSONResponse:
     executor = request.app.state.executor
     registry = executor.registry
     body = {"ready": bool(registry.tools), "server": SERVER_NAME, "version": VERSION, "tools": registry.names(),
+            "servers": registry.servers(),
             "rejected": [{"tool": name, "reasons": reasons} for name, reasons in sorted(registry.rejected.items())],
             "app_upstream": executor.upstream_state()}
     return JSONResponse(body, status_code=200 if registry.tools else 503)

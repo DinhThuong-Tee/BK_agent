@@ -41,8 +41,10 @@ export const NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 // its state from its own /readyz. served: null when the server does not answer. group: the «Cho agent ngoài gọi»
 // switch of the tool ("" = always callable, ping).
 export type ServerTool = { name: string; full_name: string; title: string; description: string; skills: string[];
-                           group: string; runs: "local" | "app"; drafts: boolean; read_only: boolean; served: boolean | null };
-export type SwitchGroup = { name: string; title: string; description: string; external: boolean };
-export type CentralServer = { name: string; url: string; always: string; tools: ServerTool[]; groups: SwitchGroup[];
+                           server: string; always: boolean; runs: "local" | "app"; drafts: boolean; read_only: boolean;
+                           served: boolean | null };
+/** A topic sub-server of mcp_servers (mcp_servers/servers.yaml), served at its own url /mcp/<name>. */
+export type SubServer = { name: string; title: string; description: string; external: boolean; url: string };
+export type CentralServer = { name: string; url: string; tools: ServerTool[]; servers: SubServer[];
                               status: { running: boolean; ready: boolean; version: string | null; served: number;
                                         rejected: { tool: string; reasons: string[] }[]; app_upstream: unknown } };

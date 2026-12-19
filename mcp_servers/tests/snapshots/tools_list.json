@@ -1394,7 +1394,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Trả tên server, phiên bản, danh sách tool đang phục vụ và tool bị loại khi nạp (kèm lý do). Dùng ở bước kiểm tra trước (preflight) của mọi skill: gọi đầu tiên, rồi kiểm tool skill cần có trong «tools». Không dùng để làm việc của skill; không đọc dữ liệu của sinh viên.",
+      "description": "Trả tên server, phiên bản, danh sách tool đang phục vụ (cả theo server con) và tool bị loại khi nạp (kèm lý do). Dùng ở bước kiểm tra trước (preflight) của mọi skill: gọi đầu tiên, rồi kiểm tool skill cần có trong «tools». Không dùng để làm việc của skill; không đọc dữ liệu của sinh viên.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1426,6 +1426,15 @@
           },
           "server": {
             "type": "string"
+          },
+          "servers": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object"
           },
           "tools": {
             "items": {

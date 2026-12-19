@@ -107,8 +107,8 @@ def test_the_tables_cover_every_tool() -> None:
 
 @pytest.fixture
 def app_client(monkeypatch):
-    for group in server_link.switch_groups():  # the student switched every group on (the test's copy, conftest)
-        server_link.set_switch(group, True)
+    for name in server_link.servers():  # the student switched every sub-server on (the test's copy, conftest)
+        server_link.set_switch(name, True)
     portal_timetable._last.clear()
     monkeypatch.setattr(portal_timetable, "now_local", lambda: NOW)
     monkeypatch.setattr("app.core.tasks.task_agent.now_local", lambda: NOW)
@@ -117,7 +117,8 @@ def app_client(monkeypatch):
 
 
 def _server(tmp_path, transport: httpx.MockTransport) -> TestClient:
-    config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results")
+    config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results",
+                     servers_file=server_link.SERVERS)
     return TestClient(create_app(config, REGISTRY, AppClient("http://127.0.0.1:8000", 30, transport=transport)))
 
 

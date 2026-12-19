@@ -1,0 +1,39 @@
+name: next_class
+title: Lớp tiếp theo
+version: 1.0.0
+description: >
+  Buổi học sắp tới (trong 7 ngày) có ghi phòng, từ lịch đã lưu trên máy: tên môn, giờ bắt đầu, phòng và skill có
+  nhận ra phòng đó không. Dùng khi sinh viên hỏi lớp tiếp theo ở đâu, lúc nào. Không mở cổng QLĐT, không đọc TKB
+  trên cổng; muốn chỉ đường tới lớp đó thì gọi get_directions với destination «lớp tiếp theo». Không có buổi nào
+  thì found=false. Được dùng bởi skill: wayfinding.
+skills: [wayfinding]
+endpoint: { method: POST, path: /tools/next_class }
+handler: handler:run
+upstream: "logic: mcp_servers/services/wayfinding/next_class.find; đọc kho lịch SQLite trong data/"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    found: { type: boolean }
+    text: { type: string, description: Câu trả lời cho sinh viên }
+    title: { type: string }
+    start: { type: string, description: Giờ bắt đầu ISO 8601 theo giờ Việt Nam, tới phút }
+    room: { type: string }
+    room_known: { type: boolean, description: true khi skill nhận ra phòng/tòa (chỉ đường được) }
+  required: [found, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 10
+runs: local
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 30
+  description: 'Buổi học sắp tới (trong 7 ngày) có ghi phòng, từ lịch đã lưu trên máy: tên môn, giờ bắt đầu, phòng. Không
+    mở cổng QLĐT.'
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

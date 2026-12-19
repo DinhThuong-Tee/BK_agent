@@ -291,9 +291,10 @@ def test_array_and_enum_params():
 
 @pytest.mark.real_paths
 def test_skill_md_names_only_tools_of_mcp_servers():
-    """A skill's SKILL.md names its tools as the server ``mcp_servers`` serves them, ``mcp__mcp_servers__<tool>``: the
-    name an outside agent calls and, since bước 4h (owner, 2026-12-16; docs/mcp_server_plan.md), the name the app's
-    own agent loop calls too. The old servers at /mcp/<folder> are not named. Each name is a tool the registry loads."""
+    """A skill's SKILL.md names its tools as the server ``mcp_servers`` serves them, ``mcp__<server>__<tool>`` with
+    ``<server>`` the tool's topic sub-server (owner, 2026-12-18): the name an outside agent calls and, since bước 4h,
+    the name the app's own agent loop calls too. The old servers at /mcp/<folder> are not named. Each name is a tool
+    the registry loads."""
     import re
     from pathlib import Path
 
@@ -301,7 +302,7 @@ def test_skill_md_names_only_tools_of_mcp_servers():
     from mcp_servers.core.registry import load
 
     root = Path(__file__).resolve().parents[2]
-    new_server = {f"mcp__mcp_servers__{name}" for name in load(Config()).names()}
+    new_server = {f"mcp__{tool.server}__{name}" for name, tool in load(Config()).tools.items()}
     for skill_md in (root / "skills").glob("*/SKILL.md"):
         named = set(re.findall(r"`(mcp__[a-z0-9_]+)`", skill_md.read_text(encoding="utf-8")))
         assert named <= new_server, (skill_md.parent.name, named - new_server)
@@ -331,13 +332,12 @@ def test_external_agents_call_only_servers_switched_on(client, regulations):
 
 
 @pytest.mark.real_paths
-def test_tool_groups_with_personal_data_start_switched_off():
-    """«Cho agent ngoài gọi» of the groups of mcp_servers (mcp_servers/switches.yaml, D29): the values the old servers
-    had (owner, 2026-12-11: off for groups with personal data)."""
+def test_sub_servers_start_switched_off():
+    """«Cho agent ngoài gọi» of the sub-servers of mcp_servers (mcp_servers/servers.yaml, S13): merging the 13 old
+    groups kept off every switch that was off (owner, 2026-12-11: off for groups with personal data), and each
+    sub-server holds a group that was off, so all start off; ping stays callable (``always_callable``)."""
     from mcp_servers.core import switches
     from mcp_servers.core.config import Config
 
-    switched = {name: entry["external"] for name, entry in switches.groups(Config().switch_file).items()}
-    assert len(switched) == 13
-    assert {name for name, on in switched.items() if on} == {
-        "bk_agent", "student_qa", "student_requests", "document_reader"}
+    switched = {name: entry["external"] for name, entry in switches.servers(Config().servers_file).items()}
+    assert len(switched) == 7 and not any(switched.values())

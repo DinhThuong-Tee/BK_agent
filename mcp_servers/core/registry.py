@@ -1,12 +1,14 @@
-"""The tools of the server: one folder per tool under ``tools/`` (docs/mcp_server_plan.md, «Manifest»).
+"""The tools of the server: one folder per tool under the folder of its topic sub-server, ``tools/<server>/<tool>/``
+(docs/mcp_server_plan.md, «Manifest», S11–S14). The sub-servers are those of ``servers.yaml``; a folder of ``tools/``
+that is not one of them has its tools refused, and so has a ``tool.yaml`` straight under ``tools/<server>/``.
 
-At start every folder (except ``_template`` and others starting with ``_`` or ``.``) is read and checked:
+At start every tool folder (folders starting with ``_`` or ``.``, such as ``_template``, are skipped) is read and checked:
 
 - ``tool.yaml`` parses and has the required fields, no unknown field (a typo is an error, not ignored);
 - ``name`` is the folder's name, snake_case, at most 40 characters, no ``__`` (``mcp__<server>__<tool>`` must split);
 - ``inputSchema`` / ``outputSchema`` are valid JSON Schema 2020-12; ``inputSchema`` is an object with
   ``additionalProperties: false``;
-- no two tools share a name or an endpoint path;
+- no two tools share a name or an endpoint path, even in two sub-servers;
 - the handler imports and is callable;
 - every variable of ``env_required`` is set.
 
@@ -81,8 +83,8 @@ class Manifest(BaseModel):
     timeout_s: float | None = Field(None, gt=0)
     max_concurrency: int = Field(4, ge=1, le=64)
     max_input_bytes: int | None = Field(None, gt=0)  # this tool's arguments; default config.max_input_bytes
-    # The group whose «Cho agent ngoài gọi» switch must be on for a call (core/switches.py, switches.yaml).
-    switch: str | None = Field(None, pattern=r"^[a-z][a-z0-9_]{0,39}$")
+    # Outside agents may call it while its sub-server's «Cho agent ngoài gọi» is off: only ``ping``, no student data.
+    always_callable: bool = False
     async_job: bool = False
     supports_dry_run: bool = False
     env_required: list[str] = Field(default_factory=list)
@@ -110,6 +112,11 @@ class Tool:
     def name(self) -> str:
         return self.manifest.name
 
+    @property
+    def server(self) -> str:
+        """The topic sub-server: the folder the tool's folder sits in."""
+        return self.folder.parent.name
+
 
 @dataclass
 class Registry:
@@ -121,6 +128,17 @@ class Registry:
 
     def names(self) -> list[str]:
         return sorted(self.tools)
+
+    def servers(self) -> dict[str, list[str]]:
+        """{sub-server: its tools' names}, for the sub-servers that serve a tool."""
+        found: dict[str, list[str]] = {}
+        for name in self.names():
+            found.setdefault(self.tools[name].server, []).append(name)
+        return dict(sorted(found.items()))
+
+    def of(self, server: str | None) -> list[Tool]:
+        """The tools of one sub-server (every tool for None), by name."""
+        return [self.tools[name] for name in self.names() if server is None or self.tools[name].server == server]
 
 
 class RegistryError(RuntimeError):
@@ -171,9 +189,9 @@ def _manifest_problems(manifest: Manifest, folder: str, env: Mapping[str, str]) 
 def _import_handler(config: Config, folder: Path, target: str) -> Callable:
     module_name, attribute = target.split(":")
     if config.tools_package:
-        module = importlib.import_module(f"{config.tools_package}.{folder.name}.{module_name}")
+        module = importlib.import_module(f"{config.tools_package}.{folder.parent.name}.{folder.name}.{module_name}")
     else:
-        spec = importlib.util.spec_from_file_location(f"_mcp_tool_{folder.name}_{module_name}",
+        spec = importlib.util.spec_from_file_location(f"_mcp_tool_{folder.parent.name}_{folder.name}_{module_name}",
                                                       folder / f"{module_name}.py")
         if spec is None or spec.loader is None:
             raise ImportError(f"không tìm thấy {module_name}.py")
@@ -199,8 +217,6 @@ def _load_one(config: Config, folder: Path, env: Mapping[str, str]) -> Tool:
         raise ValueError([f"{'.'.join(map(str, error['loc'])) or MANIFEST}: {error['msg']}"
                           for error in failure.errors()]) from None
     problems = _manifest_problems(manifest, folder.name, env)
-    if manifest.switch and manifest.switch not in switches.groups(config.switch_file):
-        problems.append(f"switch: không có nhóm «{manifest.switch}» trong {config.switch_file.name}")
     if problems:
         raise ValueError(problems)
     try:
@@ -216,22 +232,43 @@ def _load_one(config: Config, folder: Path, env: Mapping[str, str]) -> Tool:
                 output, timeout, size)
 
 
+def _visible(folder: Path) -> bool:
+    return folder.is_dir() and not folder.name.startswith(("_", ".")) and folder.name != "__pycache__"
+
+
 def tool_folders(config: Config) -> list[Path]:
+    """Every ``tools/<server>/<tool>/`` folder, by sub-server then tool."""
     if not config.tools_dir.is_dir():
         return []
-    return sorted(folder for folder in config.tools_dir.iterdir()
-                  if folder.is_dir() and not folder.name.startswith(("_", ".")))
+    return sorted(folder for server in config.tools_dir.iterdir() if _visible(server)
+                  for folder in server.iterdir() if _visible(folder))
 
 
 def load(config: Config, env: Mapping[str, str] | None = None) -> Registry:
     env = os.environ if env is None else env
     registry = Registry()
+    known = switches.servers(config.servers_file)
     paths: dict[str, str] = {}
+    for server in sorted(folder for folder in config.tools_dir.iterdir() if _visible(folder)) \
+            if config.tools_dir.is_dir() else ():
+        if (server / MANIFEST).is_file():
+            registry.rejected[server.name] = [f"{MANIFEST} phải nằm trong thư mục tool của một server con "
+                                              f"(tools/<server con>/{server.name}/)"]
     for folder in tool_folders(config):
+        server = folder.parent.name
+        if server not in known:
+            registry.rejected[folder.name] = [f"thư mục «{server}» không phải server con trong {config.servers_file.name}"]
+            continue
+        if not NAME.match(server) or "__" in server:
+            registry.rejected[folder.name] = [f"tên server con «{server}» phải là snake_case"]
+            continue
         try:
             tool = _load_one(config, folder, env)
         except ValueError as failure:
             registry.rejected[folder.name] = list(failure.args[0])
+            continue
+        if tool.name in registry.tools:
+            registry.rejected[folder.name] = [f"tên trùng với tool ở server con «{registry.tools[tool.name].server}»"]
             continue
         path = tool.manifest.endpoint.path
         if path in paths:

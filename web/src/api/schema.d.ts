@@ -1380,7 +1380,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/mcp/server/switches/{group}": {
+    "/v1/mcp/server/switches/{server}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1390,9 +1390,9 @@ export interface paths {
         get?: never;
         /**
          * Put Switch
-         * @description «Cho agent ngoài gọi» for one group of the server's tools.
+         * @description «Cho agent ngoài gọi» for one sub-server.
          */
-        put: operations["put_switch_v1_mcp_server_switches__group__put"];
+        put: operations["put_switch_v1_mcp_server_switches__server__put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6128,12 +6128,12 @@ export interface operations {
             };
         };
     };
-    put_switch_v1_mcp_server_switches__group__put: {
+    put_switch_v1_mcp_server_switches__server__put: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                group: string;
+                server: string;
             };
             cookie?: never;
         };

@@ -1,0 +1,67 @@
+name: read_schedule
+title: Đọc lịch đã lưu
+version: 1.0.0
+description: >
+  Đọc lịch trường/cá nhân đã lưu trên máy trong một khoảng 1–31 ngày (from_day..to_day); Google Calendar đã kết nối
+  thì đọc cả Google (scope=all bắt buộc đọc Google: không đọc được thì INVALID_INPUT kèm lời nhắc). Dùng khi sinh viên
+  hỏi lịch đã lưu, lịch nhắc của mình. Chỉ đọc. Trả events (title, start, end), tối đa 100 mục, và coverage nói đã
+  đọc nguồn nào: trả lời đúng theo coverage, không coi Google là trống khi chưa đọc được. Lịch học theo tuần từ
+  thời khóa biểu: classes_on. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.
+skills: [personal-calendar]
+endpoint: { method: POST, path: /tools/read_schedule }
+handler: handler:run
+upstream: "app: POST /v1/tools/personal-calendar/read_schedule (app/skill_runtime/personal_calendar/agent_tools.read_schedule)"
+inputSchema:
+  type: object
+  properties:
+    from_day: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', description: YYYY-MM-DD }
+    to_day: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', description: YYYY-MM-DD }
+    scope:
+      type: string
+      enum: [local, all]
+      default: local
+      description: local = lịch trên máy (cộng Google nếu đã kết nối); all = bắt buộc đọc cả Google
+  required: [from_day, to_day]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    events:
+      type: array
+      items:
+        type: object
+        properties:
+          title: { type: string }
+          start: { type: string }
+          end: { type: string }
+    truncated: { type: boolean }
+    coverage: { type: string, description: Nguồn đã đọc (máy, Google) }
+    text: { type: string, description: Bảng lịch (Markdown) và coverage }
+  required: [text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true }
+timeout_s: 60
+runs: app
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 12
+  description: Đọc lịch trường/cá nhân đã lưu; scope=all đọc thêm Google nếu đã kết nối.
+  inputSchema:
+    type: object
+    properties:
+      from_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      to_day:
+        type: string
+        description: định dạng YYYY-MM-DD
+      scope:
+        type: string
+        enum:
+        - local
+        - all
+        description: mặc định local
+    additionalProperties: false
+    required:
+    - from_day
+    - to_day

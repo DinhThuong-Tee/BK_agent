@@ -32,13 +32,13 @@ actions:
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__read_memory` | — | Ghi nhớ về sinh viên trước khi lên kế hoạch nhiều bước (tool chung) |
-| 2 | `mcp__mcp_servers__school_week` | `day` | Tuần học của một ngày (tool chung) |
-| 3 | `mcp__mcp_servers__list_skills` | — | Skill nào làm được bước tiếp theo (tool chung); tool của skill đó ghi trong SKILL.md của nó |
+| 1 | `mcp__profile__read_memory` | — | Ghi nhớ về sinh viên trước khi lên kế hoạch nhiều bước (tool chung) |
+| 2 | `mcp__system__school_week` | `day` | Tuần học của một ngày (tool chung) |
+| 3 | `mcp__system__list_skills` | — | Skill nào làm được bước tiếp theo (tool chung); tool của skill đó ghi trong SKILL.md của nó |
 
 | error_code | Làm gì |
 |---|---|

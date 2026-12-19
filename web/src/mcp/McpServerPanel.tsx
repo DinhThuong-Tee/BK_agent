@@ -1,16 +1,20 @@
-// The MCP server mcp_servers on the MCP page (đợt 2): whether it runs at 127.0.0.1:8001, its tools grouped by their
-// «Cho agent ngoài gọi» switch, and the command that connects Claude Code to it. The app's own agent always calls it;
-// a switch only lets other agents in. Not reachable or not running: what to do (Thử lại, the command that starts it;
-// layout/EmptyState.tsx).
+// The MCP server mcp_servers on the MCP page: whether it runs at 127.0.0.1:8001, then its topic sub-servers (owner,
+// 2026-12-18; mcp_servers/servers.yaml), each with its own address /mcp/<server>, its «Cho agent ngoài gọi» switch, the
+// command that connects Claude Code to it, and its tools (mcp__<server>__<tool>). The app's own agent always calls
+// every sub-server; a switch only lets other agents in. Not reachable or not running: what to do (Thử lại, the command
+// that starts it; layout/EmptyState.tsx).
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { EmptyState } from "../layout/EmptyState";
-import type { CentralServer, ServerTool, SwitchGroup } from "./types";
+import type { CentralServer, ServerTool, SubServer } from "./types";
 
 /** How to start the server by hand (CLAUDE.md «Lệnh»); the desktop app starts it itself. */
 export const START_COMMAND = ".\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server";
 
 const encode = encodeURIComponent;
+
+/** The Claude Code command that adds one sub-server (its tools are then mcp__<server>__<tool>, as SKILL.md names them). */
+export const connectCommand = (server: SubServer) => `claude mcp add --transport http ${server.name} ${server.url}`;
 
 function ToolRow({ tool }: { tool: ServerTool }) {
   return (
@@ -18,39 +22,47 @@ function ToolRow({ tool }: { tool: ServerTool }) {
       <div className="mcp-tool-main">
         <p className="mcp-tool-name" title={tool.title}><code>{tool.full_name}</code>
           <span className={tool.read_only ? "mcp-badge" : "mcp-badge write"}>{tool.read_only ? "chỉ đọc" : "nháp · cần duyệt"}</span>
+          {tool.always && <span className="mcp-badge" title="Agent ngoài gọi được cả khi công tắc của server con tắt">luôn gọi được</span>}
           {tool.served === false && <span className="mcp-badge write" title="Xem lý do ở dòng «Tool bị loại»">không được phục vụ</span>}</p>
       </div>
     </li>
   );
 }
 
-function Group({ group, tools, onSwitch }: { group: SwitchGroup | null; tools: ServerTool[];
-                                             onSwitch: (group: SwitchGroup, on: boolean) => void }) {
+function SubServerCard({ server, tools, onSwitch, onCopy }: {
+  server: SubServer; tools: ServerTool[]; onSwitch: (server: SubServer, on: boolean) => void; onCopy: (text: string) => void;
+}) {
   return (
-    <section className="mcp-group" aria-label={`Nhóm ${group?.name ?? "luôn gọi được"}`}>
+    <section className="mcp-group" aria-label={`Server con ${server.name}`}>
       <div className="mcp-server-head">
         <div>
-          <h3>{group ? <>{group.title} <code>{group.name}</code></> : "Luôn gọi được"}</h3>
-          {group?.description && <p className="mcp-muted">{group.description}</p>}
+          <h3>{server.title} <code>{server.name}</code></h3>
+          {server.description && <p className="mcp-muted">{server.description}</p>}
+          <p className="mcp-muted"><code>{server.url}</code></p>
         </div>
-        {group && <div className="mcp-actions">
+        <div className="mcp-actions">
           <label className="mcp-switch" title="Agent của BK-Agent luôn gọi được; công tắc này chỉ cho agent khác">
-            <input type="checkbox" checked={group.external} onChange={event => onSwitch(group, event.target.checked)} />
+            <input type="checkbox" checked={server.external} onChange={event => onSwitch(server, event.target.checked)} />
             Cho agent ngoài gọi</label>
-        </div>}
+          <button type="button" className="mbtn ghost" onClick={() => onCopy(connectCommand(server))}
+                  title={`Lệnh thêm server con ${server.name} vào Claude Code`}>Sao chép lệnh</button>
+        </div>
       </div>
-      <ul className="mcp-tools">{tools.map(tool => <ToolRow key={tool.name} tool={tool} />)}</ul>
+      <details className="mcp-tools-wrap">
+        <summary>{tools.length} tool</summary>
+        <ul className="mcp-tools">{tools.map(tool => <ToolRow key={tool.name} tool={tool} />)}</ul>
+      </details>
     </section>
   );
 }
 
 export function McpServerPanel({ onMessage }: { onMessage: (text: string) => void }) {
-  const [server, setServer] = useState<CentralServer | null>(null);
+  const [state, setState] = useState<CentralServer | null>(null);
   const [failed, setFailed] = useState("");
 
   const load = useCallback(async () => {
     try {
-      setServer(await api<CentralServer>("/v1/mcp/server"));
+      setState(await api<CentralServer>("/v1/mcp/server"));
       setFailed("");
     } catch (error) {
       setFailed((error as Error).message);
@@ -58,10 +70,11 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
   }, []);
   useEffect(() => { void load(); }, [load]);
 
-  const switchGroup = async (group: SwitchGroup, external: boolean) => {
+  const switchServer = async (server: SubServer, external: boolean) => {
     try {
-      await api(`/v1/mcp/server/switches/${encode(group.name)}`, { method: "PUT", body: JSON.stringify({ external }) });
-      onMessage(external ? `Agent ngoài đã gọi được nhóm ${group.name}.` : `Agent ngoài không còn gọi được nhóm ${group.name}.`);
+      await api(`/v1/mcp/server/switches/${encode(server.name)}`, { method: "PUT", body: JSON.stringify({ external }) });
+      onMessage(external ? `Agent ngoài đã gọi được server con ${server.name}.`
+        : `Agent ngoài không còn gọi được server con ${server.name}.`);
       await load();
     } catch (error) {
       onMessage((error as Error).message);
@@ -74,16 +87,15 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
       <p>{failed}</p>
     </EmptyState>
   );
-  if (!server) return <p className="empty-state shimmer">Đang tải server mcp_servers…</p>;
-  const { status } = server;
-  const loose = server.tools.filter(tool => !tool.group);
+  if (!state) return <p className="empty-state shimmer">Đang tải server mcp_servers…</p>;
+  const { status } = state;
   return (
-    <article className="mcp-server" aria-label={`MCP server ${server.name}`}>
+    <article className="mcp-server" aria-label={`MCP server ${state.name}`}>
       <header className="mcp-server-head">
         <div>
-          <h2>Server MCP tập trung <code>{server.name}</code></h2>
+          <h2>Server MCP tập trung <code>{state.name}</code></h2>
           <p role="status">{status.running
-            ? `Đang chạy · ${status.served}/${server.tools.length} tool được phục vụ${status.version ? ` · phiên bản ${status.version}` : ""}`
+            ? `Đang chạy · ${state.servers.length} server con · ${status.served}/${state.tools.length} tool được phục vụ${status.version ? ` · phiên bản ${status.version}` : ""}`
             : "Chưa chạy: app BK-Agent mở server này cùng cửa sổ desktop (cổng 8001)."}</p>
           {!status.running && (
             <EmptyState command={START_COMMAND} actions={[{ label: "Thử lại", onClick: () => void load() }]}>
@@ -95,16 +107,12 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
         </div>
         <div className="mcp-actions">
           <button type="button" className="mbtn ghost" onClick={() => void load()} title="Đọc lại trạng thái của server">Làm mới</button>
-          <button type="button" className="mbtn ghost" onClick={() => copy(`claude mcp add --transport http ${server.name} ${server.url}`)}
-                  title="Lệnh thêm server này vào Claude Code">Sao chép lệnh kết nối</button>
+          <button type="button" className="mbtn ghost" onClick={() => copy(state.servers.map(connectCommand).join("\n"))}
+                  title="Lệnh thêm mọi server con vào Claude Code, mỗi dòng một server con">Sao chép lệnh kết nối</button>
         </div>
       </header>
-      <details className="mcp-tools-wrap">
-        <summary>{server.tools.length} tool</summary>
-        {loose.length > 0 && <Group group={null} tools={loose} onSwitch={switchGroup} />}
-        {server.groups.map(group => <Group key={group.name} group={group} onSwitch={switchGroup}
-          tools={server.tools.filter(tool => tool.group === group.name)} />)}
-      </details>
+      {state.servers.map(server => <SubServerCard key={server.name} server={server} onSwitch={switchServer} onCopy={copy}
+        tools={state.tools.filter(tool => tool.server === server.name)} />)}
     </article>
   );
 }

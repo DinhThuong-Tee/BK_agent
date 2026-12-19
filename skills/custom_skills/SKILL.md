@@ -16,12 +16,12 @@ Liệt kê, bật/tắt, xóa và thêm gói skill tư vấn từ giao diện ch
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__list_user_skills` | — | Skill người dùng đã cài |
-| 2 | `mcp__mcp_servers__list_skills` | — | Mọi skill có sẵn (tool chung) |
+| 1 | `mcp__system__list_user_skills` | — | Skill người dùng đã cài |
+| 2 | `mcp__system__list_skills` | — | Mọi skill có sẵn (tool chung) |
 
 | error_code | Làm gì |
 |---|---|
@@ -34,8 +34,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/custom_skills/scripts/agent_tools.py` | `mcp__mcp_servers__list_user_skills` |
-| `skills/custom_skills/scripts/skill_routes.py` | `mcp__mcp_servers__list_skills` |
+| `skills/custom_skills/scripts/agent_tools.py` | `mcp__system__list_user_skills` |
+| `skills/custom_skills/scripts/skill_routes.py` | `mcp__system__list_skills` |
 
 ## Khi nào dùng
 
@@ -53,7 +53,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Route từ khóa (thứ tự 20), chạy trước mô hình hiểu ý định
 - Route từ khóa (thứ tự 40), chạy trước mô hình hiểu ý định
 - Tool của vòng agent, chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md):
-  - `mcp__mcp_servers__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
+  - `mcp__system__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
   - `use_user_skill`: chạy một skill đang bật với nguyên lời sinh viên qua `execute_skills` (như bộ chọn cũ); script
     của gói chỉ chạy sau «Cho phép một lần». Lượt kết thúc bằng câu trả lời hoặc card của skill đó;
   - `open_skills`: mở thẻ Skills như route từ khóa (tải gói ZIP, bật, tắt, xóa); sinh viên tự bấm trên thẻ.

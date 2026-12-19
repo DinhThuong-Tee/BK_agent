@@ -24,13 +24,13 @@ Tra cứu hoặc cập nhật dữ kiện học tập do sinh viên cung cấp; 
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__read_graph` | `query` | Đọc hồ sơ học tập đã lưu (môn, điểm, dữ kiện) |
-| 2 | `mcp__mcp_servers__upcoming_deadlines` | — | Hạn và lịch sắp đến trong hồ sơ |
-| 3 | `mcp__mcp_servers__check_registration` | `course_codes`, `semester` | Kiểm môn tiên quyết và hạn mức tín chỉ trước khi đăng ký |
+| 1 | `mcp__profile__read_graph` | `query` | Đọc hồ sơ học tập đã lưu (môn, điểm, dữ kiện) |
+| 2 | `mcp__profile__upcoming_deadlines` | — | Hạn và lịch sắp đến trong hồ sơ |
+| 3 | `mcp__profile__check_registration` | `course_codes`, `semester` | Kiểm môn tiên quyết và hạn mức tín chỉ trước khi đăng ký |
 
 | error_code | Làm gì |
 |---|---|
@@ -43,8 +43,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/study_profile/scripts/agent_data.py` | `mcp__mcp_servers__read_graph` |
-| `skills/study_profile/scripts/api_tools.py` | `mcp__mcp_servers__upcoming_deadlines`, `mcp__mcp_servers__check_registration` |
+| `skills/study_profile/scripts/agent_data.py` | `mcp__profile__read_graph` |
+| `skills/study_profile/scripts/api_tools.py` | `mcp__profile__upcoming_deadlines`, `mcp__profile__check_registration` |
 
 ## Khi nào dùng
 
@@ -64,7 +64,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `index_document` → `TaskAgent.index_document`
 - Action `graph_query` → `TaskAgent.graph_query`
-- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__read_graph`
+- Tool chỉ đọc của vòng agent: `mcp__profile__read_graph`
 
 ## Code
 

@@ -22,7 +22,7 @@ from app.core.tasks import intents as task_intents
 from app.main import app
 from tests.core.test_tracing import attr, spans  # noqa: F401 - the fixture: a real Langfuse client, spans in memory
 
-SERVER = "mcp__mcp_servers__"
+SERVER = "mcp__system__"  # school_week is a tool of the sub-server system
 
 
 def message(content, reasoning="", tool_calls=None):
@@ -256,14 +256,14 @@ def test_an_unrelated_thread_without_carried_starts_its_own_trace(spans):
 def test_a_call_to_the_mcp_server_nests_under_the_tool_that_made_it(spans):
     finished = spans()
     with tracing.turn("q", "s", "r"):
-        tool = tracing.start("mcp__mcp_servers__school_week", as_type="tool")
+        tool = tracing.start("mcp__system__school_week", as_type="tool")
         with tracing.within(tool):
             answer = server_link.call("school_week", {"day": "2026-12-10"})
         tool.end()
     found = finished()
     assert not answer["failed"]
     call = found["mcp_servers/school_week"]
-    assert call.parent.span_id == found["mcp__mcp_servers__school_week"].context.span_id
+    assert call.parent.span_id == found["mcp__system__school_week"].context.span_id
     assert "2026-12-10" in attr(call, "input") and attr(call, "output")
 
 

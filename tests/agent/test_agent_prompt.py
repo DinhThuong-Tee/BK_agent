@@ -51,7 +51,7 @@ def test_main_path_prompt_golden_needs_no_old_builtin_server(main_path, monkeypa
     monkeypatch.setattr(mcp_catalog, 'MCP_ROOT', tmp_path)
     assert not mcp_catalog.list_servers()
     prompt = main_path_prompt()
-    assert 'mcp__mcp_servers__get_gpa' in prompt
+    assert 'mcp__academic__get_gpa' in prompt
     check('agent_system_prompt.txt', prompt)
     assert prompt.encode('utf-8') == (GOLDEN / 'agent_system_prompt.txt').read_bytes()  # byte for byte
 
@@ -63,8 +63,8 @@ def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):
     sections = ['# Danh tính', '# Giới hạn và an toàn', '# Nhiệm vụ của lượt này', '## Danh mục tool', '# Các skill',
                 'Hôm nay là 03/12/2026', '# Ngày\n- Thứ Năm 03/12/2026 (hôm nay)']
     assert [text.index(section) for section in sections] == sorted(text.index(section) for section in sections)
-    assert '\n- student-qa · Hỏi đáp sinh viên (lệnh /hoi; tool: mcp__mcp_servers__search_regulations): ' in text
-    assert '\n- timetable-lookup · Tra cứu thời khóa biểu (tool: mcp__mcp_servers__read_timetable, mcp__mcp_servers__read_portal_timetable, mcp__mcp_servers__draft_portal_timetable_calendar, mcp__mcp_servers__draft_portal_timetable_refresh, draft_timetable_file_refresh, export_class_calendar): ' in text
+    assert '\n- student-qa · Hỏi đáp sinh viên (lệnh /hoi; tool: mcp__documents__search_regulations): ' in text
+    assert '\n- timetable-lookup · Tra cứu thời khóa biểu (tool: mcp__timetable__read_timetable, mcp__timetable__read_portal_timetable, mcp__timetable__draft_portal_timetable_calendar, mcp__timetable__draft_portal_timetable_refresh, draft_timetable_file_refresh, export_class_calendar): ' in text
     assert '\n- wayfinding · Chỉ đường (tool: show_directions): ' in text  # not for the intent model, but has a tool
     # The index (Hermes Agent) keeps «Không dùng khi»; «Dùng khi» comes from skill_view, not the prompt.
     assert '\n  Không dùng khi:\n  - nhờ app làm việc' in text and 'Dùng khi:' not in text

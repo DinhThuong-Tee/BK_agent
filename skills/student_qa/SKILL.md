@@ -25,12 +25,12 @@ Tra cứu học vụ và đời sống sinh viên từ kho tài liệu, trả l�
 
 ## MCP server `mcp_servers`
 
-Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__mcp_servers__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
+Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.1:8001/mcp` hoặc `--stdio`), không chạy script. Gọi `mcp__system__ping` trước; lỗi hay thiếu tool thì báo server chưa chạy, không làm thay. Vòng agent của app gọi cùng tên (mục «Action và tool»).
 
 | Bước | Tool | Tham số | Khi nào |
 |---|---|---|---|
-| 1 | `mcp__mcp_servers__search_regulations` | `query` | Tìm đoạn quy chế có nguồn |
-| 2 | `mcp__mcp_servers__get_source_document` | `source`, `passage` | Mở văn bản nguồn của một đoạn |
+| 1 | `mcp__documents__search_regulations` | `query` | Tìm đoạn quy chế có nguồn |
+| 2 | `mcp__documents__get_source_document` | `source`, `passage` | Mở văn bản nguồn của một đoạn |
 
 | error_code | Làm gì |
 |---|---|
@@ -43,8 +43,8 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 | Script cũ | Tool mới |
 |---|---|
-| `skills/student_qa/scripts/retrieval/api.py` | `mcp__mcp_servers__search_regulations` |
-| `skills/student_qa/scripts/retrieval/sources.py` | `mcp__mcp_servers__get_source_document` |
+| `skills/student_qa/scripts/retrieval/api.py` | `mcp__documents__search_regulations` |
+| `skills/student_qa/scripts/retrieval/sources.py` | `mcp__documents__get_source_document` |
 
 ## Khi nào dùng
 
@@ -54,13 +54,13 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Các bước
 
 1. `QuestionRouter` chọn đường `linear` (BM25 + E5), `graph` hoặc `hybrid` (thêm GraphRAG) theo từ khóa.
-2. Truy hồi các đoạn quy chế (tool `mcp__mcp_servers__search_regulations` khi chạy trong vòng agent).
+2. Truy hồi các đoạn quy chế (tool `mcp__documents__search_regulations` khi chạy trong vòng agent).
 3. Model `answer` viết câu trả lời chỉ từ các đoạn tìm được, luôn kèm nguồn; không đủ căn cứ thì nói rõ.
 
 ## Action và tool
 
 - Lệnh cố định: `/hoi`
-- Tool chỉ đọc của vòng agent: `mcp__mcp_servers__search_regulations`
+- Tool chỉ đọc của vòng agent: `mcp__documents__search_regulations`
 
 ## Code
 

@@ -1,0 +1,40 @@
+name: read_memory
+title: Trí nhớ dài hạn của BK-Agent
+version: 1.0.0
+description: >
+  Đọc trí nhớ dài hạn BK-Agent đã ghi về sinh viên: mục về người dùng (USER.md), ghi chú của agent (MEMORY.md), ghi
+  chú của từng dự án học tập và đề xuất đang chờ, kèm cài đặt bộ nhớ. Dùng khi cần biết sở thích, hoàn cảnh hay điều
+  sinh viên đã dặn. Dữ liệu cá nhân: chỉ dùng cho việc sinh viên đang nhờ. Chỉ đọc; sửa trí nhớ chỉ trên trang Cá nhân
+  hóa → Bộ nhớ của app. Cần app BK-Agent đang chạy. Tool lõi của BK-Agent, không thuộc skill nào.
+endpoint: { method: POST, path: /tools/read_memory }
+handler: handler:run
+upstream: "app: GET /v1/memory (app/core/memory/routes.get_memory)"
+inputSchema:
+  type: object
+  properties: {}
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    enabled: { type: boolean }
+    review_every: { type: integer }
+    stores: { type: object }
+    projects: { type: array }
+    pending: { type: array }
+    text: { type: string }
+  required: [stores, text]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: app
+# Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
+# DECISIONS.md D28, D30); không có trong tools/list.
+agent_prompt:
+  order: 7
+  description: 'Đọc trí nhớ dài hạn BK-Agent đã ghi về sinh viên: mục về người dùng (USER.md) và ghi chú của agent (MEMORY.md),
+    kèm
+
+    cài đặt bộ nhớ. Dùng khi cần biết sở thích, hoàn cảnh hay điều sinh viên đã dặn. Chỉ đọc.'
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

@@ -34,6 +34,8 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.core.mcp import server_link
+
 ROOT = Path(__file__).resolve().parents[3]
 MCP_ROOT = ROOT / "mcp_servers"
 LOCAL_ORIGINS = ("http://127.0.0.1:8000", "http://localhost:8000")
@@ -362,6 +364,9 @@ def create_server(data: ServerIn) -> dict:
     folder = _folder(data.name)
     if folder.exists():
         raise CatalogError(f"Đã có MCP server «{data.name}».")
+    # A sub-server of mcp_servers owns the agent names mcp__<server>__<tool> (owner, 2026-12-18).
+    if data.name in server_link.server_names() | {server_link.SERVER}:
+        raise CatalogError(f"«{data.name}» là tên một server con của mcp_servers; hãy chọn tên khác.")
     if len(list_servers()) >= MAX_SERVERS:
         raise CatalogError(f"Đã có {MAX_SERVERS} MCP server; hãy xóa bớt trước khi thêm.")
     head = {"title": data.title.strip() or data.name, "description": data.description.strip(), "external": data.external}

@@ -1,4 +1,6 @@
-"""Fake tools in a temporary tools folder, loaded from their files (``tools_package=None``)."""
+"""Fake tools in a temporary tools folder, loaded from their files (``tools_package=None``). A fake tool sits in the
+sub-server ``test`` (``tools/test/<tool>/``) unless it names another; the temporary servers.yaml has ``test`` and
+``other``, both with «Cho agent ngoài gọi» on, so calls from tests pass the switch (test_switches.py checks off)."""
 from __future__ import annotations
 
 import textwrap
@@ -34,18 +36,32 @@ def tools_dir(tmp_path: Path) -> Path:
     return folder
 
 
+SERVERS = {"test": {"title": "Thử", "description": "Server con của test", "external": True},
+           "other": {"title": "Khác", "description": "Server con thứ hai", "external": True}}
+
+
 @pytest.fixture
-def config(tools_dir: Path, tmp_path: Path) -> Config:
+def servers_file(tmp_path: Path) -> Path:
+    path = tmp_path / "servers.yaml"
+    path.write_text(yaml.safe_dump(SERVERS, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+@pytest.fixture
+def config(tools_dir: Path, tmp_path: Path, servers_file: Path) -> Config:
     return replace(Config(), tools_dir=tools_dir, tools_package=None, allowed_hosts=("testserver",),
-                   results_dir=tmp_path / "results", allowed_roots=(tmp_path / "data",), max_output_chars=500)
+                   results_dir=tmp_path / "results", allowed_roots=(tmp_path / "data",), max_output_chars=500,
+                   servers_file=servers_file)
 
 
 @pytest.fixture
 def add_tool(tools_dir: Path):
-    def add(tool: str, code: str = ECHO, folder: str | None = None, raw_yaml: str | None = None, **changes) -> Path:
-        """Folder ``tool`` (or ``folder``); ``changes`` override manifest fields, None removes one."""
-        path = tools_dir / (folder or tool)
-        path.mkdir()
+    def add(tool: str, code: str = ECHO, folder: str | None = None, raw_yaml: str | None = None, server: str = "test",
+            **changes) -> Path:
+        """Folder ``tools/<server>/<tool>`` (or ``folder`` for the tool's); ``changes`` override manifest fields, None
+        removes one."""
+        path = tools_dir / server / (folder or tool)
+        path.mkdir(parents=True)
         text = raw_yaml if raw_yaml is not None else yaml.safe_dump(manifest(tool, **changes), allow_unicode=True)
         (path / "tool.yaml").write_text(text, encoding="utf-8")
         (path / "handler.py").write_text(textwrap.dedent(code), encoding="utf-8")

@@ -17,29 +17,29 @@ from app.core.mcp import approvals, protocol, server_link
 from app.main import app
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.upstream import AppClient
-from mcp_servers.tools.draft_portal_timetable_calendar import handler as draft_calendar
-from mcp_servers.tools.draft_calendar_change import handler as draft_calendar_change
-from mcp_servers.tools.draft_google_copy import handler as draft_google_copy
-from mcp_servers.tools.draft_registration import handler as draft_registration
-from mcp_servers.tools.export_ics import handler as export_ics
-from mcp_servers.tools.find_free_slots import handler as find_free_slots
-from mcp_servers.tools.get_project import handler as get_project
-from mcp_servers.tools.get_source_document import handler as get_source_document
-from mcp_servers.tools.list_project_documents import handler as list_project_documents
-from mcp_servers.tools.list_projects import handler as list_projects
-from mcp_servers.tools.list_request_templates import handler as list_request_templates
-from mcp_servers.tools.list_skills import handler as list_skills
-from mcp_servers.tools.list_user_skills import handler as list_user_skills
-from mcp_servers.tools.get_gpa import handler as get_gpa
-from mcp_servers.tools.get_marks import handler as get_marks
-from mcp_servers.tools.get_program import handler as get_program
-from mcp_servers.tools.draft_portal_timetable_refresh import handler as draft_refresh
-from mcp_servers.tools.read_memory import handler as read_memory
-from mcp_servers.tools.read_portal_timetable import handler as read_portal
-from mcp_servers.tools.read_schedule import handler as read_schedule
-from mcp_servers.tools.reminder_channels import handler as reminder_channels
-from mcp_servers.tools.search_project_documents import handler as search_project_documents
-from mcp_servers.tools.search_regulations import handler as search_regulations
+from mcp_servers.tools.timetable.draft_portal_timetable_calendar import handler as draft_calendar
+from mcp_servers.tools.calendar.draft_calendar_change import handler as draft_calendar_change
+from mcp_servers.tools.calendar.draft_google_copy import handler as draft_google_copy
+from mcp_servers.tools.timetable.draft_registration import handler as draft_registration
+from mcp_servers.tools.calendar.export_ics import handler as export_ics
+from mcp_servers.tools.calendar.find_free_slots import handler as find_free_slots
+from mcp_servers.tools.documents.get_project import handler as get_project
+from mcp_servers.tools.documents.get_source_document import handler as get_source_document
+from mcp_servers.tools.documents.list_project_documents import handler as list_project_documents
+from mcp_servers.tools.documents.list_projects import handler as list_projects
+from mcp_servers.tools.documents.list_request_templates import handler as list_request_templates
+from mcp_servers.tools.system.list_skills import handler as list_skills
+from mcp_servers.tools.system.list_user_skills import handler as list_user_skills
+from mcp_servers.tools.academic.get_gpa import handler as get_gpa
+from mcp_servers.tools.academic.get_marks import handler as get_marks
+from mcp_servers.tools.academic.get_program import handler as get_program
+from mcp_servers.tools.timetable.draft_portal_timetable_refresh import handler as draft_refresh
+from mcp_servers.tools.profile.read_memory import handler as read_memory
+from mcp_servers.tools.timetable.read_portal_timetable import handler as read_portal
+from mcp_servers.tools.calendar.read_schedule import handler as read_schedule
+from mcp_servers.tools.calendar.reminder_channels import handler as reminder_channels
+from mcp_servers.tools.documents.search_project_documents import handler as search_project_documents
+from mcp_servers.tools.documents.search_regulations import handler as search_regulations
 from app.skill_runtime.academic_registration import qldt_portal
 from app.skill_runtime.personal_calendar import telegram_calendar
 from app.skill_runtime.timetable_lookup import portal_timetable
@@ -59,9 +59,10 @@ def client(monkeypatch):
 
 @pytest.fixture
 def switched_on():
-    """The student turned «Cho agent ngoài gọi» on for the drafting groups (the test's copy of switches.yaml)."""
-    for group in ("timetable_lookup", "academic_registration", "personal_calendar"):
-        server_link.set_switch(group, True)
+    """The student turned «Cho agent ngoài gọi» on for the sub-servers with drafting tools (the test's copy of
+    servers.yaml)."""
+    for server in ("timetable", "calendar"):
+        server_link.set_switch(server, True)
 
 
 @pytest.fixture

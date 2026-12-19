@@ -9,8 +9,10 @@ trang và tool đó không được phục vụ.
 
 ## Server `mcp_servers` (bàn giao, 2026-12-16)
 
-Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng, mỗi tool một
-thư mục `tools/<tool>/` (`tool.yaml`, `handler.py`, `tests/`). Thư mục skill (`skills/<skill>/`) chỉ còn `SKILL.md` và
+Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng, chia thành 7
+server con theo chủ đề (`servers.yaml`: `academic`, `profile`, `timetable`, `calendar`, `campus`, `documents`,
+`system`; chủ dự án 2026-12-18, D31), mỗi tool một thư mục `tools/<server con>/<tool>/` (`tool.yaml`, `handler.py`,
+`tests/`); agent thấy `mcp__<server con>__<tool>`. Thư mục skill (`skills/<skill>/`) chỉ còn `SKILL.md` và
 `references/`: việc đọc dùng lại được là tool ở đây, phần app còn chạy trong tiến trình (mixin TaskAgent, route, worker,
 thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch, chuẩn manifest và mã lỗi:
 [docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Theo dõi đợt chuyển: [PROGRESS.md](PROGRESS.md),
@@ -18,11 +20,10 @@ thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch,
 [SKILL_TOOL_MAP.md](SKILL_TOOL_MAP.md) (sinh tự động).
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server            # HTTP ở http://127.0.0.1:8001/mcp (cổng cố định; bận thì thoát 1)
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio    # stdio: client tự mở tiến trình
-claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp           # nối Claude Code (HTTP)
-claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio   # hoặc stdio
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --skill <id-skill> [--runs app]   # thêm tool
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server            # HTTP ở http://127.0.0.1:8001/mcp/<server con> (cổng cố định; bận thì thoát 1)
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio    # stdio (mọi tool): client tự mở tiến trình
+claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     # nối Claude Code, mỗi server con một lệnh (trang MCP chép sẵn cả 7)
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --server <server con> --skill <id-skill> [--runs app]   # thêm tool
 .\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.build_skill_map    # sinh lại SKILL_TOOL_MAP.md / .json
 .\.venv\Scripts\python.exe -X utf8 scripts/lint_skills.py                    # SKILL.md ↔ tool khớp nhau
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider mcp_servers   # test của server
@@ -33,19 +34,21 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
 - **Hai loại tool** (`runs` trong `tool.yaml`): `local` chạy trong server (logic ở `services/<miền>/`, chỉ đọc tệp và
   SQLite trong `data/`); `app` gọi app BK-Agent ở `127.0.0.1:8000` (cần app đang chạy, không thì `UPSTREAM_ERROR`).
   Tool `approval: draft` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP của app, mỗi lần.
-- **Công tắc:** mỗi tool (trừ `ping`) ghi `switch: <nhóm>`; các nhóm nằm trong `switches.yaml`, bật tắt ở khung
-  «Server mcp_servers» của trang MCP. Nhóm chưa bật thì tool trả `PERMISSION_DENIED` trước khi chạy (D6, D29). Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
+- **Server con và công tắc:** thư mục cha của tool là server con của nó; `servers.yaml` ghi tiêu đề, mô tả và
+  «Cho agent ngoài gọi» của từng server con, bật tắt ở thẻ server con trên trang MCP. Server con chưa bật thì tool trả
+  `PERMISSION_DENIED` trước khi chạy (D6, D29, D31); chỉ `ping` (`always_callable: true`) luôn gọi được. `POST
+  /mcp/<server con>` chỉ có tool của server con đó; `POST /mcp` có mọi tool. Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
 - **Lỗi:** kết quả `isError: true` với `error_code` (`INVALID_INPUT`, `NOT_FOUND`, `TIMEOUT`, `UPSTREAM_ERROR`,
   `PERMISSION_DENIED`, `INTERNAL`), `message`, `hint`, `request_id`; bảng xử lý cho agent nằm trong mỗi `SKILL.md`.
 - **Thêm hay sửa tool:** `new_tool.py` → điền `tool.yaml` (mô tả nói khi nào dùng, khi nào không; `skills` ghi skill
-  dùng nó) → handler → test trong `tools/<tool>/tests/` → thêm dòng vào bảng các bước của `SKILL.md` → chạy
+  dùng nó) → handler → test trong `tools/<server con>/<tool>/tests/` → thêm dòng vào bảng các bước của `SKILL.md` → chạy
   `build_skill_map`, `lint_skills.py`, rồi sinh lại snapshot hợp đồng (`UPDATE_SNAPSHOT=1`,
   `tests/test_contract.py`) nếu `tools/list` đổi có chủ ý.
 - **Test:** `mcp_servers/` (registry, executor, giao thức HTTP và stdio, công tắc, cấu trúc, snapshot, từng tool) và
   `tests/core/test_mcp_server_e2e.py` (mỗi tool một lần thành công, một lần lỗi có chủ đích, qua MCP tới app thật trong
   tiến trình; app tắt thì tool `runs: app` báo `UPSTREAM_ERROR`), `tests/core/test_mcp_server_forward.py` (tương đương
   với tool MCP cũ).
-- **Vòng agent của app** (bước 4h, DECISIONS.md D21–D24): gọi cùng tên `mcp__mcp_servers__<tool>`; tool đọc thuần
+- **Vòng agent của app** (bước 4h, DECISIONS.md D21–D24, D31): gọi cùng tên `mcp__<server con>__<tool>`; tool đọc thuần
   chạy trên server này qua HTTP với khóa riêng của app (`MCP_APP_KEY`, header `X-BK-Agent-Key`: không bị công tắc
   chặn), tool lập nháp và tool cần giờ của lượt chạy trong app (`app/core/agent/mcp_tools.py`,
   `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Với 26 tool chỉ có ở server, vòng agent đọc mô tả, schema và
@@ -58,16 +61,18 @@ claude mcp add mcp_servers -- T:\BK-Agent\.venv\Scripts\python.exe -X utf8 -m mc
 - **MCP tool** là một lớp bọc quanh một API, để agent dễ gọi: có tên, mô tả (để agent biết khi nào cần gọi) và schema
   đầu vào. Một tool dùng lại được, nhiều agent có thể cùng gọi.
 - **MCP server** là một server chứa các MCP tool. Tool của các skill có sẵn đều nằm trong server `mcp_servers`
-  (`tools/<tool>/`, cổng 8001). Server do sinh viên tự tạo trên trang MCP nằm ở `mcp_servers/<server>/` và được app
-  phục vụ tại `http://127.0.0.1:8000/mcp/<server>`.
-- Tên mà agent thấy là `mcp__<server>__<tool>`, ví dụ `mcp__mcp_servers__get_gpa`.
+  (cổng 8001), chia thành 7 server con theo chủ đề (`tools/<server con>/<tool>/`, mỗi server con ở
+  `http://127.0.0.1:8001/mcp/<server con>`). Server do sinh viên tự tạo trên trang MCP nằm ở `mcp_servers/<server>/`,
+  không được trùng tên server con, và được app phục vụ tại `http://127.0.0.1:8000/mcp/<server>`.
+- Tên mà agent thấy là `mcp__<server>__<tool>`, ví dụ `mcp__academic__get_gpa`.
 
 ## Server của các skill
 
 Từ đợt 2 (DECISIONS.md D30), app không còn server đi kèm: 13 server cũ của tab MCP (`academic_progress`, `bk_agent`,
 `bk_memory`, …) và `scripts/sync_mcp_tools.py` đã bị gỡ. Mọi tool của skill có sẵn là tool của server `mcp_servers`;
 mô tả và schema mà vòng agent của app dùng nằm trong khối `agent_prompt` của `tool.yaml` (D28). Thư mục
-`mcp_servers/<server>/` chỉ còn dành cho server do sinh viên tự tạo.
+`mcp_servers/<server>/` chỉ còn dành cho server do sinh viên tự tạo; server con của `mcp_servers` (D31) là thư mục
+trong `tools/`, không phải ở đây.
 
 ## Bố cục
 

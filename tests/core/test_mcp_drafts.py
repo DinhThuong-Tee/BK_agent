@@ -20,7 +20,7 @@ ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": 
 
 @pytest.fixture
 def client():
-    server_link.set_switch("personal_calendar", True)  # the test's copy of switches.yaml (tests/conftest.py)
+    server_link.set_switch("calendar", True)  # the test's copy of servers.yaml (tests/conftest.py)
     return TestClient(app)
 
 
@@ -112,7 +112,7 @@ def test_write_tools_are_off_for_external_agents_and_marked_destructive(client):
     change = server_link.manifests()["draft_calendar_change"]
     assert change["annotations"]["readOnlyHint"] is False and change["approval"] == "draft"
     assert change["inputSchema"]["properties"]["events"]["items"]["properties"]["title"]
-    server_link.set_switch("personal_calendar", False)
+    server_link.set_switch("calendar", False)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "draft_calendar_change", "arguments": ADD}}
     refused = client.post("/v1/mcp/server/drafts", json=message)
     assert refused.json()["error"]["code"] == protocol.NOT_ALLOWED and approvals.waiting() == []
