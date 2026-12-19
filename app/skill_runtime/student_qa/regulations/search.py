@@ -139,6 +139,17 @@ PREFETCH_KEPT = 4
 _prefetcher = ThreadPoolExecutor(max_workers=1, thread_name_prefix="regulations-prefetch")
 
 
+def context_header(source: str, section: str, text: str) -> str:
+    """The "[Nguồn: …]" line the answer model sees above a passage; scripts/benchmark_answers.py shows its judge the same."""
+    # "Trang:" is the page the passage comes from, so a form is answered with the page that
+    # lists it (see app/skill_runtime/student_qa/links.py::page_links), not a bare file download.
+    if ARCHIVE_MARKER in source:
+        return f"[Nguồn: {ARCHIVE_NAME} | {section}]"
+    page = label(source, text).url
+    name = EXTERNAL_NAME if EXTERNAL_MARKER in source else source
+    return f"[Nguồn: {name} | {section}" + (f" | Trang: {page}]" if page else "]")
+
+
 class RegulationsSearchTool:
     """Return retrieved evidence with provenance; answer generation stays outside the tool.
 
@@ -224,17 +235,8 @@ class RegulationsSearchTool:
         if graph_context:
             # The CLI returns free text without a verifiable source passage.
             graph_status = "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
-        def header(item):
-            # "Trang:" is the page the passage comes from, so a form is answered with the page that
-            # lists it (see app/skill_runtime/student_qa/links.py::page_links), not a bare file download.
-            if ARCHIVE_MARKER in item.passage.source:
-                return f"[Nguồn: {ARCHIVE_NAME} | {item.passage.section}]"
-            page = label(item.passage.source, item.passage.text).url
-            if EXTERNAL_MARKER in item.passage.source:
-                return f"[Nguồn: {EXTERNAL_NAME} | {item.passage.section}" + (f" | Trang: {page}]" if page else "]")
-            return f"[Nguồn: {item.passage.source} | {item.passage.section}" + (f" | Trang: {page}]" if page else "]")
-
-        evidence = "\n\n".join(f"{header(item)}\n{readable(item.passage.text)}" for item in linear_results)
+        evidence = "\n\n".join(f"{context_header(item.passage.source, item.passage.section, item.passage.text)}\n"
+                               f"{readable(item.passage.text)}" for item in linear_results)
         if graph_context:
             # Labelled as unchecked and without its "[Data: …]" record ids, so the answer model does not treat it
             # as a source of the regulations or copy the ids (review F128).

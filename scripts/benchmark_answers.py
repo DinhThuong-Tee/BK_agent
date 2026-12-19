@@ -10,7 +10,13 @@ Methods (each answers every question once; GraphRAG global is left out on purpos
 Judges (--judge-models, comma-separated, the first one primary; the answer model itself is refused as a judge)
 read the question, the reference answer and one method's answer, and for the app also the numbered passages it was given. It returns
 correctness 0/1/2, whether the answer refuses or asks back instead of answering, and for the app the passages the
-answer relies on and whether every claim is supported by them.
+answer relies on.
+
+Faithfulness is a second call per app answer (FAITH_TEMPLATE, cache key faith2:…): the judge sees what the app saw
+(each passage under the app's own header with its "Trang:" page link, and the day the answer was written) and lists the
+unsupported claims; offers and commands of the app itself are not claims. The first version, asked in the main call
+without links or date, counted the app's real source links as invented (2026-12-20). --faith-judges names the judges
+that are asked; the others show "—".
 
 Metrics per judge and method: accuracy (correctness 2), acceptable (≥1) and mean score (0-1) on answerable
 questions only; correct refusal on unanswerable questions (labels may be stale: the corpus has grown since) and
@@ -78,10 +84,31 @@ Grade the ANSWER against the REFERENCE:
 {passage_rules}
 JSON keys: "correctness", "refused", {passage_keys}"reason" (one short English sentence)."""
 
-PASSAGE_RULES = """- "used_passages": the numbers of the PASSAGES the answer's content actually comes from (empty list if none).
-- "unsupported_claims": how many factual claims of the answer (numbers, deadlines, conditions, contacts) are not
-  supported by any PASSAGE.
-- "faithful": true if "unsupported_claims" is 0."""
+PASSAGE_RULES = """- "used_passages": the numbers of the PASSAGES the answer's content actually comes from (empty list if none)."""
+
+FAITH_SYSTEM = """You check whether the answers of a Vietnamese university student-advisory chatbot are supported by the
+sources it was given. Be strict and literal. Return one JSON object and nothing else."""
+
+FAITH_TEMPLATE = """QUESTION:
+{question}
+
+TODAY (known to the chatbot when it answered): {today}
+
+SOURCES (everything the chatbot was given; each header names the source, the section and, after "Trang:", its web page):
+{passages}
+
+ANSWER TO CHECK:
+{answer}
+
+List every factual claim of the ANSWER about the University (numbers, deadlines, conditions, procedures, contacts,
+article numbers, links, what a source says or is) that the SOURCES, their headers or TODAY do not support.
+- A link is supported if the same address is in a source or a header; a changed or invented address is not.
+- "No information about X" is supported if the SOURCES indeed do not contain X, and unsupported if they do.
+- Calling a source unverified is supported only if that source's header or text says so.
+- Not claims: what the chatbot itself can do (its commands, reminders, drafts), offers, questions back, and general
+  advice to check with an office.
+JSON keys: "claims" (how many factual claims the answer makes), "unsupported" (a list with one entry per unsupported
+claim: {{"claim": the words of the answer, "why": one short English sentence}}; empty if all are supported)."""
 
 
 # ---------- pure helpers (tested) ----------
@@ -115,6 +142,26 @@ def parse_judge(text: str) -> dict | None:
     if data.get("correctness") not in (0, 1, 2) or not isinstance(data.get("refused"), bool):
         return None
     return data
+
+
+def parse_faith(text: str) -> dict | None:
+    match = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        data = json.loads(match.group()) if match else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("unsupported"), list) or not isinstance(data.get("claims"), int):
+        return None
+    return {"claims": data["claims"], "unsupported": data["unsupported"], "unsupported_claims": len(data["unsupported"]),
+            "faithful": not data["unsupported"]}
+
+
+def with_faith(verdict: dict, faith: dict | None) -> dict:
+    """The app verdict with the faithfulness of the second call; the main call's old fields never stand in for it."""
+    if not verdict:
+        return verdict
+    kept = {k: v for k, v in verdict.items() if k not in ("faithful", "unsupported_claims")}
+    return {**kept, **{k: v for k, v in (faith or {}).items() if k in ("faithful", "unsupported_claims", "claims", "unsupported")}}
 
 
 def citation_scores(labels: list, passages: list[dict], used: list) -> dict:
@@ -164,6 +211,9 @@ def summarise(rows: list[dict], methods: list[str], judge: str, *, resamples: in
                 entry[key] = ci_mean([j.get(key) for _, j in answerable], f"{m}:{key}")
             entry["citation_faithfulness"] = ci_mean(
                 [float(j["faithful"]) for _, j in judged if isinstance(j.get("faithful"), bool)], f"{m}:faith")
+            counted = [j for _, j in judged if j.get("claims")]
+            entry["claims"] = {"total": sum(j["claims"] for j in counted),
+                               "unsupported": sum(j["unsupported_claims"] for j in counted)}
         answers = [r["answers"][m] for r in graded]
         latencies = [a["latency_ms"] for a in answers if a.get("latency_ms") is not None]
         entry["latency_ms"] = {"p50": percentile(latencies, 0.5), "p95": percentile(latencies, 0.95)}
@@ -288,7 +338,8 @@ class Runner:
         record: dict = {}
         _CALL.record = record
         try:
-            client = llm.make_client("advisory", config=self.config, factory=self.factory, public=True)
+            client = llm.make_client("advisory", config=self.config, factory=self.factory, public=True,
+                                     timeout=240)  # a cheap judge seller can need minutes; the app does not wait so long
             response = client.chat.completions.create(
                 model=model, messages=messages, temperature=temperature, max_tokens=max_tokens,
                 **llm.thinking_options(model, self.config))
@@ -336,7 +387,7 @@ class Runner:
     def judge(self, case: dict, method: str, answer: dict, model: str) -> dict:
         if not answer.get("text"):
             return {"correctness": 0, "refused": None, "no_answer": True, "reason": "no answer",
-                    **({"used_passages": [], "faithful": None} if method == "app" else {})}
+                    **({"used_passages": []} if method == "app" else {})}
         with_passages = method == "app"
         passages = ""
         if with_passages:
@@ -345,7 +396,7 @@ class Runner:
         prompt = JUDGE_TEMPLATE.format(
             question=case["question"], reference=case["reference"] or "(none)", answer=answer["text"],
             passages=passages, passage_rules=PASSAGE_RULES if with_passages else "",
-            passage_keys='"used_passages", "unsupported_claims", "faithful", ' if with_passages else "")
+            passage_keys='"used_passages", ' if with_passages else "")
         for _ in range(2):
             text, record = self._chat([{"role": "system", "content": JUDGE_SYSTEM},
                                        {"role": "user", "content": prompt}], model, 2000, 0.0)
@@ -358,8 +409,28 @@ class Runner:
                 return parsed
         return {}  # unparsed twice: left ungraded, retried on the next run
 
+    def faith(self, case: dict, answer: dict, model: str, today: str) -> dict:
+        """Are the app answer's claims in what the app saw? today: the day the answer was written (dd/mm/yyyy)."""
+        from app.skill_runtime.student_qa.regulations.search import context_header, readable
 
-def run(cases: list[dict], methods: list[str], cache: Cache, runner: Runner, workers: int) -> list[dict]:
+        numbered = []
+        for n, p in enumerate(answer["passages"], 1):
+            source, section = p["header"].split(" | ", 1)
+            numbered.append(f"[{n}] {context_header(source, section, p['text'])}\n{readable(p['text'])}")
+        prompt = FAITH_TEMPLATE.format(question=case["question"], today=today, answer=answer["text"],
+                                       passages="\n\n".join(numbered) or "(none)")
+        for _ in range(2):
+            text, record = self._chat([{"role": "system", "content": FAITH_SYSTEM},
+                                       {"role": "user", "content": prompt}], model, 3000, 0.0)
+            parsed = parse_faith(text)
+            if parsed:
+                return {**parsed, "judge_input_tokens": record.get("input_tokens", 0),
+                        "judge_output_tokens": record.get("output_tokens", 0)}
+        return {}
+
+
+def run(cases: list[dict], methods: list[str], cache: Cache, runner: Runner, workers: int, *,
+        faith_judges: list[str] = (), answers_date: str = "") -> list[dict]:
     done = {"n": 0}
     lock = threading.Lock()
 
@@ -382,6 +453,14 @@ def run(cases: list[dict], methods: list[str], cache: Cache, runner: Runner, wor
                     if verdict and not verdict.get("no_answer"):
                         verdict["reference_sha"] = case["reference_sha"]
                         cache.put(judge_key, verdict)
+                if method == "app":
+                    faith_key = f"faith2:{model}:app:{case['set']}:{case['id']}"
+                    faith = cache.get(faith_key)
+                    if not faith and model in faith_judges and answer.get("text"):
+                        faith = runner.faith(case, answer, model, answers_date)
+                        if faith:
+                            cache.put(faith_key, faith)
+                    verdict = with_faith(verdict, faith)
                 row["judge"].setdefault(model, {})[method] = verdict
         with lock:
             done["n"] += 1
@@ -425,6 +504,10 @@ def _judge_section(summary: dict, methods: list[str]) -> list[str]:
                   "", "| Precision | Recall | F1 | Trung thành với đoạn trích |", "|---|---|---|---|",
                   f"| {_cell(e['citation_precision'])} | {_cell(e['citation_recall'])} | {_cell(e['citation_f1'])} | "
                   f"{_cell(e['citation_faithfulness'])} |"]
+        if e["claims"]["total"]:
+            supported = e["claims"]["total"] - e["claims"]["unsupported"]
+            lines += ["", f"Tính theo từng ý: {supported}/{e['claims']['total']} ý có căn cứ "
+                          f"({supported / e['claims']['total']:.1%})."]
     lines += ["", "Tỉ lệ đúng đủ theo loại câu hỏi:", "", "| Loại | Số câu | " + " | ".join(methods) + " |",
               "|---|---|" + "---|" * len(methods)]
     for category, e in s["by_category"].items():
@@ -474,6 +557,9 @@ def main() -> None:
     parser.add_argument("--ids")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--judge-models", required=True, help="comma-separated; the first is the primary judge")
+    parser.add_argument("--faith-judges", help="judges asked about faithfulness with --paid (default: all of them)")
+    parser.add_argument("--answers-date", default=time.strftime("%d/%m/%Y"),
+                        help="dd/mm/yyyy the answers were written, for the faithfulness call (default: today)")
     args = parser.parse_args()
     if args.paid == args.report_only:
         parser.error("pass exactly one of --paid or --report-only")
@@ -503,9 +589,15 @@ def main() -> None:
                 return verdict if verdict and verdict.get("reference_sha", case["reference_sha"]) == case["reference_sha"] else {}
             row["judge"] = {j: {m: current(cache.get(f"judge:{j}:{m}:{case['set']}:{case['id']}")) for m in methods}
                             for j in judges}
+            if "app" in methods:
+                for j in judges:
+                    row["judge"][j]["app"] = with_faith(
+                        row["judge"][j]["app"], cache.get(f"faith2:{j}:app:{case['set']}:{case['id']}"))
             rows.append(row)
     else:
-        rows = run(cases, methods, cache, Runner(judges), args.workers)
+        faith_judges = args.faith_judges.split(",") if args.faith_judges else judges
+        rows = run(cases, methods, cache, Runner(judges), args.workers, faith_judges=faith_judges,
+                   answers_date=args.answers_date)
     stats_file = ROOT / "output/stats.json"
     report = {
         "schema_version": 2, "created": time.strftime("%Y-%m-%d %H:%M"), "sets": sets, "methods": methods,

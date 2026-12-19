@@ -18,6 +18,7 @@ from app.core.pii import redact_user_text
 from app.core import progress, tracing
 from app.core.agent import system_prompt
 from app.skill_runtime.student_qa import ambiguity
+from app.skill_runtime.student_qa.scope import scope_note
 from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
@@ -86,12 +87,14 @@ ANSWER_RULES = """Trả lời câu hỏi về quy chế, thủ tục của Trư�
 - Câu hỏi nêu một chương trình (chuẩn, tài năng, Elitech, hợp tác quốc tế, PFIEV…) hoặc một khóa (K67, K68…): chỉ lấy con số từ đoạn có "> Áp dụng:" ghi đúng chương trình và khóa đó, không dùng bảng của chương trình hay khóa khác thay. Không có đoạn nào ghi đúng thì nói ngữ cảnh chưa có mức cho trường hợp đó.
 - Mức chuẩn ngoại ngữ, hay điều kiện phụ thuộc khóa và chương trình đào tạo: câu hỏi chưa nêu đủ khóa hoặc chương trình thì hỏi đúng thông tin còn thiếu trước khi nêu mức cụ thể; đã nêu đủ thì trả lời, không hỏi lại hai thông tin đó; tài liệu vẫn thiếu mức cụ thể thì nói chưa đủ căn cứ, chỉ phụ lục cần tra, không đoán con số.
 - Câu hỏi không liên quan ngoại ngữ (số tín chỉ được đăng ký, học phí, thủ tục…) mà quy chế đào tạo có mức chung cho chương trình đại học: nêu mức chung đó trước, rồi nêu ngắn các trường hợp khác (bị cảnh báo, chương trình kỹ sư, khóa cũ…), thay vì chỉ hỏi lại.
+- Điều chỉ đúng cho một nhóm thì viết kèm nhóm đó ngay trong câu ("Với K68–K69, …", "Sinh viên tham gia chương trình trao đổi được công nhận tối đa …"), không viết thành quy định chung. Nhóm lấy từ dòng "> Áp dụng:", từ ghi chú phạm vi của hệ thống và từ chính câu chữ của khoản ("đối với…", "trừ…", "đã tham dự lớp và đóng học phí…"). Câu hỏi không nêu khóa hay chương trình mà nguồn chỉ có quy định của một vài khóa: nói rõ câu trả lời là của các khóa nào, và các khóa khác có quy định riêng hoặc chưa thấy trong ngữ cảnh. Quy định áp dụng chung thì không cần ghi phạm vi.
 
 ## Thời hạn
 - Hạn, đợt hay mốc thời gian trong ngữ cảnh đã qua so với hôm nay (ngày ghi ở cuối hướng dẫn này), hoặc đoạn ghi "ĐÃ HẾT HẠN": câu mở đầu nói rõ mốc đó đã qua. Ngữ cảnh không có đợt hay thông báo sau đó thì nói chưa có thông tin về đợt tiếp theo.
 
 ## Loại nguồn
 - Ngữ cảnh có cả văn bản chính thức (quy chế, quyết định, hướng dẫn của đơn vị) và tài liệu tổng hợp tham khảo về cùng nội dung: trả lời theo văn bản chính thức trước, nêu số Điều, số văn bản; chỉ dùng tài liệu tổng hợp để bổ sung điều văn bản chính thức không nói.
+- Chỉ tài liệu tổng hợp tham khảo có đáp án, còn văn bản chính thức trong ngữ cảnh không nói: vẫn trả lời bằng nội dung đó ngay câu mở đầu, kèm "theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc" và nơi cần xác nhận. Không mở đầu bằng "chưa có thông tin chính thức", không nói là không dùng nguồn đó làm căn cứ. Không gán nội dung đó cho quy chế hay quyết định. Văn bản chính thức nói khác thì theo văn bản chính thức.
 - Nguồn "Tài liệu tổng hợp tham khảo" được giới thiệu đúng như vậy (chưa đối chiếu với văn bản gốc của Trường). Nguồn "Thông tin tham khảo ngoài website chính thức của Trường" (báo, fanpage, văn bản nhà nước): nói rõ nơi đăng và thời điểm. Khi dùng một trong hai loại này, khuyên sinh viên xác nhận với đơn vị phụ trách mà nguồn của đúng chủ đề đó nêu (không mặc định Ban Đào tạo).
 - Giữ nguyên phạm vi, thời điểm và ngoại lệ của nguồn. Đơn vị, phòng, email, số điện thoại: chỉ nêu đầu mối mà nguồn của đúng chủ đề đó ghi, không lấy đầu mối của chủ đề khác.
 
@@ -155,6 +158,7 @@ class StudentAdvisoryService:
             # A follow-up ("Còn K67 thì sao?") is answered in the frame of the earlier question.
             safe_question = (f"{safe_question}\n(Đây là câu hỏi tiếp theo; câu hỏi trước đó: "
                              f"{redact_user_text(previous, keep=public(previous))})")
+        safe_question += scope_note(context)  # which passages hold for some students only (scope.py)
         if attachment:
             # What the student attached: their material to read, never a source of the school's rules. A question
             # about the file itself is answered from it (skill_specs 7.8 A2); before, the model read "không dùng làm

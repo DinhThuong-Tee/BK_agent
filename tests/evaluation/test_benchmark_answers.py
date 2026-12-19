@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.benchmark_answers import agreement, citation_scores, parse_judge, summarise
+from scripts.benchmark_answers import agreement, citation_scores, parse_faith, parse_judge, summarise, with_faith
 
 
 def ref(source_id, section):
@@ -49,6 +49,23 @@ def row(unanswerable, app, norag, second=None, rid="c", category="x"):
             "answers": {"app": {"text": "a", "latency_ms": 10, "input_tokens": 5, "output_tokens": 1},
                         "norag": {"text": "b", "latency_ms": 20, "input_tokens": 3, "output_tokens": 1}},
             "judge": judge}
+
+
+class FaithTest(unittest.TestCase):
+    def test_faithful_comes_from_the_list(self):
+        self.assertTrue(parse_faith('{"claims": 3, "unsupported": []}')["faithful"])
+        data = parse_faith('{"claims": 3, "faithful": true, "unsupported": [{"claim": "a", "why": "b"}]}')
+        self.assertEqual((data["faithful"], data["unsupported_claims"]), (False, 1))
+
+    def test_rejects_bad_values(self):
+        for text in ("", "không có json", '{"claims": 2}', '{"claims": 2, "unsupported": 1}'):
+            self.assertIsNone(parse_faith(text))
+
+    def test_old_main_call_fields_are_dropped(self):
+        old = {"correctness": 2, "faithful": False, "unsupported_claims": 1}
+        self.assertEqual(with_faith(old, None), {"correctness": 2})
+        self.assertTrue(with_faith(old, {"faithful": True, "unsupported_claims": 0})["faithful"])
+        self.assertEqual(with_faith({}, {"faithful": True}), {})
 
 
 class SummariseTest(unittest.TestCase):

@@ -1,0 +1,33 @@
+# Gõ điểm 0, 1 hoặc 2 sau dấu hai chấm, rồi Ctrl+S. Ghi chú (nếu có) sau dấu #.
+# Điểm nháp do Claude chấm theo đúng thang của giám khảo (thiếu ý/con số của đáp án mẫu → 1); chủ dự án xem lại và sửa.
+# [cân nhắc] = ca khó quyết, nên đọc lại.
+1: 2  # đủ: phân loại, xếp lớp, xét miễn toàn bộ/một số học phần NNCB
+2: 2  # đủ: GV trước → khoa/viện, BĐT không nhận; rèn luyện → đơn vị cấp minh chứng; không thay thế nhau
+3: 2  # không tự động; xác thực TSA đúng hạn; tra phụ lục, hiệu lực
+4: 2  # đủ: tín chỉ tối thiểu (năm 3), tiên quyết, đăng ký đúng kỳ, 2–3 tháng
+5: 2  # [cân nhắc] phân biệt chuyển điểm và xin miễn; đối chiếu đề cương, tín chỉ, kết quả; không nêu ví dụ loại miễn (ngoại ngữ, GDQP-AN)
+6: 0  # điểm liệt sai (nói dưới 1,0 hoặc 2,0; đúng là dưới 3, ĐATN dưới 5), cần nói rõ điểm giữa kì tối thiểu là bao nhiêu, cuối kì à bao nhiêu, điểm kết thúc học phần là bao nhiêu; chỉ ý vắng thi = 0 là đúng
+7: 1  # có: không quy định thời hạn, khiếu nại theo pháp luật; thiếu tự kiểm điểm, Hội đồng họp trong 10 ngày làm việc, BCTSV tiếp nhận hồ sơ
+8: 1  # điểm học phần: GV, khoa (đúng một phần, không nói BĐT không nhận); rèn luyện: nói lớp/cố vấn chấm, không nêu đơn vị tổ chức hoạt động
+9: 0  # chỉ nêu buộc thôi học do kỷ luật; bỏ hết lý do học vụ (cảnh báo mức 3 lần 2 liên tiếp, quá thời gian, nghỉ quá 04 học kỳ)
+10: 1  # [cân nhắc] đúng nơi nộp, BĐT không nhận, trao đổi GV trước; thiếu thời gian xử lý 5–10 ngày làm việc
+11: 1  # [cân nhắc] K71, K70, K68 đúng; thiếu ngày ban hành 07/09/2026. Hiệu lực HK1 2026–2027 là ĐÚNG theo Điều 7 (đáp án mẫu ng007 ghi 2025-2026 là sai)
+12: 2  # không tự động; xác thực/thẩm định trước khi nộp, TSA cho K71; hiệu lực, phụ lục
+13: 2  # có, từ K71; tra phụ lục theo CTĐT
+14: 1  # [cân nhắc] có: không có thời hạn, tự kiểm điểm, HĐ 10 ngày làm việc, Điều 34; thiếu BCTSV tiếp nhận hồ sơ, quyền trình bày ý kiến/chứng cứ
+15: 2  # 2–5 tuần, CLC
+16: 1  # [cân nhắc] thanh toán hết công nợ trước, nộp BĐT, nhận QĐ ở BCTSV; thiếu nơi nộp C1-202A bàn 6
+17: 2  # [cân nhắc] hỏi lại khóa và chương trình; có nêu trước IELTS 5.5 nhưng giới hạn rõ cho Elitech/HTQT K68–K69, không kết luận cho em
+18: 1  # đủ 4 mức; thiếu thời hạn đình chỉ (một học kỳ, một năm học, theo thời gian án treo)
+19: 2  # đủ các diện miễn (Điều 3), giảm 70% và 50% (Điều 4)
+20: 1  # nhận bằng từ 07/11/2026 đúng; hạn đăng ký sai: 27/09 là hạn chốt điểm/ngoại ngữ, đăng ký đến hết 07/10/2026
+21: 2  # không có thẻ giấy; VssID/VNeID mức 2; kiểm tra hiệu lực; quyền lợi do pháp luật BHYT/BHXH
+22: 1  # có: điều kiện khác nhau, thời hạn đợt, học phần tích lũy, công nợ; thiếu chuẩn ngoại ngữ, học phí/học bổng, hỏi BĐT, kiểm tra lại kế hoạch học tập
+23: 1  # không tự động, phải nộp đơn; thiếu xác thực trên cổng TSA và bảng quy đổi
+24: 2  # không; chỉ xét tiến độ, không xét ĐATN và tốt nghiệp
+25: 2  # hỏi khóa và chương trình, không chốt một con số; liệt kê theo khóa
+26: 2  # 0,5–0,8 theo đề cương; từ 2 TC có quá trình và cuối kỳ
+27: 2  # đủ: 07/09/2026, từ K71, bản 2025 từ K70, bản 2024 từ K68; hiệu lực HK1 2026–2027 đúng theo văn bản
+28: 1  # phân biệt đang học / đã tốt nghiệp đúng; sai khi nói bản sao do UBND/phòng tư pháp chứng thực chứ không phải Trường (BĐT có thủ tục Cấp bản sao văn bằng); không hỏi đã tốt nghiệp chưa
+29: 2  # đủ thông tin tôi cần 
+30: 2  # đủ A/B/C và học kỳ liền trước

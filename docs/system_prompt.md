@@ -106,7 +106,7 @@ Những model **viết chữ cho sinh viên đọc**, và bước quyết địn
 
 | Chỗ gọi | Phần "Nhiệm vụ của lượt này" |
 |---|---|
-| Trả lời quy chế: `student_qa/service.py::_ask_model` | `ANSWER_RULES`: mọi quy tắc trả lời quy chế, theo nhóm (căn cứ, đúng đối tượng, thời hạn, loại nguồn, hiểu câu hỏi, trình bày). Tin nhắn user chỉ còn câu hỏi, ghi chú của app và NGỮ CẢNH (2026-12-15). |
+| Trả lời quy chế: `student_qa/service.py::_ask_model` | `ANSWER_RULES`: mọi quy tắc trả lời quy chế, theo nhóm (căn cứ, đúng đối tượng, thời hạn, loại nguồn, hiểu câu hỏi, trình bày). Tin nhắn user chỉ còn câu hỏi, ghi chú của app và NGỮ CẢNH (2026-12-15). Đoạn chỉ áp dụng cho một vài khóa hay chương trình được nêu trong ghi chú sau câu hỏi (`student_qa/scope.py`, 2026-12-20). |
 | Skill mở rộng: `custom_skills/skills.py::execute_skills` | `USER_SKILL_TASK` (skill là hướng dẫn, không phải quyền; quy định của Trường thì bảo gõ `/hoi`), thêm `script_runs.SCRIPT_RULE` khi skill có script |
 | Chat trong dự án: `study_projects/project_advisor.py` | `SYSTEM_PROMPT`: vai người hướng dẫn học tập (không phải danh tính thứ hai), dữ liệu của tin nhắn, mục «Nguồn» và «Cách hướng dẫn» |
 | Bộ điều phối DeepAgents (tắt mặc định): `student_qa/orchestrator.py` | `SYSTEM_PROMPT` (tra cứu trước, chỉ dùng bằng chứng của tool); các bước của skill ở `deepagents/prompt.md` |
