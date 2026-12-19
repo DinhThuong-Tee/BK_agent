@@ -1,5 +1,6 @@
-import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, type ErrorInfo, type ReactNode } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { installNavigation } from "./layout/navigate";
 import { Shell } from "./layout/Shell";
 import { ChatPage } from "./pages/ChatPage";
 
@@ -20,9 +21,29 @@ const ProjectHomePage = lazy(() => import("./pages/ProjectHomePage").then(m => (
 export function App() {
   return (
     <ErrorBoundary>
-    <BrowserRouter>
+    {/* v7_startTransition: the page in view stays until the next one's chunk has loaded, no blank page between. */}
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Suspense fallback={<p className="sr-only" role="status">Đang tải trang…</p>}>
-      <Routes>
+      <Pages />
+      </Suspense>
+    </BrowserRouter>
+    </ErrorBoundary>
+  );
+}
+
+const TITLE = document.title;
+
+/** The routes. Each move mounts its page anew (the key): pages read their address once, as when every move reloaded. */
+function Pages() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => installNavigation(to => navigate(to)), [navigate]);
+  useLayoutEffect(() => {  // before the new page's own effects, which may set a title (a project's name)
+    document.title = TITLE;
+    window.scrollTo?.(0, 0);
+  }, [location.key]);
+  return (
+      <Routes key={location.key}>
         <Route path="/" element={<ChatPage />} />
         <Route path="/skills" element={<SkillsPage />} />
         <Route path="/mcp" element={<McpPage />} />
@@ -34,9 +55,6 @@ export function App() {
         <Route path="/projects/:projectId" element={<ProjectHomePage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      </Suspense>
-    </BrowserRouter>
-    </ErrorBoundary>
   );
 }
 

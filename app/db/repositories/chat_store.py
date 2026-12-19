@@ -9,6 +9,7 @@ import threading
 import time
 from contextlib import contextmanager
 
+from app.core import guardrails
 from app.core.routing_text import fold
 from app.core.sqlite_db import open_db
 
@@ -70,6 +71,8 @@ CHAT_DDL = """
             text TEXT NOT NULL, payload TEXT, UNIQUE(session, request, role));
         CREATE TABLE IF NOT EXISTS chat_summaries (session TEXT PRIMARY KEY, upto_id INTEGER NOT NULL,
             summary TEXT NOT NULL, updated_at REAL);
+        CREATE TABLE IF NOT EXISTS chat_compactions (session TEXT PRIMARY KEY, stats TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS chat_labels (session TEXT PRIMARY KEY, title TEXT, pinned_at REAL);
         CREATE VIRTUAL TABLE IF NOT EXISTS chat_search USING fts5(body, session UNINDEXED,
             message_id UNINDEXED, tokenize='unicode61');
         """
@@ -256,6 +259,9 @@ def record_exchange(session, request, question, response, hidden=False):
 
     ``hidden``: the question was sent by the page (ChatRequest.resume), not typed; the history does not show it.
     """
+    checked = guardrails.answer(response.get("answer") or "")  # what is kept is what the student may read
+    if checked.changed:
+        response = {**response, "answer": checked.text}
     if dsn := _legacy_store().postgres_url():
         from app import chat_postgres
         return chat_postgres.record_exchange(dsn, session, request, question, response, hidden=hidden)
@@ -294,8 +300,32 @@ def conversation_title(text: str) -> str:
     return " ".join(text.split())[:80] or "Cuộc trò chuyện"
 
 
+def conversation_entry(session, text, title=None, pinned_at=None) -> dict:
+    """One row of the conversation list: the student's own title, else the first question; ``pinned`` only when it is."""
+    return {"id": session, "title": title or conversation_title(text), **({"pinned": True} if pinned_at else {})}
+
+
+def label_conversation(session, title=None, pinned=None) -> bool:
+    """Rename and/or pin a saved conversation; False when it has no messages. ``None`` leaves that part as it is, a
+    blank ``title`` goes back to the first question."""
+    if title is not None:
+        title = " ".join(title.split())[:80]
+    if dsn := _legacy_store().postgres_url():
+        from app import chat_postgres
+        return chat_postgres.label_conversation(dsn, session, title, pinned)
+    with _legacy_store().connection() as conn:
+        if conn.execute("SELECT 1 FROM chat_messages WHERE session=? LIMIT 1", (session,)).fetchone() is None:
+            return False
+        conn.execute("INSERT OR IGNORE INTO chat_labels(session) VALUES (?)", (session,))
+        if title is not None:
+            conn.execute("UPDATE chat_labels SET title=? WHERE session=?", (title or None, session))
+        if pinned is not None:
+            conn.execute("UPDATE chat_labels SET pinned_at=? WHERE session=?", (time.time() if pinned else None, session))
+    return True
+
+
 def conversations(limit=None, offset=0, project_id=None, standalone=False):
-    """Saved conversations, most recently active first.
+    """Saved conversations: the pinned ones (last pinned first), then the others, most recently active first.
 
     ``project_id``: only that project's chats; ``standalone``: only chats outside every project; neither: all.
     ``limit``/``offset`` page the list (``limit=None``: everything from ``offset``).
@@ -315,15 +345,16 @@ def conversations(limit=None, offset=0, project_id=None, standalone=False):
             params.append(project_id)
         elif standalone and has_projects:
             where = "WHERE first_message.session NOT IN (SELECT session_id FROM study_sessions)"
-        rows = conn.execute(f"""SELECT first_message.session, first_message.text
+        rows = conn.execute(f"""SELECT first_message.session, first_message.text, label.title, label.pinned_at
             FROM chat_messages AS first_message
             JOIN (SELECT session, MIN(CASE WHEN role='user' THEN id END) AS first_id,
                          MAX(id) AS last_id FROM chat_messages GROUP BY session) AS summary
               ON first_message.id=summary.first_id
+            LEFT JOIN chat_labels AS label ON label.session=first_message.session
             {where}
-            ORDER BY summary.last_id DESC
+            ORDER BY label.pinned_at IS NULL, label.pinned_at DESC, summary.last_id DESC
             LIMIT ? OFFSET ?""", (*params, -1 if limit is None else int(limit), int(offset))).fetchall()
-    return [{"id": session, "title": conversation_title(text)} for session, text in rows]
+    return [conversation_entry(*row) for row in rows]
 
 
 def delete_conversation(session) -> bool:
@@ -341,6 +372,8 @@ def delete_conversation(session) -> bool:
             removed += conn.execute(statement, (session,)).rowcount
         conn.execute("DELETE FROM chat_search WHERE session=?", (session,))
         conn.execute("DELETE FROM chat_summaries WHERE session=?", (session,))
+        conn.execute("DELETE FROM chat_compactions WHERE session=?", (session,))
+        conn.execute("DELETE FROM chat_labels WHERE session=?", (session,))
     return removed > 0
 
 
@@ -373,6 +406,42 @@ def put_summary(session, upto_id, text):
             updated_at=excluded.updated_at""", (session, int(upto_id), text, time.time()))
 
 
+def compaction(session):
+    """The conversation's last compaction (docs/memory.md §1): ``{folded, messages, tokens_before, tokens_after, at,
+    count}``, ``folded`` = how many messages of ``transcript`` the summary covers; None before the first."""
+    if _legacy_store().postgres_url():
+        return None
+    with _legacy_store().connection() as conn:
+        row = conn.execute("SELECT stats FROM chat_compactions WHERE session=?", (session,)).fetchone()
+        if not row:
+            return None
+        stats = json.loads(row[0])
+        upto = conn.execute("SELECT upto_id FROM chat_summaries WHERE session=?", (session,)).fetchone()
+        if upto:
+            stats["folded"] = conn.execute("SELECT COUNT(*) FROM chat_messages WHERE session=? AND id<=?",
+                                           (session, upto[0])).fetchone()[0]
+    return stats
+
+
+def put_compaction(session, stats):
+    if _legacy_store().postgres_url():
+        return
+    with _legacy_store().connection() as conn:
+        conn.execute("INSERT INTO chat_compactions(session, stats) VALUES (?, ?) ON CONFLICT(session) DO UPDATE SET "
+                     "stats=excluded.stats", (session, json.dumps(stats, ensure_ascii=False)))
+
+
+def messages_after(after_id: int = 0, limit: int = 400):
+    """[(id, session, role, text)] of every conversation after message ``after_id`` (the dreaming pass's checkpoint,
+    memory/dreaming.py), oldest first, at most ``limit`` (the newest of them). SQLite only."""
+    if _legacy_store().postgres_url():
+        return []
+    with _legacy_store().connection() as conn:
+        rows = conn.execute("SELECT id, session, role, text FROM chat_messages WHERE id>? ORDER BY id DESC LIMIT ?",
+                            (int(after_id), int(limit))).fetchall()
+    return rows[::-1]
+
+
 def search_messages(query, session=None, limit=20):
     """Messages matching every word of ``query`` (diacritics ignored), best first: [{id, session, role, text, title}].
     ``session``: only that conversation. SQLite FTS5 only."""
@@ -393,6 +462,8 @@ def search_messages(query, session=None, limit=20):
             if found_session not in firsts:
                 first = conn.execute("SELECT text FROM chat_messages WHERE session=? AND role='user' ORDER BY id LIMIT 1",
                                      (found_session,)).fetchone()
-                firsts[found_session] = conversation_title(first[0]) if first else "Cuộc trò chuyện"
+                label = conn.execute("SELECT title FROM chat_labels WHERE session=?", (found_session,)).fetchone()
+                firsts[found_session] = ((label[0] if label else None)
+                                         or (conversation_title(first[0]) if first else "Cuộc trò chuyện"))
     return [{"id": message_id, "session": found_session, "role": role, "text": text, "title": firsts[found_session]}
             for message_id, found_session, role, text in rows]

@@ -20,6 +20,8 @@ REVIEWED = {
     "app/core/chat/api.py": "small talk: redact_user_text on the question; the history comes from memory.context",
     "app/core/memory/context.py": "redact_user_data on the history and the summary source",
     "app/core/memory/review.py": "redact_user_data on the review source",
+    "app/core/memory/dreaming.py": "redact_user_data on the sweep source (memory entries, summaries, the student's messages)",
+    "app/core/memory/skill_review.py": "redact_user_data on the review source (recent turns, lessons)",
     "app/core/tasks/intents.py": "redact_user_data on the intent context (message, history, OCR text)",
     "app/core/models/llm.py": "client factory, no payload of its own",
     "app/core/models/client.py": "RoutedClient forwards a payload built by a caller above",

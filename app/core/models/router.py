@@ -14,8 +14,8 @@ One LLM is the **default model**. Each task may name its own model, otherwise it
 - ``answer``: the regulations answer;
 - ``ocr``: reading an image; only an ``ocr`` model, and none means the local Tesseract only.
 
-A call that fails on the task's model (429, timeout, network, an error status) tries the default model once when it
-is another model. ``/model`` can put one model first for a conversation (``session_choice``).
+A call that fails for a passing reason (429, timeout, network, 5xx, an empty reply) is made once more on the same model
+(``client.RoutedClient``; owner, 2026-12-19); another model is never tried (owner, 2026-12-02). ``/model`` can put one model first for a conversation (``session_choice``).
 
 Advanced options per model (``options``): temperature, top_p, max_tokens, reasoning_effort, thinking, timeout. A set
 value replaces what the call site asked for; ``thinking`` "auto" keeps the old rule (DeepSeek models get

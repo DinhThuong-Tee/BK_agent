@@ -13,6 +13,7 @@ background, after the turn: ``review.after_turn``) never races a turn's chat sta
 from __future__ import annotations
 
 import logging
+import time
 from contextvars import ContextVar
 
 from app import chat_store
@@ -28,6 +29,7 @@ TAIL_CHARS = 12_000       # and at most this many characters of them
 MESSAGE_CHARS = 2_000     # of one message
 COMPACT_AT_MESSAGES = 24  # messages after the summary that start a compaction
 COMPACT_AT_CHARS = 16_000
+COMPACT_AT_TOKENS = 5_000  # estimated (``estimate_tokens``): the char rule's twin for text that tokenises densely
 KEEP_TAIL = 10            # messages a compaction leaves verbatim
 SUMMARY_CHARS = 4_000
 SUMMARY_MAX_TOKENS = 1_500
@@ -106,18 +108,57 @@ def as_messages() -> list[dict]:
     return redact_user_data(messages)
 
 
+def estimate_tokens(text: str) -> int:
+    """About how many tokens ``text`` is: 3 characters a token, on the high side for Vietnamese (as
+    ``agent.runtime.used_tokens`` estimates a call without ``usage``)."""
+    return (len(text or "") + 2) // 3
+
+
+def rows_tokens(rows: list) -> int:
+    return sum(estimate_tokens(text) for _, _, text in rows)
+
+
 def needs_compaction(rows: list) -> bool:
-    return len(rows) >= COMPACT_AT_MESSAGES or sum(len(text) for _, _, text in rows) >= COMPACT_AT_CHARS
+    return (len(rows) >= COMPACT_AT_MESSAGES or sum(len(text) for _, _, text in rows) >= COMPACT_AT_CHARS
+            or rows_tokens(rows) >= COMPACT_AT_TOKENS)
 
 
-def compact(session: str) -> bool:
-    """Fold the conversation's older messages into its summary (updating the previous one); True when it did."""
+def split_point(rows: list) -> int:
+    """Where the verbatim tail starts: KEEP_TAIL messages from the end, moved back so the tail opens with a message
+    of the student and no question is cut from its answer (OpenClaw keeps a tool call with its result the same way)."""
+    cut = len(rows) - KEEP_TAIL
+    while cut > 0 and rows[cut][1] != "user":
+        cut -= 1
+    return cut
+
+
+SECTIONS = ("## Sinh viên đã cho biết", "## Đã trao đổi", "## Đã làm", "## Còn dang dở")
+RETRY_NOTE = ("\n\nLần trước bản tóm tắt bị cắt dở hoặc thiếu mục. Viết lại ngắn hơn, đủ bốn mục theo đúng tiêu đề "
+              "(## Sinh viên đã cho biết, ## Đã trao đổi, ## Đã làm, ## Còn dang dở).")
+
+
+def usable(text: str, finish_reason: str | None) -> bool:
+    """A summary the conversation may keep: not cut by max_tokens, with the four sections (OpenClaw's safeguard
+    rejects a truncated or malformed summary and keeps the history as it was). Two of the four sections are
+    enough: a model may drop an empty one."""
+    return bool(text) and finish_reason != "length" and sum(section in text for section in SECTIONS) >= 2
+
+
+def compact(session: str, before=None) -> bool:
+    """Fold the conversation's older messages into its summary (updating the previous one); True when it did.
+
+    ``before(rows)``: run on the messages about to be folded, before the summary replaces them (OpenClaw's memory
+    flush: ``review.flush`` saves what is worth remembering from them). A summary that fails ``usable`` is asked for
+    once more; still unusable, nothing changes."""
     saved = chat_store.summary(session)
     upto, previous = saved if saved else (0, None)
     rows = chat_store.messages_since(session, upto)
     if not needs_compaction(rows) or len(rows) <= KEEP_TAIL:
         return False
-    older = rows[:-KEEP_TAIL]
+    cut = split_point(rows)
+    if cut <= 0:
+        return False
+    older = rows[:cut]
     turns = "\n\n".join(f"[{'Sinh viên' if role == 'user' else 'Trợ lý'}] {_clip(text, 3000)}" for _, role, text in older)
     if previous:
         source = f"BẢN TÓM TẮT TRƯỚC:\n{previous}\n\nCÁC LƯỢT MỚI CẦN GỘP VÀO:\n{turns}"
@@ -125,15 +166,39 @@ def compact(session: str) -> bool:
                        "giữ mọi ý còn đúng, thêm ý mới, chuyển việc đã xong sang «Đã làm», chỉ bỏ điều rõ ràng đã lỗi thời.")
     else:
         source, instruction = f"CÁC LƯỢT CẦN TÓM TẮT:\n{turns}", ""
-    text = summarize(SUMMARY_TASK.format(limit=SUMMARY_CHARS) + instruction, source)
-    if not text:
-        return False
-    chat_store.put_summary(session, older[-1][0], text[:SUMMARY_CHARS * 2])
+    task = SUMMARY_TASK.format(limit=SUMMARY_CHARS) + instruction
+    text, reason = summarize(task, source)
+    if not usable(text, reason):
+        text, reason = summarize(task + RETRY_NOTE, source)
+        if not usable(text, reason):
+            logger.warning("compaction summary rejected (finish_reason=%s, %d chars)", reason, len(text or ""))
+            return False
+    text = text[:SUMMARY_CHARS * 2]
+    if before is not None:  # only once there is a summary: a rejected one is tried again next turn, the flush is not
+        try:
+            before(older)
+        except BaseException:  # noqa: BLE001 - the flush is optional: compaction goes on without it
+            logger.warning("memory flush before compaction failed", exc_info=True)
+    chat_store.put_summary(session, older[-1][0], text)
+    _record(session, previous, older, rows[cut:], text)
     return True
 
 
-def summarize(task: str, source: str) -> str:
-    """One call to the agent model (the job of «Cài đặt model» named ``agent``)."""
+def _record(session: str, previous: str | None, older: list, tail: list, summary: str) -> None:
+    """What the compaction saved, for the divider in the chat (``GET …/messages`` → ``compaction``)."""
+    try:
+        before = estimate_tokens(previous or "") + rows_tokens(older) + rows_tokens(tail)
+        after = estimate_tokens(summary) + rows_tokens(tail)
+        last = chat_store.compaction(session) or {}
+        chat_store.put_compaction(session, {
+            "messages": int(last.get("messages", 0)) + len(older), "count": int(last.get("count", 0)) + 1,
+            "tokens_before": before, "tokens_after": after, "at": time.time()})
+    except Exception:  # noqa: BLE001 - the numbers are only shown
+        logger.warning("could not record the compaction", exc_info=True)
+
+
+def summarize(task: str, source: str) -> tuple[str, str | None]:
+    """One call to the agent model (the job of «Cài đặt model» named ``agent``): (text, finish_reason)."""
     from app.core.tasks import intents as task_intents  # the OpenAI factory tests replace (as agent.answer.write)
 
     client = llm.make_client("intent", config=settings, factory=task_intents.OpenAI)
@@ -142,4 +207,6 @@ def summarize(task: str, source: str) -> str:
         response = client.chat.completions.create(
             model=model, temperature=0.2, max_tokens=SUMMARY_MAX_TOKENS, **llm.thinking_options(model, settings),
             messages=[{"role": "system", "content": task}, {"role": "user", "content": redact_user_data(source)}])
-    return (response.choices[0].message.content or "").strip()
+    choice = response.choices[0]
+    reason = getattr(choice, "finish_reason", None)
+    return (choice.message.content or "").strip(), reason if isinstance(reason, str) else None

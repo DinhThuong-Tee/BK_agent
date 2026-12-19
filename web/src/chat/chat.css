@@ -59,19 +59,26 @@
 .chat-ask-question { margin:0 0 8px; color:var(--ink); font-weight:600; }
 .chat-ask-question small { color:var(--muted); font-weight:400; }
 .chat-ask-answer { margin:0; color:var(--ink-2); }
-.chat-ask-options { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
-.chat-ask-option { display:flex; align-items:flex-start; gap:8px; min-height:44px; padding:8px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
-.chat-ask-option:hover:not(:disabled) { background:var(--hover); }
-.chat-ask-option:focus-visible, .chat-ask-option:focus-within { outline:2px solid var(--focus-line); outline-offset:1px; }
-.chat-ask-option.is-chosen { border-color:var(--accent); background:var(--accent-soft); }
+/* Every choice question is one vertical list: a row per choice, a round mark (one answer) or a square (several). */
+.chat-ask-options { display:grid; gap:6px; margin-bottom:8px; }
+.chat-ask-row { border:1px solid var(--line-strong); border-radius:10px; background:var(--card); }
+.chat-ask-row:hover:not(:has(.chat-ask-option:disabled)) { background:var(--hover); }
+.chat-ask-row.is-chosen { border-color:var(--accent); background:var(--accent-soft); }
+.chat-ask-option { display:flex; align-items:flex-start; gap:10px; width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:10px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.chat-ask-option:focus-visible { outline:2px solid var(--focus-line); outline-offset:1px; }
 .chat-ask-option:disabled { opacity:.6; cursor:default; }
-.chat-ask-option input { margin:3px 0 0; accent-color:var(--accent); }
-.chat-ask-option span { display:grid; gap:2px; }
-.chat-ask-option small { color:var(--muted); font-size:12.5px; }
+.chat-ask-mark { flex:none; width:16px; height:16px; margin-top:2px; border:2px solid var(--line-strong); background:var(--card); box-sizing:border-box; }
+.chat-ask-mark.is-radio { border-radius:50%; }
+.chat-ask-mark.is-check { border-radius:4px; }
+.is-chosen .chat-ask-mark { border-color:var(--accent); }
+.is-chosen .chat-ask-mark.is-radio { box-shadow:inset 0 0 0 3px var(--card); background:var(--accent); }
+.is-chosen .chat-ask-mark.is-check { background:var(--accent); }
+.is-chosen .chat-ask-mark.is-check::after { content:""; display:block; width:4px; height:8px; margin:0 auto; border:solid var(--on-accent); border-width:0 2px 2px 0; transform:translateY(0) rotate(45deg); }
+.chat-ask-text { display:grid; gap:2px; }
+.chat-ask-text small { color:var(--muted); font-size:12.5px; }
+.chat-ask-row .chat-ask-other { margin:0 12px 10px 38px; width:calc(100% - 50px); max-width:none; }
 .chat-ask-recommended { margin-left:6px; padding:0 6px; border-radius:999px; background:var(--ok-bg); color:var(--ok); font-size:11.5px; font-style:normal; font-weight:600; }
 .chat-ask-input { display:block; width:100%; max-width:420px; box-sizing:border-box; min-height:40px; margin-bottom:8px; padding:8px 10px; border:1px solid var(--line-strong); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; }
 .chat-ask-input:focus { outline:2px solid var(--focus-line); outline-offset:0; }
-.chat-ask-other-toggle { min-height:32px; padding:4px 2px; border:0; background:none; color:var(--accent); font:inherit; font-size:13.5px; cursor:pointer; }
-.chat-ask-other-toggle:hover:not(:disabled) { text-decoration:underline; }
 .chat-ask-error { margin:4px 0 8px; color:var(--warn-ink); font-size:13px; }
-@media (max-width: 600px) { .chat-ask-option { flex:1 1 100%; } .chat-ask-input { max-width:none; } }
+@media (max-width: 600px) { .chat-ask-input { max-width:none; } }

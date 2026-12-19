@@ -175,11 +175,92 @@ def test_main_path_limits_come_from_the_settings(main_path, monkeypatch):
     monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_steps=2,
                                                                          agent_max_seconds=60))
     assert agent_runtime.limits() == (2, 60)
-    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: (query, 'done'))
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: (f'Bảng lớp {query}', 'done'))
+    writer = Writer(monkeypatch)
     result, state = run(monkeypatch, ('read_timetable', {'query': 'IT3080'}), ('read_timetable', {'query': 'IT3081'}),
                         ('finish', {}))
-    assert result.task_status == 'waiting' and 'giới hạn 2 bước hoặc 60 giây' in result.answer
+    assert result.task_status == 'partial' and 'đã hết 2 bước' in result.answer  # both reads are answered from
+    sent = result.answer + json.dumps(writer.sent, ensure_ascii=False, default=str)
+    assert 'Bảng lớp IT3080' in sent and 'Bảng lớp IT3081' in sent
     assert state['agent_run']['status'] == 'paused_limit'
+
+
+def test_a_last_read_on_the_last_step_is_answered_as_usual(main_path, monkeypatch):
+    monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_steps=1))
+    Writer(monkeypatch)
+    result, state = slow_run(monkeypatch, timetable_step(last=True))
+    assert result.task_status == 'done' and 'đã hết' not in result.answer
+    assert state['agent_run']['status'] == 'completed'
+
+
+def test_steps_used_up_with_nothing_read_says_so(main_path, monkeypatch):
+    monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_steps=1))
+    result, state = run(monkeypatch, ('read_timetable', {'wrong': 'field'}))
+    assert result.task_status == 'waiting' and 'giới hạn 1 bước' in result.answer
+    assert state['agent_run']['status'] == 'paused_limit'
+
+
+def slow_run(monkeypatch, *decisions, read_seconds=0, decide_seconds=0):
+    """A run on a fake clock: each read_timetable takes ``read_seconds``, each decision ``decide_seconds``."""
+    now = [0.0]
+    monkeypatch.setattr(agent_runtime.clock, 'monotonic', lambda: now[0])
+
+    def lookup(query):
+        now[0] += read_seconds
+        return f'Bảng lớp {query}', 'done'
+
+    steps = iter(decisions)
+
+    def decide(context, timeout):
+        now[0] += decide_seconds
+        return next(steps)
+
+    monkeypatch.setattr(timetable_tools.lookup, 'answer', lookup)
+    monkeypatch.setattr(agent_runtime, 'decide', decide)
+    state = {'pending': None, 'history': []}
+    result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'Lớp IT3080 học lúc nào?')
+    return result, state
+
+
+def timetable_step(query='IT3080', **fields):
+    return agent_runtime.Decision(tool='read_timetable', arguments={'query': query}, **fields)
+
+
+def test_a_last_read_that_used_up_the_time_is_still_answered(main_path, monkeypatch):
+    """A portal sign-in of two minutes: the read marked last came in, so its answer is written (agent-review H1)."""
+    writer = Writer(monkeypatch)
+    result, state = slow_run(monkeypatch, timetable_step(last=True), read_seconds=125)
+    assert 'Bảng lớp IT3080' in result.answer + json.dumps(writer.sent, ensure_ascii=False, default=str)
+    assert result.task_status == 'done' and 'đã hết' not in result.answer
+    assert state['agent_run']['status'] == 'completed'
+
+
+def test_out_of_time_answers_from_what_was_read_and_can_go_on(main_path, monkeypatch):
+    writer = Writer(monkeypatch)
+    result, state = slow_run(monkeypatch, timetable_step(), read_seconds=125)
+    assert 'Bảng lớp IT3080' in result.answer + json.dumps(writer.sent, ensure_ascii=False, default=str)
+    assert result.task_status == 'partial' and 'đã hết 120 giây' in result.answer
+    assert state['agent_run']['status'] == 'paused_limit'  # "tiếp tục" goes on from the read
+
+
+def test_a_finish_decided_past_the_time_is_answered(main_path, monkeypatch):
+    Writer(monkeypatch)
+    result, state = slow_run(monkeypatch, timetable_step(), agent_runtime.Decision(tool='finish'), decide_seconds=70)
+    assert result.task_status == 'done' and state['agent_run']['status'] == 'completed'
+
+
+def test_out_of_time_with_nothing_read_says_so(main_path, monkeypatch):
+    result, state = slow_run(monkeypatch, timetable_step(), decide_seconds=125)
+    assert result.task_status == 'waiting' and 'giới hạn 8 bước hoặc 120 giây' in result.answer
+    assert state['agent_run']['status'] == 'paused_limit'
+
+
+def test_out_of_time_and_the_answer_fails_keeps_the_run(main_path, monkeypatch):
+    Writer(monkeypatch, text='  ')
+    monkeypatch.setattr(agent_answer, '_verbatim', lambda name: False)
+    result, state = slow_run(monkeypatch, timetable_step(), read_seconds=125)
+    assert result.task_status == 'unavailable' and state['agent_run']['status'] == 'interrupted'
+    assert state['agent_run']['trace'][0]['result']
 
 
 def test_flag_off_keeps_the_calendar_loop_limits():
@@ -310,7 +391,7 @@ def test_a_reworded_step_is_still_a_repeat(main_path, monkeypatch):
                       agent_runtime.Decision(tool='read_timetable', arguments={'query': 'IT3080'}, step='Đọc lại TKB')])
     monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
     composed = []
-    monkeypatch.setattr(agent_runtime.agent_answer, 'compose',
+    monkeypatch.setattr(agent_runtime.run_end.agent_answer, 'compose',
                         lambda goal, trace, attachment='', **_: composed.append(trace) or reply('Lịch IT3080', 'done'))
     state = {'pending': None, 'history': []}
     result = agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'TKB')

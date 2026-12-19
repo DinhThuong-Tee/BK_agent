@@ -139,10 +139,21 @@ class ConversationTaskTests(unittest.TestCase):
     def test_attachment_rejects_unsupported_empty_invalid_and_oversized_text(self):
         app = FastAPI(); app.include_router(router)
         client = TestClient(app)
-        for media, data, expected in [('application/pdf', b'%PDF', 415), ('text/plain', b'', 422), ('text/plain', b'\xff', 422), ('text/plain', b'a\x00b', 422), ('text/plain', b'a' * 30001, 413), ('text/plain', b'a' * (8 * 1024 * 1024 + 1), 413)]:
+        for media, data, expected in [('application/pdf', b'%PDF', 415), ('text/plain', b'', 422), ('text/plain', b'\xff', 422), ('text/plain', b'a\x00b', 422),('text/plain', b'a' * (8 * 1024 * 1024 + 1), 413)]:
             with self.subTest(media=media, size=len(data)):
                 response = client.post(f'/v1/chat/attachments?session_id={self.session}', content=data, headers={'Content-Type': media})
                 self.assertEqual(response.status_code, expected, response.text)
+
+    def test_long_text_attachment_is_cut_not_refused(self):
+        app = FastAPI(); app.include_router(router)
+        client = TestClient(app)
+        response = client.post(f'/v1/chat/attachments?session_id={self.session}', content=('ă' * 85_000).encode(), headers={'Content-Type': 'text/markdown'})
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertTrue(body['truncated'])
+        self.assertEqual(len(chat_store.attachment_text(str(self.session), body['attachment_id'])), 30_000)
+        short = client.post(f'/v1/chat/attachments?session_id={self.session}', content=b'abc', headers={'Content-Type': 'text/plain'})
+        self.assertFalse(short.json()['truncated'])
 
     def test_missing_calendar_fields_are_asked_before_any_write(self):
         with patch.object(google_calendar, "publish_chat_events") as publish:

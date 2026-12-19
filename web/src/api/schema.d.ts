@@ -459,6 +459,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/memory/dream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dream Now
+         * @description «Mơ ngay»: one dreaming sweep now (one model call), whatever the idle time; the page shows the diary after.
+         */
+        post: operations["dream_now_v1_memory_dream_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/memory/skills/{skill}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Skill Lessons */
+        put: operations["put_skill_lessons_v1_memory_skills__skill__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/memory/skills/pending/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Skill Pending */
+        post: operations["decide_skill_pending_v1_memory_skills_pending__item_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/retrieval": {
         parameters: {
             query?: never;
@@ -688,7 +742,7 @@ export interface paths {
         };
         /**
          * Conversation List
-         * @description One page of conversations, most recently active first; ``next_offset`` asks for the next page (F126).
+         * @description One page of conversations, pinned first, then most recently active; ``next_offset`` asks for the next page (F126).
          */
         get: operations["conversation_list_v1_chat_sessions_get"];
         put?: never;
@@ -736,7 +790,11 @@ export interface paths {
         delete: operations["delete_conversation_v1_chat_sessions__session_id__delete"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Label Conversation
+         * @description Rename and/or pin one conversation. It changes the list only: no message, state or order of activity.
+         */
+        patch: operations["label_conversation_v1_chat_sessions__session_id__patch"];
         trace?: never;
     };
     "/v1/chat/attachments": {
@@ -2355,6 +2413,16 @@ export interface components {
              */
             type: "connect_telegram";
         };
+        /**
+         * ConversationLabel
+         * @description What the student changes on a conversation; a field left out stays, a blank title is the first question again.
+         */
+        ConversationLabel: {
+            /** Title */
+            title?: string | null;
+            /** Pinned */
+            pinned?: boolean | null;
+        };
         /** Courses */
         Courses: {
             /**
@@ -2712,6 +2780,10 @@ export interface components {
              * @default 1
              */
             review_every: number;
+            /** Skill Learning */
+            skill_learning?: boolean | null;
+            /** Dreaming */
+            dreaming?: boolean | null;
         };
         /**
          * MessageDraftAction
@@ -4325,6 +4397,102 @@ export interface operations {
             };
         };
     };
+    dream_now_v1_memory_dream_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    put_skill_lessons_v1_memory_skills__skill__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skill: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemoryEntries"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_skill_pending_v1_memory_skills_pending__item_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     retrieval_retrieval_post: {
         parameters: {
             query?: never;
@@ -4802,6 +4970,43 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    label_conversation_v1_chat_sessions__session_id__patch: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+            };
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationLabel"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

@@ -1,5 +1,7 @@
 // Per-browser conveniences only (theme, collapsed sidebar, last chat). Storage can be blocked; never throw.
 
+import { go } from "./navigate";
+
 export const store = {
   get(key: string, fallback: string): string {
     try {
@@ -41,5 +43,5 @@ export function openChat(sessionId: string | null): void {
   } catch {
     /* nothing cached */
   }
-  window.location.assign("/");
+  go("/");
 }

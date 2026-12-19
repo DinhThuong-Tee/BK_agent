@@ -232,15 +232,11 @@ body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
 .conversation-empty { color:var(--faint); }
 /* A conversation row: open on the title, delete with the bin that shows on hover/focus (always on touch screens). */
 .conversation-row { position:relative; display:flex; align-items:center; min-width:0; }
-.conversation-row .conversation-item { flex:1; min-width:0; padding-right:34px; }
-.conversation-delete,.search-result-delete { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:28px; height:28px; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; cursor:pointer; }
-.conversation-delete { position:absolute; right:3px; opacity:0; }
-.conversation-delete svg,.search-result-delete svg { width:16px; height:16px; }
-.conversation-row:hover .conversation-delete,.conversation-row:focus-within .conversation-delete { opacity:1; }
-.conversation-delete:hover,.search-results .search-result-delete:hover,.search-results .search-result-delete:focus { color:var(--ink); background:var(--active); }
-.conversation-delete:focus-visible { opacity:1; outline:2px solid var(--accent); outline-offset:-2px; }
-.conversation-delete:disabled,.search-result-delete:disabled { cursor:default; opacity:.4; }
-@media (hover: none) { .conversation-delete { opacity:1; } }
+.conversation-row .conversation-item { flex:1; min-width:0; }
+.search-result-delete { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:28px; height:28px; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; cursor:pointer; }
+.search-result-delete svg { width:16px; height:16px; }
+.search-results .search-result-delete:hover,.search-results .search-result-delete:focus { color:var(--ink); background:var(--active); }
+.search-result-delete:disabled { cursor:default; opacity:.4; }
 .search-result-row { display:flex; align-items:center; gap:4px; }
 .search-result-row > .search-result-open { flex:1; min-width:0; }
 .search-results .search-result-delete { width:32px; padding:0; justify-content:center; }

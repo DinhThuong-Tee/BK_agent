@@ -2,11 +2,12 @@
 (adapted from Hermes Agent ``agent/background_review.py``, MIT; docs/memory.md).
 
 ``after_turn(session)`` (``chat_api.one_turn``, once the turn has its answer) starts one daemon thread per session:
-``context.compact`` (a long conversation's older turns into its summary), then, every ``review_every`` messages of
+``context.compact`` (a long conversation's older turns into its summary, after ``flush`` reviewed them), then, every ``review_every`` messages of
 the student (``store.config``), one model call that reads the recent turns and the current memory and answers which
 operations to apply. Its adds apply; its patches and removals wait for the student on the «Bộ nhớ» page
 (``store.apply(background=True)``, Hermes's unattended-delete gate). Nothing here changes the chat, its state or a
-turn: a failure is logged and dropped. Off with ``MEMORY_BACKGROUND=false`` (tests call ``run`` themselves).
+turn: a failure is logged and dropped. Last, ``skill_review.review`` (self-improvement: lessons for the skills the
+turn used, memory/skill_review.py). Off with ``MEMORY_BACKGROUND=false`` (tests call ``run`` themselves).
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ import threading
 from app import chat_store
 from app.core import pii, tracing
 from app.core.clock import now_local
-from app.core.memory import context, store
+from app.core.memory import context, skill_review, store
 from app.core.models import llm
 from app.core.models import router as model_router
 from app.core.pii import redact_user_data
@@ -65,8 +66,21 @@ def review(session: str) -> dict:
     if not due(rows):
         return {}
     every = int(store.config()["review_every"])
+    return _review_rows(rows[-2 * max(every, 3):])  # the last turns, with some context
+
+
+def flush(rows: list) -> dict:
+    """OpenClaw's memory flush: before a compaction folds ``rows`` into the summary, one review of them, so what is
+    worth remembering survives. Only when the per-message review does not already read every message
+    (``review_every`` > 1); nothing when the memory or its review is off."""
+    if not store.enabled() or int(store.config()["review_every"]) in (0, 1) or not rows:
+        return {}
+    return _review_rows(rows[-40:])
+
+
+def _review_rows(rows: list) -> dict:
     turns = "\n\n".join(f"[{'Sinh viên' if role == 'user' else 'Trợ lý'}] {context._clip(text, 1500)}"
-                        for _, role, text in rows[-2 * max(every, 3):])  # the last turns, with some context
+                        for _, role, text in rows)
     notes = store.notes_target()  # a project chat's notes go to that project (store.turn_project)
     current = {"user": store.entries("user"), "memory": store.entries(notes)}
     today = now_local().strftime("%d/%m/%Y")
@@ -109,7 +123,9 @@ def run(session: str, model_choice: dict | None = None, project: str | None = No
         names = ()
     names_token = pii.own_names.set(names)  # the student's own full name stays in the summary and the review
     try:
-        for name, work in (("compaction", context.compact), ("review", review)):
+        jobs = (("compaction", lambda conversation: context.compact(conversation, before=flush)), ("review", review),
+                ("skill review", skill_review.review))
+        for name, work in jobs:
             try:
                 work(session)
             except BaseException:  # noqa: BLE001 - a failing model (ModelFailed too) never reaches the chat

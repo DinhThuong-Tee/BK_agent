@@ -5,7 +5,7 @@
 // answer streams only where it was asked.
 import { useEffect, useState } from "react";
 import { appIsRunning, desktopApi, openInApp, openOnWeb, surfacePath } from "../desktop";
-import { savedDensity, savedTextSize } from "./display";
+import { savedDensity, savedMotion, savedTextSize } from "./display";
 import { Icons } from "./icons";
 import { showToast } from "./popup";
 import { savedTheme } from "./theme";
@@ -17,7 +17,7 @@ export const BRIDGE_WAIT_MS = 1500;
 type Side = "web" | "app";
 
 export function displaySettings(): Record<string, string> {
-  return { theme: savedTheme(), text: savedTextSize(), density: savedDensity() };
+  return { theme: savedTheme(), text: savedTextSize(), density: savedDensity(), motion: savedMotion() };
 }
 
 export function SurfaceSwitch({ sessionId = null, busy = false, className = "" }: {

@@ -7,6 +7,7 @@ import {
   type Project, type ProjectDocument, type ProjectSession,
 } from "../api/projects";
 import { Shell } from "../layout/Shell";
+import { Skeleton } from "../layout/EmptyState";
 import { busyClass } from "../layout/shimmer";
 
 const NO_INSTRUCTIONS = "Thêm hướng dẫn để điều chỉnh cách trợ lý hỗ trợ bạn.";
@@ -89,7 +90,7 @@ export function ProjectHomePage() {
                 <div className="project-section-header"><h2>Gần đây</h2>
                   <button type="button" onClick={() => openProjectChat(projectId)}>＋ Cuộc trò chuyện mới</button></div>
                 <div className="project-recent-list">
-                  {sessions === null ? <p className="project-muted shimmer">Đang tải…</p>
+                  {sessions === null ? <Skeleton text="Đang tải…" rows={3} kind="line" />
                     : !sessions.length ? <p className="project-muted">Chưa có cuộc trò chuyện nào trong dự án. Hãy đặt câu hỏi ở trên.</p>
                     : sessions.map(session => (
                       <button key={session.id} type="button" className="project-recent-item" title={session.title}

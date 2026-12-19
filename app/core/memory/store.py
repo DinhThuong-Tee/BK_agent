@@ -40,7 +40,8 @@ HEADERS = {"user": "HỒ SƠ SINH VIÊN (sinh viên là ai)", "memory": "GHI CH�
 PROJECT_PREFIX = "project:"
 PROJECT_HEADER = "GHI CHÚ CỦA DỰ ÁN NÀY (chỉ dùng trong dự án này)"
 _PROJECT_ID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
-DEFAULTS = {"enabled": True, "user_char_limit": 1400, "memory_char_limit": 2200, "review_every": 1}
+DEFAULTS = {"enabled": True, "user_char_limit": 1400, "memory_char_limit": 2200, "review_every": 1,
+            "skill_learning": True, "dreaming": True}  # skill_learning: memory/skill_lessons.py; dreaming: memory/dreaming.py
 _lock = threading.RLock()
 _held = threading.local()  # how deep this thread is in _locked
 

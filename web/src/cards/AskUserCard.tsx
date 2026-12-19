@@ -1,12 +1,13 @@
 // The agent stopped to ask the student (app/core/agent/questions.py, docs/ask_user.md): 1–4 questions, each a choice
-// (single or multiple), text, a number or yes/no. Every question can take the student's own words («Khác…») and the
-// whole card can be skipped («Bỏ qua»). Gửi sends a chat turn with ask_user {question_id, answers}; the run goes on
+// (single or multiple), text, a number or yes/no. Every choice question (yes/no too) is the same list: one row per
+// choice with a round mark (one answer) or a square one (several), and a last row «Khác…» for the student's own
+// words; text and number are a box. The whole card can be skipped («Bỏ qua»). Gửi sends a chat turn with ask_user {question_id, answers}; the run goes on
 // with that answer. One question of one choice (or yes/no) sends on the press itself.
 //
 // Only the card the conversation still waits on (ctx.liveQuestion, from the answer or GET …/messages) takes an
 // answer, so a reloaded page shows it waiting; any other card is read only, with the answer it got
 // (ctx.answeredQuestions) or why it closed. A card never sends twice: it turns read only as soon as it sends.
-import { memo, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { memo, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { AskQuestion, QuestionAnswer } from "../api/chat";
 import type { CardProps } from "./types";
 
@@ -15,7 +16,34 @@ const EMPTY: Draft = { value: null, other: "", otherOpen: false, text: "" };
 const YES = "Đồng ý";
 const NO = "Không";
 
-const isChoice = (question: AskQuestion) => question.type === "single_choice" || question.type === "multi_choice";
+type Choice = { label: string; value: QuestionAnswer["value"]; recommended?: boolean; description?: string | null };
+/** The rows of a choice question: its options, or Đồng ý / Không for a yes/no one; null for text and number. */
+function choices(question: AskQuestion): Choice[] | null {
+  if (question.type === "confirm") return [{ label: YES, value: true }, { label: NO, value: false }];
+  if (question.type !== "single_choice" && question.type !== "multi_choice") return null;
+  return (question.options ?? []).map(option => ({ ...option, value: option.label }));
+}
+
+/** One row of the list every choice question uses: a round mark (one answer) or a square one (several), the label,
+ *  «Nên chọn», the description; ``children`` go under it (the «Khác…» box). */
+function Row({ multi, chosen, disabled, focus, label, recommended, description, onPress, children }: {
+  multi: boolean; chosen: boolean; disabled: boolean; focus?: (node: HTMLElement | null) => void; label: string;
+  recommended?: boolean; description?: string | null; onPress: () => void; children?: ReactNode;
+}) {
+  return (
+    <div className={`chat-ask-row${chosen ? " is-chosen" : ""}`}>
+      <button type="button" role={multi ? "checkbox" : "radio"} aria-checked={chosen} disabled={disabled} ref={focus}
+              className="chat-ask-option" onClick={onPress}>
+        <span className={`chat-ask-mark ${multi ? "is-check" : "is-radio"}`} aria-hidden="true" />
+        <span className="chat-ask-text">
+          <span><strong>{label}</strong>{recommended && <em className="chat-ask-recommended">Nên chọn</em>}</span>
+          {description && <small>{description}</small>}
+        </span>
+      </button>
+      {children}
+    </div>
+  );
+}
 const sendsOnPress = (questions: AskQuestion[]) =>
   questions.length === 1 && (questions[0].type === "single_choice" || questions[0].type === "confirm");
 
@@ -148,46 +176,33 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
             <li key={question.id} aria-labelledby={titleId}>
               {question.header && <span className="chat-ask-header">{question.header}</span>}
               <p className="chat-ask-question" id={titleId}>{question.question}{!question.required && <small> (không bắt buộc)</small>}</p>
-              {isChoice(question) && (
-                <div className="chat-ask-options" role="group" aria-labelledby={titleId}>
-                  {question.options!.map((option, optionIndex) => {
+              {choices(question) && (
+                <div className="chat-ask-options" role={question.type === "multi_choice" ? "group" : "radiogroup"} aria-labelledby={titleId}>
+                  {choices(question)!.map((option, optionIndex) => {
                     const chosen = question.type === "multi_choice"
                       ? Array.isArray(current.value) && current.value.includes(option.label)
-                      : current.value === option.label;
-                    if (question.type === "multi_choice") {
-                      return (
-                        <label key={option.label} className={`chat-ask-option${chosen ? " is-chosen" : ""}`}>
-                          <input type="checkbox" checked={chosen} disabled={ctx.busy}
-                                 ref={optionIndex === 0 ? refFirst : undefined}
-                                 onChange={() => {
-                                   const list = Array.isArray(current.value) ? current.value : [];
-                                   update(question.id, { value: chosen ? list.filter(item => item !== option.label) : [...list, option.label] });
-                                 }} />
-                          <span><strong>{option.label}</strong>{option.recommended && <em className="chat-ask-recommended">Nên chọn</em>}
-                            {option.description && <small>{option.description}</small>}</span>
-                        </label>
-                      );
-                    }
+                      : current.value === option.value;
                     return (
-                      <button key={option.label} type="button" className={`chat-ask-option${chosen ? " is-chosen" : ""}`}
-                              aria-pressed={chosen} disabled={ctx.busy} ref={optionIndex === 0 ? refFirst : undefined}
-                              onClick={() => press(question, option.label)}>
-                        <span><strong>{option.label}</strong>{option.recommended && <em className="chat-ask-recommended">Nên chọn</em>}
-                          {option.description && <small>{option.description}</small>}</span>
-                      </button>
+                      <Row key={option.label} multi={question.type === "multi_choice"} chosen={chosen} disabled={ctx.busy}
+                           focus={optionIndex === 0 ? refFirst : undefined} label={option.label}
+                           recommended={option.recommended} description={option.description}
+                           onPress={() => {
+                             if (question.type !== "multi_choice") { press(question, option.value); return; }
+                             const list = Array.isArray(current.value) ? current.value : [];
+                             update(question.id, { value: chosen ? list.filter(item => item !== option.label) : [...list, option.label] });
+                           }} />
                     );
                   })}
-                </div>
-              )}
-              {question.type === "confirm" && (
-                <div className="chat-ask-options" role="group" aria-labelledby={titleId}>
-                  {[true, false].map(value => (
-                    <button key={String(value)} type="button" className={`chat-ask-option${current.value === value ? " is-chosen" : ""}`}
-                            aria-pressed={current.value === value} disabled={ctx.busy} ref={value ? refFirst : undefined}
-                            onClick={() => press(question, value)}>
-                      <strong>{value ? YES : NO}</strong>
-                    </button>
-                  ))}
+                  {/* «Khác…»: the student's own words, a row of the same list; its box opens in place. */}
+                  <Row multi={question.type === "multi_choice"} chosen={current.otherOpen} disabled={ctx.busy} label="Khác…"
+                       onPress={() => update(question.id, question.type === "multi_choice" ? { otherOpen: !current.otherOpen }
+                                                          : { otherOpen: true, value: null })}>
+                    {current.otherOpen && (
+                      <input className="chat-ask-input chat-ask-other" aria-label={`Câu trả lời khác cho: ${question.question}`}
+                             autoFocus disabled={ctx.busy} maxLength={1000} placeholder="Gõ câu trả lời của bạn…"
+                             value={current.other} onChange={event => update(question.id, { other: event.target.value })} onKeyDown={enter} />
+                    )}
+                  </Row>
                 </div>
               )}
               {(question.type === "text" || question.type === "number") && (
@@ -197,12 +212,6 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
                        placeholder={question.placeholder ?? (question.type === "number" && bounds(question) ? `Số ${bounds(question)}` : "Nhập câu trả lời…")}
                        value={current.text} onChange={event => update(question.id, { text: event.target.value })} onKeyDown={enter} />
               )}
-              {question.type !== "text" && (current.otherOpen
-                ? <input className="chat-ask-input chat-ask-other" aria-label={`Câu trả lời khác cho: ${question.question}`}
-                         autoFocus disabled={ctx.busy} maxLength={1000} placeholder="Gõ câu trả lời của bạn…"
-                         value={current.other} onChange={event => update(question.id, { other: event.target.value })} onKeyDown={enter} />
-                : <button type="button" className="chat-ask-other-toggle" disabled={ctx.busy}
-                          onClick={() => update(question.id, { otherOpen: true, ...(sendsOnPress(questions) ? { value: null } : {}) })}>Khác…</button>)}
             </li>
           );
         })}

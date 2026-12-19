@@ -10,6 +10,7 @@
  *   the other side; the window opens the browser through its bridge, a browser tab asks the server to show the window.
  */
 import { api } from "./api/client";
+import { go } from "./layout/navigate";
 import { showToast } from "./layout/popup";
 
 export type DesktopApi = {
@@ -79,7 +80,7 @@ export function installDesktopLinks(doc: Document = document): void {
     if (route === "default") return;
     event.preventDefault();
     if (route === "save") void saveLink(bridge, anchor).catch(() => showToast("Không lưu được tệp.", "error"));
-    else if (route === "window") window.location.assign(anchor.href);
+    else if (route === "window") go(anchor.href);
     else void bridge.open_external(anchor.href);
   }, true);
 }
@@ -99,10 +100,16 @@ export async function startOAuth(result: ConnectResult, wait = { poll: POLL_MS, 
   if (!await bridge.open_external(new URL(result.handoff, window.location.origin).href)) {
     throw new Error("Không mở được trình duyệt để đăng nhập.");
   }
+  const page = window.location.pathname;
   for (let waited = 0; waited < wait.limit; waited += wait.poll) {
     await pause(wait.poll);
     const state = await api<{ done: boolean; next?: string }>(`${result.handoff}/result`);
-    if (state.done && state.next) { window.location.assign(state.next); return; }
+    if (state.done && state.next) {
+      // The student opened another page meanwhile (moving does not reload): say so, do not take them away from it.
+      if (window.location.pathname !== page) showToast("Đã đăng nhập xong trong trình duyệt.", "success");
+      else window.location.assign(state.next);
+      return;
+    }
   }
   throw new Error("Hết thời gian chờ đăng nhập trong trình duyệt. Hãy kết nối lại.");
 }
@@ -110,7 +117,7 @@ export async function startOAuth(result: ConnectResult, wait = { poll: POLL_MS, 
 // --- «Mở trên web» / «Mở trong app» (owner, 2026-12-18; layout/SurfaceSwitch.tsx) ----------------------------------
 // The window and the browser are two views of the same server: the history is there, but which conversation is open
 // and the display settings are kept per browser. So the address carries them: ?session_id= (the chat page already
-// takes it) and theme / text / density, which index.html saves before the first paint and takes out.
+// takes it) and theme / text / density / motion, which index.html saves before the first paint and takes out.
 
 /** Query keys of this page that are not worth carrying (one-time results such as ?google=, ?new=1). */
 const KEEP = new Set(["project_id"]);

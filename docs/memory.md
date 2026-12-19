@@ -11,6 +11,8 @@ Chủ dự án chốt ngày 2026-12-03: làm bộ nhớ giống Hermes Agent, ch
 | Tìm lại phiên cũ | `tools/session_search_tool.py` | tool `session_search` (`memory/tool.py`) |
 | Review nền | `agent/background_review.py` | `memory/review.py` |
 | Tìm ghi chú theo từng tin | (Claude: tự tìm phần đã lưu liên quan) | `memory/recall.py` |
+| Dreaming (OpenClaw `docs/concepts/dreaming.md`) | | `memory/dreaming.py` |
+| Tự học cách dùng skill | `agent/background_review.py` (`_SKILL_REVIEW_PROMPT`) | `memory/skill_review.py`, `memory/skill_lessons.py` |
 | Quét nội dung độc | `tools/threat_patterns.py` | `memory/threats.py` (thêm mẫu tiếng Việt) |
 
 ## 1. Cuộc trò chuyện (ngắn hạn)
@@ -26,9 +28,15 @@ Chủ dự án chốt ngày 2026-12-03: làm bộ nhớ giống Hermes Agent, ch
     hỏi lại điều đã nói, nhưng ngữ cảnh không phải nguồn về quy chế;
   - câu trả lời xã giao (`chat_api.small_talk_answer`): các lượt thành tin nhắn chat.
   - Câu trả lời quy chế giữ nguyên bộ viết có nguồn và cách nối câu hỏi tiếp theo cũ.
-- **Nén** (`context.compact`, sau lượt, trong nền): khi có ≥ 24 tin hoặc ≥ 16.000 ký tự sau bản tóm tắt, phần cũ (trừ
+- **Nén** (`context.compact`, sau lượt, trong nền): khi có ≥ 24 tin, ≥ 16.000 ký tự hoặc ≈ 5.000 token sau bản tóm tắt, phần cũ (trừ
   10 tin cuối) được model `agent` gộp vào bản tóm tắt; lần sau cập nhật bản cũ chứ không viết lại. Cấu trúc tóm tắt:
   «Sinh viên đã cho biết», «Đã trao đổi», «Đã làm», «Còn dang dở».
+  - Phần giữ nguyên văn luôn bắt đầu bằng một tin của sinh viên (`split_point`), không cắt câu hỏi khỏi câu trả lời.
+  - Bản tóm tắt bị cắt hoặc có dưới 2 trong 4 mục thì hỏi lại một lần; vẫn hỏng thì không đổi gì (`usable`, theo «safeguard»
+    của OpenClaw).
+  - Trước khi thay phần cũ, `review.flush` rút điều đáng nhớ từ nó, chỉ khi `review_every` > 1 (bằng 1 thì đã đọc từng tin).
+  - Số tin và số token ước tính lưu ở bảng `chat_compactions`; `GET …/messages` trả `compaction`, trang chat hiện vạch «Đã
+    tóm tắt N tin cũ» (`web/src/chat/CompactionDivider.tsx`). Tin cũ vẫn còn đủ trong lịch sử.
 - Mọi chữ gửi model đi qua `pii.redact_user_data` như trước (email, số điện thoại, tên người khác bị che), nhưng
   **họ tên của chính sinh viên được giữ** (chủ dự án, 2026-12-03), để bộ nhớ lưu được họ tên đầy đủ:
   - câu tự giới thiệu ngôi thứ nhất ở đầu tin nhắn hoặc đầu mệnh đề ("tôi là Đỗ Văn Thượng", "Chào bạn, tên mình
@@ -131,12 +139,35 @@ Chủ dự án chốt ngày 2026-12-03: làm bộ nhớ giống Hermes Agent, ch
 - Không bao giờ đổi chat, trạng thái hay lượt nào; lỗi (kể cả `ModelFailed`) chỉ ghi log. Tắt bằng
   `MEMORY_BACKGROUND=false`; test tắt sẵn trong `tests/conftest.py` và tự gọi `review.run` / `context.compact`.
 
+## 5. Dreaming
+
+Mỗi ngày nhiều nhất một lần, khi đã `DREAM_IDLE_MINUTES` (30) phút không có lượt chat và lần trước cách ≥ 20 giờ. Chạy ở
+thread riêng để không làm trễ nhắc lịch. Một lượt tốn một lần gọi model `agent`; không có tin mới thì không gọi.
+
+1. **Light** (code): tin của sinh viên từ mốc lần trước (tối đa 400 tin, 20 cuộc), bỏ tin trùng, thêm bản tóm tắt, đếm từ có ở
+   nhiều cuộc. Chat trong dự án bị bỏ qua: ghi chú dự án không được lẫn vào bộ nhớ chung.
+2. **REM + Deep** (model): chủ đề nổi bật và thao tác trên `MEMORY.md`.
+3. **Cổng** (`gate`): thêm phải dẫn cuộc trò chuyện làm căn cứ; sửa/xóa phải trúng mục đang có; xóa tối đa 25% số mục.
+
+Thêm thì ghi ngay; gộp, sửa, xóa chờ sinh viên duyệt. `MEMORY.md` trước khi ghi được chép vào `data/memories/dreams/` (giữ 7
+bản, nên mục vừa xóa còn trong đó tới khi bản cũ bị thay). Nhật ký `DREAMS.md` giữ 30 đoạn, không bao giờ là nguồn của bộ
+nhớ. Model lỗi thì nhật ký ghi lại và lần sau đọc lại cùng các tin. Tắt: công tắc ở trang Bộ nhớ hoặc `MEMORY_DREAMING=false`.
+
+## 6. Tự học cách dùng skill
+
+- Sau lượt, nếu tin cuối của sinh viên sửa agent hoặc nêu cách muốn làm («không phải thế», «lần sau…», «từ giờ…»), một lần gọi
+  model `agent` rút bài học «Khi …, …» cho skill mà lượt đó dùng. Không có tín hiệu thì không gọi model.
+- Bài học nằm ở `data/memories/skills/<id>.md` (1.200 ký tự mỗi skill, 240 mỗi bài), **không sửa `SKILL.md` của repo**: golden và
+  `scripts/lint_skills.py` giữ nguyên. Model đọc nó trong `skill_view` (`lessons`) và khối «# Bài học khi dùng skill».
+- Thêm thì ghi ngay, sửa/xóa chờ duyệt; qua cùng bộ quét với bộ nhớ. Bài học không bỏ được bước duyệt: việc duyệt do code giữ.
+
 ## API và giao diện
 
 - `GET /v1/memory`: hai kho, mức dùng, đề xuất chờ duyệt, cài đặt.
 - `PUT /v1/memory/settings`: `{enabled, review_every}`; `review_every` = 0 thì tắt review.
 - `PUT /v1/memory/{user|memory}`: `{entries}`, danh sách do sinh viên sửa.
 - `POST /v1/memory/pending/{id}`: `{approve}`.
+- `POST /v1/memory/dream`: «Mơ ngay». `PUT /v1/memory/skills/{skill}`, `POST /v1/memory/skills/pending/{id}`: bài học skill.
 - Giao diện là mục «Bộ nhớ» trong trang Cá nhân hóa (`web/src/pages/MemorySection.tsx`).
 
 ## Test

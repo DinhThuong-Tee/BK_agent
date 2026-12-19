@@ -2,11 +2,16 @@
    lỗi (chat/Steps.tsx); danh sách thay đổi và lịch tuần trong thẻ duyệt (cards/ConfirmCard.tsx, cards/WeekPreview.tsx);
    dòng tóm tắt thư (cards/MessageDraftCard.tsx); lệnh trong Ctrl+K (layout/SearchDialog.tsx); khối «Hôm nay» ở trang
    chủ (chat/TodayCard.tsx); khung Nguồn ghim thành cột (chat/SourcePanel.tsx); cỡ chữ và độ dày đặc (layout/display.ts);
-   trạng thái rỗng và lỗi có hành động (layout/EmptyState.tsx). Màu chỉ lấy từ biến (sáng: styles.css, tối:
+   trạng thái rỗng và lỗi có hành động (layout/EmptyState.tsx); chuyển động và công tắc của nó (cuối tệp). Màu chỉ lấy từ biến (sáng: styles.css, tối:
    theme-tokens.css). */
 
 /* ---- Các bước của một lượt ---- */
 .turn-step { align-items:flex-start; }
+/* Dấu ● có line-height 0 nên phải căn theo dòng chữ, không theo mép trên. */
+.turn-step.running { align-items:baseline; }
+/* Nhãn «(đang làm)» cho trình đọc màn hình: background-clip:text của shimmer tô cả chữ đã bị `clip`, nên phải đưa nhãn
+   ra ngoài khung của dòng, nếu không nó hiện đè lên chữ. */
+.turn-step .sr-only { left:-9999px; }
 .turn-step-mark { display:inline-flex; justify-content:center; padding-top:2px; }
 .turn-step.done .turn-step-mark { color:var(--ok); }
 .turn-step.plan .turn-step-mark { color:var(--muted); }
@@ -144,6 +149,13 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
   body.source-docked .shell { padding-right:0; }
 }
 
+/* ---- Hàng kết nối / skill ở khung hẹp ----
+   styles.css cho .connection-row xuống dòng ở ≤720px, nhưng .connection-details (flex:1, min-width:0) co lại tới ~40px
+   thay vì đẩy trạng thái và nút xuống: chữ rớt mỗi dòng một từ, tên tràn khỏi cột. Cột chữ chiếm cả hàng trừ biểu tượng. */
+@media (max-width:720px) {
+  .connection-row > .connection-details { flex-basis:calc(100% - 58px); }
+}
+
 /* ---- «Mở trên web» / «Mở trong app» (layout/SurfaceSwitch.tsx) ----
    Trong thanh tiêu đề của trang chat (sau «Tổng quan dự án» nếu có), ở các trang khác và trang chủ chat thì ở góc trên
    bên phải vùng nội dung; cuộn theo trang. Dưới 720px chỉ còn biểu tượng. */
@@ -161,3 +173,216 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
   .surface-switch span { display:none; }
   .surface-switch { padding:7px; }
 }
+
+/* ---- «Đã tóm tắt ngữ cảnh» (chat/CompactionDivider.tsx) và các mục mới của trang Bộ nhớ ---- */
+.compaction-divider { display:flex; align-items:center; gap:12px; margin:18px 0; color:var(--muted); font-size:12.5px; }
+.compaction-divider::before,.compaction-divider::after { content:""; flex:1; border-top:1px dashed var(--line); }
+.compaction-divider span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:80%; }
+.memory-dreams,.memory-skills,.memory-guard { padding-top:16px; border-top:1px solid var(--line); }
+.memory-dreams h3,.memory-skills h3,.memory-guard h3 { display:flex; align-items:baseline; gap:10px; margin:0 0 2px; font:700 14.5px/1.4 var(--sans); }
+.memory-dreams h3 .mbtn { margin-left:auto; }
+.memory-diary { margin:10px 0 4px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); white-space:pre-wrap; font-size:13px; line-height:1.55; max-height:280px; overflow:auto; }
+.memory-skills h4 { margin:12px 0 4px; font-size:13px; }
+.memory-guard ul { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:12.5px; }
+
+/* Các trang cài đặt là tab ở đầu trang (layout/SettingsTabs.tsx); thanh bên chỉ có một mục «Cài đặt». */
+.settings-tabs { display:flex; gap:4px; margin:0 0 22px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+.settings-tabs a { display:inline-flex; flex:none; align-items:center; gap:8px; padding:9px 12px; color:var(--muted); font-size:13.5px; text-decoration:none; white-space:nowrap; }
+.settings-tabs a:hover { color:var(--ink); }
+.settings-tabs a.active { box-shadow:inset 0 -2px 0 var(--accent); color:var(--accent); font-weight:600; }
+.settings-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; border-radius:8px; }
+.settings-tabs svg { width:16px; height:16px; }
+
+/* Danh sách cuộc trò chuyện (ConversationList.tsx): ghim, đổi tên, xóa hiện khi rê chuột hoặc focus bằng bàn phím. */
+.conversation-tools { position:absolute; right:3px; display:flex; opacity:0; pointer-events:none; }
+.conversation-tools button { display:grid; place-items:center; width:26px; height:26px; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; cursor:pointer; }
+.conversation-tools button:hover { color:var(--ink); background:var(--active); }
+.conversation-tools button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.conversation-tools button:disabled { cursor:default; opacity:.4; }
+.conversation-tools svg { width:15px; height:15px; }
+.conversation-pinned { position:absolute; right:9px; display:grid; color:var(--muted); pointer-events:none; }
+.conversation-pinned svg { width:13px; height:13px; }
+.conversation-row.is-pinned .conversation-item { padding-right:28px; }
+.conversation-row:is(:hover, :focus-within) .conversation-item { padding-right:86px; }
+.conversation-row:is(:hover, :focus-within) .conversation-tools { opacity:1; pointer-events:auto; }
+.conversation-row:is(:hover, :focus-within) .conversation-pinned { opacity:0; }
+@media (hover: none) {
+  .conversation-row .conversation-item, .conversation-row.is-pinned .conversation-item { padding-right:86px; }
+  .conversation-tools { opacity:1; pointer-events:auto; }
+  .conversation-pinned { display:none; }
+}
+.bk-confirm-input { box-sizing:border-box; width:100%; margin:-8px 0 20px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--bg); font:400 14px/1.5 var(--sans); }
+.bk-confirm-input:focus-visible { outline:2px solid var(--accent); outline-offset:-1px; }
+
+/* «Sửa câu hỏi»: nút bút chì bên trái bong bóng câu hỏi. */
+.message-edit { display:grid; flex:none; align-self:center; margin-right:-4px; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; opacity:0; cursor:pointer; }
+.message-edit svg { width:16px; height:16px; }
+.message.user:hover .message-edit, .message-edit:focus-visible { opacity:1; }
+.message-edit:hover { color:var(--ink); background:var(--hover); }
+.message-edit:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (hover: none) { .message-edit { opacity:1; } }
+
+/* Khối mã (chat/CodeBlock.tsx): ngôn ngữ, nút sao chép, tô màu nhẹ bằng các biến màu đã có cho sáng và tối. */
+.code-block { margin:12px 0; border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; }
+.code-block-head { display:flex; align-items:center; justify-content:space-between; padding:3px 6px 3px 14px; border-bottom:1px solid var(--line); color:var(--muted); background:var(--code-bg); font-size:12px; }
+.code-block-head button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; cursor:pointer; }
+.code-block-head button:hover { color:var(--ink); background:var(--hover); }
+.code-block-head button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.message-body .code-block pre { margin:0; border:0; border-radius:0; }
+.code-comment { color:var(--muted); font-style:italic; }
+.code-string { color:var(--ok); }
+.code-number { color:var(--shimmer-3); }
+.code-keyword { color:var(--shimmer-2); }
+
+/* ---- Chuyển động (layout/display.ts: Cá nhân hóa → Hiển thị → Hiệu ứng chuyển động) ----
+   Mọi animation ở đây chỉ chạy khi <html> không có data-motion="off"; theo công tắc này chứ không theo «Animation effects»
+   của Windows (WebView2 báo nó là prefers-reduced-motion; chủ dự án, 2026-12-18). Shimmer «Đang …» không thuộc công tắc.
+   Chỉ animate transform và opacity (cỡ chữ dùng zoom của body). Chỉ phần tử vừa xuất hiện trong lần mở này mới chuyển
+   động: lượt gửi đi (.is-fresh), thẻ và ✓ của câu trả lời vừa tới (.is-live); lịch sử mở lại đứng yên. */
+:root { --dur-fast:120ms; --dur:180ms; --dur-slow:240ms; --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1); }
+.display-motion-title { margin:18px 0 6px; }
+.meta-check { display:inline-flex; margin-right:4px; color:var(--ok); vertical-align:-3px; }
+.meta-check svg { width:14px; height:14px; }
+
+@keyframes bk-rise { from { opacity:0; transform:translateY(8px); } }
+@keyframes bk-fade-in { from { opacity:0; } }
+@keyframes bk-fade-out { to { opacity:0; } }
+@keyframes bk-pop { 0% { opacity:0; transform:scale(.4); } 70% { transform:scale(1.15); } 100% { opacity:1; transform:none; } }
+@keyframes bk-draw { from { stroke-dashoffset:15; } to { stroke-dashoffset:0; } }
+@keyframes bk-dialog-in { from { opacity:0; transform:translateY(6px) scale(.96); } }
+@keyframes bk-dialog-out { to { opacity:0; transform:translateY(4px) scale(.97); } }
+@keyframes bk-slide-in { from { opacity:0; transform:translateX(32px); } }
+@keyframes bk-mark-flash { 0% { box-shadow:0 0 0 0 var(--source-mark-line); } 35% { box-shadow:0 0 0 4px var(--source-mark-line); } 100% { box-shadow:0 0 0 10px transparent; } }
+@keyframes bk-toast-out { to { opacity:0; transform:translateX(24px); } }
+@keyframes bk-countdown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
+
+/* 1. Tin nhắn: câu hỏi vừa gửi và khung «Đang suy nghĩ…» nổi lên. */
+:root:not([data-motion="off"]) .message.is-fresh { animation:bk-rise var(--dur-slow) var(--ease-out) both; }
+:root:not([data-motion="off"]) .message.typing.is-fresh { animation-delay:60ms; }
+
+/* 2. Hộp thoại (.bk-dialog, Ctrl+K, askConfirm): phóng nhẹ và hiện dần, nền mờ hiện dần; askConfirm còn mờ đi khi đóng
+   (layout/popup.ts afterExit). */
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog)[open] { animation:bk-dialog-in var(--dur) var(--ease-out); }
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog)[open]::backdrop { animation:bk-fade-in var(--dur) linear; }
+:root:not([data-motion="off"]) .bk-dialog.is-leaving { animation:bk-dialog-out var(--dur-fast) var(--ease-in) forwards; }
+:root:not([data-motion="off"]) .bk-dialog.is-leaving::backdrop { animation:bk-fade-out var(--dur-fast) linear forwards; }
+
+/* 3. Khung Nguồn: trượt từ phải vào (cột ghim thì không, để kéo độ rộng không giật); đoạn được dẫn sáng viền một lần. */
+:root:not([data-motion="off"]) .source-panel-scrim { animation:bk-fade-in var(--dur) linear; }
+:root:not([data-motion="off"]) .source-panel-scrim > .source-panel { animation:bk-slide-in var(--dur-slow) var(--ease-out); }
+:root:not([data-motion="off"]) .source-passage-focus { animation:bk-mark-flash 1.1s var(--ease-out) .3s; }
+
+/* 4. Thẻ duyệt và thẻ hỏi lại của câu trả lời vừa tới nổi lên sau chữ; thẻ đổi thành dòng «đã xử lý» thì dòng đó hiện
+   dần; ô góp ý mở ra; ✓ cạnh «Đã hoàn tất» được vẽ. */
+:root:not([data-motion="off"]) .message.is-live :is(.chat-confirm, .chat-ask, .chat-request-card, .chat-confirm-note) {
+  animation:bk-rise var(--dur-slow) var(--ease-out) 80ms both;
+}
+:root:not([data-motion="off"]) .chat-confirm-reject { animation:bk-rise var(--dur) var(--ease-out); }
+:root:not([data-motion="off"]) .message.is-live .meta-check path { stroke-dasharray:15; animation:bk-draw .35s var(--ease-out) .2s both; }
+
+/* 5. Các bước khi lượt đang chạy: bước mới trượt vào (bước đang chạy giữ shimmer), dấu ✓ bật ra khi xong. Danh sách
+   «Đã làm N bước» mở/đóng mượt (::details-content, interpolate-size). */
+:root:not([data-motion="off"]) .typing .turn-step { animation:bk-rise var(--dur) var(--ease-out) both; }
+:root:not([data-motion="off"]) .typing .turn-step.running { animation:bk-rise var(--dur) var(--ease-out) both, bk-shimmer 2s linear infinite; }
+:root:not([data-motion="off"]) .typing .turn-step:not(.running) .turn-step-mark svg { animation:bk-pop var(--dur-slow) var(--ease-out); }
+:root:not([data-motion="off"]) { interpolate-size:allow-keywords; }
+:root:not([data-motion="off"]) .turn-steps::details-content {
+  block-size:0; overflow-y:clip;
+  transition:block-size var(--dur-slow) var(--ease-out), content-visibility var(--dur-slow) allow-discrete;
+}
+:root:not([data-motion="off"]) .turn-steps[open]::details-content { block-size:auto; }
+
+/* 6. Toast: trượt ra khi tắt (popup.ts thêm .is-leaving), vạch dưới đáy co dần theo thời gian còn lại (--toast-ms). */
+.bk-toast { position:relative; overflow:hidden; }
+:root:not([data-motion="off"]) .bk-toast.is-leaving { animation:bk-toast-out var(--dur) var(--ease-in) forwards; }
+:root:not([data-motion="off"]) .bk-toast::after {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--accent); opacity:.55;
+  transform-origin:left; animation:bk-countdown var(--toast-ms, 5s) linear forwards;
+}
+:root:not([data-motion="off"]) .bk-toast.is-success::after { background:var(--ok); }
+:root:not([data-motion="off"]) .bk-toast.is-error::after { background:var(--warn-ink); }
+
+/* ---- Nhóm 2 (2026-12-18) ---- */
+/* 7. Trang chủ trống: lời chào, ô soạn, gợi ý, «Hôm nay», các thẻ hiện lần lượt. */
+:root:not([data-motion="off"]) .chat-panel.is-home .message.welcome { animation:bk-rise var(--dur-slow) var(--ease-out) both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .composer { animation:bk-rise var(--dur-slow) var(--ease-out) 40ms both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-below > * { animation:bk-rise var(--dur-slow) var(--ease-out) 80ms both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(2) { animation-delay:120ms; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(3) { animation-delay:160ms; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(n+4) { animation-delay:200ms; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-cards > * { animation:bk-rise var(--dur-slow) var(--ease-out) 220ms both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-cards > :nth-child(2) { animation-delay:260ms; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-cards > :nth-child(n+3) { animation-delay:300ms; }
+
+/* 8. Khung xương khi danh sách đang tải (layout/EmptyState.tsx Skeleton). Dải sáng luôn chạy như dòng «Đang …». */
+.skeleton { display:grid; gap:12px; padding:14px 0; }
+.skeleton.is-line { gap:9px; padding:8px 10px; }
+.skeleton-row { display:flex; align-items:center; gap:14px; }
+.skeleton-icon { flex:none; width:42px; height:42px; border-radius:12px; }
+.skeleton-row .skeleton-lines { flex:1; display:grid; gap:8px; padding:0; }
+.skeleton-row .skeleton-lines span { height:12px; width:38%; }
+.skeleton-row .skeleton-lines span + span { height:10px; width:72%; }
+.skeleton-line { height:12px; width:86%; }
+.skeleton-line:nth-child(3n) { width:64%; }
+.skeleton-line:nth-child(3n+1) { width:76%; }
+.skeleton-icon, .skeleton-row .skeleton-lines span, .skeleton-line {
+  display:block; border-radius:6px;
+  background:linear-gradient(90deg, var(--chip-bg) 0 30%, var(--hover) 50%, var(--chip-bg) 70% 100%) 0 0 / 200% 100%;
+  animation:bk-skeleton 1.4s linear infinite;
+}
+@keyframes bk-skeleton { from { background-position:100% 0; } to { background-position:-100% 0; } }
+
+/* 9. Đổi trang (layout/navigate.ts, không tải lại): trang mới được dựng lại, phần nội dung hiện dần còn thanh bên đứng yên. Chỉ
+   opacity: transform trên khung chứa sẽ làm lệch các phần tử position:fixed bên trong trong lúc chạy. */
+@keyframes bk-page-in { from { opacity:0; } }
+:root:not([data-motion="off"]) .shell > :not(.app-menu) { animation:bk-page-in var(--dur) linear; }
+
+/* 10. Đổi sáng/tối: cả trang chuyển mờ dần (layout/motion.ts withViewTransition, data-vt="theme"). */
+:root[data-vt="theme"]::view-transition-old(root), :root[data-vt="theme"]::view-transition-new(root) { animation-duration:280ms; }
+
+/* 11. Thanh bên: nền khi rê chuột hiện mượt; thu xuống dải biểu tượng (<860px) thì cột co mượt. Tab «Của bạn /
+   Khám phá»: nền trắng của tab đang chọn trượt sang tab mới, danh sách chuyển mờ (data-vt="tabs"). */
+:root:not([data-motion="off"]) .shell { transition:grid-template-columns var(--dur-slow) var(--ease-out); }
+:root:not([data-motion="off"]) :is(.app-nav a, .app-side-btn, .conversation-item, .theme-options button, .tabs button) {
+  transition:background-color var(--dur-fast) linear, color var(--dur-fast) linear;
+}
+:root[data-vt="tabs"] .connections-toolbar .tabs button[aria-selected="true"] { view-transition-name:conn-tab; }
+:root[data-vt="tabs"]::view-transition-group(conn-tab) { animation-duration:var(--dur-slow); animation-timing-function:var(--ease-out); }
+:root[data-vt="tabs"]::view-transition-old(root), :root[data-vt="tabs"]::view-transition-new(root) { animation-duration:var(--dur); }
+
+/* 12. Ctrl+K: một vệt nền trượt theo dòng đang rê chuột hoặc đang focus (SearchDialog.tsx .search-mark); khi bật thì
+   nền riêng của từng dòng tắt đi để không thành hai lớp. */
+.search-results { position:relative; isolation:isolate; }
+.search-mark { position:absolute; top:0; left:0; z-index:-1; border-radius:8px; background:var(--hover); opacity:0; pointer-events:none; }
+.search-mark.is-shown { opacity:1; }
+:root:not([data-motion="off"]) .search-mark { transition:transform var(--dur) var(--ease-out), width var(--dur) var(--ease-out), height var(--dur) var(--ease-out), opacity var(--dur-fast) linear; }
+:root:not([data-motion="off"]) .search-results :is(.search-command, .search-result-open, .search-more):is(:hover, :focus) { background:transparent; }
+:root[data-motion="off"] .search-mark { display:none; }
+
+/* 13. Ô soạn: cao lên mượt khi gõ nhiều dòng (Composer.tsx giữ chiều cao cũ làm điểm đầu); nút Gửi đổi màu mượt
+   thành nút Dừng, ô vuông Dừng bật ra. */
+:root:not([data-motion="off"]) .composer textarea { transition:height var(--dur-fast) var(--ease-out); }
+:root:not([data-motion="off"]) #send { transition:background-color var(--dur) linear, color var(--dur) linear; }
+:root:not([data-motion="off"]) #send.is-stop svg { animation:bk-pop var(--dur-slow) var(--ease-out); }
+
+/* 14. Nút nhỏ: dấu ✓ của «Đã sao chép» và biểu tượng ghim/bỏ ghim của khung Nguồn bật ra khi đổi. */
+:root:not([data-motion="off"]) .message-tool[aria-label="Đã sao chép"] svg { animation:bk-pop var(--dur-slow) var(--ease-out); }
+:root:not([data-motion="off"]) .source-panel-pin svg { animation:bk-pop var(--dur-slow) var(--ease-out); }
+
+/* Hộp thoại đóng (ngoài askConfirm, đã có .is-leaving): mờ và co nhẹ khi mất [open]; display/overlay allow-discrete
+   giữ hộp trong lớp trên cùng tới khi xong. Hộp nào bị React gỡ ngay khi đóng thì vẫn biến mất tức thì. */
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog) {
+  transition:opacity var(--dur-fast) var(--ease-in), transform var(--dur-fast) var(--ease-in),
+    overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog):not([open]) { opacity:0; transform:translateY(4px) scale(.97); }
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog)::backdrop {
+  transition:opacity var(--dur-fast) linear, overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+:root:not([data-motion="off"]) :is(.bk-dialog, .search-dialog):not([open])::backdrop { opacity:0; }
+
+/* Tắt: các chuyển động cũ (toast hiện ra, chấm «đang suy nghĩ», chấm chờ của thẻ hỏi lại, thanh tải Ollama) và mọi
+   transition cũng dừng; shimmer «Đang …» vẫn chạy. */
+:root[data-motion="off"] :is(.bk-toast, .chat-ask-dot, .ollama-bar span.indeterminate) { animation:none; }
+:root[data-motion="off"] .typing .chat-thinking::after { animation:none; }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { transition:none !important; }

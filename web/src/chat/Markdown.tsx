@@ -7,6 +7,7 @@
 // this app ("/connections") stays clickable. A reply the app composed itself (links is null) keeps all its links.
 import { createContext, memo, useContext, useMemo } from "react";
 import type { ChatAnswer } from "../api/chat";
+import { CodeBlock } from "./CodeBlock";
 import { parseMarkdown, shortUrl, type Block, type Inline } from "./parse";
 
 /** The addresses that may be clickable (normalised, see normaliseLink), or null when every link may be. */
@@ -86,7 +87,7 @@ function BlockView({ block }: { block: Block }) {
       const Tag = `h${block.level}` as const;
       return <Tag><Inlines content={block.content} /></Tag>;
     }
-    case "code": return <pre><code>{block.text}</code></pre>;
+    case "code": return <CodeBlock text={block.text} lang={block.lang} />;
     case "rule": return <hr />;
     case "table": return (
       <div className="table-wrap">

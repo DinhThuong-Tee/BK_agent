@@ -53,7 +53,7 @@ Model được dùng là model đầu tiên đang bật theo thứ tự (`model_
 2. model của việc đó;
 3. model mặc định.
 
-**Model lỗi thì dừng, không có dự phòng** (chủ dự án, 02/12/2026). Chỉ gọi đúng một model. Nếu lần gọi lỗi (429/hết lượt, 402, quá thời gian, mất kết nối, key bị từ chối, model ID không có, mã lỗi khác), trả về rỗng, hoặc câu trả lời JSON bị cắt vì hết token, thì `RoutedClient` (`app/core/models/client.py`) ném `model_router.ModelFailed`:
+**Model lỗi thì dừng, không có dự phòng** (chủ dự án, 02/12/2026). Chỉ gọi đúng một model. Lỗi có thể tự hết (429, quá thời gian, mất kết nối, 408, 5xx, trả về rỗng) thì gọi lại **chính model đó** đúng một lần sau 1 giây, hoặc theo `Retry-After` khi không quá 5 giây (chủ dự án, 19/12/2026); key sai, hết tiền, sai model ID, câu trả lời bị cắt vì hết token, hay câu trả lời đang hiện dở thì không gọi lại. Nếu vẫn lỗi (429/hết lượt, 402, quá thời gian, mất kết nối, key bị từ chối, model ID không có, mã lỗi khác), trả về rỗng, hoặc câu trả lời JSON bị cắt vì hết token, thì `RoutedClient` (`app/core/models/client.py`) ném `model_router.ModelFailed`:
 
 - không thử model kế tiếp (kể cả model mặc định);
 - không dùng các đường thay thế không cần model: trích nguyên văn đoạn quy chế, hiểu yêu cầu bằng luật trong code, bỏ qua skill mở rộng rồi trả lời quy chế khi bộ chọn skill lỗi;

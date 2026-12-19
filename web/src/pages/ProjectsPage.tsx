@@ -5,7 +5,9 @@ import {
   createProject, deleteDocument, deleteProject, documentCount, DOCUMENT_TYPES, listDocuments, listProjects, PROJECT_FIELDS, updateProject,
   uploadDocument, type Project, type ProjectDocument,
 } from "../api/projects";
+import { go } from "../layout/navigate";
 import { Shell } from "../layout/Shell";
+import { Skeleton } from "../layout/EmptyState";
 
 const LABELS: Record<(typeof PROJECT_FIELDS)[number], { label: string; max: number; rows?: number; placeholder?: string }> = {
   name: { label: "Tên dự án", max: 120, placeholder: "Ví dụ: Giải tích 1" },
@@ -59,7 +61,7 @@ export function ProjectsPage() {
     setSubmitting(true);
     try {
       const project = await createProject(name);
-      window.location.assign(projectHome(project.id));  // the button stays locked while the page changes
+      go(projectHome(project.id));  // the button stays locked while the page changes
     } catch (error) { fail(error); setSubmitting(false); }
   };
   const save = async (event: FormEvent<HTMLFormElement>) => {
@@ -128,11 +130,11 @@ export function ProjectsPage() {
                 </form>
               )}
               <div className="project-list" aria-live="polite">
-                {projects === null ? <p className="empty-state shimmer">Đang tải dự án…</p>
+                {projects === null ? <Skeleton text="Đang tải dự án…" rows={3} />
                   : !projects.length ? <p className="empty-state">Chưa có dự án. Tạo dự án đầu tiên để bắt đầu.</p>
                   : projects.map(project => (
                     <button key={project.id} type="button" className={`project-item${project.id === editing?.id ? " active" : ""}`}
-                            onClick={() => window.location.assign(projectHome(project.id))}>
+                            onClick={() => go(projectHome(project.id))}>
                       <strong>{project.name}</strong>
                       <span>{[project.subject || "Chưa ghi môn học", documentCount(project)].filter(Boolean).join(" · ")}</span>
                     </button>

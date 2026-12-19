@@ -7,9 +7,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent }
 import { DELETE_CHAT, deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
 import { matchCommand, type Command } from "./commands";
 import { Icons } from "./icons";
+import { Skeleton } from "./EmptyState";
 import { askConfirm } from "./popup";
 import { busyClass } from "./shimmer";
 
+const LOADING = "Đang tải…";
 const FIRST_COMMANDS = 4;  // shown with an empty box
 const MAX_COMMANDS = 8;
 
@@ -23,6 +25,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [sessions, setSessions] = useState<Session[] | null>(null);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
@@ -101,10 +104,29 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
     (next < 0 ? field.current : list[Math.min(next, list.length - 1)])?.focus();
   };
 
+  // One highlight that slides to the row under the mouse or with the focus (bk-extras.css .search-mark; hidden when
+  // the motion is off, where each row's own :hover / :focus background shows instead). Plain DOM: no re-render per move.
+  const ROW = ".search-command, .search-result-open, .search-more";
+  const moveMark = (target: EventTarget | null) => {
+    const box = results.current, highlight = mark.current;
+    const row = target instanceof Element ? target.closest<HTMLElement>(ROW) : null;
+    if (!box || !highlight) return;
+    if (!row || !box.contains(row)) { highlight.classList.remove("is-shown"); return; }
+    const outer = box.getBoundingClientRect(), inner = row.getBoundingClientRect();
+    const first = !highlight.classList.contains("is-shown");  // appears in place; slides only from row to row
+    if (first) highlight.style.transition = "none";
+    highlight.style.transform = `translate(${inner.left - outer.left + box.scrollLeft}px, ${inner.top - outer.top + box.scrollTop}px)`;
+    highlight.style.width = `${inner.width}px`;
+    highlight.style.height = `${inner.height}px`;
+    highlight.classList.add("is-shown");
+    if (first) { void highlight.offsetWidth; highlight.style.transition = ""; }
+  };
+  useEffect(() => { mark.current?.classList.remove("is-shown"); }, [query, sessions, open]);  // rows moved
+
   // A failed load says so (with Thử lại) instead of "no conversations"; a list loaded earlier stays searchable.
   const status = onlyCommands ? (shownCommands.length ? null : "Không có lệnh phù hợp")
     : error && sessions === null ? null
-    : sessions === null ? "Đang tải…"
+    : sessions === null ? LOADING
     : found.length === 0 ? (sessions.length ? "Không có cuộc trò chuyện phù hợp" : "Chưa có cuộc trò chuyện nào") : null;
 
   return (
@@ -117,7 +139,10 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
                aria-label="Tìm cuộc trò chuyện" autoComplete="off" value={query}
                onChange={event => setQuery(event.target.value)} onKeyDown={onFieldKey} />
       </div>
-      <div ref={results} className="search-results" onKeyDown={onResultsKey}>
+      <div ref={results} className="search-results" onKeyDown={onResultsKey}
+           onFocus={event => moveMark(event.target)} onMouseOver={event => moveMark(event.target)}
+           onMouseLeave={() => moveMark(results.current?.contains(document.activeElement) ? document.activeElement : null)}>
+        <div ref={mark} className="search-mark" aria-hidden="true" />
         {shownCommands.length > 0 && (
           <div role="group" aria-label="Lệnh" className="search-commands">
             <p className="search-section">Lệnh</p>
@@ -134,12 +159,13 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
             {error} {sessions === null && <button type="button" className="search-retry" onClick={load}>Thử lại</button>}
           </p>
         )}
-        {status && <p className={busyClass("search-empty", status)}>{status}</p>}
+        {status === LOADING ? <Skeleton text={LOADING} rows={5} kind="line" />
+          : status && <p className={busyClass("search-empty", status)}>{status}</p>}
         {found.length > 0 && (
           <ul className="search-result-list" aria-label="Kết quả tìm kiếm">
             {found.map(item => (
               <li key={item.id} className="search-result-row">
-                <button type="button" className="search-result-open" onClick={() => onOpen(item.id)}>{Icons.chat}<span>{item.title}</span></button>
+                <button type="button" className="search-result-open" onClick={() => onOpen(item.id)}>{item.pinned ? Icons.pin : Icons.chat}<span>{item.title}</span></button>
                 <button type="button" className="search-result-delete" aria-label={`Xóa cuộc trò chuyện ${item.title}`}
                         title="Xóa cuộc trò chuyện" onClick={() => { void remove(item); }}>{Icons.trash}</button>
               </li>

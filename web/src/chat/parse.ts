@@ -13,7 +13,7 @@ export type ListItem = { content: Inline[]; children?: { ordered: boolean; items
 export type Block =
   | { kind: "paragraph"; content: Inline[] }
   | { kind: "heading"; level: 3 | 4 | 5; content: Inline[] }
-  | { kind: "code"; text: string }
+  | { kind: "code"; text: string; lang?: string }
   | { kind: "rule" }
   | { kind: "table"; header: Inline[][]; rows: Inline[][][] }
   | { kind: "list"; ordered: boolean; start: number; items: ListItem[] };
@@ -107,8 +107,9 @@ export function parseMarkdown(text: string): Block[] {
     if (FENCE.test(line)) {
       flush();
       const body: string[] = [];
+      const lang = line.trim().match(/^```\s*([\w+#.-]{1,20})/)?.[1].toLowerCase();
       for (i++; i < lines.length && !FENCE.test(lines[i]); i++) body.push(lines[i]);
-      blocks.push({ kind: "code", text: body.join("\n") });
+      blocks.push({ kind: "code", text: body.join("\n"), ...(lang ? { lang } : {}) });
     } else if (line.trim().startsWith("|") && i + 1 < lines.length && cells(lines[i + 1]).every(cell => /^:?-{3,}:?$/.test(cell))) {
       flush();
       const header = cells(line).map(parseInline);

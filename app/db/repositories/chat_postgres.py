@@ -158,7 +158,7 @@ def transcript(dsn, session):
 
 
 def conversations(dsn, limit=None, offset=0, project_id=None, standalone=False):
-    """List saved conversations, most recently active first (filters and paging as in chat_store.conversations)."""
+    """List saved conversations, the pinned ones first (order, filters and paging as in chat_store.conversations)."""
     where, params = "", []
     if project_id is not None:
         where = "WHERE first_message.session IN (SELECT session_id FROM study_sessions WHERE project_id=%s)"
@@ -167,16 +167,30 @@ def conversations(dsn, limit=None, offset=0, project_id=None, standalone=False):
         where = "WHERE first_message.session NOT IN (SELECT session_id FROM study_sessions)"
     with _legacy_connection(dsn) as conn:
         # LIMIT NULL is no limit in PostgreSQL.
-        rows = conn.execute(f"""SELECT first_message.session, first_message.text
+        rows = conn.execute(f"""SELECT first_message.session, first_message.text, label.title, label.pinned_at
             FROM chat_messages AS first_message
             JOIN (SELECT session, MIN(id) FILTER (WHERE role='user') AS first_id,
                          MAX(id) AS last_id FROM chat_messages GROUP BY session) AS summary
               ON first_message.id=summary.first_id
+            LEFT JOIN chat_labels AS label ON label.session=first_message.session
             {where}
-            ORDER BY summary.last_id DESC
+            ORDER BY label.pinned_at DESC NULLS LAST, summary.last_id DESC
             LIMIT %s OFFSET %s""", (*params, None if limit is None else int(limit), int(offset))).fetchall()
-    return [{"id": session, "title": " ".join(text.split())[:80] or "Cuộc trò chuyện"}
-            for session, text in rows]
+    from app.db.repositories.chat_store import conversation_entry
+    return [conversation_entry(*row) for row in rows]
+
+
+def label_conversation(dsn, session, title, pinned):
+    """Rename and/or pin (chat_store.label_conversation, which cleans ``title``)."""
+    with _legacy_connection(dsn) as conn:
+        if conn.execute("SELECT 1 FROM chat_messages WHERE session=%s LIMIT 1", (session,)).fetchone() is None:
+            return False
+        conn.execute("INSERT INTO chat_labels(session) VALUES (%s) ON CONFLICT DO NOTHING", (session,))
+        if title is not None:
+            conn.execute("UPDATE chat_labels SET title=%s WHERE session=%s", (_text(title) or None, session))
+        if pinned is not None:
+            conn.execute("UPDATE chat_labels SET pinned_at=CASE WHEN %s THEN now() END WHERE session=%s", (pinned, session))
+    return True
 
 
 def delete_conversation(dsn, session):
@@ -186,4 +200,5 @@ def delete_conversation(dsn, session):
         for statement in ("DELETE FROM chat_messages WHERE session=%s", "DELETE FROM chat_sessions WHERE id=%s",
                           "DELETE FROM chat_receipts WHERE session=%s", "DELETE FROM chat_attachments WHERE session=%s"):
             removed += conn.execute(statement, (session,)).rowcount
+        conn.execute("DELETE FROM chat_labels WHERE session=%s", (session,))
     return removed > 0

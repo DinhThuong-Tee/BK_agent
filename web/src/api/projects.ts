@@ -1,4 +1,5 @@
 // Study projects: the API calls shared by the project pages (and later the chat's project mode).
+import { go } from "../layout/navigate";
 import { api, json } from "./client";
 
 export type Project = {
@@ -60,5 +61,5 @@ export function openProjectChat(id: string, sessionId: string | null = null, que
   } catch {
     if (question) target.set("question", question);  // storage blocked: the address carries the question
   }
-  window.location.assign(`/?${target}`);
+  go(`/?${target}`);
 }

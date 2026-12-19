@@ -1455,7 +1455,7 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 
 **Kích hoạt:** tin nhắn có một tệp đính kèm (`attachment_id`). Loại tệp nhận được:
 
-- Chat thường: ảnh PNG/JPG (OCR) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB, văn bản 30.000 ký tự. PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG và tệp TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
+- Chat thường: ảnh PNG/JPG (OCR) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB; văn bản dài hơn 30.000 ký tự được cắt còn 30.000 ký tự đầu và trang báo cho sinh viên (trước 2026-12-18 bị từ chối 413). PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG và tệp TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
 - Chat dự án: thêm PDF có lớp chữ, DOCX, PPTX (kiểm cấu trúc), tối đa 20 MB, 150 trang, 300.000 ký tự, 20 tài liệu mỗi dự án; tài liệu được lưu vào dự án (xem 7.9).
 
 Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API nội bộ).

@@ -1,6 +1,7 @@
 // «Bộ nhớ» (docs/memory.md; app/core/memory/routes.py): what BK-Agent remembered across conversations (USER.md /
 // MEMORY.md on this machine), each project's own notes (read only in that project's chats), the switch, and the
-// changes a background review proposes. Each change saves at once.
+// changes a background review proposes, the skills' lessons (self-improvement), the Dream Diary with «Mơ ngay», and
+// the latest guardrail blocks. Each change saves at once.
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
 import { busyClass } from "../layout/shimmer";
@@ -9,9 +10,29 @@ type Target = "user" | "memory";
 interface Store { entries: string[]; usage: string; limit: number }
 interface ProjectStore extends Store { id: string; name: string }
 interface Pending { id: string; target: string; operation: { action: string; content?: string; old_text?: string }; matched_entry: string | null }
+interface SkillLessons { skill: string; name: string; entries: string[]; usage: string }
+interface SkillPending { id: string; skill: string; name: string; operation: { action: string; content?: string; old_text?: string }; matched_entry: string | null }
+interface Dreams { last_run_at: number | null; last_outcome: string | null; diary: string }
+interface GuardEvent { at: number; kind: string; categories: string[] }
 export interface MemoryState {
   enabled: boolean; review_every: number; stores: Record<Target, Store>; projects?: ProjectStore[]; pending: Pending[];
+  skill_learning?: boolean; dreaming?: boolean;
+  skills?: { lessons: SkillLessons[]; pending: SkillPending[] };
+  dreams?: Dreams; guardrails?: GuardEvent[];
 }
+
+const SKILL_LIMIT = 240;
+const GUARD_KINDS: Record<string, string> = {
+  request: "Yêu cầu bị từ chối", answer: "Câu trả lời đã lọc",
+};
+/** ``untrusted:<tool>``: a tool read text that tried to give the model orders. */
+const guardKind = (kind: string) => GUARD_KINDS[kind] ?? (kind.startsWith("untrusted:") ? "Dữ liệu đọc vào có chèn lệnh" : kind);
+const GUARD_CATEGORIES: Record<string, string> = {
+  weapons: "vũ khí, chất nổ", drugs: "ma túy", malware: "mã độc", poison: "chất độc", account_takeover: "chiếm tài khoản",
+  self_harm: "tự hại (đã gợi ý nơi hỗ trợ)", system_prompt: "lộ system prompt", api_key: "khóa API", oauth_token: "token đăng nhập",
+  jwt: "token", bot_token: "token bot", private_key: "khóa riêng",
+};
+const when = (seconds: number) => new Date(seconds * 1000).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
 
 const TITLES: Record<Target, [string, string]> = {
   user: ["Về bạn", "Điều BK-Agent biết về bạn: tên gọi, khóa, ngành, mục tiêu, cách bạn muốn được trả lời."],
@@ -82,6 +103,19 @@ export function MemorySection() {
       setMessage((error as Error).message);
     }
   };
+  /** «Mơ ngay»: one model call, so the line says «Đang mơ…» until it answers. */
+  const dreamNow = async () => {
+    setMessage("Đang mơ…");
+    try {
+      const result = await api<MemoryState & { dream: { status: string } }>("/v1/memory/dream", { method: "POST", body: "{}" });
+      take(result);
+      setMessage(result.dream.status === "empty" ? "Không có tin nhắn mới để mơ."
+        : result.dream.status === "failed" ? "Chưa mơ được: model không trả lời. Lần sau sẽ đọc lại."
+        : "Đã mơ xong; xem nhật ký bên dưới.");
+    } catch (error) {
+      setMessage((error as Error).message);
+    }
+  };
   if (state === null) return message ? <p className={busyClass("model-small", message)}>{message}</p> : null;
 
   const saveTo = (path: string) => (entries: string[], done: string) => send(path, "PUT", { entries }, done);
@@ -96,6 +130,18 @@ export function MemorySection() {
                onChange={event => void send("/v1/memory/settings", "PUT",
                  { enabled: event.target.checked, review_every: state.review_every })} />
         <span>Bật bộ nhớ<small>Tắt thì BK-Agent không đọc và không ghi bộ nhớ.</small></span>
+      </label>
+      <label className="model-check">
+        <input type="checkbox" checked={state.skill_learning ?? true} disabled={!state.enabled}
+               onChange={event => void send("/v1/memory/settings", "PUT",
+                 { enabled: state.enabled, review_every: state.review_every, skill_learning: event.target.checked })} />
+        <span>Tự học cách dùng skill<small>Khi bạn sửa BK-Agent («không phải thế», «lần sau…», «từ giờ…»), nó rút ra một bài học cho skill vừa dùng.</small></span>
+      </label>
+      <label className="model-check">
+        <input type="checkbox" checked={state.dreaming ?? true} disabled={!state.enabled}
+               onChange={event => void send("/v1/memory/settings", "PUT",
+                 { enabled: state.enabled, review_every: state.review_every, dreaming: event.target.checked })} />
+        <span>Mơ khi rảnh (dreaming)<small>Mỗi ngày một lần, lúc bạn không chat: đọc lại các cuộc trò chuyện, gộp ghi chú trùng và thêm điểm chính bền vững.</small></span>
       </label>
       <label className="model-check">
         <input type="checkbox" checked={state.review_every > 0} disabled={!state.enabled}
@@ -120,6 +166,22 @@ export function MemorySection() {
         </div>
       )}
 
+      {(state.skills?.pending.length ?? 0) > 0 && (
+        <div className="memory-pending">
+          <h3>Bài học skill chờ bạn duyệt</h3>
+          <ul>
+            {state.skills!.pending.map(item => (
+              <li key={item.id}>
+                <span>[{item.name}] {item.operation.action === "remove" ? "Xóa" : "Sửa"}: «{item.matched_entry ?? item.operation.old_text}»
+                  {item.operation.action === "patch" && <> → «{item.operation.content}»</>}</span>
+                <button type="button" className="mbtn primary" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: true }, "Đã áp dụng.")}>Áp dụng</button>
+                <button type="button" className="mbtn" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: false }, "Đã bỏ đề xuất.")}>Bỏ</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {(Object.keys(TITLES) as Target[]).map(target => (
         <StoreCard key={target} title={TITLES[target][0]} note={TITLES[target][1]} store={state.stores[target]}
                    enabled={state.enabled} save={saveTo(`/v1/memory/${target}`)} />
@@ -128,6 +190,38 @@ export function MemorySection() {
         <StoreCard key={project.id} title={`Dự án «${project.name}»`} note={PROJECT_NOTE} store={project}
                    enabled={state.enabled} save={saveTo(`/v1/memory/project/${encodeURIComponent(project.id)}`)} />
       ))}
+      <div className="memory-skills">
+        <h3>Bài học khi dùng skill</h3>
+        <p className="model-small">Điều BK-Agent tự rút ra về cách bạn muốn từng skill làm việc. Dùng ở mọi cuộc trò chuyện sau; xóa mục nào không đúng.</p>
+        {(state.skills?.lessons.length ?? 0) === 0 ? <p className="model-small">Chưa có bài học nào.</p> : state.skills!.lessons.map(item => (
+          <StoreCard key={item.skill} title={item.name} note={`Skill ${item.skill}`}
+                     store={{ entries: item.entries, usage: item.usage, limit: SKILL_LIMIT }} enabled={state.enabled}
+                     save={saveTo(`/v1/memory/skills/${encodeURIComponent(item.skill)}`)} />
+        ))}
+      </div>
+
+      <div className="memory-dreams">
+        <h3>Nhật ký giấc mơ
+          <button type="button" className="mbtn" disabled={!state.enabled || state.dreaming === false}
+                  onClick={() => void dreamNow()}>Mơ ngay</button>
+        </h3>
+        <p className="model-small">
+          {state.dreams?.last_run_at ? `Lần gần nhất: ${when(state.dreams.last_run_at)}.` : "Chưa mơ lần nào."} Gộp hay xóa ghi chú luôn chờ bạn duyệt ở trên.
+        </p>
+        {state.dreams?.diary ? <div className="memory-diary" aria-label="Nhật ký giấc mơ">{state.dreams.diary}</div> : null}
+      </div>
+
+      {(state.guardrails?.length ?? 0) > 0 && (
+        <div className="memory-guard">
+          <h3>Guardrails gần đây</h3>
+          <p className="model-small">Các lần BK-Agent chặn hoặc lọc nội dung (chỉ ghi loại, không ghi nội dung; mất khi tắt app).</p>
+          <ul>
+            {state.guardrails!.map(event => (
+              <li key={`${event.at}-${event.kind}`}>{when(event.at)} · {guardKind(event.kind)}: {event.categories.map(item => GUARD_CATEGORIES[item] ?? item).join(", ")}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       {message && <p role="status" className={busyClass("model-small", message)}>{message}</p>}
     </section>
   );

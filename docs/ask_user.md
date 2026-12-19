@@ -34,7 +34,7 @@ Code: `app/core/agent/questions.py` (tool, kiểm câu trả lời, lấy câu t
 | `min` / `max` | chỉ cho `number`, `min ≤ max` |
 | `required` | mặc định `true` |
 
-Không cần option «Khác»: thẻ luôn có ô «Khác…» (trừ câu `text`, vì bản thân nó đã là chữ tự do) và nút «Bỏ qua».
+Không cần option «Khác»: mỗi câu lựa chọn và có/không luôn có hàng «Khác…» (câu `text`/`number` đã là ô nhập), và thẻ luôn có nút «Bỏ qua».
 Đầu vào sai schema thành lỗi trong observations như mọi tool, và model chọn lại.
 
 Câu trả lời (`ChatRequest.ask_user`, `AskUserAnswer`):
@@ -113,9 +113,7 @@ hiện câu trả lời hoặc lý do đã đóng.
 
 ## Trên giao diện
 
-`single_choice` một câu: bấm là gửi; nhiều câu: chọn rồi bấm «Gửi». `multi_choice`: checkbox + «Gửi».
-`text`/`number`: ô nhập (number có min/max), Enter để gửi. `confirm`: «Đồng ý» / «Không». Lựa chọn `recommended` có
-nhãn «Nên chọn». Khi đang chờ, thẻ ghi «BK-Agent đang chờ bạn trả lời» và ô soạn tin gợi ý trả lời câu hỏi; focus vào
+Mọi câu hỏi lựa chọn (`single_choice`, `multi_choice`, cả `confirm` với hai hàng «Đồng ý» / «Không») dùng chung một kiểu: danh sách dọc, mỗi lựa chọn một hàng có dấu chọn ở đầu (tròn: chọn một, vuông: chọn nhiều), nhãn, «Nên chọn» cho lựa chọn `recommended` và mô tả. Hàng cuối luôn là «Khác…»: chọn nó thì ô nhập mở ngay dưới hàng đó. Thẻ chỉ có một câu chọn một (hoặc có/không) thì bấm hàng là gửi; còn lại chọn rồi bấm «Gửi» (cũng hiện khi chọn «Khác…»). `text`/`number` là ô nhập (number có min/max), Enter để gửi. Khi đang chờ, thẻ ghi «BK-Agent đang chờ bạn trả lời» và ô soạn tin gợi ý trả lời câu hỏi; focus vào
 lựa chọn đầu, dùng được bằng Tab/Enter/Space, nút cao tối thiểu 44px và xếp dọc dưới 600px. Gửi xong thẻ chuyển chỉ
 đọc ngay; câu trả lời đi thành một tin nhắn của sinh viên trong cuộc trò chuyện.
 

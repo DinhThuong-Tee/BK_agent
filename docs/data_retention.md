@@ -47,12 +47,14 @@ vừa thêm.
 | Thư mục cài dở | `data/ollama/.install-*`, `data/python-wasi/python-wasi-*` | Không có | Chỉ dọn khi lần cài kết thúc bình thường | **Mới:** xóa thư mục cũ hơn 24 giờ (`retention.remove_stale_staging`). Thư mục đó chỉ còn lại khi tiến trình bị ngắt giữa lúc cài. |
 | Mail đã gửi (chống gửi lặp) | `data/student-mail-sent.json` (`mail_send.py`) | Chưa có | Đã có | Chỉ giữ dấu băm của mail gửi trong 24 giờ qua. |
 | Bộ nhớ: chờ duyệt | `data/memories/pending.json` | Vài trăm byte | Đã có | Tối đa 50 mục. |
+| Bộ nhớ: dreaming | `memories/DREAMS.md`, `memories/dreams/` | Vài chục KB | Đã có | Nhật ký giữ 30 đoạn; bản sao `MEMORY.md` giữ 7 bản (`memory/dreaming.py`). |
+| Bộ nhớ: bài học skill | `memories/skills/<id>.md`, `pending.json` | Vài KB | Đã có | 1.200 ký tự mỗi skill; tối đa 50 đề xuất. |
 | Bộ nhớ: ghi chú | `memories/USER.md`, `MEMORY.md`, `projects/<id>.md` | Khoảng 3 KB | Đã có | Mỗi kho có trần số ký tự (`memory/store.py`, `config`: `USER.md` 1.400, `MEMORY.md` 2.200); lần thêm làm vượt trần bị từ chối, model phải xóa hoặc rút gọn trước. Đây là cài đặt và hồ sơ, không tự xóa. |
 | Bản chụp bộ nhớ | Trạng thái phiên (`sessions.state`, khóa `memory_snapshot`) trong `chat.sqlite3` | 49 phiên | Đã có | Mỗi cuộc trò chuyện một bản, có trần ký tự như kho bộ nhớ. Mất khi xóa cuộc trò chuyện. |
 | Kết quả đọc dùng lại | Trạng thái phiên (`state['read_cache']`, `agent/read_cache.py`) | Nằm trong `sessions` | Đã có | Chỉ giữ kết quả của 5 câu hỏi gần nhất (`READ_CACHE_TURNS`), mỗi kết quả tối đa 60 phút (`READ_CACHE_MINUTES`). Kết quả dài hơn 16.000 ký tự thì không giữ. |
 | Đếm lượt dùng model | `data/model-usage.json` | 75 B | Đã có | Chỉ giữ số đếm của ngày hiện tại. |
 | Đánh dấu so sánh thời khóa biểu | `data/timetable-compare-seen.json` | Chưa có | Đã có | Một mục duy nhất, bị ghi đè. |
-| Lịch sử chat | `chat_messages`, `chat_summaries`, `chat_search` trong `chat.sqlite3` (tổng 2,3 MB) | 342 tin, 48 cuộc trò chuyện | Không áp dụng | Không tự xóa, vì là nội dung của sinh viên. Sinh viên xóa từng cuộc trò chuyện trên giao diện. SQLite không tự thu nhỏ tệp sau khi xóa. |
+| Lịch sử chat | `chat_messages`, `chat_summaries`, `chat_search`, `chat_labels` (tên, ghim) trong `chat.sqlite3` (tổng 2,3 MB) | 342 tin, 48 cuộc trò chuyện | Không áp dụng | Không tự xóa, vì là nội dung của sinh viên. Sinh viên xóa từng cuộc trò chuyện trên giao diện. SQLite không tự thu nhỏ tệp sau khi xóa. |
 | Hồ sơ WebView | `data/webview/` (pywebview / WebView2) | 81 MB, trong đó `Cache` + `Code Cache` 43 MB | Do Chromium quản lý | Không dọn tay. Chromium tự giới hạn cache HTTP và cache mã. Thư mục còn giữ cookie, giao diện và localStorage. |
 | Hồ sơ trình duyệt QLĐT | `data/hust-browser/` (Playwright, `qldt_portal.py`) | 76 MB, trong đó cache 55 MB | Do Chromium quản lý | Không dọn tay, vì thư mục giữ phiên đăng nhập cổng trường (khóa). Chromium tự giới hạn cache. |
 | Ollama và model cục bộ | `data/ollama/` | 8,3 GB | Do sinh viên quyết định | Chỉ tải khi sinh viên bấm «Tải về Ollama». Muốn bỏ model thì gỡ nó trong Ollama. App không tự xóa model. |

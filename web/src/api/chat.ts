@@ -42,8 +42,10 @@ export type AnsweredQuestion = {
   status: "answered" | "skipped" | "message" | "timed_out"; answers: Record<string, QuestionAnswer>; at: string;
 };
 export type HistoryEntry = { role: "user" | "assistant"; text: string; payload?: ChatAnswer; hidden?: boolean };
+/** The conversation's last compaction (GET …/messages): ``folded`` messages are covered by its summary. */
+export interface Compaction { folded: number; messages: number; tokens_before: number; tokens_after: number; count: number; at: number }
 export type PendingDraft = { draft_id: string; expires_at: string | null };
-export type Session = { id: string; title: string };
+export type Session = { id: string; title: string; pinned?: boolean };
 
 const projectQuery = (projectId: string | null, first = true) =>
   projectId ? `${first ? "?" : "&"}project_id=${encodeURIComponent(projectId)}` : "";
@@ -164,6 +166,11 @@ export const deleteSession = (sessionId: string, projectId: string | null) =>
   api<{ deleted: boolean; session_id: string }>(
     `/v1/chat/sessions/${encodeURIComponent(sessionId)}${projectQuery(projectId)}`, { method: "DELETE" });
 
+/** PATCH one conversation's title (blank: back to its first question) and/or pin; a field left out stays. */
+export const labelSession = (sessionId: string, projectId: string | null, change: { title?: string; pinned?: boolean }) =>
+  api<{ saved: boolean }>(`/v1/chat/sessions/${encodeURIComponent(sessionId)}${projectQuery(projectId)}`,
+                          { ...json(change), method: "PATCH" });
+
 /** The askConfirm options and text before deleting a conversation. */
 export const DELETE_CHAT = { title: "Xóa cuộc trò chuyện?", confirmLabel: "Xóa", danger: true };
 export const deleteQuestion = (title: string, projectId: string | null) =>
@@ -172,7 +179,7 @@ export const deleteQuestion = (title: string, projectId: string | null) =>
 
 export const loadHistory = (sessionId: string, projectId: string | null) =>
   api<{ messages: HistoryEntry[]; pending: PendingDraft | null; question?: WaitingQuestion | null;
-        answered_questions?: Record<string, AnsweredQuestion> }>(
+        answered_questions?: Record<string, AnsweredQuestion>; compaction?: Compaction | null }>(
     `/v1/chat/sessions/${encodeURIComponent(sessionId)}/messages${projectQuery(projectId)}`);
 
 export const REMOTE_OCR_DECLINED = "Chưa gửi ảnh ra ngoài. Bạn có thể nhập nội dung bằng văn bản.";
@@ -187,7 +194,7 @@ export async function uploadAttachment(file: File, sessionId: string, projectId:
                                        confirmRemote: (question: string) => boolean | Promise<boolean> = () => false, signal?: AbortSignal) {
   const type = projectId ? file.type || "application/octet-stream"
     : /^image\/(png|jpeg)$/.test(file.type) ? file.type : "text/plain";
-  const send = (remote: boolean) => api<{ attachment_id: string; saved_to_project?: boolean }>(
+  const send = (remote: boolean) => api<{ attachment_id: string; saved_to_project?: boolean; truncated?: boolean; limit?: number }>(
     `/v1/chat/attachments?session_id=${encodeURIComponent(sessionId)}${projectQuery(projectId, false)}`,
     { method: "POST", body: file, signal,
       headers: { "Content-Type": type, "X-Filename": encodeURIComponent(file.name), ...(remote ? { "X-Allow-Remote-OCR": "1" } : {}) } });

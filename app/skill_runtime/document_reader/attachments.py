@@ -8,6 +8,7 @@ from fastapi import HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
 from app import chat_store
+from app.core.settings import DOCUMENT_TEXT_LIMIT
 from app.db.repositories import project_store
 from mcp_servers.services.document_reader.ocr import read_image_bytes
 from app.skill_runtime.study_projects.project_documents import MAX_UPLOAD_BYTES, extract_document
@@ -30,6 +31,7 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
             raise HTTPException(413, "Tài liệu tối đa 20 MB; ảnh tối đa 8 MB." if project_id else "Tệp tối đa 8 MB.")
     media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     saved_document = None
+    truncated = False
     if document_file:
         if len(filename) > 180:
             raise HTTPException(422, "Tên tài liệu không hợp lệ.")
@@ -42,8 +44,9 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
             raise HTTPException(422, "Hãy lưu tệp văn bản bằng mã hóa UTF-8 rồi gửi lại.")
         if "\x00" in text:
             raise HTTPException(422, "Tệp văn bản chứa dữ liệu không hợp lệ.")
-        if len(text) > 30000:
-            raise HTTPException(413, "Nội dung văn bản tối đa 30.000 ký tự.")
+        # A longer file is cut, not refused: every reader of an attachment already reads at most this much.
+        truncated = len(text) > DOCUMENT_TEXT_LIMIT
+        text = text[:DOCUMENT_TEXT_LIMIT]
     elif media_type in {"image/png", "image/jpeg", "application/octet-stream", ""}:
         # The page sends X-Allow-Remote-OCR: 1 only after the student agreed to a 428 question (mcp_servers/services/document_reader/ocr.py, plan R6).
         consent = {"allow_remote": True} if request.headers.get("x-allow-remote-ocr") == "1" else {}
@@ -57,4 +60,5 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
     # docs/postgresql_chat.md); it expires after an hour.
     await run_in_threadpool(chat_store.put_attachment, str(session_id), attachment, text)
     return {"attachment_id": attachment, "text": text if not saved_document else text[:1000],
-            "saved_to_project": bool(saved_document), "document_id": saved_document["id"] if saved_document else None}
+            "saved_to_project": bool(saved_document), "document_id": saved_document["id"] if saved_document else None,
+            "truncated": truncated, "limit": DOCUMENT_TEXT_LIMIT}

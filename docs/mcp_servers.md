@@ -49,7 +49,7 @@ server ngoài app».
   - `remote`: client Streamable HTTP cho MCP server ngoài app.
 - `app/core/agent/calls.py`: thẻ «Cho phép một lần» trong chat cho tool hỏi trước (mục «Server sinh viên thêm và server
   ngoài app»).
-- Trang: `web/src/mcp/` (`McpPage.tsx`, `ToolEditor.tsx`), route `/mcp`, mục «MCP» ở thanh bên.
+- Trang: `web/src/mcp/` (`McpPage.tsx`, `ToolEditor.tsx`), route `/mcp`, tab «Nâng cao (MCP)» của mục «Cài đặt».
 
 ## Tool MCP của các skill
 

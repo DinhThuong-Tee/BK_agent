@@ -38,6 +38,11 @@ Giới hạn mỗi lượt trên đường chính (D5): `AGENT_MAX_STEPS` (8), `
 (100.000): tổng token các lần gọi model quyết định của lượt, lấy từ `usage` của endpoint (không có thì ước từ số ký
 tự, `runtime.used_tokens`). Chạm trần thì không hỏi model thêm bước nào, run thành `paused_limit` và «tiếp tục»
 chạy lại với trần mới; câu trả lời cuối (`answer.py`) là một lần gọi nữa, giới hạn bằng `max_tokens` riêng.
+JSON quyết định sai schema được gửi lại cho model một lần kèm chỗ sai (tối đa 12 giây, 2026-12-19); sai lần nữa thì run
+`interrupted`.
+Chạm trần giây, bước hay token (`agent/run_end.py`, 2026-12-19): đã đọc được gì thì vẫn trả lời từ đó, kèm một câu nói lượt đã hết gì
+(`partial`), run vẫn là `paused_limit` để «tiếp tục»; kết quả đọc có `last` hoặc bước `finish` thì trả lời như thường
+và run `completed`. Chưa đọc được gì thì chỉ báo chạm trần như trước.
 
 `AGENT_MAIN_PATH` mặc định bật từ 2026-12-08 (bước 5g); đặt `false` để quay về chuỗi cũ. Khi bật, vòng agent là đường chính của chat (`app/core/chat/main_path.py`, giai đoạn 5e): mọi tin
 nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/hoi`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng

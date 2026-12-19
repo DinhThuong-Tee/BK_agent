@@ -38,6 +38,7 @@ from app.core.agent import prompt_builder as _pb
 from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
 from app.core.memory import recall as memory_recall
+from app.core.memory import skill_lessons
 from app.core.memory import store as memory_store
 from app.core.persona import personalization
 
@@ -98,8 +99,9 @@ def _environment_part(valid_tool_names, now: datetime) -> str:
 
 
 def _memory_parts() -> list[str]:
-    """«Về sinh viên» (only when something is set), then «Trí nhớ» (only when memory is on and not empty), then «Ghi chú liên quan» (notes newer than the snapshot that match the message)."""
-    return [personalization.prompt_block(), memory_store.format_for_system_prompt(), memory_recall.block()]
+    """«Về sinh viên» (only when something is set), then «Trí nhớ» (only when memory is on and not empty), then «Ghi chú liên quan» (notes newer than the snapshot that match the message), then «Bài học khi dùng skill» (memory/skill_lessons.py, only when there are some)."""
+    return [personalization.prompt_block(), memory_store.format_for_system_prompt(), memory_recall.block(),
+            skill_lessons.prompt_block()]
 
 
 def _system_message_part(system_message: str | None) -> str:

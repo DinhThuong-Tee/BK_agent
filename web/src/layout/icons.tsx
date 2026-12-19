@@ -30,8 +30,11 @@ export const Icons = {
   // «Mở trên web» (a globe) / «Mở trong app» (a window), layout/SurfaceSwitch.tsx.
   web: icon(<><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3Z" /></>),
   app: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 7.5h15M5 5.5h.01M7 5.5h.01" /></>),
+  motion: icon(<path d="M2.5 7h4M1.5 10h5M2.5 13h4M9.5 15.5l7-5.5-7-5.5Z" />),
   pin: icon(<path d="M7.5 3.5h5l-.8 4.3 2.8 2.7v1.5h-9v-1.5l2.8-2.7ZM10 12v4.5" />),
   unpin: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" /><path d="M12.5 3.8v12.4" /></>),
+  settings: icon(<><path d="M3 6h7M14 6h3M3 14h3M10 14h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></>),
+  pencil: icon(<path d="m4 16 .8-3.4 8.6-8.6a1.6 1.6 0 0 1 2.3 0l.3.3a1.6 1.6 0 0 1 0 2.3L7.4 15.2ZM12 5.5l2.5 2.5" />),
   calendar: icon(<><rect x="3" y="4.5" width="14" height="12" rx="2" /><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" /></>),
   refresh: icon(<path d="M15.5 8A5.8 5.8 0 0 0 4.7 6.3M4.5 12a5.8 5.8 0 0 0 10.8 1.7M4.5 3.5v3h3M15.5 16.5v-3h-3" />),
 };

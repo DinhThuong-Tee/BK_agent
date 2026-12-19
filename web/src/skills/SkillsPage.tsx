@@ -6,7 +6,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, json } from "../api/client";
 import { Icons } from "../layout/icons";
+import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
+import { Skeleton } from "../layout/EmptyState";
 import { SkillFolder, downloadPath, type SkillSource } from "./SkillFolder";
 import { SkillIcon } from "./SkillIcon";
 import { askConfirm } from "../layout/popup";
@@ -98,6 +100,7 @@ export function SkillsPage() {
     <Shell active="/skills" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
+          <SettingsTabs active="/skills" />
           <div className="connections-heading"><div>
             <p className="section-label">KHẢ NĂNG &amp; MỞ RỘNG</p><h1>Skills</h1>
             <p>Các việc cụ thể bạn có thể nhờ ngay trong chat bằng lời nói tự nhiên; bạn cũng có thể thêm skill tư vấn riêng.</p>
@@ -136,7 +139,7 @@ export function SkillsPage() {
             <p className="skill-section-note">Mỗi skill là một thư mục trong <code>user_skills/</code>; «Xem» mở toàn bộ tệp, kể cả mã; «Tải về» lưu thư mục thành tệp ZIP.</p>
           </>}
           <div className="connection-list" aria-live="polite">
-            {skills === null ? <p className="empty-state shimmer">Đang tải skills…</p>
+            {skills === null ? <Skeleton text="Đang tải skills…" rows={4} />
               : !shown.skills.length && !shown.pending.length
                 ? (shown.builtins.length ? null
                   : <p className="empty-state">{term ? "Không tìm thấy skill phù hợp." : "Chưa có skill nào. Bấm “Thêm skill” để tải gói ZIP lên."}</p>)

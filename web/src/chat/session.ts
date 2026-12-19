@@ -40,12 +40,22 @@ export function chooseSession(projectId: string | null, id: string | null): stri
 /** The request being answered, kept until its answer arrives so a reload resends it (same request_id: no repeat). */
 export const pendingRequest = {
   save: (projectId: string | null, body: ChatBody) => session.set(keyFor(projectId, "chat-pending-request"), JSON.stringify(body)),
-  clear: (projectId: string | null) => session.remove(keyFor(projectId, "chat-pending-request")),
+  /** Once ``requestId`` is answered; a newer request kept since (the student left this one running) stays. */
+  clear(projectId: string | null, requestId: string) {
+    if (pendingRequest.take(projectId)?.request_id === requestId) session.remove(keyFor(projectId, "chat-pending-request"));
+  },
   take(projectId: string | null): ChatBody | null {
     const raw = session.get(keyFor(projectId, "chat-pending-request"));
     if (!raw) return null;
     try { return JSON.parse(raw) as ChatBody; } catch { session.remove(keyFor(projectId, "chat-pending-request")); return null; }
   },
+};
+
+/** The text typed but not sent, kept in this tab while the student opens another page. */
+export const unsentText = {
+  load: (projectId: string | null) => session.get(keyFor(projectId, "chat-unsent")) ?? "",
+  save: (projectId: string | null, text: string) =>
+    (text ? session.set(keyFor(projectId, "chat-unsent"), text) : session.remove(keyFor(projectId, "chat-unsent"))),
 };
 
 /** The question typed on the project overview page, asked once when its chat opens. */

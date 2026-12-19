@@ -18,6 +18,15 @@ describe("Ctrl+K commands", () => {
     expect(matchCommand(dark, "sáng")).toBe(false);
   });
 
+  it("turn the motion off and on", () => {
+    const off = make().find(command => command.id === "motion:off")!;
+    expect(matchCommand(off, "hieu ung")).toBe(true);
+    off.run();
+    expect(document.documentElement.dataset.motion).toBe("off");
+    make().find(command => command.id === "motion:on")!.run();
+    expect(document.documentElement.dataset.motion).toBeUndefined();
+  });
+
   it("put a skill in the box only on the chat page, without sending it", () => {
     expect(make().some(command => command.id.startsWith("skill:"))).toBe(false);
     const insert = vi.fn();

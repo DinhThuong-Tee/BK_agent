@@ -275,7 +275,7 @@ def test_a_failing_answer_model_stops_the_turn_and_the_chat_says_why(on, regulat
     assert result["generated_by"] == "model-error" and result["task_status"] == "unavailable"
     assert "Model Khác (other-model) gặp lỗi: hết lượt" in result["answer"] and "(429)" in result["answer"]
     assert "Cài đặt model" in result["answer"] and not result["citations"]  # no quoted passages instead
-    assert len(endpoints["other-model"].calls) == 1 and endpoints["qwen2.5:7b"].calls == []
+    assert len(endpoints["other-model"].calls) == 2 and endpoints["qwen2.5:7b"].calls == []
     saved = chat_store.transcript(session)
     assert [item["role"] for item in saved] == ["user", "assistant"] and "gặp lỗi" in saved[1]["text"]
     assert first.id != other.id

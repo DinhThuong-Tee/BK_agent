@@ -15,6 +15,27 @@ export type ConfirmOptions = {
 
 let nextId = 0;
 
+/** Run ``done`` when ``node``'s leaving animation (a class bk-extras.css animates) has ended; at once when it has none:
+ *  motion off (data-motion="off"), tests (jsdom computes no animation), or a browser without it. A timer backs up an
+ *  animationend that never comes (the tab hidden, the node moved). */
+export function afterExit(node: HTMLElement, leaving: string, done: () => void): void {
+  node.classList.add(leaving);
+  const name = window.getComputedStyle(node).animationName;
+  if (!name || name === "none") { done(); return; }
+  let finished = false;
+  const end = () => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(timer);
+    node.removeEventListener("animationend", onEnd);
+    done();
+  };
+  // Only the node's own leaving animation: not a child's, nor the toast's countdown bar (a pseudo-element).
+  const onEnd = (event: AnimationEvent) => { if (event.target === node && !event.pseudoElement && event.animationName === name) end(); };
+  node.addEventListener("animationend", onEnd);
+  const timer = window.setTimeout(end, 600);
+}
+
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = ""): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   node.className = className;
@@ -23,7 +44,18 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
 }
 
 /** Ask a yes/no question in a modal box; Esc, × and Hủy all answer no. */
-export function askConfirm(message: string, options: ConfirmOptions = {}): Promise<boolean> {
+export const askConfirm = (message: string, options: ConfirmOptions = {}): Promise<boolean> => openBox(message, options);
+
+/** Ask for one line of text (in place of window.prompt); null when the student cancels. Enter saves. */
+export function askText(message: string, value: string, options: ConfirmOptions & { maxLength?: number } = {}): Promise<string | null> {
+  const input = element("input", "bk-confirm-input");
+  input.type = "text";
+  input.value = value;
+  if (options.maxLength) input.maxLength = options.maxLength;
+  return openBox(message, { confirmLabel: "Lưu", ...options }, input).then(saved => (saved ? input.value : null));
+}
+
+function openBox(message: string, options: ConfirmOptions, input?: HTMLInputElement): Promise<boolean> {
   const { title = "Xác nhận", confirmLabel = "Đồng ý", cancelLabel = "Hủy", danger = false } = options;
   const id = `bk-confirm-${++nextId}`;
   const back = document.activeElement as HTMLElement | null;
@@ -46,7 +78,8 @@ export function askConfirm(message: string, options: ConfirmOptions = {}): Promi
   const yes = element("button", danger ? "mbtn bk-confirm-danger" : "mbtn primary", confirmLabel);
   yes.type = "button";
   actions.append(no, yes);
-  dialog.append(head, text, actions);
+  dialog.append(head, text, ...(input ? [input] : []), actions);
+  input?.setAttribute("aria-labelledby", `${id}-text`);
   document.body.append(dialog);
 
   return new Promise(resolve => {
@@ -54,18 +87,25 @@ export function askConfirm(message: string, options: ConfirmOptions = {}): Promi
     const finish = (answer: boolean) => {
       if (settled) return;
       settled = true;
-      if (dialog.open) dialog.close?.();
-      dialog.remove();
-      if (back?.isConnected) back.focus?.();
       resolve(answer);
+      // The box fades out (bk-extras.css .is-leaving), then closes; focus goes back once it is gone.
+      afterExit(dialog, "is-leaving", () => {
+        if (dialog.open) dialog.close?.();
+        dialog.remove();
+        if (back?.isConnected) back.focus?.();
+      });
     };
     yes.addEventListener("click", () => finish(true));
     no.addEventListener("click", () => finish(false));
     close.addEventListener("click", () => finish(false));
     dialog.addEventListener("cancel", event => { event.preventDefault(); finish(false); });
     dialog.addEventListener("close", () => finish(false));
+    input?.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); finish(true); }
+    });
     dialog.showModal?.();
-    (danger ? no : yes).focus();
+    (input ?? (danger ? no : yes)).focus();
+    input?.select();
   });
 }
 
@@ -97,6 +137,7 @@ function raise(stack: HTMLElement) {
 export function showToast(message: string, kind: ToastKind = "info"): void {
   const stack = toastStack();
   const toast = element("div", `bk-toast is-${kind}`);
+  toast.style.setProperty("--toast-ms", `${TOAST_MS[kind]}ms`);  // the countdown bar runs as long as the toast stays
   if (kind === "error") toast.setAttribute("role", "alert");
   const close = element("button", "bk-toast-close", "×");
   close.type = "button";
@@ -104,13 +145,18 @@ export function showToast(message: string, kind: ToastKind = "info"): void {
   toast.append(element("span", "bk-toast-text", message), close);
   stack.append(toast);
   raise(stack);
+  let leaving = false;
   const remove = () => {
     window.clearTimeout(timer);
-    toast.remove();
-    if (!stack.childElementCount) {
-      try { if (stack.matches(":popover-open")) stack.hidePopover(); } catch { /* ignore */ }
-      stack.remove();
-    }
+    if (leaving) return;
+    leaving = true;
+    afterExit(toast, "is-leaving", () => {
+      toast.remove();
+      if (!stack.childElementCount) {
+        try { if (stack.matches(":popover-open")) stack.hidePopover(); } catch { /* ignore */ }
+        stack.remove();
+      }
+    });
   };
   const timer = window.setTimeout(remove, TOAST_MS[kind]);
   close.addEventListener("click", remove);

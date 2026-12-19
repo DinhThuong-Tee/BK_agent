@@ -55,6 +55,25 @@ describe("MemorySection", () => {
     await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/project/p-1", method: "PUT", body: { entries: [] } }));
   });
 
+  it("shows the skills' lessons, the dream diary and the blocks, and dreams on request", async () => {
+    const calls: { url: string; method: string; body?: unknown }[] = [];
+    const state = { ...STATE, pending: [], skill_learning: true, dreaming: true,
+      skills: { lessons: [{ skill: "student-qa", name: "Hỏi đáp quy chế", entries: ["Khi trả lời, nêu kết luận trước."], usage: "32/1,200" }], pending: [] },
+      dreams: { last_run_at: 1_797_000_000, last_outcome: "done", diary: "## 18/12/2026\nĐã gộp ghi chú." },
+      guardrails: [{ at: 1_797_000_000, kind: "untrusted:read_file", categories: ["prompt_injection"] }] };
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      calls.push({ url: String(input), method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify(String(input).endsWith("/dream") ? { ...state, dream: { status: "empty" } } : state));
+    });
+    render(<MemorySection />);
+    expect(await screen.findByText(/Đã gộp ghi chú/)).toBeTruthy();
+    expect(screen.getByText(/Dữ liệu đọc vào có chèn lệnh/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Xóa: Khi trả lời, nêu kết luận trước." }));
+    await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/skills/student-qa", method: "PUT", body: { entries: [] } }));
+    fireEvent.click(screen.getByRole("button", { name: "Mơ ngay" }));
+    expect(await screen.findByText("Không có tin nhắn mới để mơ.")).toBeTruthy();
+  });
+
   it("turns the memory off", async () => {
     const calls = server();
     render(<MemorySection />);

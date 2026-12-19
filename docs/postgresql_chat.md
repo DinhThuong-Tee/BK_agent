@@ -10,6 +10,7 @@
 | `chat_receipts` | request receipt để gửi lại một yêu cầu không bị chạy hai lần (kèm câu trả lời và thời điểm nhận `created_at`); tự xóa sau 30 ngày |
 | `chat_messages` | toàn bộ lượt hỏi–đáp |
 | `chat_attachments` | nội dung đã đọc từ tệp đính kèm/ảnh (OCR), hết hạn sau 1 giờ |
+| `chat_labels` | tên do sinh viên đặt và thời điểm ghim của cuộc trò chuyện (migration `0005_chat_labels.sql`); xóa cùng cuộc trò chuyện |
 | `study_projects`, `study_documents`, `study_sessions` | dự án học tập, văn bản tài liệu của dự án và phiên chat thuộc dự án |
 
 Bảng `chat_hust_attempts` được tạo nhưng hiện không có code nào ghi vào; trạng

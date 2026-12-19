@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
 from types import SimpleNamespace
 
 from app.core import progress, tracing
@@ -19,6 +20,10 @@ logger = logging.getLogger(__name__)
 _lock = threading.Lock()
 
 _clients: dict[tuple, object] = {}
+
+RETRY_WAIT = 1.0      # seconds before the one retry of a call that failed for a passing reason
+RETRY_WAIT_MAX = 5.0  # an endpoint that asks for a longer wait (Retry-After) is not called again in this turn
+RETRY_TIMEOUT = 30.0  # seconds the retry gets at most when the first try ran out of time
 
 
 def _client(item: model_router.Model, key: str | None):
@@ -53,8 +58,46 @@ def apply_options(item: model_router.Model, request: dict) -> dict:
     return options
 
 
+def _retry_wait(error: BaseException) -> float | None:
+    """Seconds to wait before calling the same model once more, or None when the failure would only repeat (a refused
+    key, an unknown model id, a bad request, no credit left). A 429, a timeout, a lost connection and a 5xx pass."""
+    import httpx
+    import openai
+
+    # A timeout is one too; while a stream is read the SDK lets httpx's own errors through.
+    if isinstance(error, (openai.APIConnectionError, httpx.TransportError)):
+        return RETRY_WAIT
+    if not isinstance(error, openai.APIStatusError):
+        return None
+    if getattr(error, "code", None) == "insufficient_quota":
+        return None
+    if error.status_code not in (408, 429) and error.status_code < 500:
+        return None
+    try:
+        asked = float(error.response.headers.get("retry-after") or RETRY_WAIT)
+    except (AttributeError, TypeError, ValueError):  # no header, or a date
+        asked = RETRY_WAIT
+    return max(asked, RETRY_WAIT) if asked <= RETRY_WAIT_MAX else None
+
+
+def _pause(item: model_router.Model, why: str, seconds: float, options: dict, timed_out: bool = False) -> dict:
+    """Wait before the retry (Dừng ends it there); the request options of the retry."""
+    logger.warning("model %s failed (%s); one more try", item.id, why)
+    time.sleep(seconds)
+    progress.checkpoint()  # as safe as the ModelFailed that would be raised here
+    if timed_out:
+        return {**options, "timeout": min(float(options.get("timeout") or model_router.DEFAULT_TIMEOUT), RETRY_TIMEOUT)}
+    return options
+
+
+def _timed_out(error: BaseException) -> bool:
+    import httpx
+    import openai
+    return isinstance(error, (openai.APITimeoutError, httpx.TimeoutException))
+
+
 class RoutedClient:
-    """``client.chat.completions.create(model="auto", …)`` with the model of one task, then the default model."""
+    """``client.chat.completions.create(model="auto", …)`` with the model of one task (the default when it has none)."""
 
     def __init__(self, task: str, timeout: float | None = None):
         if task not in model_router.TASKS:
@@ -68,21 +111,51 @@ class RoutedClient:
         found = model_router.chain(self.task)
         if not found:
             raise model_router.ModelFailed(model_router.NO_MODEL)
-        # Only the first model: no fallback to the default or another model (owner, 2026-12-02). A failure stops the turn.
+        # Only the first model: no fallback to the default or another model (owner, 2026-12-02). A failure that
+        # the one retry of the same model does not get past stops the turn.
         item = found[0]
         options = apply_options(item, {**request, **({"timeout": timeout} if timeout else {})})
-        try:
+
+        def call(options: dict):
             send = _client(item, model_router.key_for(item)).chat.completions.create
-            response = tracing.record_llm(item.model_id, options, lambda: send(model=item.model_id, **options),
-                                          provider=item.label, name=f"llm:{self.task}")
-        except Exception as error:  # noqa: BLE001 - every failure is told to the student, never swallowed by a caller
-            logger.warning("model %s failed (%s); the turn stops", item.id, type(error).__name__)
-            raise model_router.ModelFailed(model_router.failed_message(item, model_router.failure_reason(error))) from error
+            return tracing.record_llm(item.model_id, options, lambda: send(model=item.model_id, **options),
+                                      provider=item.label, name=f"llm:{self.task}")
+
+        # The same model once more after a failure that passes by itself (owner, 2026-12-19); never another model.
+        retried = False
+        while True:
+            try:
+                response = call(options)
+            except Exception as error:  # noqa: BLE001 - every failure is told to the student, never swallowed by a caller
+                wait = None if retried else _retry_wait(error)
+                if wait is None:
+                    logger.warning("model %s failed (%s); the turn stops", item.id, type(error).__name__)
+                    raise model_router.ModelFailed(
+                        model_router.failed_message(item, model_router.failure_reason(error))) from error
+                options = _pause(item, type(error).__name__, wait, options, _timed_out(error))
+                retried = True
+                continue
+            if not options.get("stream") and not retried and _hollow(response):
+                options = _pause(item, "empty reply", RETRY_WAIT, options)
+                retried = True
+                continue
+            break
         progress.note_model(item.label)
         if options.get("stream"):
-            return _checked_stream(item, response)
+            return _checked_stream(item, response, None if retried else call, options)
         _check_reply(item, response, options)
         return response
+
+
+def _hollow(response) -> bool:
+    """An empty reply that was not cut at the token limit (that one would only be cut again)."""
+    try:
+        choice = response.choices[0]
+        message = choice.message
+    except (AttributeError, IndexError, TypeError):
+        return False
+    return (not str(getattr(message, "content", None) or "").strip() and not getattr(message, "tool_calls", None)
+            and getattr(choice, "finish_reason", None) != "length")
 
 
 def _empty_reason(finish_reason) -> str:
@@ -105,21 +178,39 @@ def _check_reply(item: model_router.Model, response, options: dict) -> None:
         raise model_router.ModelFailed(model_router.failed_message(item, "hết token giữa chừng nên câu trả lời bị cắt"))
 
 
-def _checked_stream(item: model_router.Model, chunks):
-    """A streamed reply passed through; an error while reading it, or no text at all, stops the turn."""
+def _checked_stream(item: model_router.Model, chunks, again=None, options: dict | None = None):
+    """A streamed reply passed through; an error while reading it, or no text at all, stops the turn. Before any text
+    came, ``again`` (the same call, None when it was already retried) is tried once; after it, the student has seen a
+    part of the answer, so the failure stands."""
     text = False
     finish = None
-    try:
-        for chunk in chunks:
-            for choice in getattr(chunk, "choices", None) or ():
-                finish = getattr(choice, "finish_reason", None) or finish
-                text = text or bool(getattr(getattr(choice, "delta", None), "content", None))
-            yield chunk
-    except Exception as error:  # noqa: BLE001 - see RoutedClient.create
-        logger.warning("model %s failed while streaming (%s); the turn stops", item.id, type(error).__name__)
-        raise model_router.ModelFailed(model_router.failed_message(item, model_router.failure_reason(error))) from error
-    if not text:
-        raise model_router.ModelFailed(model_router.failed_message(item, _empty_reason(finish)))
+    while True:
+        wait = None
+        try:
+            for chunk in chunks:
+                for choice in getattr(chunk, "choices", None) or ():
+                    finish = getattr(choice, "finish_reason", None) or finish
+                    text = text or bool(getattr(getattr(choice, "delta", None), "content", None))
+                yield chunk
+        except Exception as error:  # noqa: BLE001 - see RoutedClient.create
+            wait = None if text or again is None else _retry_wait(error)
+            if wait is None:
+                logger.warning("model %s failed while streaming (%s); the turn stops", item.id, type(error).__name__)
+                raise model_router.ModelFailed(
+                    model_router.failed_message(item, model_router.failure_reason(error))) from error
+            options = _pause(item, type(error).__name__, wait, options, _timed_out(error))
+        else:
+            if text:
+                return
+            if again is None or finish == "length":
+                raise model_router.ModelFailed(model_router.failed_message(item, _empty_reason(finish)))
+            options = _pause(item, "empty reply", RETRY_WAIT, options)
+        try:
+            chunks, again = again(options), None
+        except Exception as error:  # noqa: BLE001 - the retry's own failure
+            logger.warning("model %s failed (%s); the turn stops", item.id, type(error).__name__)
+            raise model_router.ModelFailed(
+                model_router.failed_message(item, model_router.failure_reason(error))) from error
 
 
 # --- "Kiểm tra kết nối" --------------------------------------------------------------------------------------------

@@ -5,6 +5,7 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { api } from "../api/client";
 import { Select } from "../layout/Select";
+import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { MemorySection } from "./MemorySection";
 import { DisplaySection } from "./DisplaySection";
@@ -65,6 +66,7 @@ export function PersonalizationPage() {
     <Shell active="/settings/personal" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content model-settings personal-settings">
+          <SettingsTabs active="/settings/personal" />
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Cá nhân hóa</h1>
             <p>Cho BK-Agent biết về bạn và cách bạn muốn được trả lời. Chỉ lưu trên máy này; các quy tắc an toàn và

@@ -55,6 +55,13 @@ class AppSettings:
     # After a turn, the memory compacts a long conversation and every few turns reviews what to remember, each in a
     # background thread with one model call (docs/memory.md). Tests turn it off and run it themselves.
     memory_background: bool = os.getenv("MEMORY_BACKGROUND", "true").lower() == "true"
+    # Dreaming (app/core/memory/dreaming.py, docs/memory.md §5): once a day, when the app has had no chat for
+    # DREAM_IDLE_MINUTES, one background pass consolidates MEMORY.md from the day's conversations. Needs
+    # MEMORY_BACKGROUND too, so tests never dream on their own.
+    memory_dreaming: bool = os.getenv("MEMORY_DREAMING", "true").lower() == "true"
+    dream_idle_minutes: int = max(1, min(24 * 60, int(os.getenv("DREAM_IDLE_MINUTES", "30"))))
+    # Rule checks on what goes into and comes out of a turn (app/core/guardrails.py, docs/guardrails.md).
+    guardrails: bool = os.getenv("GUARDRAILS", "true").lower() == "true"
     # Route images in data/wayfinding/out (app/skill_runtime/wayfinding/image_cleanup.py): an image not opened for N
     # days is deleted, and the oldest go while the folder is over M MB; one a message of the last 24 hours uses stays.
     wayfinding_image_max_days: int = max(1, min(3650, int(os.getenv("WAYFINDING_IMAGE_MAX_DAYS", "30"))))

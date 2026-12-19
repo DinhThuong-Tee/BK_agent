@@ -192,7 +192,7 @@ def test_the_conversation_is_the_summary_then_the_recent_turns_and_compacts(monk
     assert context.conversation(session)["recent"][-1] == {"role": "assistant", "text": "trả lời 12"}
     assert len(context.conversation(session)["recent"]) == context.TAIL_MESSAGES
     sent = []
-    monkeypatch.setattr(task_intents, "OpenAI", _model(["## Sinh viên đã cho biết\nTên gọi Thượng"], sent))
+    monkeypatch.setattr(task_intents, "OpenAI", _model(["## Sinh viên đã cho biết\nTên gọi Thượng\n\n## Đã trao đổi\nKhông có"], sent))
     assert context.compact(session)
     assert "CÁC LƯỢT CẦN TÓM TẮT" in sent[0]["messages"][1]["content"]
     found = context.conversation(session)
@@ -325,7 +325,7 @@ def test_a_memory_write_is_no_step_in_the_chat(main_path, monkeypatch):
     monkeypatch.setattr(agent_runtime, "decide", lambda context_data, timeout: next(steps))
     monkeypatch.setattr(agent_runtime.chat_store, "put_state", lambda session, state: None)
     from app.core.tasks.helpers import reply
-    monkeypatch.setattr(agent_runtime.agent_answer, "compose", lambda goal, trace, attachment="", **_: reply("Chào Thượng!", "done"))
+    monkeypatch.setattr(agent_runtime.run_end.agent_answer, "compose", lambda goal, trace, attachment="", **_: reply("Chào Thượng!", "done"))
     shown = []
     with progress.reporting_to(lambda kind, text: shown.append((kind, text))):
         result = agent_runtime.run(object(), Intent(action="agent_run"), {"pending": None, "history": []}, "s",

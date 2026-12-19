@@ -9,8 +9,9 @@ describe("Shell", () => {
     expect(container.querySelector("header.app-header")).toBeNull();
     const menu = container.querySelector<HTMLElement>("aside.app-menu")!;
     expect(menu.hasAttribute("inert")).toBe(false);
-    expect(within(menu).getByRole("link", { current: "page" }).getAttribute("href")).toBe("/skills");
-    // one list of pages: no second settings column next to it
+    expect(within(menu).getByRole("link", { current: true }).getAttribute("href")).toBe("/settings/personal");
+    expect(within(menu).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/", "/", "/projects", "/settings/personal", "/settings/personal"]);
+    // the settings pages are tabs of their own (SettingsTabs.tsx), not a second column
     expect(container.querySelector(".settings-nav")).toBeNull();
   });
 

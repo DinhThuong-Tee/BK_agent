@@ -104,14 +104,122 @@ def test_only_https_or_this_computer(on):
 # --- calls ---------------------------------------------------------------------------------------------------------
 
 def test_a_failing_task_model_stops_without_trying_the_default(on, monkeypatch):
-    # Owner, 2026-12-02: no fallback model; the turn stops and the message names the model and the reason.
+    # Owner, 2026-12-02: no fallback model; the same one is called once more (2026-12-19), then the turn stops and the message names the model and the reason.
     default, agent = add(model_id="a"), add(model_id="b")
     model_router.set_tasks({"agent": agent.id})
-    fakes = {"b": Fake(rate_limited()), "a": Fake("ok")}
+    monkeypatch.setattr(routed_client, "RETRY_WAIT", 0)
+    fakes = {"b": Fake(rate_limited(), rate_limited()), "a": Fake("ok")}
     monkeypatch.setattr(routed_client, "_client", lambda item, key: fakes[item.model_id])
     with pytest.raises(model_router.ModelFailed, match=r"Model b gặp lỗi: hết lượt .*\(429\)"):
         RoutedClient("agent").create(messages=[])
-    assert [call["model"] for call in fakes["b"].calls] == ["b"] and fakes["a"].calls == []
+    assert [call["model"] for call in fakes["b"].calls] == ["b", "b"] and fakes["a"].calls == []
+
+
+def status_error(status, headers=None, code=None):
+    response = httpx.Response(status, headers=headers, request=httpx.Request("POST", "https://x.test"))
+    kind = {401: openai.AuthenticationError, 404: openai.NotFoundError, 429: openai.RateLimitError}.get(
+        status, openai.InternalServerError)
+    return kind("failed", response=response, body={"code": code} if code else None)
+
+
+def timeout_error():
+    return openai.APITimeoutError(request=httpx.Request("POST", "https://x.test"))
+
+
+@pytest.fixture
+def waits(on, monkeypatch):
+    """One model; the seconds waited before a retry are recorded instead of slept."""
+    add(model_id="a")
+    slept = []
+    monkeypatch.setattr(routed_client.time, "sleep", slept.append)
+    return slept
+
+
+def endpoint(monkeypatch, *outcomes):
+    fake = Fake(*outcomes)
+    monkeypatch.setattr(routed_client, "_client", lambda item, key: fake)
+    return fake
+
+
+@pytest.mark.parametrize("error", [status_error(429), status_error(503), timeout_error(), "",
+                                   openai.APIConnectionError(request=httpx.Request("POST", "https://x.test"))])
+def test_a_passing_failure_is_tried_once_more_on_the_same_model(waits, monkeypatch, error):
+    fake = endpoint(monkeypatch, error, "ok")
+    assert RoutedClient("agent").create(messages=[]).choices[0].message.content == "ok"
+    assert [call["model"] for call in fake.calls] == ["a", "a"] and waits == [1.0]
+
+
+@pytest.mark.parametrize("error", [status_error(401), status_error(404), status_error(429, code="insufficient_quota"),
+                                   status_error(429, headers={"retry-after": "60"})])
+def test_a_failure_that_would_only_repeat_is_not_retried(waits, monkeypatch, error):
+    fake = endpoint(monkeypatch, error, "ok")
+    with pytest.raises(ModelFailed):
+        RoutedClient("agent").create(messages=[])
+    assert len(fake.calls) == 1 and waits == []
+
+
+def test_the_retry_waits_as_asked_and_a_timeout_gets_less_time(waits, monkeypatch):
+    endpoint(monkeypatch, status_error(429, headers={"retry-after": "3"}), "ok")
+    RoutedClient("agent").create(messages=[])
+    assert waits == [3.0]
+    fake = endpoint(monkeypatch, timeout_error(), "ok")
+    RoutedClient("agent", timeout=60).create(messages=[])
+    assert [call["timeout"] for call in fake.calls] == [60, 30.0]
+
+
+def test_stop_pressed_before_the_retry_ends_the_call(waits, monkeypatch):
+    fake = endpoint(monkeypatch, status_error(503), "ok")
+
+    def stopped():
+        raise routed_client.progress.Stopped()
+
+    monkeypatch.setattr(routed_client.progress, "checkpoint", stopped)
+    with pytest.raises(routed_client.progress.Stopped) as raised:
+        RoutedClient("agent").create(messages=[])
+    assert not isinstance(raised.value, ModelFailed) and len(fake.calls) == 1
+
+
+def streams(monkeypatch, *attempts):
+    """An endpoint whose streams give the texts of an attempt, raising an exception where one stands."""
+    calls = []
+
+    def create(**request):
+        calls.append(request)
+
+        def chunks(parts=attempts[len(calls) - 1]):
+            for part in parts:
+                if isinstance(part, Exception):
+                    raise part
+                yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=part), finish_reason=None)])
+        return chunks()
+
+    fake = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(routed_client, "_client", lambda item, key: fake)
+    return calls
+
+
+def read(reply):
+    return "".join(chunk.choices[0].delta.content for chunk in reply)
+
+
+@pytest.mark.parametrize("first", [[httpx.ReadError("cut")], [timeout_error()], [""]])
+def test_a_stream_that_fails_before_any_text_is_tried_once_more(waits, monkeypatch, first):
+    calls = streams(monkeypatch, first, ["Xin ", "chào"])
+    assert read(RoutedClient("answer").create(messages=[], stream=True)) == "Xin chào" and len(calls) == 2
+
+
+def test_a_stream_cut_after_some_text_is_not_started_again(waits, monkeypatch):
+    calls = streams(monkeypatch, ["Xin ", httpx.ReadError("cut")], ["không được gọi"])
+    with pytest.raises(ModelFailed):
+        read(RoutedClient("answer").create(messages=[], stream=True))
+    assert len(calls) == 1
+
+
+def test_a_stream_is_tried_twice_at_most(waits, monkeypatch):
+    calls = streams(monkeypatch, [httpx.ReadError("cut")], [""], ["không được gọi"])
+    with pytest.raises(ModelFailed):
+        read(RoutedClient("answer").create(messages=[], stream=True))
+    assert len(calls) == 2
 
 
 def test_no_model_says_what_to_do(on):

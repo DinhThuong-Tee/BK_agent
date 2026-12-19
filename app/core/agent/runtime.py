@@ -14,11 +14,11 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError,
 
 from app import chat_store
 from app.core import progress, tracing
-from app.core.agent import answer as agent_answer
 from app.core.agent import calls as agent_calls
 from app.core.agent import prompt_builder
 from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
+from app.core.agent import run_end
 from app.core.agent import system_prompt
 from app.core.agent import tools as agent_tools
 from app.core.memory import context as memory_context
@@ -194,6 +194,9 @@ def step_title(decision: Decision) -> str:
     return tool_title(decision.tool, decision.arguments)
 
 
+REPAIR_SECONDS = 12  # the second try of a decision whose JSON was wrong
+
+
 def decide(context, timeout, response_observer=None):
     client = llm.make_client('intent', config=settings, timeout=timeout, factory=task_intents.OpenAI)
     # Main path: the shared system prompt with the decision protocol, skills index and tools as its system message
@@ -202,17 +205,30 @@ def decide(context, timeout, response_observer=None):
     model = llm.intent_models(settings)[0]
     options = llm.thinking_options(model, settings)
     user = json.dumps(redact_user_data(context), ensure_ascii=False)
-    with tracing.naming('agent-decide'):
-        response = client.chat.completions.create(model=model, temperature=0, max_tokens=1000,
-            response_format={'type': 'json_object'}, messages=[{'role': 'system', 'content': prompt},
-            {'role': 'user', 'content': user}], **options)
-    if response.choices[0].finish_reason == 'length':
-        raise ValueError('Incomplete agent decision')
-    content = response.choices[0].message.content or '{}'
-    if response_observer is not None:
-        response_observer(content)
-    decision = Decision.model_validate_json(content)
-    decision._tokens = used_tokens(response, prompt, user)
+    messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': user}]
+    tokens = 0
+    for last_try in (False, True):  # a JSON the schema rejects is sent back once, with what was wrong in it
+        with tracing.naming('agent-decide'):
+            response = client.chat.completions.create(model=model, temperature=0, max_tokens=1000,
+                response_format={'type': 'json_object'}, messages=messages, **options)
+        tokens += used_tokens(response, prompt, user)
+        if response.choices[0].finish_reason == 'length':
+            raise ValueError('Incomplete agent decision')
+        content = response.choices[0].message.content or '{}'
+        if response_observer is not None:
+            response_observer(content)
+        try:
+            decision = Decision.model_validate_json(content)
+            break
+        except ValidationError as exc:
+            if last_try:
+                raise
+            problems = '; '.join(f"{'.'.join(map(str, error['loc'])) or 'json'}: {error['msg']}" for error in exc.errors()[:5])
+            messages = [*messages, {'role': 'assistant', 'content': content[:4000]},
+                        {'role': 'user', 'content': f'JSON trên không hợp lệ ({problems}). Trả lại đúng một JSON theo '
+                                                    'schema, không thêm chữ.'}]
+            options = {**options, 'timeout': min(REPAIR_SECONDS, timeout)}
+    decision._tokens = tokens
     return decision
 
 
@@ -454,6 +470,12 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
 
     max_steps, max_seconds = limits()
     max_tokens = token_limit()
+
+    def stopped(used_up: str, nothing_read: str = ''):
+        return run_end.at_limit(work, state, image_text, now, persist, used_up, nothing_read or (
+            f'Đã dừng ở giới hạn {max_steps} bước hoặc {max_seconds} giây để tránh vòng lặp và chi phí ngoài dự kiến. '
+            'Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.'))
+
     tokens = 0  # this turn's decisions; a "tiếp tục" turn starts again from 0
     finish_now = False  # the previous read was marked last: finish without asking the model again
     # Main path: what does not change while the run goes on is read once (the conversation's transcript and the
@@ -467,14 +489,12 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         tool_trace[0].end()
         progress.checkpoint()  # between steps only: every tool here reads or drafts, none writes outside
         remaining = max_seconds - (clock.monotonic() - started)
-        if remaining <= 0:
-            break
+        if remaining <= 0 and not finish_now:  # the read marked last is in: its answer is still written
+            return stopped(f'{max_seconds} giây')
         if max_tokens is not None and tokens >= max_tokens and not finish_now:
-            work['status'] = 'paused_limit'
-            persist()
-            return reply(f'Đã dừng vì lượt này đã dùng hết giới hạn {max_tokens:,} token cho các bước suy luận'.replace(',', '.')
-                         + ', để tránh chi phí ngoài dự kiến. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý '
-                         'phần còn lại.', 'waiting')
+            spent = f'{max_tokens:,}'.replace(',', '.') + ' token cho các bước suy luận'
+            return stopped(spent, f'Đã dừng vì lượt này đã dùng hết giới hạn {spent}, để tránh chi phí ngoài dự kiến. '
+                           'Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.')
         context = (None if finish_now else  # no model call, so no context to build
                    _main_context(work, state, image_text, turn, max_steps - step) if agent_tools.main_path()
                    else _calendar_context(work, state, image_text, max_steps - step, now))
@@ -516,8 +536,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         seen.add(signature)
         tool_trace[0] = tracing.start(decision.tool, as_type='tool', input=tracing.content(decision.arguments),
                                       metadata={'step': step + 1, 'title': step_title(decision)})
-        if clock.monotonic() - started >= max_seconds:
-            break
+        if clock.monotonic() - started >= max_seconds and not answers:  # a finish only writes the answer
+            return stopped(f'{max_seconds} giây')
         try:
             args = tool.arguments.model_validate(decision.arguments)
         except ValidationError as exc:
@@ -541,20 +561,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return result
         if decision.tool == 'finish' and agent_tools.main_path():
             tool_trace[0].end()
-            goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
-            try:
-                with progress.answer_titled(decision.step):
-                    result = agent_answer.compose(goal, work['trace'], image_text,
-                                                  earlier=read_cache.for_answer(state, now))
-            except Exception as exc:  # a routed model's failure is ModelFailed (BaseException): one_turn answers it
-                work['status'] = 'interrupted'
-                work['failure_type'] = type(exc).__name__
-                persist()
-                return reply('Chưa soạn được câu trả lời từ kết quả vừa đọc. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục '
-                             'để thử lại.', 'unavailable')
-            work['status'] = 'completed'
-            persist()
-            return result
+            return run_end.answer(work, state, image_text, now, persist, decision.step)
         if decision.tool == 'finish':
             work['status'] = 'completed'
             persist()
@@ -665,6 +672,6 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         if outcomes[0][2] is not None:
             continue  # the decision's own read failed: the model chooses again
         finish_now = (decision.last and not failed and decision.tool != 'skill_view' and agent_tools.main_path())
-    work['status'] = 'paused_limit'
-    persist()
-    return reply(f'Đã dừng ở giới hạn {max_steps} bước hoặc {max_seconds} giây để tránh vòng lặp và chi phí ngoài dự kiến. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.', 'waiting')
+    if finish_now:  # the last step allowed was a read marked last: nothing is left but its answer
+        return run_end.answer(work, state, image_text, now, persist)
+    return stopped(f'{max_steps} bước')

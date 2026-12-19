@@ -1,19 +1,24 @@
 // One turn of the conversation. Assistant answers render their markdown, sources, cards and the copy / read-aloud
 // row; a failed turn stays on screen with "Thử lại" (plan items W3 and W6).
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useMemo, type ReactNode } from "react";
 import type { Citation } from "../api/chat";
 import type { ChatAnswer, ChatBody, TurnStep } from "../api/chat";
 import { ActionCard } from "../cards/registry";
 import type { CardContext } from "../cards/types";
+import { Icons } from "../layout/icons";
+import { typedText } from "./again";
+import { COPY_ICONS, useCopy } from "./copy";
 import { linkPolicy, Markdown, NO_LINKS } from "./Markdown";
 import { Sources } from "./Sources";
 import { SavedSteps, StepList } from "./Steps";
 
 export type Turn =
-  | { id: string; role: "user"; text: string }
+  // fresh: sent in this visit, so it rises in (bk-extras.css); turns loaded from the history have no fresh and stay still.
+  // pressed: the message of a card's button ("Cho phép một lần"), not typed.
+  | { id: string; role: "user"; text: string; fresh?: boolean; pressed?: boolean }
   | { id: string; role: "assistant"; text: string; payload?: ChatAnswer; live: boolean }
   | { id: string; role: "error"; text: string; retry?: ChatBody; stopped?: boolean }  // stopped: the student's Dừng, not a failure
-  | { id: string; role: "typing"; text: string; draft?: string; steps?: TurnStep[]; stopping?: boolean };
+  | { id: string; role: "typing"; text: string; draft?: string; steps?: TurnStep[]; stopping?: boolean; fresh?: boolean };
 
 export const STATUSES: Record<string, string> = {
   done: "Đã hoàn tất", partial: "Đã xử lý một phần", needs_information: "Chờ bạn bổ sung", authentication_required: "Chờ xác thực",
@@ -23,58 +28,69 @@ export const STATUSES: Record<string, string> = {
 };
 
 const ICONS = {
-  copy: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" /><path d="M13.5 6.5V5A1.5 1.5 0 0 0 12 3.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5" /></svg>,
-  done: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>,
+  ...COPY_ICONS,
   speak: <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11l-4 3.5Z" /><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.3 6.3 0 0 1 0 9" /></svg>,
 };
 
-function MessageTools({ text, meta }: { text: string; meta: string }) {
-  const [copied, setCopied] = useState<"" | "done" | "blocked">("");
-  const timer = useRef<number>();
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setCopied("done"); } catch { setCopied("blocked"); }
-    timer.current = window.setTimeout(() => setCopied(""), 1600);
-  };
+function MessageTools({ text, meta, done, onAgain }: { text: string; meta: string; done: boolean; onAgain?: () => void }) {
+  const [copyLabel, copied, copy] = useCopy(text, "Sao chép");
   const speak = () => {
     if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
     const utterance = new SpeechSynthesisUtterance(text.replace(/[*`#|]/g, ""));
     utterance.lang = "vi-VN";
     speechSynthesis.speak(utterance);
   };
-  const copyLabel = copied === "done" ? "Đã sao chép" : copied === "blocked" ? "Trình duyệt chặn sao chép" : "Sao chép";
   return (
     <div className="message-actions">
       <button type="button" className="message-tool" title={copyLabel} aria-label={copyLabel} onClick={copy}>
-        {copied === "done" ? ICONS.done : ICONS.copy}
+        {copied ? ICONS.done : ICONS.copy}
       </button>
       {"speechSynthesis" in window && (
         <button type="button" className="message-tool" data-tool="speak" title="Đọc to" aria-label="Đọc to" onClick={speak}>{ICONS.speak}</button>
       )}
-      <span className="meta">{meta}</span>
+      {onAgain && (
+        <button type="button" className="message-tool" title="Trả lời lại (hỏi lại câu này)" aria-label="Trả lời lại" onClick={onAgain}>{Icons.refresh}</button>
+      )}
+      <span className="meta">{done && <span className="meta-check">{ICONS.done}</span>}{meta}</span>
     </div>
   );
 }
 
-function Frame({ role, className = "", children }: { role: "user" | "assistant"; className?: string; children: ReactNode }) {
+function Frame({ role, className = "", beside, children }: {
+  role: "user" | "assistant"; className?: string; children: ReactNode;
+  /** Outside the bubble (it scrolls sideways, so it would cut a button placed past its edge). */
+  beside?: ReactNode;
+}) {
   return (
     <article className={`message ${role} ${className}`.trim()}>
       <div className="avatar">{role === "user" ? "Bạn" : "BK"}</div>
+      {beside}
       <div className="bubble">{children}</div>
     </article>
   );
 }
 
 // Memoised: while an answer streams in, only the turn being written renders again, not the whole history.
-export const Message = memo(function Message({ turn, ctx, onRetry }: {
+export const Message = memo(function Message({ turn, ctx, onRetry, onEdit, onAgain }: {
   turn: Turn; ctx: Omit<CardContext, "live">; onRetry: (body: ChatBody, turnId: string) => void;
+  /** Put this question back in the box, to change and send as a new message. */
+  onEdit?: (text: string) => void;
+  /** «Trả lời lại»: given to the newest answer only, when its question can be asked again (chat/again.ts). */
+  onAgain?: () => void;
 }) {
   switch (turn.role) {
     case "user":
-      return <Frame role="user"><div className="message-body"><p>{turn.text}</p></div></Frame>;
+      return (
+        <Frame role="user" className={turn.fresh ? "is-fresh" : ""} beside={onEdit && !turn.pressed && (
+          <button type="button" className="message-edit" title="Sửa và gửi thành tin nhắn mới" aria-label="Sửa câu hỏi"
+                  onClick={() => onEdit(typedText(turn.text))}>{Icons.pencil}</button>
+        )}>
+          <div className="message-body"><p>{turn.text}</p></div>
+        </Frame>
+      );
     case "typing":
       return (
-        <Frame role="assistant" className="typing">
+        <Frame role="assistant" className={turn.fresh ? "typing is-fresh" : "typing"}>
           {turn.steps?.length ? <StepList steps={turn.steps} /> : null}
           {turn.draft
             ? <><div className="message-body"><Markdown text={turn.draft} links={NO_LINKS} /></div><p className="meta chat-writing">Đang viết câu trả lời…</p></>
@@ -93,7 +109,7 @@ export const Message = memo(function Message({ turn, ctx, onRetry }: {
         </Frame>
       );
     case "assistant":
-      return <Answer turn={turn} ctx={ctx} />;
+      return <Answer turn={turn} ctx={ctx} onAgain={onAgain} />;
   }
 });
 
@@ -101,13 +117,16 @@ const NO_CITATIONS: Citation[] = [];
 
 /** An answer. Its link policy and card context are kept between renders, so a change of ctx.busy (each new turn)
  *  re-renders its cards but not its markdown or sources (both memoised). */
-function Answer({ turn, ctx }: { turn: Extract<Turn, { role: "assistant" }>; ctx: Omit<CardContext, "live"> }) {
+function Answer({ turn, ctx, onAgain }: {
+  turn: Extract<Turn, { role: "assistant" }>; ctx: Omit<CardContext, "live">; onAgain?: () => void;
+}) {
   const payload = turn.payload;
   const links = useMemo(() => linkPolicy(payload), [payload]);
   const cardCtx = useMemo(() => ({ ...ctx, live: turn.live }), [ctx, turn.live]);
   // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
   return (
-    <Frame role="assistant" className={payload?.generated_by === "model-error" ? "message-error" : ""}>
+    // is-live: an answer of this visit, so its cards and ✓ animate in; one opened from the history does not move.
+    <Frame role="assistant" className={`${payload?.generated_by === "model-error" ? "message-error" : ""}${turn.live ? " is-live" : ""}`}>
       {/* A question card shows the questions itself: their words stay in the answer for the copy and the history. */}
       {!payload?.actions?.some(action => action.type === "ask_user") &&
         <div className="message-body"><Markdown text={turn.text} links={links} /></div>}
@@ -117,7 +136,8 @@ function Answer({ turn, ctx }: { turn: Extract<Turn, { role: "assistant" }>; ctx
         {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
         {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}
         {/* The answering source (payload.answered_by) is not shown under the answer (owner, 2026-11-30). */}
-        <MessageTools text={turn.text} meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
+        <MessageTools text={turn.text} onAgain={onAgain} done={payload.task_status === "done"}
+                      meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
       </>}
     </Frame>
   );

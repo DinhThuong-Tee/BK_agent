@@ -27,13 +27,14 @@ from app.core.http_guard import require_local_json
 from app.core import progress as turn_progress
 from app.core.progress import checkpoint, interruptible, quoted, report, reporting_to
 from app.skill_runtime.student_qa.runtime_service import service
-from app.core import desktop_events, pii, tracing
+from app.core import desktop_events, guardrails, pii, tracing
 from app.core.agent import questions as agent_questions
 from app.core.agent import system_prompt
 from app.core.chat import commands
 from app.core.chat import follow_up
 from app.core.chat import main_path
 from app.core.memory import context as memory_context
+from app.core.memory import dreaming as memory_dreaming
 from app.core.memory import recall as memory_recall
 from app.core.memory import review as memory_review
 from app.core.memory import store as memory_store
@@ -171,8 +172,9 @@ def one_turn(func, request: ChatRequest, http_request: Request):
             memory_tokens = begin_memory(str(request.session_id), turn_project(request), request.question)
             try:
                 # A missed reminder or a failing channel is told once, under whatever this turn answered.
-                result = agent.add_turn_notices(request, func(request, http_request))
+                result = screened(agent.add_turn_notices(request, func(request, http_request)))
                 memory_review.after_turn(str(request.session_id))  # compaction and review, in the background
+                memory_dreaming.note_activity()  # dreaming waits until the app is idle again
                 return result
             finally:
                 for variable, memory_token in memory_tokens:
@@ -190,6 +192,38 @@ def one_turn(func, request: ChatRequest, http_request: Request):
     finally:
         personalization.search_profile.reset(profile_token)
         _owned_advisory.reset(token)
+
+
+def guarded_request(request: ChatRequest) -> ChatResponse | None:
+    """The guardrail's answer to a message asking for something harmful (or the support answer to one about self
+    harm), saved in the conversation like any answer; None for every other message."""
+    if request.ask_user is not None or request.control:
+        return None
+    verdict = guardrails.request(request.question)
+    if verdict is None:
+        return None
+    result = reply(verdict.answer, "done")
+    result.generated_by = f"guardrail-{verdict.kind}"
+    if request.session_id and request.request_id:
+        saved = result.model_dump(mode="json")
+        session, request_id = str(request.session_id), str(request.request_id)
+        if request.project_id:  # before anything is saved: a chat with messages cannot join its project afterwards
+            project_store.bind_session(str(request.project_id), session)
+        chat_store.put_receipt(session, request_id, chat_store.request_fingerprint(request), saved)
+        chat_store.record_exchange(session, request_id, request.question, saved, hidden=request.resume)
+    return result
+
+
+def screened(result):
+    """A turn's answer through the output guardrail (secrets masked; a leaked prompt or harmful how-to replaced).
+    The saved copy passes the same check in ``chat_store.record_exchange``."""
+    answer = getattr(result, "answer", None)
+    if not isinstance(answer, str) or not answer:
+        return result
+    checked = guardrails.answer(answer)
+    if checked.changed:
+        result.answer = checked.text
+    return result
 
 
 def turn_project(request: ChatRequest) -> str | None:
@@ -319,6 +353,9 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
     refused = credential_refusal(request.question)
     if refused is not None:
         return refused  # before every route: a password is neither stored nor sent to a model (review F006)
+    guarded = guarded_request(request)
+    if guarded is not None:
+        return guarded  # a harmful request runs no route and reaches no model (app/core/guardrails.py)
     command = commands.parse(request.question)
     if command is not None:
         return run_command(request, *command)
@@ -542,7 +579,7 @@ def chat_stream(request: ChatRequest, http_request: Request) -> StreamingRespons
             events.put(("status", {"text": payload}))
         elif kind == "step":
             events.put(("step", payload))
-        elif payload != shown[0]:
+        elif (payload := guardrails.partial(payload)) != shown[0]:
             events.put(("delta", {"text": payload[len(shown[0]):]}) if payload.startswith(shown[0]) else ("replace", {"text": payload}))
             shown[0] = payload
 

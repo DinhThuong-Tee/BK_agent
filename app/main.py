@@ -27,7 +27,7 @@ from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
 from app.core import desktop_routes
 from app.core.models import ollama as ollama_setup
-from app.core.memory import routes as memory_routes
+from app.core.memory import dreaming as memory_dreaming, routes as memory_routes
 from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, skill_api
 from app.core.persona import personalization_routes
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
@@ -44,6 +44,8 @@ async def lifespan(app):
     # The same for the rest of data/ and logs/ that can grow (app/core/retention.py, docs/data_retention.md).
     threading.Thread(target=retention.run_due, name="retention-cleanup", daemon=True).start()
     telegram_calendar.add_background_job(retention.run_due)
+    # Dreaming: once a day, while no one chats, one pass consolidates the memory (app/core/memory/dreaming.py).
+    telegram_calendar.add_background_job(memory_dreaming.run_due)
     telegram_calendar.start_worker()
     # The vector index (rebuilt if input/ changed) and model load in the background, so the
     # server answers at once and the first question does not pay for loading them.

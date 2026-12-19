@@ -352,7 +352,8 @@ class CostlyDecisions(Decisions):
 
 
 def test_the_turn_stops_at_its_token_cap(client, flag, monkeypatch):
-    """Plan D5: the decisions of one turn may use AGENT_MAX_TOKENS; past it no further decision is asked for."""
+    """Plan D5: the decisions of one turn may use AGENT_MAX_TOKENS; past it no further decision is asked
+    for, and what was read is answered."""
     regulations(monkeypatch)
     monkeypatch.setattr(agent_runtime, "settings", dataclasses.replace(agent_runtime.settings, agent_max_tokens=10_000))
     decide = CostlyDecisions(6_000, ("search_regulations", {"query": "học lại"}),
@@ -360,10 +361,18 @@ def test_the_turn_stops_at_its_token_cap(client, flag, monkeypatch):
     monkeypatch.setattr(agent_runtime, "decide", decide)
     session = str(uuid4())
     result = ask(client, "Quy định học lại và học cải thiện thế nào?", session)
-    assert result["answer"].startswith("Đã dừng vì lượt này đã dùng hết giới hạn 10.000 token")
-    assert result["task_status"] == "waiting" and len(decide.contexts) == 2
+    assert result["answer"].startswith("Học lại theo Điều 10.") and "đã hết 10.000 token" in result["answer"]
+    assert result["citations"] and result["task_status"] == "partial" and len(decide.contexts) == 2
     run = chat_store.get_state(session)["agent_run"]
     assert run["status"] == "paused_limit" and run["tokens"] == 12_000
+
+
+def test_the_token_cap_with_nothing_read_says_so(client, flag, monkeypatch):
+    monkeypatch.setattr(agent_runtime, "settings", dataclasses.replace(agent_runtime.settings, agent_max_tokens=10_000))
+    monkeypatch.setattr(agent_runtime, "decide", CostlyDecisions(12_000, ("search_regulations", {"wrong": "field"})))
+    result = ask(client, "Quy định học lại thế nào?", str(uuid4()))
+    assert result["answer"].startswith("Đã dừng vì lượt này đã dùng hết giới hạn 10.000 token")
+    assert result["task_status"] == "waiting"
 
 
 def test_a_turn_under_its_token_cap_answers(client, flag, monkeypatch):
@@ -374,6 +383,36 @@ def test_a_turn_under_its_token_cap_answers(client, flag, monkeypatch):
     session = str(uuid4())
     assert ask(client, "Quy định học lại thế nào?", session)["answer"] == "Học lại theo Điều 10."
     assert chat_store.get_state(session)["agent_run"]["tokens"] == 8_000
+
+
+def decisions_from(monkeypatch, *contents):
+    """The real ``runtime.decide`` on an endpoint that answers ``contents`` in turn; the requests it got."""
+    from types import SimpleNamespace
+    requests, left = [], iter(contents)
+
+    def create(**request):
+        requests.append(request)
+        return SimpleNamespace(usage=SimpleNamespace(total_tokens=5_000), choices=[
+            SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=next(left)))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(agent_runtime.llm, "make_client", lambda *args, **kwargs: client)
+    return requests
+
+
+def test_a_wrong_decision_json_is_sent_back_once_with_what_was_wrong(flag, monkeypatch):
+    requests = decisions_from(monkeypatch, '{"tool":"finish","why":"xong"}', '{"tool":"finish"}')
+    decision = agent_runtime.decide({}, 5)
+    assert decision.tool == "finish" and decision._tokens == 10_000  # both calls count for the turn's cap
+    assert "why" in requests[1]["messages"][-1]["content"] and requests[1]["timeout"] == 5
+    assert requests[1]["messages"][:2] == requests[0]["messages"] and len(requests[0]["messages"]) == 2
+
+
+def test_a_decision_json_wrong_twice_stops(flag, monkeypatch):
+    requests = decisions_from(monkeypatch, "không phải JSON", "vẫn không", '{"tool":"finish"}')
+    with pytest.raises(ValueError):
+        agent_runtime.decide({}, 5)
+    assert len(requests) == 2
 
 
 def test_a_decision_counts_the_tokens_its_call_used():

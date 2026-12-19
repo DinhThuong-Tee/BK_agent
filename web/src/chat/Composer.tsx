@@ -1,6 +1,7 @@
 // The message box: text, the "+" menu of chat tasks, and one attachment (pick, paste or drop). Port of the old
 // chat.js composer; Enter sends, Shift+Enter breaks the line, and Vietnamese IME composition is never cut short.
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { unsentText } from "./session";
 
 const PROMPTS = [
   { prompt: "Soạn đơn/email: ", icon: "✉", title: "Soạn đơn / email", hint: "Chọn mẫu, điền thông tin và xem bản nháp" },
@@ -44,7 +45,8 @@ export const Composer = forwardRef<ComposerHandle, {
   /** The model picker (chat/ModelPicker.tsx), in place of the "BK-Agent · Tự động" line. */
   modelPicker?: ReactNode;
 }>(function Composer({ projectId, busy, placeholder, onSend, onNotice, onStop, modelPicker }, ref) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => unsentText.load(projectId));
+  useEffect(() => unsentText.save(projectId, text), [projectId, text]);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,8 +75,16 @@ export const Composer = forwardRef<ComposerHandle, {
   useEffect(() => {  // grow with the text up to 170 px
     const node = input.current;
     if (!node) return;
+    // Measured at height auto with the transition held, then put back, so the box grows smoothly from its old height
+    // to the new one (bk-extras.css; no transition when the motion is off).
+    const before = node.style.height;
+    node.style.transition = "none";
     node.style.height = "auto";
-    node.style.height = `${Math.min(node.scrollHeight, 170)}px`;
+    const target = `${Math.min(node.scrollHeight, 170)}px`;
+    node.style.height = before;
+    void node.offsetHeight;  // the old height is the transition's start
+    node.style.transition = "";
+    node.style.height = target;
     // A scrollbar only past 170 px: at a screen scale of 125% or a text size other than Vừa (layout/display.ts) the
     // height rounds a fraction of a pixel below the text, and a scrollbar showed on a one-line box.
     node.style.overflowY = node.scrollHeight > 171 ? "auto" : "hidden";

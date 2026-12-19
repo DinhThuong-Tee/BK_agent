@@ -29,6 +29,8 @@ from dataclasses import dataclass
 from pydantic import Field, model_validator
 
 from app import chat_store
+from app.core import guardrails
+from app.core.memory import skill_lessons
 from app.core.memory import store as memory_store
 from app.core.agent import mcp_tools
 from app.core.agent import questions as agent_questions
@@ -231,13 +233,19 @@ def execute_read(name, args, run, now):
     """A reading tool's result (``run`` is the agent run's state, ``now`` the turn's time)."""
     if name == 'skill_view':
         text = skill_bridge.skill_document(args.skill, args.file)
-        return {'skill': args.skill, 'file': args.file or 'SKILL.md', 'content': text[:SKILL_VIEW_LIMIT],
-                'truncated': len(text) > SKILL_VIEW_LIMIT, 'files': list(skill_bridge.skill_files(args.skill))}
+        found = {'skill': args.skill, 'file': args.file or 'SKILL.md', 'content': text[:SKILL_VIEW_LIMIT],
+                 'truncated': len(text) > SKILL_VIEW_LIMIT, 'files': list(skill_bridge.skill_files(args.skill))}
+        # What the agent learned about using this skill with this student (memory/skill_lessons.py, self-improvement).
+        if not args.file and (lessons := skill_lessons.for_skill_view(args.skill)):
+            found['lessons'] = lessons
+        return found
     if name == 'memory':
         return memory_tool.run_memory(args)
     if name == 'session_search':
-        return memory_tool.run_search(args)
-    return _call(name, args, run, now)
+        return guardrails.untrusted(memory_tool.run_search(args), source=name)
+    # A read brings in text from outside (a document, a mail, a page, a file): lines that try to give the model
+    # instructions are replaced before the model sees them (app/core/guardrails.py).
+    return guardrails.untrusted(_call(name, args, run, now), source=name)
 
 
 def make_draft(name, args, run, now):

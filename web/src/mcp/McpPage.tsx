@@ -5,7 +5,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
+import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
+import { Skeleton } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
 import { ToolDialog } from "./ToolDialog";
 import { ToolEditor } from "./ToolEditor";
@@ -227,6 +229,7 @@ export function McpPage() {
     <Shell active="/mcp" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
+          <SettingsTabs active="/mcp" />
           <div className="connections-heading"><div>
             <h1>MCP</h1>
             <p>Quản lý MCP server và MCP tool.</p>
@@ -241,7 +244,7 @@ export function McpPage() {
           {message && <p className={busyClass("connection-message", message)} role="status">{message}</p>}
           {editing?.kind === "server" && !editing.server &&
             <ServerForm server={null} onSaved={saved} onCancel={() => setEditing(null)} />}
-          {servers === null ? <p className="empty-state shimmer">Đang tải MCP server…</p>
+          {servers === null ? <Skeleton text="Đang tải MCP server…" rows={2} />
             : !servers.length ? <p className="empty-state">Chưa có MCP server nào. Bấm «Thêm MCP server» để tạo.</p>
             : servers.map(server => (
               <article key={server.name} className="mcp-server" aria-label={`MCP server ${server.name}`}>

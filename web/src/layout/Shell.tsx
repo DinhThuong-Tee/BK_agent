@@ -1,33 +1,32 @@
 // The shared page frame (owner 2026-12-16: a sidebar pinned on the left, replacing the avatar popup and the header of
-// 2026-12-15). Top to bottom: the logo, new conversation, search (Ctrl+K), the pages (chat and projects, then the
-// "Cài đặt" group), the page's own extra content (the chat page's conversation list), the theme choice, and at the
+// 2026-12-15). Top to bottom: the logo, new conversation, search (Ctrl+K), the pages (chat, projects and «Cài đặt»,
+// whose pages are tabs: SettingsTabs.tsx), the page's own extra content (the chat page's conversation list), the theme choice, and at the
 // bottom the student's avatar, name and status (a link to Cá nhân hóa). Under 860px the sidebar is an icon rail.
 // Ctrl+K lists commands beside the conversations (layout/commands.tsx); the skills for its "Dùng skill …" commands are
 // read from GET /v1/skills when it first opens on the chat page (``onInsert``).
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "../api/client";
 import { buildCommands, type SkillEntry } from "./commands";
 import { Icons } from "./icons";
 import { Logo } from "./Logo";
+import { withViewTransition } from "./motion";
 import { SearchDialog } from "./SearchDialog";
+import { SETTINGS, type SettingsPath } from "./SettingsTabs";
 import { SurfaceSwitch } from "./SurfaceSwitch";
 import { NAME_KEY, openChat, store } from "./storage";
 import { applyTheme, savedTheme, THEMES, type Theme } from "./theme";
 
-export type NavPath = "/" | "/projects" | "/connections" | "/skills" | "/mcp" | "/settings/models" | "/settings/personal";
+export type NavPath = "/" | "/projects" | SettingsPath;
 
-/** The pages of the sidebar: the first two are where the student works, the rest are settings (one column, two groups). */
+/** The sidebar: where the student works, then one «Cài đặt» entry whose pages are tabs (SettingsTabs.tsx). */
 const NAV: { href: NavPath; label: string; icon: ReactNode }[] = [
   { href: "/", label: "Trò chuyện", icon: Icons.chat },
   { href: "/projects", label: "Dự án", icon: Icons.projects },
-  { href: "/connections", label: "Trình kết nối", icon: Icons.connections },
-  { href: "/skills", label: "Skills", icon: Icons.skills },
-  { href: "/mcp", label: "MCP", icon: Icons.mcp },
-  { href: "/settings/models", label: "Cài đặt model", icon: Icons.model },
-  { href: "/settings/personal", label: "Cá nhân hóa", icon: Icons.person },
+  { href: "/settings/personal", label: "Cài đặt", icon: Icons.settings },
 ];
-/** Where the "Cài đặt" group starts in NAV. */
-const SETTINGS_FROM = 2;
+/** Ctrl+K opens every page by its own name. */
+const PAGES = [...NAV.slice(0, 2), ...SETTINGS];
+const isSettings = (path: NavPath) => SETTINGS.some(item => item.href === path);
 const THEME_ICON: Record<Theme, ReactNode> = { auto: Icons.auto, light: Icons.sun, dark: Icons.moon };
 
 /** "SV", or the first letters of the last two words of the name set in Cá nhân hóa ("Đỗ Hoàng" → "ĐH"). */
@@ -70,10 +69,11 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const chooseTheme = (mode: Theme) => {
+  // The page cross-fades to the new colours (motion.ts; at once when the motion is off).
+  const chooseTheme = (mode: Theme) => withViewTransition(() => {
     applyTheme(mode, true);
     setTheme(mode);
-  };
+  }, "theme");
   const shownName = userName || "Sinh viên";
 
   useEffect(() => {  // once, the first time Ctrl+K opens where a skill can be put in the box
@@ -85,7 +85,7 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   }, [searchOpen, onInsert, skills]);
   const commands = useMemo(() => {
     const list = buildCommands({
-      pages: NAV, newChat: () => (onNewChat ? onNewChat() : openChat(null)), chooseTheme, insert: onInsert, skills: skills ?? [],
+      pages: PAGES, newChat: () => (onNewChat ? onNewChat() : openChat(null)), chooseTheme, insert: onInsert, skills: skills ?? [],
     });
     // «Mở trên web» / «Mở trong app»: the page's own button when it shows one (SurfaceSwitch knows which side it is).
     const button = searchOpen ? document.querySelector<HTMLButtonElement>(".surface-switch:not(:disabled)") : null;
@@ -111,17 +111,18 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
                     onClick={() => setSearchOpen(true)}>{Icons.search}<span>Tìm kiếm</span><kbd>Ctrl K</kbd></button>
           </div>
           <nav className="app-nav" aria-label="Điều hướng chính">
-            {NAV.map((item, index) => <Fragment key={item.href}>
-              {index === SETTINGS_FROM && <span className="app-menu-label">Cài đặt</span>}
-              <a href={item.href} title={item.label} className={item.href === active ? "active" : undefined}
-                 aria-current={item.href === active ? "page" : undefined} onClick={event => {
+            {NAV.map(item => {
+              const settings = item.href === "/settings/personal";
+              const current = settings ? isSettings(active) : item.href === active;
+              return <a key={item.href} href={item.href} title={item.label} className={current ? "active" : undefined}
+                 aria-current={current ? (settings ? "true" : "page") : undefined} onClick={event => {
                    // Already on this page: no reload (it reloaded the chat, which flashed the home page before the
                    // history came back). A project's chat (?project_id=) still goes to the main chat.
                    if (window.location.pathname === item.href && !window.location.search) event.preventDefault();
                  }}>
                 {item.icon}<span>{item.label}</span>
-              </a>
-            </Fragment>)}
+              </a>;
+            })}
           </nav>
           {sidebarExtra && <div className="app-menu-extra">{sidebarExtra}</div>}
           <div className="app-menu-theme" role="group" aria-label="Giao diện">

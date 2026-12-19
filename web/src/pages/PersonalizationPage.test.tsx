@@ -44,11 +44,14 @@ describe("PersonalizationPage", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true));
   });
 
-  it("is linked from the left sidebar", async () => {
+  it("is the first settings tab, opened by «Cài đặt» in the sidebar", async () => {
     server();
     const { container } = render(<PersonalizationPage />);
-    expect(within(container.querySelector<HTMLElement>("aside.app-menu nav")!).getByRole("link", { name: "Cá nhân hóa" })
+    expect(within(container.querySelector<HTMLElement>("aside.app-menu nav")!).getByRole("link", { name: "Cài đặt" })
       .getAttribute("href")).toBe("/settings/personal");
+    const tabs = within(screen.getByRole("navigation", { name: "Các trang cài đặt" }));
+    expect(tabs.getByRole("link", { current: "page" }).textContent).toBe("Cá nhân hóa");
+    expect(tabs.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/settings/personal", "/settings/models", "/connections", "/skills", "/mcp"]);
   });
 });
 

@@ -29,7 +29,6 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .app-side-btn.app-new-chat svg { color:var(--accent); }
 .app-side-btn.app-new-chat:hover { border-color:var(--line-strong); }
 .app-nav { display:grid; flex:none; gap:1px; padding-top:8px; border-top:1px solid var(--line); }
-.app-nav .app-menu-label { margin-top:8px; padding-top:10px; border-top:1px solid var(--line); }
 .app-nav a { display:flex; align-items:center; gap:12px; min-width:0; padding:8px 10px; border-radius:10px; color:var(--ink-2); font-size:13.5px; text-decoration:none; }
 .app-nav a span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .app-nav a svg { flex:0 0 18px; color:var(--muted); }
@@ -78,7 +77,6 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
   .app-brand > span,.app-side-btn span,.app-side-btn kbd,.app-nav a span,.app-menu-label,.app-menu-extra,.app-menu-who { display:none; }
   .app-side-btn,.app-nav a { justify-content:center; width:44px; padding:0; height:40px; }
   .app-nav { justify-items:center; }
-  .app-nav .app-menu-label + a { margin-top:8px; }
   .app-menu-theme { flex-direction:column; border-top:1px solid var(--line); }
   .app-menu .theme-options { flex-direction:column; }
   .app-menu-account { padding:4px; }
@@ -332,4 +330,4 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .bk-toast-close:hover { opacity:1; background:var(--hover); }
 .bk-toast-close:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 @keyframes bk-toast-in { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:none; } }
-@media (prefers-reduced-motion:reduce) { .bk-toast { animation:none; } }
+/* Toast: chuyển động theo công tắc Hiệu ứng chuyển động (bk-extras.css), không theo prefers-reduced-motion. */

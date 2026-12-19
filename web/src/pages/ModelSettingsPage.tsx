@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { api, json } from "../api/client";
 import { OllamaSetup, type Ollama } from "../chat/ModelHint";
 import { Select } from "../layout/Select";
+import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { askConfirm } from "../layout/popup";
 import { busyClass } from "../layout/shimmer";
@@ -289,6 +290,7 @@ export function ModelSettingsPage() {
     <Shell active="/settings/models" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content model-settings">
+          <SettingsTabs active="/settings/models" />
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Cài đặt model</h1>
             <p>Model AI mà BK-Agent dùng: thêm một model có key API, hoặc tải Ollama để chạy model ngay trên máy.</p>

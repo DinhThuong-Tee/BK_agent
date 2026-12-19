@@ -15,6 +15,16 @@ export const DENSITIES: { value: Density; label: string; hint: string }[] = [
   { value: "compact", label: "Gọn", hint: "Hiện được nhiều nội dung hơn" },
 ];
 
+// Motion (2026-12-18, owner): the page's own animations (messages, dialogs, cards, Nguồn, steps, toasts; bk-extras.css)
+// follow this switch, not Windows' "Animation effects" (WebView2 reports that as prefers-reduced-motion). Off sets
+// data-motion="off"; the «Đang …» shimmer still moves, as the owner decided on 2026-12-16.
+export type Motion = "on" | "off";
+export const MOTION_KEY = "bk-motion";
+export const MOTIONS: { value: Motion; label: string; hint: string }[] = [
+  { value: "on", label: "Bật", hint: "Tin nhắn, hộp thoại và thẻ hiện ra mượt" },
+  { value: "off", label: "Tắt", hint: "Hiện ngay, không chuyển động" },
+];
+
 export function savedTextSize(): TextSize {
   const value = store.get(TEXT_KEY, "normal");
   return TEXT_SIZES.some(item => item.value === value) ? value as TextSize : "normal";
@@ -22,6 +32,16 @@ export function savedTextSize(): TextSize {
 
 export function savedDensity(): Density {
   return store.get(DENSITY_KEY, "comfortable") === "compact" ? "compact" : "comfortable";
+}
+
+export function savedMotion(): Motion {
+  return store.get(MOTION_KEY, "on") === "off" ? "off" : "on";
+}
+
+export function applyMotion(motion: Motion, save = true): void {
+  if (save) store.set(MOTION_KEY, motion);
+  if (motion === "on") delete document.documentElement.dataset.motion;
+  else document.documentElement.dataset.motion = "off";
 }
 
 export function applyTextSize(size: TextSize, save = true): void {

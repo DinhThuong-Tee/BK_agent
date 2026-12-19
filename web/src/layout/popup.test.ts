@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, within } from "@testing-library/react";
-import { askConfirm, showToast } from "./popup";
+import { afterExit, askConfirm, showToast } from "./popup";
 
 describe("askConfirm", () => {
   it("answers yes only from the confirm button, then removes the box", async () => {
@@ -49,5 +49,45 @@ describe("showToast", () => {
     expect(stack.children).toHaveLength(1);
     vi.advanceTimersByTime(5000);
     expect(document.querySelector(".bk-toasts")).toBeNull();
+  });
+});
+
+describe("afterExit", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("goes on at once when the node has no leaving animation (motion off, tests)", () => {
+    const node = document.createElement("div");
+    const done = vi.fn();
+    afterExit(node, "is-leaving", done);
+    expect(node.classList.contains("is-leaving")).toBe(true);
+    expect(done).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits for its own animation, not a child's or the countdown bar's, with a timer behind it", () => {
+    vi.useFakeTimers();
+    const node = document.createElement("div");
+    const child = document.createElement("span");
+    node.append(child);
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({ animationName: "bk-toast-out" } as CSSStyleDeclaration);
+    const done = vi.fn();
+    afterExit(node, "is-leaving", done);
+    const ended = (target: Element, animationName: string, pseudoElement = "") => {
+      const event = new Event("animationend", { bubbles: true });
+      Object.assign(event, { animationName, pseudoElement });
+      target.dispatchEvent(event);
+    };
+    ended(child, "bk-toast-out");
+    ended(node, "bk-countdown", "::after");
+    expect(done).not.toHaveBeenCalled();
+    ended(node, "bk-toast-out");
+    expect(done).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1000);
+    expect(done).toHaveBeenCalledTimes(1);  // the timer does not run it twice
+
+    const late = vi.fn();
+    afterExit(document.createElement("div"), "is-leaving", late);
+    vi.advanceTimersByTime(600);
+    expect(late).toHaveBeenCalledTimes(1);  // no animationend came
+    vi.useRealTimers();
   });
 });

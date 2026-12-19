@@ -242,6 +242,34 @@ def test_list_without_any_project_table(client, tmp_path, monkeypatch):
     assert chat_store.conversations(project_id=str(uuid4())) == []
 
 
+def test_rename_and_pin_a_conversation(client):
+    first, second = str(uuid4()), str(uuid4())
+    for session in (first, second):
+        chat_store.record_exchange(session, str(uuid4()), "Câu hỏi đầu", PAYLOAD)
+    url = f"/v1/chat/sessions/{first}"
+    listed = lambda: client.get("/v1/chat/sessions").json()["sessions"]
+    assert client.patch(url, json={"title": "  Học   bổng kỳ 1 "}).status_code == 200
+    assert listed() == [{"id": second, "title": "Câu hỏi đầu"}, {"id": first, "title": "Học bổng kỳ 1"}]
+    assert client.patch(url, json={"pinned": True}).status_code == 200  # the title stays
+    assert listed()[0] == {"id": first, "title": "Học bổng kỳ 1", "pinned": True}
+    assert client.patch(url, json={"pinned": False, "title": ""}).status_code == 200
+    assert listed() == [{"id": second, "title": "Câu hỏi đầu"}, {"id": first, "title": "Câu hỏi đầu"}]
+
+
+def test_label_is_refused_for_unknown_chats_and_other_sites_and_goes_with_the_chat(client):
+    session = str(uuid4())
+    url = f"/v1/chat/sessions/{session}"
+    assert client.patch(url, json={"pinned": True}).status_code == 404
+    chat_store.record_exchange(session, "r", "Hỏi", PAYLOAD)
+    assert client.patch(url, json={"pinned": True}, headers={"origin": "https://evil.example"}).status_code == 403
+    assert client.patch(url, json={"title": "x" * 201}).status_code == 422
+    assert client.patch(f"{url}?project_id={uuid4()}", json={"pinned": True}).status_code == 404
+    assert client.patch(url, json={"title": "Tên cũ", "pinned": True}).status_code == 200
+    assert client.delete(url).status_code == 200
+    chat_store.record_exchange(session, "r2", "Hỏi lại", PAYLOAD)
+    assert chat_store.conversations() == [{"id": session, "title": "Hỏi lại"}]
+
+
 # --- PostgreSQL (fakes) --------------------------------------------------------------------------------------------
 
 class FakeConnection:
@@ -278,12 +306,12 @@ def test_postgres_prune_keeps_the_claimed_receipt(fake_postgres):
 def test_postgres_delete_conversation_clears_every_table(fake_postgres):
     assert chat_postgres.delete_conversation("fake-dsn", "s") is True
     tables = [statement.split()[2] for statement, _ in fake_postgres.statements]
-    assert tables == ["chat_messages", "chat_sessions", "chat_receipts", "chat_attachments"]
+    assert tables == ["chat_messages", "chat_sessions", "chat_receipts", "chat_attachments", "chat_labels"]
     assert all(params == ("s",) for _, params in fake_postgres.statements)
 
 
 def test_postgres_conversations_page_and_filter(fake_postgres):
-    fake_postgres.rows = [("s1", "Kế hoạch\nhọc")]
+    fake_postgres.rows = [("s1", "Kế hoạch\nhọc", None, None)]
     assert chat_postgres.conversations("fake-dsn", limit=3, offset=6, project_id="p") == [
         {"id": "s1", "title": "Kế hoạch học"}]
     statement, params = fake_postgres.statements[0]

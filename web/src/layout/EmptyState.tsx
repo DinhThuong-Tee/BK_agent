@@ -3,7 +3,6 @@
 // (chat/TodayCard.tsx), the MCP page's server panel and the lists that can fail to load.
 import { useState, type ReactNode } from "react";
 import { Icons } from "./icons";
-import { busyClass } from "./shimmer";
 
 export type EmptyAction = { label: string; onClick?: () => void; href?: string; primary?: boolean };
 
@@ -46,7 +45,24 @@ export function EmptyState({ tone = "empty", title, children, actions = [], comm
   );
 }
 
-/** "Đang tải…" in the same frame, with the shimmer of running lines. */
+/** A list still loading (2026-12-18): grey rows shaped like the ones to come, a light band sweeping across them.
+ *  ``row``: an icon and two lines (Trình kết nối, Skills, MCP, Dự án); ``line``: one line (lists of titles, «Hôm nay»).
+ *  The words stay for screen readers. The band moves whatever the motion switch says, like every «Đang …» line
+ *  (owner, 2026-12-16: a running line always moves). */
+export function Skeleton({ text, rows = 3, kind = "row" }: { text: string; rows?: number; kind?: "row" | "line" }) {
+  return (
+    <div className={`skeleton is-${kind}`} role="status">
+      <span className="sr-only">{text}</span>
+      {Array.from({ length: rows }, (_, index) => kind === "row"
+        ? <div key={index} className="skeleton-row" aria-hidden="true">
+            <span className="skeleton-icon" /><span className="skeleton-lines"><span /><span /></span>
+          </div>
+        : <span key={index} className="skeleton-line" aria-hidden="true" />)}
+    </div>
+  );
+}
+
+/** "Đang tải…" in the same frame: two grey lines (Skeleton), the words for screen readers. */
 export function LoadingState({ text = "Đang tải…" }: { text?: string }) {
-  return <p className={busyClass("empty-box-loading", text)}>{text}</p>;
+  return <Skeleton text={text} rows={2} kind="line" />;
 }

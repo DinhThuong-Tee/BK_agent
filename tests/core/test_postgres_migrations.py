@@ -28,7 +28,7 @@ class FakeConnection:
 class PostgresMigrationTests(unittest.TestCase):
     def test_migrations_are_versioned_and_idempotent(self):
         connection = FakeConnection()
-        self.assertEqual(apply_migrations(connection), ["0001", "0002", "0003", "0004"])
+        self.assertEqual(apply_migrations(connection), ["0001", "0002", "0003", "0004", "0005"])
         before = len(connection.statements)
         self.assertEqual(apply_migrations(connection), [])
         migration_sql = [statement for statement, _ in connection.statements if "CREATE TABLE IF NOT EXISTS conversations" in statement]

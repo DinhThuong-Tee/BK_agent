@@ -9,11 +9,11 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 12.4c2.9-1.3 5.8-1.1 8.5.7 2.7-1.8 5.6-2 8.5-.7v11c-2.9-1.3-5.8-1.1-8.5.7-2.7-1.8-5.6-2-8.5-.7Z'/%3E%3Cpath d='M16 13.1v11'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M16 4.3l.95 1.85 1.85.95-1.85.95L16 9.9l-.95-1.85-1.85-.95 1.85-.95Z'/%3E%3C/svg%3E">
   <!-- «Mở trên web» / «Mở trong app» (layout/SurfaceSwitch.tsx) carries the display settings in the address: valid
        values are saved for this browser, then taken out of the address; the two scripts below apply them. -->
-  <script>try{var q=new URLSearchParams(location.search),k={theme:["bk-theme","auto light dark"],text:["bk-text-size","small normal large larger"],density:["bk-density","comfortable compact"]},n,v,c=0;for(n in k){v=q.get(n);if(v===null)continue;c=1;if(k[n][1].split(" ").indexOf(v)>=0)localStorage.setItem(k[n][0],v);q.delete(n)}if(c){v=q.toString();history.replaceState(history.state,"",location.pathname+(v?"?"+v:"")+location.hash)}}catch(e){}</script>
+  <script>try{var q=new URLSearchParams(location.search),k={theme:["bk-theme","auto light dark"],text:["bk-text-size","small normal large larger"],density:["bk-density","comfortable compact"],motion:["bk-motion","on off"]},n,v,c=0;for(n in k){v=q.get(n);if(v===null)continue;c=1;if(k[n][1].split(" ").indexOf(v)>=0)localStorage.setItem(k[n][0],v);q.delete(n)}if(c){v=q.toString();history.replaceState(history.state,"",location.pathname+(v?"?"+v:"")+location.hash)}}catch(e){}</script>
   <!-- Theme before first paint (same key as the old pages: bk-theme = auto | light | dark). -->
   <script>try{var t=localStorage.getItem("bk-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <!-- Text size and density before first paint (layout/display.ts: bk-text-size, bk-density). -->
-  <script>try{var d=document.documentElement.dataset,s=localStorage.getItem("bk-text-size");if(s==="small"||s==="large"||s==="larger")d.text=s;if(localStorage.getItem("bk-density")==="compact")d.density="compact"}catch(e){}</script>
+  <!-- Text size, density and motion before first paint (layout/display.ts: bk-text-size, bk-density, bk-motion). -->
+  <script>try{var d=document.documentElement.dataset,s=localStorage.getItem("bk-text-size");if(s==="small"||s==="large"||s==="larger")d.text=s;if(localStorage.getItem("bk-density")==="compact")d.density="compact";if(localStorage.getItem("bk-motion")==="off")d.motion="off"}catch(e){}</script>
 </head>
 <body>
   <div id="root"></div>

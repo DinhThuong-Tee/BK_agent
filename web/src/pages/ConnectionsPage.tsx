@@ -3,9 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { api, json } from "../api/client";
 import { startOAuth, type ConnectResult } from "../desktop";
+import { go } from "../layout/navigate";
+import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
+import { Skeleton } from "../layout/EmptyState";
 import { MailSetup } from "./ClientSetup";
 import { askConfirm } from "../layout/popup";
+import { withViewTransition } from "../layout/motion";
 import { busyClass } from "../layout/shimmer";
 
 type Row = {
@@ -76,8 +80,8 @@ export function ConnectionsPage() {
   // remove: «Ngắt kết nối» of a connected row, or «Gỡ» of an expired one (forgets that it expired).
   const manage = async (row: Row, remove = row.connected) => {
     setMessage("");
-    if (row.kind === "telegram") { window.location.assign("/?connect=telegram"); return; }  // pairing dialog lives in the chat
-    if (!remove && row.kind === "google" && !row.configured) { window.location.assign("/connections/google"); return; }
+    if (row.kind === "telegram") { go("/?connect=telegram"); return; }  // pairing dialog lives in the chat
+    if (!remove && row.kind === "google" && !row.configured) { go("/connections/google"); return; }
     if (!remove && row.kind === "mail" && !row.configured) { setSetup(row.id.slice(5)); return; }
     const base = row.kind === "google" ? "/v1/google" : `/v1/student-requests/mail/${encodeURIComponent(row.id.slice(5))}`;
     setBusy(row.id);
@@ -109,10 +113,13 @@ export function ConnectionsPage() {
       && `${row.name} ${row.description}`.toLocaleLowerCase("vi").includes(needle));
   }, [rows, tab, term]);
 
+  // The white mark slides to the chosen tab and the list cross-fades (layout/motion.ts, bk-extras.css «conn-tab»).
+  const chooseTab = (next: Tab) => { if (next !== tab) withViewTransition(() => setTab(next), "tabs"); };
+
   const onTabKey = (event: KeyboardEvent) => {  // arrow keys move between the two tabs (WAI-ARIA tabs pattern)
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     const next: Tab = tab === "yours" ? "discover" : "yours";
-    setTab(next);
+    chooseTab(next);
     tabs.current[next]?.focus();
   };
 
@@ -120,6 +127,7 @@ export function ConnectionsPage() {
     <Shell active="/connections" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
+          <SettingsTabs active="/connections" />
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Trình kết nối</h1>
             <p>Kết nối những công cụ bạn sử dụng với BK-Agent.</p>
@@ -129,7 +137,7 @@ export function ConnectionsPage() {
               {(["yours", "discover"] as Tab[]).map(value => (
                 <button key={value} ref={node => { tabs.current[value] = node; }} type="button" role="tab" id={`tab-${value}`}
                         aria-selected={tab === value} aria-controls="connection-list" tabIndex={tab === value ? 0 : -1}
-                        onClick={() => setTab(value)}>{value === "yours" ? "Của bạn" : "Khám phá"}</button>
+                        onClick={() => chooseTab(value)}>{value === "yours" ? "Của bạn" : "Khám phá"}</button>
               ))}
             </div>
             <label className="search-box"><span aria-hidden="true">⌕</span>
@@ -138,7 +146,7 @@ export function ConnectionsPage() {
             </label>
           </div>
           <div id="connection-list" className="connection-list" role="tabpanel" aria-labelledby={`tab-${tab}`} aria-live="polite">
-            {rows === null ? <p className="empty-state shimmer">Đang tải các kết nối…</p>
+            {rows === null ? <Skeleton text="Đang tải các kết nối…" rows={2} />
               : !shown.length
                 ? <p className="empty-state">{term ? "Không tìm thấy kết nối phù hợp."
                     : tab === "yours" ? "Chưa có kết nối nào. Chọn “Khám phá” để bắt đầu." : "Chưa có kết nối phù hợp."}</p>
