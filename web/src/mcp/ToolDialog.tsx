@@ -1,6 +1,6 @@
 // The popup of one MCP tool: the list on the MCP page shows only a tool's name, «Sửa» / «＋ Thêm tool» open this
 // modal <dialog> with the whole tool (ToolEditor), «Xem» of a tool outside the app opens it with its description and
-// input schema. Escape, × and «Hủy» close it.
+// input schema, «Xem» of a tool of mcp_servers with ToolDetails. Escape, × and «Hủy» close it.
 import { useEffect, useRef, type ReactNode } from "react";
 
 export function ToolDialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {

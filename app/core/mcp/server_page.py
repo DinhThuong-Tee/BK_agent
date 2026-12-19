@@ -49,6 +49,8 @@ def _tool(name: str, manifest: dict, served: set[str] | None) -> dict:
             "skills": list(manifest.get("skills") or ()), "server": manifest["server"],
             "always": manifest.get("always_callable") is True,
             "runs": manifest.get("runs") or "local", "drafts": drafts, "read_only": not drafts,
+            "version": str(manifest.get("version") or ""), "timeout_s": manifest.get("timeout_s"),
+            "input_schema": manifest.get("inputSchema") or {}, "output_schema": manifest.get("outputSchema") or {},
             "served": None if served is None else name in served}
 
 

@@ -42,7 +42,12 @@ export const NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 // switch of the tool ("" = always callable, ping).
 export type ServerTool = { name: string; full_name: string; title: string; description: string; skills: string[];
                            server: string; always: boolean; runs: "local" | "app"; drafts: boolean; read_only: boolean;
-                           served: boolean | null };
+                           served: boolean | null; version: string; timeout_s: number | null;
+                           input_schema: JsonSchema; output_schema: JsonSchema };
+/** The part of a JSON schema that «Xem» reads; the whole schema is shown as JSON below it. */
+export type JsonSchema = { type?: string | string[]; description?: string; enum?: unknown[]; default?: unknown;
+                           items?: JsonSchema; properties?: Record<string, JsonSchema>; required?: string[];
+                           [key: string]: unknown };
 /** A topic sub-server of mcp_servers (mcp_servers/servers.yaml), served at its own url /mcp/<name>. */
 export type SubServer = { name: string; title: string; description: string; external: boolean; url: string };
 export type CentralServer = { name: string; url: string; tools: ServerTool[]; servers: SubServer[];

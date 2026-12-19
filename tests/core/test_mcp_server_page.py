@@ -38,6 +38,10 @@ def test_the_page_lists_every_tool_of_the_server_by_sub_server(servers):
     assert tools["get_gpa"]["full_name"] == "mcp__academic__get_gpa" and tools["get_gpa"]["served"] is True
     assert tools["get_gpa"]["read_only"] and tools["get_gpa"]["server"] == "academic"
     assert tools["draft_registration"]["drafts"] and not tools["draft_registration"]["read_only"]
+    # What «Xem» shows of a tool: its schemas and limits, as its tool.yaml has them.
+    assert tools["draft_registration"]["input_schema"]["properties"]["kind"]["enum"] == ["class", "course"]
+    assert tools["get_gpa"]["output_schema"]["required"] == ["text"]
+    assert tools["get_gpa"]["timeout_s"] == 300 and tools["get_gpa"]["version"] == "1.0.0"
     assert tools["ping"]["server"] == "system" and tools["ping"]["always"] is True
     assert not any(tool["always"] for name, tool in tools.items() if name != "ping")
     assert all(tool["server"] == FOLDERS[name] and tool["full_name"] == f"mcp__{FOLDERS[name]}__{name}"

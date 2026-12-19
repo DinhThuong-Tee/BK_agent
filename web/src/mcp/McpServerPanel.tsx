@@ -2,10 +2,11 @@
 // 2026-12-18; mcp_servers/servers.yaml), each with its own address /mcp/<server>, its «Cho agent ngoài gọi» switch, the
 // command that connects Claude Code to it, and its tools (mcp__<server>__<tool>). The app's own agent always calls
 // every sub-server; a switch only lets other agents in. Not reachable or not running: what to do (Thử lại, the command
-// that starts it; layout/EmptyState.tsx).
+// that starts it; layout/EmptyState.tsx). «Xem» of a tool opens its details (ToolDetails.tsx).
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { EmptyState } from "../layout/EmptyState";
+import { ToolDetails } from "./ToolDetails";
 import type { CentralServer, ServerTool, SubServer } from "./types";
 
 /** How to start the server by hand (CLAUDE.md «Lệnh»); the desktop app starts it itself. */
@@ -16,7 +17,7 @@ const encode = encodeURIComponent;
 /** The Claude Code command that adds one sub-server (its tools are then mcp__<server>__<tool>, as SKILL.md names them). */
 export const connectCommand = (server: SubServer) => `claude mcp add --transport http ${server.name} ${server.url}`;
 
-function ToolRow({ tool }: { tool: ServerTool }) {
+function ToolRow({ tool, onView }: { tool: ServerTool; onView: (tool: ServerTool) => void }) {
   return (
     <li className="mcp-tool">
       <div className="mcp-tool-main">
@@ -25,12 +26,15 @@ function ToolRow({ tool }: { tool: ServerTool }) {
           {tool.always && <span className="mcp-badge" title="Agent ngoài gọi được cả khi công tắc của server con tắt">luôn gọi được</span>}
           {tool.served === false && <span className="mcp-badge write" title="Xem lý do ở dòng «Tool bị loại»">không được phục vụ</span>}</p>
       </div>
+      <div className="mcp-actions">
+        <button type="button" className="mbtn" aria-label={`Xem chi tiết ${tool.full_name}`} onClick={() => onView(tool)}>Xem</button>
+      </div>
     </li>
   );
 }
 
-function SubServerCard({ server, tools, onSwitch, onCopy }: {
-  server: SubServer; tools: ServerTool[]; onSwitch: (server: SubServer, on: boolean) => void; onCopy: (text: string) => void;
+function SubServerCard({ server, tools, onView, onSwitch, onCopy }: {
+  server: SubServer; tools: ServerTool[]; onView: (tool: ServerTool) => void; onSwitch: (server: SubServer, on: boolean) => void; onCopy: (text: string) => void;
 }) {
   return (
     <section className="mcp-group" aria-label={`Server con ${server.name}`}>
@@ -50,7 +54,7 @@ function SubServerCard({ server, tools, onSwitch, onCopy }: {
       </div>
       <details className="mcp-tools-wrap">
         <summary>{tools.length} tool</summary>
-        <ul className="mcp-tools">{tools.map(tool => <ToolRow key={tool.name} tool={tool} />)}</ul>
+        <ul className="mcp-tools">{tools.map(tool => <ToolRow key={tool.name} tool={tool} onView={onView} />)}</ul>
       </details>
     </section>
   );
@@ -59,6 +63,7 @@ function SubServerCard({ server, tools, onSwitch, onCopy }: {
 export function McpServerPanel({ onMessage }: { onMessage: (text: string) => void }) {
   const [state, setState] = useState<CentralServer | null>(null);
   const [failed, setFailed] = useState("");
+  const [viewing, setViewing] = useState<ServerTool | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -111,8 +116,9 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
                   title="Lệnh thêm mọi server con vào Claude Code, mỗi dòng một server con">Sao chép lệnh kết nối</button>
         </div>
       </header>
-      {state.servers.map(server => <SubServerCard key={server.name} server={server} onSwitch={switchServer} onCopy={copy}
+      {state.servers.map(server => <SubServerCard key={server.name} server={server} onView={setViewing} onSwitch={switchServer} onCopy={copy}
         tools={state.tools.filter(tool => tool.server === server.name)} />)}
+      {viewing && <ToolDetails tool={viewing} onClose={() => setViewing(null)} />}
     </article>
   );
 }

@@ -4,7 +4,12 @@ import { McpServerPanel } from "./McpServerPanel";
 
 const tool = (name: string, server: string, drafts = false, served: boolean | null = true, always = false) => ({
   name, full_name: `mcp__${server}__${name}`, title: name, description: `Mô tả ${name}`, skills: [], server, always,
-  runs: "local", drafts, read_only: !drafts, served });
+  runs: "local", drafts, read_only: !drafts, served,
+  version: "1.0.0", timeout_s: 300,
+  input_schema: { type: "object", properties: drafts ? {
+    kind: { type: "string", enum: ["class", "course"], default: "class", description: "Loại đăng ký" },
+    items: { type: "array", items: { type: "object" } } } : {}, required: drafts ? ["items"] : [] },
+  output_schema: { type: "object", properties: { text: { type: "string", description: "Kết quả" } }, required: ["text"] } });
 const sub = (name: string, title: string, external: boolean, description = "") => ({
   name, title, description, external, url: `http://127.0.0.1:8001/mcp/${name}` });
 const STATE = {
@@ -88,6 +93,22 @@ describe("McpServerPanel", () => {
       "claude mcp add --transport http timetable http://127.0.0.1:8001/mcp/timetable",
       "claude mcp add --transport http system http://127.0.0.1:8001/mcp/system",
     ].join("\n"));
+  });
+
+  it("opens a tool's details with «Xem» and closes them", async () => {
+    server({ "GET /v1/mcp/server": () => STATE });
+    render(<McpServerPanel onMessage={() => {}} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem chi tiết mcp__timetable__draft_registration", hidden: true }));
+    expect(screen.getByText("Mô tả draft_registration")).toBeTruthy();
+    expect(screen.getByText("string (class|course)")).toBeTruthy();
+    expect(screen.getByText("Loại đăng ký")).toBeTruthy();
+    expect(screen.getByText('mặc định "class"')).toBeTruthy();
+    expect(screen.getByText("array<object>")).toBeTruthy();
+    expect(screen.getByText("bắt buộc")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Đóng", hidden: true }));
+    expect(screen.queryByText("Mô tả draft_registration")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Xem chi tiết mcp__academic__get_gpa", hidden: true }));
+    expect(screen.getByText("Tool không có tham số.")).toBeTruthy();
   });
 
   it("says when the page cannot read the server", async () => {

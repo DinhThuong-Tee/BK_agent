@@ -50,4 +50,16 @@
 .mcp-tool-dialog .bk-dialog-head { margin-bottom:12px; }
 .mcp-tool-dialog .mcp-editor { margin:0; padding:0; border:0; background:transparent; }
 .mcp-tool-dialog .skill-code { max-height:50vh; overflow:auto; }
+/* ToolDetails: «Xem» of a tool of mcp_servers */
+.mcp-facts { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:12px 0; color:var(--ink-2); font-size:13px; }
+.mcp-facts dt { color:var(--muted); }
+.mcp-facts dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+.mcp-tool-dialog h3 { margin:16px 0 4px; color:var(--ink); font-size:14px; }
+.mcp-fields { list-style:none; margin:0; padding:0; color:var(--ink-2); font-size:13px; }
+.mcp-fields li { padding:8px 0; border-top:1px solid var(--line); }
+.mcp-fields p { margin:2px 0 0; }
+.mcp-field-head { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.mcp-field-head strong { color:var(--ink); }
+.mcp-raw { margin-top:8px; }
+.mcp-raw summary { cursor:pointer; color:var(--muted); font-size:12px; }
 .mcp-editor .mcp-kind { display:flex; gap:16px; border:0; padding:0; margin:0; }
