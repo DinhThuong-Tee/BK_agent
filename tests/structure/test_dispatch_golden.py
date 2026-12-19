@@ -186,7 +186,7 @@ CASES = {
                              Outcome(('agent.handle',), (DOC,), status='needs_information')),
     'confirm_without_pending': (Case('chốt', handle='task'), Outcome(('agent.handle',), status='needs_information')),
     'bot_token_refused': (Case('123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', handle='real'),
-                          Outcome((), ('connect_telegram',), status='needs_information')),
+                          Outcome((), status='needs_information')),
     'password_refused': (Case('mật khẩu: abc12345', handle='real'), Outcome((), status='authentication_required')),
     # Advisory: intent model, then the user-skill selector, then regulations Q&A.
     'regulations_question': (Case('Học phí một tín chỉ bao nhiêu?'), Outcome(ADVISORY_CALLS, (QA,), True, status='done')),

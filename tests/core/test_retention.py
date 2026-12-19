@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from app import chat_postgres, chat_store
 from app.core import retention
 from app.main import app
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.core import background_jobs
 
 RUN_DUE = retention.run_due  # conftest thay run_due bằng hàm rỗng; giữ bản thật để test lịch chạy
 NOW = 1_500_000_000.0
@@ -128,12 +128,12 @@ def test_runs_at_once_then_hourly(monkeypatch):
 def test_app_start_cleans_once_and_hands_the_hourly_run_to_the_worker(monkeypatch):
     started = []
     monkeypatch.setattr(retention, "run_due", lambda now=None: started.append("run"))
-    monkeypatch.setattr(telegram_calendar, "background_jobs", [])
-    monkeypatch.setattr(telegram_calendar, "start_worker", lambda: None)
-    monkeypatch.setattr(telegram_calendar, "stop_worker", lambda: None)
+    monkeypatch.setattr(background_jobs, "jobs", [])
+    monkeypatch.setattr(background_jobs, "start", lambda: None)
+    monkeypatch.setattr(background_jobs, "stop", lambda: None)
     with TestClient(app):
         pass
     for thread in threading.enumerate():
         if thread.name == "retention-cleanup":
             thread.join(timeout=5)
-    assert started == ["run"] and retention.run_due in telegram_calendar.background_jobs
+    assert started == ["run"] and retention.run_due in background_jobs.jobs

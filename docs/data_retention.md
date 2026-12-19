@@ -3,8 +3,8 @@
 Tài liệu này liệt kê những gì BK-Agent ghi vào `data/` và `logs/` khi chạy, cho biết loại nào có thể phình theo thời
 gian và chính sách giữ hay dọn của từng loại. Kích thước đo trên máy của chủ dự án ngày 2026-12-16.
 
-Việc dọn chạy nền, lúc app khởi động và sau đó mỗi giờ, trong worker của nhắc lịch (`app/main.py` gắn các việc này
-bằng `telegram_calendar.add_background_job`):
+Việc dọn chạy nền, lúc app khởi động và sau đó mỗi giờ, trong vòng việc nền `app/core/background_jobs.py` (`app/main.py` gắn các việc này
+bằng `background_jobs.add`):
 
 - `app/core/retention.py` (`run_due` → `cleanup`): xoay vòng `logs/query.log`, xóa chữ tệp đính kèm đã hết hạn và
   xóa thư mục cài dở đã cũ;
@@ -19,12 +19,12 @@ sinh viên mới xóa được, trên giao diện của app:
 
 - **Hồ sơ học tập:** `private_graph.sqlite3` (graph dữ kiện, tài liệu, điểm), `tkb/` (thời khóa biểu đã lưu),
   `planner.sqlite3`, cùng tài liệu dự án và ghi chú dự án trong `chat.sqlite3` và `memories/projects/`.
-- **Lịch:** `telegram-calendar.sqlite3` (lịch, lời nhắc và lần gửi).
-- **Khóa và token:** `model-keys.bin`, `google-calendar-token.bin`, `student-mail-*-token.bin`, `telegram-token.bin`,
+- **Lịch:** `telegram-calendar.sqlite3` (lịch; tên tệp giữ từ trước khi bỏ Telegram).
+- **Khóa và token:** `model-keys.bin`, `google-calendar-token.bin`, `student-mail-*-token.bin`,
   các tệp `*-client.json`, `client_secret_*.json`, và hồ sơ trình duyệt `webview/` và `hust-browser/` (giữ cookie đăng
   nhập).
 - **Cài đặt:** `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`,
-  `telegram-recipient.json`, và bộ nhớ `memories/USER.md` / `memories/MEMORY.md`.
+  và bộ nhớ `memories/USER.md` / `memories/MEMORY.md`.
 - **Lịch sử chat:** các tin nhắn, bản tóm tắt và chỉ mục tìm kiếm trong `chat.sqlite3`. Chúng chỉ mất khi sinh viên
   xóa cuộc trò chuyện.
 

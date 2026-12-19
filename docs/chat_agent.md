@@ -11,7 +11,7 @@ Một tin nhắn đi qua ba lớp, theo thứ tự:
 2. **Route từ khóa** của từng skill (thẻ soạn đơn, quản lý kết nối/dự án/skill) và cổng `app/core/tasks/gate.py`: câu hỏi thuần trong cuộc chat không có việc đang chờ đi thẳng tới tra cứu quy chế, không gọi AI hiểu yêu cầu.
 3. **AI hiểu yêu cầu** cho các tin nhắn còn lại, kể cả khi không có từ “lịch”, “tạo”, “đăng ký”; mô hình đọc danh sách skill dựng từ `SKILL.md` của từng skill (mỗi skill có “dùng khi / không dùng khi” và các action), chọn skill khớp; tin nhắn không thuộc skill nào được coi là câu hỏi và đi tới tra cứu quy chế. Các câu như “Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé”, “Buổi đó muộn hơn nửa tiếng” được hiểu cùng ngữ cảnh đang chờ, lịch vừa tạo và danh sách vừa đọc. Nếu thiếu thông tin hoặc chưa rõ đối tượng, chatbot hỏi lại trước khi thao tác. Câu hỏi kiến thức đi vào RAG; phần trao đổi này được giữ để hiểu câu hỏi tiếp theo và làm rõ chủ đề trước khi tra cứu.
 
-Bộ đọc cục bộ cho giờ/ngày rõ ràng và câu sửa ngắn được giữ làm phương án dự phòng khi AI không phản hồi. Không tự bỏ dữ kiện chưa hỗ trợ để ép thành một lịch khác. Một số điều khiển rõ ràng như “chốt lịch”, “tiếp tục”, gửi Telegram User ID vẫn xử lý trực tiếp. `INTENT_LOCAL_FAST_PATH=true` cho phép ưu tiên bộ đọc cũ khi cần kiểm thử/chạy tối giản; mặc định **false** để ưu tiên hiểu ngữ nghĩa.
+Bộ đọc cục bộ cho giờ/ngày rõ ràng và câu sửa ngắn được giữ làm phương án dự phòng khi AI không phản hồi. Không tự bỏ dữ kiện chưa hỗ trợ để ép thành một lịch khác. Một số điều khiển rõ ràng như “chốt lịch”, “tiếp tục” vẫn xử lý trực tiếp. `INTENT_LOCAL_FAST_PATH=true` cho phép ưu tiên bộ đọc cũ khi cần kiểm thử/chạy tối giản; mặc định **false** để ưu tiên hiểu ngữ nghĩa.
 
 Cấu hình bộ hiểu yêu cầu riêng: `INTENT_BASE_URL`, `INTENT_API_KEY`, `INTENT_MODEL`, `INTENT_FALLBACK_MODELS` (phân cách bằng dấu phẩy), `INTENT_TIMEOUT_SECONDS`, `INTENT_DISABLE_THINKING`. Theo lựa chọn người dùng, bản cài hiện tại dùng `rouyea98/qwen3.8-max` qua XAH; key tham chiếu `XAH_API_KEY`. `ADVISORY_MODEL` và cấu hình DeepSeek cho trả lời RAG vẫn độc lập. API bên ngoài vẫn có thể timeout: khi đó chỉ dùng cách dự phòng đủ chắc chắn, còn lại báo chưa thực hiện và giữ tác vụ, không chuyển nhầm sang trả lời HUST.
 
@@ -19,11 +19,11 @@ Vòng lặp đọc lịch → tìm trống → lập bảng và bộ nhớ nhi�
 
 Đánh giá trực tiếp bằng **dữ liệu giả lập**, không dùng lịch/hội thoại thật: `python scripts/evaluate_intent_quality.py`. Báo cáo `reports/intent_quality_2026-10-23.json` ghi kết quả DeepSeek ở giai đoạn trước, chưa phải đánh giá diện rộng cho Qwen hiện tại. Kiểm tra agent Qwen mới: `python scripts/probe_agent_workflow.py --live`; kết quả tổng hợp tại `reports/agent_phase1_validation.md`. Kiểm thử offline nằm ở `tests/routing/test_semantic_understanding.py` và `tests/agent/test_agent_runtime.py`.
 
-Lịch cá nhân mặc định **lưu local và nhắc qua Telegram**; nếu câu nhắn không nêu kênh và Google Calendar đã kết nối, lịch mới được gửi thêm lên Google Calendar (nhắc ở cả hai bên). Nêu rõ “Telegram” hoặc “Google Calendar” thì chỉ dùng kênh đó; không tự chuyển các sự kiện Google cũ sang Telegram. Đăng ký HUST vẫn giữ luồng riêng.
+Lịch cá nhân luôn được **lưu trên máy** và **chỉ nhắc qua Google Calendar**: nếu Google đã kết nối, lịch mới được gửi thêm lên đó; chưa kết nối thì bảng xem trước báo rõ là lịch sẽ không có thông báo nhắc. Kết nối sau thì nhắn “đưa lịch lên Google” để lịch cũ cũng được nhắc. Đăng ký HUST vẫn giữ luồng riêng.
 
 Các cách viết `18h5p`, `18h30p`, `nhắc trước 5p`, `nhắc đúng giờ`, `không nhắc trước` cũng được bộ đọc dự phòng hỗ trợ; hai cách cuối đặt thời gian nhắc trước bằng 0. Nếu chỉ nêu giờ mà chưa có ngày, chatbot giữ bản nháp và hỏi ngày; có thể trả lời “hôm nay” hoặc “ngày mai”. Bộ đọc này giúp một số câu rõ nghĩa tiếp tục hoạt động khi dịch vụ AI lỗi, còn chế độ mặc định vẫn ưu tiên hiểu bằng AI.
 
-Sau khi lưu một lịch Telegram trong phiên chat, app nhớ ID của lịch đó để các câu sửa ngắn cập nhật đúng lịch vừa tạo. Mỗi lần sửa hiện bảng và cần “chốt lịch”; giữ nguyên ID, không thêm bản sao và không tính trùng với chính sự kiện cũ. Nếu chưa có lịch đích rõ ràng hoặc đã bị xóa thì hỏi lại, không tự chọn lịch khác. Cơ chế này không tự khôi phục ngữ cảnh cho những lịch đã tạo trước bản cập nhật, không sửa Google và không thay đổi đăng ký lớp.
+Sau khi lưu một lịch trên máy trong phiên chat, app nhớ ID của lịch đó để các câu sửa ngắn cập nhật đúng lịch vừa tạo. Mỗi lần sửa hiện bảng và cần “chốt lịch”; giữ nguyên ID, không thêm bản sao và không tính trùng với chính sự kiện cũ. Nếu chưa có lịch đích rõ ràng hoặc đã bị xóa thì hỏi lại, không tự chọn lịch khác. Cơ chế này không tự khôi phục ngữ cảnh cho những lịch đã tạo trước bản cập nhật, không sửa Google và không thay đổi đăng ký lớp.
 
 - “Thêm lịch làm báo cáo ngày mai từ 14h đến 16h, nhắc trước 20 phút.”
 - “Nhắc tập thể dục thứ Hai và thứ Tư hàng tuần, 7h–7h30.”
@@ -54,44 +54,18 @@ Các lệnh `/` khác đã bỏ ngày 11/12/2026 (chủ dự án); tin nhắn b�
 | Tiến độ học tập | “CPA của mình bao nhiêu?”, “Mình đã tích lũy bao nhiêu tín chỉ?”. Bảng quy đổi và quy tắc làm tròn đọc từ quy chế hiện hành trong kho; kho không có bảng thì từ chối, không đưa số. |
 | Chỉ đường | “Chỉ đường từ thư viện tới D9”, “chỉ đường giữa các lớp”. |
 | Soạn đơn/email | “Soạn đơn xin bảo lưu”: mở thẻ soạn đơn. |
-| Kết nối Google Calendar, Telegram, hộp thư | Nhắn “kiểm tra trạng thái kết nối”, hoặc mở trang **Kết nối** (`/connections`). |
+| Kết nối Google Calendar, hộp thư | Nhắn “kiểm tra trạng thái kết nối”, hoặc mở trang **Kết nối** (`/connections`). |
 | Đổi model | Ô chọn model cạnh ô nhập; danh sách model ở trang **Cài đặt model** (`/settings/models`). |
 | Skill mở rộng | Nhờ bằng lời; agent chọn skill đang bật hợp mô tả. Xem, bật, tắt ở trang **Skills** (`/skills`). |
 | Xem app làm được gì | Hỏi “bạn làm được gì?”. |
 
-## Telegram: kết nối một lần
-
-Bot cố định là **BK copilot — @bk_copilot_bot**. Chủ ứng dụng cấu hình token của đúng bot này trong `.env`: `TELEGRAM_BOT_TOKEN=<token do BotFather cấp>`, rồi khởi động lại app. App kiểm tra username qua Telegram và từ chối token thuộc bot khác. Người dùng không tạo bot, không nhập token. Token không đưa vào frontend hay lịch sử chat. `.env` đã được bỏ qua trong Git.
-
-1. Người dùng bấm **Kết nối Telegram** trên đầu trang hoặc nhắn “kết nối Telegram”.
-2. Bấm **Tạo liên kết kết nối**, mở bot cấu hình sẵn và bấm **Start**.
-   Nếu Telegram chỉ gửi `/start` không kèm mã hoặc không hiện nút Start, bấm **Sao chép lệnh Start** trong app, dán nguyên lệnh vào cuộc trò chuyện @bk_copilot_bot và gửi. Mã đi kèm xác minh đúng phiên kết nối. Lấy liên kết lại trong cùng phiên 10 phút giữ nguyên mã; sau khi app khởi động lại hoặc hết hạn cần lấy lệnh mới. Bot không tự trả lời `/start`; quay lại app để kiểm tra kết nối.
-3. Nhập Telegram User ID nếu đã biết; hoặc bấm **Đã bấm Start · Lấy ID / Kết nối** để app lấy ID từ chính lần Start đó. Kiểm tra ID và bấm **Lưu ID và kết nối**. App chỉ ghép cuộc chat riêng có đúng mã ngẫu nhiên, và kiểm tra ID nhập khớp người đã Start; không chấp nhận một ID tùy ý chưa xác thực.
-4. Bấm **Gửi thử thông báo** để kiểm tra trên điện thoại. Nút **Xóa ID người nhận** chỉ ngắt người nhận, giữ token bot cố định và lịch đã lưu.
-
-Lần đầu chốt lịch mà chưa kết nối, chatbot hướng dẫn rõ tên/username bot, bước Start và yêu cầu User ID. Ngoài hộp kết nối, người dùng có thể nhắn `ID: 123456789` ngay trong chat sau khi mở liên kết Start. App xác minh ID qua Telegram, lưu riêng và tự tiếp tục lịch đã chốt đang chờ; ID này không cần gửi tới mô hình AI để phân tích. Các lần sau dùng người nhận đã lưu.
-
-Ví dụ: “Ngày mai 10h30 họp với thầy, nhắc trước 15 phút qua Telegram”. Chat hiện bảng và chờ “chốt lịch”, sau đó lưu `data/telegram-calendar.sqlite3`. Nếu chưa kết nối, lịch vẫn được lưu và chat đưa bước kết nối; hoàn tất rồi nhắn “tiếp tục”. Đọc/xóa lịch cá nhân bằng chat không cần kết nối Google. Xóa một buổi trong lịch lặp chỉ bỏ lần xuất hiện đó và hủy nhắc tương ứng; các tuần sau còn nguyên. Lịch được đưa vào đồ thị để kiểm tra trùng lịch.
-
-**Phải giữ tiến trình ứng dụng local chạy và máy có mạng** để gửi nhắc. Có thể đóng tab chat, nhưng tắt app/tắt máy sẽ ngừng gửi; hiện chưa tự khởi động cùng Windows. Bộ nhắc kiểm tra khoảng mỗi 15 giây. Sau khi mở lại, nhắc bù sự kiện còn sắp diễn ra hoặc vừa bắt đầu trong 5 phút; không gửi dồn lịch đã qua lâu. Telegram trên điện thoại cần được phép hiện thông báo.
-
-ID người nhận được lưu riêng trong `data/telegram-recipient.json` (User ID, chat ID, bot ID, username; không chứa token). Bản local hiện quản lý một hồ sơ/người nhận trên máy; chưa có tài khoản và phân tách lịch cho nhiều người dùng cùng một máy chủ. Token cũ trong `data/telegram-token.bin` được đọc tương thích qua DPAPI nếu chưa có token `.env`, và người nhận cũ được chuyển sang tệp riêng. Khi đổi sang bot khác, cần ghép người nhận lại. Ghép bot chưa hoàn tất hết hạn sau 10 phút hoặc mất khi khởi động lại app. Dùng bot riêng, không dùng đồng thời với webhook/ứng dụng khác đang nhận tin của bot.
-
-Trạng thái mỗi lần nhắc được ghi bền trước khi gửi. Telegram từ chối rõ ràng có thể thử lại tối đa 5 lần; timeout hoặc kết quả không rõ được giữ `unknown` và không tự gửi lặp. Hộp kết nối hiển thị lỗi/số lần chưa rõ kết quả khi mở lại. Không bảo đảm gửi đúng một lần trong mọi trường hợp mất kết nối; hãy kiểm tra Telegram khi app báo kết quả chưa rõ.
-
-`TELEGRAM_DELIVERY_VISIBILITY_ENABLED=false` theo mặc định. Khi bật trong bản cài local một người dùng, trang chat liệt kê các nhắc `unknown`, lỗi đủ 5 lần hoặc bị bỏ vì quá mốc 5 phút trong khoảng ngày hiển thị. Nút **Đã kiểm tra** chỉ ẩn lần nhắc đã đối chiếu khỏi danh sách; lịch sử gửi vẫn giữ nguyên và không có thao tác gửi lại.
-
-Không phụ thuộc cờ đó, chat luôn báo **một lần** (dưới câu trả lời của lượt kế tiếp, ở bất kỳ cuộc chat nào) các nhắc 7 ngày gần nhất bị bỏ, lỗi đủ 5 lần hoặc chưa rõ đã tới, và lỗi Telegram hiện tại (báo lại khi lỗi đổi). Cơ chế: hook `turn_notices(state)` của skill, gọi bởi `TaskAgentCore.add_turn_notices` trong `serialize_session` (`app/core/chat/api.py`); các lần đã báo nằm ở bảng `chat_notices` của `data/telegram-calendar.sqlite3`.
-
-Tài liệu API: [Telegram Bot API](https://core.telegram.org/bots/api). Kiểm thử mới: `python -m unittest discover -s tests -t . -p test_telegram_calendar.py -v` (trên Windows cần quyền dùng DPAPI của tài khoản hiện tại). Tất cả tin nhắn trong kiểm thử dùng API giả, không gửi tới tài khoản thật.
-
-## Google Calendar (tùy chọn)
+## Google Calendar (cần để có nhắc lịch)
 
 Thiết lập OAuth client một lần theo [hướng dẫn Google](google_calendar.md). Khi chưa kết nối, chat giữ tác vụ và hiển thị bước đăng nhập/cấp quyền ngay trong hội thoại. Sau khi Google chuyển về chat, tác vụ tự tiếp tục. Consent/login là thao tác của chủ tài khoản; không có cách bỏ qua bước cấp quyền này.
 
 Thêm lịch trong chat trước hết tạo **bảng Markdown lịch tổng hợp** và chờ bạn nhắn **“chốt lịch”**. Sau đó kiểm tra Google hiện tại để ngăn trùng lịch rồi mới tạo/cập nhật, kèm popup/email reminder theo yêu cầu, nhóm/trạng thái và lịch lặp nếu có. ID tạo từ UUID tác vụ + vị trí sự kiện giúp gửi lại không tạo bản sao. Tiến trình ghi trước lần gửi đầu tiên; lỗi một phần chỉ thử lại những mục chưa thành công. Đọc lịch truy vấn lịch chính thực tế, gồm cả sự kiện tạo ngoài app. Xóa theo kết quả truy vấn thực tế; nếu có nhiều kết quả thì hỏi lại. Chỉ xóa tất cả khi người dùng yêu cầu rõ phạm vi. Xóa một mục trong danh sách lịch lặp xóa lần xuất hiện đó, không tự xóa cả chuỗi. ETag bảo vệ khi sự kiện đã bị thay đổi từ lần đọc; có thể cần đọc lại danh sách trước khi xóa. Thông báo trên điện thoại phụ thuộc ứng dụng Google Calendar, quyền và thiết lập thiết bị; app không bảo đảm điện thoại sẽ phát thông báo khi thiết bị chặn nó.
 
-Khi yêu cầu rõ Google, lịch tạo bằng chat không tự sao chép vào lịch Telegram hay danh sách SQLite local; Google là nguồn dữ liệu cho các lệnh đọc/xóa Google trong chat. Những lịch local cũ cần gửi lên Google trước để xuất hiện khi đọc Google. Nhắc trên thiết bị do Google Calendar xử lý theo quyền/cài đặt thiết bị, không cần giữ tab local mở sau khi tạo thành công.
+Khi yêu cầu rõ Google, lịch tạo bằng chat không tự sao chép vào kho lịch trên máy; Google là nguồn dữ liệu cho các lệnh đọc/xóa Google trong chat. Những lịch local cũ cần gửi lên Google trước để xuất hiện khi đọc Google. Nhắc trên thiết bị do Google Calendar xử lý theo quyền/cài đặt thiết bị, không cần giữ tab local mở sau khi tạo thành công.
 
 ## HUST: app chọn lớp và đăng ký trên QLĐT, sinh viên chỉ đăng nhập và tích reCAPTCHA
 

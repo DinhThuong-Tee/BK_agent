@@ -11,7 +11,7 @@ from app.core.chat import commands
 from app.core.tasks.helpers import reply
 from app.schemas import ChatResponseOut
 from mcp_servers.services.personal_calendar import ics
-from app.skill_runtime.personal_calendar import ics_export, telegram_calendar
+from app.skill_runtime.personal_calendar import ics_export, calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup, saved_days
 
@@ -47,7 +47,7 @@ def test_a_class_is_a_weekly_event_without_the_weeks_off():
 
 def test_only_classes_are_exported_once_each():
     with patch.object(private_graph, "schedule", return_value=[CLASS, CLUB]), \
-            patch.object(telegram_calendar, "all_events", return_value=[CLASS]):
+            patch.object(calendar_store, "all_events", return_value=[CLASS]):
         assert [event["id"] for event in ics.class_events()] == ["e1"]
 
 

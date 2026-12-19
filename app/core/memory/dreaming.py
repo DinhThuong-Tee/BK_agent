@@ -16,7 +16,7 @@ nhớ, và mọi lần viết lại đều xem lại được.
   người đọc, không bao giờ là nguồn của bộ nhớ. Model lỗi thì nhật ký ghi lại điều đó và mốc không tiến, lần sau
   đọc lại cùng các tin.
 
-``run_due`` chạy trên vòng lặp nền của app (``telegram_calendar.add_background_job``, ``app/main.py``): chỉ khi bộ nhớ
+``run_due`` chạy trên vòng lặp nền của app (``background_jobs.add``, ``app/main.py``): chỉ khi bộ nhớ
 và dreaming bật, đã ``DREAM_IDLE_MINUTES`` không có lượt chat nào (``note_activity``) và lần trước cách ít nhất
 ``EVERY_HOURS``. Trang Bộ nhớ có nút «Mơ ngay» (``dream(force=True)``). Không bao giờ đổi một cuộc trò chuyện.
 """

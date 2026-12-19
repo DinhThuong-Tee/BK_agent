@@ -14,7 +14,7 @@ from app import chat_store
 from app.core.agent import prompt_builder
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import system_prompt
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -55,11 +55,11 @@ def main():
         root = Path(directory)
         with patch.object(chat_store, 'DB_PATH', root / 'chat.db'), \
              patch.object(private_graph, 'DB_PATH', root / 'graph.db'), \
-             patch.object(telegram_calendar, 'DB_PATH', root / 'calendar.db'), \
+             patch.object(calendar_store, 'DB_PATH', root / 'calendar.db'), \
              patch('app.core.tasks.task_agent.now_local', return_value=now), \
              patch.object(agent_runtime, 'decide', side_effect=decide), \
              patch.object(system_prompt, 'build_decision_prompt', side_effect=decision_prompt), \
-             patch.object(telegram_calendar, 'save_events') as save:
+             patch.object(calendar_store, 'save_events') as save:
             private_graph.index_event({'id': str(uuid4()), 'title': 'Fictional class ZZ999', 'day': '2099-10-24',
                                        'start': '18:00', 'end': '19:00', 'reminder_minutes': 15}, source='user-confirmed')
             session = uuid4()

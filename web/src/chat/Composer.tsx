@@ -7,8 +7,8 @@ const PROMPTS = [
   { prompt: "Soạn đơn/email: ", icon: "✉", title: "Soạn đơn / email", hint: "Chọn mẫu, điền thông tin và xem bản nháp" },
   { prompt: "Quản lý dự án học tập", icon: "▣", title: "Dự án học tập", hint: "Tạo dự án và mở chat theo từng môn" },
   { prompt: "Quản lý Skills", icon: "✧", title: "Quản lý Skills", hint: "Xem chức năng và skill mở rộng" },
-  { prompt: "Kiểm tra trạng thái kết nối", icon: "▧", title: "Kết nối dịch vụ", hint: "Kiểm tra Google Calendar và Telegram" },
-  { prompt: "Tạo lịch cá nhân: ", icon: "◷", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Telegram" },
+  { prompt: "Kiểm tra trạng thái kết nối", icon: "▧", title: "Kết nối dịch vụ", hint: "Kiểm tra Google Calendar và hộp thư" },
+  { prompt: "Tạo lịch cá nhân: ", icon: "◷", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Google Calendar" },
   { prompt: "Đăng ký học phần theo mã học phần: ", icon: "▤", title: "Đăng ký học phần", hint: "Cung cấp mã học phần và học kỳ" },
   { prompt: "Đăng ký lịch học theo mã lớp: ", icon: "▦", title: "Đăng ký lịch học", hint: "Cung cấp mã lớp và học kỳ" },
 ];

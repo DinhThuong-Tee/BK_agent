@@ -49,11 +49,11 @@ Dùng khi:
 - sửa lịch vừa tạo hoặc một mục trong danh sách vừa đọc (dời giờ, đổi ngày, đổi tên)
 - xóa một lịch, một buổi của lịch lặp, cả chuỗi hoặc tất cả lịch trong một khoảng được nêu
 - đưa thời khóa biểu (lịch học các lớp) vào lịch nhắc
-- kênh nhắc: không nêu kênh thì app nhắc qua Telegram và cả Google Calendar nếu đã kết nối; chỉ điền calendar_provider khi người dùng nói rõ Telegram hoặc Google
+- kênh nhắc: app chỉ nhắc qua Google Calendar (không còn nhắc qua Telegram) và tự thêm lịch mới lên đó khi đã kết nối; chỉ điền calendar_provider = google khi người dùng nói rõ Google
 Không dùng khi:
 - hỏi mốc chung của Trường (lịch thi, hạn đăng ký, hạn nộp học phí, lịch năm học) → Hỏi đáp sinh viên
 - tìm giờ trống rồi xếp lịch, hay chuỗi nhiều bước dựa trên lịch thật → Tác vụ sinh viên (agent_run)
-- kết nối hoặc ngắt Google Calendar/Telegram (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
+- kết nối hoặc ngắt Google Calendar (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
 - đăng ký lớp trên cổng trường (dù có nhắc “lịch học”) → Đăng ký học HUST
 Ví dụ thuộc skill này: “Nhắc tôi 2h đi ngủ” | “Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé” | “Thứ 3 hằng tuần 7h họp nhóm đến hết tháng 12” | “Lịch tuần này của mình có gì?” | “Buổi đó muộn hơn nửa tiếng” | “Xóa lịch họp chiều nay” | “Tạo lịch trên Google Calendar 14h thứ 6 gặp thầy”
 Ví dụ không thuộc: Lịch thi cuối kỳ học kỳ này khi nào? → Hỏi đáp sinh viên | Tìm giúp mình giờ trống trong tuần để ôn thi 3 buổi → Tác vụ sinh viên | Kết nối Google Calendar → Kết nối dịch vụ
@@ -132,16 +132,15 @@ Ví dụ thuộc skill này: “Tạo dự án đồ án tốt nghiệp” | “
 Ví dụ không thuộc: Điều kiện làm đồ án tốt nghiệp là gì? → Hỏi đáp sinh viên
 
 ## Kết nối dịch vụ
-Mở thẻ quản lý kết nối Google Calendar, Telegram và hộp thư Gmail/Outlook; kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.
+Mở thẻ quản lý kết nối Google Calendar và hộp thư Gmail/Outlook; kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.
 Dùng khi:
-- kết nối, ngắt kết nối hoặc kiểm tra trạng thái kết nối của app với Google Calendar, Telegram, hộp thư Gmail/Outlook: chat mở thẻ quản lý kết nối, việc kết nối hay ngắt làm trên thẻ đó
-- gửi Telegram User ID khi app đang chờ để ghép Telegram
+- kết nối, ngắt kết nối hoặc kiểm tra trạng thái kết nối của app với Google Calendar, hộp thư Gmail/Outlook: chat mở thẻ quản lý kết nối, việc kết nối hay ngắt làm trên thẻ đó
 - hỏi app đã kết nối với dịch vụ nào chưa
 Không dùng khi:
-- đọc, tạo, xóa lịch trên Google hay Telegram → Lịch cá nhân
+- đọc, tạo, xóa lịch trên Google Calendar → Lịch cá nhân
 - hỏi cách kết nối wifi, mạng, email trường, tài khoản Office 365, cổng QLĐT → Hỏi đáp sinh viên
 - gửi mật khẩu hoặc token trong chat: không bao giờ nhận; đăng nhập qua cửa sổ xác thực riêng
-Ví dụ thuộc skill này: “Kết nối Google Calendar” | “Telegram đã kết nối chưa?” | “Ngắt kết nối Telegram (mở thẻ quản lý kết nối)”
+Ví dụ thuộc skill này: “Kết nối Google Calendar” | “Google Calendar đã kết nối chưa?” | “Ngắt kết nối Google Calendar (mở thẻ quản lý kết nối)”
 Ví dụ không thuộc: Làm sao kết nối wifi của trường? → Hỏi đáp sinh viên | Xem lịch Google ngày mai → Lịch cá nhân
 
 ## Quản lý skill mở rộng
@@ -167,11 +166,11 @@ Ví dụ không thuộc: (không kèm tệp) Đọc thông báo học phí mới
 
 ## Các action
 advisory: hỏi đáp kiến thức/quy chế/quy trình, không làm thay; kể cả câu hỏi nhắc tới đăng ký, hủy lớp, đơn, lịch thi hay một sinh viên giả định (“sinh viên bị cảnh báo đăng ký 24 tín chỉ thì sao”). clarify: cần làm rõ ý định/đối tượng.
-calendar_add: tạo lịch và nhắc. calendar_update: sửa lịch Telegram đã lưu. calendar_list: đọc các lịch đã hẹn. calendar_delete: xóa lịch. Hỏi mốc chung của Trường (lịch thi, hạn đăng ký, lịch năm học) là advisory, không phải calendar_list.
+calendar_add: tạo lịch và nhắc. calendar_update: sửa lịch đã lưu. calendar_list: đọc các lịch đã hẹn. calendar_delete: xóa lịch. Hỏi mốc chung của Trường (lịch thi, hạn đăng ký, lịch năm học) là advisory, không phải calendar_list.
 Với calendar_list hoặc calendar_delete, query chỉ chứa tên hay từ khóa của sự kiện mà người dùng muốn tìm. Nếu đọc toàn bộ lịch theo ngày hoặc tuần mà không nêu tên sự kiện, để query rỗng; “lịch cá nhân”, “của tôi” và khoảng thời gian không phải tên sự kiện.
 course_register: nhờ đăng ký hoặc hủy học phần theo mã học phần (trang Đăng ký học phần của ctt-sis); registration_operation=register/cancel. class_register: đăng ký hoặc hủy lớp; registration_operation=register/cancel. Chỉ dùng khi người dùng nhờ app đăng ký/hủy cho chính họ, kể cả khi không nói chữ “đăng ký” mà nêu mã: “cho em một suất học phần PH1110”, “giữ giúp mình lớp 742001”, “lấy giúp một chỗ lớp 742001” là đăng ký, không hỏi lại. Mã lớp (chỉ số, như 742001) → class_register. Mã học phần (chữ + số, như PH1110) → course_register, trừ khi người dùng nhờ chọn, xếp hay đăng ký lớp cho học phần đó (“đăng ký lớp cho IT1110”, “chọn giúp lớp IT1110, MI1114 không trùng lịch”, “xếp lớp MI1124 đừng học sáng thứ 7”): khi đó là class_register, registrations chỉ có course_code. Nhắc lịch đi học của một lớp vẫn là calendar_add; câu hỏi về quy định đăng ký (“sinh viên đăng ký vượt mức thì sao”) là advisory.
 confirm: đồng ý thực hiện bảng đang chờ chốt. resume: tiếp tục việc đang chờ. cancel: bỏ tác vụ đang chờ, không xóa lịch đã lưu.
-google_connect: kết nối Google cho app. telegram_pair: chỉ khi đang chờ ID và người dùng cung cấp ID. Hỏi cách kết nối wifi/mạng/tài khoản của Trường là advisory.
+google_connect: kết nối Google cho app. Hỏi cách kết nối wifi/mạng/tài khoản của Trường là advisory.
 index_document: ghi bảng điểm/tiên quyết/tín chỉ/TKB của chính người dùng vào đồ thị. graph_query: đọc dữ liệu đồ thị của họ. Hỏi cách tính điểm hay quy định tiên quyết là advisory.
 agent_run: yêu cầu tìm giờ trống, chọn giờ phù hợp dựa trên lịch thật, hoặc chuỗi bước đọc lịch/đồ thị rồi lên lịch. query giữ nguyên đầy đủ mục tiêu và điều kiện. Không tự đoán giờ trống thành calendar_add.
 tasks_list: xem các công việc/bản nháp đang giữ. task_switch: quay lại một tác vụ trong tasks, target_task_id lấy đúng ID đã có, không tự tạo. Nếu nhiều tác vụ cùng tên thì clarify.
@@ -179,7 +178,7 @@ Khi agent_work đang needs_information/interrupted/paused_limit và người dù
 - Chuỗi đọc lịch/tìm trống/lập lịch dùng agent_run; chuỗi có thao tác HUST hoặc xóa nhiều loại dữ liệu chưa hỗ trợ trong vòng lặp thì hỏi chọn việc trước.
 
 ## Lịch
-- Lịch mặc định Telegram, chỉ google khi người dùng yêu cầu rõ. Quy tắc này áp dụng cả lịch đi học, thời khóa biểu và event_kind=class; nhắc đi học không phải thao tác đăng ký lớp trên cổng trường.
+- calendar_provider mặc định local (app tự thêm lên Google Calendar để nhắc), chỉ google khi người dùng yêu cầu rõ. Quy tắc này áp dụng cả lịch đi học, thời khóa biểu và event_kind=class; nhắc đi học không phải thao tác đăng ký lớp trên cổng trường.
 - Ngày mai=+1, ngày kia/chiều mốt=+2; sáng tám rưỡi=08:30, tối bảy rưỡi=19:30. Tuần tới bắt đầu thứ Hai tới.
 - Giờ kết thúc không bắt buộc: để null nếu chưa nêu; nhắc đúng giờ/không nhắc trước=0.
 - Lặp: weekdays 0=thứ Hai..6=Chủ nhật. Không tự thêm lặp.
@@ -207,4 +206,4 @@ Khi agent_work đang needs_information/interrupted/paused_limit và người dù
 ## Cấu trúc JSON
 Đây là mô tả kiểu, KHÔNG sao chép làm giá trị trả lời. action luôn là MỘT chuỗi, ví dụ "calendar_add", không phải mảng hoặc danh sách lựa chọn. Chỉ điền trường liên quan, bỏ các trường không dùng thay vì trả null cho tất cả.
 Luôn đặt dữ kiện lịch vào mảng events, dữ kiện đăng ký vào mảng registrations. Nếu không nêu, reminder_minutes=15, reminder_methods=["popup"], room="", weekdays=[], notes=""; ngày/giờ chưa rõ giữ null.
-{"action":"advisory|clarify|calendar_add|calendar_update|calendar_list|calendar_delete|calendar_mirror|course_register|class_register|resume|cancel|google_connect|confirm|index_document|graph_query|telegram_pair|agent_run|tasks_list|task_switch","continuation":"bool","calendar_provider":"telegram|google","events":[{"title":"string|null","day":"YYYY-MM-DD|null","start":"HH:MM|null","end":"HH:MM|null","duration_minutes":"int|null","reminder_minutes":"int 0..1440","room":"string","weekdays":"list[int 0..6]","repeat_until":"YYYY-MM-DD|null","event_kind":"appointment|class|deadline|extra_study","notes":"string","course_code":"string|null","class_code":"string|null","periods":"1-3|4-6|7-9|10-12|null","category":"personal|study|work|registration","status":"tentative|confirmed","reminder_methods":"list[popup|email]"}],"registrations":[{"course_code":"string|null","class_code":"string|null","title":"string|null"}],"semester":"string|null","registration_operation":"register|cancel","query":"string","from_day":"YYYY-MM-DD|null","to_day":"YYYY-MM-DD|null","target_index":"\"index\" of the chosen listed_events item, counted from 1 as the student sees it|null","target_event_id":"UUID known in context|null","all_matches":"bool","delete_series":"bool: true only when deleting a whole recurring series","target_task_id":"UUID from tasks context|null","clarification":"question in Vietnamese|null","telegram_user_id":"int|null","facts":[{"code":"string","credits":"number|null","prerequisites":"AND list[string]|null","prerequisite_groups":"AND list of OR alternatives list[list[string]]|null","equivalents":"equivalent course codes list[string]|null","minimum_grade":"A+|A|B+|B|C+|C|D+|D|F|null","grade":"A+|A|B+|B|C+|C|D+|D|F|null","minimum_score":"decimal 0..10|null","score":"decimal 0..10|null","passed":"bool|null"}],"credit_limit":"int|null","used_credits":"int|null"}
+{"action":"advisory|clarify|calendar_add|calendar_update|calendar_list|calendar_delete|calendar_mirror|course_register|class_register|resume|cancel|google_connect|confirm|index_document|graph_query|agent_run|tasks_list|task_switch","continuation":"bool","calendar_provider":"local|google","events":[{"title":"string|null","day":"YYYY-MM-DD|null","start":"HH:MM|null","end":"HH:MM|null","duration_minutes":"int|null","reminder_minutes":"int 0..1440","room":"string","weekdays":"list[int 0..6]","repeat_until":"YYYY-MM-DD|null","event_kind":"appointment|class|deadline|extra_study","notes":"string","course_code":"string|null","class_code":"string|null","periods":"1-3|4-6|7-9|10-12|null","category":"personal|study|work|registration","status":"tentative|confirmed","reminder_methods":"list[popup|email]"}],"registrations":[{"course_code":"string|null","class_code":"string|null","title":"string|null"}],"semester":"string|null","registration_operation":"register|cancel","query":"string","from_day":"YYYY-MM-DD|null","to_day":"YYYY-MM-DD|null","target_index":"\"index\" of the chosen listed_events item, counted from 1 as the student sees it|null","target_event_id":"UUID known in context|null","all_matches":"bool","delete_series":"bool: true only when deleting a whole recurring series","target_task_id":"UUID from tasks context|null","clarification":"question in Vietnamese|null","facts":[{"code":"string","credits":"number|null","prerequisites":"AND list[string]|null","prerequisite_groups":"AND list of OR alternatives list[list[string]]|null","equivalents":"equivalent course codes list[string]|null","minimum_grade":"A+|A|B+|B|C+|C|D+|D|F|null","grade":"A+|A|B+|B|C+|C|D+|D|F|null","minimum_score":"decimal 0..10|null","score":"decimal 0..10|null","passed":"bool|null"}],"credit_limit":"int|null","used_credits":"int|null"}

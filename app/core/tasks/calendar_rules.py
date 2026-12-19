@@ -163,7 +163,7 @@ def simple_calendar(text: str, now: datetime) -> Intent | None:
                 return None
         hours = converted
     elif any(1 <= hour <= 9 and len(clock[1]) == 1 for hour, clock in zip(hours, clocks)):
-        clarification = Intent(action='clarify', calendar_provider='telegram',
+        clarification = Intent(action='clarify', calendar_provider='local',
             clarification='Bạn muốn giờ đó vào buổi sáng hay buổi chiều hoặc tối?',
             events=[EventDraft(title=title, day=day, reminder_minutes=minutes)])
         if len(clocks) == 1:
@@ -182,7 +182,7 @@ def simple_calendar(text: str, now: datetime) -> Intent | None:
     end = time(hours[1], int(clocks[1][2] or 0)) if len(clocks) == 2 else None
     if end is not None and end <= start:
         return None
-    return Intent(action='calendar_add', calendar_provider='telegram', events=[EventDraft(title=title, day=day, start=start, end=end, reminder_minutes=minutes)])
+    return Intent(action='calendar_add', calendar_provider='local', events=[EventDraft(title=title, day=day, start=start, end=end, reminder_minutes=minutes)])
 
 
 def explicit_calendar_dates(text: str, now: datetime) -> Intent | None:
@@ -290,7 +290,7 @@ def calendar_followup(text, state, now):
         event.end = None
     if day_reply: event.day = now.date() + timedelta(days=value == 'ngay mai')
     intent.continuation = True
-    return intent
+    return intent
 
 
 def partial_calendar(text, now):
@@ -312,15 +312,15 @@ def partial_calendar(text, now):
         hour = int(missing_title[2])
         day = now.date() + timedelta(days=missing_title[1] == 'ngay mai')
         if 1 <= hour <= 9 and len(missing_title[2]) == 1:
-            clarification = Intent(action='clarify', calendar_provider='telegram',
+            clarification = Intent(action='clarify', calendar_provider='local',
                 clarification='Bạn muốn giờ đó vào buổi sáng hay buổi chiều hoặc tối?',
                 events=[EventDraft(day=day)])
             clarification._ambiguous_time = (hour, int(missing_title[3] or 0))
             return clarification
-        return Intent(action='calendar_add', calendar_provider='telegram', events=[
+        return Intent(action='calendar_add', calendar_provider='local', events=[
             EventDraft(day=day, start=time(hour, int(missing_title[3] or 0)))
         ])
-    return None
+    return None
 
 
 # "10r", "7hr": the texting shorthand for "rưỡi" (half past). Unexpanded, the model read "nhắc tôi 10r nghe nhạc" as
@@ -329,7 +329,7 @@ HALF_HOUR_SHORTHAND = re.compile(r'(?<![\w:.,/])([01]?\d|2[0-3])h?r(?!\w)', re.I
 
 
 def expand_half_hours(text: str) -> str:
-    return HALF_HOUR_SHORTHAND.sub(r'\1 rưỡi', text)
+    return HALF_HOUR_SHORTHAND.sub(r'\1 rưỡi', text)
 
 
 # Whole-series wording on folded text. "Tất cả các buổi" stays a range request (all_matches).
@@ -379,7 +379,7 @@ def fix_weekdays(intent, value, state):
     event.weekdays = days
     if event.day is not None and event.day.weekday() not in days:
         event.day = None
-    return intent
+    return intent
 
 
 def merge_event_change(previous: EventDraft, change: EventDraft | None) -> EventDraft:
@@ -412,4 +412,4 @@ def stored_event_draft(event: dict) -> EventDraft:
     until = rrule_until(rule)
     if until:
         data['repeat_until'] = until.astimezone(LOCAL_TZ).date()
-    return EventDraft.model_validate(data)
+    return EventDraft.model_validate(data)

@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from app import chat_store
 from app.core.mcp import approvals, protocol, routes, server_link, server_page
 from app.main import app
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
 ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": "2026-12-20", "start": "14:00", "end": "15:00"}]}
@@ -25,7 +25,7 @@ def client():
 
 
 def titles():
-    return [event["title"] for event in telegram_calendar.all_events()]
+    return [event["title"] for event in calendar_store.all_events()]
 
 
 def call_in_background(tool: str, arguments: dict) -> tuple[threading.Thread, dict]:

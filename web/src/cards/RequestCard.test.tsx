@@ -11,7 +11,7 @@ const TEMPLATE = {
 const DRAFT = { kind: "email", to: "dt@hust.edu.vn", recipient_name: "Phòng Đào tạo", subject: "Xin phúc tra", body: "Kính gửi" };
 const PLAN = { plan_id: "p1", nonce: "n1", from: "sv@sis.hust.edu.vn", provider: "Gmail", to: "dt@hust.edu.vn",
                subject: "Xin phúc tra", body: "Kính gửi", attachments: [], summary: "Gửi 1 thư", expires_in: 600 };
-const ctx = { live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), openTelegram: vi.fn() } satisfies CardContext;
+const ctx = { live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn() } satisfies CardContext;
 
 type Reply = unknown | ((init?: RequestInit) => Response);
 function server(routes: Record<string, Reply>) {

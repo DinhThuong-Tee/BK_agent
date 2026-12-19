@@ -21,20 +21,21 @@ const stubLocation = (search = "") => vi.stubGlobal("location", { ...window.loca
 describe("ConnectionsPage", () => {
   it("shows connected services first and everything under Khám phá", async () => {
     stubLocation();
-    server({ "GET /v1/google/status?check=true": { configured: true, connected: true }, "GET /v1/telegram/status": { connected: false },
-             "GET /v1/student-requests/mail/status?check=true": { enabled: false, providers: [] } });
+    server({ "GET /v1/google/status?check=true": { configured: true, connected: true },
+             "GET /v1/student-requests/mail/status?check=true": { enabled: true, providers: [
+               { id: "gmail", label: "Gmail", configured: true, connected: false, account: "" }] } });
     render(<ConnectionsPage />);
     expect(await screen.findByText("Google Calendar")).toBeTruthy();
-    expect(screen.queryByText("Telegram")).toBeNull();
+    expect(screen.queryByText("Gmail")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: "Khám phá" }));
-    expect(screen.getByText("Telegram")).toBeTruthy();
+    expect(screen.getByText("Gmail")).toBeTruthy();
     expect(screen.getByRole("tabpanel")).toBeTruthy();
   });
 
   it("lists the mailboxes when sending is on (K3) and connects through OAuth", async () => {
     stubLocation();
     const calls = server({
-      "GET /v1/google/status?check=true": { configured: true, connected: false }, "GET /v1/telegram/status": { connected: false },
+      "GET /v1/google/status?check=true": { configured: true, connected: false },
       "GET /v1/student-requests/mail/status?check=true": { enabled: true, providers: [
         { id: "gmail", label: "Gmail", configured: true, connected: false, account: "" }] },
       "POST /v1/student-requests/mail/gmail/connect": { url: "https://login.example/authorize" },
@@ -49,7 +50,7 @@ describe("ConnectionsPage", () => {
 
   it("sends an unconfigured Google to the setup guide", async () => {
     stubLocation();
-    server({ "GET /v1/google/status?check=true": { configured: false, connected: false }, "GET /v1/telegram/status": { connected: false },
+    server({ "GET /v1/google/status?check=true": { configured: false, connected: false },
              "GET /v1/student-requests/mail/status?check=true": { enabled: false, providers: [] } });
     render(<ConnectionsPage />);
     fireEvent.click(await screen.findByRole("tab", { name: "Khám phá" }));
@@ -60,7 +61,7 @@ describe("ConnectionsPage", () => {
   it("reports the OAuth result carried back in the query string", async () => {
     stubLocation("?google=connected");
     vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
-    server({ "GET /v1/google/status?check=true": { configured: true, connected: true }, "GET /v1/telegram/status": { connected: false },
+    server({ "GET /v1/google/status?check=true": { configured: true, connected: true },
              "GET /v1/student-requests/mail/status?check=true": { enabled: false, providers: [] } });
     render(<ConnectionsPage />);
     expect(await screen.findByText("Google Calendar: Đã kết nối.")).toBeTruthy();
@@ -70,7 +71,6 @@ describe("ConnectionsPage", () => {
     stubLocation();
     const calls = server({
       "GET /v1/google/status?check=true": { configured: true, connected: false, expired: true },
-      "GET /v1/telegram/status": { connected: false },
       "GET /v1/student-requests/mail/status?check=true": { enabled: false, providers: [] },
       "POST /v1/google/connect": { url: "https://accounts.example/authorize" },
     });
@@ -86,7 +86,6 @@ describe("ConnectionsPage", () => {
     stubLocation();
     const calls = server({
       "GET /v1/google/status?check=true": { configured: true, connected: false },
-      "GET /v1/telegram/status": { connected: false },
       "GET /v1/student-requests/mail/status?check=true": { enabled: true, providers: [
         { id: "gmail", label: "Gmail", configured: true, connected: false, expired: true, account: "" }] },
       "POST /v1/student-requests/mail/gmail/disconnect": { connected: false },

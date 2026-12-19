@@ -26,10 +26,9 @@ windows_only = pytest.mark.skipif(sys.platform != "win32", reason="Windows API")
 
 def controller(tmp_path: Path, **overrides) -> tuple[Controller, Mock]:
     window = Mock()
-    state = {"paused": False, "autostart": False}
+    state = {"autostart": False}
     parts = dict(
         notify=Mock(), foreground=lambda: False, bring_forward=Mock(), state_file=tmp_path / "desktop-state.json",
-        reminders_paused=lambda: state["paused"], pause_reminders=lambda value: state.update(paused=value),
         autostart_enabled=lambda: state["autostart"], set_autostart=lambda value: state.update(autostart=value))
     parts.update(overrides)
     return Controller(window, **parts), window
@@ -65,10 +64,6 @@ def test_open_shows_maximizes_and_brings_forward(tmp_path):
 
 def test_menu_toggles(tmp_path):
     ctl, _ = controller(tmp_path)
-    ctl.toggle_reminders()
-    assert ctl.reminders_paused() is True
-    ctl.toggle_reminders()
-    assert ctl.reminders_paused() is False
     ctl.toggle_autostart()
     assert ctl.autostart_enabled() is True
 
@@ -83,12 +78,8 @@ def test_tray_menu_has_the_planned_items(tmp_path):
     ctl, _ = controller(tmp_path)
     icon = shell_icon(ctl)
     labels = [item.text for item in icon.menu.items if item.text and not item.text.startswith("- ")]  # no separators
-    assert labels == ["Mở BK-Agent", "Tạm dừng nhắc lịch", "Chạy cùng Windows", "Thoát hẳn"]
+    assert labels == ["Mở BK-Agent", "Chạy cùng Windows", "Thoát hẳn"]
     assert icon.menu.items[0].default
-    paused = next(item for item in icon.menu.items if item.text == "Tạm dừng nhắc lịch")
-    assert paused.checked is False
-    ctl.toggle_reminders()
-    assert paused.checked is True
 
 
 def shell_icon(ctl):
@@ -149,20 +140,6 @@ def test_a_broken_listener_never_breaks_the_turn():
 
 
 # --- pause reminders -----------------------------------------------------------------------------------------------
-
-def test_paused_reminders_send_nothing():
-    from app.skill_runtime.personal_calendar import telegram_calendar
-
-    with patch.object(telegram_calendar, "tick") as tick:
-        telegram_calendar.pause_reminders(True)
-        try:
-            telegram_calendar.step()
-            tick.assert_not_called()
-        finally:
-            telegram_calendar.pause_reminders(False)
-        telegram_calendar.step()
-        tick.assert_called_once()
-
 
 # --- start with Windows --------------------------------------------------------------------------------------------
 

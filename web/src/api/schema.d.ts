@@ -1126,108 +1126,6 @@ export interface paths {
         patch: operations["set_enabled_v1_skills__skill_id__patch"];
         trace?: never;
     };
-    "/v1/telegram/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Status */
-        get: operations["status_v1_telegram_status_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/delivery-review/acknowledgements": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Acknowledge Delivery */
-        post: operations["acknowledge_delivery_v1_telegram_delivery_review_acknowledgements_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/setup": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Setup */
-        post: operations["setup_v1_telegram_setup_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/pair": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Pair */
-        post: operations["pair_v1_telegram_pair_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/test": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Test Notification */
-        post: operations["test_notification_v1_telegram_test_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/telegram/disconnect": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Disconnect */
-        post: operations["disconnect_v1_telegram_disconnect_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/calendar/classes.ics": {
         parameters: {
             query?: never;
@@ -1563,7 +1461,7 @@ export interface paths {
         put?: never;
         /**
          * Lịch cá nhân: reminder_channels
-         * @description Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa, vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.
+         * @description Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới nào đã có trên Google, nào chưa nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa, vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.
          */
         post: operations["tool_personal_calendar_reminder_channels"];
         delete?: never;
@@ -1963,7 +1861,7 @@ export interface paths {
         put?: never;
         /**
          * Lịch cá nhân: draft_google_copy (bản nháp)
-         * @description Lập bản nháp đưa lịch nhắc đã lưu trên máy (chỉ nhắc qua Telegram) lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. App hiện bảng và thẻ «Cho phép một lần», KHÔNG tự gửi; Google chưa kết nối thì thẻ mời đăng nhập.
+         * @description Lập bản nháp đưa lịch nhắc đã lưu trên máy mà chưa có trên Google lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. App hiện bảng và thẻ «Cho phép một lần», KHÔNG tự gửi; Google chưa kết nối thì thẻ mời đăng nhập.
          */
         post: operations["draft_personal_calendar_draft_google_copy"];
         delete?: never;
@@ -2239,7 +2137,7 @@ export interface components {
              */
             delete_series: boolean;
             /** Calendar Provider */
-            calendar_provider?: ("telegram" | "google") | null;
+            calendar_provider?: ("local" | "google") | null;
         };
         /** ChatRequest */
         ChatRequest: {
@@ -2287,7 +2185,7 @@ export interface components {
             /** Generated By */
             generated_by: string;
             /** Actions */
-            actions?: (components["schemas"]["SkillBadge"] | components["schemas"]["UserSkillBadge"] | components["schemas"]["RequestFormAction"] | components["schemas"]["MessageDraftAction"] | components["schemas"]["ManagerAction"] | components["schemas"]["ConnectTelegramAction"] | components["schemas"]["ConnectGoogleAction"] | components["schemas"]["SetupGoogleAction"] | components["schemas"]["ConfirmDraftAction"] | components["schemas"]["PendingDraftAction"] | components["schemas"]["QuickRepliesAction"] | components["schemas"]["RouteMapAction"] | components["schemas"]["RouteOriginPickerAction"] | components["schemas"]["ScriptRunAction"] | components["schemas"]["FileDownloadAction"] | components["schemas"]["McpCallAction"] | components["schemas"]["AskUserAction"])[];
+            actions?: (components["schemas"]["SkillBadge"] | components["schemas"]["UserSkillBadge"] | components["schemas"]["RequestFormAction"] | components["schemas"]["MessageDraftAction"] | components["schemas"]["ManagerAction"] | components["schemas"]["ConnectGoogleAction"] | components["schemas"]["SetupGoogleAction"] | components["schemas"]["ConfirmDraftAction"] | components["schemas"]["PendingDraftAction"] | components["schemas"]["QuickRepliesAction"] | components["schemas"]["RouteMapAction"] | components["schemas"]["RouteOriginPickerAction"] | components["schemas"]["ScriptRunAction"] | components["schemas"]["FileDownloadAction"] | components["schemas"]["McpCallAction"] | components["schemas"]["AskUserAction"])[];
             /** Task Status */
             task_status?: string | null;
             /** Links */
@@ -2405,14 +2303,6 @@ export interface components {
              */
             return_to: "/" | "/connections";
         };
-        /** ConnectTelegramAction */
-        ConnectTelegramAction: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            type: "connect_telegram";
-        };
         /**
          * ConversationLabel
          * @description What the student changes on a conversation; a field left out stays, a blank title is the first question again.
@@ -2507,13 +2397,6 @@ export interface components {
         DeleteProject: {
             /** Name */
             name: string;
-        };
-        /** DeliveryAcknowledgement */
-        DeliveryAcknowledgement: {
-            /** Event Id */
-            event_id: string;
-            /** Occurrence */
-            occurrence: string;
         };
         /**
          * DraftChange
@@ -2864,11 +2747,6 @@ export interface components {
             thinking?: ("auto" | "enabled" | "disabled") | null;
             /** Timeout Seconds */
             timeout_seconds?: number | null;
-        };
-        /** Pair */
-        Pair: {
-            /** User Id */
-            user_id?: number | null;
         };
         /** Param */
         Param: {
@@ -3363,8 +3241,6 @@ export interface components {
              */
             external?: boolean | null;
         };
-        /** Setup */
-        Setup: Record<string, never>;
         /** SetupGoogleAction */
         SetupGoogleAction: {
             /**
@@ -5775,177 +5651,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    status_v1_telegram_status_get: {
-        parameters: {
-            query?: {
-                from_day?: string | null;
-                to_day?: string | null;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    acknowledge_delivery_v1_telegram_delivery_review_acknowledgements_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeliveryAcknowledgement"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    setup_v1_telegram_setup_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Setup"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    pair_v1_telegram_pair_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Pair"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    test_notification_v1_telegram_test_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    disconnect_v1_telegram_disconnect_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
                 };
             };
         };

@@ -18,7 +18,7 @@ import pytest
 from app import chat_store
 from app.core.chat import api as chat_api
 from app.core.tasks import intents as task_intents
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -34,15 +34,14 @@ def dialogue(tmp_path, monkeypatch):
     monkeypatch.setattr(chat_store, 'DB_PATH', tmp_path / 'chat.db')
     monkeypatch.setattr(chat_store, 'postgres_url', lambda: '')
     monkeypatch.setattr(private_graph, 'DB_PATH', tmp_path / 'graph.db')
-    monkeypatch.setattr(telegram_calendar, 'DB_PATH', tmp_path / 'calendar.db')
-    monkeypatch.setattr(telegram_calendar, 'is_connected', lambda: True)
+    monkeypatch.setattr(calendar_store, 'DB_PATH', tmp_path / 'calendar.db')
     monkeypatch.setattr(private_graph, 'schedule', lambda: [])
     monkeypatch.setattr(private_graph, 'detect_schedule_conflict', lambda *args: [])
     monkeypatch.setattr(task_intents, 'settings', SimpleNamespace(intent_api_key=None, intent_local_fast_path=True))
     clock = [NOW]
     monkeypatch.setattr('app.core.tasks.task_agent.now_local', lambda: clock[0])
     writes = []
-    monkeypatch.setattr(telegram_calendar, 'save_events', lambda events, update=False: writes.append(events))
+    monkeypatch.setattr(calendar_store, 'save_events', lambda events, update=False: writes.append(events))
     session = uuid4()
     agent = [TaskAgent()]
     seen = set()
@@ -368,7 +367,7 @@ def test_uncertain_failure_is_not_replayed(dialogue, title):
         dialogue.writes.append('possibly committed')
         raise RuntimeError('simulated lost response')
 
-    with patch.object(telegram_calendar, 'save_events', side_effect=write_then_fail):
+    with patch.object(calendar_store, 'save_events', side_effect=write_then_fail):
         first = dialogue.ask('ok', request_id=request_id, draft_id=draft_id,
                              expected_branch='confirm', expect_write=True)
         repeated = dialogue.ask('ok', request_id=request_id, draft_id=draft_id, expected_branch='replay')

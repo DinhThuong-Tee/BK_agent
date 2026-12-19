@@ -103,7 +103,7 @@ async def call_draft(server: dict, tool: dict, arguments: dict, url: str, body: 
         return result(message_id, tool_text(DECLINED_TEXT.format(why=_why(answer), done="thực hiện"), failed=True))
     outcome = pending.outcome or {}
     # The receipt as the chat shows it; only a run that failed or whose outcome is unknown is an error (a saved
-    # reminder whose Telegram is not connected yet says so, and is saved).
+    # event that Google did not take says so, and is saved).
     failed = outcome.get("status") in FAILED_STATUSES
     return result(message_id, tool_text(outcome.get("text") or "Đã thực hiện.", failed=failed))
 

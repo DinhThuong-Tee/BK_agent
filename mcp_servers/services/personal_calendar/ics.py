@@ -12,7 +12,7 @@ import re
 from datetime import datetime, timezone
 
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET, now_local
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
 
@@ -27,7 +27,7 @@ CLOCK = re.compile(r"^\d{2}:\d{2}(?::\d{2})?$")
 
 def class_events() -> list[dict]:
     """Buổi học đã lưu trên máy (hồ sơ học tập và lịch nhắc), bỏ bản trùng; điểm vá cho test."""
-    events = {event["id"]: event for event in [*private_graph.schedule(), *telegram_calendar.all_events()]
+    events = {event["id"]: event for event in [*private_graph.schedule(), *calendar_store.all_events()]
               if event.get("id")}
     return sorted((event for event in events.values() if is_class_event(event)),
                   key=lambda event: (str(event.get("day")), str(event.get("start")), str(event.get("title"))))

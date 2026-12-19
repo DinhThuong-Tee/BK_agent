@@ -261,7 +261,7 @@ def event_body(event: dict) -> dict:
     }
     if event.get("recurrence"):
         body["recurrence"] = list(event["recurrence"])
-        # Single occurrences deleted from a Telegram series that is mirrored here (excluded_starts, local time).
+        # Single occurrences deleted from a saved series that is mirrored here (excluded_starts, local time).
         skipped = sorted({datetime.fromisoformat(value).astimezone(LOCAL_TZ).strftime("%Y%m%dT%H%M%S")
                           for value in event.get("excluded_starts", [])})
         if skipped:

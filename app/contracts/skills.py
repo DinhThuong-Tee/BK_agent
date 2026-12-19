@@ -18,7 +18,6 @@ class SkillPermission(StrEnum):
     MEMORY_WRITE = "memory:write"
     SCHEDULE_READ = "schedule:read"
     SCHEDULE_WRITE = "schedule:write"
-    TELEGRAM_SEND = "telegram:send"
     GOOGLE_CALENDAR = "google-calendar:write"
     MAIL_SEND = "mail:send"
     GRADES_READ = "grades:read"

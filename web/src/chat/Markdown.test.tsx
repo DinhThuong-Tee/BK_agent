@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import { ErrorBoundary } from "../App";
 import type { ChatAnswer } from "../api/chat";
 import { linkPolicy, Markdown, normaliseLink } from "./Markdown";
-import { formatOccurrence } from "./Telegram";
 
 const answer = (fields: Partial<ChatAnswer>): ChatAnswer => ({
   answer: "", citations: [], generated_by: "deepseek", actions: [], task_status: null,
@@ -51,10 +50,6 @@ describe("Markdown links", () => {
 });
 
 describe("render errors", () => {
-  it("shows a bad delivery date as it came instead of throwing (F102)", () => {
-    expect(formatOccurrence("không phải ngày")).toBe("không phải ngày");
-  });
-
   it("shows a way back instead of a blank page (F102)", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     const Broken = () => { throw new Error("hỏng"); };

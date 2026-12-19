@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 
@@ -32,7 +32,7 @@ def test_other_sessions_draft_id_cannot_confirm_own_or_other_draft(tmp_path):
          patch.object(chat_store, 'postgres_url', return_value=''), \
          patch.object(task_intents, 'settings', SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)), \
          patch('app.core.tasks.task_agent.now_local', return_value=now), \
-         patch.object(telegram_calendar, 'save_events') as save:
+         patch.object(calendar_store, 'save_events') as save:
         chat_store.put_state(a, {'pending': pending_a, 'history': [], 'listed': []})
         chat_store.put_state(b, {'pending': pending_b, 'history': [], 'listed': []})
         result = TaskAgent().handle(ChatRequest(question='ok', session_id=a, request_id=uuid4(), draft_id=pending_b['id']))

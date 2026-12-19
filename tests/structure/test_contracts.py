@@ -45,7 +45,7 @@ class ContractTests(unittest.TestCase):
         metadata = SkillMetadata(
             id="schedule-reminder", version="1.0.0", name="Nhắc lịch",
             description="Tạo nhắc lịch sau khi sinh viên duyệt bản xem trước.",
-            permissions=[SkillPermission.SCHEDULE_WRITE, SkillPermission.TELEGRAM_SEND],
+            permissions=[SkillPermission.SCHEDULE_WRITE],
             publisher="builtin", content_hash="a" * 64,
         )
         self.assertEqual(SkillMetadata.model_validate_json(metadata.model_dump_json()), metadata)

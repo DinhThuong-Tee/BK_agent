@@ -9,7 +9,7 @@ from uuid import uuid4
 from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.core.tasks import calendar_rules
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -28,7 +28,7 @@ class LocalCalendarTests(unittest.TestCase):
             result = task_intents.extract('Tạo lịch cá nhân: 10h30 ngày mai thông báo tôi đi họp với thầy', {}, self.now)
         ai.assert_not_called()
         self.assertEqual(result.action, 'calendar_add')
-        self.assertEqual(result.calendar_provider, 'telegram')
+        self.assertEqual(result.calendar_provider, 'local')
         event = result.events[0]
         self.assertEqual(event.day.isoformat(), '2026-10-23')
         self.assertEqual(event.start.isoformat(), '10:30:00')
@@ -83,7 +83,7 @@ class LocalCalendarTests(unittest.TestCase):
     def test_followups_and_saved_event_updates_do_not_duplicate_calendar(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            with patch.object(chat_store, 'DB_PATH', root / 'chat.sqlite3'), patch.object(private_graph, 'DB_PATH', root / 'graph.sqlite3'), patch.object(telegram_calendar, 'DB_PATH', root / 'telegram.sqlite3'), patch.object(telegram_calendar, 'is_connected', return_value=True), patch('app.core.tasks.task_agent.now_local', return_value=self.now), patch.object(task_intents, 'OpenAI') as ai:
+            with patch.object(chat_store, 'DB_PATH', root / 'chat.sqlite3'), patch.object(private_graph, 'DB_PATH', root / 'graph.sqlite3'), patch.object(calendar_store, 'DB_PATH', root / 'telegram.sqlite3'), patch('app.core.tasks.task_agent.now_local', return_value=self.now), patch.object(task_intents, 'OpenAI') as ai:
                 session = uuid4()
                 def say(text):
                     pending = chat_store.get_state(str(session)).get('pending')
@@ -94,14 +94,14 @@ class LocalCalendarTests(unittest.TestCase):
                 self.assertIn('ngày', result.answer)
                 self.assertEqual(say('hôm nay').task_status, 'awaiting_confirmation')
                 self.assertEqual(say('chốt lịch').task_status, 'done')
-                saved = telegram_calendar.all_events()[0]
+                saved = calendar_store.all_events()[0]
                 result = say('nhắc đúng giờ')
                 self.assertEqual(result.task_status, 'awaiting_confirmation')
                 self.assertIn('Đúng giờ', result.answer)
-                self.assertEqual(telegram_calendar.all_events()[0]['reminder_minutes'], 15)
+                self.assertEqual(calendar_store.all_events()[0]['reminder_minutes'], 15)
                 self.assertEqual(say('dời đến 18h30').task_status, 'awaiting_confirmation')
                 self.assertEqual(say('chốt lịch').task_status, 'done')
-                events = telegram_calendar.all_events()
+                events = calendar_store.all_events()
                 self.assertEqual(len(events), 1)
                 self.assertEqual(events[0]['id'], saved['id'])
                 self.assertEqual(events[0]['start'], '18:30:00')
@@ -109,8 +109,8 @@ class LocalCalendarTests(unittest.TestCase):
                 self.assertEqual(events[0]['reminder_minutes'], 0)
                 self.assertEqual(say('nhắc trước 5p').task_status, 'awaiting_confirmation')
                 self.assertEqual(say('chốt lịch').task_status, 'done')
-                self.assertEqual(len(telegram_calendar.all_events()), 1)
-                self.assertEqual(telegram_calendar.all_events()[0]['reminder_minutes'], 5)
+                self.assertEqual(len(calendar_store.all_events()), 1)
+                self.assertEqual(calendar_store.all_events()[0]['reminder_minutes'], 5)
                 self.assertEqual(len(private_graph.schedule()), 1)
                 ai.assert_not_called()
 
@@ -120,19 +120,18 @@ class LocalCalendarTests(unittest.TestCase):
             task_intents.extract('Tạo lịch cá nhân: 10h30 ngày mai họp', {}, self.now, image_text='extra information in image')
         ai.assert_called_once()
 
-    def test_draft_confirm_and_telegram_setup_continue_without_ai(self):
+    def test_draft_and_confirm_continue_without_ai(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            with patch.object(chat_store, 'DB_PATH', root / 'chat.sqlite3'), patch.object(private_graph, 'DB_PATH', root / 'graph.sqlite3'), patch.object(telegram_calendar, 'DB_PATH', root / 'telegram.sqlite3'), patch.object(telegram_calendar, 'TOKEN_FILE', root / 'legacy.bin'), patch.object(telegram_calendar, 'RECIPIENT_FILE', root / 'recipient.json'), patch('app.core.tasks.task_agent.now_local', return_value=self.now), patch.object(task_intents, 'OpenAI') as ai:
+            with patch.object(chat_store, 'DB_PATH', root / 'chat.sqlite3'), patch.object(private_graph, 'DB_PATH', root / 'graph.sqlite3'), patch.object(calendar_store, 'DB_PATH', root / 'telegram.sqlite3'), patch('app.core.tasks.task_agent.now_local', return_value=self.now), patch.object(task_intents, 'OpenAI') as ai:
                 session = uuid4()
                 result = TaskAgent().handle(ChatRequest(question='Tạo lịch cá nhân: 10h30 ngày mai thông báo tôi đi họp với thầy', session_id=session, request_id=uuid4()))
                 self.assertEqual(result.task_status, 'awaiting_confirmation')
-                self.assertEqual(len(telegram_calendar.all_events()), 0)
+                self.assertEqual(len(calendar_store.all_events()), 0)
                 result = TaskAgent().handle(ChatRequest(question='Chốt lịch', session_id=session, request_id=uuid4(),
                                                        draft_id=chat_store.get_state(str(session))['pending']['id']))
-                self.assertEqual(result.task_status, 'setup_required')
-                self.assertIn('@bk_copilot_bot', result.answer)
-                self.assertEqual(len(telegram_calendar.all_events()), 1)
+                self.assertEqual(result.task_status, 'done')
+                self.assertEqual(len(calendar_store.all_events()), 1)
                 ai.assert_not_called()
 
 

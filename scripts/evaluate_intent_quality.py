@@ -21,11 +21,11 @@ from app.core.settings import settings
 NOW = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
 EVENT = {'title': 'Thảo luận sách', 'day': '2026-10-24', 'start': '10:00', 'end': '11:00', 'reminder_minutes': 20}
 DRAFT = {'pending': {'id': '00000000-0000-4000-8000-000000000001', 'awaiting_confirmation': True,
-                    'intent': {'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [EVENT]}}}
-SAVED = {'last_calendar_intent': {'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [EVENT]},
+                    'intent': {'action': 'calendar_add', 'calendar_provider': 'local', 'events': [EVENT]}}}
+SAVED = {'last_calendar_intent': {'action': 'calendar_add', 'calendar_provider': 'local', 'events': [EVENT]},
          'last_calendar_event_id': '00000000-0000-4000-8000-000000000002'}
-LISTED = {'listed': [{'id': 'fake-1', 'title': 'Khám răng', 'start': {'dateTime': '2026-10-24T09:00:00+07:00'}, 'calendar_provider': 'telegram'},
-                     {'id': 'fake-2', 'title': 'Đá bóng', 'start': {'dateTime': '2026-10-24T19:30:00+07:00'}, 'calendar_provider': 'telegram'}]}
+LISTED = {'listed': [{'id': 'fake-1', 'title': 'Khám răng', 'start': {'dateTime': '2026-10-24T09:00:00+07:00'}, 'calendar_provider': 'local'},
+                     {'id': 'fake-2', 'title': 'Đá bóng', 'start': {'dateTime': '2026-10-24T19:30:00+07:00'}, 'calendar_provider': 'local'}]}
 TIMETABLE = ('Thời khóa biểu học kỳ 20261 (ảnh chụp)\nThứ 2 | 07:00-09:00 | IT1110 Tin học đại cương | D9-301\n'
              'Thứ 4 | 13:00-15:00 | MI1114 Giải tích I | D3-201')
 NOTICE = ('THÔNG BÁO về việc nộp học phí học kỳ 20261. Sinh viên nộp học phí trước ngày 15/11/2026 qua tài khoản '
@@ -43,7 +43,7 @@ CASES = [
     # The app cancels this one locally (explicit_control); the case checks the model reads it the same way.
     ('clear_cancel', 'Thôi, không làm nữa', DRAFT, {'action': 'cancel'}),
     ('saved_event_reference', 'Buổi đó chuyển sang chín giờ tối, nhắc mình trước năm phút là ổn', SAVED, {'action': 'calendar_update', 'start': '21:00:00', 'reminder_minutes': 5}),
-    ('pending_missing_slot', 'Tầm chín giờ sáng, chắc bốn mươi lăm phút', {'pending': {'id': '00000000-0000-4000-8000-000000000003', 'intent': {'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [{**EVENT, 'start': None, 'end': None}]}}}, {'action': 'calendar_add', 'start': '09:00:00', 'duration_minutes': 45, 'continuation': True}),
+    ('pending_missing_slot', 'Tầm chín giờ sáng, chắc bốn mươi lăm phút', {'pending': {'id': '00000000-0000-4000-8000-000000000003', 'intent': {'action': 'calendar_add', 'calendar_provider': 'local', 'events': [{**EVENT, 'start': None, 'end': None}]}}}, {'action': 'calendar_add', 'start': '09:00:00', 'duration_minutes': 45, 'continuation': True}),
     ('ambiguous_delete', 'Hủy giúp cuộc hẹn đó nhé', LISTED, {'action': 'clarify'}),
     ('delete_by_reference', 'Bỏ buổi đứng thứ hai trong danh sách đi', LISTED, {'action': 'calendar_delete', 'target_index': 2}),
     ('negative_instruction', 'Đừng tạo lịch, mình chỉ muốn biết cách sử dụng chức năng nhắc hẹn thôi', {}, {'action': 'advisory'}),

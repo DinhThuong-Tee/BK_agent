@@ -6,8 +6,8 @@ Only this store has them; the other SQLite files (chat, skills, private graph) s
 A file made before this module has the three tables of migration 1 and no ``schema_version``: migration 1 is
 written with ``IF NOT EXISTS``, so it adopts those tables and every row in them (events, deliveries, chat
 notices, and the acknowledgements the review route adds) stays as it is. ``delivery_acknowledgements`` is not a
-migration on purpose: telegram_routes creates it on the first acknowledgement, and the review reads it only
-when it exists.
+migration on purpose: older versions created it on the first acknowledgement of a Telegram
+reminder. Nothing reads it, ``deliveries`` or ``chat_notices`` since Telegram was removed (2026-12-19).
 
 Rules for a new migration: append ``(next number, name, statements)``; never edit or renumber one already
 shipped; each statement must work on a file at the previous version. A file at a version newer than this code

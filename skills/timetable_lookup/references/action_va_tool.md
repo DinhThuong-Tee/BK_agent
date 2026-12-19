@@ -9,7 +9,7 @@ Phần chi tiết của mục «Action và tool» trong `SKILL.md`, chuyển san
   «Cho phép một lần»)
 - Bản nháp sửa theo file (`app/skill_runtime/timetable_lookup/task_refresh.py`, tool `draft_timetable_file_refresh`, TaskAgent `calendar_update`
   không gọi mô hình): bản nháp sửa phòng,
-  giờ và tuần học của các lịch nhắc Telegram của lớp (còn buổi, có mã lớp) theo file TKB, dựng lại bằng đúng đường «đưa
+  giờ và tuần học của các lịch nhắc của lớp (còn buổi, có mã lớp) theo file TKB, dựng lại bằng đúng đường «đưa
   lớp vào lịch»; giữ ID, tên, phút nhắc và bản sao Google. Lưu chỉ sau «Cho phép một lần» (danh sách nằm trong hash
   xác nhận, khóa `class_refresh`); lịch đã đổi sau khi lập nháp thì bỏ qua. Lớp hủy/không còn trong file, lớp khác số
   buổi và lớp chỉ trong hồ sơ học tập không vào nháp

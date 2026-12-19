@@ -1,7 +1,7 @@
 """Calendar mixin: drafts, reads, edits and deletes of personal reminders; self supplies default_calendar_provider.
 
-Google copies are in google_mirror.py, cancelled-class entries in class_events.py and the per-turn hooks (the channel
-of a new reminder, «vẫn tạo», «chỉ buổi này», missed reminders) in calendar_turns.py; CalendarTaskMixin brings them
+Google copies are in google_mirror.py, cancelled-class entries in class_events.py and the per-turn hooks («vẫn
+tạo», «chỉ buổi này», “ghi đè”) in calendar_turns.py; CalendarTaskMixin brings them
 into TaskAgent.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from fastapi import HTTPException
 
 from app import chat_store
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import telegram_calendar, telegram_routes
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 from app.core.tasks import calendar_rules
@@ -23,12 +23,12 @@ from app.core.timeutil import rrule_parts, rrule_until
 from app.core.tasks.helpers import (WEEKDAY_LABELS, event_description, hours_text, now_local, prepare_events,
                                    recurrence_text, reply, schedule_table)
 from app.skill_runtime.personal_calendar import calendar_preview
-from app.skill_runtime.personal_calendar.calendar_turns import (ALLOW_CONFLICT_TURN, ALSO_GOOGLE_TURN,
-                                                             ONE_OCCURRENCE_TURN, CalendarTurnsMixin)
+from app.skill_runtime.personal_calendar.calendar_turns import (ALLOW_CONFLICT_TURN, ONE_OCCURRENCE_TURN,
+                                                             CalendarTurnsMixin)
 from app.skill_runtime.personal_calendar.class_events import ClassEventsMixin
-from app.skill_runtime.personal_calendar.google_mirror import GOOGLE_OFF, GOOGLE_OFF_NOTE, GoogleMirrorMixin
+from app.skill_runtime.personal_calendar.google_mirror import GOOGLE_OFF_NOTE, NOT_ON_GOOGLE_NOTE, GoogleMirrorMixin
 
-# Listed items that are not Telegram reminders carry their origin in the listing.
+# Listed items that are not events saved on this computer carry their origin in the listing.
 SOURCE_LABELS = {"study_profile": " · hồ sơ học tập", "google": " · đã đồng bộ Google"}
 # skill_specs 7.3 E2: an edit or delete that finds nothing offers the week's listing.
 NOT_FOUND_HINT = "\nBạn có muốn xem lịch tuần này không? Nhắn “xem lịch tuần này”."
@@ -76,15 +76,13 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             if intent.query == CLASS_REFRESH_QLDT:
                 task.setdefault('class_refresh_source', 'qldt')
             return refresh(task, state, session)
-        if intent.action == 'calendar_update' and (provider != 'telegram' or any(event.event_kind == 'class' for event in intent.events)):
-            return reply('Hiện chỉ hỗ trợ sửa lịch cá nhân trên máy để nhắc qua Telegram. Chưa sửa lịch Google hoặc lịch lớp học.', 'needs_information')
-        # A study/class reminder does not imply Google Calendar. Respect the
-        # requested provider; Telegram is also valid for school schedules.
+        if intent.action == 'calendar_update' and (provider != calendar_store.LOCAL or any(event.event_kind == 'class' for event in intent.events)):
+            return reply('Hiện chỉ hỗ trợ sửa lịch cá nhân đã lưu trong app (bản trên Google Calendar được cập nhật theo). Chưa sửa lịch chỉ có trên Google hoặc lịch lớp học.', 'needs_information')
         if intent.action == "calendar_delete" and task.get("cancelled_class_events"):
             # Drafted by the registration skill after a class was cancelled on QLĐT (class_removal_draft).
             return self.remove_cancelled_classes(task, state, session)
-        if provider == 'telegram':
-            return self.telegram_calendar(intent, state, session)
+        if provider == calendar_store.LOCAL:
+            return self.local_calendar(intent, state, session)
         if intent.action == "calendar_add":
             events, missing = prepare_events(intent, task["id"], now_local(), reject_past=True, require_repeat_until=True)
             if missing:
@@ -107,7 +105,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 return reply(
                     "Bảng lịch tổng hợp học tập & cá nhân (giờ Việt Nam):\n" + self.preview_table(events) + calendar_preview.series_counts(events) + warnings + "\nNhắn 'chốt lịch' để kiểm tra lịch Google hiện tại và đồng bộ các mục mới, hoặc gửi chỉnh sửa.", "awaiting_confirmation", links=[])
         if not google_calendar.TOKEN_FILE.is_file():
-            return self.need_google(offer_telegram=intent.action == 'calendar_add')
+            return self.need_google()
         try:
             if intent.action == "calendar_add":
                 earliest = min(datetime.fromisoformat(event["day"] + "T00:00:00").replace(tzinfo=LOCAL_TZ) for event in events)
@@ -136,7 +134,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 if any(item["status"] == "unauthorized" for item in results):
                     # The draft stays: after signing in again, 'tiếp tục' sends only what is left (#73).
                     task["confirmed"] = True
-                    answer = self.need_google(offer_telegram=intent.action == 'calendar_add')
+                    answer = self.need_google()
                     answer.answer = f"Đã tạo/cập nhật {len(completed)}/{len(events)} lịch Google; phiên Google đã hết hiệu lực. " + answer.answer
                     return answer
                 failures = [item["title"] for item in results if item["status"] == "failed"]
@@ -162,7 +160,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                     return reply("Số thứ tự không có trong danh sách lịch vừa đọc. Hãy yêu cầu đọc lịch hoặc chỉ rõ tên và ngày.", "needs_information")
                 matches = [listed[intent.target_index - 1]]
                 if matches[0].get('calendar_provider'):
-                    # A number from the local listing (Telegram reminders, study profile): not a Google event ID.
+                    # A number from the local listing (saved events, study profile): not a Google event ID.
                     return reply('Danh sách vừa đọc là lịch cá nhân trên máy, không phải lịch Google. Hãy nhắn “đọc lịch Google” '
                                  'trước khi chọn số để xóa; chưa xóa lịch nào.', 'needs_information')
             else:
@@ -192,7 +190,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             if not task.get("delete_targets"):
                 task["delete_targets"] = matches
                 chat_store.put_state(session, state)
-            # Draft → confirm, as for the Telegram calendar: nothing is deleted until the student confirms
+            # Draft → confirm, as for the calendar on this computer: nothing is deleted until the student confirms
             # the exact snapshot above (a cancelled class's entries have their own draft: remove_cancelled_classes).
             if not task.get("confirmed"):
                 task["awaiting_confirmation"] = True
@@ -230,27 +228,11 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             return reply(f"{exc.detail} Công việc của bạn vẫn được giữ; nhắn “tiếp tục” khi có mạng.", "unavailable")
         except HTTPException as exc:
             if exc.status_code == 401:
-                return self.need_google(offer_telegram=intent.action == 'calendar_add')
+                return self.need_google()
             raise
 
     def google_connect(self, intent, state, session):
         return self.need_google()
-
-    def telegram_pair(self, intent, state, session):
-        if not state.get('awaiting_telegram_id') or not intent.telegram_user_id:
-            return reply('Hãy nhắn “kết nối Telegram” để bắt đầu kết nối người nhận.', 'needs_information')
-        try:
-            result = telegram_routes.pair_user(intent.telegram_user_id)
-        except HTTPException as exc:
-            return reply(str(exc.detail) + '\nBấm Kết nối Telegram để lấy liên kết Start của BK copilot (@bk_copilot_bot).', 'needs_information', [{'type': 'connect_telegram'}])
-        if not result['connected']:
-            return reply(result['message'], 'needs_information', [{'type': 'connect_telegram'}])
-        state.pop('awaiting_telegram_id', None)
-        if state.pop('calendar_saved_waiting_telegram', False):
-            return reply('Đã kết nối Telegram. Lịch của bạn đã được lưu trước đó và không cần tạo lại.')
-        if state.get('pending') and state['pending'].get('confirmed') and state['pending']['intent']['action'] in {'calendar_add', 'calendar_update'}:
-            return self.calendar(Intent.model_validate(state['pending']['intent']), state, session)
-        return reply('Đã lưu Telegram User ID và kết nối BK copilot (@bk_copilot_bot). Các lần sau sẽ dùng ID đã lưu để nhắc lịch.')
 
     def calendar_list(self, intent, state, session):
         # Reading another calendar must not replace a pending registration or draft.
@@ -261,26 +243,22 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         finally:
             state['pending'] = previous
 
-    def telegram_onboarding(self, saved=False):
-        intro = 'Đã lưu lịch cá nhân trên máy. Chưa thể gửi nhắc vì đây là lần đầu kết nối Telegram.\n' if saved else ''
-        return reply(intro + 'Mở BK copilot — @bk_copilot_bot:\n1. Bấm Kết nối Telegram để lấy liên kết mở bot, rồi bấm Start trong Telegram.\n2. Cung cấp Telegram User ID của bạn; có thể nhắn “ID: 123456789” ngay trong chat hoặc nhập vào hộp kết nối.\nNếu chưa biết ID, bấm “Lấy ID” sau khi Start. Chỉ cần kết nối một lần, ID sẽ được lưu cho các lần sau.', 'setup_required', [{'type': 'connect_telegram'}])
-
     @staticmethod
-    def not_telegram_item(item, index):
+    def not_local_item(item, index):
         source = item.get('calendar_provider')
         if source == 'study_profile':
-            return reply(f'Mục số {index} thuộc thời khóa biểu trong hồ sơ học tập, không phải lịch nhắc Telegram; chưa thay đổi gì.', 'needs_information')
+            return reply(f'Mục số {index} thuộc thời khóa biểu trong hồ sơ học tập, không phải lịch cá nhân đã lưu; chưa thay đổi gì.', 'needs_information')
         if source == 'google':
             return reply(f'Mục số {index} là lịch đã đồng bộ Google; hãy đọc và thay đổi qua lịch Google.', 'needs_information')
-        return reply('Danh sách vừa đọc thuộc Google. Hãy nhắn “đọc lịch Telegram” trước khi chọn số.', 'needs_information')
+        return reply('Danh sách vừa đọc thuộc Google. Hãy nhắn “đọc lịch cá nhân” trước khi chọn số.', 'needs_information')
 
 
     def profile_occurrences(self, begin, finish, query=''):
-        """Saved timetable/Google entries of the private graph that are not Telegram reminders."""
-        telegram_ids = {event['id'] for event in telegram_calendar.all_events()}
+        """Saved timetable/Google entries of the private graph that are not in the calendar store."""
+        saved_ids = {event['id'] for event in calendar_store.all_events()}
         result = []
         for event, source in private_graph.schedule_sources():
-            if event.get('calendar_provider') == 'telegram' or event.get('id') in telegram_ids:
+            if calendar_store.is_local(event) or event.get('id') in saved_ids:
                 continue
             if query.casefold() not in str(event.get('title', '')).casefold():
                 continue
@@ -295,14 +273,14 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         return result
 
     def resolve_listed_update(self, intent, state, task):
-        """Turn 'sửa lịch số N …' into an update of that stored Telegram event, keeping unchanged fields."""
+        """Turn 'sửa lịch số N …' into an update of that stored event, keeping unchanged fields."""
         listed = state.get('listed', [])
         if intent.target_index > len(listed):
             return None, reply('Số thứ tự không có trong danh sách vừa đọc. Hãy đọc lịch cá nhân trước.', 'needs_information')
         item = listed[intent.target_index - 1]
-        if item.get('calendar_provider') != 'telegram':
-            return None, self.not_telegram_item(item, intent.target_index)
-        stored = next((event for event in telegram_calendar.all_events() if event['id'] == item.get('local_id')), None)
+        if not calendar_store.is_local(item):
+            return None, self.not_local_item(item, intent.target_index)
+        stored = next((event for event in calendar_store.all_events() if event['id'] == item.get('local_id')), None)
         if not stored:
             return None, reply('Lịch cần sửa đã bị xóa. Hãy đọc lại lịch trước khi thay đổi; chưa sửa lịch nào.', 'needs_information')
         if stored.get('end_day') and stored['end_day'] != stored['day']:
@@ -313,7 +291,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         try:
             base = calendar_rules.stored_event_draft(stored)
             if one:
-                # "…, chỉ buổi này": that occurrence becomes a single event; the series skips it (telegram_calendar).
+                # "…, chỉ buổi này": that occurrence becomes a single event; the series skips it (calendar_store).
                 occurrence = datetime.fromisoformat(item['start']['dateTime']).astimezone(LOCAL_TZ)
                 base = base.model_copy(update={'weekdays': [], 'repeat_until': None, 'day': occurrence.date()})
                 task['one_occurrence'] = occurrence.isoformat()
@@ -330,7 +308,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                                      'events': [event.model_dump(mode='json', exclude_unset=True) for event in intent.events]}
         return resolved, None
 
-    def telegram_calendar(self, intent, state, session):
+    def local_calendar(self, intent, state, session):
         task = state['pending']
         if intent.action == 'calendar_update' and intent.target_index:
             intent, problem = self.resolve_listed_update(intent, state, task)
@@ -338,13 +316,11 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 return problem
         if intent.action in {'calendar_add', 'calendar_update'}:
             updating = intent.action == 'calendar_update'
-            if 'also_google' not in task:  # decided on the turn that made the draft, kept for its follow-ups
-                choice = state.pop(ALSO_GOOGLE_TURN, False)
-                task['also_google'] = not updating and choice is True
-                if not updating and choice == GOOGLE_OFF:
-                    task['google_off'] = True
+            if 'also_google' not in task:  # decided when the draft is made; only Google Calendar reminds
+                task['also_google'] = not updating and google_calendar.has_session()
+                task['google_off'] = not updating and not task['also_google']
             target = str(intent.target_event_id) if intent.target_event_id else None
-            existing_target = next((event for event in telegram_calendar.all_events() if event['id'] == target), None) if updating else None
+            existing_target = next((event for event in calendar_store.all_events() if event['id'] == target), None) if updating else None
             allowed = {state.get('last_calendar_event_id'), task.get('update_target')} - {None}
             if updating and (not existing_target or target not in allowed or len(intent.events) != 1):
                 return reply('Không còn xác định được lịch vừa tạo để sửa. Hãy đọc lại lịch và nêu rõ lịch cần thay đổi; chưa tạo hoặc sửa lịch nào.' + NOT_FOUND_HINT, 'needs_information')
@@ -386,27 +362,27 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 warnings = ('\nCảnh báo deadline cùng thời điểm: ' + ', '.join(item['other'] for item in check['warnings'])
                             if check['warnings'] else '') + schedule_times.unreadable_note(check) + overlap
                 mirrored = any(event.get('google_copy') for event in events)
-                channels = ('nhắc qua Telegram và ' + ('cập nhật cả bản trên' if updating else 'thêm vào') + ' Google Calendar'
-                            if mirrored else 'nhắc qua Telegram')
-                if task.get('google_off'):
-                    warnings += GOOGLE_OFF_NOTE
+                channels = (' và ' + ('cập nhật bản trên' if updating else 'thêm vào') + ' Google Calendar để nhắc'
+                            if mirrored else '')
+                if not mirrored:
+                    warnings += GOOGLE_OFF_NOTE if task.get('google_off') else NOT_ON_GOOGLE_NOTE
                 changes = ('\n' + calendar_preview.change_lines(existing_target, events[-1], one, listed='listed_change' in task)) if updating else ''
                 shown = events[1:] if one else events
                 return reply(
-                    'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy và {channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[])
+                    'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy{channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[])
             try:
                 if one:
                     for event in events:  # both are checked before either is written
-                        private_graph.ensure_indexable({**event, 'calendar_provider': 'telegram'})
-                    telegram_calendar.save_events(events[:1], update=True)  # the series, now skipping that date
-                    telegram_calendar.save_events(events[1:])
+                        private_graph.ensure_indexable({**event, 'calendar_provider': 'local'})
+                    calendar_store.save_events(events[:1], update=True)  # the series, now skipping that date
+                    calendar_store.save_events(events[1:])
                 else:
-                    telegram_calendar.save_events(events, update=updating)
+                    calendar_store.save_events(events, update=updating)
             except private_graph.FactConflict as exc:  # checked before saving: nothing was written
                 task['confirmed'] = False
                 return reply(f"{exc} Chưa lưu lịch nào.", 'needs_information')
             task['saved'] = True
-            google_note = ''
+            google_note = NOT_ON_GOOGLE_NOTE
             if any(event.get('google_copy') for event in events):
                 retry, overwrite = [], []
                 google_note = (self.copy_to_google(events, updating, retry, overwrite) + self.keep_google_retry(state, retry)
@@ -417,22 +393,11 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             else:
                 state.pop('last_calendar_intent', None)
                 state.pop('last_calendar_event_id', None)
-            if not telegram_calendar.is_connected():
-                state['awaiting_telegram_id'] = True
-                # The event is already saved: keep setup state, not an executable draft.
-                state['calendar_saved_waiting_telegram'] = True
-                state['pending'] = None
-                onboarding = self.telegram_onboarding(saved=True)
-                if google_note:
-                    onboarding.answer = google_note.strip() + '\n' + onboarding.answer
-                return onboarding
-            state.pop('awaiting_telegram_id', None)
             state['pending'] = None
-            heading = 'Đã cập nhật lịch cá nhân và thời gian nhắc Telegram' if updating else 'Đã lưu lịch cá nhân và lên lịch nhắc qua Telegram'
+            heading = 'Đã cập nhật lịch cá nhân' if updating else 'Đã lưu lịch cá nhân'
             if one:
                 heading = f'Đã sửa riêng buổi {datetime.fromisoformat(one):%d/%m/%Y}; các buổi khác của chuỗi giữ nguyên'
-            return reply(heading + ':\n' + self.schedule_table(events[1:] if one else events) + calendar_preview.series_counts(events[1:] if one else events) + '\nGiữ ứng dụng local chạy và máy có mạng để gửi nhắc đúng giờ.'
-                         + google_note, links=[])
+            return reply(heading + ':\n' + self.schedule_table(events[1:] if one else events) + calendar_preview.series_counts(events[1:] if one else events) + google_note, links=[])
         now = now_local()
         begin = datetime.combine(intent.from_day or now.date(), time.min, LOCAL_TZ)
         finish = datetime.combine(intent.to_day + timedelta(days=1), time.min, LOCAL_TZ) if intent.to_day else begin + timedelta(days=7)
@@ -447,10 +412,10 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             if intent.target_index > len(listed):
                 return reply('Số thứ tự không có trong danh sách vừa đọc. Hãy đọc lịch cá nhân trước.', 'needs_information')
             matches = [listed[intent.target_index - 1]]
-            if matches[0].get('calendar_provider') != 'telegram':
-                return self.not_telegram_item(matches[0], intent.target_index)
+            if not calendar_store.is_local(matches[0]):
+                return self.not_local_item(matches[0], intent.target_index)
         else:
-            matches = telegram_calendar.read_calendar(begin, finish, intent.query)
+            matches = calendar_store.read_calendar(begin, finish, intent.query)
         if intent.action == 'calendar_list':
             profile = self.profile_occurrences(begin, finish, intent.query)
             matches = sorted([*matches, *profile], key=lambda item: item['start']['dateTime'])
@@ -459,8 +424,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             if not matches:
                 return reply(
                     f'Không có lịch cá nhân phù hợp từ {begin.date()} đến {(finish - timedelta(days=1)).date()}.')
-            heading = ('Lịch của bạn (mục không ghi nguồn là lịch nhắc qua Telegram):' if profile
-                       else 'Lịch cá nhân · nhắc qua Telegram:')
+            heading = 'Lịch của bạn (mục không ghi nguồn là lịch cá nhân):' if profile else 'Lịch cá nhân:'
             return reply(
                 heading + '\n' + '\n'.join(f'{index}. {event_description(event)}{SOURCE_LABELS.get(event.get("calendar_provider"), "")}'
                                            for index, event in enumerate(matches, 1)), links=[])
@@ -497,14 +461,14 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 reminder = event.get('reminder_minutes')
                 notice = ('đúng giờ' if reminder == 0 else f'trước {reminder} phút') if reminder is not None else 'theo lịch đã lưu'
                 if series and event.get('recurrence'):
-                    lines.append(f"{index}. {event['title']}: cả chuỗi lặp {recurrence_text(event['recurrence'][0])}, {start:%H:%M}–{end:%H:%M}; hủy mọi lời nhắc còn lại")
+                    lines.append(f"{index}. {event['title']}: cả chuỗi lặp {recurrence_text(event['recurrence'][0])}, {start:%H:%M}–{end:%H:%M}")
                     continue
                 scope = '; chỉ lần này' if event.get('recurrence') and len(matches) == 1 else ''
                 lines.append(f"{index}. {event['title']}: {start:%d/%m/%Y %H:%M}–{end:%d/%m/%Y %H:%M}; nhắc {notice}{scope}")
             hint = ''
             if not series and any(event.get('recurrence') for event in matches):
                 hint = "\nĐây là buổi của lịch lặp hàng tuần; chỉ các buổi trên bị xóa. Muốn xóa cả chuỗi, nhắn 'xóa cả chuỗi'."
-            on_google = {event['id'] for event in telegram_calendar.all_events() if event.get('google_copy')}
+            on_google = {event['id'] for event in calendar_store.all_events() if event.get('google_copy')}
             google_note = ('\nCác lịch này cũng có trên Google Calendar: ' + ('buổi bị xóa sẽ được bỏ' if not series and
                            all(event.get('recurrence') for event in matches) else 'bản trên Google sẽ bị xóa')
                            + ' theo; xóa trên Google không hoàn tác được từ ứng dụng.'
@@ -517,13 +481,13 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             # Titles from Google are not the student's: never clickable (links=[], #23).
             google_note = google_note.replace('{google}', '\n'.join(
                 f"{index}. " + (f"{event['title']}: cả chuỗi lặp" if event.get('series') else event_description(event)) for index, event in enumerate(extra, 1)))
-            return reply('Sẽ xóa các lịch cá nhân và hủy nhắc Telegram tương ứng (nguồn: lịch cá nhân):\n' + '\n'.join(lines) + hint + google_note
+            return reply('Sẽ xóa các lịch cá nhân:\n' + '\n'.join(lines) + hint + google_note
                          + "\nNhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch.", 'awaiting_confirmation', links=[])
         local_ids = {match.get('local_id') for match in matches}
-        mirrored = {event['id']: event for event in telegram_calendar.all_events()
+        mirrored = {event['id']: event for event in calendar_store.all_events()
                     if event['id'] in local_ids and event.get('google_copy')}
         try:
-            results = telegram_calendar.delete_events(matches, series=series)
+            results = calendar_store.delete_events(matches, series=series)
         except HTTPException as exc:
             if exc.status_code != 409:
                 raise
@@ -532,7 +496,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             return reply(str(exc.detail), 'waiting')
         state['pending'] = None
         state['listed'] = []
-        heading = 'Đã xóa cả chuỗi lịch lặp và hủy mọi nhắc Telegram tương ứng' if series else 'Đã xóa lịch cá nhân và hủy nhắc Telegram tương ứng'
+        heading = 'Đã xóa cả chuỗi lịch lặp' if series else 'Đã xóa lịch cá nhân'
         google_only = self.delete_google_only(task.get('google_targets') or [])
         # With the date and time of each, as in the draft. delete_events answers in the order of the matches: one per
         # occurrence, or one per event (its first match) when the whole series goes.

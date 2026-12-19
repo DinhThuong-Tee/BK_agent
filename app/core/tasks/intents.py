@@ -270,23 +270,9 @@ def local_extract(text, state, now, image_text=''):
 
 # "Tiếp tục" and its kin, folded: the held work goes on (also read by the main path, app/core/chat/main_path.py).
 RESUME_WORDS = frozenset({"tiep tuc", "tiep tuc cong viec dang cho", "toi da dang nhap", "da dang nhap", "thu lai"})
-# A Telegram user ID typed while the chat waits for one. A bare number is an ID only from five digits: "2" picks an
-# item of a list just shown (skills review #75).
-TELEGRAM_ID = re.compile(r'(?:(?:telegram\s*)?(?:user\s*)?id\s*(?:cua toi)?\s*(?:la|:|=)?\s*([1-9][0-9]{0,15})'
-                         r'|([1-9][0-9]{4,15}))')
-
-
-def telegram_id(text: str) -> int | None:
-    """The ID in "ID: 1234", "telegram id là 1234" or a bare "123456789" (the whole message), else None."""
-    match = TELEGRAM_ID.fullmatch(fold(expand_half_hours(text).strip()))
-    return int(match[1] or match[2]) if match else None
-
-
 def extract(text: str, state: dict, now: datetime, image_text="") -> Intent:
     text = expand_half_hours(text)
     value = fold(text.strip())
-    if state.get('awaiting_telegram_id') and telegram_id(text) is not None:
-        return Intent(action='telegram_pair', telegram_user_id=telegram_id(text))
     if value in RESUME_WORDS:
         return Intent(action="resume")
     control = explicit_control(text)
@@ -325,7 +311,8 @@ def extract(text: str, state: dict, now: datetime, image_text="") -> Intent:
         return Intent(action='clarify', clarification=f"Điểm “{bad_grade[1].upper()}” không có trong thang điểm của trường "
                       "(A+, A, B+, B, C+, C, D+, D, F). Mình chưa ghi gì; bạn gửi lại điểm đúng nhé.")
     if value in {'ket noi telegram', 'thiet lap telegram'}:
-        return Intent(action='clarify', clarification='Kết nối Telegram')
+        return Intent(action='clarify', clarification='BK-Agent không còn nhắc qua Telegram; lịch được nhắc qua '
+                      'Google Calendar. Nhắn “kết nối Google” để kết nối.')
     pending_intent = (state.get('pending') or {}).get('intent') or {}
     if pending_intent.get('action') == 'calendar_delete' and SERIES_REPLY.fullmatch(value):
         # "Xóa cả chuỗi" right after a single-occurrence delete preview widens that same request.
@@ -365,7 +352,7 @@ def semantic_extract(text, state, now, image_text='', response_observer=None):
         # A plain "a|b|…" string like the other fields: written as {"type": "string", "enum": […]} the model copied
         # the shape and answered {"action": {"type": "calendar_delete"}} (eval 2026-12-02).
         'action': '|'.join(skill_bridge.intent_actions()),
-        'continuation': 'bool', 'calendar_provider': 'telegram|google',
+        'continuation': 'bool', 'calendar_provider': 'local|google',
         'events': [{'title': 'string|null', 'day': 'YYYY-MM-DD|null', 'start': 'HH:MM|null', 'end': 'HH:MM|null',
                     'duration_minutes': 'int|null', 'reminder_minutes': 'int 0..1440', 'room': 'string',
                     'weekdays': 'list[int 0..6]', 'repeat_until': 'YYYY-MM-DD|null',
@@ -378,7 +365,7 @@ def semantic_extract(text, state, now, image_text='', response_observer=None):
         'target_index': '"index" of the chosen listed_events item, counted from 1 as the student sees it|null', 'target_event_id': 'UUID known in context|null', 'all_matches': 'bool',
         'delete_series': 'bool: true only when deleting a whole recurring series',
         'target_task_id': 'UUID from tasks context|null',
-        'clarification': 'question in Vietnamese|null', 'telegram_user_id': 'int|null',
+        'clarification': 'question in Vietnamese|null',
         'facts': [{'code': 'string', 'credits': 'number|null', 'prerequisites': 'AND list[string]|null',
                    'prerequisite_groups': 'AND list of OR alternatives list[list[string]]|null',
                    'equivalents': 'equivalent course codes list[string]|null',

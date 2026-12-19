@@ -1,7 +1,7 @@
 """BK-Agent in the Windows tray (docs/desktop_agent_plan.md, bước 2).
 
-Closing the window only hides it: the app server and the Telegram reminders keep running until "Thoát hẳn".
-The tray menu: Mở BK-Agent (also a double click), Tạm dừng nhắc lịch, Chạy cùng Windows, Thoát hẳn.
+Closing the window only hides it: the app server keeps running until "Thoát hẳn".
+The tray menu: Mở BK-Agent (also a double click), Chạy cùng Windows, Thoát hẳn.
 Windows notifications (through the tray icon) when a long answer is ready or a draft waits for approval while the
 window is not in front; they never contain the question or the answer (app/core/desktop_events.py).
 """
@@ -19,7 +19,7 @@ log = logging.getLogger("bk_agent.desktop")
 LONG_TURN_SECONDS = 15.0
 APPROVAL = "BK-Agent đang chờ bạn duyệt một việc. Mở cửa sổ để xem rồi bấm Xác nhận hoặc Hủy."
 ANSWERED = "BK-Agent đã trả lời xong."
-TRAY_HINT = ("BK-Agent vẫn chạy ở khay hệ thống để nhắc lịch. Bấm đúp biểu tượng để mở lại; "
+TRAY_HINT = ("BK-Agent vẫn chạy ở khay hệ thống. Bấm đúp biểu tượng để mở lại; "
              "chuột phải → Thoát hẳn để tắt.")
 
 
@@ -35,11 +35,10 @@ def notification_for(event: TurnDone, foreground: bool) -> str | None:
 
 
 class Controller:
-    """The tray's actions on the window, the reminders and autostart. Every dependency is passed in (tests)."""
+    """The tray's actions on the window and autostart. Every dependency is passed in (tests)."""
 
     def __init__(self, window, *, notify: Callable[[str], None], foreground: Callable[[], bool],
                  bring_forward: Callable[[], object], state_file: Path,
-                 reminders_paused: Callable[[], bool], pause_reminders: Callable[[bool], None],
                  autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None],
                  app_url: str = "http://127.0.0.1:8000/"):
         self.window = window
@@ -47,8 +46,6 @@ class Controller:
         self.foreground = foreground
         self.bring_forward = bring_forward
         self.state_file = state_file
-        self.reminders_paused = reminders_paused
-        self.pause_reminders = pause_reminders
         self.autostart_enabled = autostart_enabled
         self.set_autostart = set_autostart
         self.app_url = app_url
@@ -82,9 +79,6 @@ class Controller:
         self.window.destroy()
 
     # --- menu toggles -----------------------------------------------------------------------------------------
-    def toggle_reminders(self) -> None:
-        self.pause_reminders(not self.reminders_paused())
-
     def toggle_autostart(self) -> None:
         try:
             self.set_autostart(not self.autostart_enabled())
@@ -124,7 +118,6 @@ def build_icon(controller: Controller, icon_path: Path, title: str = "BK-Agent")
     menu = pystray.Menu(
         item("Mở BK-Agent", lambda: controller.open(), default=True),
         pystray.Menu.SEPARATOR,
-        item("Tạm dừng nhắc lịch", lambda: controller.toggle_reminders(), checked=lambda _: controller.reminders_paused()),
         item("Chạy cùng Windows", lambda: controller.toggle_autostart(), checked=lambda _: controller.autostart_enabled()),
         pystray.Menu.SEPARATOR,
         item("Thoát hẳn", lambda: controller.quit()),

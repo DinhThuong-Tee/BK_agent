@@ -1,4 +1,4 @@
-"""Keyword route: managing the app's own connections (Google Calendar, Telegram) from the chat.
+"""Keyword route: managing the app's own connections (Google Calendar, the mailbox) from the chat.
 
 Moved from builtin_skills.management_skill (first rule); measured by evals/routing/*.jsonl.
 """
@@ -28,14 +28,14 @@ def match(turn: Turn) -> Match | None:
     value = command_text(turn.question)
     if re.search(MAILBOX, value) and not looks_like_question(turn.question) and not re.search(r"\btruong\b", value):
         return Match("connections", "mailbox")
-    # The app's own services. A status question ("Telegram đã kết nối chưa") still counts.
+    # The app's own services. A status question ("Google đã kết nối chưa") still counts.
+    # Telegram is gone, but its name still opens the card, which shows what can be connected.
     service = (re.search(r"\b(?:google|telegram|calendar)\b", value)
                or re.search(r"\b(?:app|ung dung)\b.*\bket noi\b|\bket noi\b.*\b(?:app|ung dung)\b", value))
     # "kết nối" with nothing else after it, or only "của tài khoản / hiện tại / dịch vụ…": the app's connections.
     tail = re.search(r"\bket noi\b(.*)$", value)
     generic = tail and re.fullmatch(GENERIC_TAIL, tail.group(1))
-    # "Kết nối tài khoản Google Calendar vào app": linking Google is done on the connections card. Telegram is
-    # paired by ID through the TaskAgent ("Kết nối Telegram cho mình với" stays a task).
+    # "Kết nối tài khoản Google Calendar vào app": linking Google is done on the connections card.
     if (re.search(r"^(?:(?:hay|giup (?:toi|minh|em)|cho (?:toi|minh|em))\s+)*ket noi (?:tai khoan )?google\b", value)
             and not looks_like_question(turn.question)):
         return Match("connections", "connections")

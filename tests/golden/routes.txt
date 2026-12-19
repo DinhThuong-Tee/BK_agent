@@ -57,7 +57,6 @@ GET /v1/sources/document
 GET /v1/student-requests
 GET /v1/student-requests/mail/status
 GET /v1/student-requests/mail/{provider_id}/callback
-GET /v1/telegram/status
 GET /v1/wayfinding/image/{image}
 PATCH /v1/chat/sessions/{session_id}
 PATCH /v1/projects/{project_id}
@@ -109,11 +108,6 @@ POST /v1/student-requests/mail/prepare-message
 POST /v1/student-requests/mail/{provider_id}/client
 POST /v1/student-requests/mail/{provider_id}/connect
 POST /v1/student-requests/mail/{provider_id}/disconnect
-POST /v1/telegram/delivery-review/acknowledgements
-POST /v1/telegram/disconnect
-POST /v1/telegram/pair
-POST /v1/telegram/setup
-POST /v1/telegram/test
 POST /v1/tools/academic-progress/estimate_progress
 POST /v1/tools/academic-progress/get_gpa
 POST /v1/tools/academic-progress/get_marks

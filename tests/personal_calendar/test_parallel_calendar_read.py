@@ -10,7 +10,7 @@ from datetime import date
 import pytest
 
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import agent_data, telegram_calendar
+from app.skill_runtime.personal_calendar import agent_data, calendar_store
 from app.skill_runtime.personal_calendar.agent_tools import DateRange
 from mcp_servers.services.study_profile import private_graph
 
@@ -39,7 +39,7 @@ def connected(tmp_path, monkeypatch):
         time.sleep(DELAY)
         return [GOOGLE_EVENT]
     monkeypatch.setattr(private_graph, 'schedule', slow_local)
-    monkeypatch.setattr(telegram_calendar, 'all_events', lambda: [])
+    monkeypatch.setattr(calendar_store, 'all_events', lambda: [])
     monkeypatch.setattr(google_calendar, 'read_calendar', slow_google)
     return threads
 

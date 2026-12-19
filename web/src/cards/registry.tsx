@@ -22,9 +22,6 @@ function SkillBadge({ action }: CardProps<"builtin_skill">) {
 function UserSkillBadge({ action }: CardProps<"user_skill">) {
   return <small className="chat-skill-badge">Skill: {action.skill_ids.join(", ")}</small>;
 }
-function ConnectTelegram({ ctx }: CardProps<"connect_telegram">) {
-  return <button type="button" className="chat-action" onClick={() => ctx.openTelegram(true)}>Kết nối Telegram</button>;
-}
 function ConnectGoogle({ action, ctx }: CardProps<"connect_google">) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -79,7 +76,6 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
   // Replayed: «Mở lại» shows the text and mailto only (MailSendBox needs ctx.live).
   student_message_draft: { Card: MessageDraftCard, replay: "static", summary: () => "Email soạn sẵn" },
   builtin_manager: { Card: ManagerCard, replay: "static", summary: () => "Thẻ quản lý" },
-  connect_telegram: { Card: ConnectTelegram, replay: "interactive" },
   connect_google: { Card: ConnectGoogle, replay: "interactive" },
   setup_google: { Card: SetupGoogle, replay: "interactive" },
   confirm_draft: { Card: ConfirmCard, replay: "interactive" },   // live only while it is the current draft

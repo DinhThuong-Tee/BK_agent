@@ -1,6 +1,6 @@
 """Offline evaluation of the deterministic calendar-intent fallback.
 
-No AI provider or Telegram is contacted. This does not measure the quality of
+No AI provider is contacted. This does not measure the quality of
 the configured language model; safe deferrals are reported separately from
 correctly understood requests. Run with ``python scripts/eval_personal_calendar.py``.
 """

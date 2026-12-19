@@ -57,8 +57,7 @@ def test_most_advisory_questions_skip_it():
     assert skipped / len(advisory) >= 0.7, f"{skipped}/{len(advisory)}"  # 74/97 when written, 73/97 once requests worded as questions go to the model
 
 
-@pytest.mark.parametrize("busy", [{"pending": {"id": "d1"}}, {"uncertain_task": {"id": "t1"}}, {"awaiting_telegram_id": True},
-                                  {"attachment_id": "a1"}, {"agent_run": {"status": "needs_information"}},
+@pytest.mark.parametrize("busy", [{"pending": {"id": "d1"}}, {"uncertain_task": {"id": "t1"}}, {"attachment_id": "a1"}, {"agent_run": {"status": "needs_information"}},
                                   {"agent_run": {"status": "paused_limit"}}])
 def test_work_in_progress_always_goes_to_the_model(busy):
     request = SimpleNamespace(question="Điều kiện tốt nghiệp là gì?", control=None, draft_id=None, attachment_id=None)

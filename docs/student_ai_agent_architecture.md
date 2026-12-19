@@ -14,7 +14,7 @@
 | Skill | Năm manifest tại `skills/<skill>/`, handler tin cậy gọi lại mã cũ; cả hai cờ cho từng skill mặc định tắt | Mở rộng capability và chuyển nghiệp vụ theo từng bước. |
 | Retrieval | BM25 mặc định; mã hybrid ONNX/RRF có nhưng cờ tắt | Chỉ bật khi đạt ngưỡng chất lượng và độ trễ đã duyệt. |
 | Lưu trữ | Chat hỗ trợ SQLite/PostgreSQL, các kho lịch/skill/hồ sơ riêng | Mô hình lưu trữ thống nhất ở phần dưới chưa triển khai. |
-| Tích hợp | Google Calendar, Telegram và adapter HUST hiện có | SSO/MCP và approval gate thống nhất vẫn là đề xuất. |
+| Tích hợp | Google Calendar và adapter HUST hiện có | SSO/MCP và approval gate thống nhất vẫn là đề xuất. |
 
 Hiện có **52 ngoại lệ import** trong test kiến trúc. Bước F3 giảm tiếp các
 ngoại lệ và commit E dispatch thật đều đang hoãn; xem
@@ -35,7 +35,7 @@ thêm **skill dạng gói khai báo** và cá nhân hoá bằng bộ nhớ có t
 Các nhóm tác vụ ưu tiên:
 
 1. Hỏi đáp quy chế, học phần, thủ tục và hỗ trợ điền biểu mẫu ở dạng bản nháp.
-2. Lịch học/công việc, nhắc việc và đồng bộ Google Calendar/Telegram sau khi
+2. Lịch học/công việc, nhắc việc và đồng bộ Google Calendar sau khi
    người dùng xác nhận.
 3. Ghép đề tài nghiên cứu với giảng viên, lab, bộ môn theo hồ sơ, sở thích và
    yêu cầu đề tài.
@@ -78,7 +78,7 @@ flowchart LR
   SUP --> PG[(PostgreSQL)]
   SUP --> RD[(Redis)]
   SR --> MCP[MCP / approved connectors]
-  A2 --> EXT[Google Calendar / Telegram]
+  A2 --> EXT[Google Calendar]
   A4 --> EXT
   ID --> HUST[Hệ thống HUST chính thức]
   API --> OBJ[Object storage]
@@ -167,13 +167,13 @@ Index Elasticsearch tách ít nhất ba loại tài liệu:
 ## Ánh xạ từ code hiện có
 
 Hiện tại state chat và receipts nằm trong SQLite ở
-[`app/chat_store.py`](../app/chat_store.py); planner, private graph và Telegram
+[`app/chat_store.py`](../app/chat_store.py); planner, private graph và lịch
 cũng có SQLite riêng. Đây là phù hợp cho local prototype nhưng chưa có `user_id`,
 RBAC, consent hay worker index nên chưa thể cá nhân hoá nhiều sinh viên an toàn.
 
 `TaskAgent` ở [`app/core/tasks/task_agent.py`](../app/core/tasks/task_agent.py) và vòng lặp có giới
 hạn ở [`app/core/agent/runtime.py`](../app/core/agent/runtime.py) là nền tốt để tách thành
-LangGraph supervisor. Các integrations hiện hữu Google Calendar, Telegram và
+LangGraph supervisor. Các integrations hiện hữu Google Calendar và
 cổng HUST phải trở thành tool có scope/approval, không được skill gọi trực tiếp.
 
 API chat hiện tại ở [`app/main.py`](../app/main.py) chưa có xác thực người dùng;

@@ -5,7 +5,7 @@ import json
 
 from mcp_servers.tests.app_tools import executor, read
 
-DATA = {"google_calendar_connected": False, "telegram_connected": True, "truncated": False, "text": "Google Calendar: …",
+DATA = {"google_calendar_connected": False, "truncated": False, "text": "Google Calendar: …",
         "upcoming_reminders": [{"title": "Họp", "next_start": "2026-12-20T14:00+07:00", "on_google": False}]}
 
 

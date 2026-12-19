@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi import HTTPException
 
-from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import calendar_store as tg
 
 
 @pytest.fixture

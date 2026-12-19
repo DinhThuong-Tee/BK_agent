@@ -34,7 +34,7 @@ REVIEW_TASK = """Bạn xem lại đoạn hội thoại gần đây giữa một 
 
 ## Hai nơi lưu (mỗi điều chỉ vào MỘT nơi)
 - "user": sinh viên là ai: tên gọi, khóa, ngành, mục tiêu, hoàn cảnh sinh viên tự kể, cách sinh viên muốn được trả lời.
-- "memory": ghi chú của trợ lý, mỗi mục một điểm chính dạng "[Chủ đề] dd/mm/yyyy: điểm chính" (ngày lấy từ HÔM NAY), chủ đề là một trong: Học tập, Lịch, Đăng ký học phần, Đơn và mail, Quy chế, Khác. Ghi việc sinh viên đã làm hoặc còn dở cùng trợ lý ("[Học tập] 08/12/2026: đã xem điểm các môn trên ctt-sis"), điều sinh viên quan tâm ("[Quy chế] 09/12/2026: đã hỏi điều kiện xét tốt nghiệp"), quy ước lâu dài khi làm việc với sinh viên ("[Lịch] 09/12/2026: muốn nhắc lịch qua Telegram"). Rút điểm chính bằng lời của bạn, không chép nguyên văn tin nhắn hay câu trả lời.
+- "memory": ghi chú của trợ lý, mỗi mục một điểm chính dạng "[Chủ đề] dd/mm/yyyy: điểm chính" (ngày lấy từ HÔM NAY), chủ đề là một trong: Học tập, Lịch, Đăng ký học phần, Đơn và mail, Quy chế, Khác. Ghi việc sinh viên đã làm hoặc còn dở cùng trợ lý ("[Học tập] 08/12/2026: đã xem điểm các môn trên ctt-sis"), điều sinh viên quan tâm ("[Quy chế] 09/12/2026: đã hỏi điều kiện xét tốt nghiệp"), quy ước lâu dài khi làm việc với sinh viên ("[Lịch] 09/12/2026: muốn nhắc lịch trước 30 phút"). Rút điểm chính bằng lời của bạn, không chép nguyên văn tin nhắn hay câu trả lời.
 
 ## Ghi gì, không ghi gì
 - Chỉ lưu điều có căn cứ trong hội thoại: một câu sinh viên nói hoặc một việc trợ lý đã làm mà bạn chỉ ra được.

@@ -7,8 +7,8 @@ routing in a chat session on evals/agent/skill_choice.jsonl, before the intent m
   plain question in a quiet chat that the task gate (app/core/tasks/gate.py) sends to the regulations (student-qa);
 - ``model``: the message reaches the intent model, whose answer this script does not know (one paid call per message).
 
-A case's ``state`` sets the chat it is sent in: ``pending`` (a draft is waiting), ``attachment`` (a file is attached)
-or ``awaiting_telegram_id``; each turns the gate off, so those messages go to the intent model. An enabled user skill
+A case's ``state`` sets the chat it is sent in: ``pending`` (a draft is waiting) or ``attachment``
+(a file is attached); each turns the gate off, so those messages go to the intent model. An enabled user skill
 adds a selector call for plain questions (gate.py docstring); this script assumes none is enabled.
 
 Usage: .venv\\Scripts\\python.exe -X utf8 scripts/eval_skill_choice.py [--cases evals/agent/skill_choice.jsonl] [--json out.json]

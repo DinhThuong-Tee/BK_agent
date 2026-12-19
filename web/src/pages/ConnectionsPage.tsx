@@ -1,4 +1,4 @@
-// Connections: Google Calendar, Telegram and (when sending is switched on) the student's mailbox.
+// Connections: Google Calendar and (when sending is switched on) the student's mailbox.
 // Port of the old app/web/connections.html + connections.js, plus the mailbox rows (plan item K3).
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { api, json } from "../api/client";
@@ -15,10 +15,9 @@ import { busyClass } from "../layout/shimmer";
 type Row = {
   id: string; name: string; description: string; icon: ReactNode; connected: boolean;
   expired?: boolean;  // the session died: the row stays under «Của bạn» with «Kết nối lại»
-  configured?: boolean; account?: string; kind: "google" | "telegram" | "mail";
+  configured?: boolean; account?: string; kind: "google" | "mail";
 };
 type GoogleStatus = { configured: boolean; connected: boolean; expired?: boolean };
-type TelegramStatus = { connected: boolean };
 type MailStatus = { enabled: boolean; providers: { id: string; label: string; configured: boolean; connected: boolean;
                                                    account: string; expired?: boolean;
                                                    school_account?: boolean }[] };
@@ -38,18 +37,16 @@ export function ConnectionsPage() {
   const tabs = useRef<Record<Tab, HTMLButtonElement | null>>({ yours: null, discover: null });
 
   const load = useCallback(async () => {
-    const [google, telegram, mail] = await Promise.allSettled([
+    const [google, mail] = await Promise.allSettled([
       // check=true: the server refreshes an old session now, so a dead one shows here as expired.
-      api<GoogleStatus>("/v1/google/status?check=true"), api<TelegramStatus>("/v1/telegram/status"),
+      api<GoogleStatus>("/v1/google/status?check=true"),
       api<MailStatus>("/v1/student-requests/mail/status?check=true"),
     ]);
     const next: Row[] = [];
     if (google.status === "fulfilled") next.push({ id: "google", kind: "google", name: "Google Calendar", icon: "31",
       ...google.value, description: google.value.expired
         ? "Phiên đăng nhập Google đã hết hạn. Kết nối lại để gửi và đọc lịch Google."
-        : "Gửi lịch tạo trong chat lên Google Calendar và đọc lịch Google khi bạn hỏi." });
-    if (telegram.status === "fulfilled") next.push({ id: "telegram", kind: "telegram", name: "Telegram", icon: "➤",
-      description: "Nhận lời nhắc cho lịch cá nhân qua bot Telegram.", connected: telegram.value.connected });
+        : "Nhắc lịch cá nhân: lịch tạo trong chat được gửi lên Google Calendar và Google gửi thông báo; đọc lịch Google khi bạn hỏi." });
     if (mail.status === "fulfilled" && mail.value.enabled) {
       for (const provider of mail.value.providers) {
         next.push({ id: `mail-${provider.id}`, kind: "mail", name: provider.label, icon: "✉", connected: provider.connected,
@@ -61,7 +58,7 @@ export function ConnectionsPage() {
             : "Gửi đơn/email bạn đã xác nhận qua hộp thư của chính bạn." });
       }
     }
-    if ([google, telegram].some(result => result.status === "rejected")) {
+    if (google.status === "rejected") {
       setMessage("Không thể kiểm tra một số kết nối. Hãy tải lại trang.");
     }
     setRows(next);
@@ -80,7 +77,6 @@ export function ConnectionsPage() {
   // remove: «Ngắt kết nối» of a connected row, or «Gỡ» of an expired one (forgets that it expired).
   const manage = async (row: Row, remove = row.connected) => {
     setMessage("");
-    if (row.kind === "telegram") { go("/?connect=telegram"); return; }  // pairing dialog lives in the chat
     if (!remove && row.kind === "google" && !row.configured) { go("/connections/google"); return; }
     if (!remove && row.kind === "mail" && !row.configured) { setSetup(row.id.slice(5)); return; }
     const base = row.kind === "google" ? "/v1/google" : `/v1/student-requests/mail/${encodeURIComponent(row.id.slice(5))}`;
@@ -162,7 +158,7 @@ export function ConnectionsPage() {
                       <button type="button" className="connection-action" aria-label={`Gỡ ${row.name}`}
                               disabled={busy === row.id} onClick={() => manage(row, true)}>Gỡ</button>
                     </> : (() => {
-                      const label = row.connected ? (row.kind === "telegram" ? "Quản lý" : "Ngắt kết nối") : "Kết nối";
+                      const label = row.connected ? "Ngắt kết nối" : "Kết nối";
                       return (
                         <button type="button" className="connection-action" aria-label={`${label} ${row.name}`}
                                 disabled={busy === row.id} onClick={() => manage(row)}>{label}</button>

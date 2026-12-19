@@ -131,7 +131,7 @@ Không dùng `scripts/index_entities.py` cho cấu hình đầy đủ này: scri
 nhận extraction-only, không tạo vector hoặc community report.
 
 Giai đoạn 1 chưa thêm hàng đợi theo phiên, tiến trình SSE, dịch vụ Windows hay khảo
-sát selector HUST thật. Bộ nhắc Telegram vẫn cần tiến trình ứng dụng đang chạy.
+sát selector HUST thật. Nhắc lịch do Google Calendar làm, không cần app đang chạy.
 
 ## Chi phí một lượt (2026-12-16)
 

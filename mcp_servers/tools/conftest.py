@@ -8,13 +8,13 @@ import pytest
 @pytest.fixture(autouse=True)
 def _isolate_tool_data(tmp_path, monkeypatch):
     from mcp_servers.services.academic_registration import timetable
-    from app.skill_runtime.personal_calendar import telegram_calendar
+    from app.skill_runtime.personal_calendar import calendar_store
     from mcp_servers.services.study_profile import private_graph
     from mcp_servers.services.wayfinding import render
 
     monkeypatch.setattr(render, "OUT", tmp_path / "wayfinding" / "out")
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
-    monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    monkeypatch.setattr(calendar_store, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
     monkeypatch.setattr(timetable, "FOLDER", tmp_path / "tkb")  # the term's timetable files (data/tkb)
     timetable._cache.clear()
 

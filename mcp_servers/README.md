@@ -109,7 +109,7 @@ Tham số có tên trùng với `{…}` trong đường dẫn thì điền vào 
 
 - **Chỉ API của chính app:** endpoint phải là một route có trong OpenAPI của BK-Agent (`http://127.0.0.1:8000/…`).
   Không gọi ra Internet hay dịch vụ khác trên máy.
-- **Không bọc được:** chính MCP (`/mcp`, `/v1/mcp`), chat, gửi mail, chạy script của skill, OAuth, Telegram và vỏ
+- **Không bọc được:** chính MCP (`/mcp`, `/v1/mcp`), chat, gửi mail, chạy script của skill, OAuth và vỏ
   desktop (`app/core/mcp/endpoints.py`).
 - **Tool ghi phải được duyệt:** endpoint khác GET là tool ghi, trừ `POST /retrieval` và `POST /v1/tools/…` (chỉ đọc). Mỗi lần gọi, lời
   gọi đó chờ sinh viên bấm «Cho phép một lần» trên trang MCP. Quá 3 phút không duyệt thì lời gọi hết hạn, không gửi

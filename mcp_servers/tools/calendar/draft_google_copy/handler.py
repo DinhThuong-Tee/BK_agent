@@ -1,4 +1,4 @@
-"""Tool ``draft_google_copy`` (skill personal-calendar), ``runs: app``, ``approval: draft``. The app drafts the copy of the Telegram-only reminders,
+"""Tool ``draft_google_copy`` (skill personal-calendar), ``runs: app``, ``approval: draft``. The app drafts the copy of the saved events not on Google yet,
 waits for «Cho phép một lần» on its MCP page and writes only then (core/forward.py ``draft_tool``); nothing is written
 here. The arguments go as given (the app fills its own defaults).
 """

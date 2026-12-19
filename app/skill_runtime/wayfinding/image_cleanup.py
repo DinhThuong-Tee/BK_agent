@@ -8,7 +8,7 @@
 nhắn vẫn tính vào dung lượng, nên thư mục có thể tạm vượt M MB.
 
 Chạy lúc app khởi động và mỗi giờ, trong worker nền có sẵn của nhắc lịch (``app/main.py`` gắn ``run_due`` vào
-``telegram_calendar.add_background_job``; lượt đầu của worker chạy ngay khi app mở).
+``background_jobs.add``; lượt đầu của worker chạy ngay khi app mở).
 """
 from __future__ import annotations
 

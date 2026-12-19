@@ -17,8 +17,7 @@ def is_class_event(event: Mapping[str, Any]) -> bool:
     """A saved event that is a class (timetable recorded in the study profile, a registered class put in the calendar),
     not a personal event that happens to name a place: ``event_kind`` "class", ``category`` "study" or a class code.
 
-    The one test of «lớp tiếp theo», /homnay, the walk between two classes, the .ics export and the school week in a
-    Telegram reminder."""
+    The one test of «lớp tiếp theo», /homnay, the walk between two classes, and the .ics export."""
     return event.get("event_kind") == "class" or event.get("category") == "study" or bool(event.get("class_code"))
 
 

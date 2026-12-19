@@ -164,7 +164,7 @@ def prepare_events(intent, task_id, now, reject_past=False, require_repeat_until
             event["recurrence"] = [weekly_rrule(draft.weekdays, repeat_until)]
         if series and draft.weekdays:
             # The weeks the class does not meet (midterm week, Tết), public holidays and the meetings QLĐT marks
-            # cancelled ("Nghỉ theo QLĐT", only days the class meets) stay off every reminder, Telegram and Google
+            # cancelled ("Nghỉ theo QLĐT", only days the class meets) stay off the calendar and its Google copy
             # alike (EXDATE); the series says which school year it was read in.
             cancelled = [one for one in school_calendar.cancelled_in_notes(draft.notes) if one in series.dates]
             off = sorted({one for one in (*series.skipped, *(holiday for holiday, _ in series.holidays), *cancelled)
@@ -221,8 +221,8 @@ def hours_text(event) -> str:
 
 
 def schedule_table(events):
-    """Every field that leaves the app with a saved event is shown here: the note goes into the Telegram
-    reminder and the Google description, and email reminders are sent by Google (skills review #23)."""
+    """Every field that leaves the app with a saved event is shown here: the note goes into the
+    Google description, and email reminders are sent by Google (skills review #23)."""
     clean = lambda value: str(value).replace("|", "\\|").replace("\n", " ")
     with_notes = any(event.get("notes") for event in events)
     rows = ["| Nội dung | Ngày/Thứ lặp | Giờ | Địa điểm | Nhắc trước |" + (" Ghi chú |" if with_notes else ""),

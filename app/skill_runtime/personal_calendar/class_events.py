@@ -9,7 +9,7 @@ from app import chat_store
 from app.core.codes import normalize_code
 from app.core.tasks.helpers import reply
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 
 # What a cancelled class's calendar entry keeps in its removal draft: enough to show it and to check it again.
@@ -27,7 +27,7 @@ def _code(value):
 class ClassEventsMixin:
     @staticmethod
     def class_calendar_events(codes, term=None):
-        """Calendar entries the app made for these classes: Telegram reminders (``origin`` 'telegram', with their
+        """Calendar entries the app made for these classes: events saved on this computer (``origin`` 'local', with their
         Google copy when they have one) and events saved only on Google ('google'). An entry naming another term
         is left alone."""
         wanted = {_code(code) for code in codes} - {None}
@@ -40,7 +40,7 @@ class ClassEventsMixin:
         def kept(event, origin):
             return {**{key: event[key] for key in CLASS_EVENT_KEYS if key in event}, 'origin': origin}
 
-        found = [kept(event, 'telegram') for event in telegram_calendar.all_events() if event.get('id') and ours(event)]
+        found = [kept(event, calendar_store.LOCAL) for event in calendar_store.all_events() if event.get('id') and ours(event)]
         seen = {event['id'] for event in found}
         for event, source in private_graph.schedule_sources():
             if source == 'google-confirmed' and event.get('id') and event['id'] not in seen and ours(event):
@@ -99,10 +99,10 @@ class ClassEventsMixin:
             if changed:
                 note += f"\nChưa xóa trên Google vì vừa được sửa ở đó: {', '.join(changed)}; hãy tự xóa trên Google nếu vẫn muốn."
             failed_ids = {item['id'] for item in results if item['status'] == 'failed'}
-        current = {event['id']: event for event in telegram_calendar.all_events()}
+        current = {event['id']: event for event in calendar_store.all_events()}
         local, moved = [], []
         for event in events:
-            if event.get('origin') != 'telegram':
+            if event.get('origin') not in (calendar_store.LOCAL, 'telegram'):  # 'telegram': a draft made before 2026-12-19
                 continue
             saved = current.get(event['id'])
             if saved and saved.get('title') == event.get('title') and _code(saved.get('class_code')) == _code(event.get('class_code')):
@@ -110,10 +110,10 @@ class ClassEventsMixin:
             elif saved:
                 moved.append(event.get('title') or event['id'])
         if local:
-            telegram_calendar.remove_events([event['id'] for event in local])
+            calendar_store.remove_events([event['id'] for event in local])
             for event in local:
                 private_graph.remove_event(event['id'])
-            lines += ['• ' + event['title'] + ' (nhắc Telegram)' for event in local]
+            lines += ['• ' + event['title'] + ' (lịch trên máy)' for event in local]
             mirrored, retry = [event for event in local if event.get('google_copy')], []
             if mirrored:
                 note += self.remove_from_google(mirrored, retry) + self.keep_google_retry(state, retry)

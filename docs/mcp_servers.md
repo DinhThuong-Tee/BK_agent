@@ -214,7 +214,7 @@ thực.
   - `/mcp` và `/v1/mcp`, để một lời gọi không thể tự duyệt lời gọi khác;
   - `/v1/chat`, vì một chữ «chốt» gửi qua tool sẽ xác nhận bản nháp mà không qua card;
   - `/v1/student-requests/mail`: mail chỉ được gửi qua prepare → «Xác nhận gửi» → confirm;
-  - `/v1/skills/script-runs`, `/v1/google`, `/v1/telegram`, `/v1/desktop`, `/v1/models/signin`.
+  - `/v1/skills/script-runs`, `/v1/google`, `/v1/desktop`, `/v1/models/signin`.
 - **Tool ghi:**
   - Mỗi lời gọi chờ trên trang MCP, kèm tên tool, endpoint và đối số. Trang hỏi lại mỗi 2 giây; khi cửa sổ ẩn, app
     hiện thông báo Windows.

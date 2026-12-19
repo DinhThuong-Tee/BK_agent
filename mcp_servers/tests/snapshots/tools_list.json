@@ -155,7 +155,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Telegram, và Google Calendar nếu đã kết nối) theo đúng ngày giờ sinh viên đã nói. Chỉ gọi khi sinh viên yêu cầu. add: events (title, day, start và end hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays + repeat_until). update/delete: query = tên lịch, hoặc target_index, kèm from_day/to_day nếu biết; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì find_free_slots trước rồi hỏi sinh viên chọn. Lời gọi lập bản nháp (app tìm lịch, kiểm tra trùng) rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Google Calendar khi đã kết nối) theo đúng ngày giờ sinh viên đã nói. Chỉ gọi khi sinh viên yêu cầu. add: events (title, day, start và end hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays + repeat_until). update/delete: query = tên lịch, hoặc target_index, kèm from_day/to_day nếu biết; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. Không tự đặt giờ: cần giờ trống thì find_free_slots trước rồi hỏi sinh viên chọn. Lời gọi lập bản nháp (app tìm lịch, kiểm tra trùng) rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); kết quả là biên nhận. Thiếu thông tin thì kết quả là câu hỏi lại, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không lưu gì; không gọi lại khi sinh viên chưa yêu cầu lại. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -165,7 +165,7 @@
           },
           "calendar_provider": {
             "enum": [
-              "telegram",
+              "local",
               "google",
               null
             ],
@@ -419,7 +419,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Đưa lịch nhắc đã lưu trên máy mà chỉ nhắc qua Telegram lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. Chỉ gọi khi sinh viên yêu cầu (thường sau reminder_channels). Lời gọi lập bản nháp rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); Google chưa kết nối thì kết quả mời sinh viên kết nối trong app, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không ghi gì lên Google. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Đưa lịch đã lưu trên máy mà chưa có trên Google (nên chưa được nhắc) lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. Chỉ gọi khi sinh viên yêu cầu (thường sau reminder_channels). Lời gọi lập bản nháp rồi CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); Google chưa kết nối thì kết quả mời sinh viên kết nối trong app, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho agent ngoài gọi» thì PERMISSION_DENIED, không ghi gì lên Google. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1784,7 +1784,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới (30 ngày, tối đa 20) nào đã có trên Google, nào chỉ nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa, vì sao lịch không lên Google. Chỉ đọc; trả lời từ kết quả. Đưa lịch lên Google: draft_google_copy. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
+      "description": "Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới (30 ngày, tối đa 20) nào đã có trên Google, nào chưa nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa, vì sao lịch không lên Google. Chỉ đọc; trả lời từ kết quả. Đưa lịch lên Google: draft_google_copy. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -1794,9 +1794,6 @@
       "outputSchema": {
         "properties": {
           "google_calendar_connected": {
-            "type": "boolean"
-          },
-          "telegram_connected": {
             "type": "boolean"
           },
           "text": {

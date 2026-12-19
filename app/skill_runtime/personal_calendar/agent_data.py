@@ -13,7 +13,7 @@ from datetime import datetime, time, timedelta
 
 from app.core.clock import LOCAL_TZ
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 
@@ -27,7 +27,7 @@ def schedule_snapshot(args):
         remote = pool.submit(contextvars.copy_context().run, google_calendar.read_calendar, begin, end)
     try:
         # Deduplicate the local calendar's mirror in the private graph.
-        stored = {event['id']: event for event in [*private_graph.schedule(), *telegram_calendar.all_events()]}
+        stored = {event['id']: event for event in [*private_graph.schedule(), *calendar_store.all_events()]}
         busy = []
         for event in stored.values():
             for left, right in schedule_times.readable_occurrences(event, begin, end):  # a broken row is skipped (#26)

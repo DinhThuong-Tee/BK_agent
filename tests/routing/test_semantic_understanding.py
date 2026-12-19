@@ -55,7 +55,7 @@ class SemanticUnderstandingTests(unittest.TestCase):
         self.assertIn('buổi nào', result.clarification)
 
     def test_pending_partial_fields_are_preserved(self):
-        state = {'pending': {'intent': {'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [{'title': 'Hẹn', 'day': '2026-10-24', 'start': None, 'room': 'Thư viện', 'reminder_minutes': 30}]}}}
+        state = {'pending': {'intent': {'action': 'calendar_add', 'calendar_provider': 'local', 'events': [{'title': 'Hẹn', 'day': '2026-10-24', 'start': None, 'room': 'Thư viện', 'reminder_minutes': 30}]}}}
         intent = task_intents.complete_context(Intent(action='calendar_add', continuation=True, events=[{'start': '09:00', 'duration_minutes': 45}]), state)
         event = intent.events[0]
         self.assertEqual(event.title, 'Hẹn')
@@ -80,7 +80,7 @@ class SemanticUnderstandingTests(unittest.TestCase):
         self.assertEqual(intent.events[0].room, '')
         self.assertEqual(intent.events[0].reminder_minutes, 15)
         self.assertIsNone(intent.events[0].day)
-        telegram = Intent.model_validate({'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [{'title': 'Hẹn', 'reminder_methods': []}]})
+        telegram = Intent.model_validate({'action': 'calendar_add', 'calendar_provider': 'local', 'events': [{'title': 'Hẹn', 'reminder_methods': []}]})
         self.assertEqual(telegram.events[0].reminder_methods, ['popup'])
 
     def test_single_action_array_can_be_repaired_but_multiple_cannot(self):
@@ -106,7 +106,7 @@ class SemanticUnderstandingTests(unittest.TestCase):
 
     def test_saved_update_resolves_known_id_and_preserves_duration(self):
         target = uuid4()
-        state = {'last_calendar_event_id': str(target), 'last_calendar_intent': {'action': 'calendar_add', 'calendar_provider': 'telegram', 'events': [{'title': 'Hẹn', 'day': '2026-10-24', 'start': '10:00', 'end': '11:00', 'reminder_minutes': 20}]}}
+        state = {'last_calendar_event_id': str(target), 'last_calendar_intent': {'action': 'calendar_add', 'calendar_provider': 'local', 'events': [{'title': 'Hẹn', 'day': '2026-10-24', 'start': '10:00', 'end': '11:00', 'reminder_minutes': 20}]}}
         intent = task_intents.complete_context(Intent(action='calendar_update', events=[{'start': '21:00', 'reminder_minutes': 5}]), state)
         self.assertEqual(intent.target_event_id, target)
         self.assertEqual(intent.events[0].duration_minutes, 60)

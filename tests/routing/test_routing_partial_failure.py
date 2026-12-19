@@ -12,7 +12,7 @@ from fastapi import HTTPException
 
 from app import chat_store
 from app.core.tasks import intents as task_intents
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -28,7 +28,6 @@ def test_unknown_write_outcome_is_not_replayed_by_resume(tmp_path, error):
          patch.object(chat_store, 'postgres_url', return_value=''), \
          patch.object(private_graph, 'schedule', return_value=[]), \
          patch.object(private_graph, 'detect_schedule_conflict', return_value=[]), \
-         patch.object(telegram_calendar, 'is_connected', return_value=True), \
          patch.object(task_intents, 'settings', config), \
          patch('app.core.tasks.task_agent.now_local', return_value=now):
         agent = TaskAgent()
@@ -42,7 +41,7 @@ def test_unknown_write_outcome_is_not_replayed_by_resume(tmp_path, error):
             writes.append('possibly committed')
             raise error
 
-        with patch.object(telegram_calendar, 'save_events', side_effect=write_then_fail):
+        with patch.object(calendar_store, 'save_events', side_effect=write_then_fail):
             first = agent.handle(ChatRequest(question='ok', session_id=session, request_id=uuid4(), draft_id=draft_id))
             resumed = agent.handle(ChatRequest(question='tiếp tục', session_id=session, request_id=uuid4(), draft_id=draft_id))
         assert first.task_status == 'interrupted'
@@ -76,7 +75,7 @@ def test_crashed_confirm_is_not_resumed_as_authorized_write(tmp_path):
          patch.object(chat_store, 'postgres_url', return_value=''), \
          patch.object(task_intents, 'settings', SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)), \
          patch('app.core.tasks.task_agent.now_local', return_value=now), \
-         patch.object(telegram_calendar, 'save_events') as save:
+         patch.object(calendar_store, 'save_events') as save:
         chat_store.put_state(str(session), {'pending': pending, 'history': [], 'listed': []})
         result = TaskAgent().handle(ChatRequest(question='tiếp tục', session_id=session, request_id=request_id, draft_id=draft_id))
         recovered = chat_store.get_state(str(session))
@@ -99,7 +98,7 @@ def test_crashed_same_request_is_interrupted_not_reexecuted(tmp_path):
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
          patch.object(chat_store, 'postgres_url', return_value=''), \
          patch('app.core.tasks.task_agent.now_local', return_value=now), \
-         patch.object(telegram_calendar, 'save_events') as save:
+         patch.object(calendar_store, 'save_events') as save:
         chat_store.put_state(str(session), {'pending': pending, 'history': [], 'listed': []})
         assert chat_store.claim_receipt(str(session), str(request_id), fingerprint)[0]
         result = TaskAgent().handle(ChatRequest(question='ok', session_id=session, request_id=request_id, draft_id=draft_id))

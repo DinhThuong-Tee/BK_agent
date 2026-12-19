@@ -1,4 +1,4 @@
-r"""BK-Agent desktop app: the window, the app server on 127.0.0.1:8000 and the Telegram reminders in one process.
+r"""BK-Agent desktop app: the window, the app server on 127.0.0.1:8000 in one process.
 
     .\.venv\Scripts\pythonw.exe -X utf8 bk_agent.py     # no console (what the shortcuts run)
     .\.venv\Scripts\python.exe -X utf8 bk_agent.py      # with a console, for debugging

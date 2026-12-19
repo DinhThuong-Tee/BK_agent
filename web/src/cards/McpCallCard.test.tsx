@@ -5,7 +5,7 @@ import type { CardContext } from "./types";
 
 const ctx = (extra: Partial<CardContext> = {}): CardContext => ({
   live: true, liveDraftId: null, sessionId: "s1", busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(),
-  openTelegram: vi.fn(), ...extra });
+  ...extra });
 const action = {
   type: "mcp_call" as const, call_id: "c1", nonce: "n".repeat(64), server: "weather", server_title: "Thời tiết",
   tool: "forecast", description: "Dự báo thời tiết.", arguments: { city: "Hà Nội" }, where: "weather.example.com",

@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from app.core.mcp import approvals, routes, server_link, server_page
 from app.main import app
 from app.skill_runtime.academic_registration import qldt_portal
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from tests.personal_calendar.test_portal_timetable import READ, changed_read
 from tests.personal_calendar.test_portal_timetable import clock  # noqa: F401  (autouse: the clock and an empty read)
 
@@ -53,7 +53,7 @@ def waiting_call() -> dict:
 
 
 def saved() -> dict:
-    return {event["class_code"]: event for event in telegram_calendar.all_events()}
+    return {event["class_code"]: event for event in calendar_store.all_events()}
 
 
 def test_the_tools_are_drafting_tools_of_the_timetable_group(client):

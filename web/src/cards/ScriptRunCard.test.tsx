@@ -4,7 +4,7 @@ import { ActionCard } from "./registry";
 import type { CardContext } from "./types";
 
 const ctx = (extra: Partial<CardContext> = {}): CardContext => ({
-  live: true, liveDraftId: null, sessionId: "s1", busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), openTelegram: vi.fn(), ...extra });
+  live: true, liveDraftId: null, sessionId: "s1", busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), ...extra });
 const action = {
   type: "script_run" as const, plan_id: "p1", nonce: "n1", skill_id: "cpa-calc", skill_name: "Tính CPA",
   script: "tinh-cpa", description: "Tính CPA từ điểm chữ.", input: { mon: [{ ma: "IT1110", diem: "A" }] },

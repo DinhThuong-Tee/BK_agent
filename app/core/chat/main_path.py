@@ -17,10 +17,9 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
   "tiếp tục") goes to that run as the answer;
 - an ``mcp_call`` card's button (``request.mcp_call``) continues the run that waits on that call, which runs it only
   when the id and nonce match (agent/calls.py); a card whose run has moved on only says so;
-- while the chat waits for a Telegram ID (a calendar saved before Telegram was connected), a typed ID pairs it;
 - while work whose outcome is unknown is held (``uncertain_task``), "hủy" stops tracking it and "chốt" says to check
   the target app first (TaskAgent.execute), as "tiếp tục" does;
-- anything else starts a new run (a waiting Telegram ID and an uncertain task stay in the state).
+- anything else starts a new run (an uncertain task stays in the state).
 A chat without a session or a request id keeps the old chain.
 """
 from __future__ import annotations
@@ -76,8 +75,6 @@ def turn_intent(question: str, state: dict, call_answer=None, question_answer=No
         return Intent(action='clarify', clarification=CLOSED_CALL)
     if fold(question.strip()) in task_intents.RESUME_WORDS:
         return Intent(action='resume')
-    if state.get('awaiting_telegram_id') and task_intents.telegram_id(question) is not None:
-        return Intent(action='telegram_pair', telegram_user_id=task_intents.telegram_id(question))
     control = control_intent(question, state)
     if not pending and state.get('uncertain_task') and control is not None and control.action == 'cancel':
         return control  # "hủy" ends the wait even while a run asks something (TaskAgent.execute, review F020)

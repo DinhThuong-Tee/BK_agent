@@ -66,7 +66,6 @@ class AppSettings:
     # days is deleted, and the oldest go while the folder is over M MB; one a message of the last 24 hours uses stays.
     wayfinding_image_max_days: int = max(1, min(3650, int(os.getenv("WAYFINDING_IMAGE_MAX_DAYS", "30"))))
     wayfinding_image_max_mb: int = max(10, min(100_000, int(os.getenv("WAYFINDING_IMAGE_MAX_MB", "100"))))
-    telegram_delivery_visibility_enabled: bool = os.getenv("TELEGRAM_DELIVERY_VISIBILITY_ENABLED", "false").lower() == "true"
     # Sending student emails through the student's own Gmail account (two steps, student confirms).
     # Off by default; also needs a provider client file and a connected account (see docs/student_mail.md).
     student_mail_send_enabled: bool = os.getenv("STUDENT_MAIL_SEND_ENABLED", "false").lower() == "true"

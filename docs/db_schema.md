@@ -8,7 +8,7 @@ kho lịch có migration đánh số (mục 2). Các kho còn lại vẫn chạy
 | Tệp | Module sở hữu | Cách tạo / nâng lược đồ |
 |---|---|---|
 | `data/chat.sqlite3` | `app/db/repositories/chat_store.py` (patch qua `app/chat_store.py`), `app/db/repositories/project_store.py` | `CHAT_DDL` mỗi lần mở; `_upgrade_sqlite` một lần cho mỗi tệp trong mỗi tiến trình |
-| `data/telegram-calendar.sqlite3` | `app/skill_runtime/personal_calendar/telegram_calendar.py` | migration đánh số `calendar_schema.py`, bảng `schema_version` |
+| `data/telegram-calendar.sqlite3` | `app/skill_runtime/personal_calendar/calendar_store.py` | migration đánh số `calendar_schema.py`, bảng `schema_version` |
 | `user_skills/.skills.sqlite3` | `app/skill_runtime/custom_skills/skills.py` | `SKILLS_DDL` mỗi lần mở; chép một lần từ `data/skills.sqlite3` cũ |
 | `data/private_graph.sqlite3` | `mcp_servers/services/study_profile/private_graph.py` | `GRAPH_DDL` mỗi lần mở, bật `PRAGMA foreign_keys`; nâng tệp cũ bằng `scripts/migrate_private_graph.py` |
 
@@ -49,9 +49,9 @@ Bên PostgreSQL các bảng này có tên khác: `chat_sessions`, `chat_receipts
 | Bảng | Cột | Ghi chú |
 |---|---|---|
 | `events` | `id` TEXT PK, `data` TEXT | một lịch cá nhân, lưu nguyên JSON (giờ, lặp `recurrence`, `excluded_starts`, nhắc, etag Google, …) |
-| `deliveries` | `event_id`, `occurrence` (ISO có múi giờ), `status`, `attempts` INTEGER mặc định 0, `retry_at` REAL mặc định 0; PK(`event_id`, `occurrence`) | sổ gửi nhắc Telegram cho từng lần diễn ra. `status` có thể là `sending`, `sent`, `failed` hoặc `unknown`; khi worker khởi động, mọi dòng `sending` chuyển thành `unknown`. Dòng `failed` được thử lại tối đa 5 lần |
-| `chat_notices` | `event_id`, `occurrence`; PK cả hai | lời nhắc bị lỡ đã báo trong chat (`missed_for_chat`) |
-| `delivery_acknowledgements` | `event_id`, `occurrence`, `acknowledged_at` TEXT; PK(`event_id`, `occurrence`) | sinh viên đã xem một mục trong «kiểm tra nhắc lịch». Bảng **không** thuộc migration: `telegram_routes.py` tạo nó ở lần xác nhận đầu tiên, và `_delivery_review_rows` chỉ đọc khi bảng đã có |
+| `deliveries` | `event_id`, `occurrence` (ISO có múi giờ), `status`, `attempts` INTEGER mặc định 0, `retry_at` REAL mặc định 0; PK(`event_id`, `occurrence`) | Không còn dùng từ khi bỏ Telegram (2026-12-19); giữ lại vì migration không xóa dữ liệu cũ. Từng là sổ gửi nhắc Telegram cho từng lần diễn ra. `status` có thể là `sending`, `sent`, `failed` hoặc `unknown` |
+| `chat_notices` | `event_id`, `occurrence`; PK cả hai | Không còn dùng từ khi bỏ Telegram (2026-12-19); giữ lại vì migration không xóa dữ liệu cũ. Từng ghi lời nhắc bị lỡ đã báo trong chat |
+| `delivery_acknowledgements` | `event_id`, `occurrence`, `acknowledged_at` TEXT; PK(`event_id`, `occurrence`) | sinh viên đã xem một mục trong «kiểm tra nhắc lịch». Bảng **không** thuộc migration: bản cũ tạo nó ở lần xác nhận đầu tiên, nên có tệp không có bảng này. Không còn dùng |
 | `schema_version` | `version` INTEGER PK, `name` TEXT, `applied_at` TEXT (ISO, UTC) | mỗi migration đã chạy một dòng |
 
 ### Migration của kho lịch
@@ -60,8 +60,8 @@ Code nằm ở `app/skill_runtime/personal_calendar/calendar_schema.py`:
 
 - `MIGRATIONS` là danh sách `(số, tên, các câu lệnh)`. Migration 1 (`events_deliveries_chat_notices`) là lược đồ
   `CALENDAR_DDL` cũ, viết bằng `IF NOT EXISTS`.
-- `telegram_calendar.connection()` gọi `migrate(conn)` ở lần mở đầu tiên của mỗi tệp trong mỗi tiến trình (gọi lại
-  nếu tệp bị xóa), chứ không gọi ở mỗi nhịp 15 giây của worker.
+- `calendar_store.connection()` gọi `migrate(conn)` ở lần mở đầu tiên của mỗi tệp trong mỗi tiến trình (gọi lại
+  nếu tệp bị xóa).
 - `migrate` mở `BEGIN IMMEDIATE` trước khi đọc phiên bản. Nhờ vậy, nếu một tiến trình thứ hai cũng mở tệp, nó phải
   chờ, rồi thấy không còn migration nào để chạy. Mọi migration chưa chạy được áp theo thứ tự số trong cùng một giao
   dịch, và ghi vào `schema_version`. Một câu lệnh lỗi làm hoàn tác cả giao dịch, nên tệp vẫn ở phiên bản cũ.

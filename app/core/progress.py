@@ -2,7 +2,7 @@
 is written, and the student's Dừng (docs/desktop_agent_plan.md, bước 3).
 
 POST /v1/chat/stream runs the chat pipeline with a sink installed; the pipeline calls ``report`` at its slow steps
-and ``answer_text`` while the answer model writes. Without a sink (POST /v1/chat, tests, evals, the Telegram worker)
+and ``answer_text`` while the answer model writes. Without a sink (POST /v1/chat, tests, evals)
 both do nothing, so callers never check whether anyone is listening; ``listening`` is for the one caller that would
 ask the model differently (streamed) when someone is.
 

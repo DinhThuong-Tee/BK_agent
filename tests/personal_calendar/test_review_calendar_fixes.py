@@ -18,14 +18,13 @@ from requests.exceptions import ConnectionError as RequestsConnectionError
 from app import chat_store
 from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.connections import google_calendar as google
-from app.skill_runtime.personal_calendar import telegram_calendar as tg
-from app.skill_runtime.personal_calendar import telegram_routes as routes
+from app.skill_runtime.personal_calendar import calendar_store as tg
 from app.skill_runtime.personal_calendar import google_mirror
 from app.skill_runtime.personal_calendar import calendar_turns
 from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
-from tests.personal_calendar import test_telegram_calendar as base
+from tests.personal_calendar import test_calendar_store as base
 
 
 def google_session_mock():
@@ -218,7 +217,7 @@ class GoogleDeleteTaskTests(unittest.TestCase):
     def test_google_delete_refuses_a_number_from_a_local_listing(self):
         intent = Intent(action="calendar_delete", calendar_provider="google", target_index=1)
         listed = [{"id": "e@2026-10-23T10:30:00+07:00", "local_id": "e", "title": "Họp",
-                   "start": {"dateTime": "2026-10-23T10:30:00+07:00"}, "calendar_provider": "telegram"}]
+                   "start": {"dateTime": "2026-10-23T10:30:00+07:00"}, "calendar_provider": "local"}]
         state = {"pending": {"id": str(uuid4()), "intent": intent.model_dump(mode="json")}, "listed": listed}
         with patch.object(google, "remove_calendar_events") as remove, patch.object(google, "read_calendar") as read:
             result = self.agent.calendar(intent, state, "session")
@@ -258,95 +257,9 @@ class GoogleDeleteTaskTests(unittest.TestCase):
         self.assertIn("đã thay đổi trên Google", result.answer)
 
 
-class TelegramReviewTests(unittest.TestCase):
-    setUp = base.TelegramCalendarTests.setUp
-    tearDown = base.TelegramCalendarTests.tearDown
-    connect = base.TelegramCalendarTests.connect
-
-    # F058: pairing asks Telegram without holding the calendar lock.
-    def test_pairing_does_not_hold_the_lock_during_the_network_call(self):
-        routes.pending = {"token": self.config["token"], "username": "bk_copilot_bot", "code": "c" * 32,
-                      "expires": time.monotonic() + 600, "offset": 0}
-        free = []
-
-        def get_updates(*args, **kwargs):
-            other = threading.Thread(target=lambda: free.append(tg.lock.acquire(timeout=1) and (tg.lock.release() or True)))
-            other.start()
-            other.join()
-            return [{"update_id": 7, "message": {"chat": {"id": 1234, "type": "private"}, "text": "/start " + "c" * 32}}]
-        with patch.object(tg, "api", side_effect=get_updates):
-            result = routes.pair_user(1234)
-        self.assertEqual(free, [True])
-        self.assertTrue(result["connected"])
-
-    # F127: the worker re-reads events only after a change, and the schema runs once per file.
-    def test_worker_reads_events_only_after_a_change(self):
-        tg.save_events([self.event])
-        with patch.object(tg, "all_events", wraps=tg.all_events) as read:
-            first = tg.worker_events()
-            second = tg.worker_events()
-            self.assertEqual(read.call_count, 1)
-            self.assertEqual(first, second)
-            tg.save_events([{**self.event, "id": str(uuid4()), "title": "Đi học"}])
-            self.assertEqual(len(tg.worker_events()), 2)
-            self.assertEqual(read.call_count, 2)
-        with patch.object(tg.calendar_schema, "migrate", wraps=tg.calendar_schema.migrate) as migrated:
-            with tg.connection():
-                pass
-        migrated.assert_not_called()
-
-
 if __name__ == "__main__":
     unittest.main()
 
-
-
-class NewReminderChannelTests(unittest.TestCase):
-    """A reminder that names no channel goes to Telegram and, once Google is connected, to Google Calendar too."""
-
-    def choose(self, question, connected, action="calendar_add", continuation=None, state=None, events=()):
-        state = {} if state is None else state
-        intent = Intent(action=action, calendar_provider="telegram", continuation=continuation, events=list(events))
-        with patch.object(google, "has_session", return_value=connected):
-            Agent().before_intent(intent, state, question, "")
-        return intent.calendar_provider, bool(state.get(calendar_turns.ALSO_GOOGLE_TURN))
-
-    def test_no_channel_named_means_both_when_google_is_connected(self):
-        self.assertEqual(self.choose("nhắc tôi đi tắm 19h15 tối nay", connected=True), ("telegram", True))
-
-    def test_without_google_only_telegram(self):
-        self.assertEqual(self.choose("nhắc tôi đi tắm 19h15 tối nay", connected=False), ("telegram", False))
-
-    def test_a_named_channel_is_the_only_one(self):
-        self.assertEqual(self.choose("nhắc tôi đi tắm 19h15 qua Telegram", connected=True), ("telegram", False))
-        self.assertEqual(self.choose("thêm vào Google Calendar 19h15 đi tắm", connected=True), ("telegram", False))
-
-    def test_edits_are_unchanged(self):
-        self.assertEqual(self.choose("đổi sang 20h", connected=True, action="calendar_update"), ("telegram", False))
-
-    def test_an_hour_asked_back_keeps_the_choice(self):
-        state = {}
-        self.choose("nhắc tôi đi tắm lúc 7h", True, action="clarify", state=state, events=[{"title": "Đi tắm"}])
-        self.assertTrue(state[calendar_turns.ALSO_GOOGLE_TURN])
-        draft = {"action": "calendar_add", "calendar_provider": "telegram"}
-        state["pending"] = {"intent": draft}
-        self.choose("tối", True, continuation=True, state=state)
-        self.assertTrue(state[calendar_turns.ALSO_GOOGLE_TURN])
-
-    def test_follow_up_on_a_google_draft_stays_on_google(self):
-        state = {"pending": {"intent": {"action": "calendar_add", "calendar_provider": "google"}}}
-        self.assertEqual(self.choose("chốt lịch", False, continuation=True, state=state)[0], "google")
-
-    def test_google_copy_reports_without_undoing_telegram(self):
-        events = [{"id": str(uuid4()), "title": "Đi tắm"}]
-        with patch.object(google, "publish_chat_events", return_value=[{"id": events[0]["id"], "title": "Đi tắm", "status": "created"}]):
-            self.assertIn("Đã thêm vào Google Calendar", Agent.copy_to_google(events))
-        with patch.object(google, "publish_chat_events", return_value=[{"id": events[0]["id"], "title": "Đi tắm", "status": "unauthorized"}]):
-            self.assertIn("kết nối lại Google", Agent.copy_to_google(events))
-        with patch.object(google, "publish_chat_events", side_effect=google.GoogleUnreachable("offline")):
-            self.assertIn("Chưa thêm vào Google Calendar (không kết nối được Google)", Agent.copy_to_google(events))
-        with patch.object(google, "publish_chat_events", side_effect=HTTPException(401, "x")):
-            self.assertIn("kết nối lại Google", Agent.copy_to_google(events))
 
 
 class GoogleMirrorOfTelegramEditsTests(unittest.TestCase):
@@ -560,3 +473,41 @@ class CreateAnywayWordsTests(unittest.TestCase):
         for text in ("không sao, đổi sang 8h", "không đổi ngày nhưng lùi sang 9h", "nếu không sao thì dời sang chiều"):
             with self.subTest(text=text):
                 self.assertFalse(self.turn(text))
+
+
+class ReminderChannelTests(unittest.TestCase):
+    """Only Google Calendar reminds: a new event goes there too whenever Google is connected when it is drafted."""
+    setUp = base.CalendarStoreTests.setUp
+    tearDown = base.CalendarStoreTests.tearDown
+    ask = base.CalendarStoreTests.ask
+    EVENT = {"title": "Đi tắm", "day": "2026-10-23", "start": "19:15"}
+
+    def test_connected_the_event_is_saved_here_and_on_google_whatever_channel_is_named(self):
+        for question in ("nhắc tôi đi tắm 19h15 tối nay", "nhắc tôi đi tắm 19h15 qua Telegram", "thêm vào Google Calendar 19h15 đi tắm"):
+            with self.subTest(question=question), patch.object(google, "has_session", return_value=True), \
+                    patch.object(google, "publish_chat_events",
+                                 side_effect=lambda events, **_: [{"id": e["id"], "title": e["title"], "status": "created"} for e in events]) as publish:
+                preview = self.ask({"action": "calendar_add", "events": [self.EVENT]}, question)
+                self.assertIn("thêm vào Google Calendar để nhắc", preview.answer)
+                self.assertNotIn("không có thông báo nhắc", preview.answer)
+                self.assertEqual(self.ask({"action": "confirm"}, "chốt").task_status, "done")
+                publish.assert_called_once()
+                [saved] = tg.all_events()
+                self.assertTrue(saved["google_copy"])
+                tg.remove_events([saved["id"]])
+                private_graph.remove_event(saved["id"])
+
+    def test_signing_in_before_chot_puts_the_waiting_draft_on_google(self):
+        with patch.object(google, "has_session", return_value=False):
+            preview = self.ask({"action": "calendar_add", "events": [self.EVENT]}, "nhắc tôi đi tắm 19h15")
+        self.assertIn("Google Calendar chưa kết nối", preview.answer)
+        with patch.object(google, "has_session", return_value=True):
+            again = self.ask({"action": "resume"}, "tiếp tục")
+        self.assertIn("thêm vào Google Calendar để nhắc", again.answer)
+
+    def test_an_edit_of_an_event_not_on_google_says_nothing_will_remind(self):
+        tg.save_events([self.event])
+        with patch.object(google, "has_session", return_value=True):
+            self.ask({"action": "calendar_list"}, "đọc lịch")
+            preview = self.ask({"action": "calendar_update", "target_index": 1, "events": [{"start": "11:30"}]}, "sửa số 1 sang 11h30")
+        self.assertIn("chưa có trên Google Calendar nên sẽ không có thông báo nhắc", preview.answer)

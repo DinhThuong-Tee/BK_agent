@@ -145,7 +145,7 @@ def set_app_id() -> None:
 
 class Backend:
     """uvicorn in a daemon thread; ``stop`` asks it to exit, which runs the app's lifespan shutdown
-    (``telegram_calendar.stop_worker`` and the QLĐT browser close in app/main.py)."""
+    (``background_jobs.stop`` and the QLĐT browser close in app/main.py)."""
 
     def __init__(self, app: str = "app.main:app", host: str = HOST, port: int = PORT,
                  web_port: int | None = None):
@@ -260,7 +260,6 @@ def main(argv: list[str] | None = None) -> int:
             message_box(r"Thiếu thư viện pywebview. Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt")
             return 1
         from app.core import desktop_events
-        from app.skill_runtime.personal_calendar import telegram_calendar
         from desktop import autostart
         from desktop.bridge import DesktopApi, save_dialog
         from desktop.tray import Controller, build_icon
@@ -285,7 +284,6 @@ def main(argv: list[str] | None = None) -> int:
         controller = Controller(
             window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE),
             state_file=ROOT / "data" / "desktop-state.json",
-            reminders_paused=telegram_calendar.reminders_paused.is_set, pause_reminders=telegram_calendar.pause_reminders,
             autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=URL)
         window.events.closing += controller.on_closing
         tray = build_icon(controller, ICON, TITLE)

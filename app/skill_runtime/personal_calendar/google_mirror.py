@@ -1,4 +1,4 @@
-"""Google Calendar copies of Telegram reminders: send, retry, overwrite after an edit on Google, delete, and
+"""Google Calendar copies of the events saved on this computer, the only source of reminders: send, retry, overwrite after an edit on Google, delete, and
 "đưa lịch cũ lên Google". Mixed into TaskAgent through CalendarTaskMixin; self supplies schedule_table and
 series_counts. The local save always stands, whatever Google answers.
 """
@@ -15,7 +15,7 @@ from app.core.oauth import clients as oauth_clients
 from app.core.routing_text import fold
 from app.core.tasks.helpers import event_description, now_local, reply
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import calendar_preview, telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_preview, calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 
@@ -46,11 +46,13 @@ MIRROR_ASK = "calendar_mirror_ask"
 MIRROR_DRAFT = "calendar_mirror_draft"
 # The reminder google_copy_offer last offered to Google: offered once.
 GOOGLE_COPY_OFFERED = "calendar_google_copy_offered"
-# ALSO_GOOGLE_TURN (calendar_turns) when Google is set up but not signed in, or its session ended: the new reminder is
-# Telegram-only and its preview says so; signing in before "chốt" puts it on Google too (google_since_draft).
-GOOGLE_OFF = "not_connected"
-GOOGLE_OFF_NOTE = ("\nGoogle Calendar chưa kết nối (hoặc phiên đăng nhập đã hết) nên lịch này chỉ nhắc qua Telegram. "
-                   "Muốn thêm cả vào Google: kết nối Google ở trang Kết nối trước khi chốt, rồi nhắn “tiếp tục”.")
+# Only Google Calendar reminds. A new event drafted while Google is not signed in (task['google_off']) is saved on this
+# computer without a reminder and its preview says so; signing in before "chốt" puts it on Google (google_since_draft).
+GOOGLE_OFF_NOTE = ("\n⚠️ Google Calendar chưa kết nối (hoặc phiên đăng nhập đã hết) nên lịch này sẽ chỉ lưu trên máy, "
+                   "không có thông báo nhắc. Muốn được nhắc: kết nối Google ở trang Kết nối trước khi chốt, rồi nhắn “tiếp tục”.")
+# An event of this computer without a Google copy, when it is edited or just saved.
+NOT_ON_GOOGLE_NOTE = ("\n⚠️ Lịch này chưa có trên Google Calendar nên sẽ không có thông báo nhắc. Muốn được nhắc: kết nối "
+                      "Google ở trang Kết nối, rồi nhắn “đưa tất cả lịch cũ lên Google”.")
 
 
 class GoogleMirrorMixin:
@@ -68,12 +70,9 @@ class GoogleMirrorMixin:
                 gone.append(event.get("title") or event["id"])
         return gone
 
-    def need_google(self, offer_telegram=False):
-        """Ask to set up or sign in to Google; a new Google reminder may instead go to Telegram (skill_specs 7.3 E3)."""
-        answer = GoogleMirrorMixin.google_sign_in()  # not self: callers may use it unbound
-        if offer_telegram:
-            answer.answer += ('\nHoặc nhắn “nhắc qua Telegram” để lưu lịch này trên máy và nhắc qua Telegram thay cho Google.')
-        return answer
+    def need_google(self):
+        """Ask to set up or sign in to Google."""
+        return GoogleMirrorMixin.google_sign_in()  # not self: callers may use it unbound
 
     @staticmethod
     def google_sign_in():
@@ -85,7 +84,7 @@ class GoogleMirrorMixin:
     def google_unavailable(exc, action):
         """The reply line when Google could not be reached at all; the local change stands. ``action``: 'thêm vào'…"""
         if isinstance(exc, google_calendar.GoogleUnreachable):
-            return f'\nChưa {action} Google Calendar (không kết nối được Google); lịch trên máy và nhắc Telegram vẫn đúng.'
+            return f'\nChưa {action} Google Calendar (không kết nối được Google); lịch đã đổi trên máy, Google chưa nhắc theo thay đổi này.'
         if exc.status_code == 401:
             return f'\nChưa {action} Google Calendar: phiên Google đã hết hiệu lực, hãy kết nối lại Google.'
         return f'\nChưa {action} Google Calendar: {exc.detail}'
@@ -104,7 +103,7 @@ class GoogleMirrorMixin:
 
     @staticmethod
     def copy_to_google(events, updating=False, retry=None, overwrite=None, force=False):
-        """Mirror Telegram reminders just saved or edited (``google_copy``) to Google Calendar; returns a reply line.
+        """Mirror events just saved or edited (``google_copy``) to Google Calendar; returns a reply line.
 
         The local save already happened and stays whatever Google answers. Google event IDs come from the local
         IDs, so sending again never makes a second copy; an event missing on Google is created again. An event
@@ -122,7 +121,7 @@ class GoogleMirrorMixin:
         if retry is not None:
             retry.extend({'id': item['id'], 'title': item['title']} for item in results if item['status'] in {'failed', 'unauthorized'})
         # The etag of this write: the next one sees an edit made on Google in between (publish_event).
-        telegram_calendar.set_google_etags({item['id']: item.get('etag') for item in results if item.get('etag')})
+        calendar_store.set_google_etags({item['id']: item.get('etag') for item in results if item.get('etag')})
         unsent = [item['title'] for item in results if item['status'] in {'failed', 'unauthorized'}]
         changed = [item for item in results if item['status'] == 'changed']
         if overwrite is not None:
@@ -137,12 +136,12 @@ class GoogleMirrorMixin:
         if unsent:
             reason = ('phiên Google đã hết hiệu lực, hãy kết nối lại Google' if any(item['status'] == 'unauthorized' for item in results)
                       else 'lỗi khi gửi hoặc lịch đã bị xóa trên Google')
-            note += f" Chưa {verb} được: {', '.join(unsent)} ({reason}); nhắc Telegram vẫn hoạt động."
+            note += f" Chưa {verb} được: {', '.join(unsent)} ({reason}); Google chưa nhắc theo thay đổi này."
         return note
 
     @staticmethod
     def remove_from_google(events, retry=None):
-        """Delete the Google copies of Telegram reminders just deleted on this machine; returns a reply line.
+        """Delete the Google copies of events just deleted on this machine; returns a reply line.
         Copies not deleted for a reason worth retrying are added to ``retry`` ({id, title})."""
         known = {'sr' + event['id'].replace('-', ''): event.get('google_etag') for event in events}
         try:
@@ -173,13 +172,10 @@ class GoogleMirrorMixin:
         return note
 
     def resume_idle(self, state):
-        if state.get('calendar_saved_waiting_telegram') and telegram_calendar.is_connected():
-            state.pop('calendar_saved_waiting_telegram', None)
-            return reply('Telegram đã kết nối; lịch đã được lưu trước đó và không cần tạo lại.')
         if state.pop(GOOGLE_OVERWRITE_DECLINED, False):
             state.pop(GOOGLE_OVERWRITE, None)
             return reply('Đã bỏ yêu cầu ghi đè; bản trên Google Calendar được giữ nguyên '
-                         '(lịch trên máy và nhắc Telegram vẫn theo bản trong ứng dụng).', 'done', links=[])
+                         '(lịch trên máy vẫn theo bản trong ứng dụng).', 'done', links=[])
         if state.pop(GOOGLE_OVERWRITE_NOW, False) and state.get(GOOGLE_OVERWRITE):
             return self.overwrite_google(state)
         if state.get(GOOGLE_RETRY) and not self.run_held(state) and self.retry_fresh(state):
@@ -210,13 +206,13 @@ class GoogleMirrorMixin:
         event_id = state.get('last_calendar_event_id')
         if not event_id or self.run_held(state) or state.get(GOOGLE_COPY_OFFERED) == event_id or not google_calendar.has_session():
             return None
-        event = next((item for item in telegram_calendar.all_events() if item['id'] == event_id), None)
+        event = next((item for item in calendar_store.all_events() if item['id'] == event_id), None)
         start = self.upcoming(event, now_local()) if event and not event.get('google_copy') else None
         if not start:
             return None
         state[GOOGLE_COPY_OFFERED] = event_id
         return reply(f"Google Calendar đã kết nối. Lịch «{event['title']}» ({start:%H:%M %d/%m}) đã lưu trước đó, "
-                     f"lúc Google chưa kết nối, nên chỉ nhắc qua Telegram. Nhắn “đưa lịch {event['title']} lên Google” "
+                     f"lúc Google chưa kết nối, nên chưa có thông báo nhắc. Nhắn “đưa lịch {event['title']} lên Google” "
                      "để xem trước và cho phép thêm nó vào Google Calendar.", 'needs_information', links=[])
 
     def calendar_mirror(self, intent, state, session):
@@ -232,7 +228,7 @@ class GoogleMirrorMixin:
             if numbers is not None:
                 state[MIRROR_ASK] = numbers  # still the student's choice when "tiếp tục" redraws after the sign-in
             return self.need_google()
-        saved = {event['id']: event for event in telegram_calendar.all_events()}
+        saved = {event['id']: event for event in calendar_store.all_events()}
         if 'mirror_ids' not in task and numbers:
             listed = state.get('listed') or []
             if any(number < 1 or number > len(listed) for number in numbers):
@@ -240,7 +236,7 @@ class GoogleMirrorMixin:
                 return reply('Số thứ tự không có trong danh sách vừa đọc. Hãy nhắn “xem lịch” rồi chọn số; chưa gửi gì.',
                              'needs_information')
             task['mirror_ids'] = list(dict.fromkeys(listed[number - 1].get('local_id') for number in numbers
-                                                    if listed[number - 1].get('calendar_provider') == 'telegram'))
+                                                    if calendar_store.is_local(listed[number - 1])))
         if 'mirror_ids' not in task:
             now, wanted = now_local(), fold(intent.query or '').strip()
             task['mirror_ids'] = [event_id for event_id, event in saved.items()
@@ -255,10 +251,10 @@ class GoogleMirrorMixin:
                          'needs_information', links=[])
         if not task.get('confirmed'):
             task['awaiting_confirmation'] = True
-            return reply(f'Sẽ thêm {len(targets)} lịch vào Google Calendar (giữ nguyên nhắc Telegram):\n'
+            return reply(f'Sẽ thêm {len(targets)} lịch vào Google Calendar (Google sẽ nhắc theo số phút nhắc trước):\n'
                          + self.schedule_table(targets) + calendar_preview.series_counts(targets)
                          + '\nTừ đó, sửa hoặc xóa các lịch này sẽ đổi cả trên Google.', 'awaiting_confirmation', links=[])
-        marked = telegram_calendar.mark_events({event['id']: {'google_copy': True} for event in targets})
+        marked = calendar_store.mark_events({event['id']: {'google_copy': True} for event in targets})
         state['pending'] = None
         retry, overwrite = [], []
         note = (self.copy_to_google(marked, retry=retry, overwrite=overwrite) + self.keep_google_retry(state, retry)
@@ -289,7 +285,7 @@ class GoogleMirrorMixin:
             return ''
         state[GOOGLE_OVERWRITE] = {'jobs': overwrite, 'at': now_local().isoformat()}
         return ('\nNhắn “ghi đè lên Google” trong 15 phút để thay bằng bản trong ứng dụng; không nhắn thì bản trên Google giữ nguyên '
-                '(lịch trên máy và nhắc Telegram vẫn theo bản trong ứng dụng).')
+                '(lịch trên máy vẫn theo bản trong ứng dụng).')
 
     @staticmethod
     def overwrite_answer(state, question):
@@ -333,7 +329,7 @@ class GoogleMirrorMixin:
         if not jobs:
             return reply('Yêu cầu ghi đè đã quá 15 phút; chưa ghi gì lên Google. Bản trên Google được giữ nguyên.',
                          'needs_information')
-        current = {event['id']: event for event in telegram_calendar.all_events()}
+        current = {event['id']: event for event in calendar_store.all_events()}
         send = [current[job['id']] for job in jobs if current.get(job['id'], {}).get('google_copy')]
         if not send:
             return reply('Các lịch đó không còn trên máy; chưa ghi gì lên Google.', 'needs_information')
@@ -376,7 +372,7 @@ class GoogleMirrorMixin:
         A reminder still saved here is sent again as it is now; one deleted here meanwhile is deleted on Google."""
         jobs = state.pop(GOOGLE_RETRY)
         state.pop(GOOGLE_RETRY_AT, None)
-        current = {event['id']: event for event in telegram_calendar.all_events()}
+        current = {event['id']: event for event in calendar_store.all_events()}
         send = [current[job['id']] for job in jobs if current.get(job['id'], {}).get('google_copy')]
         remove = [job for job in jobs if job['id'] not in current]
         retry, overwrite = [], []
@@ -408,7 +404,7 @@ class GoogleMirrorMixin:
         series on Google too (its excluded_starts become EXDATEs). Returns a reply line ('' when nothing is mirrored)."""
         if not mirrored:
             return ''
-        kept = {event['id']: event for event in telegram_calendar.all_events() if event['id'] in mirrored}
+        kept = {event['id']: event for event in calendar_store.all_events() if event['id'] in mirrored}
         removed = [event for event_id, event in mirrored.items() if event_id not in kept]
         retry, overwrite = [], []
         note = self.remove_from_google(removed, retry) if removed else ''

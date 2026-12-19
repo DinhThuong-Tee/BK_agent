@@ -27,7 +27,7 @@ export type ChatBody = {
   mcp_call?: McpCallAnswer;
   /** The answer to the agent's waiting question (an ask_user card's Gửi / Bỏ qua). */
   ask_user?: AskUserAnswer;
-  /** Sent by the page to go on after a sign-in (Google, Telegram): saved hidden, never shown as a message. */
+  /** Sent by the page to go on after a sign-in (Google): saved hidden, never shown as a message. */
   resume?: boolean;
 };
 export type McpCallAnswer = { call_id: string; nonce: string; allow: boolean };

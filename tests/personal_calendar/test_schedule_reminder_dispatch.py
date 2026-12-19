@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.main import app
 from app.core.tasks.intent_schema import Intent
@@ -50,8 +50,6 @@ def no_external_calls():
 
     with patch.object(socket.socket, "connect", connect), \
          patch.object(socket.socket, "connect_ex", connect_ex), \
-         patch.object(telegram_calendar, "api", side_effect=AssertionError("Telegram forbidden")), \
-         patch.object(telegram_calendar, "start_worker", side_effect=AssertionError("worker forbidden")), \
          patch.object(google_calendar, "publish_chat_events", side_effect=AssertionError("Google write forbidden")), \
          patch.object(google_calendar, "remove_calendar_events", side_effect=AssertionError("Google delete forbidden")), \
          patch.object(task_intents, "OpenAI", side_effect=AssertionError("model forbidden")):
@@ -82,15 +80,15 @@ def chat_once(question):
     datetime.fromisoformat("2026-11-30T23:55:00+07:00"),  # Month end
     datetime.fromisoformat("2026-12-31T23:55:00+07:00"),  # Year end
 ])
-def test_telegram_read_clock_edges_state_and_receipt(tmp_path, now):
+def test_local_read_clock_edges_state_and_receipt(tmp_path, now):
     intent = Intent(action="calendar_list")
     for _ in (1,):
         with patch.object(chat_store, "DB_PATH", tmp_path / f"chat.sqlite3"), \
              patch.object(chat_store, "postgres_url", return_value=""), \
              patch.object(private_graph, "DB_PATH", tmp_path / f"graph.sqlite3"), \
-             patch.object(telegram_calendar, "DB_PATH", tmp_path / f"calendar.sqlite3"), \
+             patch.object(calendar_store, "DB_PATH", tmp_path / f"calendar.sqlite3"), \
              patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
-             patch("app.core.tasks.task_agent.DEFAULT_CALENDAR_PROVIDER", "telegram"), \
+             patch("app.core.tasks.task_agent.DEFAULT_CALENDAR_PROVIDER", "local"), \
              patch("app.core.tasks.task_agent.now_local", return_value=now), \
              patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
              no_external_calls():
@@ -100,7 +98,7 @@ def test_telegram_read_clock_edges_state_and_receipt(tmp_path, now):
             assert {"type": "builtin_skill", "skill_id": "personal-calendar"} in response["actions"]
 
 
-@pytest.mark.parametrize("provider", ["telegram", "google"])
+@pytest.mark.parametrize("provider", ["local", "google"])
 @pytest.mark.parametrize("now", [
     datetime.fromisoformat("2026-11-02T00:05:00+07:00"),
     datetime.fromisoformat("2026-11-03T00:00:00+07:00"),
@@ -116,11 +114,11 @@ def test_preview_saves_no_event_before_confirm(tmp_path, provider, now):
         with patch.object(chat_store, "DB_PATH", tmp_path / f"chat-{provider}.sqlite3"), \
              patch.object(chat_store, "postgres_url", return_value=""), \
              patch.object(private_graph, "DB_PATH", tmp_path / f"graph-{provider}.sqlite3"), \
-             patch.object(telegram_calendar, "DB_PATH", tmp_path / f"calendar-{provider}.sqlite3"), \
+             patch.object(calendar_store, "DB_PATH", tmp_path / f"calendar-{provider}.sqlite3"), \
              patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
              patch("app.core.tasks.task_agent.now_local", return_value=now), \
              patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
-             patch.object(telegram_calendar, "save_events", side_effect=AssertionError("saved before chốt")), \
+             patch.object(calendar_store, "save_events", side_effect=AssertionError("saved before chốt")), \
              patch.object(private_graph, "index_event", side_effect=AssertionError("indexed before chốt")), \
              no_external_calls():
             response, state, receipt = chat_once("Thêm lịch ôn thi ngày " + day)
@@ -129,7 +127,7 @@ def test_preview_saves_no_event_before_confirm(tmp_path, provider, now):
             assert "Ôn thi" in response["answer"]
             assert {"type": "builtin_skill", "skill_id": "personal-calendar"} in response["actions"]
             assert state["pending"]["awaiting_confirmation"] is True
-            assert telegram_calendar.all_events() == []
+            assert calendar_store.all_events() == []
             assert private_graph.schedule() == []
 
 

@@ -20,7 +20,7 @@ from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import task_registration
 from app.skill_runtime.connections import google_calendar
 from app.skill_runtime.personal_calendar import calendar_preview, task_calendar
-from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import calendar_store as tg
 from mcp_servers.services.study_profile import schedule_times
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
@@ -137,8 +137,7 @@ def test_the_whole_timetable_is_one_draft_and_one_card(chat):
     assert [action["type"] for action in draft.actions].count("confirm_draft") == 1
     assert "Chuỗi “Học IT1110 LT+BT lớp 700001”: 11 buổi, tuần học 2–9, 11–18" in draft.answer
     assert "Chuỗi “Học MI1114 LT lớp 700002”" in draft.answer
-    with patch.object(tg, "is_connected", return_value=True):
-        saved = chat({"action": "confirm"}, "Chốt")
+    saved = chat({"action": "confirm"}, "Chốt")
     assert saved.task_status == "done", saved.answer
     stored = {event["title"]: event for event in tg.all_events()}
     assert stored["Học IT1110 LT+BT lớp 700001"]["excluded_starts"] == ["2026-11-03T06:45:00+07:00",

@@ -1,6 +1,6 @@
 """Small local secret files: Windows DPAPI for the current OS user, private file mode elsewhere.
 
-The one place secrets are encrypted: Google Calendar, Telegram and the mail providers store their tokens here.
+The one place secrets are encrypted: Google Calendar and the mail providers store their tokens here.
 Values never leave this module in plain text except to the caller that asked for them.
 """
 from __future__ import annotations

@@ -18,7 +18,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import agent_data, telegram_calendar
+from app.skill_runtime.personal_calendar import agent_data, calendar_store
 from mcp_servers.services.study_profile import schedule_times
 
 MAX_SLOTS = 24
@@ -67,7 +67,7 @@ class CalendarDraft(ToolArguments):
     title: str = Field(min_length=1, max_length=200)
     reminder_minutes: int = Field(default=15, ge=0, le=1440)
     room: str = Field(default='', max_length=200)
-    calendar_provider: Literal['telegram', 'google'] = 'telegram'
+    calendar_provider: Literal['local', 'google'] = 'local'
 
     @model_validator(mode='after')
     def one_or_more_slots(self):
@@ -200,7 +200,7 @@ class CalendarChange(ToolArguments):
     target_index: int | None = Field(default=None, ge=1, le=2000)
     all_matches: bool = False
     delete_series: bool = False
-    calendar_provider: Literal['telegram', 'google'] | None = None
+    calendar_provider: Literal['local', 'google'] | None = None
 
     @model_validator(mode='after')
     def enough(self):
@@ -222,25 +222,23 @@ class NoArguments(ToolArguments):
 
 
 def reminder_channels(args: NoArguments, context: ToolContext) -> dict:
-    """Whether Google Calendar and Telegram are connected now, and which upcoming reminders saved on this computer are
-    also on Google: a reminder saved while Google was not signed in is on Telegram only."""
+    """Whether Google Calendar, the only reminder channel, is connected now, and which upcoming events saved on this
+    computer are on it: an event saved while Google was not signed in has no reminder."""
     now, upcoming = context.now, []
-    for event in telegram_calendar.all_events():
+    for event in calendar_store.all_events():
         found = next(iter(schedule_times.readable_occurrences(event, now, now + timedelta(days=30))), None)
         if found:
             upcoming.append({'title': event['title'], 'next_start': found[0].isoformat(timespec='minutes'),
                              'on_google': bool(event.get('google_copy'))})
     upcoming.sort(key=lambda item: item['next_start'])
     return {'google_calendar_connected': google_calendar.has_session(),
-            'telegram_connected': telegram_calendar.is_connected(),
             'upcoming_reminders': upcoming[:20], 'truncated': len(upcoming) > 20}
 
 
 def render_channels(result: dict) -> str:
-    lines = [f"Google Calendar: {'đã kết nối' if result['google_calendar_connected'] else 'chưa kết nối'}; "
-             f"Telegram: {'đã kết nối' if result['telegram_connected'] else 'chưa kết nối'}."]
+    lines = [f"Google Calendar: {'đã kết nối' if result['google_calendar_connected'] else 'chưa kết nối'}."]
     lines += [f"- {_clean(item['title'])} ({item['next_start']}): "
-              + ('Telegram và Google' if item['on_google'] else 'chỉ Telegram') for item in result['upcoming_reminders']]
+              + ('Google Calendar nhắc' if item['on_google'] else 'chưa có trên Google, không có thông báo nhắc') for item in result['upcoming_reminders']]
     return '\n'.join(lines)
 
 
@@ -249,7 +247,7 @@ class GoogleCopy(ToolArguments):
 
 
 def draft_google_copy(args: GoogleCopy) -> Draft:
-    """Saved reminders that are on Telegram only, as a draft to put them on Google (TaskAgent.calendar_mirror)."""
+    """Saved events that are not on Google yet, as a draft to put them on Google (TaskAgent.calendar_mirror)."""
     return Draft(Intent(action='calendar_mirror', continuation=False, query=args.query.strip()), {'query': bool(args.query)})
 
 
@@ -328,8 +326,8 @@ DRAFT_CALENDAR = AgentTool(
 )
 REMINDER_CHANNELS = AgentTool(
     name='reminder_channels',
-    description=('Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ '
-                 'nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc '
+    description=('Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới nào đã có trên Google, nào '
+                 'chưa nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc '
                  'qua đâu, đã kết nối chưa, vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.'),
     arguments=NoArguments, run=reminder_channels, uses_context=True, main_path_only=True,
     title=lambda arguments: 'Xem kết nối và kênh nhắc lịch',
@@ -338,7 +336,7 @@ REMINDER_CHANNELS = AgentTool(
 )
 DRAFT_GOOGLE_COPY = AgentTool(
     name='draft_google_copy',
-    description=('Lập bản nháp đưa lịch nhắc đã lưu trên máy (chỉ nhắc qua Telegram) lên Google Calendar; query = tên '
+    description=('Lập bản nháp đưa lịch nhắc đã lưu trên máy mà chưa có trên Google lên Google Calendar; query = tên '
                  'lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. App hiện bảng và thẻ «Cho phép một lần», '
                  'KHÔNG tự gửi; Google chưa kết nối thì thẻ mời đăng nhập.'),
     arguments=GoogleCopy, run=draft_google_copy, drafts=True, main_path_only=True,

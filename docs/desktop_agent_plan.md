@@ -23,7 +23,7 @@ Biến BK-Copilot thành **agent cá nhân cho một người**, mở như một
 | Q1 | **Sao chép (fork) sang repo mới `T:\BK-Agent`**; `T:\Studen_Rag` giữ nguyên | Kế hoạch cải tiến trong `improvement_progress.md` tiếp tục ở repo cũ |
 | Q2 | **App desktop dùng pywebview** (WebView2 có sẵn trong Windows 11), bọc giao diện React hiện có | Không làm lại giao diện |
 | Q3 | **Mỗi lần ghi lịch đều phải bấm duyệt**, không có "Luôn cho phép" | Đăng ký/hủy lớp, gửi mail, ghi Google luôn hỏi từng lần |
-| Q4 | **Telegram chỉ để nhắc lịch** (một chiều như hiện tại) | Không nhận lệnh, không chốt việc qua Telegram |
+| Q4 | ~~Telegram chỉ để nhắc lịch~~ → **bỏ Telegram, lịch chỉ nhắc qua Google Calendar** (chủ dự án, 2026-12-19; các đoạn nói về nhắc Telegram bên dưới là lịch sử) | Không nhận lệnh, không chốt việc qua kênh chat nào |
 | Q5 | **Chọn model từ nhiều nguồn, ưu tiên gói API miễn phí**, có bộ đếm hạn mức theo ngày | Không dùng gói tháng Claude Pro, ChatGPT Plus, Gemini Advanced (trái điều khoản) |
 | Q6 | **Agent là đường chính** của app mới | Lệnh `/` và câu hỏi quy chế thuần vẫn đi đường tắt |
 

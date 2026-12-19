@@ -1,4 +1,4 @@
-"""Tool ``reminder_channels`` (skill personal-calendar), ``runs: app``: whether Google and Telegram are connected is
+"""Tool ``reminder_channels`` (skill personal-calendar), ``runs: app``: whether Google Calendar is connected is
 the app's to say (its sign-ins), so the app serves it at ``/v1/tools/personal-calendar/reminder_channels``
 (app/skill_runtime/personal_calendar/agent_tools.py ``reminder_channels``).
 """

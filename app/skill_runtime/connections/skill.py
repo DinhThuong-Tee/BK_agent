@@ -11,6 +11,5 @@ SKILL = Skill(
     agent_tools=(OPEN_CONNECTIONS,),
     actions=(
         TaskAction('google_connect', 110, method='google_connect', opens_task=False),
-        TaskAction('telegram_pair', 150, method='telegram_pair', opens_task=False),
     ),
 )

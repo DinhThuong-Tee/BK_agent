@@ -55,7 +55,7 @@ describe("ConnectionsPage mailbox setup", () => {
   it("opens the setup box for a mailbox that is not set up, then reloads the list", async () => {
     vi.stubGlobal("location", { ...window.location, search: "", pathname: "/connections", assign: vi.fn() });
     const calls = server({
-      "GET /v1/google/status?check=true": { configured: true, connected: false }, "GET /v1/telegram/status": { connected: false },
+      "GET /v1/google/status?check=true": { configured: true, connected: false },
       "GET /v1/student-requests/mail/status?check=true": { enabled: true, providers: [
         { id: "gmail", label: "Gmail", configured: false, connected: false, account: "" }] },
       "POST /v1/student-requests/mail/gmail/client": { configured: true, message: "Đã lưu cấu hình Gmail trên máy." },

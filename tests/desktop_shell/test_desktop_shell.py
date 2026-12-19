@@ -267,7 +267,7 @@ def test_backend_starts_in_a_thread_and_stops_through_the_lifespan():
     async def lifespan(_app):
         events.append("start")
         yield
-        events.append("stop")  # app/main.py stops the Telegram worker here
+        events.append("stop")  # app/main.py stops the background loop here
 
     app = FastAPI(lifespan=lifespan)
     with socket.socket() as probe:

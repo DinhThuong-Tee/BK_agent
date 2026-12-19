@@ -8,7 +8,7 @@ from skills import registry
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = ROOT / "evals" / "agent" / "skill_choice.jsonl"
-STATES = {"pending", "attachment", "awaiting_telegram_id"}
+STATES = {"pending", "attachment"}
 FIELDS = {"id", "text", "expect", "source", "state", "why"}
 
 

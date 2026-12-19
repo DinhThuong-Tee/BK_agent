@@ -73,13 +73,6 @@ def test_the_lazy_openai_stands_for_the_sdk_class_until_a_test_replaces_it():
     assert type(client) is openai.OpenAI
 
 
-def test_the_telegram_module_still_offers_httpx_for_tests_to_patch():
-    import httpx
-    from app.skill_runtime.personal_calendar import telegram_calendar
-
-    assert telegram_calendar.httpx is httpx
-
-
 def test_mail_providers_reach_requests_through_the_lazy_name():
     import requests
     from app.skill_runtime.student_requests import mail_providers

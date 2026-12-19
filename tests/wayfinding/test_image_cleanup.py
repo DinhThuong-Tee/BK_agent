@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.main import app
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.core import background_jobs
 from mcp_servers.services.wayfinding import directions, render
 from app.skill_runtime.wayfinding import image_cleanup
 
@@ -118,31 +118,31 @@ def test_runs_at_once_then_hourly(folder, monkeypatch):
     assert calls == [NOW, NOW + 3600]
 
 
-def test_the_reminder_worker_runs_background_jobs_and_survives_their_errors(monkeypatch):
+def test_the_background_loop_runs_its_jobs_and_survives_their_errors(monkeypatch):
     calls = []
     def boom():
         raise RuntimeError("hỏng")
-    monkeypatch.setattr(telegram_calendar, "background_jobs", [])
-    telegram_calendar.add_background_job(boom)
-    telegram_calendar.add_background_job(lambda: calls.append(1))
-    telegram_calendar.add_background_job(boom)  # thêm lại cùng việc: không chạy hai lần
-    telegram_calendar.run_background_jobs()
-    assert calls == [1] and len(telegram_calendar.background_jobs) == 2
+    monkeypatch.setattr(background_jobs, "jobs", [])
+    background_jobs.add(boom)
+    background_jobs.add(lambda: calls.append(1))
+    background_jobs.add(boom)  # thêm lại cùng việc: không chạy hai lần
+    background_jobs.run_jobs()
+    assert calls == [1] and len(background_jobs.jobs) == 2
 
 
 def test_app_start_cleans_once_and_hands_the_hourly_run_to_the_worker(monkeypatch):
     started = []
     monkeypatch.setattr(image_cleanup, "run_due", lambda now=None: started.append("run") or 0)
-    monkeypatch.setattr(telegram_calendar, "background_jobs", [])
-    monkeypatch.setattr(telegram_calendar, "start_worker", lambda: None)
-    monkeypatch.setattr(telegram_calendar, "stop_worker", lambda: None)
+    monkeypatch.setattr(background_jobs, "jobs", [])
+    monkeypatch.setattr(background_jobs, "start", lambda: None)
+    monkeypatch.setattr(background_jobs, "stop", lambda: None)
     with TestClient(app):
         pass
     for thread in threading.enumerate():
         if thread.name == "wayfinding-cleanup":
             thread.join(timeout=5)
     assert started == ["run"]
-    assert telegram_calendar.background_jobs[0] == image_cleanup.run_due  # sau đó là retention.run_due
+    assert background_jobs.jobs[0] == image_cleanup.run_due  # sau đó là retention.run_due
 
 
 def test_opening_an_image_marks_it_used_so_it_is_kept(folder):

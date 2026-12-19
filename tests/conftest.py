@@ -122,7 +122,7 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     from app import chat_store
     from app.skill_runtime.connections import google_calendar
     from app.skill_runtime.custom_skills import skills
-    from app.skill_runtime.personal_calendar import telegram_calendar
+    from app.skill_runtime.personal_calendar import calendar_store
     from app.skill_runtime.student_requests import mail_providers, mail_send
     from mcp_servers.services.study_profile import private_graph
 
@@ -174,9 +174,6 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
                                                "has_suggested_model": True})
     monkeypatch.setattr(google_calendar, "CLIENT_FILE", data / "google-calendar-client.json")
     monkeypatch.setattr(google_calendar, "TOKEN_FILE", data / "google-calendar-token.bin")
-    monkeypatch.setattr(telegram_calendar, "TOKEN_FILE", data / "telegram-token.bin")
-    monkeypatch.setattr(telegram_calendar, "RECIPIENT_FILE", data / "telegram-recipient.json")
-    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.setattr(chat_store, "DB_PATH", tmp_path / "chat.sqlite3")
     monkeypatch.setattr(mail_send, "SENT_FILE", tmp_path / "student-mail-sent.json")
     monkeypatch.setattr(private_graph, "DB_PATH", tmp_path / "private_graph.sqlite3")
@@ -185,7 +182,7 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     from app.skill_runtime.timetable_lookup import task_compare
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
-    monkeypatch.setattr(telegram_calendar, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    monkeypatch.setattr(calendar_store, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
     # Route images go to a temporary folder, and the app's start does not clean any folder: its thread could outlive
     # these patches. tests/wayfinding/test_image_cleanup.py runs the cleanup itself.
     from mcp_servers.services.wayfinding import render

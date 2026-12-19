@@ -8,7 +8,7 @@ const STATUS = { enabled: true, limits: { max_files: 3, max_total_bytes: 5_000_0
   providers: [{ id: "gmail", label: "Gmail", configured: true, connected: true, account: "sv@sis.hust.edu.vn", school_account: true }] };
 const PLAN = { plan_id: "p1", nonce: "n1", from: "sv@sis.hust.edu.vn", provider: "Gmail", to: "an@hust.edu.vn",
                subject: "Xin hẹn gặp", body: "Kính gửi thầy", attachments: [], summary: "Gửi 1 thư do bạn soạn", expires_in: 600 };
-const ctx = { live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn(), openTelegram: vi.fn() } satisfies CardContext;
+const ctx = { live: true, liveDraftId: null, busy: false, control: vi.fn(), answerCall: vi.fn(), liveQuestion: null, answeredQuestions: {}, answerQuestion: vi.fn(), ask: vi.fn() } satisfies CardContext;
 
 function server(routes: Record<string, unknown>) {
   const calls: { key: string; body?: unknown }[] = [];

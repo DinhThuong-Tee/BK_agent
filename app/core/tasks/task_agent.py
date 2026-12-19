@@ -31,7 +31,7 @@ ACTION_WORDS = {
     "cancel": "hủy bản nháp", "resume": "tiếp tục việc đang dở", "calendar_add": "tạo lịch", "calendar_update": "sửa lịch",
     "calendar_list": "đọc lịch", "calendar_delete": "xóa lịch", "course_register": "đăng ký học phần",
     "class_register": "đăng ký hoặc hủy lớp", "google_connect": "kết nối Google", "index_document": "lưu hồ sơ học tập",
-    "graph_query": "đọc hồ sơ học tập", "telegram_pair": "ghép Telegram", "agent_run": "việc nhiều bước",
+    "graph_query": "đọc hồ sơ học tập", "agent_run": "việc nhiều bước",
     "tasks_list": "xem các việc đang giữ", "task_switch": "quay lại một việc đang giữ",
 }
 
@@ -93,7 +93,7 @@ from app.core.tasks.helpers import ChatLesson, event_description, prepare_events
 from app.core import clock
 from app.core.settings import TURN_TEXT_LIMIT
 
-DEFAULT_CALENDAR_PROVIDER = 'telegram'
+DEFAULT_CALENDAR_PROVIDER = 'local'
 # Says how to end the wait: 'hủy' clears the uncertain task once the user has checked the target app (review F020).
 UNCERTAIN_TASK = ('Kết quả thao tác trước chưa xác định. Hãy kiểm tra ứng dụng đích trước khi lập lại yêu cầu; mình sẽ '
                   'không tự thực hiện lại. Sau khi kiểm tra, nhắn "hủy" để bỏ theo dõi thao tác này.')
@@ -120,7 +120,7 @@ def credential_refusal(question: str) -> ChatResponse | None:
     """Credential-like messages are neither stored nor forwarded to a language model. chat_api.chat calls this
     before any route (project chat, keyword routes), not only the TaskAgent (review F006)."""
     if re.search(r'\b[0-9]{5,20}:[A-Za-z0-9_-]{20,100}\b', question):
-        return reply('Token bot được chủ ứng dụng cấu hình trong .env, không gửi trong chat. Người dùng chỉ kết nối Telegram User ID.', 'needs_information', [{'type': 'connect_telegram'}])
+        return reply('Không gửi token hay khóa bí mật vào chat; mình không lưu nội dung vừa gửi.', 'needs_information')
     if pii.mentions_password(question):
         return reply("Hãy nhập thông tin trực tiếp trong cửa sổ đăng nhập do bạn kiểm soát. Không gửi mật khẩu vào chat.", "authentication_required")
     return None
@@ -439,8 +439,7 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 result.actions.append({"type": "builtin_skill", "skill_id": skill_id})
             state["history"] = [*state.get("history", [])[-10:], {"role": "user", "text": request.question[:TURN_TEXT_LIMIT]}, {"role": "assistant", "text": result.answer[:TURN_TEXT_LIMIT]}]
             run = state.get('agent_run') or {}
-            saved_for_pairing = result.task_status == 'setup_required' and state.get('calendar_saved_waiting_telegram')
-            if (result.task_status == 'done' or saved_for_pairing) and run.get('status') == 'drafted' and active_pending_id and run.get('pending_id') == active_pending_id:
+            if result.task_status == 'done' and run.get('status') == 'drafted' and active_pending_id and run.get('pending_id') == active_pending_id:
                 run['status'] = 'completed'
             if result.task_status == "done":
                 state.pop("attachment_id", None)
@@ -510,12 +509,6 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 state['agent_run']['status'] = 'cancelled'
             return reply("Đã hủy bản nháp đang chờ. Dữ liệu đã lưu trước đó (lịch, hồ sơ, lớp đã đăng ký) vẫn giữ nguyên.")
         if intent.action == "clarify":
-            # The calendar skill's mixin provides the onboarding; without it this is an ordinary clarification
-            # instead of an AttributeError (review F039).
-            onboarding = getattr(self, 'telegram_onboarding', None)
-            if onboarding is not None and fold(intent.clarification or '') == 'ket noi telegram':
-                state['awaiting_telegram_id'] = True
-                return onboarding()
             if intent._ambiguous_time is not None and len(intent.events) == 1:
                 if state.get('pending'):
                     task_memory.archive_pending(state)

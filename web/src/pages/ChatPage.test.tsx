@@ -44,7 +44,6 @@ function server(chat: Handler, history: unknown = HISTORY, choices?: unknown) {
     if (url === "/v1/chat/sessions") return new Response('{"sessions": []}');
     if (choices && url === `/v1/models/choices?session_id=${SESSION}`) return new Response(JSON.stringify(choices));
     if (url === "/health") return new Response('{"documents": 12}');
-    if (url === "/v1/telegram/status") return new Response('{"configured": true, "connected": false}');
     return new Response('{"detail": "Không có"}', { status: 404 });
   });
   return { posts, gets };
@@ -331,7 +330,6 @@ describe("ChatPage conversation list (F126)", () => {
       if (url.endsWith("/messages")) return new Response('{"messages": [], "pending": null}');
       if (url in pages) return new Response(JSON.stringify(pages[url]));
       if (url === "/health") return new Response('{"documents": 12}');
-      if (url === "/v1/telegram/status") return new Response('{"configured": true, "connected": false}');
       return new Response('{"detail": "Không có"}', { status: 404 });
     });
     return calls;
@@ -349,7 +347,7 @@ describe("ChatPage conversation list (F126)", () => {
       const calls = listServer(status ? { ...empty, "/v1/google/status?check=true": status } : empty);
       const { unmount } = render(<ChatPage />);
       await waitFor(() => expect(calls).toContain("GET /v1/google/status?check=true"));
-      await screen.findByText("Telegram nhắc lịch");
+      await screen.findByText("Tài liệu quy chế");
       if (shown) {
         const row = (await screen.findByText("Google Calendar")).closest("li")!;
         expect(row.textContent).toContain(shown);

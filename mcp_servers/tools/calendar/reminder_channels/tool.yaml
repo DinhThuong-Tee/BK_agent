@@ -2,8 +2,8 @@ name: reminder_channels
 title: Kênh nhắc lịch
 version: 1.0.0
 description: >
-  Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới (30 ngày, tối đa 20) nào đã có trên Google,
-  nào chỉ nhắc qua Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua
+  Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới (30 ngày, tối đa 20) nào đã có trên
+  Google, nào chưa nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc qua
   đâu, đã kết nối chưa, vì sao lịch không lên Google. Chỉ đọc; trả lời từ kết quả. Đưa lịch lên Google:
   draft_google_copy. Cần app BK-Agent đang chạy. Được dùng bởi skill: personal-calendar.
 skills: [personal-calendar]
@@ -18,7 +18,6 @@ outputSchema:
   type: object
   properties:
     google_calendar_connected: { type: boolean }
-    telegram_connected: { type: boolean }
     upcoming_reminders:
       type: array
       items:
@@ -37,8 +36,8 @@ runs: app
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 13
-  description: Đọc Google Calendar và Telegram đã kết nối chưa, và lịch nhắc sắp tới nào đã có trên Google, nào chỉ nhắc qua
-    Telegram (lịch lưu lúc Google chưa kết nối chỉ ở Telegram). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa,
+  description: Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới nào đã có trên Google, nào chưa
+    nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc qua đâu, đã kết nối chưa,
     vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.
   inputSchema:
     type: object

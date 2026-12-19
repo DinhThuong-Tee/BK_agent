@@ -107,7 +107,7 @@ CALENDAR_RULES = (
     'Nếu yêu cầu nhiều bước, đọc dữ liệu cần thiết trước rồi thực hiện bước kế tiếp; '
     'nếu chỉ muốn xem khoảng trống thì finish, chỉ draft_calendar khi người dùng yêu cầu tạo lịch. '
     'Thiếu tên công việc, thời lượng hoặc khoảng ngày mà không xác định được từ yêu cầu/ngữ cảnh thì ask. '
-    'Không tự đổi lịch Google thành Telegram; chỉ dùng scope=all khi người dùng nhắc lịch Google. '
+    'Chỉ dùng scope=all khi người dùng nhắc lịch Google. '
 )
 
 LEGACY = (

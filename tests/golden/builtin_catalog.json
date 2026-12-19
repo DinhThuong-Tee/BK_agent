@@ -93,7 +93,7 @@
   "id": "connections",
   "version": "1.0.0",
   "name": "Kết nối dịch vụ",
-  "description": "Mở thẻ quản lý kết nối Google Calendar, Telegram và hộp thư Gmail/Outlook; kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.",
+  "description": "Mở thẻ quản lý kết nối Google Calendar và hộp thư Gmail/Outlook; kết nối hay ngắt kết nối làm trên thẻ hoặc trang Kết nối, qua luồng xác thực riêng, không chia sẻ mật khẩu trong chat.",
   "activation": [],
   "enabled": true,
   "builtin": true

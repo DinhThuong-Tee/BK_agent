@@ -81,7 +81,7 @@ def test_a_failing_window_does_not_break_the_server():
 def test_the_window_loads_the_page_then_comes_forward(tmp_path: Path):
     window, forward = Mock(), Mock()
     ctl = Controller(window, notify=Mock(), foreground=lambda: False, bring_forward=forward,
-                     state_file=tmp_path / "state.json", reminders_paused=lambda: False, pause_reminders=Mock(),
+                     state_file=tmp_path / "state.json",
                      autostart_enabled=lambda: False, set_autostart=Mock(), app_url="http://127.0.0.1:8000/")
     ctl.show_page("/settings/personal?theme=dark")
     window.load_url.assert_called_once_with("http://127.0.0.1:8000/settings/personal?theme=dark")

@@ -22,7 +22,6 @@ import { AUTO, ModelPicker, type ModelChoices } from "../chat/ModelPicker";
 import { api } from "../api/client";
 import { runChat } from "../chat/runs";
 import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestion } from "../chat/session";
-import { DeliveryReview, TelegramDialog, telegramStatus, type TelegramStatus } from "../chat/Telegram";
 import { TodayCard } from "../chat/TodayCard";
 import { EmptyState } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
@@ -37,7 +36,7 @@ const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lị
 // The home page's «Việc nhanh»: each puts the start of a request in the box (same prefixes as the composer's "+" menu).
 const QUICK_TASKS = [
   { prompt: "Soạn đơn/email: ", title: "Soạn đơn / email", hint: "Chọn mẫu, điền thông tin và xem bản nháp trước khi gửi" },
-  { prompt: "Tạo lịch cá nhân: ", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Telegram" },
+  { prompt: "Tạo lịch cá nhân: ", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Google Calendar" },
   { prompt: "Đăng ký học phần theo mã học phần: ", title: "Đăng ký học phần", hint: "Cung cấp mã học phần và học kỳ" },
 ];
 const HOME_RECENT = 4;
@@ -114,17 +113,14 @@ export function ChatPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [healthText, setHealthText] = useState<{ text: string; error?: boolean; documents?: number }>({ text: "Đang kiểm tra hệ thống…" });
-  const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
   // Google Calendar on the home card: shown once connected, and still shown when its session expired; never connected → hidden.
   const [google, setGoogle] = useState<{ connected: boolean; expired?: boolean } | null>(null);
-  const [telegramOpen, setTelegramOpen] = useState(false);
   const [titleMenu, setTitleMenu] = useState(false);
   const [copyLabel, setCopyLabel] = useState("Sao chép cuộc trò chuyện");
   const [announcement, setAnnouncement] = useState("");
   const busyRef = useRef(false);
   const waiting = useRef<AbortController | null>(null);  // aborts the stream (an upload, or a Dừng the server missed)
   const stopCurrent = useRef<(() => void) | null>(null);  // Dừng / Esc for the turn that is running
-  const resumeAfterTelegram = useRef(false);
   const sessionRef = useRef(sessionId);
   const draftRef = useRef(liveDraftId);
   const questionRef = useRef(liveQuestion);
@@ -164,12 +160,6 @@ export function ChatPage() {
       .catch(error => notice(`Chưa tải thêm được cuộc trò chuyện: ${(error as Error).message}`))
       .finally(() => setLoadingMore(false));
   };
-  const refreshTelegram = useCallback(async () => {
-    const status = await telegramStatus();
-    setTelegram(status);
-    return status;
-  }, []);
-
   /** The question card the server still waits on, and the last answers, read again after a turn that may have closed
    *  it in a way the page cannot tell (a typed message, a refused answer). */
   const refreshQuestions = useCallback((session: string) => {
@@ -192,9 +182,7 @@ export function ChatPage() {
     const resume = replay ? Boolean(replay.resume) : Boolean(options.resume);
     if (!replay && !control) {
       if (BOT_TOKEN.test(question)) {
-        notice("Token bot được chủ ứng dụng cấu hình trong .env, không gửi trong chat. Người dùng chỉ kết nối Telegram User ID.");
-        resumeAfterTelegram.current = false;
-        setTelegramOpen(true);
+        notice("Không gửi token hay khóa bí mật vào chat.");
         return false;
       }
       if (PASSWORD.test(question)) {
@@ -336,7 +324,6 @@ export function ChatPage() {
         window.history.replaceState(window.history.state, "", window.location.pathname + (projectId ? `?project_id=${encodeURIComponent(projectId)}` : ""));
       }
       if (mail) notice(MAIL_RESULT[mail] ?? MAIL_RESULT.failed);
-      if (params.get("connect") === "telegram") { resumeAfterTelegram.current = false; setTelegramOpen(true); }
       const launch = takeLaunchQuestion(projectId) ?? (projectId ? params.get("question") : null);
       if (google === "connected") ask("Tiếp tục công việc đang chờ", { resume: true });
       else if (google) notice("Chưa kết nối được Google Calendar. Bạn có thể nhắn “kết nối Google” để thử lại.");
@@ -357,14 +344,13 @@ export function ChatPage() {
     refreshSessions();
     health().then(data => setHealthText({ text: `Đang kết nối · ${data.documents} đoạn tài liệu`, documents: data.documents }))
       .catch(() => setHealthText({ text: "Không kết nối được ứng dụng local", error: true }));
-    refreshTelegram().catch(() => setTelegram(null));
     // check=true as on the connections page: an old session is refreshed now, so a dead one shows as expired.
     api<{ connected: boolean; expired?: boolean }>("/v1/google/status?check=true").then(setGoogle).catch(() => setGoogle(null));
     if (projectId) {
       getProject(projectId).then(value => { setProject(value); document.title = `${value.name} | BK-Agent`; })
         .catch(() => notice("Không tìm thấy dự án học tập."));
     }
-  }, [projectId, refreshSessions, refreshTelegram, notice]);
+  }, [projectId, refreshSessions, notice]);
 
   useEffect(() => {
     const node = messages.current;
@@ -443,7 +429,6 @@ export function ChatPage() {
     answerCall: (answer, label) => ask(label, { control: { mcp_call: answer } }),
     answerQuestion: (answer, label) => ask(label, { control: { ask_user: answer } }),
     ask: question => { ask(question); },
-    openTelegram: resume => { resumeAfterTelegram.current = resume; setTelegramOpen(true); },
   }), [ask, busy, liveDraftId, sessionId, liveQuestion, answeredQuestions]);
 
   const stop = useCallback(() => stopCurrent.current?.(), []);
@@ -479,7 +464,7 @@ export function ChatPage() {
   const headerHidden = home && !projectId;
   // The given name is the last word of a Vietnamese name ("Nguyễn Văn An" → "An"), set in Cá nhân hóa.
   const givenName = store.get(NAME_KEY, "").trim().split(/\s+/).pop() ?? "";
-  const telegramMissing = Boolean(telegram?.configured && !telegram.connected);
+  const googleMissing = google !== null && !google.connected;  // only Google Calendar reminds
 
   const homeBelow = home && !projectId && (
     <div className="home-below">
@@ -492,12 +477,11 @@ export function ChatPage() {
           <p><strong>BK-Agent để ý thấy:</strong> chưa kết nối được ứng dụng local, nên chưa tra cứu được tài liệu. Hãy mở lại app rồi tải lại trang.</p>
           <button type="button" className="mbtn dark" onClick={() => window.location.reload()}>Tải lại trang</button>
         </div>
-      ) : telegramMissing && (
+      ) : googleMissing && (
         <div className="home-notice" role="status">
           {NOTICE_ICON}
-          <p><strong>BK-Agent để ý thấy:</strong> bạn chưa kết nối Telegram, nên lịch cá nhân sẽ không có tin nhắn nhắc hẹn.</p>
-          <button type="button" className="mbtn dark" onClick={() => { resumeAfterTelegram.current = false; setTelegramOpen(true); }}>Kết nối Telegram</button>
-          <a className="mbtn" href="/connections">Để sau</a>
+          <p><strong>BK-Agent để ý thấy:</strong> Google Calendar chưa kết nối, nên lịch cá nhân sẽ không có thông báo nhắc hẹn.</p>
+          <a className="mbtn dark" href="/connections">Kết nối Google Calendar</a>
         </div>
       )}
       {/* «Hôm nay»: the school week, today's events and the next reminders (chat/TodayCard.tsx); not while the app is unreachable. */}
@@ -538,9 +522,6 @@ export function ChatPage() {
           <ul className="home-status">
             <li className={healthText.error ? "bad" : healthText.documents ? "good" : ""}>
               <span>Tài liệu quy chế</span><b>{healthText.error ? "mất kết nối" : healthText.documents ? "sẵn sàng" : "đang kiểm tra…"}</b>
-            </li>
-            <li className={telegram?.connected ? "good" : telegram?.configured ? "bad" : ""}>
-              <span>Telegram nhắc lịch</span><b>{telegram ? (telegram.connected ? "đã kết nối" : telegram.configured ? "chưa kết nối" : "chưa cấu hình") : "—"}</b>
             </li>
             {(google?.connected || google?.expired) && (
               <li className={google.connected ? "good" : "bad"}>
@@ -590,7 +571,6 @@ export function ChatPage() {
           {projectId && <a className="topbar-link" href={`/projects/${encodeURIComponent(projectId)}`}>Tổng quan dự án</a>}
           {!headerHidden && <SurfaceSwitch sessionId={sessionId} busy={busy} />}
         </header>
-        {telegram?.delivery_review && <DeliveryReview review={telegram.delivery_review} onChange={refreshTelegram} />}
         <div ref={messages} className="messages" onScroll={onScroll}>
           {!turns.length && !projectId && <ModelHint />}
           {home && (
@@ -627,14 +607,6 @@ export function ChatPage() {
                   modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
         {homeBelow}
       </section>
-      <TelegramDialog open={telegramOpen} status={telegram} refresh={refreshTelegram}
-                      onClose={() => setTelegramOpen(false)}
-                      onPaired={() => {
-                        if (!resumeAfterTelegram.current) return;
-                        resumeAfterTelegram.current = false;
-                        setTelegramOpen(false);
-                        ask("Tiếp tục", { resume: true });
-                      }} />
     </Shell>
   );
 }

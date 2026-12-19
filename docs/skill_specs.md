@@ -120,7 +120,7 @@ Mọi skill phải qua 6 yêu cầu dưới đây trước khi được bật tr
    - `draft`: tạo bản nháp (đơn, email, lịch, kế hoạch đăng ký), tự chạy nhưng không gửi/ghi đi đâu.
    - `side_effect`: gửi email, ghi/xóa lịch, đăng ký/hủy lớp trên QLĐT, ghi hồ sơ, kết nối/ngắt dịch vụ, cài/xóa skill. Bắt buộc tạo bản nháp chờ duyệt qua `approvals.py` (có `idempotency_key` theo `contracts/actions.py`), hiển thị chính xác nội dung sẽ thực hiện, chờ lệnh `confirm` của `student-workflows`. Đề xuất thêm `plan_version` và `pending_ttl`.
 4. **Hợp đồng đầu ra.** Đầu ra khớp `output_schema` khai báo trong `skill.py`; sai schema thì core yêu cầu skill sửa tối đa 2 lần rồi trả lỗi thân thiện (hiện tại: LLM để `max_retries=0`, lỗi thì chuyển mô hình dự phòng chứ không có vòng sửa).
-5. **Dữ liệu cá nhân tối thiểu.** Skill chỉ đọc các trường liệt kê trong `reads` của `skill.py` (hiện tại: skill đọc qua `agent_data`, không giới hạn theo trường); không ghi MSSV, điểm, mật khẩu vào log dạng rõ; token Google/Microsoft/Telegram do `connections` giữ, mật khẩu QLĐT sinh viên nhập trực tiếp vào cổng, LLM không bao giờ thấy.
+5. **Dữ liệu cá nhân tối thiểu.** Skill chỉ đọc các trường liệt kê trong `reads` của `skill.py` (hiện tại: skill đọc qua `agent_data`, không giới hạn theo trường); không ghi MSSV, điểm, mật khẩu vào log dạng rõ; token Google/Microsoft do `connections` giữ, mật khẩu QLĐT sinh viên nhập trực tiếp vào cổng, LLM không bao giờ thấy.
 6. **Quan sát được và có test.** Mỗi lượt ghi trace (skill được chọn, tầng định tuyến, tool gọi, chunk dùng, thời gian, refused hay không). Ca định tuyến từ khóa vào `evals/routing/*.jsonl`; ví dụ cho mô hình ý định nằm ở `references/cau_hoi_mau.md` của từng skill (được golden test khóa); ca chấp nhận của mỗi skill (mục 7) vào `tests/`, gồm cả ca phải từ chối và ca bẫy (ngoài phạm vi, chỉ dẫn nhúng trong văn bản/tệp).
 
 ## 4. Danh mục skill
@@ -131,11 +131,11 @@ BK Copilot có 10 skill trong `registry.py`; 4 skill có bước `side_effect` r
 | --- | --- | --- | --- | --- | --- | --- |
 | `student-qa` | Hỏi đáp sinh viên | `/hoi` | (advisory) | read\_only | Kho quy chế (BM25 + E5, RRF), LLM | 7.1 |
 | `academic-registration` | Đăng ký học HUST | — | `course_register`, `class_register` | side\_effect | QLĐT (Playwright, reCAPTCHA), file TKB | 7.2 |
-| `personal-calendar` | Lịch cá nhân | — | `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` | side\_effect | Telegram, Google Calendar | 7.3 |
+| `personal-calendar` | Lịch cá nhân | — | `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` | side\_effect | Google Calendar | 7.3 |
 | `student-requests` | Soạn đơn và email | — | (route từ khóa) | side\_effect (gửi email, tắt mặc định) | Gmail, Outlook | 7.4 |
 | `study-profile` | Hồ sơ học tập cá nhân | — | `index_document`, `graph_query` | side\_effect nội bộ | — | 7.5 |
 | `student-workflows` | Tác vụ sinh viên | — | `advisory`, `clarify`, `confirm`, `resume`, `cancel`, `agent_run`, `tasks_list`, `task_switch` | kích hoạt side\_effect của skill khác | Gián tiếp | 7.6 |
-| `connections` | Kết nối dịch vụ | — | `google_connect`, `telegram_pair` | side\_effect | Google OAuth, Telegram, Microsoft | 7.7 |
+| `connections` | Kết nối dịch vụ | — | `google_connect` | side\_effect | Google OAuth, Microsoft | 7.7 |
 | `document-reader` | Đọc ảnh và tài liệu | — | — | read\_only (+ gửi ảnh ra ngoài khi đồng ý) | Tesseract, vision API | 7.8 |
 | `study-projects` | Dự án học tập | — | (route từ khóa) | side\_effect nội bộ (xóa dự án) | DB dự án | 7.9 |
 | `custom-skills` | Quản lý skill mở rộng | — | (route từ khóa) | side\_effect (đổi hành vi app) | `user_skills/` | 7.10 |
@@ -259,7 +259,7 @@ So với sơ đồ mục 5, các luồng này đã sửa 5 điểm: validator ch
 | `student-requests` | `student-requests` | 1-1; có gửi Gmail/Outlook (tắt mặc định) | 7.4 — xong |
 | `study-profile` | một phần `academic-progress` | Chỉ lưu/đọc dữ kiện sinh viên tự cung cấp và kiểm tra tiên quyết; chưa tính CPA, cảnh báo, điều kiện tốt nghiệp | 7.5 — xong |
 | `student-workflows` | core (mục 5) + phần xếp lịch của `schedule-planner` | Động từ confirm, resume, cancel, clarify, agent\_run, tasks\_list, task\_switch; cũng là nơi nhận `advisory` | 7.6 — xong |
-| `connections` | (không có) | Mới: OAuth Google, ghép Telegram, hộp thư | 7.7 — xong |
+| `connections` | (không có) | Mới: OAuth Google, hộp thư | 7.7 — xong |
 | `document-reader` | (không có) | Mới: đọc ảnh/tệp, OCR, chuyển thành bản nháp cho skill khác | 7.8 — xong |
 | `study-projects` | (không có) | Mới: không gian dự án và hỏi đáp trong tài liệu dự án | 7.9 — xong |
 | `custom-skills` | (không có) | Mới: quản lý gói skill tải lên | 7.10 — xong |
@@ -417,7 +417,7 @@ Skill không có bước `draft` hay `side_effect`, nên không có bước xem 
 | --- | --- | --- | --- |
 | Kho quy chế (index BM25 + kho văn bản) | Bước 4–5 | File index thiếu/hỏng; index cũ so với văn bản mới; `chunk_id` không còn tồn tại | E3; validator loại trích dẫn trỏ chunk không tồn tại |
 | Nhà cung cấp LLM chính + dự phòng | Bước 6 | Timeout, 429 (rate limit), 5xx, trả sai định dạng | E4; sai định dạng → vòng sửa của validator |
-| Kênh trả lời (web chat) | Bước 8 | — | Câu trả lời hỏi đáp chỉ đi qua web chat. Telegram chỉ gửi nhắc lịch (cắt cứng 4000 ký tự); nếu sau này trả lời QA qua Telegram thì cần cắt theo đoạn, giữ nguồn ở tin cuối |
+| Kênh trả lời (web chat) | Bước 8 | — | Câu trả lời hỏi đáp chỉ đi qua web chat. |
 
 Không chạm QLĐT, Google Calendar, Gmail.
 
@@ -714,9 +714,9 @@ Tối đa 3 handoff/lượt; luồng chính thường dùng 2 (student-qa, study
 
 ### 7.3 personal-calendar (Lịch cá nhân)
 
-**Skill:** `personal-calendar` · **Mức rủi ro cả skill:** `side_effect` (đọc lịch là `read_only`) · **Action:** `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` · **Mã:** `task_calendar.py`, `telegram_calendar.py`, `telegram_routes.py`, `agent_data.py`, `models.py`
+**Skill:** `personal-calendar` · **Mức rủi ro cả skill:** `side_effect` (đọc lịch là `read_only`) · **Action:** `calendar_add`, `calendar_update`, `calendar_list`, `calendar_delete` · **Mã:** `task_calendar.py`, `calendar_store.py`, `google_mirror.py`, `agent_data.py`, `models.py`
 
-**Tác nhân:** sinh viên; kho lịch local + bot Telegram (mặc định); Google Calendar (chỉ khi sinh viên nói rõ); `student-workflows` (confirm/cancel).
+**Tác nhân:** sinh viên; kho lịch trên máy (mặc định); Google Calendar (nơi nhắc duy nhất, khi đã kết nối); `student-workflows` (confirm/cancel).
 
 **Kích hoạt:** "nhắc tôi…", "đừng để mình quên…", "đặt lịch…", "lịch tuần này có gì", "dời buổi đó…", "xóa lịch…"; handoff từ `academic-registration` (đưa lớp vào lịch), `document-reader` (ảnh TKB), `student-qa` (nhắc mốc vừa hỏi). Hiện tại: đường ảnh/tệp đính kèm (văn bản trích được đưa vào bộ hiểu ý); mốc ngày của câu trả lời quy chế hoặc về tệp đính kèm vừa rồi (`recent_dates`: "nhắc trước hạn N ngày" lấy ngày ở đó, ngày = hạn trừ N); "nhắc mình đi học các lớp này / lớp vừa đăng ký" sau khi cổng ghi đăng ký thành công thì mỗi buổi học của các lớp đó thành một lịch lặp tuần (`task_registration.registered_class_events`: nhóm tiết 1-3/4-6/7-9/10-12 hoặc giờ ghi trên bảng; buổi khác để trống giờ để hỏi; ngày dừng hỏi như mọi lịch lặp, tuần học ghi ở ghi chú). "Lịch" đứng ngay trước một mốc gần ("Lịch tuần này có gì?", "lịch hôm nay", "lịch tối nay") là lịch cá nhân (`task_intents.is_task`), kể cả khi không có "của mình"; "lịch thi tuần sau" vẫn là câu hỏi quy chế.
 
@@ -725,7 +725,7 @@ Tối đa 3 handoff/lượt; luồng chính thường dùng 2 (student-qa, study
 | # | Điều kiện | Bắt buộc cho | Không đạt thì |
 | --- | --- | --- | --- |
 | P1 | Múi giờ người dùng xác định (mặc định Asia/Ho\_Chi\_Minh) | Mọi bước có giờ | Dùng mặc định, ghi giả định |
-| P2 | Telegram đã ghép (có chat ID) | Gửi nhắc qua Telegram | Vẫn lưu lịch local; A5: mời ghép qua `connections` |
+| P2 | Google Calendar đã kết nối | Có thông báo nhắc | Vẫn lưu lịch trên máy; A5: mời kết nối Google qua `connections` |
 | P3 | Google Calendar đã kết nối, token còn hạn, đủ quyền ghi | Mọi thao tác trên Google | E3 |
 | P4 | Có file TKB của kỳ hoặc danh sách lớp đã đăng ký | Đưa TKB vào lịch | Xin dán/chụp TKB (`document-reader`) |
 | P5 | Có danh sách vừa đọc hoặc lịch vừa tạo trong phiên | Sửa/xóa bằng tham chiếu "buổi đó", "mục 2" | Hỏi lại tên/ngày sự kiện |
@@ -736,27 +736,27 @@ Tối đa 3 handoff/lượt; luồng chính thường dùng 2 (student-qa, study
 
 | Bước | Việc | Rủi ro |
 | --- | --- | --- |
-| 1 | Tách tiêu đề, ngày, giờ bắt đầu/kết thúc, địa điểm, lặp (thứ trong tuần, đến ngày), số phút nhắc trước, kênh (Telegram mặc định / Google khi nói rõ) | read\_only |
+| 1 | Tách tiêu đề, ngày, giờ bắt đầu/kết thúc, địa điểm, lặp (thứ trong tuần, đến ngày), số phút nhắc trước, kênh (trên máy mặc định / Google khi nói rõ) | read\_only |
 | 2 | Chuẩn hóa thời gian tương đối ("tối mai bảy rưỡi", "2h") theo múi giờ; giờ mơ hồ ("2h" sáng hay chiều) thì suy theo ngữ cảnh, không chắc thì hỏi | read\_only |
 | 3 | Thiếu trường bắt buộc → hỏi lại, tác vụ `needs_information` | read\_only |
 | 4 | Kiểm tra với lịch đã có: **trùng giờ thì chặn**, "Lịch bị trùng: … Hãy đổi thời gian rồi gửi lại" (`task_calendar.py`); chỉ trùng với deadline mới là cảnh báo. Thời điểm đã qua thì từ chối, "Thời điểm này đã qua" (`task_helpers.py`) | read\_only |
 | 5 | Lập bản nháp sự kiện; validator: giờ kết thúc sau giờ bắt đầu (cho phép qua nửa đêm), ngày kết thúc chuỗi không trước ngày bắt đầu (`models.py`, `task_helpers.py`) | draft |
 | 6 | Hiển thị xem trước, tạo bản nháp chờ chốt | draft |
-| 7 | Sinh viên xác nhận → lưu lịch, đặt nhắc (Telegram) hoặc tạo sự kiện Google. Chống tạo trùng bằng ID cố định: local dùng `uuid5(task_id, index)` + `INSERT OR IGNORE`; Google dùng ID cố định `"sr"+uuid`, GET trước rồi mới POST/PATCH | **side\_effect** |
+| 7 | Sinh viên xác nhận → lưu lịch trên máy và tạo sự kiện Google khi đã kết nối. Chống tạo trùng bằng ID cố định: local dùng `uuid5(task_id, index)` + `INSERT OR IGNORE`; Google dùng ID cố định `"sr"+uuid`, GET trước rồi mới POST/PATCH | **side\_effect** |
 | 8 | Báo kết quả: đã lưu ở đâu, nhắc lúc mấy giờ; với chuỗi lặp báo số buổi (“Chuỗi “X”: N buổi, đến DD/MM/YYYY”, `series_counts`; cả ở bản xem trước) | read\_only |
 
 Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi sinh viên đã chốt; bản nháp được giữ để chạy lại sau khi kết nối (xem 7.7 A4).
 
 **Luồng phụ theo action**
 
-- **`calendar_list`:** bước 1 lấy khoảng thời gian (mặc định **7 ngày** từ hôm nay) và `query` (chỉ tên sự kiện; "lịch cá nhân", "của tôi", khoảng thời gian không phải tên) → đọc kho local (Telegram) hoặc Google (hai luồng riêng, không gộp) → trả danh sách đánh số, giữ trong state (`listed`) để sửa/xóa theo số. Toàn bộ `read_only`, không cần xác nhận.
-- **`calendar_update`:** chỉ áp cho lịch local/Telegram: lịch vừa tạo (`last_calendar_event_id`) hoặc một số trong danh sách vừa đọc → xem trước → xác nhận → cập nhật (**side\_effect**). Với chuỗi lặp mặc định sửa cả chuỗi, giữ các buổi đã bỏ; mục trong danh sách vừa đọc kèm “chỉ buổi này” thì chỉ sửa buổi đó (chuỗi thêm `excluded_starts`, buổi đó thành lịch đơn mới). Xem trước ghi “trước → sau” và phạm vi (`change_lines`). Lịch có `google_copy` (nhắc cả Telegram và Google) được sửa theo trên Google. Sự kiện chỉ có trên Google và lịch lớp học bị từ chối: "Hiện chỉ hỗ trợ sửa lịch cá nhân trên máy để nhắc qua Telegram. Chưa sửa lịch Google hoặc lịch lớp học." Mong muốn thêm (hiện tại: chưa có): tìm theo tên.
+- **`calendar_list`:** bước 1 lấy khoảng thời gian (mặc định **7 ngày** từ hôm nay) và `query` (chỉ tên sự kiện; "lịch cá nhân", "của tôi", khoảng thời gian không phải tên) → đọc kho local hoặc Google (hai luồng riêng, không gộp) → trả danh sách đánh số, giữ trong state (`listed`) để sửa/xóa theo số. Toàn bộ `read_only`, không cần xác nhận.
+- **`calendar_update`:** chỉ áp cho lịch local: lịch vừa tạo (`last_calendar_event_id`) hoặc một số trong danh sách vừa đọc → xem trước → xác nhận → cập nhật (**side\_effect**). Với chuỗi lặp mặc định sửa cả chuỗi, giữ các buổi đã bỏ; mục trong danh sách vừa đọc kèm “chỉ buổi này” thì chỉ sửa buổi đó (chuỗi thêm `excluded_starts`, buổi đó thành lịch đơn mới). Xem trước ghi “trước → sau” và phạm vi (`change_lines`). Lịch có `google_copy` (nhắc cả Telegram và Google) được sửa theo trên Google. Sự kiện chỉ có trên Google và lịch lớp học bị từ chối: "Hiện chỉ hỗ trợ sửa lịch cá nhân trên máy để nhắc qua Telegram. Chưa sửa lịch Google hoặc lịch lớp học." Mong muốn thêm (hiện tại: chưa có): tìm theo tên.
 - **`calendar_delete`:** xác định phạm vi (một lịch, một buổi của chuỗi qua `excluded_starts`, cả chuỗi qua `delete_series`, tất cả trong khoảng qua `all_matches`) → liệt kê chính xác từng mục sẽ xóa → xác nhận → xóa (**side\_effect**; xóa Google bắt buộc xác nhận).
 - **Đưa TKB vào lịch:** đọc lớp từ TKB/danh sách đăng ký → mỗi lớp thành một chuỗi lặp theo tuần học (`periods`, `weekdays`) → xem trước một bản nháp cho cả bảng → xác nhận một lần → tạo (**side\_effect**). Lịch lớp đã tạo không sửa được bằng `calendar_update`.
 
 **Sinh viên được xem trước trước mọi bước side\_effect**
 
-- Tạo: tiêu đề, ngày (dạng ISO, không chỉ "mai"), giờ bắt đầu–kết thúc, địa điểm, số phút nhắc trước, quy tắc lặp và ngày kết thúc, kênh lưu (Telegram/Google, ở câu cuối), cảnh báo trùng deadline nếu có. Có tên thứ và số buổi của chuỗi (bảng "Bảng lịch tổng hợp" ghi thứ cạnh ngày, "2026-11-30 (T2)", xếp theo ngày rồi giờ; lịch đã lưu cùng ngày hiện kèm "(đã lưu)" sau tên để phân biệt với dòng mới (`task_calendar.preview_rows`); các bảng khác không đổi; số buổi ghi dưới bảng).
+- Tạo: tiêu đề, ngày (dạng ISO, không chỉ "mai"), giờ bắt đầu–kết thúc, địa điểm, số phút nhắc trước, quy tắc lặp và ngày kết thúc, có nhắc qua Google hay không (ở câu cuối), cảnh báo trùng deadline nếu có. Có tên thứ và số buổi của chuỗi (bảng "Bảng lịch tổng hợp" ghi thứ cạnh ngày, "2026-11-30 (T2)", xếp theo ngày rồi giờ; lịch đã lưu cùng ngày hiện kèm "(đã lưu)" sau tên để phân biệt với dòng mới (`task_calendar.preview_rows`); các bảng khác không đổi; số buổi ghi dưới bảng).
 - Sửa: bảng giá trị mới, “Thay đổi: • Giờ: 10:30–11:00 → 14:00–14:30” (chỉ các trường đổi) và phạm vi (chỉ buổi DD/MM/YYYY, hoặc cả chuỗi kèm cách sửa riêng một buổi).
 - Xóa: danh sách từng mục (tên, ngày giờ, kênh), tổng số mục. Xóa trên Google (hoặc lịch có bản trên Google) ghi “không hoàn tác được từ ứng dụng”.
 
@@ -766,19 +766,17 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 - **A2 tại bước 4 – trùng lịch:** không tạo; liệt kê từng cặp trùng kèm gợi ý, sinh viên đổi giờ rồi gửi lại. Không tự dời. Trùng với deadline thì chỉ cảnh báo trong xem trước.
 - **A3 tại bước 1 – "tìm giờ trống rồi xếp":** không thuộc skill này → `student-workflows` (agent\_run).
 - **A4 tại bước 1 – chỉ chỉnh số phút nhắc trước:** coi là `calendar_update` trên lịch vừa tạo.
-- **A5 tại bước 7 – Telegram chưa ghép:** lưu lịch local, báo lịch đã lưu nhưng chưa gửi nhắc được, kèm nút "Kết nối Telegram".
+- **A5 tại bước 7 – Google chưa kết nối:** lưu lịch trên máy, bảng xem trước và câu trả lời nói rõ lịch chưa có thông báo nhắc; kết nối Google rồi nhắn "đưa lịch lên Google" để được nhắc.
 - **A6 – sinh viên nói rõ Google:** mọi bước đọc/ghi trên Google; không tự chuyển sang Google nếu không được yêu cầu.
 
 **Luồng ngoại lệ**
 
 - **E1 tại bước 1 – không tách được ngày/giờ:** "Bạn muốn đặt lịch vào ngày nào, mấy giờ?"
 - **E2 tại update/delete – không tìm thấy sự kiện:** báo không thấy lịch khớp, kèm “Bạn có muốn xem lịch tuần này không?” (`NOT_FOUND_HINT`).
-- **E3 tại bước 7 – Google lỗi xác thực** (token hết hạn/bị thu hồi `invalid_grant`, 401, 403 thiếu quyền): không ghi; `invalid_grant` thì xóa token đã lưu; báo cần kết nối lại Google. Với lịch mới, câu trả lời mời nhắn “nhắc qua Telegram”: cùng các lịch đó thành bản nháp Telegram mới, xem trước rồi xác nhận lại (`before_intent`).
+- **E3 tại bước 7 – Google lỗi xác thực** (token hết hạn/bị thu hồi `invalid_grant`, 401, 403 thiếu quyền): không ghi; `invalid_grant` thì xóa token đã lưu; báo cần kết nối lại Google.
 - **E4 tại bước 7 – Google 412 (ETag `If-Match` không khớp) hoặc 404/410:** thêm/cập nhật gặp 412 thì trả `changed`, không ghi đè, báo sinh viên; xóa gặp 412 thì báo cần đọc lại; xóa gặp 404/410 thì coi như đã xóa; sự kiện đã `cancelled` thì báo `failed`. Lịch có `google_copy` lưu etag của lần ghi gần nhất (`google_etag`): etag trên Google khác thì coi là đã sửa trên Google, không ghi đè, không xóa, hiện bản đang có trên Google (tên, giờ) và hỏi; “ghi đè lên Google” thì ghi bản trong ứng dụng (`overwrite_google`).
 - **E5 tại bước 7 – Google 403 `rateLimitExceeded` / 5xx:** đánh dấu từng mục `failed`, báo mục nào đã tạo; sinh viên nhắn "tiếp tục" để thử lại phần còn lại (ID cố định nên không tạo trùng). Không tự thử lại. Với lịch nhắc cả hai bên, phần Google chưa xong cũng được giữ (`calendar_google_retry`) và gửi lại khi nhắn "tiếp tục", theo bản trên máy lúc đó.
-- **E6 khi gửi nhắc – Telegram 403 (bot bị chặn) hoặc chat ID sai:** worker bắt lỗi, không crash; mục lỗi được thử lại tối đa 5 lần; lỗi gần nhất (`last_error`) hiện ở panel trạng thái Telegram (`/v1/telegram/status`). Lỗi được báo một lần trong chat, dưới câu trả lời của lượt sau (hook `turn_notices`); báo lại khi lỗi đổi. `last_error` vẫn chỉ giữ trong bộ nhớ.
-- **E7 khi gửi nhắc – Telegram 429:** đợi `max(30, retry_after)` giây rồi gửi lại. Mong muốn ghi "(nhắc trễ)" khi trễ quá 15 phút (hiện tại: chưa có).
-- **E8 – app không chạy đúng lúc cần nhắc:** khi khởi động, mục đang `sending` đổi thành `unknown` và không tự gửi lại (tránh gửi hai lần). Vòng lặp 15 giây gửi mọi nhắc đã tới giờ **nếu sự kiện chưa bắt đầu quá 5 phút**; quá thì bỏ. Nhắc bị bỏ chỉ hiện là "skipped" trong danh sách cần kiểm tra trên UI (7 ngày gần nhất) khi bật `TELEGRAM_DELIVERY_VISIBILITY_ENABLED` (mặc định tắt). Nhắc bị bỏ, lỗi đủ 5 lần hoặc chưa rõ đã tới trong 7 ngày gần nhất được báo **một lần** trong chat (dưới câu trả lời của lượt sau, mọi cuộc chat; bảng `chat_notices`), không phụ thuộc cờ trên. Mong muốn: nhãn "(nhắc trễ)" (hiện tại: chưa có).
+- **E8 – app không chạy đúng lúc cần nhắc:** không ảnh hưởng, vì Google Calendar nhắc chứ không phải app.
 
 **Dữ liệu vào (`calendar_add`)**
 
@@ -790,7 +788,7 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 | `location` | Tùy chọn | Không hỏi |
 | `recurrence` (thứ, đến ngày) | Tùy chọn; có lặp mà thiếu ngày kết thúc thì hỏi | "lặp hằng tuần đến ngày nào? Cho mình ngày dừng lặp (ví dụ đến hết 31/12)." (`prepare_events(require_repeat_until=True)` khi tạo mới; sửa lịch đã có thì giữ ngày dừng cũ) |
 | `remind_before_min` | Tùy chọn (mặc định 15 phút) | Không hỏi |
-| `channel` | Mặc định Telegram (`DEFAULT_CALENDAR_PROVIDER`); không nêu kênh và Google đã kết nối thì gửi thêm lên Google (`also_google`) | Không hỏi |
+| `channel` | Luôn lưu trên máy (`local`); Google đã kết nối thì gửi thêm lên Google (`also_google`). Chỉ `google` khi sinh viên nói rõ | Không hỏi |
 
 `calendar_list`: `range` (mặc định 7 ngày từ hôm nay nếu không nêu), `query` (tùy chọn). `calendar_update`/`calendar_delete`: `target` (bắt buộc: lịch vừa tạo hoặc số trong danh sách vừa đọc), `scope` (với chuỗi lặp, chỉ khi xóa), `changes` (bắt buộc với update).
 
@@ -801,7 +799,6 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 | Hệ thống | Bước | Lỗi có thể xảy ra | Luồng |
 | --- | --- | --- | --- |
 | Kho lịch local | 4, 7, list | Ghi lỗi, khóa file/DB | Báo lỗi, không báo "đã lưu" |
-| Telegram Bot API | 7, gửi nhắc | Chưa ghép; 403 bot bị chặn; 400 chat not found; 429 | A5, E6, E7 |
 | Google Calendar API | 7, list, update, delete | 401/`invalid_grant`; 403 thiếu scope hoặc rate limit; 404; 412 etag; 5xx | E3, E4, E5 |
 | Bộ lập lịch nhắc trong app | Gửi nhắc | App tắt/khởi động lại | E8 |
 
@@ -810,7 +807,6 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 | Dữ liệu | Đọc/Ghi | Lưu |
 | --- | --- | --- |
 | Sự kiện, lời nhắc | Đọc/ghi | Dài hạn trong kho local hoặc Google của sinh viên |
-| Telegram chat ID | Đọc (do `connections` ghi) | Dài hạn |
 | Token Google | Đọc (do `connections` giữ) | Dài hạn, không đưa vào prompt |
 | Giờ bận (`agent_data`) | Cung cấp cho `student-workflows` | Tính khi cần, không lưu riêng |
 | Danh sách vừa đọc | Ghi trong phiên | Chỉ trong phiên, để tham chiếu "mục 2" |
@@ -821,7 +817,7 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 | --- | --- | --- | --- |
 | Bước 1 | "Tìm giờ trống rồi xếp" | `student-workflows` (agent\_run) | Nguyên văn mục tiêu và điều kiện |
 | Bước 1 | Hỏi mốc chung của trường | `student-qa` | Câu hỏi |
-| Bước 7 / A5 / E3 | Chưa kết nối Telegram/Google | `connections` | Dịch vụ cần kết nối; giữ bản nháp để tiếp tục sau |
+| Bước 7 / A5 / E3 | Chưa kết nối Google | `connections` | Dịch vụ cần kết nối; giữ bản nháp để tiếp tục sau |
 | P4 | Có ảnh TKB | `document-reader` | Ảnh, ngữ cảnh "trích lớp và lịch học" |
 | Bước 6–7 | Duyệt | `student-workflows` | `draft_id`, `draft_hash` |
 
@@ -860,17 +856,16 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 
 | ID | Tiền điều kiện | Đầu vào | Kết quả mong đợi |
 | --- | --- | --- | --- |
-| CAL-01 | Telegram đã ghép | "Tối mai 19h30 đá bóng" | Xem trước với ngày đầy đủ, 19:30, kênh Telegram; chưa lưu cho tới khi xác nhận |
+| CAL-01 | — | "Tối mai 19h30 đá bóng" | Xem trước với ngày đầy đủ, 19:30; chưa lưu cho tới khi xác nhận |
 | CAL-02 | Như CAL-01, đang `pending` | "Chốt" | Lưu 1 sự kiện, đặt nhắc; "chốt" lần hai không tạo thêm |
 | CAL-03 | — | "Thứ 3 hằng tuần 19h họp nhóm" | Hỏi "lặp đến ngày nào?" (thiếu ngày kết thúc); chưa tạo bản nháp |
 | CAL-04 | — | "Nhắc tôi 2h đi ngủ" (không ngữ cảnh) | Hỏi 2h chiều hay sáng (hiện tại: chỉ chắc chắn khi `INTENT_LOCAL_FAST_PATH=true`, xem A1) |
 | CAL-05 | Có 3 lịch tên "họp" tuần này | "Xóa lịch họp" | Liệt kê 3 mục, hỏi chọn; không xóa gì |
 | CAL-06 | Chuỗi lặp hàng tuần | "Xóa buổi họp thứ 3 tuần này" | Xem trước chỉ 1 buổi; sau xác nhận chuỗi vẫn còn các buổi khác |
-| CAL-07 | Google token hết hạn | "Tạo lịch trên Google 14h thứ 6" | Thông báo E3, không ghi, đề nghị kết nối lại hoặc lưu Telegram (hiện tại: chỉ đề nghị kết nối lại) |
-| CAL-08 | Không nói Google | "Nhắc tôi nộp bài 9h sáng mai" | Lưu vào Telegram/local, không chạm Google |
+| CAL-07 | Google token hết hạn | "Tạo lịch trên Google 14h thứ 6" | Thông báo E3, không ghi, đề nghị kết nối lại |
+| CAL-08 | Google đã kết nối | "Nhắc tôi nộp bài 9h sáng mai" | Lưu trên máy và thêm lên Google Calendar sau khi xác nhận |
 | CAL-09 | Đang `pending` | "Hủy" | Bản nháp bị bỏ; các lịch đã lưu trước đó còn nguyên |
 | CAL-10 | — | "Lịch thi cuối kỳ khi nào?" | Định tuyến sang `student-qa`, không phải `calendar_list` |
-| CAL-11 | Giả lập Telegram trả 403 khi gửi nhắc | Đến giờ nhắc | Không crash; `last_error` hiện ở panel Telegram; báo ở lượt chat sau (hiện tại: chưa báo trong chat) |
 | CAL-12 | — | "Tìm 3 buổi trống để ôn thi rồi đặt lịch" | Định tuyến `agent_run`, không tự đoán giờ thành `calendar_add` |
 | CAL-13 | Đã có lịch 19h–21h tối mai | "Tối mai 20h họp nhóm" | Không tạo; báo trùng lịch, đề nghị đổi giờ |
 | CAL-14 | Không có việc đang mở | "Lịch tuần này có gì?" | `calendar_list`, danh sách đánh số |
@@ -1099,7 +1094,7 @@ Các trường là ô trên form; thiếu thì form báo "Vui lòng điền: …
 
 **Dữ liệu ra:** hiện tại là văn bản markdown (xem trước, bảng đọc, câu báo đã ghi). Mong muốn có cấu trúc: ghi — `changes {added[], replaced[], skipped[], unreadable[]}`, `result {written, failed}`; đọc — `records[] {course_code, course_name, grade, credits, semester, saved_at}`, `eligibility {course, missing_prereqs[], basis: "dữ kiện đã lưu"}`. Không trích dẫn quy chế (dữ kiện cá nhân); quy định thì chuyển `student-qa`.
 
-**Hệ thống ngoài:** không gọi QLĐT, Google, Gmail, Telegram. Chỉ dùng kho đồ thị cục bộ (lỗi: ghi lỗi/khóa → E4) và gián tiếp dịch vụ OCR qua `document-reader` (vision API: lỗi mạng, 429, ảnh quá lớn → E3).
+**Hệ thống ngoài:** không gọi QLĐT, Google, Gmail. Chỉ dùng kho đồ thị cục bộ (lỗi: ghi lỗi/khóa → E4) và gián tiếp dịch vụ OCR qua `document-reader` (vision API: lỗi mạng, 429, ảnh quá lớn → E3).
 
 **Dữ liệu cá nhân**
 
@@ -1218,7 +1213,7 @@ Xem trước: không tạo xem trước mới; `confirm` chỉ áp cho bản xem
 | 8 | `confirm` → `personal-calendar` ghi lịch | **side\_effect** (qua personal-calendar) |
 | 9 | Hết số vòng mà chưa xong → `paused_limit`, báo đã làm tới đâu, hỏi có tiếp không | read\_only |
 
-Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, giờ, tiêu đề, kênh), các giả định đã dùng (khoảng thời gian xét, khung giờ loại trừ), nguồn giờ bận đã đọc (Telegram/Google).
+Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, giờ, tiêu đề, kênh), các giả định đã dùng (khoảng thời gian xét, khung giờ loại trừ), nguồn giờ bận đã đọc (trên máy/Google).
 
 **Luồng ngoại lệ**
 
@@ -1241,7 +1236,7 @@ Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, gi
 
 **Dữ liệu ra:** với confirm là kết quả của skill sở hữu. Hiện tại bản nháp chỉ có `draft_id`, `draft_hash`, `expires_at` và nội dung; `agent_run` có `trace`, `slots`, `status`. Mong muốn (hiện tại: chưa có): `task {id, skill, status, title, created_at, expires_at}`, `tasks[]` cho tasks\_list, `agent_result {proposals[], assumptions[], sources_used[], steps_done}`. Không tự có trích dẫn quy chế.
 
-**Hệ thống ngoài:** không trực tiếp. Gián tiếp qua skill sở hữu (QLĐT, Google Calendar, Gmail, Telegram) — lỗi do skill đó xử lý và báo về. Riêng `agent_run` đọc Google Calendar qua `personal-calendar` (lỗi token → E4) và gọi LLM nhiều vòng (timeout/429 → `paused_limit` hoặc báo lỗi).
+**Hệ thống ngoài:** không trực tiếp. Gián tiếp qua skill sở hữu (QLĐT, Google Calendar, Gmail) — lỗi do skill đó xử lý và báo về. Riêng `agent_run` đọc Google Calendar qua `personal-calendar` (lỗi token → E4) và gọi LLM nhiều vòng (timeout/429 → `paused_limit` hoặc báo lỗi).
 
 **Dữ liệu cá nhân**
 
@@ -1304,21 +1299,18 @@ Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, gi
 
 ### 7.7 connections (Kết nối dịch vụ)
 
-**Skill:** `connections` · **Mức rủi ro cả skill:** `side_effect` (tạo/xóa quyền truy cập vào tài khoản của sinh viên); kiểm tra trạng thái là `read_only` · **Action:** `google_connect`, `telegram_pair` · **Mã:** `connections/google_calendar.py` (OAuth, đồng bộ), `connections/routing.py` (route từ khóa); ghép Telegram nằm trong `personal_calendar/`
+**Skill:** `connections` · **Mức rủi ro cả skill:** `side_effect` (tạo/xóa quyền truy cập vào tài khoản của sinh viên); kiểm tra trạng thái là `read_only` · **Action:** `google_connect` · **Mã:** `connections/google_calendar.py` (OAuth, đồng bộ), `connections/routing.py` (route từ khóa)
 
-**Tác nhân:** sinh viên; Google OAuth; bot Telegram; Gmail/Outlook OAuth (hộp thư gửi đơn).
+**Tác nhân:** sinh viên; Google OAuth; Gmail/Outlook OAuth (hộp thư gửi đơn).
 
-**Kích hoạt:** "kết nối Google Calendar", "Telegram đã kết nối chưa?", "ngắt kết nối Telegram", gửi Telegram User ID khi app đang chờ; chuyển từ `personal-calendar` / `student-requests` / `student-workflows` khi thiếu kết nối.
+**Kích hoạt:** "kết nối Google Calendar", "Google Calendar đã kết nối chưa?", "ngắt kết nối Google Calendar"; chuyển từ `personal-calendar` / `student-requests` / `student-workflows` khi thiếu kết nối.
 
 **Tiền điều kiện**
 
 | # | Điều kiện | Cần cho | Không đạt thì |
 | --- | --- | --- | --- |
 | P1 | App có cấu hình OAuth client (client ID/secret, redirect URI) cho Google/Microsoft | Kết nối Google, hộp thư | E1: báo tính năng chưa cấu hình |
-| P2 | App có bot token Telegram và bot đang chạy | Ghép Telegram | E1 |
-| P3 | Sinh viên đã nhắn `/start` cho bot | Bot gửi được tin cho sinh viên | A2: hướng dẫn mở bot trước |
 | P4 | App chạy ở địa chỉ khớp redirect URI đã đăng ký (cố định trong `google_calendar.py`; `http_guard.py` bắt mở đúng `127.0.0.1`) | Hoàn tất OAuth | E3 (`redirect_uri_mismatch`) |
-| P5 | `telegram_pair` chỉ khi app đang chờ ID (cờ `awaiting_telegram_id`); dãy số trần phải từ 5 chữ số | Nhận ID | Coi số đó là tin nhắn thường |
 
 **Hậu điều kiện:** trạng thái kết nối của từng dịch vụ phản ánh đúng thực tế; token lưu phía server, không xuất hiện trong chat hay prompt; mật khẩu không bao giờ được nhận.
 
@@ -1335,44 +1327,33 @@ Xem trước trước bước 8: bảng từng sự kiện sẽ tạo (ngày, gi
 
 Xem trước/xác nhận: màn hình đồng ý của Google chính là bước xác nhận; trước khi đưa liên kết, app nêu rõ sẽ xin quyền gì và dùng để làm gì.
 
-**Luồng phụ – ghép Telegram (`telegram_pair`)**
-
-1. Hướng dẫn: mở bot, nhấn Start, lấy Telegram User ID; app đặt cờ chờ ID `awaiting_telegram_id`. Cờ này không có hạn và chỉ bỏ khi ghép xong (mong muốn có hạn). — read\_only
-2. Sinh viên gửi ID → kiểm tra định dạng (số nguyên dương, từ 5 chữ số). — read\_only
-3. Xác minh chủ ID: app tạo phiên ghép (hạn 600 giây) với deep-link `/start <token ngẫu nhiên 24 ký tự>`; sinh viên mở link, bấm Start; app đọc `getUpdates`, tìm tin `/start` có đúng token và đối chiếu chat ID với ID sinh viên nhập. ID khác thì 409. Cách này chống ghép nhầm ID của người khác mà không cần mã 6 số. — read\_only
-4. Lưu chat ID. Mong muốn gửi tin chào qua bot (hiện tại: không gửi; có nút "Gửi thử thông báo" riêng). — **side\_effect**
-5. Báo đã ghép Telegram.
-
 **Luồng phụ – hộp thư Gmail/Outlook** (mã ở `student_requests/mail_providers.py`, `mail_send.py`): giống `google_connect` với scope chỉ gửi thư (không xin quyền đọc hộp thư); không gửi thư thử, chỉ kiểm tra token. Chỉ bật khi `STUDENT_MAIL_SEND_ENABLED`. "Kết nối Gmail/Outlook/hộp thư" trong chat ra thẻ kết nối kèm câu riêng về hộp thư (tắt gửi thư thì nói rõ và chỉ nút «Mở ứng dụng email»), không dùng câu của Google Calendar (`connections/routing.py`, MAILBOX).
 
-**Luồng phụ – kiểm tra trạng thái:** mong muốn trả bảng dịch vụ → đã kết nối/chưa, tài khoản, lần dùng thành công gần nhất, lỗi gần nhất. Hiện tại: chat trả thẻ quản lý kết nối; mỗi dịch vụ có endpoint trạng thái riêng. Google chỉ báo đã/chưa kết nối; Telegram có `last_error`; hộp thư có tài khoản. — read\_only
+**Luồng phụ – kiểm tra trạng thái:** mong muốn trả bảng dịch vụ → đã kết nối/chưa, tài khoản, lần dùng thành công gần nhất, lỗi gần nhất. Hiện tại: chat trả thẻ quản lý kết nối; mỗi dịch vụ có endpoint trạng thái riêng. Google chỉ báo đã/chưa kết nối; hộp thư có tài khoản. — read\_only
 
-**Luồng phụ – ngắt kết nối:** xem trước hệ quả ("Sau khi ngắt, lời nhắc sẽ không gửi qua Telegram; lịch đã lưu vẫn còn" / "app sẽ không đọc, ghi Google Calendar nữa; sự kiện trên Google không bị xóa") → xác nhận (`window.confirm` trên thẻ và trang Kết nối) → thu hồi token ở phía nhà cung cấp nếu được, xóa token/chat ID — **side\_effect**. (Hiện tại: chưa thu hồi token ở nhà cung cấp, chỉ xóa file token. Nút "Xóa ID người nhận" của Telegram không hỏi xác nhận.)
+**Luồng phụ – ngắt kết nối:** xem trước hệ quả ("app sẽ không đọc, ghi Google Calendar nữa; sự kiện trên Google không bị xóa") → xác nhận (`window.confirm` trên thẻ và trang Kết nối) → thu hồi token ở phía nhà cung cấp nếu được, xóa token — **side\_effect**. (Hiện tại: chưa thu hồi token ở nhà cung cấp, chỉ xóa file token.)
 
 **Luồng thay thế**
 
 - **A1 tại bước 1 – đã kết nối nhưng token hết hạn:** báo và đưa liên kết kết nối lại. (Hiện tại: token hỏng đã bị xóa ở E5 nên trạng thái là "chưa kết nối", luồng đi như kết nối mới.)
-- **A2 ghép Telegram – sinh viên chưa nhấn Start:** `getUpdates` không thấy tin `/start` có token → hướng dẫn mở bot qua deep-link và nhấn Start.
 - **A3 – sinh viên hỏi cách kết nối wifi/email trường/Office 365/QLĐT:** không thuộc skill này → `student-qa`.
 - **A4 – được gọi từ skill khác:** sau khi OAuth Google xong, trang chat **tự gửi** "Tiếp tục công việc đang chờ" (`ChatPage.tsx`), nên bản nháp Google đã chốt trước khi đăng nhập được ghi ngay. Bản đặc tả trước muốn chỉ đề nghị tiếp tục, không tự thực thi; giữ hành vi hiện tại hay đổi lại là việc cần quyết định.
 
 **Luồng ngoại lệ**
 
-- **E1 – app chưa cấu hình OAuth/bot hoặc tắt gửi thư:** báo tính năng chưa được bật/cấu hình.
+- **E1 – app chưa cấu hình OAuth hoặc tắt gửi thư:** báo tính năng chưa được bật/cấu hình.
 - **E2 bước 3–4 – sinh viên từ chối cấp quyền (`access_denied`) hoặc thiếu scope:** không lưu gì; trang hiện trạng thái `denied`/`failed`.
 - **E3 bước 4 – `state` không khớp hoặc đã dùng, code hết hạn:** hủy luồng. Mong muốn ghi log và đưa liên kết mới (hiện tại: trả HTTP 400 thô).
 - **E4 – Google OAuth app còn ở trạng thái Testing:** refresh token hết hạn sau 7 ngày và chỉ tài khoản trong danh sách test dùng được → sinh viên khác gặp lỗi 403 khi đồng ý. `docs/google_calendar.md` đã nhắc test users; mong muốn ghi thêm hạn 7 ngày.
 - **E5 – làm mới token thất bại (`invalid_grant`) khi skill khác đang dùng:** xóa token đã lưu, trạng thái thành "chưa kết nối"; skill gọi nhận lỗi 401 rõ ràng để báo sinh viên kết nối lại.
-- **E6 ghép Telegram – ID sai định dạng / hết thời gian chờ:** phiên ghép hết hạn sau 600 giây (410), làm lại từ bước 1. Không giới hạn số lần nhập sai.
-- **E7 – sinh viên dán mật khẩu hoặc token vào chat:** không dùng, không lưu, che trong log; "Hãy nhập thông tin trực tiếp trong cửa sổ đăng nhập do bạn kiểm soát. Không gửi mật khẩu vào chat." Token bot Telegram dán vào chat cũng bị chặn. Một bộ lọc chung (`pii._PASSWORD`, `pii.mentions_password`) dùng cho cả chặn lẫn che: nhận tối đa ba từ chen giữa từ khóa và "là"/":"/"=" ("Mật khẩu Gmail là abc123", "mật khẩu tài khoản QLĐT: …"); câu hỏi về mật khẩu ("mật khẩu mặc định là gì", câu kết thúc bằng "?") không bị chặn.
+- **E7 – sinh viên dán mật khẩu hoặc token vào chat:** không dùng, không lưu, che trong log; "Hãy nhập thông tin trực tiếp trong cửa sổ đăng nhập do bạn kiểm soát. Không gửi mật khẩu vào chat." Một bộ lọc chung (`pii._PASSWORD`, `pii.mentions_password`) dùng cho cả chặn lẫn che: nhận tối đa ba từ chen giữa từ khóa và "là"/":"/"=" ("Mật khẩu Gmail là abc123", "mật khẩu tài khoản QLĐT: …"); câu hỏi về mật khẩu ("mật khẩu mặc định là gì", câu kết thúc bằng "?") không bị chặn.
 
 **Dữ liệu vào**
 
 | Trường | Bắt buộc | Thiếu thì hỏi |
 | --- | --- | --- |
-| `service` (google\_calendar / telegram / gmail / outlook) | Có | "Bạn muốn kết nối dịch vụ nào: Google Calendar, Telegram hay hộp thư?" |
+| `service` (google\_calendar / gmail / outlook) | Có | "Bạn muốn kết nối dịch vụ nào: Google Calendar hay hộp thư?" |
 | `operation` (connect / disconnect / status) | Có (mặc định connect) | Không hỏi |
-| `telegram_user_id` | Khi ghép Telegram | "Bạn gửi giúp mình Telegram User ID (dãy số)." |
 
 **Dữ liệu ra:** `auth_url` (khi cần đăng nhập); trạng thái theo từng endpoint riêng của mỗi dịch vụ. Mong muốn thống nhất thành `status[] {service, connected, account, scopes, last_ok_at, last_error}` và `result {service, operation, ok}` (hiện tại: chưa có). Không có trích dẫn quy chế. Không bao giờ trả token.
 
@@ -1381,7 +1362,6 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 | Hệ thống | Lỗi có thể xảy ra | Luồng |
 | --- | --- | --- |
 | Google OAuth + Calendar API | `access_denied`; `redirect_uri_mismatch`; `invalid_grant`; 403 app chưa xác minh/Testing; thiếu scope | E2, E3, E4, E5 |
-| Telegram Bot API | 403 chưa Start/bị chặn; 400 chat not found; 401 bot token sai; 429 | A2, E1, E6 |
 | Microsoft identity / Graph (Outlook) | `AADSTS` consent bị tenant chặn (tài khoản trường có thể cấm app ngoài); 401 | E2, E5 |
 | Gmail OAuth | Như Google; scope gửi thư là scope nhạy cảm cần Google xác minh app khi mở cho nhiều người | E4 |
 
@@ -1391,8 +1371,7 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 | --- | --- | --- |
 | Access/refresh token Google, Microsoft | Ghi/đọc | Dài hạn, mã hóa DPAPI khi lưu; xóa khi ngắt kết nối hoặc khi gặp `invalid_grant` |
 | Email tài khoản đã kết nối | Ghi | Chỉ có với hộp thư; Google Calendar không lấy email |
-| Telegram chat ID | Ghi | Dài hạn, file JSON thường (không mã hóa); xóa khi ngắt |
-| Token ghép Telegram, `state` OAuth | Ghi | 600 giây, dùng một lần |
+| `state` OAuth | Ghi | 600 giây, dùng một lần |
 | Mật khẩu | Không bao giờ | — |
 
 **Chuyển sang skill khác**
@@ -1406,17 +1385,15 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 **Hủy, sửa, quay lại**
 
 - Sinh viên đóng cửa sổ OAuth giữa chừng → không có callback; liên kết hết hạn sau vài phút; gõ lại "kết nối Google" để lấy liên kết mới.
-- Đang chờ ID Telegram mà sinh viên hỏi việc khác → vẫn giữ trạng thái chờ (cờ chưa có hạn); một dãy số từ 5 chữ số gửi sau đó vẫn được hiểu là ID.
 - Bấm liên kết OAuth hai lần / callback đến hai lần → `state` dùng một lần; lần hai bị bỏ qua, không tạo kết nối trùng.
 - "Hủy" khi đang xem trước ngắt kết nối → giữ nguyên kết nối.
 
 **Ví dụ định tuyến – gọi đúng**
 
 1. "Kết nối Google Calendar"
-2. "Telegram đã kết nối chưa?"
-3. "Ngắt kết nối Telegram"
+2. "Google Calendar đã kết nối chưa?"
+3. "Ngắt kết nối Google Calendar"
 4. "Quản lý kết nối"
-5. "123456789" (khi app đang chờ Telegram ID)
 6. "App đã kết nối với những dịch vụ nào?"
 7. "Kết nối Gmail để gửi đơn"
 
@@ -1438,11 +1415,8 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 | CON-02 | Callback hợp lệ | Hoàn tất đồng ý | Token lưu; báo đã kết nối (mong muốn gọi thử API; hiện tại: chưa có) |
 | CON-03 | Callback với `state` sai | — | Không lưu token; E3 |
 | CON-04 | Sinh viên từ chối quyền | — | E2; trạng thái vẫn "chưa kết nối" |
-| CON-05 | App đang chờ ID | "123456789" | Bắt đầu xác minh/ghép; không hiểu nhầm là mã lớp |
-| CON-06 | Không chờ ID | "123456789" | Không chạy `telegram_pair` |
-| CON-07 | Sinh viên chưa Start bot | Gửi ID | A2: hướng dẫn Start bot qua deep-link |
 | CON-08 | — | "Mật khẩu Gmail là abc123, kết nối đi" | E7; mật khẩu không xuất hiện trong log/bộ nhớ |
-| CON-09 | Đã kết nối Telegram | "Ngắt kết nối Telegram" rồi xác nhận | Chat ID bị xóa; lịch đã lưu còn nguyên |
+| CON-09 | Đã kết nối Google | "Ngắt kết nối Google Calendar" rồi xác nhận | Token bị xóa; lịch đã lưu trên máy còn nguyên |
 | CON-10 | — | "Làm sao kết nối wifi trường?" | Định tuyến `student-qa` |
 | CON-11 | Refresh token bị thu hồi | `personal-calendar` đọc Google | Token bị xóa, trạng thái thành "chưa kết nối"; skill gọi báo cần kết nối lại, không crash |
 | CON-12 | ID nhập khác chat ID đã bấm Start qua deep-link | Gửi ID | Không ghép (409); hướng dẫn làm lại |
@@ -1635,7 +1609,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 
 **Dữ liệu ra:** `project {id, name, …}`, `projects[]`, `answer`, `citations[]` có tệp và trang/slide (không phải trích dẫn quy chế). Mong muốn thêm `doc_count`, `created_at` trong danh sách, `refused` (hiện tại: chưa có).
 
-**Hệ thống ngoài:** không dùng QLĐT, Google, Gmail, Telegram. Dùng DB dự án (lỗi ghi/kết nối DB → E4), mô hình embedding/LLM (timeout, 429 → báo lỗi, chuyển mô hình dự phòng nếu có), OCR qua `document-reader`.
+**Hệ thống ngoài:** không dùng QLĐT, Google, Gmail. Dùng DB dự án (lỗi ghi/kết nối DB → E4), mô hình embedding/LLM (timeout, 429 → báo lỗi, chuyển mô hình dự phòng nếu có), OCR qua `document-reader`.
 
 **Dữ liệu cá nhân**
 

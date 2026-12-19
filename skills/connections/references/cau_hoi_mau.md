@@ -6,8 +6,8 @@ Registry đọc hai danh sách dưới đây vào khối "Các skill" của prom
 ## Thuộc skill này
 
 - Kết nối Google Calendar
-- Telegram đã kết nối chưa?
-- Ngắt kết nối Telegram (mở thẻ quản lý kết nối)
+- Google Calendar đã kết nối chưa?
+- Ngắt kết nối Google Calendar (mở thẻ quản lý kết nối)
 
 ## Không thuộc skill này
 

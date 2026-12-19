@@ -41,7 +41,7 @@ from mcp_servers.tools.calendar.reminder_channels import handler as reminder_cha
 from mcp_servers.tools.documents.search_project_documents import handler as search_project_documents
 from mcp_servers.tools.documents.search_regulations import handler as search_regulations
 from app.skill_runtime.academic_registration import qldt_portal
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 
@@ -120,11 +120,11 @@ def test_the_calendar_draft_is_saved_only_after_the_page_approves(client, contex
         read_portal.run({}, context)
     thread, out = in_background(draft_calendar.run, {"codes": ["172188"]}, context)
     call = waiting_call()
-    assert call["drafts"] is True and "172188" in call["preview"] and telegram_calendar.all_events() == []
+    assert call["drafts"] is True and "172188" in call["preview"] and calendar_store.all_events() == []
     assert client.post(f"/v1/mcp/calls/{call['id']}/approve", json={}, headers=PAGE).status_code == 200
     thread.join(20)
     assert "error" not in out and out["result"]["text"].startswith("Đã lưu")
-    assert [event["class_code"] for event in telegram_calendar.all_events()] == ["172188"]
+    assert [event["class_code"] for event in calendar_store.all_events()] == ["172188"]
 
 
 def test_a_declined_draft_saves_nothing_and_is_permission_denied(client, context, switched_on):
@@ -135,7 +135,7 @@ def test_a_declined_draft_saves_nothing_and_is_permission_denied(client, context
     assert client.post(f"/v1/mcp/calls/{call['id']}/decline", json={}, headers=PAGE).status_code == 200
     thread.join(20)
     assert out["error"].code is ErrorCode.PERMISSION_DENIED and "từ chối" in out["error"].message
-    assert telegram_calendar.all_events() == []
+    assert calendar_store.all_events() == []
 
 
 def test_a_draft_without_a_reading_first_is_invalid_input(client, context, switched_on):
@@ -156,7 +156,7 @@ def test_the_switch_off_refuses_the_draft_and_nothing_waits(client, context):
         draft_calendar.run({"codes": []}, context)
     assert raised.value.code is ErrorCode.PERMISSION_DENIED and "Cho agent ngoài gọi" in raised.value.message
     assert "timetable_lookup" in raised.value.hint
-    assert approvals.waiting() == [] and telegram_calendar.all_events() == []
+    assert approvals.waiting() == [] and calendar_store.all_events() == []
 
 
 def test_the_declined_words_start_as_the_server_expects():
@@ -203,7 +203,7 @@ def _ahead(days: int) -> str:
 
 
 def _saved_meeting() -> None:
-    telegram_calendar.save_events([{"id": str(uuid4()), "title": "Họp nhóm đồ án", "day": _ahead(3), "start": "14:00:00",
+    calendar_store.save_events([{"id": str(uuid4()), "title": "Họp nhóm đồ án", "day": _ahead(3), "start": "14:00:00",
                                     "end": "15:00:00", "room": "D9", "reminder_minutes": 15, "category": "personal",
                                     "status": "tentative"}])
 
@@ -242,11 +242,11 @@ def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context
                                                  "end": "15:00"}]}
     thread, out = in_background(draft_calendar_change.run, arguments, context)
     call = waiting_call()
-    assert call["drafts"] is True and "Ôn thi Giải tích" in call["preview"] and telegram_calendar.all_events() == []
+    assert call["drafts"] is True and "Ôn thi Giải tích" in call["preview"] and calendar_store.all_events() == []
     assert client.post(f"/v1/mcp/calls/{call['id']}/approve", json={}, headers=PAGE).status_code == 200
     thread.join(20)
     assert "error" not in out and out["result"]["text"].startswith("Đã lưu lịch")
-    assert [event["title"] for event in telegram_calendar.all_events()] == ["Ôn thi Giải tích"]
+    assert [event["title"] for event in calendar_store.all_events()] == ["Ôn thi Giải tích"]
 
 
 def test_a_calendar_change_is_refused_while_the_switch_is_off(client, context):
@@ -267,7 +267,7 @@ def test_a_google_copy_without_google_asks_to_connect_and_nothing_waits(client, 
         thread.join(20)
         raise AssertionError("a Google copy without Google made a draft")
     assert "error" not in out and out["result"]["text"] and approvals.waiting() == []
-    assert not any(event.get("google_copy") for event in telegram_calendar.all_events())
+    assert not any(event.get("google_copy") for event in calendar_store.all_events())
 
 
 # Bước 4e: user skills and study projects, read by the app.

@@ -11,15 +11,15 @@ description: |
   - sửa lịch vừa tạo hoặc một mục trong danh sách vừa đọc (dời giờ, đổi ngày, đổi tên)
   - xóa một lịch, một buổi của lịch lặp, cả chuỗi hoặc tất cả lịch trong một khoảng được nêu
   - đưa thời khóa biểu (lịch học các lớp) vào lịch nhắc
-  - kênh nhắc: không nêu kênh thì app nhắc qua Telegram và cả Google Calendar nếu đã kết nối; chỉ điền calendar_provider khi người dùng nói rõ Telegram hoặc Google
+  - kênh nhắc: app chỉ nhắc qua Google Calendar (không còn nhắc qua Telegram) và tự thêm lịch mới lên đó khi đã kết nối; chỉ điền calendar_provider = google khi người dùng nói rõ Google
   Không dùng khi:
   - hỏi mốc chung của Trường (lịch thi, hạn đăng ký, hạn nộp học phí, lịch năm học) → Hỏi đáp sinh viên
   - tìm giờ trống rồi xếp lịch, hay chuỗi nhiều bước dựa trên lịch thật → Tác vụ sinh viên (agent_run)
-  - kết nối hoặc ngắt Google Calendar/Telegram (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
+  - kết nối hoặc ngắt Google Calendar (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
   - đăng ký lớp trên cổng trường (dù có nhắc “lịch học”) → Đăng ký học HUST
 actions:
 - order: 20
-  text: 'calendar_add: tạo lịch và nhắc. calendar_update: sửa lịch Telegram đã lưu. calendar_list: đọc các lịch đã hẹn. calendar_delete: xóa lịch. Hỏi mốc chung của Trường (lịch thi, hạn đăng ký, lịch năm học) là advisory, không phải calendar_list.'
+  text: 'calendar_add: tạo lịch và nhắc. calendar_update: sửa lịch đã lưu. calendar_list: đọc các lịch đã hẹn. calendar_delete: xóa lịch. Hỏi mốc chung của Trường (lịch thi, hạn đăng ký, lịch năm học) là advisory, không phải calendar_list.'
 - order: 21
   text: Với calendar_list hoặc calendar_delete, query chỉ chứa tên hay từ khóa của sự kiện mà người dùng muốn tìm. Nếu đọc toàn bộ lịch theo ngày hoặc tuần mà không nêu tên sự kiện, để query rỗng; “lịch cá nhân”, “của tôi” và khoảng thời gian không phải tên sự kiện.
 ---
@@ -36,7 +36,7 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 |---|---|---|---|
 | 1 | `mcp__calendar__read_schedule` | `from_day`, `to_day`, `scope` | Đọc lịch trong khoảng 1–31 ngày |
 | 2 | `mcp__calendar__find_free_slots` | `from_day`, `to_day`, `duration_minutes`, `window_start`, `window_end` | Tìm giờ trống |
-| 3 | `mcp__calendar__reminder_channels` | — | Kênh nhắc đang có (Telegram, Google) |
+| 3 | `mcp__calendar__reminder_channels` | — | Google Calendar đã kết nối chưa, lịch nào chưa được nhắc |
 | 4 | `mcp__calendar__export_ics` | — | Tệp `.ics` của lịch học |
 | 5 | `mcp__calendar__draft_calendar_change` | `operation`, `events`, `query` | Nháp tạo, sửa, xóa lịch |
 | 6 | `mcp__calendar__draft_google_copy` | `query` | Nháp chép lịch lên Google |
@@ -70,8 +70,6 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Lời nhắc Telegram (`telegram_calendar.reminder_text`): tên, giờ bắt đầu, với buổi học thêm «tuần N năm học …»,
-  địa điểm kèm «(tầng N)» khi mã phòng có số phòng (D3-5-301 → tầng 3), rồi ghi chú
 - Tệp lịch học `.ics` (`ics_export.py`, `GET /v1/calendar/classes.ics`, chỉ từ app trên máy này): các lớp đã lưu,
   mỗi lớp một chuỗi hàng tuần với EXDATE như bản sao Google; mở bằng câu «xuất / tải lịch học» (tool `export_class_calendar` / route từ khóa của skill Tra cứu thời khóa biểu). Chỉ
   tạo tệp để sinh viên tự lưu, không gửi hay ghi lên đâu
@@ -94,15 +92,16 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   - `mcp__calendar__draft_calendar_change` (chỉ khi bật `AGENT_MAIN_PATH`): thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
     nói, với các trường mà mô hình hiểu ý định điền cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và
     hiện card «Cho phép một lần» như yêu cầu gõ tay.
-  - `mcp__calendar__reminder_channels` (chỉ khi bật `AGENT_MAIN_PATH`): Google Calendar và Telegram đã kết nối chưa, và lịch nhắc
-    sắp tới nào đã có trên Google, nào chỉ nhắc qua Telegram. Dùng để trả lời "sao không nhắc qua Google", "đã kết
+  - `mcp__calendar__reminder_channels` (chỉ khi bật `AGENT_MAIN_PATH`): Google Calendar đã kết nối chưa, và lịch
+    sắp tới nào đã có trên Google, nào chưa nên không có thông báo nhắc. Dùng để trả lời "sao không nhắc qua Google", "đã kết
     nối chưa"; không mở thẻ Kết nối cho câu hỏi.
-  - `mcp__calendar__draft_google_copy` (chỉ khi bật `AGENT_MAIN_PATH`): bản nháp đưa lịch nhắc chỉ ở Telegram lên Google Calendar
+  - `mcp__calendar__draft_google_copy` (chỉ khi bật `AGENT_MAIN_PATH`): bản nháp đưa lịch chưa có trên Google lên Google Calendar
     (action `calendar_mirror` → `TaskAgent.calendar_mirror`, card «Cho phép một lần»).
-- Lịch mới không nêu kênh: Google đã kết nối thì nhắc qua Telegram và thêm vào Google Calendar; Google đã thiết lập
-  nhưng chưa đăng nhập (hoặc phiên đã hết) thì chỉ Telegram, bản xem trước nói rõ, và đăng nhập Google rồi “tiếp tục”
-  trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu chỉ ở Telegram thì dùng `mcp__calendar__draft_google_copy`; “tiếp tục”
-  sau khi đăng nhập Google mà không có việc đang chờ thì app đề nghị đưa lịch vừa lưu lên Google một lần.
+- Chỉ Google Calendar nhắc (Telegram đã bỏ, 2026-12-19). Lịch mới luôn lưu trên máy; Google đã kết nối thì thêm vào
+  Google Calendar và Google nhắc theo số phút nhắc trước. Google chưa kết nối (hoặc phiên đã hết) thì bản xem trước nói
+  rõ lịch chưa có thông báo nhắc; đăng nhập Google rồi “tiếp tục” trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu
+  mà chưa có trên Google thì dùng `mcp__calendar__draft_google_copy`; “tiếp tục” sau khi đăng nhập Google mà không có
+  việc đang chờ thì app đề nghị đưa lịch vừa lưu lên Google một lần.
 - Lớp vừa đăng ký đưa vào lịch («đưa các lớp vừa đăng ký vào lịch»): mỗi buổi học trong tuần là một chuỗi lặp theo
   tuần học của thời khóa biểu (tuần năm học, `config/school_calendar.yaml`): bắt đầu ở buổi sắp tới, dừng ở buổi
   cuối, không nhắc tuần không học (tuần thi giữa kỳ, Tết) và ngày nghỉ lễ, cả trên Google. Cả thời khóa biểu là một

@@ -1,7 +1,7 @@
 """The connections' agent tool (Skill.agent_tools; docs/agent_main_path_plan.md 5g): open the connections card.
 
-The card is the one the keyword route shows (routing.respond): the student checks, links or unlinks Google Calendar,
-Telegram and the mailbox there, with its own buttons. The tool reads and writes nothing; Google sign-in still opens in
+The card is the one the keyword route shows (routing.respond): the student checks, links or unlinks Google Calendar
+and the mailbox there, with its own buttons. The tool reads and writes nothing; Google sign-in still opens in
 the system browser from the card. Offered only on the main path (AGENT_MAIN_PATH).
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ def open_connections(args: ConnectionsCard) -> Draft:
 
 OPEN_CONNECTIONS = AgentTool(
     name='open_connections',
-    description=('Mở thẻ Kết nối trong chat: xem trạng thái, kết nối hoặc ngắt Google Calendar và Telegram (page = '
+    description=('Mở thẻ Kết nối trong chat: xem trạng thái, kết nối hoặc ngắt Google Calendar (page = '
                  'connections), hoặc hộp thư Gmail/Outlook dùng gửi đơn (page = mailbox). Sinh viên tự bấm trên thẻ; '
                  'tool không kết nối hay ngắt gì. Chỉ mở khi sinh viên muốn kết nối hay ngắt; hỏi đã kết nối chưa hay '
                  'lịch nhắc qua đâu thì dùng reminder_channels.'),

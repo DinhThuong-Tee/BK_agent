@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from app.skill_runtime.personal_calendar import calendar_schema
-from app.skill_runtime.personal_calendar import telegram_calendar as tg
+from app.skill_runtime.personal_calendar import calendar_store as tg
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "calendar_store_v0.sql"
 TABLES = ("events", "deliveries", "chat_notices", "delivery_acknowledgements")

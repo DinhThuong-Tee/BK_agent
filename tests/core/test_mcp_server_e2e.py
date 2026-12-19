@@ -29,7 +29,7 @@ from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
 from mcp_servers.server import create_app
 from app.skill_runtime.academic_registration import qldt_portal
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.timetable_lookup import portal_timetable
 from tests.personal_calendar.test_portal_timetable import NOW, READ
 
@@ -167,7 +167,7 @@ def _prepare(app_client: TestClient) -> dict[str, str]:
     """The data the calls name: a saved meeting, a project with a document, a portal reading, a real source."""
     from app.db.repositories import project_store
 
-    telegram_calendar.save_events([{"id": str(uuid4()), "title": "Họp nhóm đồ án", "day": _ahead(3),
+    calendar_store.save_events([{"id": str(uuid4()), "title": "Họp nhóm đồ án", "day": _ahead(3),
                                     "start": "14:00:00", "end": "15:00:00", "room": "D9", "reminder_minutes": 15,
                                     "category": "personal", "status": "tentative"}])
     made = app_client.post("/v1/projects", json={"name": "Đồ án Giải tích", "subject": "MI1114"}, headers=PAGE)

@@ -14,7 +14,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks import memory as task_memory
 from app.skill_runtime.personal_calendar import agent_data as calendar_data
 from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -31,7 +31,7 @@ class AgentRuntimeTests(unittest.TestCase):
         self.agent = TaskAgent()
         self.patches = [patch.object(chat_store, 'DB_PATH', self.root / 'chat.db'),
                         patch.object(private_graph, 'DB_PATH', self.root / 'graph.db'),
-                        patch.object(telegram_calendar, 'DB_PATH', self.root / 'calendar.db'),
+                        patch.object(calendar_store, 'DB_PATH', self.root / 'calendar.db'),
                         patch('app.core.tasks.task_agent.now_local', return_value=self.now),
                         patch.object(calendar_data.google_calendar, 'TOKEN_FILE', self.root / 'missing-token')]
         for item in self.patches:
@@ -65,14 +65,14 @@ class AgentRuntimeTests(unittest.TestCase):
                                      window_start='18:00', window_end='22:00')
             slot = observations[-1]['result']['slots'][0]
             return self.decision('draft_calendar', slot_id=slot['slot_id'], title='Study', reminder_minutes=20)
-        with patch.object(telegram_calendar, 'save_events') as save:
+        with patch.object(calendar_store, 'save_events') as save:
             result, state = self.run_agent(decide)
         save.assert_not_called()
         self.assertEqual(result.task_status, 'awaiting_confirmation')
         self.assertEqual(state['pending']['intent']['events'][0]['start'], '18:00:00')
         self.assertIn('20', result.answer)
         self.assertEqual(state['agent_run']['status'], 'drafted')
-        self.assertEqual(telegram_calendar.all_events(), [])
+        self.assertEqual(calendar_store.all_events(), [])
         persisted = chat_store.get_state(self.session)
         self.assertEqual(persisted['agent_run']['id'], state['agent_run']['id'])
         # Direct run_agent() bypasses the chat entrypoint that normally stamps the preview.
@@ -80,12 +80,12 @@ class AgentRuntimeTests(unittest.TestCase):
         chat_store.put_state(self.session, persisted)
         request = ChatRequest(question='chốt lịch', session_id=self.session, request_id=uuid4(),
                               draft_id=persisted['pending']['id'])
-        with patch.object(task_intents, 'extract', return_value=Intent(action='confirm')), patch.object(telegram_calendar, 'is_connected', return_value=True):
+        with patch.object(task_intents, 'extract', return_value=Intent(action='confirm')):
             result = self.agent.handle(request)
             again = self.agent.handle(request)
         self.assertEqual(result.task_status, 'done')
         self.assertEqual(result, again)
-        self.assertEqual(len(telegram_calendar.all_events()), 1)
+        self.assertEqual(len(calendar_store.all_events()), 1)
 
     def test_busy_class_and_recurring_personal_event_are_excluded(self):
         events = [dict(id='class', title='Class', day='2026-10-24', start='18:00', end='19:00'),
@@ -102,7 +102,7 @@ class AgentRuntimeTests(unittest.TestCase):
         self.assertTrue(all(item['day'] == '2026-10-25' for item in slots))
 
     def test_unknown_tool_never_dispatches(self):
-        with patch.object(telegram_calendar, 'save_events') as save:
+        with patch.object(calendar_store, 'save_events') as save:
             result, state = self.run_agent([self.decision('browser_exec', command='anything')])
         save.assert_not_called()
         self.assertEqual(result.task_status, 'needs_information')
@@ -140,7 +140,7 @@ class AgentRuntimeTests(unittest.TestCase):
             for slot in slots:
                 picked.setdefault(slot['day'], slot['slot_id'])
             return {'slot_ids': list(picked.values())}
-        with patch.object(telegram_calendar, 'save_events') as save:
+        with patch.object(calendar_store, 'save_events') as save:
             result, state = self.run_agent(self.three_sessions(first_each_day))
         save.assert_not_called()
         self.assertEqual(result.task_status, 'awaiting_confirmation')
@@ -176,7 +176,7 @@ class AgentRuntimeTests(unittest.TestCase):
         result, state = self.run_agent([self.decision('draft_calendar', slot_id='invented', title='Study'),
                                       self.decision('ask', question='Which day?')])
         self.assertIsNone(state['pending'])
-        self.assertEqual(telegram_calendar.all_events(), [])
+        self.assertEqual(calendar_store.all_events(), [])
 
     def test_repeated_tool_call_stops_loop(self):
         d = self.decision('read_schedule', **self.range_args())
@@ -286,7 +286,7 @@ class AgentRuntimeTests(unittest.TestCase):
             result = self.agent.execute(Intent(action='resume'), state, self.session)
         self.assertEqual(result.task_status, 'done')
         self.assertEqual(state['agent_run']['id'], original)
-        self.assertEqual(telegram_calendar.all_events(), [])
+        self.assertEqual(calendar_store.all_events(), [])
 
     def test_free_slots_spread_over_the_range(self):
         # T-WF-08: the first day used to take all 12 places, so three sessions could only land on one day.
@@ -353,7 +353,7 @@ class AgentRuntimeTests(unittest.TestCase):
     def test_read_calendar_preserves_pending_task(self):
         pending = {'id': str(uuid4()), 'intent': {'action': 'course_register', 'semester': '20261'}}
         state = {'pending': pending}
-        result = self.agent.execute(Intent(action='calendar_list', calendar_provider='telegram'), state, self.session)
+        result = self.agent.execute(Intent(action='calendar_list', calendar_provider='local'), state, self.session)
         self.assertEqual(state['pending'], pending)
         self.assertEqual(result.task_status, 'done')
 

@@ -3,7 +3,7 @@ tuần học), qua bản nháp → «Cho phép một lần» như mọi lần gh
 
 Lệnh chạy TaskAgent với ``calendar_update`` và ``query`` = ``task_calendar.CLASS_REFRESH`` (không gọi mô hình);
 ``CalendarTaskMixin.calendar`` chuyển sang ``refresh_classes_from_file`` ở đây. Lượt đầu lập danh sách: mỗi lịch nhắc
-Telegram của một lớp còn buổi được dựng lại từ dòng của file bằng đúng đường «đưa lớp vào lịch»
+của một lớp còn buổi được dựng lại từ dòng của file bằng đúng đường «đưa lớp vào lịch»
 (``task_registration.registered_class_events`` + ``prepare_events``), giữ ID, tên, số phút nhắc và bản sao Google
 của lịch cũ. Danh sách (trước/sau) nằm trong bản nháp (``class_refresh``, thuộc hash xác nhận). Sau «Cho phép một lần»
 chỉ lịch còn y như lúc lập nháp mới được sửa; bản sao Google được cập nhật theo như mọi lần sửa.
@@ -26,7 +26,7 @@ from app.core.tasks.helpers import prepare_events, reply
 from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.study_profile import private_graph
 from app.skill_runtime.timetable_lookup import portal_timetable
@@ -75,7 +75,7 @@ def plan(now=None, qldt_classes: list[dict] | None = None) -> tuple[list[dict], 
         term = timetable.file_term(timetable.FOLDER / name)
         gone = "không còn trong file hoặc đã hủy"
     by_code = {row["class_code"]: row for row in rows}
-    saved = [event for event in telegram_calendar.all_events()
+    saved = [event for event in calendar_store.all_events()
              if is_class_event(event) and event.get("class_code") and event.get("id")
              and next_class._occurrences(event, now, now + timedelta(days=366))]
     groups: dict[str, list[dict]] = {}
@@ -171,10 +171,10 @@ class ClassRefreshMixin:
                          + "\n".join(_line(change) for change in changes)
                          + (f"\nLưu ý: giờ mới trùng với {', '.join(clash)}." if clash else "")
                          + extra
-                         + "\nBấm «Cho phép một lần» để lưu trên máy, sửa giờ nhắc Telegram"
+                         + "\nBấm «Cho phép một lần» để lưu trên máy"
                          + (" và cập nhật bản trên Google Calendar" if on_google else "")
                          + ", hoặc «Hủy» để giữ nguyên. Chưa sửa lịch nào.", "awaiting_confirmation", links=[])
-        current = {event["id"]: event for event in telegram_calendar.all_events()}
+        current = {event["id"]: event for event in calendar_store.all_events()}
         ready, moved = [], []
         for change in changes:
             saved = current.get(change["before"]["id"])
@@ -187,7 +187,7 @@ class ClassRefreshMixin:
         if not ready:
             return reply("Chưa sửa lịch nào." + note, "needs_information", links=[])
         try:
-            telegram_calendar.save_events(ready, update=True)
+            calendar_store.save_events(ready, update=True)
         except private_graph.FactConflict as exc:  # checked before saving: nothing was written
             return reply(f"{exc} Chưa sửa lịch nào.", "needs_information", links=[])
         mirrored = [event for event in ready if event.get("google_copy")]

@@ -21,7 +21,7 @@ from app.main import app
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH
 from app.skill_runtime.timetable_lookup import task_refresh
 from mcp_servers.services.timetable_lookup import compare
@@ -60,7 +60,7 @@ def setup(tmp_path, monkeypatch):
                                                 events=task_registration.registered_class_events(classes)),
                                          str(uuid4()), NOW, reject_past=True, require_repeat_until=True)
         assert not missing
-        telegram_calendar.save_events([{**event, "reminder_minutes": 20} for event in events])
+        calendar_store.save_events([{**event, "reminder_minutes": 20} for event in events])
     return write, put_in_calendar
 
 
@@ -99,11 +99,11 @@ def test_a_room_change_is_drafted_and_saved_only_after_the_button(setup):
         assert draft["task_status"] == "awaiting_confirmation", draft["answer"]
         assert "• Học IT1110 LT lớp 700001: phòng TC-208 → D9-105" in draft["answer"]
         assert "700002" not in draft["answer"]                        # matches the file: not in the draft
-        assert {item["room"] for item in telegram_calendar.all_events()} == {"TC-208"}   # nothing written yet
+        assert {item["room"] for item in calendar_store.all_events()} == {"TC-208"}   # nothing written yet
         card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
         done = say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
     assert done["task_status"] == "done" and "Đã sửa lịch nhắc của lớp theo file TKB" in done["answer"]
-    rooms = {item["class_code"]: item for item in telegram_calendar.all_events()}
+    rooms = {item["class_code"]: item for item in calendar_store.all_events()}
     assert rooms["700001"]["room"] == "D9-105" and rooms["700002"]["room"] == "TC-208"
     assert rooms["700001"]["reminder_minutes"] == 20                    # what the student set stays
 
@@ -128,11 +128,11 @@ def test_a_reminder_changed_after_the_draft_is_left_alone(setup):
     with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
         draft = draft_refresh(session)
         card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
-        saved = telegram_calendar.all_events()[0]
-        telegram_calendar.save_events([{**saved, "room": "C7-201"}], update=True)   # edited meanwhile
+        saved = calendar_store.all_events()[0]
+        calendar_store.save_events([{**saved, "room": "C7-201"}], update=True)   # edited meanwhile
         done = say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
     assert "Không sửa vì lịch đã đổi hoặc bị xóa sau khi lập bản nháp" in done["answer"]
-    assert telegram_calendar.all_events()[0]["room"] == "C7-201"
+    assert calendar_store.all_events()[0]["room"] == "C7-201"
 
 
 def test_compare_points_to_the_update_in_plain_words():

@@ -13,7 +13,7 @@ from app.core.chat.routes import router as chat_routes
 from app.skill_runtime.custom_skills.skills import router as skills_router
 from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
 from app.skill_runtime.custom_skills.skill_router import select_skills
-from app.skill_runtime.personal_calendar import ics_export, telegram_calendar, telegram_routes
+from app.skill_runtime.personal_calendar import ics_export
 from app.skill_runtime.academic_registration.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes
 from app.core.tasks.task_agent import agent
@@ -22,7 +22,7 @@ from app.web_routes import router as web_router
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.core.http_guard import TRUSTED_HOSTS
-from app.core import retention, tracing
+from app.core import background_jobs, retention, tracing
 from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
 from app.core import desktop_routes
@@ -37,16 +37,16 @@ from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_rou
 
 @asynccontextmanager
 async def lifespan(app):
-    # Old route images go at start (own thread, not after the first reminder pass) and then hourly on the reminder
-    # worker's loop; run_due skips a call within the hour, so the worker's first pass does not repeat it.
+    # Old route images go at start (own thread, not after the first reminder pass) and then hourly on the background
+    # loop (app/core/background_jobs.py); run_due skips a call within the hour, so the loop's first pass does not repeat it.
     threading.Thread(target=image_cleanup.run_due, name="wayfinding-cleanup", daemon=True).start()
-    telegram_calendar.add_background_job(image_cleanup.run_due)
+    background_jobs.add(image_cleanup.run_due)
     # The same for the rest of data/ and logs/ that can grow (app/core/retention.py, docs/data_retention.md).
     threading.Thread(target=retention.run_due, name="retention-cleanup", daemon=True).start()
-    telegram_calendar.add_background_job(retention.run_due)
+    background_jobs.add(retention.run_due)
     # Dreaming: once a day, while no one chats, one pass consolidates the memory (app/core/memory/dreaming.py).
-    telegram_calendar.add_background_job(memory_dreaming.run_due)
-    telegram_calendar.start_worker()
+    background_jobs.add(memory_dreaming.run_due)
+    background_jobs.start()
     # The vector index (rebuilt if input/ changed) and model load in the background, so the
     # server answers at once and the first question does not pay for loading them.
     threading.Thread(target=service.warm, name="student-qa-warm", daemon=True).start()
@@ -55,7 +55,7 @@ async def lifespan(app):
     try:
         yield
     finally:
-        await run_in_threadpool(telegram_calendar.stop_worker)
+        await run_in_threadpool(background_jobs.stop)
         await run_in_threadpool(close_portal)
         await run_in_threadpool(ollama_setup.stop)  # Ollama runs only with the app (data/ollama)
         await run_in_threadpool(tracing.shutdown)  # the last turns' traces, before the process ends
@@ -76,7 +76,6 @@ app.include_router(chat_routes)
 app.include_router(project_routes.router)
 app.include_router(script_runs_router)
 app.include_router(skills_router)
-app.include_router(telegram_routes.router)
 app.include_router(ics_export.router)
 app.include_router(wayfinding_routes.router)
 app.include_router(mcp_routes.router)

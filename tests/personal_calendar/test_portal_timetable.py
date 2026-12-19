@@ -21,7 +21,7 @@ from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import qldt_portal
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH_QLDT
 from app.skill_runtime.timetable_lookup import agent_tools, portal_timetable
 
@@ -150,7 +150,7 @@ def test_tkb_qldt_shows_the_timetable_and_writes_nothing():
     assert "Mình chưa đưa lớp nào vào lịch" in text and "đưa thời khóa biểu vào lịch" in text
     assert "/tkb" not in text, "no removed command in the hint"
     assert "Trần Văn Hướng" not in text
-    assert telegram_calendar.all_events() == [] and not any(a["type"] == "confirm_draft" for a in answer["actions"])
+    assert calendar_store.all_events() == [] and not any(a["type"] == "confirm_draft" for a in answer["actions"])
 
 
 def test_tkb_qldt_waits_for_the_sign_in_then_reads():
@@ -174,12 +174,12 @@ def test_into_the_calendar_only_after_the_button(http):
         draft = into_calendar(session)
     assert run.call_count == 1, "the read of a moment ago is used, the portal is not opened again"
     assert draft["task_status"] == "awaiting_confirmation", draft["answer"]
-    assert telegram_calendar.all_events() == []                        # nothing written before the button
+    assert calendar_store.all_events() == []                        # nothing written before the button
     card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
     done = say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
     # saved on this computer; the test has no Telegram account, so the reminders wait for it ("setup_required")
     assert done["task_status"] in {"done", "setup_required"} and "Đã lưu" in done["answer"], done["answer"]
-    saved = telegram_calendar.all_events()
+    saved = calendar_store.all_events()
     assert sorted({event["class_code"] for event in saved}) == ["172188", "172190", "175613"]  # no thesis meetings
     rooms = {event["class_code"]: event.get("room") for event in saved}
     assert rooms["172188"] == "D3-101" and rooms["172190"] == "D5-202"
@@ -187,7 +187,7 @@ def test_into_the_calendar_only_after_the_button(http):
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         again = into_calendar(session)
     assert "đã có trong lịch" in again["answer"] and not any(a["type"] == "confirm_draft" for a in again["actions"])
-    assert len(telegram_calendar.all_events()) == len(saved)
+    assert len(calendar_store.all_events()) == len(saved)
 
 
 def test_a_meeting_qldt_cancels_gets_no_reminder(http):
@@ -197,7 +197,7 @@ def test_a_meeting_qldt_cancels_gets_no_reminder(http):
     assert "24/12 (nghỉ theo QLĐT)" in draft["answer"], draft["answer"]      # shown before the button
     card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
     say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
-    saved = {event["class_code"]: event for event in telegram_calendar.all_events()}
+    saved = {event["class_code"]: event for event in calendar_store.all_events()}
     assert "2026-12-24T10:15:00+07:00" in saved["172190"]["excluded_starts"]
     assert "Nghỉ theo QLĐT: 15/10/2026, 24/12/2026" in saved["172190"]["notes"]
     # the cancellation belongs to that class only: not to the other Thursday class (06:45), nor the Tuesday one
@@ -221,7 +221,7 @@ def test_into_the_calendar_reads_the_portal_when_there_is_no_recent_read():
     with patch.object(qldt_portal.portal, "run", return_value=READ) as run:
         draft = into_calendar(str(uuid4()))
     run.assert_called_once_with("my_timetable")
-    assert draft["task_status"] == "awaiting_confirmation" and telegram_calendar.all_events() == []
+    assert draft["task_status"] == "awaiting_confirmation" and calendar_store.all_events() == []
 
 
 def test_the_agent_drafts_only_from_a_read_and_never_saves():
@@ -234,7 +234,7 @@ def test_the_agent_drafts_only_from_a_read_and_never_saves():
     made = agent_tools.draft_portal_calendar(agent_tools.PortalClasses(codes=["172188"]))
     assert isinstance(made, Draft) and made.intent.action == "calendar_add"
     assert {event.class_code for event in made.intent.events} == {"172188"}
-    assert telegram_calendar.all_events() == []
+    assert calendar_store.all_events() == []
 
 
 def test_the_agent_read_waits_less_than_the_turn():
@@ -312,7 +312,7 @@ def put_in_calendar(http, session):
         draft = into_calendar(session)
     card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
     say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
-    return {event["class_code"]: event for event in telegram_calendar.all_events()}
+    return {event["class_code"]: event for event in calendar_store.all_events()}
 
 
 def test_update_fixes_a_room_and_a_new_cancellation_only_after_the_button(http):
@@ -326,11 +326,11 @@ def test_update_fixes_a_room_and_a_new_cancellation_only_after_the_button(http):
     assert "phòng D3-101 → D9-201" in draft["answer"] and "không nhắc buổi 22/12 (nghỉ theo QLĐT)" in draft["answer"]
     assert "172190" not in draft["answer"] and "175613" not in draft["answer"]   # unchanged on QLĐT: not in the draft
     assert {code: event.get("room") for code, event in
-            ((event["class_code"], event) for event in telegram_calendar.all_events())}["172188"] == "D3-101"
+            ((event["class_code"], event) for event in calendar_store.all_events())}["172188"] == "D3-101"
     card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
     done = say(http, session, "Xác nhận", control="confirm", draft_id=card["draft_id"], draft_hash=card["draft_hash"])
     assert "Đã sửa lịch nhắc của lớp theo thời khóa biểu trên QLĐT" in done["answer"], done["answer"]
-    saved = {event["class_code"]: event for event in telegram_calendar.all_events()}
+    saved = {event["class_code"]: event for event in calendar_store.all_events()}
     assert saved["172188"]["room"] == "D9-201" and saved["172188"]["id"] == before["172188"]["id"]
     assert "2026-12-22T10:15:00+07:00" in saved["172188"]["excluded_starts"]
     assert saved["172190"] == before["172190"]
@@ -351,7 +351,7 @@ def test_update_names_a_class_gone_from_qldt_and_does_not_delete_it(http):
     with patch.object(qldt_portal.portal, "run", return_value=changed_read(drop="175613")):
         draft = refresh(session)
     assert "175613: không còn trong thời khóa biểu trên QLĐT" in draft["answer"], draft["answer"]
-    assert "175613" in {event["class_code"] for event in telegram_calendar.all_events()}
+    assert "175613" in {event["class_code"] for event in calendar_store.all_events()}
 
 
 def test_update_without_a_sign_in_changes_nothing(http):
@@ -361,7 +361,7 @@ def test_update_without_a_sign_in_changes_nothing(http):
         answer = refresh(session)
     assert "chưa thấy bạn đăng nhập" in answer["answer"]
     assert not any(action["type"] == "confirm_draft" for action in answer["actions"])
-    assert {event["class_code"]: event for event in telegram_calendar.all_events()} == before
+    assert {event["class_code"]: event for event in calendar_store.all_events()} == before
 
 
 def test_the_agent_refresh_draft_needs_a_read_first():

@@ -144,8 +144,8 @@ def test_an_intent_model_error_is_logged(caplog):
 
 
 # --- F039: the engine works without the calendar mixin --------------------------------------------------------------
-def test_the_telegram_clarification_needs_no_calendar_mixin():
-    result = TaskAgentCore()._execute_task_action(Intent(action="clarify", clarification="Kết nối Telegram"), {}, "s")
+def test_a_clarification_needs_no_calendar_mixin():
+    result = TaskAgentCore()._execute_task_action(Intent(action="clarify", clarification="Bạn muốn xem lịch ngày nào?"), {}, "s")
     assert result.task_status == "needs_information"
 
 

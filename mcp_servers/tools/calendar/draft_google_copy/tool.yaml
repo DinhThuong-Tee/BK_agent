@@ -2,7 +2,7 @@ name: draft_google_copy
 title: Đưa lịch nhắc lên Google (chờ duyệt)
 version: 1.0.0
 description: >
-  Đưa lịch nhắc đã lưu trên máy mà chỉ nhắc qua Telegram lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc
+  Đưa lịch đã lưu trên máy mà chưa có trên Google (nên chưa được nhắc) lên Google Calendar; query = tên lịch, rỗng = mọi lịch nhắc
   sắp tới chưa có trên Google. Chỉ gọi khi sinh viên yêu cầu (thường sau reminder_channels). Lời gọi lập bản nháp rồi
   CHỜ sinh viên bấm «Cho phép một lần» trên trang MCP của BK-Agent (tới 3 phút); Google chưa kết nối thì kết quả mời
   sinh viên kết nối trong app, không có gì chờ duyệt. Từ chối, hết giờ hay nhóm personal_calendar chưa bật «Cho

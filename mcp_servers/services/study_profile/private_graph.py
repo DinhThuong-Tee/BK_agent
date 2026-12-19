@@ -383,7 +383,7 @@ def _normalized_event(event):
 def ensure_indexable(event):
     """Raise FactConflict if ``index_event`` would refuse this event, without writing anything.
 
-    A store that saves an event and mirrors it here checks first (plan item L3): the Telegram calendar used to
+    A store that saves an event and mirrors it here checks first (plan item L3): the calendar store used to
     save the event, then fail on the graph, and report an unknown outcome for an event that was in fact saved."""
     event = _normalized_event(event)
     if event.get('class_code') and event.get('semester'):

@@ -114,7 +114,9 @@ class Intent(DefaultedModel):
 
     @model_validator(mode='before')
     @classmethod
-    def telegram_default_method(cls, value):
+    def local_defaults(cls, value):
+        if isinstance(value, dict) and value.get('calendar_provider') == 'telegram':
+            value = {**value, 'calendar_provider': 'local'}  # the local calendar's name in drafts saved before 2026-12-19
         if isinstance(value, dict) and value.get('calendar_provider') != 'google' and isinstance(value.get('events'), list):
             events = []
             for event in value['events']:
@@ -157,11 +159,10 @@ class Intent(DefaultedModel):
             raise ValueError(f'unknown action {value!r}')
         return value
     continuation: bool | None = None
-    calendar_provider: Literal['telegram', 'google'] | None = None
+    calendar_provider: Literal['local', 'google'] | None = None
     action: str  # one of the actions the skills declare (skill_bridge.intent_actions()), checked below
     target_task_id: UUID | None = None
     target_event_id: UUID | None = None
-    telegram_user_id: int | None = Field(default=None, gt=0, le=2**52)
     events: list[EventDraft] = Field(default_factory=list, max_length=100)
     registrations: list[RegistrationItem] = Field(default_factory=list, max_length=100)
     semester: str | None = Field(default=None, max_length=40, coerce_numbers_to_str=True)
@@ -183,4 +184,4 @@ class Intent(DefaultedModel):
     facts: list[AcademicFact] = Field(default_factory=list, max_length=200)
     credit_limit: Decimal | None = Field(default=None, ge=0, le=200)
     used_credits: Decimal | None = Field(default=None, ge=0, le=200)
-    registration_operation: Literal["register", "cancel"] = "register"
+    registration_operation: Literal["register", "cancel"] = "register"

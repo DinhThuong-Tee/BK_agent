@@ -1,7 +1,7 @@
 """Measure the agent main path against the old chain (docs/agent_main_path_plan.md 5a/5g). Paid: --with-model.
 
 Two measurements, each with AGENT_MAIN_PATH off (the old chain) and on (the agent loop), on isolated temporary data
-(chat, calendar, graph, skills, tokens: as tests/conftest.py does), so no real calendar, Google, Telegram or mail is
+(chat, calendar, graph, skills, tokens: as tests/conftest.py does), so no real calendar, Google or mail is
 read or written. The mail modules are left alone (tests/student_requests/test_student_mail_send.py: only student-requests imports
 them): no tool on either path sends mail, which leaves only through «Xác nhận gửi». The owner's model settings are
 used as they are (the models the app calls).
@@ -10,8 +10,7 @@ used as they are (the models the app calls).
   Off: the code routes (scripts/eval_skill_choice.py), then one intent-model call for the rest; the intent's action is
   mapped to its skill. On: the message is sent to /v1/chat; the agent model's first decision is kept and the turn
   ends there with an ``ask`` (no tool runs). The tool is mapped to its skill (``skill_view`` to the skill it opens, ``ask`` →
-  "ask", ``finish`` → "none"). Code decisions before the model (a typed "chốt"/"hủy", the old chain for a waiting
-  Telegram ID) are mapped the same way. Cases with an attachment are skipped (no file is uploaded here).
+  "ask", ``finish`` → "none"). Code decisions before the model (a typed "chốt"/"hủy") are mapped the same way. Cases with an attachment are skipped (no file is uploaded here).
 - ``qa`` (evals/regulations/real.jsonl): the 82 real questions sent whole to /v1/chat; the answer is scored with the
   rules of scripts/eval_regulations.py (lexical screen, refusal, clarification) and the time and model calls per turn
   are kept.
@@ -25,7 +24,6 @@ import os
 
 os.environ["CHAT_DATABASE_URL"] = ""  # set before app.core.settings loads .env, as tests/conftest.py does
 os.environ["LANGFUSE_ENABLED"] = "false"
-os.environ.pop("TELEGRAM_BOT_TOKEN", None)
 # No memory review, skill review or dreaming after the eval's turns: more paid calls, and they write the memory.
 os.environ["MEMORY_BACKGROUND"] = "false"
 
@@ -75,7 +73,7 @@ OLD_ACTION_SKILL = {"advisory": "student-qa", "agent_run": "personal-calendar", 
 def isolate(stack: ExitStack, base: Path) -> None:
     from app.skill_runtime.connections import google_calendar
     from app.skill_runtime.custom_skills import sandbox, skills
-    from app.skill_runtime.personal_calendar import telegram_calendar
+    from app.skill_runtime.personal_calendar import calendar_store
     from mcp_servers.services.study_profile import private_graph
     from app.core.agent import prompt_builder
     from app.core.memory import store as memory_store
@@ -93,11 +91,9 @@ def isolate(stack: ExitStack, base: Path) -> None:
         (prompt_builder, "SOUL_FILE", data / "SOUL.md"), (memory_store, "MEMORY_DIR", data / "memories"),
         (google_calendar, "CLIENT_FILE", data / "google-calendar-client.json"),
         (google_calendar, "TOKEN_FILE", data / "google-calendar-token.bin"),
-        (telegram_calendar, "TOKEN_FILE", data / "telegram-token.bin"),
-        (telegram_calendar, "RECIPIENT_FILE", data / "telegram-recipient.json"),
         (chat_store, "DB_PATH", base / "chat.sqlite3"),
         (private_graph, "DB_PATH", base / "private_graph.sqlite3"),
-        (telegram_calendar, "DB_PATH", base / "telegram-calendar.sqlite3"),
+        (calendar_store, "DB_PATH", base / "telegram-calendar.sqlite3"),
         (skills, "DB_PATH", base / "skills.sqlite3"), (skills, "LOG_PATH", base / "skills.log"),
     ]:
         stack.enter_context(patch.object(target, name, value))
@@ -203,8 +199,6 @@ def prepare(client, case) -> str:
     session = str(uuid4())
     if case.get("state") == "pending":
         post(client, session, DRAFT_COMMAND)
-    elif case.get("state") == "awaiting_telegram_id":
-        chat_store.put_state(session, {"awaiting_telegram_id": True})
     return session
 
 

@@ -125,7 +125,7 @@ class ChatRequest(BaseModel):
     mcp_call: McpCallAnswer | None = None
     # The answer to the agent's waiting question (an ``ask_user`` card's Gửi / Bỏ qua); the run goes on from it.
     ask_user: AskUserAnswer | None = None
-    # Sent by the page itself to go on with the waiting work after a sign-in (Google, Telegram): it runs as typed
+    # Sent by the page itself to go on with the waiting work after a sign-in (Google): it runs as typed
     # "tiếp tục" but is saved hidden, so the conversation shows no message the student did not write.
     resume: bool = False
 
@@ -202,10 +202,6 @@ class MessageDraftAction(BaseModel):
 class ManagerAction(BaseModel):
     type: Literal["builtin_manager"]
     manager: Literal["projects", "skills", "connections"]
-
-
-class ConnectTelegramAction(BaseModel):
-    type: Literal["connect_telegram"]
 
 
 class ConnectGoogleAction(BaseModel):
@@ -338,7 +334,7 @@ class AskUserAction(BaseModel):
 
 
 ChatAction = Annotated[
-    SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectTelegramAction | ConnectGoogleAction
+    SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectGoogleAction
     | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
     | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction,
     Field(discriminator="type"),

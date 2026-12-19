@@ -26,7 +26,6 @@
 {"id": "v2-020", "text": "đk giúp mk lớp IT3011 nhóm sáng nhé", "expect": "academic-registration", "source": "routing/holdout_v2.jsonl", "why": "register a class"}
 {"id": "v2-021", "text": "ok chốt", "expect": "student-workflows", "source": "routing/holdout_v2.jsonl", "state": "pending", "why": "confirm pending draft"}
 {"id": "v2-022", "text": "thôi hủy cái vừa rồi nha, mình đổi ý rồi", "expect": "student-workflows", "source": "routing/holdout_v2.jsonl", "state": "pending", "why": "cancel pending draft"}
-{"id": "v2-023", "text": "id telegram của mình là 5839201746 nhé", "expect": "connections", "source": "routing/holdout_v2.jsonl", "state": "awaiting_telegram_id", "why": "trap: mentions telegram but is sending a user id, which is task"}
 {"id": "v2-024", "text": "đặt nhắc dọn phòng ktx lúc 8h tối nay", "expect": "personal-calendar", "source": "routing/holdout_v2.jsonl", "why": "trap: 'dọn' folds to 'don' like đơn; this is a reminder"}
 {"id": "v2-025", "text": "hủy đăng ký lớp MI1114 trên hệ thống giúp mình luôn", "expect": "academic-registration", "source": "routing/holdout_v2.jsonl", "why": "trap: cancelling a class directly is a task, not a course_withdrawal letter"}
 {"id": "v2-026", "text": "ừ đúng rồi đó, cứ tiếp tục đi bạn", "expect": "student-workflows", "source": "routing/holdout_v2.jsonl", "state": "pending", "why": "trap: confirmation word 'tiếp tục' inside a longer sentence; resume pending draft"}

@@ -2,7 +2,7 @@ name: draft_calendar_change
 title: Thêm / sửa / xóa lịch (chờ duyệt)
 version: 1.0.0
 description: >
-  Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Telegram, và Google Calendar nếu
+  Thêm (add), sửa (update) hoặc xóa (delete) lịch của sinh viên trên máy (nhắc qua Google Calendar khi
   đã kết nối) theo đúng ngày giờ sinh viên đã nói. Chỉ gọi khi sinh viên yêu cầu. add: events (title, day, start và
   end hoặc duration_minutes, room, reminder_minutes; lặp hằng tuần: weekdays + repeat_until). update/delete: query =
   tên lịch, hoặc target_index, kèm from_day/to_day nếu biết; update kèm events chỉ gồm trường cần đổi.
@@ -59,7 +59,7 @@ inputSchema:
     target_index: { type: [integer, "null"], minimum: 1, maximum: 2000, description: Số thứ tự trong danh sách vừa đọc }
     all_matches: { type: boolean, default: false }
     delete_series: { type: boolean, default: false }
-    calendar_provider: { type: [string, "null"], enum: [telegram, google, null] }
+    calendar_provider: { type: [string, "null"], enum: [local, google, null] }
   required: [operation]
   additionalProperties: false
 outputSchema:

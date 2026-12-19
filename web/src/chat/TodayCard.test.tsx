@@ -13,7 +13,7 @@ describe("TodayCard", () => {
       const url = String(input);
       if (url.endsWith("/core/school_week")) return reply({ found: true, week: 16, school_year: "2026-2027", days_off: {} });
       if (url.endsWith("/read_schedule")) return reply({ events: [{ title: "Lớp Giải tích", start: `${today}T07:00:00+07:00`, end: `${today}T09:00:00+07:00` }] });
-      return reply({ telegram_connected: true, upcoming_reminders: [{ title: "Nộp bài tập", next_start: "2999-01-02T08:00:00+07:00" }] });
+      return reply({ upcoming_reminders: [{ title: "Nộp bài tập", next_start: "2999-01-02T08:00:00+07:00" }] });
     });
     render(<TodayCard onInsert={vi.fn()} busy={false} />);
     expect(await screen.findByText("Tuần 16 · năm học 2026-2027")).toBeTruthy();

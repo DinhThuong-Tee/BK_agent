@@ -79,7 +79,7 @@ def test_schedule_status_boundary(tmp_path, start, end, expected):
                 "start": "08:00:00", "end": "09:00:00"}
     proposed = {"id": "proposed", "title": "Họp nhóm", "day": "2026-10-26",
                 "start": start + ":00", "end": end + ":00"}
-    intent = Intent(action="calendar_add", calendar_provider="telegram", events=[proposed])
+    intent = Intent(action="calendar_add", calendar_provider="local", events=[proposed])
     with patch.object(private_graph, "DB_PATH", tmp_path / "graph.sqlite3"), \
          patch.object(chat_store, "DB_PATH", tmp_path / "chat.sqlite3"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
@@ -87,7 +87,7 @@ def test_schedule_status_boundary(tmp_path, start, end, expected):
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW), \
          patch("app.skill_runtime.personal_calendar.task_calendar.now_local", return_value=NOW), \
-         patch("app.skill_runtime.personal_calendar.task_calendar.telegram_calendar.all_events", return_value=[]):
+         patch("app.skill_runtime.personal_calendar.task_calendar.calendar_store.all_events", return_value=[]):
         private_graph.index_event(existing, "user-confirmed")
         assert private_graph.check_schedule_conflicts([proposed])["status"] == expected
         response = chat_once("Thêm lịch Họp nhóm ngày 26/10 lúc " + start)
@@ -99,7 +99,7 @@ def test_schedule_status_boundary(tmp_path, start, end, expected):
 
 def test_missing_schedule_data_is_never_reported_as_clear(tmp_path):
     broken = {"id": "broken", "title": "Thiếu giờ", "day": "2026-10-26", "start": "08:00:00"}
-    intent = Intent(action="calendar_add", calendar_provider="telegram", events=[{
+    intent = Intent(action="calendar_add", calendar_provider="local", events=[{
         "title": "Họp nhóm", "day": "2026-10-26", "start": "08:00", "end": "09:00",
     }])
     with patch.object(private_graph, "DB_PATH", tmp_path / "graph.sqlite3"), \

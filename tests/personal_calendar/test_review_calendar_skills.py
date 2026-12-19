@@ -64,7 +64,7 @@ def test_the_agent_ignores_all_day_and_free_google_events(monkeypatch, tmp_path)
         {"id": "c", "title": "Họp", "start": {"dateTime": "2026-11-26T14:00:00+07:00"}, "end": {"dateTime": "2026-11-26T15:00:00+07:00"}},
     ]
     monkeypatch.setattr(private_graph, "schedule", lambda: [])
-    monkeypatch.setattr(agent_data.telegram_calendar, "all_events", lambda: [])
+    monkeypatch.setattr(agent_data.calendar_store, "all_events", lambda: [])
     monkeypatch.setattr(google_calendar, "read_calendar", lambda begin, end: remote)
     google_calendar.TOKEN_FILE.write_bytes(b"test-only")
     busy = agent_data.schedule_snapshot(SimpleNamespace(from_day=date(2026, 11, 26), to_day=date(2026, 11, 26), scope="all"))
@@ -93,14 +93,6 @@ def test_a_412_is_reported_as_changed_and_never_overwritten():  # #74
              "room": None, "category": "personal", "status": "confirmed"}
     assert google_calendar.publish_event(session, event) == "changed"
     assert calls == [{"If-Match": "e2"}]
-
-
-def test_a_single_digit_while_waiting_for_telegram_is_not_an_id():  # #75
-    state = {"awaiting_telegram_id": True}
-    with patch.object(task_intents, "semantic_extract", return_value=Intent(action="clarify")):
-        assert task_intents.extract("2", state, NOW).action != "telegram_pair"
-        assert task_intents.extract("123456789", state, NOW).telegram_user_id == 123456789
-        assert task_intents.extract("id 42", state, NOW).telegram_user_id == 42
 
 
 def test_a_weekly_event_whose_first_day_passed_starts_at_its_next_session():  # #76

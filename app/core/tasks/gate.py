@@ -4,8 +4,8 @@ Inside a chat session every message used to go to the intent model first, so a r
 one model call (and its latency) only to learn it was "advisory". The gate answers that without the model when
 nothing in the chat could make the message a task:
 
-- no draft waiting, no held or uncertain task, no agent work, no class list to pick from, no Telegram ID
-  awaited, and no attachment (in this message or remembered by the chat);
+- no draft waiting, no held or uncertain task, no agent work, no class list to pick from
+  and no attachment (in this message or remembered by the chat);
 - the message reads as a question, ``task_intents.is_task`` says no, and it is not a follow-up ("còn trường
   hợp đó?"), which the intent model rewrites into a standalone question.
 
@@ -26,7 +26,7 @@ from app.core.routing_text import fold, looks_like_question, rule_text
 # Session state that means work is in progress: the next message may answer it, so the model must read it.
 # ``agent_run`` and ``task_archive`` are checked below instead: a finished agent run and held drafts stay in the
 # state for the whole chat, which turned the gate off for good after the first one (review F109).
-BUSY_STATE = ("pending", "uncertain_task", "awaiting_telegram_id", "calendar_saved_waiting_telegram", "attachment_id")
+BUSY_STATE = ("pending", "uncertain_task", "attachment_id")
 # Agent runs the next message may continue ("tiếp tục" or the missing detail); completed and cancelled are done.
 OPEN_AGENT_RUN = ("running", "interrupted", "paused_limit", "needs_information", "drafted", "awaiting_call")
 # A message naming held work ("Các công việc đang giữ là gì?") or an item of a list just read ("Mục số 2 là lúc

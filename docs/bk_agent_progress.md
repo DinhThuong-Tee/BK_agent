@@ -21,12 +21,12 @@ Repo này (`T:\BK-Agent`) được sao từ BK-Copilot (`T:\Studen_Rag`, commit 
 
 - **Quy tắc repo:** đọc `CLAUDE.md` (lệnh trả phí phải hỏi trước; không động vào `output/`, `cache/`, `input/`; luôn dùng `.venv` và `-X utf8`).
 - **Quyết định đã chốt** (kế hoạch mục 2, không hỏi lại):
-  - không nhận lệnh qua Telegram hay kênh chat khác; Telegram chỉ nhắc lịch một chiều;
+  - không nhận lệnh qua kênh chat nào; lịch chỉ nhắc qua Google Calendar (Telegram bỏ ngày 2026-12-19);
   - mỗi lần ghi lịch đều bấm duyệt, không có "Luôn cho phép"; đăng ký/hủy lớp, gửi mail, ghi Google luôn hỏi từng lần;
   - desktop dùng pywebview; cổng 8000 cố định; đăng nhập Google/mail mở trình duyệt hệ thống;
   - không thêm framework agent vào runtime (`docs/framework_reuse.md` mục 1);
   - không tạo PR, remote GitHub hay dùng `gh`.
-- **Không chạy cùng lúc app cũ và BK-Agent** (cùng cổng 8000, cùng bot Telegram). Cổng 8000 bận thì báo chủ dự án, không tự đổi cổng.
+- **Không chạy cùng lúc app cũ và BK-Agent** (cùng cổng 8000). Cổng 8000 bận thì báo chủ dự án, không tự đổi cổng.
 - **Chạy pytest:** `.\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider tests` (pytest đã có trong `.venv` qua `requirements-dev.txt`).
 - **Chạy app desktop:** `.\.venv\Scripts\python.exe -X utf8 bk_agent.py` (có console) hoặc lối tắt `BK-Agent` (pythonw, không console). Tạo lối tắt: `.\.venv\Scripts\python.exe -X utf8 -m desktop.shortcuts`. Nhớ `cd web; npm run build` sau khi sửa giao diện.
 
@@ -250,6 +250,8 @@ Lệnh quét lại:
 > Các lệnh `/` cũ trừ `/hoi` đã bỏ ngày 2026-12-11; trong file này chúng được ghi bằng tên mô tả («lệnh TKB», «lệnh tiến độ», «lệnh gọi skill»…).
 
 Mới nhất ở trên. Mỗi dòng có dạng: ngày · bước · việc đã làm · số test pass · ghi chú.
+
+- 2026-12-19 · Ngoài kế hoạch (chủ dự án yêu cầu) · commit này · **Bỏ nhắc lịch qua Telegram; chỉ Google Calendar nhắc.** Xóa bot, ghép nối, route `/v1/telegram/*`, worker gửi nhắc, action `telegram_pair`, thẻ và hộp kết nối trên web, mục «Tạm dừng nhắc lịch» ở khay. `telegram_calendar.py` thành `calendar_store.py` (chỉ còn kho lịch, tệp dữ liệu giữ nguyên); kênh `telegram` đổi tên thành `local`, dữ liệu và bản nháp cũ vẫn đọc được. Lịch mới luôn lưu trên máy, Google đã kết nối thì thêm lên Google, chưa thì bảng xem trước báo không có nhắc. Việc nền (dọn ảnh, dọn dữ liệu, dreaming) chuyển sang `app/core/background_jobs.py`. Prompt đổi nên golden đã sinh lại; chưa chạy eval trả phí. · 3559 passed, 511 subtests (bớt 68 test, phần lớn của worker và ghép nối Telegram); vitest 243
 
 - 2026-12-19 · Ngoài kế hoạch (chủ dự án yêu cầu, theo [agent-review.md](agent-review.md) H3) · commit này · **Model lỗi một lần không còn làm hỏng cả lượt.** `RoutedClient` gọi lại chính model đó một lần khi lỗi có thể tự hết (429, hết giờ, mất kết nối, 408, 5xx, trả về rỗng; stream thì chỉ khi chưa có chữ nào); vẫn không có model dự phòng. `runtime.decide` gửi lại JSON sai schema một lần kèm chỗ sai. Chi tiết: [model_settings.md](model_settings.md), [agent_runtime.md](agent_runtime.md). · 3627 passed, 511 subtests · chưa thử với model thật
 

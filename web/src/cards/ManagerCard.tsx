@@ -79,9 +79,7 @@ function Skills({ say }: { say: (text: string) => void }) {
 
 function Connections({ say, ctx }: { say: (text: string) => void; ctx: CardContext }) {
   const [google, setGoogle] = useState<{ configured: boolean; connected: boolean } | null>(null);
-  const [telegram, setTelegram] = useState<{ connected: boolean } | null>(null);
-  const load = useCallback(() => Promise.all([api<typeof google>("/v1/google/status").then(setGoogle),
-                                               api<typeof telegram>("/v1/telegram/status").then(setTelegram)]), []);
+  const load = useCallback(() => api<typeof google>("/v1/google/status").then(setGoogle), []);
   useEffect(() => { load().catch(error => say(error.message)); }, [load, say]);
   const disconnect = async (url: string, question: string, done: string) => {
     if (!await askConfirm(question, { title: "Ngắt kết nối?", confirmLabel: "Ngắt kết nối", danger: true })) return;
@@ -107,14 +105,6 @@ function Connections({ say, ctx }: { say: (text: string) => void; ctx: CardConte
             ? <button type="button" className="chat-action" aria-label="Kết nối Google Calendar" onClick={connectGoogle}>Kết nối</button>
             : <a className="chat-action" href="/connections/google">Thiết lập Google</a>}
         {moveTo && <a className="chat-action" href={moveTo}>Mở cuộc trò chuyện này tại 127.0.0.1</a>}
-      </Row>
-    )}
-    {telegram && (
-      <Row label={`Telegram: ${telegram.connected ? "Đã kết nối" : "Chưa kết nối"}`}>
-        {telegram.connected
-          ? <button type="button" className="chat-action" aria-label="Ngắt kết nối Telegram"
-                    onClick={() => disconnect("/v1/telegram/disconnect", "Ngắt Telegram?", "Đã ngắt Telegram.")}>Ngắt kết nối</button>
-          : <button type="button" className="chat-action" aria-label="Kết nối Telegram" onClick={() => ctx.openTelegram(true)}>Kết nối</button>}
       </Row>
     )}
   </>;

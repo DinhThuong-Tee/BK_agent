@@ -26,7 +26,7 @@ from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
 from app.skill_runtime.academic_registration.qldt_portal import SIGN_IN_WAIT, portal as qldt
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.personal_calendar.models import is_class_event
 from mcp_servers.services.timetable_lookup import lookup
 
@@ -302,7 +302,7 @@ def calendar_events(classes: list[dict], codes: list[str] | None = None) -> tupl
     """(EventDraft list, notes): the weekly class events of the classes (all, or those of ``codes``), as «đưa lớp vào
     lịch» builds them; a class with no readable meeting, or already in the calendar, is left out with a note."""
     wanted = {str(code).strip().upper() for code in codes or [] if str(code).strip()}
-    saved = {str(event.get("class_code")) for event in telegram_calendar.all_events()
+    saved = {str(event.get("class_code")) for event in calendar_store.all_events()
              if is_class_event(event) and event.get("class_code")}
     term = semester()
     picked, notes = [], []

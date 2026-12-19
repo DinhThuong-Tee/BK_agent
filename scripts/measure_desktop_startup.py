@@ -4,12 +4,12 @@ Each run is a fresh ``python -X utf8`` process that does what ``bk_agent.py`` (`
 and after the window appears, and prints a time mark at each step, counted from the moment the parent started the
 process (so the interpreter's own start is included):
 
-- ``shell``: the modules ``main`` imports before the window (pywebview, the tray, the Telegram reminder module, …);
+- ``shell``: the modules ``main`` imports before the window (pywebview, the tray, …);
 - ``app``: ``import app.main`` (in the real app ``uvicorn`` does it in its thread once the window shows the splash);
 - ``ready``: ``uvicorn`` started (``Backend.wait_ready``), the moment the window loads the chat page;
 - ``health``: the first ``GET /health`` answered (the chat page asks it at once; it needs the regulation passages).
 
-Nothing outside the process is started: the Telegram reminder worker, Ollama and the QLĐT browser close are replaced
+Nothing outside the process is started: the background loop, Ollama and the QLĐT browser close are replaced
 by no-ops, and the server listens on a free port chosen by the OS, never 8000 (an app on 8000 is left alone). The
 student-QA warm-up runs as in the app (a background thread). ``--importtime`` also writes the slowest imports of
 ``import app.main`` (``python -X importtime``, cumulative ms). ``--save`` / ``--compare`` keep and compare reports.
@@ -41,7 +41,7 @@ import desktop.shell as shell
 from run_local import configure_logging
 import webview
 from app.core import desktop_events
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.core import background_jobs
 from desktop import autostart
 from desktop.bridge import DesktopApi, save_dialog
 from desktop.tray import Controller, build_icon
@@ -50,7 +50,7 @@ import app.main
 mark("app")
 from app.core.models import ollama as ollama_setup
 noop = lambda *args, **kwargs: None
-telegram_calendar.start_worker = telegram_calendar.stop_worker = noop
+background_jobs.start = background_jobs.stop = noop
 ollama_setup.on_startup = ollama_setup.stop = noop
 app.main.close_portal = noop
 backend = shell.Backend(port=0)

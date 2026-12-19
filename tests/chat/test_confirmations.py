@@ -130,7 +130,7 @@ def test_every_action_the_app_emits_is_typed_and_unknown_types_are_refused():
     adapter = TypeAdapter(ChatAction)
     for action in ({"type": "builtin_skill", "skill_id": "student-qa"}, {"type": "user_skill", "skill_ids": ["x"]},
                    {"type": "student_request_form", "template_id": None}, {"type": "builtin_manager", "manager": "skills"},
-                   {"type": "connect_telegram"}, {"type": "connect_google", "label": "Đăng nhập Google"},
+                   {"type": "connect_google", "label": "Đăng nhập Google"},
                    {"type": "setup_google", "url": "/connections/google", "label": "Hướng dẫn"},
                    {"type": "confirm_draft", "draft_id": "d", "expires_at": NOW.isoformat()},
                    {"type": "pending_draft", "draft_id": "d", "expires_at": None}):

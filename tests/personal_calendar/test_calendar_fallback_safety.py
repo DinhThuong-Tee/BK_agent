@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from app import chat_store
 from app.core.tasks import intents as task_intents
 from app.core.tasks import calendar_rules
-from app.skill_runtime.personal_calendar import telegram_calendar
+from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
@@ -26,11 +26,10 @@ def test_missing_hour_retains_known_fields_and_does_not_save():
         config = SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)
         with patch.object(chat_store, 'DB_PATH', root / 'chat.db'), \
              patch.object(private_graph, 'DB_PATH', root / 'graph.db'), \
-             patch.object(telegram_calendar, 'DB_PATH', root / 'calendar.db'), \
+             patch.object(calendar_store, 'DB_PATH', root / 'calendar.db'), \
              patch.object(task_intents, 'settings', config), \
              patch.object(task_intents, 'semantic_extract', side_effect=AssertionError('network forbidden')), \
-             patch.object(telegram_calendar, 'save_events') as save, \
-             patch.object(telegram_calendar, 'api', side_effect=AssertionError('network forbidden')), \
+             patch.object(calendar_store, 'save_events') as save, \
              patch('app.core.tasks.task_agent.now_local', return_value=NOW):
             result = TaskAgent().handle(ChatRequest(
                 question='Tạo lịch cá nhân gặp thầy ngày mai', session_id=session, request_id=uuid4()))
@@ -53,11 +52,10 @@ def test_ambiguous_hour_asks_for_period_without_saving_wrong_event():
         config = SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)
         with patch.object(chat_store, 'DB_PATH', root / 'chat.db'), \
              patch.object(private_graph, 'DB_PATH', root / 'graph.db'), \
-             patch.object(telegram_calendar, 'DB_PATH', root / 'calendar.db'), \
+             patch.object(calendar_store, 'DB_PATH', root / 'calendar.db'), \
              patch.object(task_intents, 'settings', config), \
              patch.object(task_intents, 'semantic_extract', side_effect=AssertionError('network forbidden')), \
-             patch.object(telegram_calendar, 'save_events') as save, \
-             patch.object(telegram_calendar, 'api', side_effect=AssertionError('network forbidden')), \
+             patch.object(calendar_store, 'save_events') as save, \
              patch('app.core.tasks.task_agent.now_local', return_value=NOW):
             result = TaskAgent().handle(ChatRequest(
                 question='Tạo lịch cá nhân họp ngày mai lúc 8h', session_id=session, request_id=uuid4()))
@@ -85,10 +83,10 @@ def test_period_followup_still_asks_for_missing_day_and_preserves_previous_task(
         config = SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)
         with patch.object(chat_store, 'DB_PATH', root / 'chat.db'), \
              patch.object(private_graph, 'DB_PATH', root / 'graph.db'), \
-             patch.object(telegram_calendar, 'DB_PATH', root / 'calendar.db'), \
+             patch.object(calendar_store, 'DB_PATH', root / 'calendar.db'), \
              patch.object(task_intents, 'settings', config), \
              patch.object(task_intents, 'semantic_extract', side_effect=AssertionError('network forbidden')), \
-             patch.object(telegram_calendar, 'save_events') as save, \
+             patch.object(calendar_store, 'save_events') as save, \
              patch('app.core.tasks.task_agent.now_local', return_value=NOW):
             agent = TaskAgent()
             def ask(text):

@@ -9,7 +9,7 @@ const card = (questions: AskQuestion[], id = "q1") => ({ type: "ask_user" as con
 const waitingOn = (id = "q1") => ({ question_id: id, expires_at: later(), expired: false });
 const ctx = (extra: Partial<CardContext> = {}): CardContext => ({
   live: true, liveDraftId: null, sessionId: "s1", busy: false, control: vi.fn(), answerCall: vi.fn(), ask: vi.fn(),
-  liveQuestion: waitingOn(), answeredQuestions: {}, answerQuestion: vi.fn(), openTelegram: vi.fn(), ...extra });
+  liveQuestion: waitingOn(), answeredQuestions: {}, answerQuestion: vi.fn(), ...extra });
 
 const WHEN: AskQuestion = {
   id: "when", question: "Bạn muốn học buổi nào?", header: "Buổi học", type: "single_choice", required: true,

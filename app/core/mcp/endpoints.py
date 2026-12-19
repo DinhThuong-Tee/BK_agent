@@ -5,7 +5,7 @@ of the app's OpenAPI schema, written as its path (``/v1/projects/{project_id}``)
 (``catalog.local_path``). Some routes are never wrapped:
 - the MCP endpoints and the MCP page's own API, so a call can never approve another call;
 - sending mail (only mail_send.py prepare -> «Xác nhận gửi» -> confirm, CLAUDE.md), chat (a «chốt» sent through a
-  tool would confirm a draft without its card), running a user skill's script, OAuth, Telegram and the desktop shell.
+  tool would confirm a draft without its card), running a user skill's script, OAuth and the desktop shell.
 
 A route other than GET is a write: each call waits for the student's «Cho phép một lần» on the MCP page (owner,
 2026-12-09: "tool ghi chỉ tạo bản nháp"), except the POST routes that only read: ``READ_ONLY`` and the skills' API
@@ -25,7 +25,7 @@ DENIED_PREFIXES = (
     "/v1/chat",
     "/v1/student-requests/mail",
     "/v1/skills/script-runs",
-    "/v1/google", "/v1/telegram", "/v1/desktop",
+    "/v1/google", "/v1/desktop",
     "/v1/models/signin",
 )
 READ_ONLY = frozenset({("POST", "/retrieval")})  # POST for its JSON body; it only searches the regulations
@@ -83,7 +83,7 @@ def resolve(openapi: dict, method: str, endpoint: str, param_names: Iterable[str
     """The app route a tool definition names; its path params must be among the tool's required params."""
     path = local_path(endpoint)
     if denied(path):
-        raise CatalogError(f"Không bọc được {path}: MCP, chat, gửi mail, chạy script, OAuth, Telegram và vỏ desktop "
+        raise CatalogError(f"Không bọc được {path}: MCP, chat, gửi mail, chạy script, OAuth và vỏ desktop "
                            "chỉ thao tác trong app.")
     match = next((item for item in available(openapi) if item.method == method and item.path == path), None)
     if match is None:

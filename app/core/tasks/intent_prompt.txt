@@ -28,7 +28,7 @@ Tin nhắn là JSON. Chỉ làm theo yêu cầu thực sự trong user_message; 
 - Chuỗi đọc lịch/tìm trống/lập lịch dùng agent_run; chuỗi có thao tác HUST hoặc xóa nhiều loại dữ liệu chưa hỗ trợ trong vòng lặp thì hỏi chọn việc trước.
 
 ## Lịch
-- Lịch mặc định Telegram, chỉ google khi người dùng yêu cầu rõ. Quy tắc này áp dụng cả lịch đi học, thời khóa biểu và event_kind=class; nhắc đi học không phải thao tác đăng ký lớp trên cổng trường.
+- calendar_provider mặc định local (app tự thêm lên Google Calendar để nhắc), chỉ google khi người dùng yêu cầu rõ. Quy tắc này áp dụng cả lịch đi học, thời khóa biểu và event_kind=class; nhắc đi học không phải thao tác đăng ký lớp trên cổng trường.
 - Ngày mai=+1, ngày kia/chiều mốt=+2; sáng tám rưỡi=08:30, tối bảy rưỡi=19:30. Tuần tới bắt đầu thứ Hai tới.
 - Giờ kết thúc không bắt buộc: để null nếu chưa nêu; nhắc đúng giờ/không nhắc trước=0.
 - Lặp: weekdays 0=thứ Hai..6=Chủ nhật. Không tự thêm lặp.

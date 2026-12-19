@@ -11,7 +11,7 @@ from fastapi import HTTPException, Request
 REFUSED = "Chỉ thao tác từ ứng dụng BK-Agent trên máy này."
 # Host names the server answers to (TrustedHostMiddleware in app/main.py). The Origin checks below only guard
 # writes; without a Host check a DNS-rebinding page (evil.example re-resolved to 127.0.0.1) could read every GET
-# (chat history, Telegram ID, mailbox address). "testserver" is Starlette TestClient's default host: a web page
+# (chat history, calendar, mailbox address). "testserver" is Starlette TestClient's default host: a web page
 # cannot make the browser send it unless the machine's own DNS resolves that name.
 # The name shown in the browser (owner, 2026-12-19): browsers send every *.localhost name to this machine, no DNS or
 # hosts file. The desktop shell serves it on port 80 too (desktop/shell.py), so the address has no port.

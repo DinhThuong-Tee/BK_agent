@@ -23,8 +23,6 @@ export type CardContext = {
   answerQuestion(answer: AskUserAnswer, label: string): void;
   /** Send a chat message as if the student typed it. */
   ask(question: string): void;
-  /** Open the Telegram dialog; ``resume`` continues the waiting task once paired. */
-  openTelegram(resume: boolean): void;
 };
 
 /**

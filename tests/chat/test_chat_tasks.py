@@ -113,7 +113,7 @@ class ConversationTaskTests(unittest.TestCase):
 
     def test_natural_request_without_routing_keywords_reaches_understanding(self):
         text = 'Sáng mai tám rưỡi mình có buổi chạy bộ, nhớ báo sớm mười phút nhé'
-        with patch.object(task_intents, 'extract', return_value=Intent(action='calendar_add', calendar_provider='telegram', events=[{'title': 'Chạy bộ', 'day': '2026-10-23', 'start': '08:30', 'reminder_minutes': 10}])) as extract:
+        with patch.object(task_intents, 'extract', return_value=Intent(action='calendar_add', calendar_provider='local', events=[{'title': 'Chạy bộ', 'day': '2026-10-23', 'start': '08:30', 'reminder_minutes': 10}])) as extract:
             result = self.agent.handle(ChatRequest(question=text, session_id=self.session, request_id=uuid4()))
         extract.assert_called_once()
         self.assertEqual(result.task_status, 'awaiting_confirmation')
