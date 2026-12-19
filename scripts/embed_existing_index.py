@@ -12,6 +12,18 @@ from scripts.index_entities import configure_console_streams, create_utf8_file_l
 from scripts.repair_index import within
 
 
+# GraphRAG never retries these, so one "503 service is restarting" from the reseller ended a run (2026-12-19).
+TRANSIENT = {'ServiceUnavailableError', 'APIConnectionError', 'APIError'}
+
+
+def retry_transient(model):
+    """Wait and retry a passing server error (2, 4, 8… s, at most a minute apart); a bad key or model still stops."""
+    from graphrag_llm.config import RetryConfig
+    from graphrag_llm.retry.exceptions_to_skip import _default_exceptions_to_skip
+    model.retry = RetryConfig(type='exponential_backoff', max_retries=8, max_delay=60,
+                              exceptions_to_skip=[name for name in _default_exceptions_to_skip if name not in TRANSIENT])
+
+
 async def run(args):
     import numpy as np
     import pandas as pd
@@ -41,7 +53,8 @@ async def run(args):
     config.cache.storage.base_dir = str(target / 'embedding-cache')
     config.embed_text.names = list(selected)
     config.workflows = ['generate_text_embeddings']
-    config.concurrent_requests = 2
+    config.concurrent_requests = 4
+    retry_transient(config.get_embedding_model_config(config.embed_text.embedding_model_id))
     result = {'output': str(target), 'model': config.get_embedding_model_config(config.embed_text.embedding_model_id).model,
               'vector_size': size, 'fields': list(selected), 'missing_fields': sorted(set(fields) - selected.keys()),
               'activated': False, 'ready_to_activate': False, 'embedding_started': False}

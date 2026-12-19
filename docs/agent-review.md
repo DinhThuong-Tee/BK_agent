@@ -472,6 +472,7 @@ bước xác nhận.
 - Mô tả: trong eval ngày 2026-12-19, cả 26 truy vấn báo `not_found_error`, và 19/19 lần dùng model dự phòng cũng thất bại. `logs/app.log` có lỗi cùng
   loại từ 2026-12-04. Đính chính cùng ngày, theo `logs/query.log.1`: model bị 404 là model **embedding** `mainnewnol/text-embedding-3-large`, không phải model chat, nên model chat dự phòng không cứu được. Danh mục công khai của xah.io không còn người bán nào có model này, chỉ còn `text-embedding-3-small`, có vector không dùng chung với index.
 - Tác động: 12/82 câu trên đường chính mất hơn 20 s (32–55 s), trong khi trung vị là 7,61 s. Câu trả lời vẫn có nhờ BM25 và E5.
+- Cập nhật 2026-12-19: kho vector đã dựng lại bằng `text-embedding-3-small` và truy vấn thật chạy được; chủ dự án bật lại GraphRAG ngày 2026-12-20.
 - Đề xuất: đặt `GRAPHRAG_ENABLED=false` (`app/core/settings.py:37`) cho tới khi có lại nguồn `text-embedding-3-large`, hoặc đánh lại vector bằng model khác; thêm cầu dao như
   `mcp_servers/core/upstream.py:79-116`.
 

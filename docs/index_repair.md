@@ -61,7 +61,7 @@ Lệnh đầu chỉ lập kế hoạch. Lệnh sau dựng trong `output_runs/rep
 5. Nếu một đoạn trích xuất hết lượt sửa, adapter ngừng gọi model cho các đoạn chưa
    bắt đầu; các request đã gửi có thể vẫn hoàn tất. Kiểm tra đồ thị trước khi gọi
    model tạo report. Chặn tiếp trước embedding nếu report rỗng/trùng ID. Chỉ tạo
-   embedding khi qua kiểm tra; kiểm tra lại đủ vector 3072 chiều, ID khớp, không
+   embedding khi qua kiểm tra; kiểm tra lại đủ vector đúng số chiều (`vector_store.vector_size` trong `settings.yaml`), ID khớp, không
    NaN/Inf hay vector 0. Model trả JSON đúng schema vẫn chưa bảo đảm đúng ngữ nghĩa.
 
 ### Chi phí
@@ -87,7 +87,7 @@ Nếu cần embedding riêng dữ liệu đã tạo trong một lượt staging:
 Bỏ `--execute` để xem kế hoạch không gọi embedding API. Lệnh chỉ embedding các bảng
 đã tồn tại; không chạy trích xuất hay tạo báo cáo cộng đồng. Nếu chưa có bảng
 `community_reports`, chỉ tạo vector thực thể và đoạn văn bản. Kết quả nằm trong
-`embedding_report.json`; kiểm tra ID, số chiều 3072, giá trị hữu hạn và vector khác 0.
+`embedding_report.json`; kiểm tra ID, số chiều theo `settings.yaml`, giá trị hữu hạn và vector khác 0.
 Thành công embedding không thay thế cổng kiểm tra đồ thị và không kích hoạt index.
 
 Khi quan hệ tham chiếu tới thực thể chưa khai báo, adapter có thể gọi bổ sung tối đa

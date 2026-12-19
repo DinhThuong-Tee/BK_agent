@@ -121,7 +121,7 @@ trong `input/` đến nhà cung cấp đã cấu hình, phát sinh phí và ghi 
 `output/`; sao lưu `output/` trước nếu cần giữ phiên bản đồ thị cũ.
 `-X utf8` giúp đọc/ghi log tiếng Việt đúng trên Windows.
 Indexing dùng `rouyea98/qwen3.8-max`; embedding tài liệu và truy vấn GraphRAG dùng
-`mainnewnol/text-embedding-3-large`, kho riêng 3072 chiều.
+`text-embedding-3-small` (từ 2026-12-19, xah.io hết bán `3-large`), kho riêng 1536 chiều.
 Hai endpoint đã được thử riêng bằng dữ liệu giả. `--skip-validation` bỏ các lời gọi
 kiểm tra kết nối tự động cho mọi model (kể cả model query cũ); cấu hình vẫn được
 đọc và kiểm tra kiểu. Bỏ cờ này nếu muốn GraphRAG kiểm tra kết nối tất cả model.
