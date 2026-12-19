@@ -36,7 +36,7 @@ completion_models:
 embedding_models:
   default_embedding_model:
     model_provider: openai
-    model: mainnewnol/text-embedding-3-large  # haiphu95pdp seller left xah.io (15/12/2026); mainnewnol back, vectors match haiphu95pdp (cosine >= 0.9999)
+    model: text-embedding-3-small  # owner, 2026-12-19: xah.io no longer sells text-embedding-3-large; its only embedding models are 3-small
     api_base: https://api.xah.io/v1
     auth_method: api_key
     api_key: ${XAH_API_KEY}
@@ -82,9 +82,9 @@ cache:
 
 vector_store:
   type: lancedb
-  # Separate index for text-embedding-3-large; do not mix embedding models.
-  db_uri: output/lancedb-text-embedding-3-large
-  vector_size: 3072
+  # One folder per embedding model; never mix models in one. The scripts read the folder name and size from here.
+  db_uri: output/lancedb-text-embedding-3-small
+  vector_size: 1536
 
 ### Workflow settings ###
 

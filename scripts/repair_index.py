@@ -72,7 +72,7 @@ async def execute(args, root, config, schema, plan, source, source_vectors):
     kind = 'sample' if sample else args.mode
     target = within(root, Path('output_runs') / ('repair-' + kind + '-' + stamp))
     target.mkdir(parents=True, exist_ok=False)
-    vectors = target / 'lancedb-text-embedding-3-large'
+    vectors = target / Path(config.vector_store.db_uri).name
     before = snapshot(source)
     (target / 'repair_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
     LoggerFactory().register('file', create_utf8_file_logger)
@@ -164,7 +164,8 @@ async def execute(args, root, config, schema, plan, source, source_vectors):
             result['embedding_started'] = True
             stages = await build_index(config=config, callbacks=callbacks)
             result['failed_workflows'] += [item.workflow for item in stages if item.error is not None]
-            result['final'] = audit_full(target, schema, expected, vectors, report_only=args.mode == 'reports')
+            result['final'] = audit_full(target, schema, expected, vectors, report_only=args.mode == 'reports',
+                                         vector_size=config.vector_store.vector_size)
             result['passed'] = not result['failed_workflows'] and result['final']['stage_passed']
             # A report-only result can succeed locally while the overall index remains unfit.
             result['ready_to_activate'] = result['final']['ready_to_activate'] and args.mode == 'full'

@@ -34,12 +34,16 @@ async def run(args):
     config = load_config(root)
     config.output_storage.base_dir = str(target)
     config.reporting.base_dir = str(target / 'embedding-logs')
-    config.vector_store.db_uri = str(target / 'lancedb-text-embedding-3-large')
+    # Folder name and vector size come from settings.yaml, so they always match its embedding model.
+    size = config.vector_store.vector_size
+    config.vector_store.db_uri = str(target / Path(config.vector_store.db_uri).name)
+    # A cache of its own: a run that stopped half way resumes without paying again, and cache/ is left alone.
+    config.cache.storage.base_dir = str(target / 'embedding-cache')
     config.embed_text.names = list(selected)
     config.workflows = ['generate_text_embeddings']
     config.concurrent_requests = 2
     result = {'output': str(target), 'model': config.get_embedding_model_config(config.embed_text.embedding_model_id).model,
-              'fields': list(selected), 'missing_fields': sorted(set(fields) - selected.keys()),
+              'vector_size': size, 'fields': list(selected), 'missing_fields': sorted(set(fields) - selected.keys()),
               'activated': False, 'ready_to_activate': False, 'embedding_started': False}
     print(json.dumps(result), flush=True)
     if not args.execute:
@@ -57,7 +61,7 @@ async def run(args):
             values = np.asarray(arrow['vector'].to_pylist(), dtype=np.float32)
             keys = arrow['id'].to_pylist()
             expected = set(pd.read_parquet(target / (table + '.parquet')).id)
-            valid = bool(len(keys) and values.ndim == 2 and values.shape[1] == 3072
+            valid = bool(len(keys) and values.ndim == 2 and values.shape[1] == size
                          and np.isfinite(values).all() and (np.linalg.norm(values, axis=1) > 0).all()
                          and set(keys) == expected and len(keys) == len(set(keys)))
             result['vectors'][name] = {'rows': len(keys), 'valid': valid,

@@ -11,6 +11,7 @@ import unicodedata
 
 import numpy as np
 import pandas as pd
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -86,7 +87,8 @@ def main():
     shape['normalized_alias_candidates'] = [sorted(group) for group in aliases.values() if len(group) > 1]
 
     import lancedb
-    store = lancedb.connect(str(root / 'lancedb-text-embedding-3-large'))
+    settings = yaml.safe_load((ROOT / 'settings.yaml').read_text(encoding='utf-8'))
+    store = lancedb.connect(str(ROOT / settings['vector_store']['db_uri']))
     vectors = {}
     for name, expected in [('entity_description', entity_ids), ('text_unit_text', chunk_ids), ('community_full_content', set(reports.id))]:
         table = store.open_table(name)

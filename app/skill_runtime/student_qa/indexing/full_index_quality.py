@@ -80,7 +80,12 @@ def unknown_relation_labels(text, labels):
     return set(re.findall(r'(?:^|[\n.;]\s*)\[([A-Z_]+)\]', text)) - set(labels)
 
 
-def audit_full(output, schema, expected_titles, vector_uri=None, report_only=False, include_reports=True):
+def audit_full(output, schema, expected_titles, vector_uri=None, report_only=False, include_reports=True,
+               vector_size=None):
+    """``vector_size`` (``vector_store.vector_size`` in settings.yaml) is required with ``vector_uri``: vectors of
+    another embedding model must not pass."""
+    if vector_uri and not vector_size:
+        raise ValueError('vector_size is required to audit vectors.')
     output = Path(output)
     names = ('documents', 'text_units', 'entities', 'relationships', 'communities', 'community_reports')
     data = {name: pd.read_parquet(output / (name + '.parquet')) for name in names if include_reports or name != 'community_reports'}
@@ -127,7 +132,7 @@ def audit_full(output, schema, expected_titles, vector_uri=None, report_only=Fal
                 arrow = store.open_table(name).to_arrow()
                 values = np.asarray(arrow['vector'].to_pylist(), dtype=np.float32)
                 keys = arrow['id'].to_pylist()
-                ok = bool(len(keys) and values.ndim == 2 and values.shape[1] == 3072 and np.isfinite(values).all()
+                ok = bool(len(keys) and values.ndim == 2 and values.shape[1] == vector_size and np.isfinite(values).all()
                           and (np.linalg.norm(values, axis=1) > 0).all() and set(keys) == expected and len(set(keys)) == len(keys))
             except Exception:
                 ok = False

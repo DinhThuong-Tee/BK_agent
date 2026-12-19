@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import AsyncMock, patch
 
 import pandas as pd
+import pyarrow as pa
 
 from app.skill_runtime.student_qa.indexing.full_index_quality import ancestor_closure, audit_full, invalid_report_ids, repair_plan
 from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, install_completion_guard, validate_community_report
@@ -81,9 +82,37 @@ class FullQualityTests(unittest.TestCase):
             fixture(Path(temp))
             fake_store = SimpleNamespace(open_table=lambda _: (_ for _ in ()).throw(ValueError('missing')))
             with patch('lancedb.connect', return_value=fake_store):
-                audit = audit_full(temp, SCHEMA, {'one.md'}, Path(temp) / 'vectors', report_only=True)
+                audit = audit_full(temp, SCHEMA, {'one.md'}, Path(temp) / 'vectors', report_only=True, vector_size=1536)
             self.assertFalse(audit['stage_passed'])
             self.assertFalse(audit['ready_to_activate'])
+
+    def test_vectors_of_another_embedding_model_do_not_pass(self):
+        tables = {'entity_description': 'entities', 'text_unit_text': 'text_units',
+                  'community_full_content': 'community_reports'}
+        with tempfile.TemporaryDirectory() as temp:
+            fixture(Path(temp))
+
+            def open_table(name):
+                ids = pd.read_parquet(Path(temp) / (tables[name] + '.parquet')).id.tolist()
+                arrow = pa.table({'id': ids, 'vector': [[0.5] * 1536 for _ in ids]})
+                return SimpleNamespace(to_arrow=lambda: arrow)
+
+            with patch('lancedb.connect', return_value=SimpleNamespace(open_table=open_table)):
+                right = audit_full(temp, SCHEMA, {'one.md'}, Path(temp) / 'vectors', vector_size=1536)
+                wrong = audit_full(temp, SCHEMA, {'one.md'}, Path(temp) / 'vectors', vector_size=3072)
+            self.assertTrue(all(right['vectors'].values()))
+            self.assertFalse(any(wrong['vectors'].values()))
+            with self.assertRaises(ValueError):
+                audit_full(temp, SCHEMA, {'one.md'}, Path(temp) / 'vectors')
+
+    def test_settings_vector_store_matches_its_embedding_model(self):
+        from graphrag.config.load_config import load_config
+        config = load_config(Path(__file__).resolve().parents[2])
+        model = config.get_embedding_model_config(config.embed_text.embedding_model_id).model.rsplit('/', 1)[-1]
+        self.assertEqual(Path(config.vector_store.db_uri).name, 'lancedb-' + model)
+        sizes = {'text-embedding-3-small': 1536, 'text-embedding-3-large': 3072}
+        self.assertEqual(config.vector_store.vector_size, sizes[model])
+        self.assertEqual({schema.vector_size for schema in config.vector_store.index_schema.values()}, {sizes[model]})
 
     def test_ancestor_closure_includes_parent_and_handles_cycle(self):
         frame = pd.DataFrame([{'community': 1, 'parent': 2}, {'community': 2, 'parent': 3}, {'community': 3, 'parent': 1}])
