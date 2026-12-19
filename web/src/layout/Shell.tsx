@@ -101,7 +101,11 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
             {NAV.map((item, index) => <Fragment key={item.href}>
               {index === SETTINGS_FROM && <span className="app-menu-label">Cài đặt</span>}
               <a href={item.href} title={item.label} className={item.href === active ? "active" : undefined}
-                 aria-current={item.href === active ? "page" : undefined}>
+                 aria-current={item.href === active ? "page" : undefined} onClick={event => {
+                   // Already on this page: no reload (it reloaded the chat, which flashed the home page before the
+                   // history came back). A project's chat (?project_id=) still goes to the main chat.
+                   if (window.location.pathname === item.href && !window.location.search) event.preventDefault();
+                 }}>
                 {item.icon}<span>{item.label}</span>
               </a>
             </Fragment>)}

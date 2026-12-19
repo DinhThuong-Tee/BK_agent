@@ -87,6 +87,9 @@ export function ChatPage() {
     return params.get("new") === "1" ? chooseSession(projectId, null) : currentSession(projectId);
   });
   const [turns, setTurns] = useState<Turn[]>([]);
+  // False until this conversation's history has answered: the home page is not shown meanwhile, or opening a
+  // conversation (a reload, another session) would flash the home page before its messages.
+  const [historyReady, setHistoryReady] = useState(false);
   // The oldest turns of a long history are not rendered until the student scrolls up to them (WINDOW, then MORE at a
   // time). Turns already shown stay mounted, so a card's state (a mail being edited) is never lost.
   const [hidden, setHidden] = useState(0);
@@ -286,6 +289,7 @@ export function ChatPage() {
     let current = true;
     setTurns([]);
     setHidden(0);
+    setHistoryReady(false);
     touched.current = false;
     setLiveDraftId(null);
     setLiveQuestion(null);
@@ -304,6 +308,7 @@ export function ChatPage() {
         setAnsweredQuestions(data.answered_questions ?? {});
       }
     }).catch(() => { /* a new or unknown conversation starts empty */ }).finally(() => {
+      if (current) setHistoryReady(true);
       if (!current || started.current) return;
       started.current = true;
       const params = new URLSearchParams(window.location.search);
@@ -428,7 +433,7 @@ export function ChatPage() {
 
   const title = project?.name ?? sessions?.find(item => item.id === sessionId)?.title ?? "Cuộc trò chuyện mới";
   const asked = turns.some(turn => turn.role === "user");
-  const home = !turns.length;
+  const home = historyReady && !turns.length;
   // The given name is the last word of a Vietnamese name ("Nguyễn Văn An" → "An"), set in Cá nhân hóa.
   const givenName = store.get(NAME_KEY, "").trim().split(/\s+/).pop() ?? "";
   const telegramMissing = Boolean(telegram?.configured && !telegram.connected);
