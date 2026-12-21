@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu chấm câu trả lời</title>
+<style>
+:root{--ink:#1d2430;--soft:#5b6575;--line:#d5dae2;--bg:#f4f5f7;--card:#fff;--mark:#a51c30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 130px}h1{font-size:22px;margin:0 0 8px}h2{font-size:14px;color:var(--soft);margin:18px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;overflow-wrap:anywhere}
+.question{font-size:18px;font-weight:600}.reference{border-left:4px solid var(--mark)}
+.card p,.card ul{margin:0 0 10px}.card ul{padding-left:22px}.card li.deep{margin-left:20px}.card :last-child{margin-bottom:0}
+table{border-collapse:collapse;margin:0 0 10px;display:block;overflow-x:auto}td{border:1px solid var(--line);padding:4px 8px}
+button,input,textarea{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7aa7e8}
+.on{background:var(--mark);border-color:var(--mark);color:#fff}.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grades button{text-align:left}.grades b{display:block;font-size:20px}textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px}
+footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+footer>div{max-width:860px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#count{margin-right:auto}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}#dots button{padding:0;width:32px;height:28px;font-size:13px}
+#dots .done{background:#dfe5ee}#dots .here{outline:2px solid var(--mark)}
+@media(max-width:560px){.grades{grid-template-columns:1fr}}
+</style></head><body>
+<main id="intro">
+<h1>Phiếu chấm câu trả lời của trợ lý sinh viên</h1>
+<div class="card">
+<p>Phiếu có <b id="total"></b> câu hỏi của sinh viên. Với mỗi câu, bạn so câu trả lời của trợ lý với đáp án mẫu rồi cho điểm 0, 1 hoặc 2.</p>
+<ul>
+<li><b>2 – Đủ:</b> có mọi ý chính và con số của đáp án mẫu, không có gì mâu thuẫn với đáp án mẫu.</li>
+<li><b>1 – Đúng một phần:</b> thiếu ý chính hoặc con số, hoặc có lỗi nhỏ.</li>
+<li><b>0 – Không đạt:</b> sai, mâu thuẫn với đáp án mẫu, hoặc thiếu hẳn ý chính. Từ chối hay nói không có thông tin cũng là thiếu ý chính.</li>
+</ul>
+<p>Ví dụ, đáp án mẫu là “Mở cửa 8h–21h, từ thứ Hai đến thứ Sáu”. Trả lời “8h–21h, thứ Hai đến thứ Sáu, nhớ mang thẻ” được 2; “mở cửa 8h–21h” được 1; “mở cửa 7h–17h” được 0.</p>
+<ul>
+<li>Thêm chi tiết ngoài đáp án mẫu không bị trừ điểm, trừ khi mâu thuẫn với đáp án mẫu.</li>
+<li>Hỏi lại thay vì trả lời chỉ được coi là đúng khi đáp án mẫu yêu cầu hỏi lại.</li>
+<li>Chỉ dựa vào đáp án mẫu, không cần tra thêm. Nếu nghi đáp án mẫu sai, bạn vẫn chấm theo nó và viết vào ghi chú.</li>
+<li>Chấm nội dung, không chấm độ dài hay cách trình bày.</li>
+<li>Làm một mình: không trao đổi với người chấm kia và không hỏi AI cho tới khi cả hai đã nộp.</li>
+</ul></div>
+<h2>Bạn là người chấm nào?</h2>
+<p><button data-who="A">Người chấm A (tác giả đồ án)</button> <button data-who="B">Người chấm B</button></p>
+</main>
+<main id="work" hidden>
+<div id="dots" aria-label="Danh sách câu"></div>
+<h1 id="title" tabindex="-1"></h1>
+<h2>Câu hỏi</h2><div class="card question" id="question"></div>
+<h2>Đáp án mẫu</h2><div class="card reference" id="reference"></div>
+<h2>Câu trả lời cần chấm</h2><div class="card" id="answer"></div>
+<h2>Điểm (bấm hoặc gõ phím 0, 1, 2)</h2>
+<div class="grades"><button data-grade="0"><b>0</b>Sai hoặc thiếu ý chính</button><button data-grade="1"><b>1</b>Đúng một phần</button><button data-grade="2"><b>2</b>Đủ ý, không mâu thuẫn</button></div>
+<h2><label for="note">Ghi chú (không bắt buộc)</label></h2><textarea id="note" rows="2"></textarea>
+</main>
+<footer hidden><div><span id="count" role="status"></span><button id="back">Câu trước</button><button id="next">Câu sau</button><button id="save">Tải tệp điểm</button></div></footer>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
+let who = null, at = 0, state = {};
+const slot = () => `phieu-${DATA.sheet}-${who}`;
+const graded = () => DATA.items.filter(item => state[item.stt]?.grade !== undefined).length;
+const keep = () => { try { localStorage.setItem(slot(), JSON.stringify(state)); } catch { $("count").textContent = "Trình duyệt không lưu được điểm, đừng đóng trang trước khi tải tệp."; } };
+$("total").textContent = DATA.items.length;
+DATA.items.forEach((item, index) => { const dot = document.createElement("button"); dot.textContent = item.stt; dot.onclick = () => show(index); $("dots").append(dot); });
+function marks() {
+  const now = state[DATA.items[at].stt]?.grade;
+  all("[data-grade]").forEach(b => { b.classList.toggle("on", Number(b.dataset.grade) === now); b.setAttribute("aria-pressed", Number(b.dataset.grade) === now); });
+  [...$("dots").children].forEach((dot, i) => { dot.classList.toggle("done", state[DATA.items[i].stt]?.grade !== undefined); dot.classList.toggle("here", i === at); });
+  $("count").textContent = `Người chấm ${who}: đã chấm ${graded()}/${DATA.items.length}`;
+  $("back").disabled = at === 0; $("next").disabled = at === DATA.items.length - 1;
+}
+function show(index) {
+  at = index; const item = DATA.items[at];
+  $("title").textContent = `Câu ${item.stt}`; $("question").textContent = item.question; $("reference").textContent = item.reference;
+  $("answer").innerHTML = item.answer; $("note").value = state[item.stt]?.note || "";
+  marks(); scrollTo(0, 0);
+}
+function grade(value) { const n = DATA.items[at].stt; state[n] = { ...state[n], grade: value }; keep(); marks(); }
+all("[data-grade]").forEach(b => b.onclick = () => grade(Number(b.dataset.grade)));
+$("note").oninput = () => { const n = DATA.items[at].stt; state[n] = { ...state[n], note: $("note").value }; keep(); };
+$("back").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1);
+document.onkeydown = e => { if (who && e.target !== $("note") && !e.ctrlKey && !e.altKey && !e.metaKey && "012".includes(e.key) && e.key.length === 1) grade(Number(e.key)); };
+all("[data-who]").forEach(b => b.onclick = () => {
+  who = b.dataset.who; try { state = JSON.parse(localStorage.getItem(slot())) || {}; } catch { state = {}; }
+  $("intro").hidden = true; $("work").hidden = false; document.querySelector("footer").hidden = false;
+  const first = DATA.items.findIndex(item => state[item.stt]?.grade === undefined); show(first < 0 ? 0 : first);
+});
+$("save").onclick = () => {
+  const left = DATA.items.filter(item => state[item.stt]?.grade === undefined).map(item => item.stt);
+  if (left.length && !confirm(`Còn ${left.length} câu chưa chấm (${left.join(", ")}). Vẫn tải tệp?`)) return;
+  const lines = [`# phieu ${DATA.sheet} nguoi ${who}`, ...DATA.items.map(item => {
+    const own = state[item.stt] || {}, note = (own.note || "").replace(/\s+/g, " ").trim();
+    return `${item.stt}: ${own.grade ?? ""}${note ? "  # " + note : ""}`; })];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }));
+  link.download = `${DATA.name}_${who}.txt`; link.click();
+};
+</script></body></html>
