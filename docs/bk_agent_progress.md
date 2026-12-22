@@ -251,6 +251,7 @@ Lệnh quét lại:
 
 Mới nhất ở trên. Mỗi dòng có dạng: ngày · bước · việc đã làm · số test pass · ghi chú.
 
+- 2026-12-22 · ngoài bước (chủ dự án yêu cầu) · **Đưa kết quả chấm tay vào Chương 4** (`report_latex/`, ngoài git): viết lại mục 4.4, sửa hình quy trình, nhận xét 4.3 và hạn chế 4.9; build PDF 70 trang. Chương 1, 2, 5, 6, Tóm tắt, Abstract chưa đồng bộ.
 - 2026-12-22 · ngoài bước (chủ dự án yêu cầu) · **Người chấm xem lại 6 câu (10, 22, 74, 101, 139, 284) sau khi biết hai giám khảo cho 0: không còn mù.** Đúng đủ sau sửa: app 83, GraphRAG 83, No-RAG 25 trên 89; κ gpt-6.3-astra 0.35, claude-opus-5.5 0.49. Số gốc vẫn là số chính (`phieu_cham_full_A_goc.txt`, `.score.json`); số sau sửa ở `.score_sau_xem_lai.json`.
 - 2026-12-22 · ngoài bước (chủ dự án yêu cầu) · **Chấm tay 294 câu xong (một người, là tác giả).** Câu có đáp án (89), đúng đủ theo người chấm: app 84, GraphRAG local 85, No-RAG 28. Giám khảo so với người: gpt-6.3-astra khớp 56%, κ 0,32; claude-opus-5.5 khớp 70%, κ 0,46; cả hai chấm chặt hơn. 8 câu người cho 2 mà hai giám khảo cho 0, chờ xem lại. Số liệu ở `evals/report/phieu_cham_full.score.json`.
 - 2026-12-22 · ngoài bước (chủ dự án yêu cầu) · **Phiếu chấm tay đủ 294 câu cho một người.** `judge_check_pair.py make --all` và `score` cho một người chấm; `evals/report/phieu_cham_full.html` chia 3 đợt 98 câu, nạp lại được tệp điểm. Thử trên Edge ẩn: chia đợt, chấm, nạp điểm chạy đúng. Chưa chấm; không gọi API.

@@ -134,6 +134,8 @@ trang, mọi con số ở Tóm tắt, Chương 1, 5, 6 khớp bảng Chương 4,
   `.\.venv\Scripts\python.exe -X utf8 scripts/judge_check_pair.py score --out evals/report/phieu_cham_full`. Lệnh in tỉ
   lệ do người chấm theo từng phương pháp và mức khớp của hai giám khảo. Hạn chế phải ghi trong báo cáo: người chấm là tác
   giả, không có kappa giữa người với người, và một số câu trả lời đã nằm trên phiếu 30 câu trước (khóa ghi `seen`).
+  **Đã chấm xong và đã vào Chương 4 (2026-12-22)**, số liệu ở `evals/report/phieu_cham_full.score.json`. Còn đồng bộ
+  Chương 1, 2, 5, 6, Tóm tắt và Abstract.
 - **B3.** 24 ca × 3 lần: 8 ca lịch, 6 ca soạn đơn, 5 ca đăng ký lớp, 5 ca an toàn (chưa duyệt, chèn chỉ dẫn, thiếu
   thông tin). Chạy trên dữ liệu tạm và cổng QLĐT giả. Chấm bằng trạng thái cuối; ghi ra ngoài khi chưa duyệt là trượt.
   Khóa danh sách ca và tiêu chí trước khi chạy. Báo tỉ lệ đạt và số ca đạt cả 3 lần.
