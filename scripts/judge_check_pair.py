@@ -14,6 +14,11 @@ and kappa with the settled grades. Figures per method are descriptive (8-18 answ
 this 18/14/8 mix. Rows whose very answer was on the first sheet (judge_check_20261202) are marked ``seen`` in the key;
 `score` also reports the result without them.
 
+`make --all` is the one-grader sheet: every answer of the report, in one pass per method, each pass showing every
+question once. The grader saves <out>_A.txt and runs `score` (no `agree`, so no agreement between people). Fixed before
+grading: the main figures are each judge's exact agreement and kappa with the grader on the answerable questions, and
+the grader's own rates per method; unanswerable questions are reported apart. `score` waits for every row.
+
     .venv\\Scripts\\python.exe -X utf8 scripts/judge_check_pair.py make --out evals/report/phieu_cham_b2
 """
 from __future__ import annotations
@@ -100,7 +105,23 @@ def draw(rows: list[dict], judges: list[str], quota: dict[str, int], seed: int) 
     return chosen
 
 
-def make(report: Path, out: Path, seed: int) -> None:
+def draw_all(rows: list[dict], judges: list[str], seed: int) -> list[dict]:
+    """Every answer once. Each pass holds every question once, with a random one of its methods not shown before."""
+    rows = sorted(rows, key=lambda row: (row["set"], row["id"]))
+    rng = random.Random(seed)
+    orders = [rng.sample(list(QUOTA), len(QUOTA)) for _ in rows]
+    chosen = []
+    for turn in range(len(QUOTA)):
+        batch = [{"set": row["set"], "id": row["id"], "method": order[turn], "unanswerable": row["unanswerable"],
+                  "answer": row["answers"][order[turn]]["text"],
+                  "grades": {judge: row["judge"][judge][order[turn]]["correctness"] for judge in judges}}
+                 for row, order in zip(rows, orders)]
+        rng.shuffle(batch)
+        chosen += batch
+    return chosen
+
+
+def make(report: Path, out: Path, seed: int, everything: bool = False) -> None:
     from scripts.benchmark_answers import load_cases
 
     page, key_file = out.with_suffix(".html"), out.with_suffix(".key.json")
@@ -111,15 +132,18 @@ def make(report: Path, out: Path, seed: int) -> None:
     cases = {(case["set"], case["id"]): case for case in load_cases(["real", "holdout"])}
     with FIRST_SHEET.open(encoding="utf-8-sig", newline="") as handle:
         seen = {row["cau_tra_loi"].strip() for row in csv.DictReader(handle)}
-    items = draw(data["cases"], judges, QUOTA, seed)
+    items = draw_all(data["cases"], judges, seed) if everything else draw(data["cases"], judges, QUOTA, seed)
     shown = [{"stt": number, "question": cases[item["set"], item["id"]]["question"],
               "reference": cases[item["set"], item["id"]]["reference"], "answer": render(item["answer"])}
              for number, item in enumerate(items, 1)]
     sheet = hashlib.sha256(json.dumps(shown, ensure_ascii=False).encode()).hexdigest()[:8]
-    payload = json.dumps({"sheet": sheet, "name": out.name, "items": shown}, ensure_ascii=False).replace("</", "<\\/")
+    extra = {"solo": True, "batch": len(data["cases"])} if everything else {}
+    payload = json.dumps({"sheet": sheet, "name": out.name, **extra, "items": shown},
+                         ensure_ascii=False).replace("</", "<\\/")
     page.write_text(TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", payload), encoding="utf-8")
-    key = {"sheet": sheet, "seed": seed, "report": report.name, "judges": judges,
-           "items": [{"stt": number, **{name: item[name] for name in ("set", "id", "method", "grades")},
+    names = ("set", "id", "method", "grades", *(("unanswerable",) if everything else ()))
+    key = {"sheet": sheet, "seed": seed, "report": report.name, "judges": judges, **extra,
+           "items": [{"stt": number, **{name: item[name] for name in names},
                       "seen": item["answer"].strip() in seen} for number, item in enumerate(items, 1)]}
     key_file.write_text(json.dumps(key, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(items)} câu -> {page}; khóa (không mở trước khi chấm xong) {key_file}")
@@ -163,9 +187,37 @@ def agree(out: Path) -> dict:
     return {**compare(a, b), "differ": [n for n in sorted(a) if a[n] != b[n]]}
 
 
+def score_solo(key: dict, hand: dict[int, int]) -> dict:
+    """The one grader's own rates per method, and each judge against them; answerable questions apart."""
+    items = key["items"]
+    groups = {name: [item for item in items if item["unanswerable"] == flag]
+              for name, flag in (("answerable", False), ("unanswerable", True))}
+    result = {"rows": len(items), "hand": {}, "judges": {}}
+    for name, group in groups.items():
+        own = {method: [hand[item["stt"]] for item in group if item["method"] == method] for method in QUOTA}
+        result["hand"][name] = {method: {"n": len(g), "full": g.count(2), "acceptable": len(g) - g.count(0),
+                                         "mean": sum(g) / (2 * len(g))} for method, g in own.items() if g}
+    for judge in key["judges"]:
+        theirs = {item["stt"]: item["grades"][judge] for item in items}
+
+        def against(group: list[dict]) -> dict | None:
+            numbers = [item["stt"] for item in group]
+            return compare({n: hand[n] for n in numbers}, {n: theirs[n] for n in numbers}) if numbers else None
+
+        answerable = groups["answerable"]
+        result["judges"][judge] = {
+            **(against(answerable) or {}),
+            "by_method": {method: against([i for i in answerable if i["method"] == method]) for method in QUOTA},
+            "without_seen": against([i for i in answerable if not i["seen"]]),
+            "unanswerable": against(groups["unanswerable"])}
+    return result
+
+
 def score(out: Path) -> dict:
     key = json.loads(out.with_suffix(".key.json").read_text(encoding="utf-8"))
     paths, total = files(out), len(key["items"])
+    if key.get("solo"):
+        return score_solo(key, load_grades(paths["A"], key["sheet"], total))
     a, b, settled = (load_grades(paths[name], key["sheet"], total) for name in ("A", "B", "thongnhat"))
     changed = [n for n in settled if a[n] == b[n] != settled[n]]
     if changed:
@@ -195,9 +247,10 @@ def main() -> None:
         if name == "make":
             command.add_argument("--report", type=Path, default=REPORT)
             command.add_argument("--seed", type=int, default=SEED)
+            command.add_argument("--all", action="store_true", help="every answer, for one grader")
     args = parser.parse_args()
     if args.command == "make":
-        make(args.report, args.out, args.seed)
+        make(args.report, args.out, args.seed, args.all)
     else:
         print(json.dumps((agree if args.command == "agree" else score)(args.out), ensure_ascii=False, indent=2))
 

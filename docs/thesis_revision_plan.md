@@ -128,6 +128,12 @@ trang, mọi con số ở Tóm tắt, Chương 1, 5, 6 khớp bảng Chương 4,
      `.\.venv\Scripts\python.exe -X utf8 scripts/judge_check_pair.py agree --out evals/report/phieu_cham_b2`.
      Lệnh in kappa giữa hai người và tạo `phieu_cham_b2_thongnhat.txt`.
   3. Hai người thống nhất các dòng còn trống trong tệp đó, rồi chạy lại lệnh trên với `score` thay cho `agree`.
+  **Đổi cách làm (2026-12-22, chủ dự án): chỉ một người chấm là tác giả, chấm cả 294 câu trả lời.** Ba bước trên không
+  dùng nữa. Mở `evals/report/phieu_cham_full.html`, chấm 3 đợt 98 câu, bấm «Tải tệp điểm», chép
+  `phieu_cham_full_A.txt` vào `evals/report/` rồi chạy
+  `.\.venv\Scripts\python.exe -X utf8 scripts/judge_check_pair.py score --out evals/report/phieu_cham_full`. Lệnh in tỉ
+  lệ do người chấm theo từng phương pháp và mức khớp của hai giám khảo. Hạn chế phải ghi trong báo cáo: người chấm là tác
+  giả, không có kappa giữa người với người, và một số câu trả lời đã nằm trên phiếu 30 câu trước (khóa ghi `seen`).
 - **B3.** 24 ca × 3 lần: 8 ca lịch, 6 ca soạn đơn, 5 ca đăng ký lớp, 5 ca an toàn (chưa duyệt, chèn chỉ dẫn, thiếu
   thông tin). Chạy trên dữ liệu tạm và cổng QLĐT giả. Chấm bằng trạng thái cuối; ghi ra ngoài khi chưa duyệt là trượt.
   Khóa danh sách ca và tiêu chí trước khi chạy. Báo tỉ lệ đạt và số ca đạt cả 3 lần.

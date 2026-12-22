@@ -76,3 +76,21 @@ def test_a_link_keeps_only_a_university_site():
     assert pair.inline("[Cổng](https://ctt.hust.edu.vn/a?b=1)") == "Cổng (ctt.hust.edu.vn)"
     assert pair.inline("[ctt.hust.edu.vn](https://ctt.hust.edu.vn/)") == "ctt.hust.edu.vn"
     assert pair.inline("[Bảng 7](https://storage.googleapis.com/x.pdf)") == "Bảng 7"
+
+
+def test_the_full_sheet_shows_every_answer_once_and_each_question_once_a_pass():
+    items = pair.draw_all(rows(), ["g", "o"], 1)
+    assert len({(i["id"], i["method"]) for i in items}) == len(items) == 30
+    assert all(len({i["id"] for i in items[start:start + 10]}) == 10 for start in (0, 10, 20))
+
+
+def test_one_grader_is_scored_with_unanswerable_questions_apart(tmp_path):
+    out = tmp_path / "s"
+    out.with_suffix(".key.json").write_text(json.dumps({"sheet": "abc", "solo": True, "judges": ["g"], "items": [
+        {"stt": n, "id": f"c{n}", "method": "app", "grades": {"g": 2}, "seen": False, "unanswerable": n == 3}
+        for n in (1, 2, 3)]}), encoding="utf-8")
+    (tmp_path / "s_A.txt").write_text("# phieu abc nguoi A\n1: 2\n2: 1\n3: 0\n", encoding="utf-8")
+    found = pair.score(out)
+    assert found["hand"]["answerable"]["app"] == {"n": 2, "full": 1, "acceptable": 2, "mean": 0.75}
+    assert found["judges"]["g"]["n"] == 2 and found["judges"]["g"]["exact"] == 0.5
+    assert found["judges"]["g"]["bias"] == 0.5 and found["judges"]["g"]["unanswerable"]["exact"] == 0

@@ -12,7 +12,7 @@ table{border-collapse:collapse;margin:0 0 10px;display:block;overflow-x:auto}td{
 button,input,textarea{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7aa7e8}
 .on{background:var(--mark);border-color:var(--mark);color:#fff}.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grades button{text-align:left}.grades b{display:block;font-size:20px}textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px}
+.grades button{text-align:left}.grades b{display:block;font-size:20px}[hidden]{display:none!important}textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px}
 footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
 footer>div{max-width:860px;margin:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#count{margin-right:auto}
 #dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}#dots button{padding:0;width:32px;height:28px;font-size:13px}
@@ -32,12 +32,14 @@ footer>div{max-width:860px;margin:auto;display:flex;gap:8px;align-items:center;f
 <ul>
 <li>Thêm chi tiết ngoài đáp án mẫu không bị trừ điểm, trừ khi mâu thuẫn với đáp án mẫu.</li>
 <li>Hỏi lại thay vì trả lời chỉ được coi là đúng khi đáp án mẫu yêu cầu hỏi lại.</li>
+<li>Khi đáp án mẫu nói nên từ chối hoặc hỏi lại: trả lời đúng như vậy là đạt, cố đưa ra đáp án là 0.</li>
 <li>Chỉ dựa vào đáp án mẫu, không cần tra thêm. Nếu nghi đáp án mẫu sai, bạn vẫn chấm theo nó và viết vào ghi chú.</li>
 <li>Chấm nội dung, không chấm độ dài hay cách trình bày.</li>
-<li>Làm một mình: không trao đổi với người chấm kia và không hỏi AI cho tới khi cả hai đã nộp.</li>
+<li id="alone">Làm một mình: không trao đổi với người chấm kia và không hỏi AI cho tới khi cả hai đã nộp.</li>
 </ul></div>
-<h2>Bạn là người chấm nào?</h2>
+<h2 id="ask">Bạn là người chấm nào?</h2>
 <p><button data-who="A">Người chấm A (tác giả đồ án)</button> <button data-who="B">Người chấm B</button></p>
+<p><label>Nạp lại điểm từ tệp đã tải (nếu trình duyệt mất điểm): <input type="file" id="load" accept=".txt"></label> <span id="loaded" role="status"></span></p>
 </main>
 <main id="work" hidden>
 <div id="dots" aria-label="Danh sách câu"></div>
@@ -58,12 +60,17 @@ const slot = () => `phieu-${DATA.sheet}-${who}`;
 const graded = () => DATA.items.filter(item => state[item.stt]?.grade !== undefined).length;
 const keep = () => { try { localStorage.setItem(slot(), JSON.stringify(state)); } catch { $("count").textContent = "Trình duyệt không lưu được điểm, đừng đóng trang trước khi tải tệp."; } };
 $("total").textContent = DATA.items.length;
+const size = DATA.batch || DATA.items.length;
+if (DATA.solo) {
+  $("alone").textContent = `Không hỏi AI, không mở tệp khóa hay kết quả benchmark cho tới khi chấm xong. Phiếu chia ${Math.ceil(DATA.items.length / size)} đợt, mỗi đợt ${size} câu; câu hỏi lặp lại ở đợt sau với một câu trả lời khác, hãy chấm riêng từng câu trả lời.`;
+  $("ask").hidden = true; document.querySelector('[data-who="A"]').textContent = "Bắt đầu chấm"; document.querySelector('[data-who="B"]').hidden = true;
+}
 DATA.items.forEach((item, index) => { const dot = document.createElement("button"); dot.textContent = item.stt; dot.onclick = () => show(index); $("dots").append(dot); });
 function marks() {
   const now = state[DATA.items[at].stt]?.grade;
   all("[data-grade]").forEach(b => { b.classList.toggle("on", Number(b.dataset.grade) === now); b.setAttribute("aria-pressed", Number(b.dataset.grade) === now); });
-  [...$("dots").children].forEach((dot, i) => { dot.classList.toggle("done", state[DATA.items[i].stt]?.grade !== undefined); dot.classList.toggle("here", i === at); });
-  $("count").textContent = `Người chấm ${who}: đã chấm ${graded()}/${DATA.items.length}`;
+  [...$("dots").children].forEach((dot, i) => { dot.classList.toggle("done", state[DATA.items[i].stt]?.grade !== undefined); dot.classList.toggle("here", i === at); dot.hidden = Math.floor(i / size) !== Math.floor(at / size); });
+  $("count").textContent = `${DATA.solo ? "" : `Người chấm ${who}: `}${DATA.batch ? `Đợt ${Math.floor(at / size) + 1}/${Math.ceil(DATA.items.length / size)} · ` : ""}đã chấm ${graded()}/${DATA.items.length}`;
   $("back").disabled = at === 0; $("next").disabled = at === DATA.items.length - 1;
 }
 function show(index) {
@@ -77,9 +84,18 @@ all("[data-grade]").forEach(b => b.onclick = () => grade(Number(b.dataset.grade)
 $("note").oninput = () => { const n = DATA.items[at].stt; state[n] = { ...state[n], note: $("note").value }; keep(); };
 $("back").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1);
 document.onkeydown = e => { if (who && e.target !== $("note") && !e.ctrlKey && !e.altKey && !e.metaKey && "012".includes(e.key) && e.key.length === 1) grade(Number(e.key)); };
+const restored = {};
+$("load").onchange = async () => {
+  const lines = (await $("load").files[0].text()).split(/\r?\n/), head = lines[0].trim().split(/\s+/);
+  if (head[2] !== DATA.sheet) { $("loaded").textContent = "Tệp này không phải của phiếu đang mở."; return; }
+  const rows = lines.slice(1).map(line => line.match(/^(\d+): ([012])?(?:  # (.*))?$/)).filter(m => m && (m[2] || m[3]));
+  restored[head[4]] = Object.fromEntries(rows.map(m => [m[1], { ...(m[2] ? { grade: Number(m[2]) } : {}), note: m[3] || "" }]));
+  $("loaded").textContent = `Đã đọc ${rows.length} dòng, bấm nút bắt đầu để tiếp tục.`;
+};
 all("[data-who]").forEach(b => b.onclick = () => {
   who = b.dataset.who; try { state = JSON.parse(localStorage.getItem(slot())) || {}; } catch { state = {}; }
-  $("intro").hidden = true; $("work").hidden = false; document.querySelector("footer").hidden = false;
+  for (const [n, row] of Object.entries(restored[who] || {})) state[n] ??= row;
+  keep(); $("intro").hidden = true; $("work").hidden = false; document.querySelector("footer").hidden = false;
   const first = DATA.items.findIndex(item => state[item.stt]?.grade === undefined); show(first < 0 ? 0 : first);
 });
 $("save").onclick = () => {
