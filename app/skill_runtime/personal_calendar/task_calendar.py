@@ -308,8 +308,36 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                                      'events': [event.model_dump(mode='json', exclude_unset=True) for event in intent.events]}
         return resolved, None
 
+    def resolve_named_update(self, intent, state):
+        """'Dời buổi Họp nhóm ngày 05/01 sang thứ Năm': the saved event of that name, found as a delete finds it, is
+        updated as if picked from a list. One event (a weekly series counts once): it becomes the listed one;
+        several: they are listed for the student to pick by number. Nothing is saved before «Cho phép một lần»."""
+        first = intent.from_day or now_local().date()
+        last = intent.to_day or first + timedelta(days=6 if intent.from_day else 365)
+        begin = datetime.combine(first, time.min, LOCAL_TZ)
+        finish = datetime.combine(last + timedelta(days=1), time.min, LOCAL_TZ)
+        if finish <= begin or finish - begin > timedelta(days=366):
+            return None, reply('Hãy chọn khoảng ngày hợp lệ, tối đa một năm.', 'needs_information')
+        matches = {}
+        for match in calendar_store.read_calendar(begin, finish, intent.query):
+            matches.setdefault(match['local_id'], match)  # one line per event, its first occurrence in the range
+        matches = list(matches.values())
+        if not matches:
+            return None, reply(f'Không tìm thấy lịch cá nhân tên “{intent.query}” trong khoảng ngày này để sửa; chưa sửa '
+                               'lịch nào.' + NOT_FOUND_HINT, 'needs_information', links=[])
+        state['listed'] = matches
+        if len(matches) > 1:
+            return None, reply('Có nhiều lịch phù hợp. Bạn muốn sửa số nào?\n' + '\n'.join(
+                f'{index}. {event_description(event)}' for index, event in enumerate(matches, 1)), 'needs_information', links=[])
+        return self.resolve_listed_update(intent.model_copy(update={'target_index': 1}), state, state['pending'])
+
     def local_calendar(self, intent, state, session):
         task = state['pending']
+        if (intent.action == 'calendar_update' and intent.query and not intent.target_index
+                and not intent.target_event_id):
+            intent, problem = self.resolve_named_update(intent, state)
+            if problem:
+                return problem
         if intent.action == 'calendar_update' and intent.target_index:
             intent, problem = self.resolve_listed_update(intent, state, task)
             if problem:

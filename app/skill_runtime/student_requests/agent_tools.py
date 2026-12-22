@@ -3,8 +3,8 @@
 - ``open_request_form``: the form card of an application or email template, the same one the keyword route shows
   (routing.respond); the student fills it in, the tool never fills the fields.
 - ``compose_message``: a free email the model drafts (subject, body) on a card the student edits (plan 5h). The
-  recipient may be any address, but it is filled in only when the student wrote it in this run's own words or the
-  verified procedures table holds it; any other address (from a file, a tool result, the model's guess) is dropped
+  recipient may be any address, but it is filled in only when the student wrote it in this run's own words (the one
+  address there when the model, which sees it masked, gives the mask or nothing) or the verified procedures table holds it; any other address (from a file, a tool result, the model's guess) is dropped
   and the student types it.
 
 Either way an email leaves only through mail_send.py prepare -> «Xác nhận gửi» -> confirm, from the card. These tools
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from pydantic import Field, model_validator
 
+from app.core.pii import REDACTED_EMAIL
 from app.core.skills.api import AgentTool, Draft, Match, ToolArguments, ToolContext, Turn
 from app.core.tasks.helpers import reply
 from app.skill_runtime.student_requests import message_rules, procedures, routing, student_requests
@@ -73,8 +74,16 @@ def table_addresses() -> set[str]:
 
 
 def proposed_recipient(to: str, goal: str) -> str:
-    """The model's address, kept only when the student wrote it or the table holds it."""
+    """The model's address, kept only when the student wrote it or the table holds it.
+
+    The model never sees the student's addresses: pii.redact_user_data turns them into ``[email đã che]``. So when the
+    model leaves ``to`` empty or writes that mark, and the student's own words hold exactly one address, it is that one
+    (B3 of docs/thesis_revision_plan.md: before this, every email the student addressed had an empty recipient). With
+    several addresses the student picks; the card is editable and nothing leaves before «Xác nhận gửi»."""
     to = to.strip()
+    if not to or to.casefold() == REDACTED_EMAIL:
+        written = message_rules.addresses_in(goal)
+        return next(iter(written)) if len(written) == 1 else ''
     if not message_rules.valid_recipient(to):
         return ''
     known = message_rules.addresses_in(goal) | table_addresses()
@@ -98,7 +107,7 @@ COMPOSE_MESSAGE = AgentTool(
     name='compose_message',
     description=('Soạn sẵn một email tự do (không theo mẫu đơn) gửi bất kỳ ai (thầy cô, phòng ban, bạn bè, đơn vị ngoài '
                  'Trường): subject và body viết bằng tiếng Việt, lịch sự, ký tên sinh viên nếu đã biết. to chỉ điền khi '
-                 'sinh viên tự nêu địa chỉ email. Mở thẻ để sinh viên sửa; KHÔNG gửi: thư chỉ đi khi sinh viên bấm «Xác nhận gửi». '
+                 'sinh viên tự nêu địa chỉ email; địa chỉ đó bị che thành [email đã che] thì ghi to = "[email đã che]", app điền lại. Mở thẻ để sinh viên sửa; KHÔNG gửi: thư chỉ đi khi sinh viên bấm «Xác nhận gửi». '
                  'Đơn có mẫu (phúc tra, bảo lưu, hoãn thi…) thì dùng open_request_form.'),
     arguments=Message, run=compose_message, uses_context=True, drafts=True, main_path_only=True,
     title=lambda arguments: 'Soạn sẵn email',

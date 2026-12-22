@@ -124,6 +124,25 @@ def test_a_recipient_the_student_did_not_write_is_left_empty(main_path, monkeypa
     assert message_card(result)['to'] == '' and 'gõ địa chỉ email người nhận' in result.answer
 
 
+@pytest.mark.parametrize('to', ['', '[email đã che]'])
+def test_the_one_address_the_student_wrote_is_filled_in_although_the_model_saw_it_masked(main_path, monkeypatch, to):
+    """The model gets the student's words through pii.redact_user_data, so it cannot copy the address (B3, 2026-12-22)."""
+    result, _ = run(monkeypatch, [('compose_message', {**MESSAGE, 'to': to})],
+                    'Soạn email gửi An.NV@hust.edu.vn xin hẹn gặp')
+    assert message_card(result)['to'] == 'an.nv@hust.edu.vn' and 'gõ địa chỉ email người nhận' not in result.answer
+
+
+def test_with_two_addresses_written_the_student_picks(main_path, monkeypatch):
+    result, _ = run(monkeypatch, [('compose_message', {**MESSAGE, 'to': '[email đã che]'})],
+                    'Soạn email gửi an@hust.edu.vn, cc binh@hust.edu.vn')
+    assert message_card(result)['to'] == ''
+
+
+def test_the_model_sees_the_mark_it_may_give_back():
+    from app.core.pii import REDACTED_EMAIL, redact_user_data
+    assert REDACTED_EMAIL in redact_user_data('gửi an@hust.edu.vn')
+
+
 def test_an_address_of_the_procedures_table_may_be_filled_in(main_path, monkeypatch):
     from app.skill_runtime.student_requests import agent_tools as request_tools
     monkeypatch.setattr(request_tools, 'table_addresses', lambda: {'dt@hust.edu.vn'})

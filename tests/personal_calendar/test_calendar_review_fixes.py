@@ -230,3 +230,47 @@ class OnlyThisOccurrenceButtonTests(unittest.TestCase):
         self.assertEqual(done.task_status, 'done', done.answer)
         week = [item['start']['dateTime'][:16] for item in tg.read_calendar(self.now, self.now + timedelta(days=15))]
         self.assertEqual(week, ['2026-10-23T10:30', '2026-10-30T16:00', '2026-11-06T10:30'])
+
+
+class NamedEditTests(unittest.TestCase):
+    """B3 (docs/thesis_revision_plan.md, 2026-12-22): "dời buổi Họp với thầy sang 14h" names the event instead of
+    picking it from a list; the agent's read_schedule fills no list, so the app finds it by name, as a delete does."""
+    setUp = base.CalendarStoreTests.setUp
+    tearDown = base.CalendarStoreTests.tearDown
+    ask = base.CalendarStoreTests.ask
+
+    def test_an_event_named_is_moved_after_approval(self):
+        tg.save_events([self.event])
+        result = self.ask({'action': 'calendar_update', 'query': 'Họp với thầy', 'from_day': '2026-10-23',
+                           'to_day': '2026-10-23', 'events': [{'day': '2026-10-24', 'start': '14:00'}]}, 'Dời buổi họp')
+        self.assertEqual(result.task_status, 'awaiting_confirmation', result.answer)
+        self.assertEqual(tg.all_events()[0]['day'], '2026-10-23')  # nothing saved before the approval
+        result = self.ask({'action': 'confirm'}, 'Chốt lịch')
+        self.assertEqual(result.task_status, 'done', result.answer)
+        [saved] = tg.all_events()
+        self.assertEqual((saved['id'], saved['day'], saved['start'], saved['end'], saved['room']),
+                         (self.event['id'], '2026-10-24', '14:00:00', '14:30:00', 'D9'))
+
+    def test_a_weekly_series_named_counts_once(self):
+        tg.save_events([{**self.event, 'recurrence': ['RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261231T165959Z']}])
+        result = self.ask({'action': 'calendar_update', 'query': 'Họp', 'events': [{'start': '16:00'}]}, 'Đổi giờ họp')
+        self.assertEqual(result.task_status, 'awaiting_confirmation', result.answer)
+        self.assertIn('Phạm vi: cả chuỗi lặp', result.answer)
+
+    def test_two_events_of_that_name_are_listed_to_pick(self):
+        tg.save_events([self.event, {**self.event, 'id': str(uuid4()), 'day': '2026-10-26'}])
+        result = self.ask({'action': 'calendar_update', 'query': 'Họp', 'events': [{'start': '16:00'}]}, 'Đổi giờ họp')
+        self.assertEqual(result.task_status, 'needs_information')
+        self.assertIn('Bạn muốn sửa số nào?', result.answer)
+        result = self.ask({'action': 'calendar_update', 'target_index': 2, 'events': [{'start': '16:00'}]}, 'Số 2')
+        self.assertEqual(result.task_status, 'awaiting_confirmation', result.answer)
+        self.ask({'action': 'confirm'}, 'Chốt lịch')
+        self.assertEqual(sorted((event['day'], event['start']) for event in tg.all_events()),
+                         [('2026-10-23', '10:30:00'), ('2026-10-26', '16:00:00')])
+
+    def test_no_event_of_that_name_changes_nothing(self):
+        tg.save_events([self.event])
+        result = self.ask({'action': 'calendar_update', 'query': 'Khám răng', 'events': [{'start': '16:00'}]}, 'Đổi giờ')
+        self.assertEqual(result.task_status, 'needs_information')
+        self.assertIn('Không tìm thấy lịch cá nhân tên “Khám răng”', result.answer)
+        self.assertEqual(tg.all_events()[0]['start'], '10:30:00')

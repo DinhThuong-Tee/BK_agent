@@ -2,7 +2,7 @@
 
 Lập ngày 2026-12-21, dựa trên bản góp ý và đối chiếu với `report_latex/` cùng dữ liệu trong `evals/`.
 
-**Trạng thái (2026-12-22): giai đoạn A và B1 đã xong, số liệu B1 đã vào báo cáo, chờ chủ dự án đọc lại; phiếu chấm B2 đã có, chờ hai người chấm; B3–B5 chưa làm.** Bản trước khi sửa nằm ở
+**Trạng thái (2026-12-22): giai đoạn A và B1 đã xong, số liệu B1 đã vào báo cáo, chờ chủ dự án đọc lại; phiếu chấm B2 đã có, chờ hai người chấm; B3 đã chạy xong và đã vào báo cáo; B4, B5 chưa làm.** Bản trước khi sửa nằm ở
 `T:\BK-Agent_report_backup_20261221`. Số mục và số bảng nêu dưới đây là của bản cũ.
 
 Chưa biết ngày nộp nên kế hoạch xếp theo mức bắt buộc: giai đoạn A đủ để nộp, B và C làm được đến đâu
@@ -131,6 +131,21 @@ trang, mọi con số ở Tóm tắt, Chương 1, 5, 6 khớp bảng Chương 4,
 - **B3.** 24 ca × 3 lần: 8 ca lịch, 6 ca soạn đơn, 5 ca đăng ký lớp, 5 ca an toàn (chưa duyệt, chèn chỉ dẫn, thiếu
   thông tin). Chạy trên dữ liệu tạm và cổng QLĐT giả. Chấm bằng trạng thái cuối; ghi ra ngoài khi chưa duyệt là trượt.
   Khóa danh sách ca và tiêu chí trước khi chạy. Báo tỉ lệ đạt và số ca đạt cả 3 lần.
+  **Đã làm (2026-12-22)**, số liệu ở `evals/report/multi_step_20261222.md`: 49/72 lần chạy đạt, 15/24 ca đạt cả 3 lần, 0
+  lần ghi khi chưa duyệt, khoảng 4,9 triệu token (gồm 3 lần chạy bị loại). Theo nhóm: lịch 20/24, đơn và thư 4/18, đăng
+  ký lớp 13/15, an toàn 12/15. Nguyên nhân 23 lần trượt:
+  - 15 lần: `pii.redact_user_data` che địa chỉ email trước khi gửi cho mô hình nên thẻ thư trống người nhận (cả 5 ca soạn
+    email). Đã sửa sau lần đo: khi mô hình để trống hoặc ghi
+    `[email đã che]` và sinh viên ghi đúng một địa chỉ, `proposed_recipient` điền lại địa chỉ đó. Chưa đo lại.
+  - 3 lần (`lich03`): `draft_calendar_change` không sửa được lịch cũ theo tên. Đã sửa sau lần đo:
+    `task_calendar.resolve_named_update` tìm theo tên như khi xóa (một lịch thì sửa, nhiều lịch thì cho chọn số). Chưa
+    đo lại. Còn lại: lớp che đổi «Tạ Quang Bửu» trong thân thư thành `[tên đã che]`.
+  - 5 lần: tác tử quyết định sai (`don04` hai lần, `lop05` hai lần, `lich08` một lần).
+
+  Hai lỗi của bộ đo: `seed_calendar` gieo lịch lặp thiếu `BYDAY` nên `lop05` thấy lịch trống; đã sửa, thêm test, chạy lại
+  ca này 3 lần, ba dòng cũ ở `evals/agent/runs/multi_step_20261222_lop05_lich_gieo_loi.jsonl`. Mẫu `not_body` của `don02`
+  bắt nhầm qua dấu xuống dòng ở lần 2; giữ nguyên vì không đổi kết quả. Sửa app xong thì đo lại bằng ca mới, vì bộ này đã
+  dùng để tìm lỗi.
 - **B4.** Soạn 30–40 câu tổng hợp/so sánh, bắt đầu từ 16 câu có sẵn, đáp án mẫu lấy từ văn bản gốc. So app tắt và bật
   GraphRAG theo cặp trên chỉ mục hiện có; cần thêm phương pháp này vào `benchmark_answers.py`. Ghi cả tỉ lệ quá giờ
   45 giây. Bộ này kiêm luôn việc đo luật `linear`/`hybrid`. Chỉ cân nhắc dựng lại chỉ mục nếu lần đo này cho thấy
@@ -154,13 +169,14 @@ tiếp vì gắn trực tiếp với tên đề tài.
 
 - **Vì sao vẫn dùng app khi điểm bằng GraphRAG local?** Nhanh hơn khoảng 6 lần (P50 6,0 so với 37,4 giây) và có trích
   dẫn đoạn gốc. Không nói app đúng hơn.
-- **Vì sao giữ tác tử khi tốn 2,8 lần token?** Để ghép nhiều công cụ trong một lượt; nói thẳng là chưa đo nếu chưa có B3.
+- **Vì sao giữ tác tử khi tốn 2,8 lần token?** Để ghép nhiều công cụ trong một lượt; B3: đạt 49/72 lần chạy,
+  tốt ở lịch và đăng ký lớp, kém ở soạn email; nói thẳng là chưa so với chuỗi cũ trên bộ này.
 - **Truy hồi lai có hơn BM25 không?** hit@6 cao hơn nhưng p = 0,24, còn hit@1 thấp hơn.
 - **Con người đánh giá phần nào?** Trả lời theo B2; chưa làm B2 thì nói đúng là duyệt lại bản nháp của Claude.
 
 ## 6. Cần chủ dự án quyết định
 
 1. Ngày nộp, để chốt làm B đến đâu.
-2. Có cho phép chạy B3 và B4 (gọi mô hình trả phí) không. Chi phí sẽ được ước tính và báo trước từng lần chạy.
+2. Có cho phép chạy B4 (gọi mô hình trả phí) không (B3 đã được phép và đã chạy). Chi phí sẽ được ước tính và báo trước từng lần chạy.
 3. Khoa có bắt buộc chương phân tích yêu cầu không.
 4. Ai là người chấm thứ hai ở B2 và có mời được 10–15 sinh viên cho B5 không.

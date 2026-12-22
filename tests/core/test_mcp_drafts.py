@@ -15,7 +15,7 @@ from app.main import app
 from app.skill_runtime.personal_calendar import calendar_store
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
-ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": "2026-12-20", "start": "14:00", "end": "15:00"}]}
+ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": "2030-12-20", "start": "14:00", "end": "15:00"}]}
 
 
 @pytest.fixture

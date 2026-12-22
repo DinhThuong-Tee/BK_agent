@@ -34,3 +34,10 @@ Ngoại lệ duy nhất: chủ dự án đổi hành vi mong muốn. Khi đó s�
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/eval_skill_choice.py
 ```
+
+# Nhiệm vụ nhiều bước
+
+`multi_step.jsonl` có 24 ca cho `scripts/eval_multi_step.py` (`docs/thesis_revision_plan.md`, B3). Mỗi ca gồm dữ liệu ban
+đầu (`calendar`, `classes`, `registered`), lời sinh viên theo kịch bản (`steps`) và trạng thái cuối phải đạt (`expect`; cách
+chấm ở docstring của script). `{T4}` là thứ Tư của tuần được nói tới, `{T4.2}` là thứ Tư tuần sau đó. Không sửa ca hay tiêu
+chí sau khi đã thấy kết quả; báo cáo ghi mã băm của bộ ca.

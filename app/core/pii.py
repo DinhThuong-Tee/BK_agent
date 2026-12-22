@@ -11,6 +11,7 @@ import re
 from contextvars import ContextVar
 
 
+REDACTED_EMAIL = "[email đã che]"  # what the model sees for an address (student_requests.agent_tools)
 _EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
 _PHONE = re.compile(r"(?<!\w)(?:\+?84(?:[\s().-]*0)?|0)(?:[\s().-]*\d){9,10}(?!\w)")
 _LONG_ID = re.compile(r"(?<!\w)\d{8,12}(?!\w)")
@@ -263,7 +264,7 @@ def _redact_free_text(text: str) -> str:
     text = _PASSWORD.sub(lambda match: match.group(1) + match.group(2) + "[bí mật đã che]", text)
     text = _CREDENTIAL.sub(lambda match: match.group(1) + match.group(2) + "[bí mật đã che]", text)
     text = _BARE_TOKEN.sub("[token đã che]", text)
-    text = _EMAIL.sub("[email đã che]", text)
+    text = _EMAIL.sub(REDACTED_EMAIL, text)
     text = _PHONE.sub("[số điện thoại đã che]", text)
     text = _LONG_ID.sub("[mã định danh đã che]", text)
     text = _BIRTH_DATE.sub(lambda match: match.group(1) + match.group(2) + "[ngày sinh đã che]", text)
