@@ -7,9 +7,11 @@ of an address that appears in the retrieved context is replaced by that exact ad
 from __future__ import annotations
 
 import re
-from urllib.parse import unquote
+from os.path import commonprefix
+from urllib.parse import unquote, urlsplit
 
 from app.core.links import URL as _URL
+from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
 
 
 # A downloadable file rather than a page: office documents, PDFs, archives, and shared drive files.
@@ -87,3 +89,27 @@ def restore_links(answer: str, context: str) -> str:
         pattern = r"(?:https?://)?" + re.escape(decoded.removeprefix("https://").removeprefix("http://"))
         answer = re.sub(pattern, lambda _match: exact, answer)
     return answer
+
+
+TYPO_CHARS = 2  # a mistyped address differs from the real one in one place, by at most this many characters
+
+
+def _one_typo(written: str, real: str) -> bool:
+    """The same site and the same numbers (an article id, a year, a cohort), one short slip in the letters."""
+    if urlsplit(written).netloc != urlsplit(real).netloc or re.findall(r"\d+", written) != re.findall(r"\d+", real):
+        return False
+    start = len(commonprefix([written, real]))
+    end = len(commonprefix([written[start:][::-1], real[start:][::-1]]))
+    return max(len(written), len(real)) - start - end <= TYPO_CHARS
+
+
+def repair_links(answer: str, context: str) -> str:
+    """Put back an address the model copied with a slip ("huong-dan-thu-thuc…" for "huong-dan-thu-tuc…").
+
+    Only when exactly one address of the passages fits; those of the unchecked GraphRAG summary never count."""
+    real = set(_URL.findall(context.partition(GRAPH_HEADER)[0]))
+
+    def swap(match):
+        close = [] if match[0] in real else [url for url in real if _one_typo(match[0], url)]
+        return close[0] if len(close) == 1 else match[0]
+    return _URL.sub(swap, answer)

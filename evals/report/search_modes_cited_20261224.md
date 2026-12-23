@@ -358,3 +358,46 @@ Trích dẫn:
 - `kb_11_hoc_phi__hd-hoc-bong-tdn-2026_01.md` · Điều 10 — Quy định học bổng Trần Đại Nghĩa 2026: Hỗ trợ khó khăn rủi ro đột xuất
 - `kb_12_hoc_bong__hd-hoc-bong-kkht-2023_05.md` · Điều 4 — Quy định học bổng khuyến khích học tập 2023: Nguyên tắc xét cấp học bổng
 - `kb_01_quy_che__qd6126-2023_08.md` · Mục 3.5 — Hỗ trợ sinh viên khuyết tật (QĐ 6126/2023): Phòng Cơ sở vật chất
+
+# Chạy lại sau khi sửa (local câu 1 và 2)
+
+Ghi chú gửi model dặn không nhắc tới bản tổng hợp; `links.repair_links` đưa link chép sai về link trong nguồn. Hai câu này không còn nhắc "bản tổng hợp", GraphRAG hay mốc 2 năm, mọi link đều có trong nguồn. Model lần này chép đúng link, nên phần sửa link được kiểm trên câu trả lời đã lưu ở trên (sửa đúng 1 link, 9 câu còn lại không đổi).
+
+## local · câu 1. Tổng quan các quy định về học bổng (51.5 s, 12 trích dẫn)
+
+> Có hai văn bản quy định học bổng đang hiện hành, mỗi văn bản có đối tượng và nguyên tắc riêng; đầu mối xử lý hồ sơ là Ban Công tác Sinh viên.
+>
+> **1. Học bổng khuyến khích học tập (KKHT) — Quy định ngày 18/7/2023, hiệu lực từ đợt xét HK1 2023-2024**
+> - Áp dụng cho sinh viên đại học chính quy văn bằng thứ nhất (Điều 1).
+> - Xét theo kết quả học tập và rèn luyện của học kỳ liền trước để cấp cho học kỳ sau; xét theo khóa, ngành, ưu tiên từ loại A đến C, GPA cao đến thấp cho đến hết quỹ, GPA bằng nhau thì ưu tiên điểm rèn luyện cao hơn (Điều 4 khoản 1, 2).
+> - Không xét cấp nếu: bị kỷ luật từ khiển trách trở lên tại thời điểm xét; đăng ký dưới 15 tín chỉ tại học kỳ lấy điểm xét (trừ HK1 năm thứ nhất); đăng ký dưới 6 tín chỉ tại học kỳ cấp học bổng; học quá thời gian kế hoạch chuẩn; học chương trình do trường đối tác nước ngoài cấp một văn bằng duy nhất (Điều 4 khoản 3).
+>
+> **2. Học bổng Trần Đại Nghĩa, hỗ trợ rủi ro đột xuất và hỗ trợ lãi suất vay vốn — văn bản ngày 2/10/2026, hiệu lực từ HK1 2026-2027**
+> - Áp dụng cho đại học, thạc sĩ, tiến sĩ, tất cả các khóa đang học (Điều 4, Điều 7).
+> - Nguyên tắc: các khoản đóng góp là tự nguyện, không vì lợi nhuận; xét cấp công khai, minh bạch, tuân thủ quy định tài chính (Điều 4).
+> - Xét theo học kỳ với các trường hợp tại Điều 5; xét theo học kỳ và cấp theo năm học với các trường hợp tại Điều 6 (Điều 7 khoản 1).
+> - Không xét cấp nếu: không đăng ký học tập tại thời điểm xét; đang bị kỷ luật từ cảnh cáo trở lên; đã nhận học bổng khác bằng tiền mặt từ nguồn của Đại học, ngân sách Nhà nước hoặc tài trợ qua Đại học với giá trị trên 10 triệu đồng/học kỳ (sinh viên) hoặc trên 20 triệu đồng/năm học (học viên cao học, nghiên cứu sinh); đã được miễn 100% học phí theo chế độ chính sách nếu thuộc khoản 1, 2 Điều 5 (Điều 7 khoản 2–5).
+> - Nếu quỹ không đủ, Hội đồng ưu tiên theo mức độ khó khăn, hoàn cảnh đặc biệt, sau đó xét kết quả học tập, rèn luyện (Điều 7 khoản 6).
+> - Mức học bổng: 50% hoặc 100% học phí các học phần phải đóng tại học kỳ xét (khoản 1, 2 Điều 5); 100% học phí (khoản 3 Điều 5); 50 triệu hoặc 25 triệu đồng/năm học với đối tượng tại Điều 6 (Điều 8).
+> - Hồ sơ nộp trực tuyến, gồm đơn theo mẫu Phụ lục I/II và minh chứng tùy từng đối tượng (Điều 9).
+> - Hội đồng xét cấp do Giám đốc đại học thành lập, Chủ tịch là Phó Giám đốc phụ trách công tác sinh viên, Thường trực là Trưởng ban Công tác sinh viên (Điều 13).
+> - Trách nhiệm: Ban Công tác sinh viên là đầu mối tiếp nhận, thẩm định hồ sơ, trình Hội đồng; Ban Đào tạo cung cấp kết quả và thời gian học tập; Ban Tài chính - Kế hoạch quản lý kinh phí (Điều 12).
+>
+> **3. Đầu mối và các loại học bổng khác**
+> - Ban Công tác Sinh viên (phòng 101–104 nhà C1, email ctsv@hust.edu.vn) giải quyết hồ sơ, quy trình, điều kiện xét cấp và chi trả cho KKHT, Trần Đại Nghĩa, học bổng tài trợ, trao đổi, gắn kết quê hương… (Sổ tay CTSV – Liên hệ, giải đáp thắc mắc).
+> - Ngoài ra còn học bổng doanh nghiệp (Samsung, EVN, Goertek, Viettel, VNPT, Mitsubishi…), học bổng trao đổi sinh viên (tối đa 30 triệu đồng), học bổng ngành Toán học — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc, nên xác nhận lại với Ban Công tác Sinh viên.
+>
+> Lưu ý: mỗi học bổng có điều kiện riêng, không lấy điều kiện của học bổng này để suy ra học bổng khác. Bạn muốn mình lập kế hoạch nhắc mốc nộp hồ sơ đợt tới không?
+
+## local · câu 2. Điều kiện bảo lưu là gì? (26.2 s, 7 trích dẫn)
+
+> Điều kiện để được bảo lưu (nghỉ học tạm thời) theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường): có **lý do chính đáng** — sức khỏe, hoàn cảnh gia đình, nghĩa vụ quân sự… — và **có minh chứng** kèm theo.
+>
+> Vài điểm liên quan, theo hướng dẫn của Ban Đào tạo ngày 17/10/2026 (hiện hành, áp dụng cho bậc đại học):
+> - **Công nợ học phí**: phải hoàn thành trước khi nộp đơn.
+> - **Nếu nghỉ vì lý do sức khỏe**: đơn cần xác nhận của Trung tâm Y tế Bách khoa (số 5 Tạ Quang Bửu) và gửi kèm ảnh giấy tờ minh chứng của cơ sở y tế nơi điều trị/khám bệnh; mang bệnh án khi tới xin xác nhận, hoặc khám trực tiếp tại Trung tâm Y tế BK.
+> - **Nơi nộp**: Ban Đào tạo, phòng 109 nhà C1; người tiếp nhận chuyên viên Nguyễn Kim Huệ (hue.nguyenkim@hust.edu.vn). Mẫu đơn tải ở mục 23 "Xin nghỉ học dài hạn (bảo lưu)" trên [Sổ tay CTSV – thủ tục Ban Đào tạo](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).
+> - **Sinh viên chương trình với ĐH TROY**: liên hệ cô Nguyễn Kiều Anh (Ban Đào tạo, tầng 1 nhà C1) để được tư vấn và xác nhận trước khi nộp đơn.
+> - Sau khi được chấp thuận, số quyết định xem trong mục Hồ sơ SV trên cổng ctt.hust.edu.vn. Khi quay lại học phải làm thủ tục tiếp nhận trở lại đúng lịch — không tự động được xếp lớp chỉ vì hết thời gian bảo lưu.
+>
+> Bạn nên xác nhận lại điều kiện và mẫu đơn với Ban Đào tạo vì đây là tài liệu tổng hợp, chưa đối chiếu văn bản gốc.

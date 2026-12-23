@@ -55,3 +55,18 @@ def test_corpus_codes_become_plain_words():
     assert public_wording("Theo kb_05_bao_luu__thamkhao_01.md, cần nộp đơn.") == "Theo tài liệu tổng hợp tham khảo, cần nộp đơn."
     unchanged = "Quy chế 2025 (QĐ 5445/QĐ-ĐHBK) Điều 16; mã SV20210001; xem chi tiết ... ở trên."
     assert public_wording(unchanged) == unchanged
+
+
+def test_a_mistyped_link_is_put_back_only_when_one_source_address_fits():
+    from app.skill_runtime.student_qa.links import repair_links
+    from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
+    base = "https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-"
+    context = f"[Nguồn: a.md | Thủ tục | Trang: {base}thu-tuc-bieu-mau]\nhttps://ctt.hust.edu.vn/a1 https://ctt.hust.edu.vn/b1"
+    assert repair_links(f"Xem [Sổ tay]({base}thu-thuc-bieu-mau).", context) == f"Xem [Sổ tay]({base}thu-tuc-bieu-mau)."
+    for kept in (f"{base}thu-tuc-bieu-mau",                                     # exact
+                 f"{base}thu-tuc-bieu-mau".replace("/69/", "/68/"),             # another article
+                 f"{base}thu-tuc-bieu-mau".replace("ctsv.", "ctt."),            # another site
+                 "https://ctt.hust.edu.vn/c1"):                                 # two addresses fit
+        assert repair_links(kept, context) == kept
+    summary = f"{GRAPH_HEADER}\n{base}thu-tuc-bieu-mau"
+    assert repair_links(f"{base}thu-thuc-bieu-mau", summary) == f"{base}thu-thuc-bieu-mau"

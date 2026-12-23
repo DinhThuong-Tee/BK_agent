@@ -23,7 +23,7 @@ from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
 from app.core.links import source_links
-from app.skill_runtime.student_qa.links import page_links, public_wording, restore_links, streamable
+from app.skill_runtime.student_qa.links import page_links, public_wording, repair_links, restore_links, streamable
 from app.skill_runtime.student_qa.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
                                                           EXTERNAL_NAME, FALLBACK_REASON, GRAPH_HEADER)
 
@@ -61,14 +61,17 @@ def answer_links(context: str, citations=()) -> list[str]:
     return source_links(passages, *(citation.url for citation in citations))
 
 
-# Said after a local or global question: the summary shows what to cover, only the passages are a source.
+# Said after a local or global question: the summary shows what to cover, only the passages are a source. The student
+# never sees the summary, so the answer must not talk about it either (it named "bản tổng hợp GraphRAG" on 2026-12-24).
+_SUMMARY_UNSAID = ("Điều chỉ có trong đó thì bỏ hẳn: không nêu, không nói là đã bỏ hay thiếu nguồn, và không nhắc tới "
+                   "\"bản tổng hợp\" hay \"GraphRAG\" trong câu trả lời.)")
 GRAPH_LED_NOTES = {
     RetrievalMode.LOCAL: ("\n(Ghi chú của hệ thống: câu hỏi về mối liên hệ. Nêu từng mối liên hệ mà các đoạn có nguồn ghi, "
-                          "kèm số Điều hoặc tên văn bản. Bản tổng hợp GraphRAG chỉ gợi ý nên xem gì; điều chỉ có trong đó "
-                          "thì không nêu.)"),
+                          "kèm số Điều hoặc tên văn bản. Bản tổng hợp GraphRAG chỉ gợi ý nên xem gì. ")
+                         + _SUMMARY_UNSAID,
     RetrievalMode.GLOBAL: ("\n(Ghi chú của hệ thống: câu hỏi cần cái nhìn toàn cảnh. Trình bày theo nhóm chủ đề, đủ các nhóm "
                            "mà các đoạn có nguồn nói tới, mỗi nhóm vài ý chính kèm số Điều hoặc tên văn bản. Bản tổng hợp "
-                           "GraphRAG chỉ gợi ý các nhóm; điều chỉ có trong đó thì không nêu.)"),
+                           "GraphRAG chỉ gợi ý các nhóm. ") + _SUMMARY_UNSAID,
 }
 
 
@@ -198,6 +201,7 @@ NGỮ CẢNH:
             content = self._ask_model(model, prompt)
             if content:
                 content = restore_links(content, context)  # the model decodes %20 and breaks links
+                content = repair_links(content, context)   # …or mistypes a letter of one
                 content = page_links(content, context)     # a form is answered with its page, not the file
                 content = public_wording(content)          # no corpus codes (THAM_KHAO, S011, kb_….md)
             if content:
