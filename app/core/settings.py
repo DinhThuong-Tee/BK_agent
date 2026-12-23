@@ -35,6 +35,9 @@ class AppSettings:
     embedding_model_dir: Path = (ROOT / ".cache" / "embeddings" / "models" /
                                  "multilingual-e5-small" / "614241f622f53c4eeff9890bdc4f31cfecc418b3" / "onnx")
     graph_enabled: bool = os.getenv("GRAPHRAG_ENABLED", "true").lower() == "true"
+    graph_global_enabled: bool = os.getenv("GRAPHRAG_GLOBAL_ENABLED", "true").lower() == "true"
+    # Leiden level global search reads: 0 has the fewest, broadest community reports (cheapest).
+    graph_global_level: int = int(os.getenv("GRAPHRAG_GLOBAL_LEVEL") or "0")
     agent_orchestrator_enabled: bool = os.getenv("AGENT_ORCHESTRATOR_ENABLED", "false").lower() == "true"
     # The agent loop as the chat's main path (docs/agent_main_path_plan.md 5e). On by default since 5g (owner,
     # 2026-12-08); AGENT_MAIN_PATH=false goes back to the old chain (keyword routes, intent model, skill selector).

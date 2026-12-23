@@ -34,7 +34,7 @@ def test_routing_or_content_change_changes_request_fingerprint(field, value):
 def test_same_request_id_with_different_mode_is_not_replayed(tmp_path):
     session, request_id = uuid4(), uuid4()
     first = ChatRequest(question='Điều kiện tốt nghiệp?', session_id=session, request_id=request_id, mode=RetrievalMode.LINEAR)
-    second = first.model_copy(update={'mode': RetrievalMode.GRAPH})
+    second = first.model_copy(update={'mode': RetrievalMode.LOCAL})
     result = reply('nguồn')
     result.retrieval.linear = True
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \

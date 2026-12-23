@@ -1,7 +1,7 @@
 """POST /retrieval: the passages of the regulations corpus that match a query, with their sources (SKILL.md).
 
-The same search the chat's regulations answer uses (``StudentAdvisoryService.search``: BM25 + local vectors, GraphRAG
-when the question router picks it), without the answer model: whoever calls it (another agent, a script, curl) writes
+The same search the chat's regulations answer uses (``StudentAdvisoryService.search``: linear, hybrid, local or global,
+as the question router picks), without the answer model: whoever calls it (another agent, a script, curl) writes
 its own answer from the passages and cites them. Read-only. Only this machine may call it, and no other website
 (``require_loopback_origin``); a body sent without ``Content-Type: application/json`` (``curl -d``) is read as JSON
 too, because a browser on another site cannot send it here without an Origin header, which is refused.
@@ -49,8 +49,10 @@ class Passage(BaseModel):
 
 class RetrievalResponse(BaseModel):
     query: str
-    found: bool = Field(description="Có ít nhất một đoạn có nguồn; False thì đừng trả lời như thể quy chế có nói")
-    mode: str = Field(description="linear (BM25 + vector), graph hoặc hybrid (có GraphRAG)")
+    found: bool = Field(description="Có đoạn có nguồn, hoặc (local, global) có bản tổng hợp chưa đối chiếu; "
+                                    "False thì đừng trả lời như thể quy chế có nói")
+    mode: str = Field(description="linear (BM25 + vector), hybrid (linear + GraphRAG local), local hoặc global "
+                                  "(chỉ GraphRAG, không có đoạn văn bản)")
     graph: bool
     graph_message: str | None = None
     passages: list[Passage]
@@ -96,7 +98,7 @@ def retrieve(query: str) -> RetrievalResponse:
     passages, graph_summary = split_context(searched.context)
     retrieval = searched.retrieval
     return RetrievalResponse(
-        query=query, found=bool(retrieval.linear and passages),
+        query=query, found=bool(passages if retrieval.linear else retrieval.answerable and graph_summary),
         mode=getattr(retrieval.selected_mode, "value", str(retrieval.selected_mode)),
         graph=retrieval.graph, graph_message=retrieval.graph_message, passages=passages,
         graph_summary=graph_summary, citations=searched.citations, seconds=round(time.monotonic() - started, 2))
@@ -149,7 +151,9 @@ def search_for_agent(query: str) -> dict:
     """What the agent loop's model sees: the passages, cut short, and a "found" line for its step."""
     found = retrieve(query)
     titles = list(dict.fromkeys(citation.title or citation.source for citation in found.citations))
-    detail = (f"{len(found.passages)} đoạn từ {len(titles)} văn bản: " + "; ".join(titles[:2])
+    # local and global have no passage: the model is given GraphRAG's text, marked unchecked by render().
+    summary = found.graph_summary if found.found and not found.passages else None
+    detail = f"Tổng hợp bằng GraphRAG {found.mode}" if summary else (f"{len(found.passages)} đoạn từ {len(titles)} văn bản: " + "; ".join(titles[:2])
               + (f" và {len(titles) - 2} văn bản khác" if len(titles) > 2 else "")) if found.found else \
         "Không thấy đoạn nào khớp trong quy chế"
     return {
@@ -159,4 +163,5 @@ def search_for_agent(query: str) -> dict:
         "sources": [{"title": citation.title or citation.source, "section": citation.section, "url": citation.url}
                     for citation in found.citations],
         "detail": detail,
+        **({"summary": summary} if summary else {}),
     }

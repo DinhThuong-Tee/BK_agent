@@ -119,7 +119,7 @@ def test_request_rejects_empty_and_oversized_input():
         ChatRequest(question='x' * 30001)
 
 
-@pytest.mark.parametrize('mode', [RetrievalMode.LINEAR, RetrievalMode.GRAPH, RetrievalMode.HYBRID])
+@pytest.mark.parametrize('mode', [RetrievalMode.LINEAR, RetrievalMode.LOCAL, RetrievalMode.HYBRID])
 def test_explicit_retrieval_mode_is_preserved(mode):
     assert QuestionRouter().plan('Điều kiện tốt nghiệp?', mode).mode is mode
 

@@ -1,4 +1,4 @@
-"""The Microsoft GraphRAG CLI as a child process: one query, a slot limit, a trimmed environment and a fallback
+"""The Microsoft GraphRAG CLI as a child process: one local or global query, a slot limit, a trimmed environment and a fallback
 model when the configured one fails fast. Split out of retrieval.py (BM25/LinearRAG) on 2026-12-08."""
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ import threading
 import time
 from pathlib import Path
 
+from app.core import progress
+
 logger = logging.getLogger(__name__)
 
 
@@ -23,6 +25,14 @@ GRAPH_TIMEOUT_SECONDS = 45
 GRAPH_MAX_CONCURRENT = 2
 GRAPH_QUEUE_SECONDS = 5
 _GRAPH_SLOTS = threading.BoundedSemaphore(GRAPH_MAX_CONCURRENT)
+# Global search reads every community report up to its level (measured at level 2: 161 model calls, ~1.85 M input
+# tokens, ~50 s; docs/search_modes_plan.md mục 4), so it gets a longer limit and a slot of its own. Under the 110 s
+# the MCP tool waits for POST /retrieval.
+GLOBAL_TIMEOUT_SECONDS = 100
+_GLOBAL_SLOTS = threading.BoundedSemaphore(1)
+CANCEL_POLL_SECONDS = 0.5
+# GraphRAG's own text when no community report was relevant (graphrag global_search_reduce_system_prompt).
+_NO_DATA = "I am sorry but I am unable to answer"
 # The child gets the OS basics and the variables settings.yaml names, not every secret of the app (review F140).
 _CHILD_ENV_NAMES = ("PATH", "PATHEXT", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "TEMP", "TMP", "TMPDIR",
                     "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "PROGRAMDATA", "LANG", "LC_ALL", "VIRTUAL_ENV",
@@ -64,6 +74,25 @@ def fallback_root(root: Path, temp: Path, model: str) -> Path:
     return temp
 
 
+def _run_cancellable(command: list[str], timeout: float, options: dict) -> subprocess.CompletedProcess:
+    """``subprocess.run`` that also ends the child when the student presses Dừng: a global query left running would
+    go on paying for its model calls."""
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **options) as child:
+        deadline = time.monotonic() + timeout
+        try:
+            while True:
+                progress.checkpoint()
+                try:
+                    out, err = child.communicate(timeout=CANCEL_POLL_SECONDS)
+                    return subprocess.CompletedProcess(command, child.returncode, out, err)
+                except subprocess.TimeoutExpired:
+                    if time.monotonic() >= deadline:
+                        raise
+        finally:
+            if child.poll() is None:
+                child.kill()
+
+
 class MicrosoftGraphRAGAdapter:
     """Calls the Microsoft GraphRAG CLI in a child process once its output index exists.
 
@@ -73,8 +102,10 @@ class MicrosoftGraphRAGAdapter:
     timeout that kills a stuck query, which asyncio.wait_for cannot do for blocking calls.
     """
 
-    def __init__(self, root: Path, output_dir: Path, enabled: bool) -> None:
+    def __init__(self, root: Path, output_dir: Path, enabled: bool, *, global_enabled: bool = True,
+                 global_level: int = 0) -> None:
         self.root, self.output_dir, self.enabled = root, output_dir, enabled
+        self.global_enabled, self.global_level = global_enabled, global_level
 
     def warm(self) -> bool:
         """Nothing to preload: each query runs in its own process."""
@@ -95,12 +126,18 @@ class MicrosoftGraphRAGAdapter:
     def ready(self) -> bool:
         return self.enabled and self.output_dir.exists() and any(self.output_dir.iterdir()) and self._executable() is not None
 
-    def query(self, question: str) -> tuple[str | None, str | None]:
+    def query(self, question: str, method: str = "local") -> tuple[str | None, str | None]:
+        """(GraphRAG's text, None) or (None, why not). ``method`` is "local" or "global"."""
         if not self.enabled:
             return None, self.DISABLED
         if not self.output_dir.exists() or not any(self.output_dir.iterdir()):
             return None, self.NO_INDEX
-        return self._query_with_fallback(question)
+        # A failed global query is not retried with a fallback model: it would pay for every map call twice.
+        answer, status = (self._query_cli(question, method="global") if method == "global"
+                          else self._query_with_fallback(question))
+        if answer is not None and (not answer or answer.startswith(_NO_DATA)):
+            return None, self.QUERY_FAILED
+        return answer, status
 
     # Shown to the student (RetrievalStatus.graph_message); the CLI's own error stays in the log, since its last
     # line can name local paths or configuration (plan item Q3).
@@ -111,37 +148,42 @@ class MicrosoftGraphRAGAdapter:
     TIMED_OUT = "GraphRAG không trả lời kịp; câu trả lời dựa trên các văn bản tìm được."
     BUSY = "GraphRAG đang bận với các câu hỏi khác; câu trả lời dựa trên các văn bản tìm được."
 
-    def _query_cli(self, question: str, root: Path | None = None) -> tuple[str | None, str | None]:
+    def _query_cli(self, question: str, root: Path | None = None,
+                   method: str = "local") -> tuple[str | None, str | None]:
         root = root or self.root
         executable = self._executable()
         if not executable:
             return None, self.NOT_INSTALLED
-        if not _GRAPH_SLOTS.acquire(timeout=GRAPH_QUEUE_SECONDS):
-            logger.warning("graphrag_query_busy max_concurrent=%s", GRAPH_MAX_CONCURRENT)
+        whole = method == "global"
+        slots, timeout = (_GLOBAL_SLOTS, GLOBAL_TIMEOUT_SECONDS) if whole else (_GRAPH_SLOTS, GRAPH_TIMEOUT_SECONDS)
+        if not slots.acquire(timeout=GRAPH_QUEUE_SECONDS):
+            logger.warning("graphrag_query_busy method=%s", method)
             return None, self.BUSY
         try:
-            completed = subprocess.run(
-                [
-                    executable, "query",
-                    "--root", str(root),
-                    "--data", str(self.output_dir),
-                    "--method", "local",
-                    "--response-type", GRAPH_RESPONSE_TYPE,
-                    "--", question,  # a question starting with "-" is still the question, not an option (Q4)
-                ],
-                cwd=self.root, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                env=graph_child_env(self.root), timeout=GRAPH_TIMEOUT_SECONDS, check=False,
+            command = [
+                executable, "query",
+                "--root", str(root),
+                "--data", str(self.output_dir),
+                "--method", method,
+                "--response-type", GRAPH_RESPONSE_TYPE,
+                *(["--community-level", str(self.global_level), "--no-dynamic-selection"] if whole else []),
+                "--", question,  # a question starting with "-" is still the question, not an option (Q4)
+            ]
+            options = dict(
+                cwd=self.root, text=True, encoding="utf-8", errors="replace", env=graph_child_env(self.root),
                 # the desktop app runs under pythonw (no console): without this every query opened a terminal window
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
+            completed = (_run_cancellable(command, timeout, options) if whole
+                         else subprocess.run(command, capture_output=True, timeout=timeout, check=False, **options))
         except subprocess.TimeoutExpired:
-            logger.warning("graphrag_query_timeout seconds=%s", GRAPH_TIMEOUT_SECONDS)
+            logger.warning("graphrag_query_timeout method=%s seconds=%s", method, timeout)
             return None, self.TIMED_OUT
         except OSError as exc:  # the CLI could not start; the BM25 answer must still be given (review F046)
             logger.warning("graphrag_query_start_failed error=%s", type(exc).__name__)
             return None, self.QUERY_FAILED
         finally:
-            _GRAPH_SLOTS.release()
+            slots.release()
         if completed.returncode:
             detail = (completed.stderr or completed.stdout).strip().splitlines()
             logger.warning("graphrag_query_failed returncode=%s detail=%s", completed.returncode,

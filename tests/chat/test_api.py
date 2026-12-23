@@ -30,6 +30,6 @@ def test_requested_mode_is_ignored_and_auto_is_used(monkeypatch) -> None:
 
     monkeypatch.setattr(service, "_generate", lambda question, context, previous=None: ("Câu trả lời kiểm thử", "test"))
     monkeypatch.setattr(service.graph, "enabled", False)
-    response = client.post("/v1/chat", json={"question": "Đơn phúc tra điểm nộp ở đâu?", "mode": "graph"})
+    response = client.post("/v1/chat", json={"question": "Đơn phúc tra điểm nộp ở đâu?", "mode": "local"})
     assert response.status_code == 200
     assert response.json()["retrieval"]["selected_mode"] != "graph"  # the router decided, not the client

@@ -62,7 +62,7 @@ def test_another_website_is_refused_and_bad_bodies_are_explained():
     assert reply.status_code == 403 and not search.called
     assert post(b"{'query': 'x'}")[0].status_code == 422  # single quotes are not JSON
     assert post(b'{"query": ""}')[0].status_code == 422
-    assert post(b'{"query": "x", "mode": "graph"}')[0].status_code == 422  # no mode: the app chooses
+    assert post(b'{"query": "x", "mode": "local"}')[0].status_code == 422  # no mode: the app chooses
 
 
 def test_nothing_found_says_so():

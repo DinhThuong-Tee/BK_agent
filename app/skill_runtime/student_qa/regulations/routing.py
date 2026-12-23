@@ -24,8 +24,11 @@ class QuestionRouter:
 
     Matching is on folded text (no diacritics) with whole words, so "hoc phi bao nhieu" routes like
     "học phí bao nhiêu". Every automatic plan includes the linear tier (BM25 + vectors, with
-    citations); GraphRAG is added when the question asks to relate or synthesise. A pure graph plan
-    is used only when the caller asks for it. Measured by tests/student_qa/test_student_qa_router.py.
+    citations) or GraphRAG alone. Order: an overview with no concrete lookup is global; a relationship
+    with no concrete lookup, asked as one question, is local; comparing or joining ideas is hybrid
+    (linear + local); a concrete lookup is linear; anything else is hybrid. The GraphRAG-only modes have
+    no citations, so a word asking for a concrete fact keeps a question out of them.
+    Measured by tests/student_qa/test_student_qa_router.py.
     """
 
     # Direct lookups: one authoritative passage answers them.
@@ -40,11 +43,18 @@ class QuestionRouter:
         "tính thế nào", "được tính", "chấm thế nào", "ra sao", "thế nào là", "làm gì", "học phần nào", "khóa nào",
         "áp dụng cho", "được miễn", "đạt chuẩn",
     )
-    # Relationship and synthesis: GraphRAG's entity/community context helps.
-    _graph = _words(
-        "so sánh", "khác nhau", "khác gì", "giống nhau", "liên quan", "ảnh hưởng", "tổng quan", "toàn bộ",
-        "tất cả các", "các đơn vị", "mối quan hệ", "kết hợp", "đồng thời", "trường hợp nào", "những trường hợp",
-        "vì sao", "tại sao", "lộ trình", "kế hoạch", "nên chọn", "ưu tiên", "tổng hợp", "lợi ích", "rủi ro",
+    # A picture of a whole area: GraphRAG global search over the community reports.
+    _overview = _words(
+        "tổng quan", "tổng hợp", "khái quát", "nhìn chung", "nói chung", "toàn bộ", "tất cả các", "các chủ đề",
+        "những chủ đề", "bức tranh chung",
+    )
+    # What one thing is connected to: GraphRAG local search over its entities.
+    _relation = _words("liên quan", "mối quan hệ", "quan hệ giữa", "gắn với những")
+    # Comparing or joining several ideas: cited passages plus GraphRAG local search.
+    _compare = _words(
+        "so sánh", "khác nhau", "khác gì", "giống nhau", "ảnh hưởng", "các đơn vị", "kết hợp", "đồng thời",
+        "trường hợp nào", "những trường hợp", "vì sao", "tại sao", "lộ trình", "kế hoạch", "nên chọn", "ưu tiên",
+        "lợi ích", "rủi ro",
     )
     # Two questions in one message.
     _second_question = re.compile(r"\?.*\S.*\?|;")
@@ -55,10 +65,15 @@ class QuestionRouter:
 
         text = " ".join(fold(question).split())
         direct = bool(self._direct.search(text))
-        graph = bool(self._graph.search(text))
+        overview = bool(self._overview.search(text))
+        relation = bool(self._relation.search(text))
         several = bool(self._second_question.search(question))
 
-        if graph or several:
+        if overview and not direct:
+            return RetrievalPlan(RetrievalMode.GLOBAL, "Câu hỏi tổng quan cả một mảng nên dùng GraphRAG global.")
+        if relation and not direct and not several:
+            return RetrievalPlan(RetrievalMode.LOCAL, "Câu hỏi về mối quan hệ quanh một đối tượng nên dùng GraphRAG local.")
+        if overview or relation or several or self._compare.search(text):
             return RetrievalPlan(
                 RetrievalMode.HYBRID,
                 "Câu hỏi cần liên kết hoặc tổng hợp nhiều ý nên dùng cả nguồn trực tiếp lẫn GraphRAG.",

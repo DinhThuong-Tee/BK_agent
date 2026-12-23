@@ -30,10 +30,10 @@ def test_quoted_keeps_the_question_short_on_a_word_boundary():
 def test_the_search_step_names_the_documents_it_found():
     cite = lambda title: SimpleNamespace(title=title, source="kb.md")
     searched = SimpleNamespace(citations=[cite("Quy chế đào tạo"), cite("Quy chế đào tạo"), cite("Sổ tay CTSV")],
-                               retrieval=SimpleNamespace(graph=True))
+                               retrieval=SimpleNamespace(graph=True, selected_mode="hybrid", selection_reason=""))
     assert found_detail(searched) == ("3 đoạn từ 2 văn bản: Quy chế đào tạo; Sổ tay CTSV"
                                       " · có thêm đồ thị tri thức (GraphRAG)")
-    assert found_detail(SimpleNamespace(citations=[], retrieval=SimpleNamespace(graph=False))).startswith("Không thấy")
+    assert found_detail(SimpleNamespace(citations=[], retrieval=SimpleNamespace(graph=False, selection_reason=""))).startswith("Không thấy")
 
 
 def test_task_steps_name_the_action_and_its_size():

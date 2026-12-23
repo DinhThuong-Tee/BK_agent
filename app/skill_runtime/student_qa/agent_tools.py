@@ -23,6 +23,8 @@ def _clean(value) -> str:
 def render(result: dict) -> str:
     if not result.get('found'):
         return 'Chưa tìm thấy căn cứ trong quy chế và văn bản của Trường cho câu này.'
+    if result.get('summary'):
+        return 'Tổng hợp từ đồ thị tri thức (chưa đối chiếu với văn bản gốc):\n\n' + result['summary']
     quotes = ['> ' + _clean(item['text'][:400]) for item in result.get('passages', [])[:3]]
     sources = ['• ' + _clean(item['title']) + ', ' + _clean(item['section']) + (f" ({item['url']})" if item.get('url') else '')
                for item in result.get('sources', [])[:6]]
@@ -49,10 +51,10 @@ def answer(goal: str, arguments: dict, attachment: str = '') -> ChatResponse:
     searched = recent_search(query) or service.search(query, RetrievalMode.AUTO)
     refused = ChatResponse(answer=NOT_FOUND, citations=[], retrieval=searched.retrieval, generated_by='no-retrieval',
                            task_status='needs_information', links=[])
-    if not searched.retrieval.linear and not attachment:
+    if not searched.retrieval.answerable and not attachment:
         return refused
     result = service.answer_searched(goal, searched, attachment=attachment or None)
-    if not searched.retrieval.linear and (not result.answer.strip() or result.generated_by == 'grounded-fallback'):
+    if not result.retrieval.answerable and (not result.answer.strip() or result.generated_by == 'grounded-fallback'):
         return refused  # only the file could answer, and no model read it
     result.actions.append({'type': 'builtin_skill', 'skill_id': 'student-qa'})
     if attachment and result.generated_by != 'grounded-fallback':

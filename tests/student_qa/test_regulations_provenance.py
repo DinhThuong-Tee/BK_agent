@@ -17,7 +17,7 @@ class RegulationsProvenanceTests(unittest.TestCase):
     def test_graph_summary_has_no_fabricated_citation(self):
         with TemporaryDirectory() as temp:
             tool = RegulationsSearchTool(LinearGraphRetriever(Path(temp)), GraphWithoutSources())
-            result = tool.search(RegulationSearchInput(query="So sánh các quy định", mode=RetrievalMode.GRAPH))
+            result = tool.search(RegulationSearchInput(query="So sánh các quy định", mode=RetrievalMode.LOCAL))
         self.assertTrue(result.context)
         self.assertEqual(result.citations, [])
         self.assertTrue(result.retrieval.graph)

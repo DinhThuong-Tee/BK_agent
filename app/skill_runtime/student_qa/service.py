@@ -10,7 +10,7 @@ OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests pat
 from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
-from app.schemas import ChatResponse, RetrievalMode
+from app.schemas import PURE_GRAPH_MODES, ChatResponse, RetrievalMode
 from app.core.settings import ROOT as PROJECT_ROOT, AppSettings
 from app.contracts.regulations import RegulationSearchInput
 from app.skill_runtime.student_qa.regulations import RegulationsSearchTool
@@ -25,7 +25,7 @@ from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegu
 from app.core.links import source_links
 from app.skill_runtime.student_qa.links import page_links, public_wording, restore_links, streamable
 from app.skill_runtime.student_qa.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
-                                                          EXTERNAL_NAME, GRAPH_HEADER)
+                                                          EXTERNAL_NAME, FALLBACK_REASON, GRAPH_HEADER)
 
 
 logger = logging.getLogger(__name__)
@@ -61,14 +61,23 @@ def answer_links(context: str, citations=()) -> list[str]:
     return source_links(passages, *(citation.url for citation in citations))
 
 
+# Said above an answer written by GraphRAG itself (local and global): no passage backs it.
+GRAPH_ANSWER_NOTE = ("_Tổng hợp tự động từ đồ thị tri thức (GraphRAG), chưa đối chiếu với văn bản gốc và không có "
+                     "trích dẫn. Hãy xác nhận số liệu, thời hạn với đơn vị phụ trách._")
+
+
 def found_detail(searched) -> str:
     """What the regulations search found, for its step line: "6 đoạn từ 2 văn bản: Quy chế đào tạo; Sổ tay CTSV"."""
     citations = searched.citations
+    if searched.retrieval.graph and searched.retrieval.selected_mode in PURE_GRAPH_MODES:
+        return f"Tổng hợp bằng GraphRAG {searched.retrieval.selected_mode.value}"
     if not citations:
         return "Không thấy đoạn nào khớp trong quy chế"
     titles = list(dict.fromkeys(citation.title or citation.source for citation in citations))
     shown = "; ".join(titles[:2]) + (f" và {len(titles) - 2} văn bản khác" if len(titles) > 2 else "")
     graph = " · có thêm đồ thị tri thức (GraphRAG)" if searched.retrieval.graph else ""
+    if searched.retrieval.selection_reason == FALLBACK_REASON:
+        graph = " · GraphRAG không trả lời được"
     return f"{len(citations)} đoạn từ {len(titles)} văn bản: {shown}{graph}"
 
 
@@ -111,6 +120,8 @@ ANSWER_RULES = """Trả lời câu hỏi về quy chế, thủ tục của Trư�
 class StudentAdvisoryService:
     """Combines deterministic evidence retrieval with a grounded answer model."""
 
+    router = QuestionRouter()  # stateless; an instance without __init__ (tests) still plans
+
     def __init__(self, config: AppSettings) -> None:
         self.config = config
         self.linear = LinearGraphRetriever(config.input_dir)
@@ -122,7 +133,9 @@ class StudentAdvisoryService:
             auto_build=(config.input_dir.resolve() == (PROJECT_ROOT / "input").resolve()
                         and config.embedding_index_path.resolve().is_relative_to(PROJECT_ROOT.resolve())),
         )
-        self.graph = MicrosoftGraphRAGAdapter(config.root, config.output_dir, config.graph_enabled)
+        self.graph = MicrosoftGraphRAGAdapter(config.root, config.output_dir, config.graph_enabled,
+                                              global_enabled=config.graph_global_enabled,
+                                              global_level=config.graph_global_level)
         self.router = QuestionRouter()
         self.regulations_tool = RegulationsSearchTool(
             self.retriever, self.graph, self.router, config.linear_top_k,
@@ -367,12 +380,30 @@ NGỮ CẢNH:
         # an accented question, so its words matched nothing and the topic was lost (review F010).
         restore = self.linear.restore_diacritics
         query = f"{restore(previous)} {restore(question)}" if previous else question
+        # A GraphRAG-only answer reads neither the student's file nor ANSWER_RULES: such a turn needs the answer model.
+        if (mode is RetrievalMode.AUTO and (attachment or steering or STEERING.search(question))
+                and self.router.plan(restore(query), mode).mode in PURE_GRAPH_MODES):
+            mode = RetrievalMode.HYBRID
         return self.answer_searched(question, self.search(query, mode), previous, attachment, steering)
+
+    def _graph_answer(self, searched) -> ChatResponse:
+        """The answer of a local or global question: GraphRAG's own text, with no citation and no clickable link."""
+        text = searched.context.partition(GRAPH_HEADER)[2].strip()
+        progress.detail(found_detail(searched))
+        report(progress.answer_title())
+        return ChatResponse(answer=f"{GRAPH_ANSWER_NOTE}\n\n{public_wording(text)}", citations=[],
+                            retrieval=searched.retrieval, links=[],
+                            generated_by=f"graphrag-{searched.retrieval.selected_mode.value}")
 
     def answer_searched(self, question: str, searched, previous: str | None = None,
                         attachment: str | None = None, steering: bool = False) -> ChatResponse:
         """The answer from a search already made: ``answer`` after its search, and the agent loop's finish after
         its search_regulations step (app/skill_runtime/student_qa/agent_tools.py), so the passages are not searched twice."""
+        if searched.retrieval.selected_mode in PURE_GRAPH_MODES and searched.retrieval.graph:
+            if not (attachment or steering or STEERING.search(question)):
+                return self._graph_answer(searched)
+            # The agent loop searched before the file or the steering was weighed: answer from passages instead.
+            searched = self.search(searched.query, RetrievalMode.LINEAR)
         # "Nghỉ học được không?": each reading's rules join the context, and the model answers them all (ambiguity.py).
         # A partly accented question ("nghi học được không") is read with its diacritics restored (skills review B).
         found = () if previous else (ambiguity.readings(question)

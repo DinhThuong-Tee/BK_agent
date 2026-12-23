@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from mcp_servers.core.errors import ErrorCode, ToolError
 
-UPSTREAM_TIMEOUT_S = 110  # BM25 and vectors take seconds, GraphRAG about 20 s more; under timeout_s (120)
+UPSTREAM_TIMEOUT_S = 110  # BM25 and vectors take seconds, GraphRAG local about 20 s more, global up to 100 s; under timeout_s (120)
 NOT_FOUND = "Kho văn bản quy chế không có đoạn nào khớp; đừng trả lời như thể quy chế có nói."
 
 

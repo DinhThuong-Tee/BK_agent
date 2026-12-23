@@ -3030,19 +3030,19 @@ export interface components {
          * RetrievalMode
          * @enum {string}
          */
-        RetrievalMode: "auto" | "linear" | "graph" | "hybrid";
+        RetrievalMode: "auto" | "linear" | "hybrid" | "local" | "global";
         /** RetrievalResponse */
         RetrievalResponse: {
             /** Query */
             query: string;
             /**
              * Found
-             * @description Có ít nhất một đoạn có nguồn; False thì đừng trả lời như thể quy chế có nói
+             * @description Có đoạn có nguồn, hoặc (local, global) có bản tổng hợp chưa đối chiếu; False thì đừng trả lời như thể quy chế có nói
              */
             found: boolean;
             /**
              * Mode
-             * @description linear (BM25 + vector), graph hoặc hybrid (có GraphRAG)
+             * @description linear (BM25 + vector), hybrid (linear + GraphRAG local), local hoặc global (chỉ GraphRAG, không có đoạn văn bản)
              */
             mode: string;
             /** Graph */

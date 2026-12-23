@@ -1,10 +1,11 @@
 """Retrieval-path choice for regulation questions (app/skill_runtime/student_qa/regulations/routing.py)."""
 import pytest
 
-from app.schemas import RetrievalMode
+from app.schemas import PURE_GRAPH_MODES, RetrievalMode
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 
-LINEAR, HYBRID, GRAPH = RetrievalMode.LINEAR, RetrievalMode.HYBRID, RetrievalMode.GRAPH
+LINEAR, HYBRID = RetrievalMode.LINEAR, RetrievalMode.HYBRID
+LOCAL, GLOBAL = RetrievalMode.LOCAL, RetrievalMode.GLOBAL
 
 CASES = [
     # Direct lookups: one passage answers them; no paid GraphRAG call.
@@ -39,7 +40,6 @@ CASES = [
     ("So sánh bảo lưu và thôi học", HYBRID),
     ("Vì sao em bị cảnh báo học tập?", HYBRID),
     ("Điểm rèn luyện ảnh hưởng gì đến học bổng?", HYBRID),
-    ("Tổng quan các đơn vị hỗ trợ sinh viên", HYBRID),
     ("Lộ trình học tiếng Anh cho K68 nên thế nào?", HYBRID),
     ("Học phí bao nhiêu? Hạn nộp khi nào?", HYBRID),             # two questions
     ("Bảo lưu khác gì với nghỉ học tạm thời", HYBRID),
@@ -50,6 +50,17 @@ CASES = [
     ("Tiếp nhận tạm thời vào chương trình Kỹ sư chuyên sâu có giống công nhận chính thức không?", HYBRID),
     ("Ban Đào tạo và Ban CTSV mỗi nơi hỗ trợ việc gì?", HYBRID),
     ("Trích sao bảng điểm khác bản sao văn bằng bảng điểm tốt nghiệp thế nào?", HYBRID),
+    # A picture of a whole area: GraphRAG global alone.
+    ("Tổng quan các đơn vị hỗ trợ sinh viên", GLOBAL),
+    ("Tổng quan các quy định về học bổng", GLOBAL),
+    ("tong hop giup minh quyen loi cua sinh vien", GLOBAL),
+    # What one thing is connected to: GraphRAG local alone.
+    ("Mối quan hệ giữa cảnh báo học tập và học bổng", LOCAL),
+    ("Điểm rèn luyện liên quan đến những gì", LOCAL),
+    # A concrete fact keeps a question out of the modes that cite nothing.
+    ("Tổng quan về học phí", HYBRID),
+    ("Phòng Đào tạo liên quan đến những thủ tục nào?", HYBRID),
+    ("Học bổng liên quan gì đến rèn luyện? Xét ra sao", HYBRID),
 ]
 
 
@@ -58,10 +69,12 @@ def test_auto_plan(question, expected):
     assert QuestionRouter().plan(question, RetrievalMode.AUTO).mode is expected
 
 
-def test_auto_never_drops_the_cited_sources():
-    assert all(QuestionRouter().plan(q, RetrievalMode.AUTO).mode is not GRAPH for q, _ in CASES)
+def test_only_overviews_and_relationships_go_without_cited_sources():
+    router = QuestionRouter()
+    for question, expected in CASES:
+        assert (router.plan(question, RetrievalMode.AUTO).mode in PURE_GRAPH_MODES) == (expected in (LOCAL, GLOBAL))
 
 
-@pytest.mark.parametrize("mode", [LINEAR, HYBRID, GRAPH])
+@pytest.mark.parametrize("mode", [LINEAR, HYBRID, LOCAL, GLOBAL])
 def test_explicit_mode_is_respected(mode):
     assert QuestionRouter().plan("So sánh bảo lưu và thôi học", mode).mode is mode

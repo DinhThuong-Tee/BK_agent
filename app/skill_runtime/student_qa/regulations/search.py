@@ -12,8 +12,9 @@ from dataclasses import replace
 from app.contracts.regulations import RegulationSearchInput, RegulationSearchResult
 from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
-from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
-from app.schemas import Citation, RetrievalMode, RetrievalStatus
+from app.skill_runtime.student_qa.regulations.routing import QuestionRouter, RetrievalPlan
+from app.schemas import PURE_GRAPH_MODES, Citation, RetrievalMode, RetrievalStatus
+from app.core import progress
 from app.core.persona.personalization import search_profile
 from app.core.pii import redact_user_text
 from app.core.routing_text import fold, rule_text
@@ -40,6 +41,9 @@ def readable(text: str) -> str:
 GRAPH_HEADER = ("[Microsoft GraphRAG — bản tổng hợp tự động, chưa đối chiếu với văn bản gốc; chỉ dùng điều "
                 "khớp với các đoạn có nguồn ở trên]")
 _DATA_REFS = re.compile(r"\s*\[Data:[^\]]*\]")
+# The plan of a GraphRAG-only question whose GraphRAG query gave nothing: it is answered from the passages.
+FALLBACK_REASON = "GraphRAG không trả lời được nên dùng các văn bản tìm được."
+GLOBAL_WAIT = "Đang tổng hợp toàn bộ đồ thị tri thức (khoảng 1 phút)"
 
 
 OFFICIAL_MINIMUM = 2     # official passages kept among the six given to the model
@@ -181,6 +185,9 @@ class RegulationsSearchTool:
         restore = getattr(self.bm25, "restore_diacritics", None)
         query = restore(raw_query) if restore else raw_query
         plan = self.router.plan(query, mode)
+        if (mode is RetrievalMode.AUTO and plan.mode is RetrievalMode.GLOBAL
+                and not getattr(self.graph, "global_enabled", True)):
+            plan = RetrievalPlan(RetrievalMode.HYBRID, "GraphRAG global đang tắt nên dùng hybrid.")
         use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
         selection = select_regulation_passages(
             query, self.linear, self.bm25, self.top_k,
@@ -222,7 +229,7 @@ class RegulationsSearchTool:
         query, plan, selection = (self._take_prefetched(request.query, request.mode)
                                   or self._passages(request.query, request.mode))
         use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
-        use_graph = plan.mode in {RetrievalMode.GRAPH, RetrievalMode.HYBRID}
+        use_graph = plan.mode is RetrievalMode.HYBRID or plan.mode in PURE_GRAPH_MODES
         linear_results = selection.context if selection else []
         if use_linear and not linear_results:
             # GraphRAG only adds to cited passages: without one, its unchecked summary would be the whole answer
@@ -231,7 +238,18 @@ class RegulationsSearchTool:
             graph_context, graph_status = None, "Không gọi GraphRAG vì không có đoạn văn bản nào khớp câu hỏi."
         else:
             names = getattr(self.bm25, "public_names", lambda text: [])(query)  # "Trần Đại Nghĩa" is a scholarship (#7)
-            graph_context, graph_status = self.graph.query(redact_user_text(query, keep=names)) if use_graph else (None, "GraphRAG không được dùng cho câu hỏi này.")
+            method = "global" if plan.mode is RetrievalMode.GLOBAL else "local"
+            if use_graph and method == "global":
+                progress.detail(GLOBAL_WAIT)
+            graph_context, graph_status = None, "GraphRAG không được dùng cho câu hỏi này."
+            if use_graph:
+                asked = redact_user_text(query, keep=names)
+                graph_context, graph_status = (self.graph.query(asked, "global") if method == "global"
+                                               else self.graph.query(asked))
+        if plan.mode in PURE_GRAPH_MODES and not graph_context:
+            _, _, selection = self._passages(request.query, RetrievalMode.LINEAR)
+            linear_results = selection.context if selection else []
+            plan = RetrievalPlan(RetrievalMode.LINEAR, FALLBACK_REASON)
         if graph_context:
             # The CLI returns free text without a verifiable source passage.
             graph_status = "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."

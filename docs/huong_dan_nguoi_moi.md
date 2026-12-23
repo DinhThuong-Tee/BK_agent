@@ -365,11 +365,12 @@ Mỗi đoạn mở đầu bằng ngữ cảnh: văn bản nào, áp dụng cho k
 3. **RRF** (Reciprocal Rank Fusion): gộp hai bảng xếp hạng theo **thứ hạng** (`1/(60 + hạng)`), vì hai loại điểm không
    cùng thang nên không cộng trực tiếp được.
 4. Vector chưa nạp xong hoặc lỗi thì **lùi về BM25**, người dùng vẫn được trả lời.
-5. **GraphRAG** được `QuestionRouter` (`routing.py`) thêm vào khi câu hỏi cần so sánh, liên kết. Bộ định tuyến dùng từ
-   khóa chứ không gọi LLM, để không tốn thêm tiền và giải thích được.
+5. `QuestionRouter` (`routing.py`) chia bốn chế độ bằng từ khóa (không gọi LLM): `linear` (tra cứu cụ thể), `hybrid`
+   (so sánh, nhiều ý: linear + GraphRAG local), `local` (quan hệ quanh một đối tượng) và `global` (tổng quan).
 
-**Bước C: trả lời** (`service.py`): không tìm được đoạn nào thì **từ chối**, không gọi model. Bản tổng hợp của GraphRAG
-không bao giờ là căn cứ duy nhất vì nó không trích được nguồn.
+**Bước C: trả lời** (`service.py`): không tìm được đoạn nào thì **từ chối**, không gọi model. Ở `hybrid`, bản tổng hợp của GraphRAG
+không bao giờ là căn cứ duy nhất vì nó không trích được nguồn. Riêng `local` và `global` trả thẳng chữ của GraphRAG,
+ghi rõ chưa đối chiếu; GraphRAG lỗi thì quay về `linear`.
 
 ### 7.8. Mô hình (`app/core/models/`)
 

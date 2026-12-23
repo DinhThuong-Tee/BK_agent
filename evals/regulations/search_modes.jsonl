@@ -1,0 +1,18 @@
+{"id":"g01","question":"Tổng quan các quy định về học bổng","intent":"global","keyword":true}
+{"id":"g02","question":"Tổng hợp giúp mình quyền lợi của sinh viên","intent":"global","keyword":true}
+{"id":"g03","question":"Khái quát quy chế đào tạo của Trường","intent":"global","keyword":true}
+{"id":"g04","question":"Cho mình bức tranh chung về đời sống sinh viên","intent":"global","keyword":true}
+{"id":"g05","question":"Toàn bộ những hỗ trợ tài chính cho sinh viên","intent":"global","keyword":false}
+{"id":"g06","question":"Nói chung Trường quản lý rèn luyện ra sao","intent":"global","keyword":false}
+{"id":"g07","question":"Tất cả các hoạt động ngoại khóa của Trường","intent":"global","keyword":true}
+{"id":"g08","question":"Các chủ đề chính trong sổ tay sinh viên","intent":"global","keyword":true}
+{"id":"g09","question":"Trường có những loại học bổng nào?","intent":"global","keyword":false}
+{"id":"g10","question":"Sinh viên được Trường hỗ trợ những mảng gì?","intent":"global","keyword":false}
+{"id":"l01","question":"Mối quan hệ giữa cảnh báo học tập và học bổng","intent":"local","keyword":true}
+{"id":"l02","question":"Điểm rèn luyện liên quan đến những gì","intent":"local","keyword":true}
+{"id":"l03","question":"Quan hệ giữa CPA và xếp hạng tốt nghiệp","intent":"local","keyword":true}
+{"id":"l04","question":"Ngoại ngữ đầu ra gắn với những học phần nào","intent":"local","keyword":false}
+{"id":"l05","question":"Ban Công tác sinh viên liên quan đến học bổng ra sao","intent":"local","keyword":false}
+{"id":"l06","question":"Đồ án tốt nghiệp liên quan tới thực tập","intent":"local","keyword":true}
+{"id":"l07","question":"Trung tâm Y tế Bách khoa dính với việc gì của sinh viên","intent":"local","keyword":false}
+{"id":"l08","question":"Kỷ luật sinh viên có liên quan tới điểm rèn luyện không","intent":"local","keyword":true}

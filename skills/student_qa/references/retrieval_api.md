@@ -43,8 +43,9 @@ Invoke-RestMethod http://127.0.0.1:8000/retrieval -Method Post -ContentType "app
 ```
 
 - Chỉ gọi được từ chính máy này; trang web khác bị từ chối (403).
-- `query`: câu hỏi nguyên văn của người dùng, 1–2000 ký tự. Không thêm chế độ: app tự chọn BM25 + vector, hay thêm
-  GraphRAG (chậm thêm khoảng 20 giây và tốn một lượt gọi model của GraphRAG).
+- `query`: câu hỏi nguyên văn của người dùng, 1–2000 ký tự. Không thêm chế độ: app tự chọn `linear`
+  (BM25 + vector), `hybrid` (thêm GraphRAG local, chậm thêm khoảng 20 giây), `local` hoặc `global` (chỉ GraphRAG;
+  global khoảng 30–60 giây và khoảng 10 lượt gọi model).
 
 ## Kết quả
 
@@ -63,6 +64,8 @@ Invoke-RestMethod http://127.0.0.1:8000/retrieval -Method Post -ContentType "app
 
 ## Dùng kết quả thế nào
 
+0. `mode` là `local` hoặc `global`: `passages` rỗng, nội dung nằm ở `graph_summary`; nói rõ là tổng hợp chưa đối
+   chiếu và không có nguồn trích dẫn.
 1. `found: false`: nói rõ chưa tìm thấy căn cứ trong quy chế và văn bản của Trường; không trả lời theo hiểu biết riêng.
 2. Chỉ nêu điều có trong `passages`; trích nguồn bằng `title`/`section`/`url` của `citations`. Không bịa số điều, số
    liệu hay đầu mối.

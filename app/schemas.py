@@ -10,8 +10,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 class RetrievalMode(StrEnum):
     AUTO = "auto"
     LINEAR = "linear"
-    GRAPH = "graph"
     HYBRID = "hybrid"
+    LOCAL = "local"
+    GLOBAL = "global"
+
+
+# GraphRAG alone: no passages, so no citations; GraphRAG's own text is the answer.
+PURE_GRAPH_MODES = frozenset({RetrievalMode.LOCAL, RetrievalMode.GLOBAL})
 
 
 class McpCallAnswer(BaseModel):
@@ -97,7 +102,7 @@ class ChatRequest(BaseModel):
     @field_validator("mode", mode="before")
     @classmethod
     def _always_auto(cls, value):
-        # Retrieval mode is not user-selectable: the router picks BM25, GraphRAG or both per question.
+        # Retrieval mode is not user-selectable: the router picks linear, hybrid, local or global per question.
         # The field stays so older clients that still send it are accepted; their value is ignored.
         return RetrievalMode.AUTO
 
@@ -156,6 +161,11 @@ class RetrievalStatus(BaseModel):
     graph_message: str | None = None
     selected_mode: RetrievalMode
     selection_reason: str
+
+    @property
+    def answerable(self) -> bool:
+        """There is something to answer from: cited passages, or GraphRAG's text in a GraphRAG-only mode."""
+        return self.linear or (self.graph and self.selected_mode in PURE_GRAPH_MODES)
 
 
 class ChatResponse(BaseModel):

@@ -13,8 +13,9 @@ tiếng Việt; agent tự chọn công cụ, làm nhiều bước, và hỏi b�
 
 ## Tính năng
 
-- **Hỏi đáp quy chế:** BM25 kết hợp vector E5 chạy trên máy, thêm GraphRAG cho câu cần liên kết nhiều nơi (khi đã
-  có chỉ mục đồ thị). Không tìm được nguồn thì từ chối trả lời.
+- **Hỏi đáp quy chế:** BM25 kết hợp vector E5 chạy trên máy, thêm GraphRAG local cho câu cần liên kết nhiều nơi.
+  Câu hỏi quan hệ hoặc tổng quan dùng riêng GraphRAG local/global (cần chỉ mục đồ thị; ghi rõ chưa đối chiếu, không
+  trích dẫn). Ngoài hai trường hợp đó, không tìm được nguồn thì từ chối trả lời.
 - **Lịch cá nhân:** đọc, tìm giờ rảnh, lập bản nháp, chép lên Google Calendar để được nhắc, xuất tệp `.ics`.
 - **Học tập:** tra thời khóa biểu, xem điểm và tiến độ trên cổng QLĐT, chuẩn bị đăng ký và hủy lớp.
 - **Đơn từ, tài liệu, dự án học tập:** mẫu đơn và thủ tục, đọc ảnh và tệp đính kèm, hỏi đáp trên tài liệu của bạn.

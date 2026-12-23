@@ -69,7 +69,7 @@ class RegulationPIIBoundaryTests(unittest.TestCase):
             service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
             with patch.object(service.graph, "query", return_value=(None, "test")) as graph_query:
                 service.regulations_tool.search(RegulationSearchInput(
-                    query="MSSV 2026123456 hỏi quy chế", mode=RetrievalMode.GRAPH,
+                    query="MSSV 2026123456 hỏi quy chế", mode=RetrievalMode.LOCAL,
                 ))
         self.assertNotIn("2026123456", graph_query.call_args.args[0])
 
