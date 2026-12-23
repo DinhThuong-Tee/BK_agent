@@ -16,13 +16,15 @@ from uuid import uuid4
 
 from app.core.tasks import intents as task_intents
 from app.core.tasks import intent_schema
+from app.core.clock import LOCAL_TZ
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.routing_text import rule_text
 from app.core.tasks.helpers import now_local, reply
 from mcp_servers.services.academic_registration import class_table, timetable
 from app.skill_runtime.academic_registration.qldt_portal import portal
 from app.skill_runtime.academic_registration.task_courses import CourseRegistrationMixin
-from mcp_servers.services.study_profile import course_checks
+from app.skill_runtime.personal_calendar import calendar_store
+from mcp_servers.services.study_profile import course_checks, private_graph, schedule_times
 
 logger = logging.getLogger(__name__)
 LABELS = {"registered": "đăng ký thành công", "already_registered": "đã đăng ký thành công từ trước", "full": "hết chỗ, không đăng ký được",
@@ -167,6 +169,43 @@ def registered_class_events(registered):
     return events
 
 
+def calendar_clashes(selection, by_class, term):
+    """One note for each selected class that overlaps an event saved on this computer ("Đi làm thêm" every Tuesday).
+
+    Advice, as a clash between two classes: the student decides on the card. A meeting without a time or weeks, or a
+    term whose school year has no plan in config/school_calendar.yaml, has no dates to compare and is left out;
+    Google is not read here. The class's own events ("Đưa TKB vào lịch") are not a clash."""
+    from app.core import school_calendar
+    from app.core.timeutil import period_span
+    year = school_calendar.year_of_term(term)
+    if year is None:
+        return []
+    saved = {event["id"]: event for event in [*private_graph.schedule(), *calendar_store.all_events()]}
+    notes = []
+    for entry in selection:
+        code, found = entry["class_code"], {}
+        for meeting in by_class.get(code, {}).get("meetings") or []:
+            weekday = WEEKDAYS.get(str(meeting.get("weekday", "")).upper())
+            # Periods without a session (sáng/chiều) do not say the time of day: no clash is claimed from them.
+            clock = meeting.get("clock") or (period_span(day_block(meeting)) if meeting.get("session") else None)
+            series = school_calendar.class_series(year, meeting.get("weeks") or [], [weekday]) if weekday is not None else None
+            if not clock or series is None:
+                continue
+            start, end = (datetime.strptime(value[:5], "%H:%M").time() for value in clock)
+            spans = [(datetime.combine(day, start, LOCAL_TZ), datetime.combine(day, end, LOCAL_TZ)) for day in series.dates]
+            for event in saved.values():
+                if str(event.get("class_code") or "") == code:
+                    continue
+                taken = schedule_times.readable_occurrences(event, spans[0][0], spans[-1][1])
+                hits = [left for left, right in taken if any(left < stop and right > begin for begin, stop in spans)]
+                if hits:
+                    found.setdefault(event.get("title") or "một lịch", set()).update(hits)
+        for title, hits in found.items():
+            more = f" và {len(hits) - 1} buổi khác" if len(hits) > 1 else ""
+            notes.append(f"Lớp {code} trùng giờ với “{clean(title)}” trong lịch cá nhân: {min(hits):%H:%M %d/%m/%Y}{more}.")
+    return notes
+
+
 def timetable_into_profile(intent, question, image_text):
     """A class table pasted or photographed for «ghi nhận» (study-profile) becomes class events read by code, with
     their teaching weeks, as for the calendar (hướng 1): the model's own class events for those rows are replaced, its
@@ -306,6 +345,7 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
                              + " hay bảng lớp bạn đã gửi, nên chưa lập bản nháp. Bạn kiểm tra lại mã lớp (6 chữ số) giúp mình; "
                              "nếu lớp có thật trên cổng, hãy dán hoặc chụp dòng lớp đó ở Bước 1 trên QLĐT.", "needs_information")
             notes.extend(class_table.check_selection(items, table, registered_rows(state, term)))
+            notes.extend(calendar_clashes(items, by_class, term))
             if not table:
                 notes.append("Chưa có thời khóa biểu hay bảng lớp nên chưa kiểm tra được lớp đầy, lớp TN và trùng lịch; cổng sẽ tự báo khi tích chọn.")
             courses = sorted({entry["course_code"] for entry in items if entry.get("course_code")})

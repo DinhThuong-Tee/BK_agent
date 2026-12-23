@@ -52,6 +52,10 @@ _UPPER_LETTERS = "".join(char for char in map(chr, range(0xC0, 0x1EFA)) if char.
 _LOWER_LETTERS = "".join(char for char in map(chr, range(0xDF, 0x1EFA)) if char.islower() and char.isalpha())
 _NAME_WORD = rf"[A-Z{_UPPER_LETTERS}][a-z{_LOWER_LETTERS}]+"
 _PERSON_NAME = re.compile(rf"\b(?:{_SURNAMES})(?:\s+{_NAME_WORD}){{1,4}}\b")
+# Places of the school named after a person: with the place word before it the name is not somebody's ("họp ở thư viện
+# Tạ Quang Bửu"). Without this an email the agent drafted read "thư viện [tên đã che]" (2026-12-22). An address ("ngõ 5
+# Tạ Quang Bửu") and the name alone are still hidden.
+_SCHOOL_PLACE = re.compile(r"(?i)(?<!\w)(?:thư\s+viện\s+tạ\s+quang\s+bửu|cổng\s+trần\s+đại\s+nghĩa)(?!\w)")
 # "em là Hà Thu Trang", "tên mình là trịnh văn hùng", "họ tên: Mai Anh": the cue marks a name of any surname,
 # or a known surname in lower case. The cue itself stays so the model still reads the sentence.
 _CUED_NAME = re.compile(
@@ -260,6 +264,12 @@ def redact_user_text(text: str, keep=()) -> str:
     return "".join(part if index % 2 else _redact_free_text(part) for index, part in enumerate(_UUID.split(text)))
 
 
+def _person(match: re.Match) -> str:
+    place = any(found.start() < match.start() and match.end() == found.end()
+                for found in _SCHOOL_PLACE.finditer(match.string))
+    return match.group(0) if place else "[tên đã che]"
+
+
 def _redact_free_text(text: str) -> str:
     text = _PASSWORD.sub(lambda match: match.group(1) + match.group(2) + "[bí mật đã che]", text)
     text = _CREDENTIAL.sub(lambda match: match.group(1) + match.group(2) + "[bí mật đã che]", text)
@@ -285,8 +295,8 @@ def _redact_free_text(text: str) -> str:
     text = _NAMED_SPEAKER.sub(lambda match: (match.group("start") or match.group("pre") or "") + "[tên đã che]", text)
     text = _FOLDED_FULL_NAME.sub("[tên đã che]", text)
     text = _FOLDED_LONE_NAME.sub(lambda match: (match.group("start") or match.group("pre") or "") + "[tên đã che]", text)
-    text = _PERSON_NAME_UPPER.sub("[tên đã che]", text)
-    return _PERSON_NAME.sub("[tên đã che]", text)
+    text = _PERSON_NAME_UPPER.sub(_person, text)
+    return _PERSON_NAME.sub(_person, text)
 
 
 def redact_user_data(value):

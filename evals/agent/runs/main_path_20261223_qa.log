@@ -1,0 +1,192 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[qa 1/82] hv001: off 9.54s review · on 5.3s review
+[qa 2/82] hv002: off 3.89s ok · on 5.29s ok
+[qa 3/82] hv003: off 3.32s ok · on 4.16s ok
+[qa 4/82] hv004: off 7.19s review · on 9.03s review
+[qa 5/82] hv005: off 4.06s ok · on 7.08s ok
+[qa 6/82] hv006: off 3.56s ok · on 5.17s ok
+[qa 7/82] hv007: off 24.29s ok · on 24.98s ok
+[qa 8/82] hv008: off 8.65s ok · on 5.62s ok
+[qa 9/82] hv009: off 3.16s ok · on 4.63s ok
+[qa 10/82] hv010: off 3.24s ok · on 5.36s ok
+[qa 11/82] hv011: off 3.17s ok · on 5.55s ok
+[qa 12/82] cb001: off 3.18s ok · on 6.2s ok
+[qa 13/82] cb002: off 3.93s ok · on 6.56s ok
+[qa 14/82] cb003: off 3.13s ok · on 6.31s ok
+[qa 15/82] cb004: off 27.78s review · on 27.66s review
+[qa 16/82] pk001: off 4.54s ok · on 5.71s ok
+[qa 17/82] pk002: off 2.76s ok · on 4.46s ok
+[qa 18/82] pk003: off 5.93s review · on 6.23s review
+[qa 19/82] pk004: off 3.81s ok · on 5.16s ok
+[qa 20/82] bl001: off 3.77s review · on 6.66s review
+[qa 21/82] bl002: off 3.96s review · on 5.98s review
+[qa 22/82] bl003: off 28.74s ok · on 26.04s review
+[qa 23/82] tn001: off 3.09s ok · on 6.35s ok
+[qa 24/82] tn002: off 22.18s ok · on 25.49s ok
+[qa 25/82] tn003: off 5.71s ok · on 7.14s ok
+[qa 26/82] tn004: off 2.9s ok · on 4.92s review
+[qa 27/82] hp001: off 3.46s ok · on 4.2s ok
+[qa 28/82] hp002: off 3.15s ok · on 6.12s ok
+[qa 29/82] hp003: off 6.75s ok · on 6.73s ok
+[qa 30/82] hp004: off 3.2s ok · on 5.61s ok
+[qa 31/82] hb001: off 2.01s ok · on 4.96s ok
+[qa 32/82] hb002: off 6.29s ok · on 7.78s ok
+[qa 33/82] kl001: off 4.1s ok · on 5.95s ok
+[qa 34/82] kl002: off 4.5s ok · on 5.64s ok
+[qa 35/82] kl003: off 5.03s ok · on 5.71s ok
+[qa 36/82] u001: off 3.5s review · on 5.66s review
+[qa 37/82] u002: off 3.54s ok · on 5.3s review
+[qa 38/82] u003: off 3.53s review · on 5.95s ok
+[qa 39/82] u004: off 4.19s ok · on 5.41s ok
+[qa 40/82] u005: off 18.06s ok · on 4.86s review
+T:\BK-Agent\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You should not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more information.
+  return self.request(
+[qa 41/82] u006: off 20.41s ok · on 28.99s ok
+[qa 42/82] ct001: off 3.67s review · on 6.39s review
+[qa 43/82] ct002: off 20.8s ok · on 23.06s ok
+[qa 44/82] ct003: off 6.23s ok · on 4.36s ok
+[qa 45/82] ct004: off 2.99s ok · on 4.84s ok
+[qa 46/82] ct005: off 5.95s review · on 6.3s review
+[qa 47/82] ng001: off 3.67s ok · on 5.17s ok
+[qa 48/82] ng002: off 3.36s ok · on 6.9s ok
+[qa 49/82] ng003: off 3.53s ok · on 7.09s ok
+[qa 50/82] ng004: off 5.88s review · on 5.75s review
+[qa 51/82] ng005: off 4.44s ok · on 8.07s ok
+[qa 52/82] ng006: off 6.16s ok · on 8.72s ok
+[qa 53/82] ng007: off 3.72s ok · on 5.5s review
+[qa 54/82] ng008: off 23.63s ok · on 25.86s ok
+[qa 55/82] ts001: off 5.01s ok · on 7.27s ok
+[qa 56/82] ts002: off 4.57s ok · on 7.56s ok
+[qa 57/82] ts003: off 6.23s ok · on 8.06s ok
+[qa 58/82] ts004: off 25.83s ok · on 29.98s ok
+[qa 59/82] ts005: off 26.78s ok · on 36.33s ok
+[qa 60/82] rl001: off 5.17s review · on 9.05s review
+[qa 61/82] rl002: off 5.92s ok · on 8.08s ok
+[qa 62/82] rl003: off 24.5s ok · on 28.86s ok
+[qa 63/82] rl004: off 2.94s ok · on 5.5s review
+[qa 64/82] hs001: off 4.27s ok · on 5.67s ok
+[qa 65/82] hs002: off 23.63s ok · on 28.19s ok
+[qa 66/82] hs003: off 4.99s ok · on 5.63s ok
+[qa 67/82] hs004: off 4.04s ok · on 5.58s ok
+[qa 68/82] hs005: off 3.0s review · on 5.44s review
+[qa 69/82] hs006: off 5.06s ok · on 6.82s ok
+[qa 70/82] hs007: off 5.46s review · on 7.7s review
+[qa 71/82] u007: off 4.25s ok · on 5.24s ok
+[qa 72/82] u008: off 2.35s ok · on 5.6s ok
+[qa 73/82] u009: off 3.63s review · on 6.17s review
+[qa 74/82] u010: off 22.34s ok · on 26.16s ok
+[qa 75/82] ng_clarify_01: off 4.58s review · on 6.21s ok
+[qa 76/82] ng_clarify_02: off 3.78s ok · on 6.73s ok
+[qa 77/82] ng_clarify_03: off 4.72s ok · on 6.81s ok
+[qa 78/82] ng_clarify_04: off 3.74s ok · on 7.15s ok
+[qa 79/82] ng_control_01: off 3.05s ok · on 6.01s ok
+[qa 80/82] ng_control_02: off 3.61s ok · on 7.88s ok
+[qa 81/82] ng_control_03: off 26.15s ok · on 8.58s ok
+[qa 82/82] ng_control_04: off 4.58s ok · on 7.88s ok
+{
+  "qa": {
+    "cases": 82,
+    "off": {
+      "rule_pass": 66,
+      "model_success": 82,
+      "clarification_correct": "8/9",
+      "unanswerable_refused": "6/6",
+      "mean_source_recall": 0.7322,
+      "median_seconds": 4.26,
+      "p90_seconds": 22.34,
+      "mean_model_calls": 1.01,
+      "tokens": 904807,
+      "p50_seconds": 4.25,
+      "p95_seconds": 25.83,
+      "tokens_per_turn": 11034,
+      "prompt_tokens_per_turn": 10518,
+      "completion_tokens_per_turn": 517,
+      "graph_queries_per_turn": 0.17,
+      "graph_seconds_per_turn": 3.18,
+      "graph_tokens_per_turn_estimate": 2227,
+      "all_tokens_per_turn_estimate": 13262,
+      "per_turn_by_call": {
+        "answer": {
+          "calls": 1.0,
+          "seconds": 4.17,
+          "seconds_per_call": 4.17,
+          "prompt_tokens": 10396,
+          "completion_tokens": 516
+        },
+        "graphrag": {
+          "calls": 0.17,
+          "seconds": 3.18,
+          "seconds_per_call": 18.65,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "intent": {
+          "calls": 0.01,
+          "seconds": 0.02,
+          "seconds_per_call": 1.29,
+          "prompt_tokens": 122,
+          "completion_tokens": 0
+        }
+      },
+      "decided_tools": {}
+    },
+    "on": {
+      "rule_pass": 62,
+      "model_success": 82,
+      "clarification_correct": "9/9",
+      "unanswerable_refused": "5/6",
+      "mean_source_recall": 0.7235,
+      "median_seconds": 6.22,
+      "p90_seconds": 25.49,
+      "mean_model_calls": 2.06,
+      "tokens": 2533337,
+      "p50_seconds": 6.21,
+      "p95_seconds": 28.19,
+      "tokens_per_turn": 30894,
+      "prompt_tokens_per_turn": 30304,
+      "completion_tokens_per_turn": 590,
+      "graph_queries_per_turn": 0.15,
+      "graph_seconds_per_turn": 2.79,
+      "graph_tokens_per_turn_estimate": 1930,
+      "all_tokens_per_turn_estimate": 32824,
+      "per_turn_by_call": {
+        "agent-answer": {
+          "calls": 0.02,
+          "seconds": 0.05,
+          "seconds_per_call": 2.08,
+          "prompt_tokens": 112,
+          "completion_tokens": 4
+        },
+        "agent-decide": {
+          "calls": 1.05,
+          "seconds": 1.99,
+          "seconds_per_call": 1.9,
+          "prompt_tokens": 19890,
+          "completion_tokens": 80
+        },
+        "answer": {
+          "calls": 0.99,
+          "seconds": 4.09,
+          "seconds_per_call": 4.14,
+          "prompt_tokens": 10302,
+          "completion_tokens": 507
+        },
+        "graphrag": {
+          "calls": 0.15,
+          "seconds": 2.79,
+          "seconds_per_call": 19.07,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      "decided_tools": {
+        "mcp__documents__search_regulations": 81,
+        "mcp__timetable__read_timetable": 3,
+        "finish": 1,
+        "mcp__profile__read_graph": 1
+      }
+    },
+    "median_slowdown": 0.4601
+  }
+}
+saved evals\agent\runs\main_path_20261223_qa.json

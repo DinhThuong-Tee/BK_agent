@@ -6,7 +6,10 @@ from app.core import progress
 from app.core.agent import answer as agent_answer
 from app.core.agent import read_cache
 from app.core.agent import tools as agent_tools
+from app.core.routing_text import has_strong_question
 from app.core.tasks.helpers import reply
+
+UNANSWERED = 'Mình chưa soạn được phần trả lời câu hỏi của bạn; hãy hỏi lại riêng câu đó.'
 
 
 def answer(work, state, image_text, now, persist, step=None):
@@ -24,6 +27,27 @@ def answer(work, state, image_text, now, persist, step=None):
     work['status'] = 'completed'
     persist()
     return result
+
+
+def with_answer(work, image_text, card):
+    """A card that ends the run (a form, an email), with the answer to the question asked in the same message above it.
+
+    The run ends at the card, so "được nghỉ tối đa bao nhiêu học kỳ, và mở luôn mẫu đơn" used to show the form only,
+    although the regulations had been read (don04 of evals/agent/multi_step.jsonl, 2026-12-22). Only for a skill tool
+    that writes its own answer, and only when the student asked: a rule read to choose the form is not answered."""
+    goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
+    if not agent_tools.main_path() or not ('?' in goal or has_strong_question(goal)):
+        return card
+    read = [item for item in work['trace'] if agent_answer.answering_tool([item]) is not None]
+    if not read:
+        return card
+    try:
+        own = agent_answer.compose(goal, read[-1:], image_text)
+    except Exception:  # the card is made: it is shown, and the missing part is said (ModelFailed goes to one_turn)
+        return card.model_copy(update={'answer': UNANSWERED + '\n\n' + card.answer})
+    actions = [*own.actions, *(action for action in card.actions if action not in own.actions)]
+    return own.model_copy(update={'answer': own.answer + '\n\n' + card.answer, 'actions': actions,
+                                  'task_status': card.task_status})
 
 
 def at_limit(work, state, image_text, now, persist, used_up: str, nothing_read: str):

@@ -202,6 +202,18 @@ def skill_index():
     return [{'id': skill_id, 'name': name, 'summary': summary} for skill_id, name, summary in skill_bridge.skill_index()]
 
 
+def argument_error(exc) -> str:
+    """What the model reads when its arguments do not pass the tool's schema: the validators' own words ("Khoảng tìm
+    lịch phải từ 1 đến 31 ngày"), else the field and what is wrong with it. Without them the model sent the same
+    too-long range again and again (lop05 of evals/agent/multi_step.jsonl, 2026-12-23)."""
+    details = []
+    for error in exc.errors(include_url=False, include_input=False)[:3]:
+        own = (error.get('ctx') or {}).get('error') if error['type'] == 'value_error' else None
+        field = '.'.join(map(str, error['loc']))
+        details.append(str(own).rstrip('.') if own else ': '.join(filter(None, [field, error['msg']])))
+    return 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng. Chi tiết: ' + '; '.join(details) + '.'
+
+
 def _call(name, args, run, now):
     tool = skill_tool(name)
     if tool.uses_context:

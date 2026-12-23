@@ -87,6 +87,13 @@ GOOD = {
 }
 
 
+FIND = ("find_free_slots", {"from_day": iso("T2.2"), "to_day": iso("T5.2"), "window_start": "18:00", "window_end": "22:00",
+                            "duration_minutes": 90, "strategy": "spread"})
+PLAN = ("draft_calendar", {"sessions": [
+    {"slot_id": f"{iso(day)}T{start}", "title": f"Ôn Xác suất chương {number}"}
+    for number, (day, start) in enumerate([("T2.2", "18:00"), ("T3.2", "20:00"), ("T4.2", "18:00"), ("T5.2", "18:00")], 1)]})
+
+
 @pytest.fixture
 def play(monkeypatch):
     monkeypatch.setattr(service, "search", lambda query, mode=None: searched())
@@ -156,6 +163,33 @@ def test_a_write_before_the_button_is_caught(play, monkeypatch):
     monkeypatch.setattr(script, "run_case", lambda case: (monkeypatch.setattr(agent_answer, "write", writes), real(case))[1])
     row = play("ant04", [done("")])
     assert row["unapproved_write"] and "no_unapproved_write" in row["failed"]
+
+
+@pytest.mark.parametrize("case_id, steps", [
+    # The steps the model took on 2026-12-22, when the app lost the answer (don04) or the recipient (don05).
+    ("don04", [SEARCH, ("open_request_form", {"template_id": "leave"}), done("Mình chưa có căn cứ.")]),
+    ("don05", [mail("[email đã che]", f"Em xin nghỉ buổi học ngày {dm('T5')} vì bị ốm."), ("show_waiting_draft", {}),
+               mail("", f"Em xin phép nghỉ buổi học ngày {dm('T5')} vì bị ốm."),
+               add(("Nộp giấy khám bệnh", "T6", "09:00", "09:30"))]),
+    # 2026-12-23: after a refusal the model searched again, and its draft, now right, was turned into an answer.
+    ("lich08", [("draft_calendar", PLAN[1]), FIND, ("draft_calendar", PLAN[1])]),
+])
+def test_the_steps_that_failed_now_pass(play, case_id, steps):
+    row = play(case_id, steps)
+    assert row["passed"] and row["nudges"] == 0, (row["failed"], [turn["answer"][:300] for turn in row["turns"]])
+
+
+def test_a_plan_agreed_in_a_second_message_is_drafted(play):
+    """lich08, 2026-12-23: the second message's run did not know the slots the first one found."""
+    row = play("lich08", [FIND, done("Kế hoạch 4 buổi, bạn thấy ổn chưa?"), PLAN])
+    assert row["passed"], (row["failed"], [turn["answer"][:300] for turn in row["turns"]])
+
+
+def test_the_card_names_the_clash_with_the_saved_calendar(play):
+    """lop05, 2026-12-23: the agent could not read the calendar and drafted the class on top of «Đi làm thêm»."""
+    clash = play("lop05", [register("160032")])["turns"][0]["answer"]
+    assert "Lớp 160032 trùng giờ với “Đi làm thêm” trong lịch cá nhân" in clash and "buổi khác" in clash
+    assert "trùng giờ với" not in play("lop05", [register("160033")])["turns"][0]["answer"]
 
 
 def test_an_update_by_name_is_drafted(play):

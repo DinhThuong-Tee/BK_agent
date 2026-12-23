@@ -18,6 +18,7 @@ from app.core.agent import calls as agent_calls
 from app.core.agent import prompt_builder
 from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
+from app.core.agent import rest as agent_rest
 from app.core.agent import run_end
 from app.core.agent import system_prompt
 from app.core.agent import tools as agent_tools
@@ -287,7 +288,8 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     # the run reads or answers; only a new draft replaces the run's own (the draft branch of _loop), and a draft of
     # other work is held by TaskAgent.execute when a new one opens. The calendar loop clears it here, as before.
     keep_draft = agent_tools.main_path()
-    if continuing and old and (open_draft or old.get('status') not in {'drafted', 'completed', 'cancelled'}):
+    the_rest = continuing and agent_rest.asked_for(user_text, old)  # of a run that ended at a card
+    if continuing and old and (open_draft or the_rest or old.get('status') not in {'drafted', 'completed', 'cancelled'}):
         if open_draft and not keep_draft:
             state['pending'] = None
         work = old
@@ -296,14 +298,17 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
         if (user_text and not (agent_calls.ANSWER.get() or {}).get('allow')  # «Cho phép một lần» is no new goal
                 and agent_questions.ANSWER.get() is None):  # nor is a question card's answer: it is the ask's result
             work['followup'] = user_text[:TURN_TEXT_LIMIT]
+        if the_rest and not open_draft:
+            agent_rest.resume(state, work, now)
         # Read-only observations can be recomputed; do not replay any terminal action.
         work['status'] = 'running'
     else:
         if not keep_draft:
             task_memory.archive_pending(state)
             state['pending'] = None
-        work = {'id': str(uuid4()), 'goal': user_text or intent.query, 'trace': [], 'status': 'running', 'scratch': {},
-                'started_at': now.isoformat()}
+        work = {'id': str(uuid4()), 'goal': user_text or intent.query, 'trace': [], 'status': 'running',
+                # What a tool kept (the free slots a plan was made of) serves the next message, "ok, lập lịch đi" (lich08).
+                'scratch': dict(old.get('scratch') or {}) if keep_draft else {}, 'started_at': now.isoformat()}
         if old:
             read_cache.keep(state, old, now)  # its reads serve the next questions (agent/read_cache.py)
             state['agent_run_history'] = [*state.get('agent_run_history', []),
@@ -344,7 +349,7 @@ def _answered_call(work, now, views, persist):
             except (ToolRetry, ValidationError) as exc:
                 traced.update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': name, 'arguments': call['arguments'],
-                              'error': str(exc) if isinstance(exc, ToolRetry) else 'Đầu vào không hợp lệ.'})
+                              'error': str(exc) if isinstance(exc, ToolRetry) else agent_tools.argument_error(exc)})
             else:
                 traced.update(output=tracing.content(result))
                 record(work, {'tool': name, 'arguments': call['arguments'], 'result': result})
@@ -422,8 +427,8 @@ def _extra_reads(decision, work, seen, note) -> list[tuple]:
             continue  # already read in this run: its result is in the observations
         try:
             arguments = tool.arguments.model_validate(extra.arguments)
-        except ValidationError:
-            record(work, {'tool': extra.tool, 'error': 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng.'}, note)
+        except ValidationError as exc:
+            record(work, {'tool': extra.tool, 'arguments': extra.arguments, 'error': agent_tools.argument_error(exc)}, note)
             continue
         seen.add(signature)
         calls.append((extra.tool, arguments, tracing.start(extra.tool, as_type='tool', input=tracing.content(
@@ -478,6 +483,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             'Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.'))
 
     tokens = 0  # this turn's decisions; a "tiếp tục" turn starts again from 0
+    refused = set()  # drafts a tool refused: the same call may run again once something new was read
     finish_now = False  # the previous read was marked last: finish without asking the model again
     # Main path: what does not change while the run goes on is read once (the conversation's transcript and the
     # earlier questions' reads: nothing in a run writes either); the steps only add observations.
@@ -543,7 +549,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             args = tool.arguments.model_validate(decision.arguments)
         except ValidationError as exc:
             tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
-            record(work, {'tool': decision.tool, 'error': 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng.'}, note)
+            record(work, {'tool': decision.tool, 'arguments': decision.arguments,
+                          'error': agent_tools.argument_error(exc)}, note)
             persist()
             continue
         if decision.tool == 'ask':
@@ -589,11 +596,14 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return result
         if agent_tools.drafts(decision.tool):  # draft_calendar, draft_registration, open_request_form: the run ends here
             try:
+                if repeated := agent_rest.refuse_repeat(work, decision.tool):
+                    raise ToolRetry(repeated)
                 with tracing.within(tool_trace[0]):
                     made = agent_tools.make_draft(decision.tool, args, work, now)
                 if made.intent is not None and made.intent.action == 'resume' and not state.get('pending'):
                     raise ToolRetry('Không có bản nháp nào đang chờ.')  # show_waiting_draft with nothing waiting
             except ToolRetry as exc:  # a slot that is not in the latest search: the model chooses again
+                refused.add(signature)
                 tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': decision.tool, 'arguments': args.model_dump(mode='json'), 'error': str(exc)}, note)
                 persist()
@@ -604,7 +614,8 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                 persist()
                 return reply(str(exc), 'needs_information')
             if made.intent is None:  # a card the skill shows itself (the form card): nothing waits in the TaskAgent
-                result = made.response
+                result = run_end.with_answer(work, image_text, made.response)
+                agent_rest.card_opened(work, decision.tool)
                 work['status'] = 'completed'
             elif made.intent.action == 'resume':
                 # show_waiting_draft: the waiting draft's card again, as "tiếp tục" typed; it is not replaced, and the
@@ -672,6 +683,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         persist()
         if outcomes[0][2] is not None:
             continue  # the decision's own read failed: the model chooses again
+        seen -= refused
         finish_now = (decision.last and not failed and decision.tool != 'skill_view' and agent_tools.main_path())
     if finish_now:  # the last step allowed was a read marked last: nothing is left but its answer
         return run_end.answer(work, state, image_text, now, persist)

@@ -147,8 +147,15 @@ trang, mọi con số ở Tóm tắt, Chương 1, 5, 6 khớp bảng Chương 4,
     `[email đã che]` và sinh viên ghi đúng một địa chỉ, `proposed_recipient` điền lại địa chỉ đó. Chưa đo lại.
   - 3 lần (`lich03`): `draft_calendar_change` không sửa được lịch cũ theo tên. Đã sửa sau lần đo:
     `task_calendar.resolve_named_update` tìm theo tên như khi xóa (một lịch thì sửa, nhiều lịch thì cho chọn số). Chưa
-    đo lại. Còn lại: lớp che đổi «Tạ Quang Bửu» trong thân thư thành `[tên đã che]`.
-  - 5 lần: tác tử quyết định sai (`don04` hai lần, `lop05` hai lần, `lich08` một lần).
+    đo lại. Lớp che đổi «Tạ Quang Bửu» trong thân thư thành `[tên đã che]`: đã sửa 2026-12-23 cho «thư viện Tạ Quang
+    Bửu» và «cổng Trần Đại Nghĩa».
+  - 5 lần: `lop05` hai lần, `lich08` một lần do tác tử quyết định sai; `don04` hai lần do run kết thúc ở thẻ mẫu đơn nên
+    kết quả tra quy chế không được trả lời. `don05` còn mất goal ở lượt «làm nốt phần còn lại». Hai lỗi sau đã sửa
+    2026-12-23 (`run_end.with_answer`, `agent/rest.py`).
+
+  **Đo lại 2026-12-23:** 64/72 (`evals/report/multi_step_20261223.md`). `lop05` và `lich08` sửa ngày 2026-12-24 (báo rõ
+  giới hạn 31 ngày, giữ giờ trống sang tin sau, ghi chú lớp trùng lịch cá nhân trên thẻ). Chạy riêng hai ca
+  này sau khi sửa: 6/6 lần đạt. Không cộng vào 64/72, vì 22 ca kia chưa chạy lại trên bản đã sửa.
 
   Hai lỗi của bộ đo: `seed_calendar` gieo lịch lặp thiếu `BYDAY` nên `lop05` thấy lịch trống; đã sửa, thêm test, chạy lại
   ca này 3 lần, ba dòng cũ ở `evals/agent/runs/multi_step_20261222_lop05_lich_gieo_loi.jsonl`. Mẫu `not_body` của `don02`

@@ -40,7 +40,7 @@ PLATFORM = {f"app.core.{name}" for name in (
     "guardrails", "memory.skill_lessons")} | {"app.chat_store", "app.chat_postgres"}
 ENGINE = {f"app.core.{name}" for name in (
     "chat.dispatcher", "tasks.task_agent", "tasks.intents", "tasks.intent_schema", "tasks.calendar_rules", "tasks.helpers", "tasks.memory", "tasks.gate", "tasks.session_locks", "tasks.advisory_memory",
-    "chat.follow_up", "chat.main_path", "agent.runtime", "agent.tools", "agent.prompt_builder", "agent.system_prompt", "agent.answer", "agent.mcp_tools", "agent.calls", "agent.questions", "agent.read_cache", "agent.run_end", "skills.bridge", "persona.identity",
+    "chat.follow_up", "chat.main_path", "agent.runtime", "agent.tools", "agent.prompt_builder", "agent.system_prompt", "agent.answer", "agent.mcp_tools", "agent.calls", "agent.questions", "agent.read_cache", "agent.rest", "agent.run_end", "skills.bridge", "persona.identity",
     "memory.context", "memory.tool", "memory.review", "memory.recall", "memory.dreaming", "memory.skill_review")}
 COMPOSITION = {"app.main", "app.web_routes", "app.core.desktop_routes", "app.core.chat.api", "app.core.chat.routes", "app.core.chat.commands",
                "app.core.models.routes", "app.core.persona.personalization_routes", "app.core.memory.routes", "app.core.mcp.routes", "app.core.mcp.server_page", "app.core.mcp.skill_api", "app.core.mcp.drafts",
@@ -50,7 +50,7 @@ PACKAGE_KINDS = {"contracts": "contracts", "db": "platform", "agent": "platform"
 # Skill folders that build on another skill. Keep it a DAG; the registry will own this list.
 SKILL_REQUIRES = {
     "personal_calendar": {"connections", "study_profile"},
-    "academic_registration": {"study_profile"},
+    "academic_registration": {"study_profile", "personal_calendar"},  # the draft names a clash with the saved calendar
     "academic_progress": {"study_profile", "academic_registration"},  # /tiendo reads QLĐT in its window
     "timetable_lookup": {"academic_registration", "wayfinding", "personal_calendar", "study_profile"},  # /homnay, /tkb xuất (.ics)
     "document_reader": {"study_projects"},

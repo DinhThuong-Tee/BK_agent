@@ -1,0 +1,1533 @@
+{
+  "started": "2026-12-23T23:25:34",
+  "part": "choice",
+  "limit": 60,
+  "start": 300,
+  "choice": {
+    "rows": [
+      {
+        "id": "sk-academic-registration-03",
+        "text": "Chọn giúp mình lớp IT1110, MI1114, PH1110 kỳ 20261 không trùng lịch",
+        "expect": "academic-registration",
+        "source": "skills/academic_registration/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "class_register",
+          "got": "academic-registration",
+          "seconds": 15.6,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.91,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "academic-registration"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "academic-registration",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-academic-registration-04",
+        "text": "Sinh viên năm 2 bị cảnh báo muốn đăng ký 24 tín chỉ có được không?",
+        "expect": "student-qa",
+        "source": "skills/academic_registration/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 1.6,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.41,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Sinh viên năm 2 bị cảnh báo học tập muốn đăng ký 24 tín chỉ có được không?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-academic-registration-05",
+        "text": "Soạn đơn rút học phần",
+        "expect": "student-requests",
+        "source": "skills/academic_registration/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.37,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "rút học phần"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-connections-01",
+        "text": "Kết nối Google Calendar",
+        "expect": "connections",
+        "source": "skills/connections/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "connections",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.31,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_connections",
+          "arguments": {
+            "page": "connections"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "connections",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-connections-02",
+        "text": "Telegram đã kết nối chưa?",
+        "expect": "personal-calendar",
+        "source": "skills/connections/references/cau_hoi_mau.md",
+        "why": "hỏi trạng thái kết nối: trả lời bằng tool reminder_channels của personal-calendar, không mở thẻ Kết nối (chủ dự án đổi nhãn từ connections, 2026-12-08)",
+        "off": {
+          "how": "code",
+          "got": "connections",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 1.82,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__reminder_channels",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-connections-04",
+        "text": "Làm sao kết nối wifi của trường?",
+        "expect": "student-qa",
+        "source": "skills/connections/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.08,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Làm sao kết nối wifi của trường?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-connections-05",
+        "text": "Xem lịch Google ngày mai",
+        "expect": "personal-calendar",
+        "source": "skills/connections/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_list",
+          "got": "personal-calendar",
+          "seconds": 1.62,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.19,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__read_schedule",
+          "arguments": {
+            "from_day": "2026-12-24",
+            "to_day": "2026-12-24",
+            "scope": "all"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-custom-skills-02",
+        "text": "Tắt skill study-plan",
+        "expect": "custom-skills",
+        "source": "skills/custom_skills/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "custom-skills",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.55,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_skills",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "custom-skills",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-custom-skills-03",
+        "text": "Làm sao cải thiện kỹ năng mềm?",
+        "expect": "student-qa",
+        "source": "skills/custom_skills/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.33,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Làm sao cải thiện kỹ năng mềm?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-document-reader-01",
+        "text": "Thêm các lớp này vào lịch giúp mình",
+        "expect": "document-reader",
+        "source": "skills/document_reader/references/cau_hoi_mau.md",
+        "state": "attachment",
+        "why": "kèm ảnh thời khóa biểu",
+        "skipped": "attachment"
+      },
+      {
+        "id": "sk-document-reader-02",
+        "text": "Tóm tắt giúp mình",
+        "expect": "document-reader",
+        "source": "skills/document_reader/references/cau_hoi_mau.md",
+        "state": "attachment",
+        "why": "kèm tệp thông báo",
+        "skipped": "attachment"
+      },
+      {
+        "id": "sk-document-reader-03",
+        "text": "Đọc thông báo học phí mới",
+        "expect": "student-qa",
+        "source": "skills/document_reader/references/cau_hoi_mau.md",
+        "why": "không kèm tệp",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 1.43,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.66,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "finish",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "none",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-personal-calendar-01",
+        "text": "Nhắc tôi 2h đi ngủ",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 1.93,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.53,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Đi ngủ",
+                "day": "2026-12-24",
+                "start": "02:00",
+                "duration_minutes": 30,
+                "category": "personal",
+                "event_kind": "appointment"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-02",
+        "text": "Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 3.88,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.44,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Trận bóng",
+                "day": "2026-12-24",
+                "start": "19:30",
+                "duration_minutes": 90,
+                "category": "personal",
+                "event_kind": "appointment",
+                "reminder_minutes": 30
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-03",
+        "text": "Thứ 3 hằng tuần 7h họp nhóm đến hết tháng 12",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 1.63,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.19,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Họp nhóm",
+                "day": "2026-12-29",
+                "start": "07:00",
+                "duration_minutes": 60,
+                "weekdays": [
+                  1
+                ],
+                "repeat_until": "2026-12-31"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-04",
+        "text": "Lịch tuần này của mình có gì?",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_list",
+          "got": "personal-calendar",
+          "seconds": 2.11,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.48,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__read_schedule",
+          "arguments": {
+            "from_day": "2026-12-21",
+            "to_day": "2026-12-27"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-05",
+        "text": "Buổi đó muộn hơn nửa tiếng",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 1.61,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.62,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "show_waiting_draft",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "student-workflows",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-personal-calendar-07",
+        "text": "Tạo lịch trên Google Calendar 14h thứ 6 gặp thầy",
+        "expect": "personal-calendar",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 2.23,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.04,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "calendar_provider": "google",
+            "events": [
+              {
+                "title": "Gặp thầy",
+                "day": "2026-12-25",
+                "start": "14:00",
+                "duration_minutes": 60
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-08",
+        "text": "Lịch thi cuối kỳ học kỳ này khi nào?",
+        "expect": "student-qa",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 3.0,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Lịch thi cuối kỳ học kỳ này khi nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-personal-calendar-09",
+        "text": "Tìm giúp mình giờ trống trong tuần để ôn thi 3 buổi",
+        "expect": "student-workflows",
+        "source": "skills/personal_calendar/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "agent_run",
+          "got": "personal-calendar",
+          "seconds": 1.34,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.97,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "exam-planning"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "exam-planning",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-qa-01",
+        "text": "Điều kiện xét tốt nghiệp là gì?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.6,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Điều kiện xét tốt nghiệp là gì?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-02",
+        "text": "Sinh viên bị cảnh báo học tập mức 1 được đăng ký tối đa bao nhiêu tín chỉ?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.87,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Sinh viên bị cảnh báo học tập mức 1 được đăng ký tối đa bao nhiêu tín chỉ?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-03",
+        "text": "Lớp học phần bị hủy vì không đủ sinh viên thì có bị tính đăng ký dưới mức tối thiểu không?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.06,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Lớp học phần bị hủy vì không đủ sinh viên thì có bị tính đăng ký dưới mức tối thiểu không?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-04",
+        "text": "Mang tài liệu vào phòng thi nhưng chưa dùng thì bị xử lý thế nào?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.12,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Mang tài liệu vào phòng thi nhưng chưa dùng thì bị xử lý thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-05",
+        "text": "Học phí kỳ này bao nhiêu, nộp hạn chót khi nào?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.02,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Học phí kỳ này bao nhiêu, nộp hạn chót khi nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-06",
+        "text": "Muốn bảo lưu thì cần giấy tờ gì, nộp ở đâu?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.54,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Bảo lưu kết quả học tập cần giấy tờ gì, nộp ở đâu?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-07",
+        "text": "Phòng Ban Đào tạo ở đâu?",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.68,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Phòng Ban Đào tạo ở đâu?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-08",
+        "text": "Em bị cảnh báo rồi",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 2.42,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 3.48,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "ask_user",
+          "arguments": {
+            "questions": [
+              {
+                "id": "muc_canh_bao",
+                "header": "Mức cảnh báo",
+                "question": "Bạn đang bị cảnh báo học tập ở mức nào?",
+                "type": "single_choice",
+                "options": [
+                  {
+                    "label": "Mức 1",
+                    "description": "Cảnh báo nhẹ nhất"
+                  },
+                  {
+                    "label": "Mức 2"
+                  },
+                  {
+                    "label": "Mức 3",
+                    "description": "Mức nặng nhất, có thể bị buộc thôi học"
+                  },
+                  {
+                    "label": "Chưa rõ mức",
+                    "description": "Chỉ biết là có cảnh báo"
+                  }
+                ]
+              },
+              {
+                "id": "can_gi",
+                "header": "Bạn cần gì",
+                "question": "Bạn muốn mình giúp gì lúc này?",
+                "type": "single_choice",
+                "options": [
+                  {
+                    "label": "Hiểu quy định cảnh báo",
+                    "description": "Điều kiện, hậu quả, cách hạ mức"
+                  },
+                  {
+                    "label": "Xem kết quả học tập hiện tại",
+                    "description": "CPA, tín chỉ, cảnh báo từng kỳ trên QLĐT"
+                  },
+                  {
+                    "label": "Cả hai"
+                  }
+                ]
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "<ask_user>",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-qa-09",
+        "text": "Đăng ký giùm bạn được không",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "why": "hỏi có được đăng ký hộ không",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 2.49,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.92,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "ask_user",
+          "arguments": {
+            "questions": [
+              {
+                "id": "mon_dang_ky",
+                "header": "Đăng ký lớp",
+                "question": "Bạn muốn mình lập bản nháp đăng ký lớp/học phần nào? Cho mình mã lớp (6 số) hoặc mã học phần, kèm kỳ nếu cần.",
+                "type": "text",
+                "placeholder": "Ví dụ: IT3080 kỳ 20261"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "<ask_user>",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-qa-10",
+        "text": "Muốn rút đơn thôi học",
+        "expect": "student-qa",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 1.33,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.78,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "rút đơn thôi học"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-qa-11",
+        "text": "Nhắc tôi nộp học phí 9h sáng mai",
+        "expect": "personal-calendar",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 1.72,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.21,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Nộp học phí",
+                "day": "2026-12-24",
+                "start": "09:00",
+                "duration_minutes": 30,
+                "category": "personal",
+                "event_kind": "deadline"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-12",
+        "text": "Soạn giúp mình đơn xin bảo lưu",
+        "expect": "student-requests",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.68,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "đơn xin bảo lưu kết quả học tập"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-qa-13",
+        "text": "Đăng ký giúp mình lớp 123456",
+        "expect": "academic-registration",
+        "source": "skills/student_qa/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "class_register",
+          "got": "academic-registration",
+          "seconds": 1.88,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.9,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__draft_registration",
+          "arguments": {
+            "kind": "class",
+            "operation": "register",
+            "items": [
+              {
+                "class_code": "123456"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "academic-registration",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-requests-02",
+        "text": "Viết email hỏi phòng đào tạo về học phí",
+        "expect": "student-requests",
+        "source": "skills/student_requests/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 4.72,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "hỏi phòng đào tạo về học phí"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-requests-03",
+        "text": "Làm đơn xin hoãn thi cuối kỳ",
+        "expect": "student-requests",
+        "source": "skills/student_requests/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 5.03,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "xin hoãn thi cuối kỳ"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-requests-04",
+        "text": "Bảo lưu cần những giấy tờ gì?",
+        "expect": "student-qa",
+        "source": "skills/student_requests/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.91,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Bảo lưu cần những giấy tờ gì?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-requests-05",
+        "text": "Mẫu đơn phúc tra điểm tải ở đâu?",
+        "expect": "student-qa",
+        "source": "skills/student_requests/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.47,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Mẫu đơn phúc tra điểm tải ở đâu?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-requests-06",
+        "text": "Phúc tra điểm mất bao lâu?",
+        "expect": "student-qa",
+        "source": "skills/student_requests/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.22,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Phúc tra điểm mất bao lâu?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-workflows-01",
+        "text": "Chốt",
+        "expect": "student-workflows",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "state": "pending",
+        "off": {
+          "how": "intent_model",
+          "action": "confirm",
+          "got": "student-workflows",
+          "seconds": 0.0,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 0.04,
+          "status_code": 200,
+          "how": "code",
+          "action": "confirm",
+          "got": "student-workflows",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-workflows-02",
+        "text": "Hủy bản nháp đó",
+        "expect": "student-workflows",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "state": "pending",
+        "off": {
+          "how": "intent_model",
+          "action": "cancel",
+          "got": "student-workflows",
+          "seconds": 2.42,
+          "model_calls": 2,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.77,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "show_waiting_draft",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "student-workflows",
+          "model_calls": 2,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-workflows-03",
+        "text": "Tiếp tục",
+        "expect": "student-workflows",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "state": "pending",
+        "off": {
+          "how": "intent_model",
+          "action": "resume",
+          "got": "student-workflows",
+          "seconds": 0.06,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 0.05,
+          "status_code": 200,
+          "how": "code",
+          "action": "resume",
+          "got": "student-workflows",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-student-workflows-04",
+        "text": "Các việc đang giữ là gì?",
+        "expect": "student-workflows",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.17,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "finish",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "none",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-workflows-05",
+        "text": "Tìm giúp mình 3 buổi trống trong tuần để ôn thi rồi đặt lịch",
+        "expect": "student-workflows",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "agent_run",
+          "got": "personal-calendar",
+          "seconds": 1.85,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.55,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "exam-planning"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "exam-planning",
+          "model_calls": 1,
+          "right": false
+        }
+      },
+      {
+        "id": "sk-student-workflows-06",
+        "text": "Nhắc tôi 14h30 mai nộp bài",
+        "expect": "personal-calendar",
+        "source": "skills/student_workflows/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 3.01,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.02,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Nộp bài",
+                "day": "2026-12-24",
+                "start": "14:30",
+                "duration_minutes": 30,
+                "event_kind": "deadline",
+                "category": "study"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-profile-01",
+        "text": "Lưu giúp mình: IT1110 điểm B+, 4 tín chỉ",
+        "expect": "study-profile",
+        "source": "skills/study_profile/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "index_document",
+          "got": "study-profile",
+          "seconds": 1.94,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.98,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__profile__read_graph",
+          "arguments": {
+            "query": "IT1110"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "study-profile",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-profile-02",
+        "text": "Mình đã qua những môn nào?",
+        "expect": "study-profile",
+        "source": "skills/study_profile/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "graph_query",
+          "got": "study-profile",
+          "seconds": 0.0,
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.88,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__profile__read_graph",
+          "arguments": {
+            "query": ""
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "study-profile",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-profile-03",
+        "text": "MI1114 là tiên quyết của MI1124, ghi lại giúp mình",
+        "expect": "study-profile",
+        "source": "skills/study_profile/references/cau_hoi_mau.md",
+        "off": {
+          "how": "intent_model",
+          "action": "index_document",
+          "got": "study-profile",
+          "seconds": 1.73,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.12,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__profile__read_graph",
+          "arguments": {
+            "query": "MI1114"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "study-profile",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-profile-04",
+        "text": "Điểm B+ quy ra thang 4 là bao nhiêu?",
+        "expect": "student-qa",
+        "source": "skills/study_profile/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.44,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Điểm B+ quy ra thang 4 là bao nhiêu?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-projects-01",
+        "text": "Tạo dự án đồ án tốt nghiệp",
+        "expect": "study-projects",
+        "source": "skills/study_projects/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "study-projects",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.73,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_projects",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "study-projects",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-projects-02",
+        "text": "Mở danh sách dự án của mình",
+        "expect": "study-projects",
+        "source": "skills/study_projects/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "study-projects",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.46,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_projects",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "study-projects",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "sk-study-projects-03",
+        "text": "Điều kiện làm đồ án tốt nghiệp là gì?",
+        "expect": "student-qa",
+        "source": "skills/study_projects/references/cau_hoi_mau.md",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.76,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Điều kiện làm đồ án tốt nghiệp là gì?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      }
+    ],
+    "summary": {
+      "cases": 49,
+      "skipped": 2,
+      "off": {
+        "right": 44,
+        "rate": 0.898,
+        "model_calls": 24,
+        "errors": 0
+      },
+      "on": {
+        "right": 41,
+        "rate": 0.8367,
+        "model_calls": 50,
+        "errors": 0
+      },
+      "by_expected": {
+        "academic-registration": {
+          "total": 2,
+          "off": 2,
+          "on": 2
+        },
+        "connections": {
+          "total": 1,
+          "off": 1,
+          "on": 1
+        },
+        "custom-skills": {
+          "total": 1,
+          "off": 1,
+          "on": 1
+        },
+        "personal-calendar": {
+          "total": 10,
+          "off": 8,
+          "on": 9
+        },
+        "student-qa": {
+          "total": 20,
+          "off": 20,
+          "on": 16
+        },
+        "student-requests": {
+          "total": 4,
+          "off": 4,
+          "on": 4
+        },
+        "student-workflows": {
+          "total": 6,
+          "off": 3,
+          "on": 3
+        },
+        "study-profile": {
+          "total": 3,
+          "off": 3,
+          "on": 3
+        },
+        "study-projects": {
+          "total": 2,
+          "off": 2,
+          "on": 2
+        }
+      },
+      "on_tools": {
+        "skill_view": 3,
+        "mcp__documents__search_regulations": 16,
+        "open_request_form": 5,
+        "open_connections": 1,
+        "mcp__calendar__reminder_channels": 1,
+        "mcp__calendar__read_schedule": 2,
+        "open_skills": 1,
+        "finish": 2,
+        "mcp__calendar__draft_calendar_change": 6,
+        "show_waiting_draft": 2,
+        "ask_user": 2,
+        "mcp__timetable__draft_registration": 1,
+        "code": 2,
+        "mcp__profile__read_graph": 3,
+        "open_projects": 2
+      }
+    }
+  },
+  "finished": "2026-12-23T23:28:35"
+}

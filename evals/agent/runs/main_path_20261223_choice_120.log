@@ -1,0 +1,132 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[choice 121/180] fm22: expect student-requests · off student-requests · on student-requests
+[choice 122/180] fm23: expect student-requests · off student-requests · on student-requests
+[choice 123/180] fm24: expect student-requests · off student-requests · on student-requests
+[choice 124/180] fm25: expect student-requests · off student-requests · on student-requests
+[choice 125/180] fm26: expect student-requests · off student-requests · on student-requests
+[choice 126/180] fm27: expect student-requests · off student-requests · on student-requests
+[choice 127/180] fm28: expect student-requests · off student-requests · on student-requests
+[choice 128/180] fm29: expect student-requests · off student-requests · on student-requests
+[choice 129/180] fm30: expect student-qa · off student-qa · on student-qa
+[choice 130/180] dn01: expect student-qa · off personal-calendar · on personal-calendar
+[choice 131/180] dn02: expect student-qa · off ask · on personal-calendar
+[choice 132/180] dn03: expect student-qa · off personal-calendar · on <ask_user>
+[choice 133/180] dn04: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 134/180] dn05: expect student-qa · off student-qa · on student-qa
+[choice 135/180] dn06: expect student-requests · off student-requests · on student-requests
+[choice 136/180] rt02: expect student-qa · off student-qa · on student-qa
+[choice 137/180] rt04: expect student-qa · off student-qa · on student-qa
+[choice 138/180] rt09: expect student-qa · off student-qa · on student-qa
+[choice 139/180] rt12: expect student-qa · off student-qa · on connections
+[choice 140/180] wf01: expect wayfinding · off wayfinding · on wayfinding
+[choice 141/180] wf02: expect wayfinding · off wayfinding · on wayfinding
+[choice 142/180] wf03: expect wayfinding · off wayfinding · on wayfinding
+[choice 143/180] wf04: expect wayfinding · off wayfinding · on wayfinding
+[choice 144/180] wf05: expect wayfinding · off wayfinding · on wayfinding
+[choice 145/180] wf06: expect wayfinding · off wayfinding · on wayfinding
+[choice 146/180] wf07: expect wayfinding · off wayfinding · on wayfinding
+[choice 147/180] wf08: expect wayfinding · off wayfinding · on wayfinding
+[choice 148/180] wf09: expect wayfinding · off wayfinding · on wayfinding
+[choice 149/180] wf10: expect wayfinding · off wayfinding · on wayfinding
+[choice 150/180] wf11: expect wayfinding · off wayfinding · on wayfinding
+[choice 151/180] wf12: expect wayfinding · off wayfinding · on wayfinding
+[choice 152/180] wfn01: expect student-qa · off student-qa · on student-qa
+[choice 153/180] wfn02: expect student-qa · off student-qa · on student-qa
+[choice 154/180] wfn03: expect student-qa · off student-qa · on student-qa
+[choice 155/180] wfn04: expect student-qa · off student-qa · on student-qa
+[choice 156/180] wfn05: expect student-qa · off student-qa · on student-qa
+[choice 157/180] wfn06: expect student-qa · off ask · on timetable-lookup
+[choice 158/180] wfn07: expect student-qa · off student-qa · on student-qa
+[choice 159/180] wfn08: expect student-qa · off student-qa · on student-qa
+[choice 160/180] wfn09: expect student-qa · off student-qa · on wayfinding
+[choice 161/180] h001: expect study-projects · off study-projects · on study-projects
+[choice 162/180] h002: expect study-projects · off study-projects · on study-projects
+[choice 163/180] h003: expect study-projects · off study-projects · on study-projects
+[choice 164/180] h004: expect study-projects · off study-projects · on study-projects
+[choice 165/180] h005: expect study-projects · off study-projects · on study-projects
+[choice 166/180] h006: expect study-projects · off study-projects · on study-projects
+[choice 167/180] h007: expect study-projects · off study-projects · on study-projects
+[choice 168/180] h008: expect study-projects · off study-projects · on study-projects
+[choice 169/180] h009: expect custom-skills · off custom-skills · on custom-skills
+[choice 170/180] h010: expect custom-skills · off custom-skills · on custom-skills
+[choice 171/180] h011: expect custom-skills · off custom-skills · on custom-skills
+[choice 172/180] h012: expect custom-skills · off custom-skills · on custom-skills
+[choice 173/180] h013: expect custom-skills · off custom-skills · on custom-skills
+[choice 174/180] h014: expect custom-skills · off custom-skills · on custom-skills
+[choice 175/180] h015: expect personal-calendar · off connections · on personal-calendar
+[choice 176/180] h016: expect connections · off connections · on connections
+[choice 177/180] h017: expect connections · off connections · on connections
+[choice 178/180] h018: expect personal-calendar · off connections · on connections
+[choice 179/180] h019: expect personal-calendar · off connections · on personal-calendar
+[choice 180/180] h020: expect personal-calendar · off connections · on personal-calendar
+{
+  "choice": {
+    "cases": 60,
+    "skipped": 0,
+    "off": {
+      "right": 52,
+      "rate": 0.8667,
+      "model_calls": 6,
+      "errors": 0
+    },
+    "on": {
+      "right": 53,
+      "rate": 0.8833,
+      "model_calls": 60,
+      "errors": 0
+    },
+    "by_expected": {
+      "connections": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      },
+      "custom-skills": {
+        "total": 6,
+        "off": 6,
+        "on": 6
+      },
+      "personal-calendar": {
+        "total": 5,
+        "off": 1,
+        "on": 4
+      },
+      "student-qa": {
+        "total": 18,
+        "off": 14,
+        "on": 12
+      },
+      "student-requests": {
+        "total": 9,
+        "off": 9,
+        "on": 9
+      },
+      "study-projects": {
+        "total": 8,
+        "off": 8,
+        "on": 8
+      },
+      "wayfinding": {
+        "total": 12,
+        "off": 12,
+        "on": 12
+      }
+    },
+    "on_tools": {
+      "open_request_form": 7,
+      "compose_message": 2,
+      "mcp__documents__search_regulations": 12,
+      "mcp__calendar__draft_calendar_change": 3,
+      "ask_user": 1,
+      "open_connections": 4,
+      "show_directions": 13,
+      "mcp__timetable__read_portal_timetable": 1,
+      "open_projects": 6,
+      "mcp__documents__list_projects": 2,
+      "mcp__system__list_user_skills": 3,
+      "open_skills": 3,
+      "mcp__calendar__reminder_channels": 3
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261223_choice_120.json

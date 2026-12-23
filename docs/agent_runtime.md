@@ -44,6 +44,11 @@ Chạm trần giây, bước hay token (`agent/run_end.py`, 2026-12-19): đã đ
 (`partial`), run vẫn là `paused_limit` để «tiếp tục»; kết quả đọc có `last` hoặc bước `finish` thì trả lời như thường
 và run `completed`. Chưa đọc được gì thì chỉ báo chạm trần như trước.
 
+Một tin hai việc (2026-12-23): thẻ thư hoặc mẫu đơn kết thúc run, nên có hai cách giữ việc còn lại. Tin có câu hỏi và
+run đã tra quy chế thì câu trả lời có nguồn đứng trên thẻ (`run_end.with_answer`, thêm một lần gọi model trả lời).
+Tin sau là «làm nốt phần còn lại» thì run cũ chạy tiếp với goal ban đầu (`agent/rest.py`); thẻ thư hoặc mẫu đơn đã mở
+bị từ chối một lần nếu model gọi lại. «tiếp tục» vẫn như cũ.
+
 `AGENT_MAIN_PATH` mặc định bật từ 2026-12-08 (bước 5g); đặt `false` để quay về chuỗi cũ. Khi bật, vòng agent là đường chính của chat (`app/core/chat/main_path.py`, giai đoạn 5e): mọi tin
 nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/hoi`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng
 code; bản nháp đang chờ được giữ khi agent trả lời câu chen giữa. Tool `use_user_skill` chạy skill mở rộng qua
@@ -76,6 +81,9 @@ Mọi sự kiện vẫn qua kiểm tra trùng lịch của TaskAgent trước kh
 Phạm vi mặc định là lịch học/cá nhân đã lưu trên máy; không coi lịch chưa nhập là
 đã biết. `scope=all` yêu cầu đọc thêm Google đã kết nối, báo lỗi nếu chưa kết nối.
 Tìm tối đa 31 ngày, 12 gợi ý đầu tiên, lưới giờ 30 phút trong khung được yêu cầu.
+Tham số sai schema thì model đọc được lý do cụ thể (`agent/tools.argument_error`), không kèm giá trị đã gửi.
+Trên đường chính, giờ trống tìm ở tin trước vẫn dùng được khi sinh viên đồng ý ở tin sau; `draft_calendar` đọc lại lịch
+trước khi lập bảng. Bản nháp bị từ chối được gửi lại y hệt sau khi run đọc thêm được dữ liệu.
 Chưa tìm khoảng qua nửa đêm. Lịch lặp và các lần lặp bị loại trừ được tính từ dữ liệu thật.
 
 Mỗi lượt tối đa 6 bước và ngân sách điều phối 90 giây, giới hạn timeout cho từng

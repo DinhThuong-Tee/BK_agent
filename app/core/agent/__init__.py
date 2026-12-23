@@ -10,6 +10,7 @@
 - ``calls``: the «Cho phép một lần» card of an ask-first tool, and the student's answer to it.
 - ``questions``: the main path's ``ask_user`` question card (human in the loop), its answers and their checks.
 - ``read_cache``: the reads of the conversation's earlier questions, kept for its next ones.
+- ``rest``: «làm nốt phần còn lại» after a run that ended at a card.
 
 Import the module you need; this package re-exports nothing.
 """

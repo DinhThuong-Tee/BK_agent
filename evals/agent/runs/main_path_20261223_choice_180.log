@@ -1,0 +1,126 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[choice 181/240] h021: expect personal-calendar · off connections · on personal-calendar
+[choice 182/240] h022: expect connections · off connections · on personal-calendar
+[choice 183/240] h023: expect student-requests · off student-requests · on student-requests
+[choice 184/240] h024: expect student-requests · off student-requests · on student-requests
+[choice 185/240] h025: expect student-requests · off student-requests · on student-requests
+[choice 186/240] h026: expect student-requests · off student-requests · on student-requests
+[choice 187/240] h027: expect student-requests · off student-requests · on student-requests
+[choice 188/240] h028: expect student-requests · off student-requests · on student-requests
+[choice 189/240] h029: expect student-requests · off student-requests · on student-requests
+[choice 190/240] h030: expect student-requests · off student-requests · on student-requests
+[choice 191/240] h031: expect student-requests · off student-requests · on student-requests
+[choice 192/240] h032: expect student-requests · off student-requests · on student-requests
+[choice 193/240] h033: expect student-requests · off student-requests · on student-requests
+[choice 194/240] h034: expect student-requests · off student-requests · on student-requests
+[choice 195/240] h035: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 196/240] h036: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 197/240] h037: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 198/240] h038: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 199/240] h039: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 200/240] h040: expect academic-registration · off academic-registration · on academic-registration
+[choice 201/240] h041: expect academic-registration · off academic-registration · on academic-registration
+[choice 202/240] h042: expect study-profile · off study-profile · on study-profile
+[choice 203/240] h043: expect study-profile · off study-profile · on study-profile
+[choice 204/240] h044: expect connections · off student-qa · on none
+[choice 205/240] h045: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 206/240] h046: expect personal-calendar · off ask · on personal-calendar
+[choice 207/240] h047: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 208/240] h048: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 209/240] h049: expect personal-calendar · off personal-calendar · on exam-planning
+[choice 210/240] h050: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 211/240] h051: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 212/240] h052: expect study-profile · off ask · on study-profile
+[choice 213/240] h053: expect student-qa · off student-qa · on student-requests
+[choice 214/240] h054: expect student-qa · off student-qa · on student-qa
+[choice 215/240] h055: expect student-qa · off student-qa · on student-qa
+[choice 216/240] h056: expect student-qa · off student-qa · on student-qa
+[choice 217/240] h057: expect student-qa · off student-qa · on student-qa
+[choice 218/240] h058: expect student-qa · off student-qa · on student-qa
+[choice 219/240] h059: expect student-qa · off student-qa · on student-qa
+[choice 220/240] h060: expect student-qa · off student-qa · on student-qa
+[choice 221/240] h061: expect student-qa · off student-qa · on academic-progress
+[choice 222/240] h062: expect student-qa · off student-qa · on student-qa
+[choice 223/240] h063: expect student-qa · off student-qa · on student-qa
+[choice 224/240] h064: expect student-qa · off student-qa · on student-qa
+[choice 225/240] h065: expect student-qa · off student-qa · on student-qa
+[choice 226/240] h066: expect student-qa · off student-qa · on student-qa
+[choice 227/240] h067: expect student-qa · off student-qa · on student-qa
+[choice 228/240] h068: expect student-qa · off student-qa · on student-qa
+[choice 229/240] h069: expect student-qa · off student-qa · on student-requests
+[choice 230/240] h070: expect student-qa · off student-qa · on student-qa
+[choice 231/240] h071: expect student-qa · off student-qa · on student-qa
+[choice 232/240] h072: expect student-qa · off student-qa · on student-qa
+[choice 233/240] h073: expect student-qa · off student-qa · on student-qa
+[choice 234/240] h074: expect student-qa · off student-qa · on student-qa
+[choice 235/240] h075: expect student-qa · off student-qa · on student-qa
+[choice 236/240] h076: expect student-qa · off student-qa · on student-qa
+[choice 237/240] h077: expect student-qa · off student-qa · on student-qa
+[choice 238/240] h078: expect student-qa · off student-qa · on student-qa
+[choice 239/240] h079: expect student-qa · off student-qa · on student-qa
+[choice 240/240] h080: expect student-qa · off student-qa · on student-qa
+{
+  "choice": {
+    "cases": 60,
+    "skipped": 0,
+    "off": {
+      "right": 56,
+      "rate": 0.9333,
+      "model_calls": 23,
+      "errors": 0
+    },
+    "on": {
+      "right": 52,
+      "rate": 0.8667,
+      "model_calls": 60,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      },
+      "connections": {
+        "total": 2,
+        "off": 1,
+        "on": 0
+      },
+      "personal-calendar": {
+        "total": 13,
+        "off": 11,
+        "on": 10
+      },
+      "student-qa": {
+        "total": 28,
+        "off": 28,
+        "on": 25
+      },
+      "student-requests": {
+        "total": 12,
+        "off": 12,
+        "on": 12
+      },
+      "study-profile": {
+        "total": 3,
+        "off": 2,
+        "on": 3
+      }
+    },
+    "on_tools": {
+      "mcp__calendar__reminder_channels": 2,
+      "open_request_form": 9,
+      "compose_message": 5,
+      "mcp__calendar__draft_calendar_change": 7,
+      "ask_user": 2,
+      "mcp__timetable__draft_registration": 2,
+      "mcp__profile__read_graph": 3,
+      "finish": 1,
+      "mcp__calendar__read_schedule": 2,
+      "skill_view": 1,
+      "mcp__documents__search_regulations": 25,
+      "mcp__academic__get_program": 1
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261223_choice_180.json

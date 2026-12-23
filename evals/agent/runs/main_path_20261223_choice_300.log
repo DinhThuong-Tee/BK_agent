@@ -1,0 +1,132 @@
+[choice 301/351] sk-academic-registration-03: expect academic-registration · off academic-registration · on academic-registration
+[choice 302/351] sk-academic-registration-04: expect student-qa · off student-qa · on student-qa
+[choice 303/351] sk-academic-registration-05: expect student-requests · off student-requests · on student-requests
+[choice 304/351] sk-connections-01: expect connections · off connections · on connections
+[choice 305/351] sk-connections-02: expect personal-calendar · off connections · on personal-calendar
+[choice 306/351] sk-connections-04: expect student-qa · off student-qa · on student-qa
+[choice 307/351] sk-connections-05: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 308/351] sk-custom-skills-02: expect custom-skills · off custom-skills · on custom-skills
+[choice 309/351] sk-custom-skills-03: expect student-qa · off student-qa · on student-qa
+[choice 312/351] sk-document-reader-03: expect student-qa · off student-qa · on none
+[choice 313/351] sk-personal-calendar-01: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 314/351] sk-personal-calendar-02: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 315/351] sk-personal-calendar-03: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 316/351] sk-personal-calendar-04: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 317/351] sk-personal-calendar-05: expect personal-calendar · off ask · on student-workflows
+[choice 318/351] sk-personal-calendar-07: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 319/351] sk-personal-calendar-08: expect student-qa · off student-qa · on student-qa
+[choice 320/351] sk-personal-calendar-09: expect student-workflows · off personal-calendar · on exam-planning
+[choice 321/351] sk-student-qa-01: expect student-qa · off student-qa · on student-qa
+[choice 322/351] sk-student-qa-02: expect student-qa · off student-qa · on student-qa
+[choice 323/351] sk-student-qa-03: expect student-qa · off student-qa · on student-qa
+[choice 324/351] sk-student-qa-04: expect student-qa · off student-qa · on student-qa
+[choice 325/351] sk-student-qa-05: expect student-qa · off student-qa · on student-qa
+[choice 326/351] sk-student-qa-06: expect student-qa · off student-qa · on student-qa
+[choice 327/351] sk-student-qa-07: expect student-qa · off student-qa · on student-qa
+[choice 328/351] sk-student-qa-08: expect student-qa · off student-qa · on <ask_user>
+[choice 329/351] sk-student-qa-09: expect student-qa · off student-qa · on <ask_user>
+[choice 330/351] sk-student-qa-10: expect student-qa · off student-qa · on student-requests
+[choice 331/351] sk-student-qa-11: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 332/351] sk-student-qa-12: expect student-requests · off student-requests · on student-requests
+[choice 333/351] sk-student-qa-13: expect academic-registration · off academic-registration · on academic-registration
+[choice 334/351] sk-student-requests-02: expect student-requests · off student-requests · on student-requests
+[choice 335/351] sk-student-requests-03: expect student-requests · off student-requests · on student-requests
+[choice 336/351] sk-student-requests-04: expect student-qa · off student-qa · on student-qa
+[choice 337/351] sk-student-requests-05: expect student-qa · off student-qa · on student-qa
+[choice 338/351] sk-student-requests-06: expect student-qa · off student-qa · on student-qa
+[choice 339/351] sk-student-workflows-01: expect student-workflows · off student-workflows · on student-workflows
+[choice 340/351] sk-student-workflows-02: expect student-workflows · off student-workflows · on student-workflows
+[choice 341/351] sk-student-workflows-03: expect student-workflows · off student-workflows · on student-workflows
+[choice 342/351] sk-student-workflows-04: expect student-workflows · off student-qa · on none
+[choice 343/351] sk-student-workflows-05: expect student-workflows · off personal-calendar · on exam-planning
+[choice 344/351] sk-student-workflows-06: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 345/351] sk-study-profile-01: expect study-profile · off study-profile · on study-profile
+[choice 346/351] sk-study-profile-02: expect study-profile · off study-profile · on study-profile
+[choice 347/351] sk-study-profile-03: expect study-profile · off study-profile · on study-profile
+[choice 348/351] sk-study-profile-04: expect student-qa · off student-qa · on student-qa
+[choice 349/351] sk-study-projects-01: expect study-projects · off study-projects · on study-projects
+[choice 350/351] sk-study-projects-02: expect study-projects · off study-projects · on study-projects
+[choice 351/351] sk-study-projects-03: expect student-qa · off student-qa · on student-qa
+{
+  "choice": {
+    "cases": 49,
+    "skipped": 2,
+    "off": {
+      "right": 44,
+      "rate": 0.898,
+      "model_calls": 24,
+      "errors": 0
+    },
+    "on": {
+      "right": 41,
+      "rate": 0.8367,
+      "model_calls": 50,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      },
+      "connections": {
+        "total": 1,
+        "off": 1,
+        "on": 1
+      },
+      "custom-skills": {
+        "total": 1,
+        "off": 1,
+        "on": 1
+      },
+      "personal-calendar": {
+        "total": 10,
+        "off": 8,
+        "on": 9
+      },
+      "student-qa": {
+        "total": 20,
+        "off": 20,
+        "on": 16
+      },
+      "student-requests": {
+        "total": 4,
+        "off": 4,
+        "on": 4
+      },
+      "student-workflows": {
+        "total": 6,
+        "off": 3,
+        "on": 3
+      },
+      "study-profile": {
+        "total": 3,
+        "off": 3,
+        "on": 3
+      },
+      "study-projects": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      }
+    },
+    "on_tools": {
+      "skill_view": 3,
+      "mcp__documents__search_regulations": 16,
+      "open_request_form": 5,
+      "open_connections": 1,
+      "mcp__calendar__reminder_channels": 1,
+      "mcp__calendar__read_schedule": 2,
+      "open_skills": 1,
+      "finish": 2,
+      "mcp__calendar__draft_calendar_change": 6,
+      "show_waiting_draft": 2,
+      "ask_user": 2,
+      "mcp__timetable__draft_registration": 1,
+      "code": 2,
+      "mcp__profile__read_graph": 3,
+      "open_projects": 2
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261223_choice_300.json

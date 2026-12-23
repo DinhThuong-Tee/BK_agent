@@ -55,3 +55,14 @@ def test_app_uuids_pass_through_but_student_numbers_next_to_them_do_not():
     # Not a UUID: a bare 12-digit run, or a UUID-like string with an extra segment, is still masked.
     assert pii.redact_user_text("mã 315713341214") == "mã [mã định danh đã che]"
     assert "315713341214" not in pii.redact_user_text("15569bd7-f4d5-4a29-85e3-315713341214-315713341214")
+
+
+def test_a_school_place_named_after_a_person_is_kept_and_the_person_or_address_is_not():
+    # don06 of evals/agent/multi_step.jsonl: the drafted email read "thư viện [tên đã che]".
+    for text in ("Họp nhóm lúc 14h ở thư viện Tạ Quang Bửu.", "Thư viện Tạ Quang Bửu mở cửa lúc 7 giờ",
+                 "THƯ VIỆN TẠ QUANG BỬU", "gặp nhau ở cổng Trần Đại Nghĩa nhé"):
+        assert pii.redact_user_text(text) == text
+    for text in ("bạn Tạ Quang Bửu nhắn em", "sách của Tạ Quang Bửu", "thư viện của Tạ Quang Bửu"):
+        assert "Tạ Quang Bửu" not in pii.redact_user_text(text)
+    assert pii.redact_user_text("em ở số 12 ngõ 5 Tạ Quang Bửu") == "em ở [địa chỉ đã che]"
+    assert pii.redact_user_text("Nguyễn Văn An ở thư viện Tạ Quang Bửu") == "[tên đã che] ở thư viện Tạ Quang Bửu"

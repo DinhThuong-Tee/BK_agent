@@ -36,6 +36,10 @@ TOO_MANY_SESSIONS = ('Một bản nháp tối đa {limit} buổi, lời gọi n�
 SLOT_CHANGED = 'Chưa xác minh lại được khoảng trống hoặc lịch vừa thay đổi. Chưa lưu lịch; hãy tìm lại giờ trống.'
 
 
+RANGE_REFUSED = ('Khoảng tìm lịch phải từ 1 đến 31 ngày (to_day không trước from_day). Lịch lặp hằng tuần thì đọc một '
+                 'khoảng ngắn là đủ thấy; cần xa hơn thì đọc từng khoảng')
+
+
 class DateRange(ToolArguments):
     from_day: date
     to_day: date
@@ -44,7 +48,7 @@ class DateRange(ToolArguments):
     @model_validator(mode='after')
     def bounded(self):
         if not 0 <= (self.to_day - self.from_day).days <= 30:
-            raise ValueError('Khoảng tìm lịch phải từ 1 đến 31 ngày.')
+            raise ValueError(RANGE_REFUSED)
         return self
 
 
@@ -87,7 +91,7 @@ class DraftSession(ToolArguments):
 class CalendarDraft(ToolArguments):
     # One slot, or several for "3 buổi ôn thi" (skill_specs 7.6 agent_run step 7): one draft for the whole set.
     # ``sessions``: each with its own title and description (an exam plan). More than MAX_SESSIONS is a ToolRetry
-    # (``draft_calendar``), not a schema error: the loop tells the model only that a schema error is one.
+    # (``draft_calendar``), not a schema error: its message says how many drafts to make.
     slot_id: str | None = Field(default=None, min_length=1, max_length=60)
     slot_ids: list[str] = Field(default_factory=list, max_length=100)
     sessions: list[DraftSession] = Field(default_factory=list, max_length=100)

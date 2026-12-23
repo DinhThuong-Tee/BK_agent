@@ -92,3 +92,27 @@ def test_academic_check_flags_the_credit_limit_apart_from_other_failures():
 def test_the_intent_rule_sends_class_picking_for_course_codes_to_class_register():
     rule = registry.intent_action_text()
     assert "đăng ký lớp cho IT1110" in rule and "khi đó là class_register" in rule
+
+
+WORK = {"id": "work", "title": "Đi làm thêm", "day": "2026-09-07", "start": "07:00:00", "end": "10:00:00", "reminder_minutes": 15,
+        "recurrence": ["RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270125T165959Z"]}
+
+
+def class_draft(code, operation="register"):
+    return {"action": "class_register", "semester": "20261", "registration_operation": operation, "registrations": [{"class_code": code}]}
+
+
+@pytest.mark.parametrize("code, operation, event, warned", [
+    ("174410", "register", {}, True),  # Monday 09:20-11:45, work until 10:00
+    ("174410", "register", {"end": "09:20:00"}, False),  # ends as the class starts
+    ("162559", "register", {}, False),  # Thursday
+    ("174410", "cancel", {}, False),  # leaving the class clears the clash
+    ("174410", "register", {"class_code": "174410"}, False),  # the class's own events, already in the calendar
+])
+def test_a_clash_with_the_saved_calendar_is_a_note_on_the_card(agent, code, operation, event, warned):
+    from app.skill_runtime.personal_calendar import calendar_store
+    calendar_store.save_events([{**WORK, **event}])
+    with check():
+        result = agent(class_draft(code, operation))
+    assert result.task_status == "awaiting_confirmation", result.answer  # a note, never a refusal
+    assert ("trùng giờ với “Đi làm thêm”" in result.answer) is warned, result.answer

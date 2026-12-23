@@ -12,6 +12,7 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
 - while the run asked the student something (``needs_information``), the message answers it: the run goes on;
 - while the run's own draft waits, the message continues that run ("thêm 1 buổi nữa"); the draft stays unless the
   run drafts a new one;
+- "làm nốt phần còn lại" after a run that ended at a card continues that run (agent/rest.py);
 - an ``ask_user`` card's Gửi / «Bỏ qua» (``request.ask_user``, already checked by chat/api.py) continues the run that
   asked, with the answer in ``questions.ANSWER`` (agent/questions.py); while a card waits, any typed message (even
   "tiếp tục") goes to that run as the answer;
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 from app.core.agent import calls as agent_calls
 from app.core.agent import questions as agent_questions
+from app.core.agent import rest as agent_rest
 from app.core.agent import tools as agent_tools
 from app.core.routing_text import fold
 from app.core.tasks import intents as task_intents
@@ -84,7 +86,7 @@ def turn_intent(question: str, state: dict, call_answer=None, question_answer=No
         return control
     open_draft = (run.get('status') == 'drafted' and pending.get('id') == run.get('pending_id')
                   and not pending.get('confirmed'))
-    return Intent(action='agent_run', query=question, continuation=True if open_draft else None)
+    return Intent(action='agent_run', query=question, continuation=True if open_draft or agent_rest.asked_for(question, run) else None)
 
 
 def answer(request, state: dict, agent):

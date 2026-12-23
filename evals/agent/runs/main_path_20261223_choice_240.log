@@ -1,0 +1,141 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[choice 241/300] g001: expect study-projects · off study-projects · on study-projects
+[choice 242/300] g003: expect study-projects · off study-projects · on study-projects
+[choice 243/300] g004: expect study-projects · off study-projects · on study-projects
+[choice 244/300] g005: expect study-projects · off study-projects · on study-projects
+[choice 245/300] g006: expect study-projects · off study-projects · on study-projects
+[choice 246/300] g007: expect custom-skills · off custom-skills · on custom-skills
+[choice 247/300] g008: expect custom-skills · off custom-skills · on custom-skills
+[choice 248/300] g009: expect custom-skills · off custom-skills · on custom-skills
+[choice 249/300] g010: expect custom-skills · off custom-skills · on custom-skills
+[choice 250/300] g011: expect custom-skills · off custom-skills · on custom-skills
+[choice 251/300] g012: expect personal-calendar · off connections · on personal-calendar
+[choice 252/300] g013: expect connections · off connections · on connections
+[choice 253/300] g014: expect connections · off connections · on connections
+[choice 254/300] g015: expect personal-calendar · off connections · on none
+[choice 255/300] g016: expect connections · off connections · on connections
+[choice 256/300] g017: expect personal-calendar · off connections · on personal-calendar
+[choice 257/300] g018: expect student-requests · off student-requests · on student-requests
+[choice 258/300] g019: expect student-requests · off student-requests · on student-requests
+[choice 259/300] g020: expect student-requests · off student-requests · on student-requests
+[choice 260/300] g021: expect student-requests · off student-requests · on student-requests
+[choice 261/300] g022: expect student-requests · off student-requests · on student-requests
+[choice 262/300] g023: expect student-requests · off student-requests · on student-requests
+[choice 263/300] g024: expect student-requests · off student-requests · on student-requests
+[choice 264/300] g025: expect student-requests · off student-requests · on student-requests
+[choice 265/300] g026: expect student-requests · off student-requests · on student-requests
+[choice 266/300] g027: expect student-requests · off student-requests · on student-requests
+[choice 267/300] g028: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 268/300] g029: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 269/300] g030: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 270/300] g031: expect academic-registration · off academic-registration · on academic-registration
+[choice 271/300] g032: expect academic-registration · off ask · on academic-registration
+[choice 272/300] g033: expect study-profile · off study-profile · on study-profile
+[choice 273/300] g034: expect study-profile · off ask · on study-profile
+[choice 274/300] g035: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 275/300] g036: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 276/300] g037: expect personal-calendar · off ask · on personal-calendar
+[choice 277/300] g038: expect personal-calendar · off personal-calendar · on <ask_user>
+[choice 278/300] g039: expect personal-calendar · off personal-calendar · on timetable-lookup
+[choice 279/300] g040: expect study-profile · off study-profile · on study-profile
+[choice 280/300] g041: expect student-qa · off student-qa · on student-qa
+[choice 281/300] g042: expect student-qa · off student-qa · on student-qa
+[choice 282/300] g043: expect student-qa · off student-qa · on student-qa
+[choice 283/300] g044: expect student-qa · off student-qa · on student-qa
+[choice 284/300] g045: expect student-qa · off student-qa · on student-qa
+[choice 285/300] g046: expect student-qa · off student-qa · on student-qa
+[choice 286/300] g047: expect student-qa · off student-qa · on student-qa
+[choice 287/300] g048: expect student-qa · off student-qa · on student-qa
+[choice 288/300] g049: expect student-qa · off student-qa · on student-qa
+[choice 289/300] g050: expect student-qa · off student-qa · on student-qa
+[choice 290/300] g051: expect student-qa · off student-qa · on student-qa
+[choice 291/300] g052: expect student-qa · off student-qa · on student-qa
+[choice 292/300] g053: expect student-qa · off student-qa · on student-qa
+[choice 293/300] g055: expect student-qa · off student-qa · on student-qa
+[choice 294/300] g056: expect student-qa · off student-qa · on student-qa
+[choice 295/300] g057: expect student-qa · off student-qa · on student-qa
+[choice 296/300] g058: expect student-qa · off student-qa · on student-qa
+[choice 297/300] g059: expect student-qa · off student-qa · on student-qa
+[choice 298/300] g060: expect student-qa · off student-qa · on student-qa
+[choice 299/300] sk-academic-registration-01: expect academic-registration · off academic-registration · on academic-registration
+[choice 300/300] sk-academic-registration-02: expect academic-registration · off academic-registration · on academic-registration
+{
+  "choice": {
+    "cases": 60,
+    "skipped": 0,
+    "off": {
+      "right": 54,
+      "rate": 0.9,
+      "model_calls": 21,
+      "errors": 0
+    },
+    "on": {
+      "right": 57,
+      "rate": 0.95,
+      "model_calls": 60,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 4,
+        "off": 3,
+        "on": 4
+      },
+      "connections": {
+        "total": 3,
+        "off": 3,
+        "on": 3
+      },
+      "custom-skills": {
+        "total": 5,
+        "off": 5,
+        "on": 5
+      },
+      "personal-calendar": {
+        "total": 11,
+        "off": 7,
+        "on": 8
+      },
+      "student-qa": {
+        "total": 19,
+        "off": 19,
+        "on": 19
+      },
+      "student-requests": {
+        "total": 10,
+        "off": 10,
+        "on": 10
+      },
+      "study-profile": {
+        "total": 3,
+        "off": 2,
+        "on": 3
+      },
+      "study-projects": {
+        "total": 5,
+        "off": 5,
+        "on": 5
+      }
+    },
+    "on_tools": {
+      "open_projects": 4,
+      "mcp__documents__list_projects": 1,
+      "mcp__system__list_user_skills": 2,
+      "open_skills": 3,
+      "mcp__calendar__reminder_channels": 2,
+      "open_connections": 3,
+      "finish": 1,
+      "open_request_form": 7,
+      "compose_message": 3,
+      "mcp__calendar__draft_calendar_change": 3,
+      "skill_view": 1,
+      "mcp__timetable__draft_registration": 3,
+      "mcp__profile__read_graph": 3,
+      "mcp__calendar__read_schedule": 3,
+      "ask_user": 1,
+      "mcp__timetable__classes_on": 1,
+      "mcp__documents__search_regulations": 19
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261223_choice_240.json

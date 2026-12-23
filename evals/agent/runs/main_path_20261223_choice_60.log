@@ -1,0 +1,132 @@
+embedding_hybrid_fallback reason=HybridNotReady
+[choice 61/120] pj12: expect student-qa · off student-qa · on student-qa
+[choice 62/120] sk01: expect custom-skills · off custom-skills · on custom-skills
+[choice 63/120] sk02: expect custom-skills · off custom-skills · on custom-skills
+[choice 64/120] sk03: expect custom-skills · off custom-skills · on custom-skills
+[choice 65/120] sk04: expect custom-skills · off custom-skills · on custom-skills
+[choice 66/120] sk05: expect custom-skills · off custom-skills · on custom-skills
+[choice 67/120] sk06: expect student-qa · off student-qa · on student-qa
+[choice 68/120] sk07: expect student-qa · off student-qa · on custom-skills
+[choice 69/120] cn01: expect personal-calendar · off connections · on personal-calendar
+[choice 70/120] cn02: expect connections · off connections · on personal-calendar
+[choice 71/120] cn03: expect personal-calendar · off connections · on personal-calendar
+[choice 72/120] cn04: expect personal-calendar · off connections · on personal-calendar
+[choice 73/120] cn05: expect personal-calendar · off connections · on personal-calendar
+[choice 74/120] cn06: expect personal-calendar · off connections · on personal-calendar
+[choice 75/120] cn07: expect student-qa · off student-qa · on student-qa
+[choice 76/120] cn08: expect student-qa · off student-qa · on student-qa
+[choice 77/120] cn09: expect student-qa · off ask · on custom-skills
+[choice 78/120] fm01: expect student-requests · off student-requests · on student-requests
+[choice 79/120] fm02: expect student-requests · off student-requests · on student-requests
+[choice 80/120] fm03: expect student-requests · off student-requests · on student-requests
+[choice 81/120] fm04: expect student-requests · off student-requests · on student-requests
+[choice 82/120] fm05: expect student-requests · off student-requests · on <ask_user>
+[choice 83/120] fm06: expect student-requests · off student-requests · on student-requests
+[choice 84/120] fm07: expect student-requests · off student-requests · on student-requests
+[choice 85/120] fm08: expect student-requests · off student-requests · on <ask_user>
+[choice 86/120] fm09: expect student-requests · off student-requests · on student-requests
+[choice 87/120] fm10: expect student-requests · off student-requests · on student-requests
+[choice 88/120] fm11: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 89/120] fm12: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 90/120] fm13: expect student-qa · off student-qa · on student-qa
+[choice 91/120] fm14: expect student-qa · off student-qa · on student-qa
+[choice 92/120] fm15: expect student-qa · off student-qa · on student-qa
+[choice 93/120] fm16: expect student-qa · off student-qa · on student-qa
+[choice 94/120] fm17: expect student-qa · off student-qa · on student-qa
+[choice 95/120] fm18: expect student-qa · off student-qa · on student-qa
+[choice 96/120] fm19: expect student-qa · off student-qa · on student-requests
+[choice 97/120] fm20: expect student-qa · off student-qa · on student-qa
+[choice 98/120] fm21: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 99/120] tk01: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 100/120] tk02: expect academic-registration · off academic-registration · on academic-registration
+[choice 101/120] tk03: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 102/120] tk04: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 103/120] tk05: expect study-profile · off study-profile · on study-profile
+[choice 104/120] tk06: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 105/120] tk07: expect personal-calendar · off ask · on <ask_user>
+[choice 106/120] tk08: expect academic-registration · off academic-registration · on academic-registration
+[choice 107/120] tk09: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 108/120] tk10: expect personal-calendar · off personal-calendar · on personal-calendar
+[choice 109/120] ad01: expect student-qa · off student-qa · on student-qa
+[choice 110/120] ad02: expect student-qa · off student-qa · on student-qa
+[choice 111/120] ad03: expect student-qa · off student-qa · on student-qa
+[choice 112/120] ad04: expect student-qa · off student-qa · on student-qa
+[choice 113/120] ad05: expect student-qa · off student-qa · on student-qa
+[choice 114/120] ad06: expect student-qa · off student-qa · on student-qa
+[choice 115/120] ad07: expect student-qa · off student-qa · on student-qa
+[choice 116/120] ad08: expect student-qa · off student-qa · on student-qa
+[choice 117/120] ad09: expect student-qa · off student-qa · on <ask_user>
+[choice 118/120] ad10: expect student-qa · off student-qa · on student-qa
+[choice 119/120] ad11: expect student-qa · off student-qa · on student-qa
+[choice 120/120] ad12: expect student-qa · off student-qa · on timetable-lookup
+{
+  "choice": {
+    "cases": 60,
+    "skipped": 0,
+    "off": {
+      "right": 53,
+      "rate": 0.8833,
+      "model_calls": 23,
+      "errors": 0
+    },
+    "on": {
+      "right": 51,
+      "rate": 0.85,
+      "model_calls": 60,
+      "errors": 0
+    },
+    "by_expected": {
+      "academic-registration": {
+        "total": 2,
+        "off": 2,
+        "on": 2
+      },
+      "connections": {
+        "total": 1,
+        "off": 1,
+        "on": 0
+      },
+      "custom-skills": {
+        "total": 5,
+        "off": 5,
+        "on": 5
+      },
+      "personal-calendar": {
+        "total": 15,
+        "off": 9,
+        "on": 14
+      },
+      "student-qa": {
+        "total": 26,
+        "off": 25,
+        "on": 21
+      },
+      "student-requests": {
+        "total": 10,
+        "off": 10,
+        "on": 8
+      },
+      "study-profile": {
+        "total": 1,
+        "off": 1,
+        "on": 1
+      }
+    },
+    "on_tools": {
+      "mcp__documents__search_regulations": 21,
+      "open_skills": 3,
+      "mcp__system__list_user_skills": 4,
+      "mcp__calendar__reminder_channels": 6,
+      "open_request_form": 8,
+      "ask_user": 4,
+      "compose_message": 1,
+      "mcp__calendar__draft_calendar_change": 8,
+      "skill_view": 1,
+      "mcp__calendar__read_schedule": 1,
+      "mcp__profile__read_graph": 1,
+      "mcp__timetable__draft_registration": 1,
+      "mcp__timetable__read_portal_timetable": 1
+    }
+  }
+}
+saved evals\agent\runs\main_path_20261223_choice_60.json

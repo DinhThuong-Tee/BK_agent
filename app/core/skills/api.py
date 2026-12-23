@@ -28,8 +28,8 @@ class ToolArguments(BaseModel):
 @dataclass(frozen=True, slots=True)
 class ToolContext:
     """What a tool with ``uses_context`` gets besides its arguments: the turn's time; ``scratch``, the run's own
-    dict that is kept between its steps (and across "tiếp tục"): the slots ``find_free_slots`` found are there for
-    ``draft_calendar``, and a tool keeps only its own keys in it; ``goal``, the student's own words for the run (its
+    dict that is kept between its steps (across "tiếp tục", and on the main path into the next message's run): the
+    slots ``find_free_slots`` found are there for ``draft_calendar``, and a tool keeps only its own keys in it; ``goal``, the student's own words for the run (its
     goal and the latest follow-up), for a tool that hands them on unchanged (``use_user_skill``)."""
     now: datetime
     scratch: dict
