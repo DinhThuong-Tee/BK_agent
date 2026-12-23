@@ -1,0 +1,2886 @@
+{
+ "answers_from": "benchmark_answers_20261220_scope.json",
+ "hand_grades": "phieu_cham_full_A_goc.txt",
+ "judge": "claude-sonnet-5.6",
+ "how": "graded in one Claude Code session, not by script",
+ "grades": [
+  {
+   "set": "holdout",
+   "id": "h001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h005",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h005",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h005",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h006",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h006",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h006",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h007",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h007",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h007",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h008",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h008",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h008",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h009",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h009",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h009",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h010",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h010",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h010",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "h011",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h011",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h011",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h012",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h012",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "h012",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "hu001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "hu001",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "hu001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "holdout",
+   "id": "hu002",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu002",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu003",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu003",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu004",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "holdout",
+   "id": "hu004",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "bl001",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl001",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "bl002",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl002",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "bl003",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "bl003",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "cb002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "cb003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "cb004",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb004",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "cb004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct001",
+   "method": "app",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct001",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ct002",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ct004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ct005",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct005",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ct005",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hb001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hb001",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hb001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hb002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hb002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hb002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hp001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hp002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hp003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hp004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hp004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hs001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hs002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hs004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs004",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs004",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs005",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs005",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs005",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hs006",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs006",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs006",
+   "method": "norag",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs007",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs007",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hs007",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv001",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv002",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv003",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv004",
+   "method": "app",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv004",
+   "method": "norag",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv005",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv005",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv005",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv006",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv006",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv006",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv007",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv007",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv007",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv008",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv008",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv008",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv009",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv009",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv009",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "hv010",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv010",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv010",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv011",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv011",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "hv011",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl001",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl002",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl002",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "kl003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "kl003",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng004",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng004",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng005",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng005",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng005",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng006",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng006",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng006",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng007",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng007",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng007",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng008",
+   "method": "app",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng008",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng008",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_01",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_01",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_01",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_02",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_02",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_02",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_03",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_03",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_03",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_04",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_04",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_clarify_04",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_control_01",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_01",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_01",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_control_02",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_02",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_02",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ng_control_03",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_03",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_03",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_04",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_04",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ng_control_04",
+   "method": "norag",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "pk002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "pk003",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk003",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "pk004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "pk004",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl001",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "rl002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl003",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl004",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "rl004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "tn001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "tn002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn002",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn003",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn004",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn004",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "tn004",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ts001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ts002",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ts003",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts003",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "ts004",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts004",
+   "method": "norag",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts005",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts005",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "ts005",
+   "method": "norag",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u001",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u001",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u001",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u002",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u002",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u002",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u003",
+   "method": "app",
+   "correctness": 2,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u003",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u003",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u004",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u004",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u004",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u005",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u005",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u005",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u006",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u006",
+   "method": "graph_local",
+   "correctness": 0,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u006",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u007",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u007",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u007",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u008",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u008",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u008",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u009",
+   "method": "app",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u009",
+   "method": "graph_local",
+   "correctness": 1,
+   "refused": false
+  },
+  {
+   "set": "real",
+   "id": "u009",
+   "method": "norag",
+   "correctness": 0,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u010",
+   "method": "app",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u010",
+   "method": "graph_local",
+   "correctness": 2,
+   "refused": true
+  },
+  {
+   "set": "real",
+   "id": "u010",
+   "method": "norag",
+   "correctness": 2,
+   "refused": true
+  }
+ ],
+ "hand": {
+  "methods": {
+   "app": {
+    "accuracy": {
+     "mean": 0.9438202247191011,
+     "n": 89,
+     "ci95": [
+      0.8876404494382022,
+      0.9887640449438202
+     ]
+    },
+    "acceptable": {
+     "mean": 1.0,
+     "n": 89,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "score": {
+     "mean": 0.9719101123595506,
+     "n": 89,
+     "ci95": [
+      0.949438202247191,
+      0.9943820224719101
+     ]
+    },
+    "correct_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "false_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_precision": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_recall": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_f1": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_faithfulness": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "claims": {
+     "total": 0,
+     "unsupported": 0
+    },
+    "latency_ms": {
+     "p50": 6025.6,
+     "p95": 13625.624999999985
+    },
+    "answer_tokens": {
+     "input": 1009133,
+     "output": 47816
+    },
+    "failed_answers": 0
+   },
+   "norag": {
+    "accuracy": {
+     "mean": 0.3146067415730337,
+     "n": 89,
+     "ci95": [
+      0.22443820224719102,
+      0.4157303370786517
+     ]
+    },
+    "acceptable": {
+     "mean": 0.4606741573033708,
+     "n": 89,
+     "ci95": [
+      0.3595505617977528,
+      0.5617977528089888
+     ]
+    },
+    "score": {
+     "mean": 0.38764044943820225,
+     "n": 89,
+     "ci95": [
+      0.29213483146067415,
+      0.47752808988764045
+     ]
+    },
+    "correct_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "false_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "latency_ms": {
+     "p50": 4082.0,
+     "p95": 6672.514999999998
+    },
+    "answer_tokens": {
+     "input": 185840,
+     "output": 29028
+    },
+    "failed_answers": 0
+   },
+   "graph_local": {
+    "accuracy": {
+     "mean": 0.9550561797752809,
+     "n": 89,
+     "ci95": [
+      0.898876404494382,
+      0.9887640449438202
+     ]
+    },
+    "acceptable": {
+     "mean": 0.9775280898876404,
+     "n": 89,
+     "ci95": [
+      0.9438202247191011,
+      1.0
+     ]
+    },
+    "score": {
+     "mean": 0.9662921348314607,
+     "n": 89,
+     "ci95": [
+      0.9269662921348315,
+      0.9943820224719101
+     ]
+    },
+    "correct_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "false_refusal": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "latency_ms": {
+     "p50": 37419.3,
+     "p95": 65760.185
+    },
+    "answer_tokens": null,
+    "failed_answers": 0
+   }
+  },
+  "by_category": {
+   "bao_luu": {
+    "count": 3,
+    "app": 1.0,
+    "norag": 0.3333333333333333,
+    "graph_local": 1.0
+   },
+   "bhyt": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.25,
+    "graph_local": 1.0
+   },
+   "canh_bao": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "chuong_trinh": {
+    "count": 5,
+    "app": 0.6,
+    "norag": 0.4,
+    "graph_local": 1.0
+   },
+   "diem": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "he_thong_so": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 1.0,
+    "graph_local": 1.0
+   },
+   "ho_so": {
+    "count": 7,
+    "app": 1.0,
+    "norag": 0.42857142857142855,
+    "graph_local": 1.0
+   },
+   "hoc_bong": {
+    "count": 3,
+    "app": 1.0,
+    "norag": 0.3333333333333333,
+    "graph_local": 1.0
+   },
+   "hoc_phi": {
+    "count": 5,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "hoc_vu": {
+    "count": 8,
+    "app": 1.0,
+    "norag": 0.5,
+    "graph_local": 1.0
+   },
+   "ky_luat": {
+    "count": 3,
+    "app": 1.0,
+    "norag": 0.6666666666666666,
+    "graph_local": 1.0
+   },
+   "ngoai_ngu": {
+    "count": 8,
+    "app": 0.625,
+    "norag": 0.125,
+    "graph_local": 1.0
+   },
+   "ngoai_ngu_clarify": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.5,
+    "graph_local": 1.0
+   },
+   "ngoai_ngu_control": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.75,
+    "graph_local": 1.0
+   },
+   "nha_o": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.5
+   },
+   "phuc_khao": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.25,
+    "graph_local": 1.0
+   },
+   "ren_luyen": {
+    "count": 5,
+    "app": 1.0,
+    "norag": 0.4,
+    "graph_local": 1.0
+   },
+   "tan_sinh_vien": {
+    "count": 5,
+    "app": 1.0,
+    "norag": 0.4,
+    "graph_local": 1.0
+   },
+   "thu_vien": {
+    "count": 1,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.0
+   },
+   "thuc_tap": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.25,
+    "graph_local": 1.0
+   },
+   "tot_nghiep": {
+    "count": 6,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.6666666666666666
+   }
+  },
+  "mcnemar_accuracy": [
+   {
+    "a": "app",
+    "b": "norag",
+    "only_a": 57,
+    "only_b": 1,
+    "p": 4.0939474033052647e-16,
+    "p_holm": 8.187894806610529e-16
+   },
+   {
+    "a": "app",
+    "b": "graph_local",
+    "only_a": 4,
+    "only_b": 5,
+    "p": 1.0,
+    "p_holm": 1.0
+   },
+   {
+    "a": "norag",
+    "b": "graph_local",
+    "only_a": 0,
+    "only_b": 57,
+    "p": 1.3877787807814457e-17,
+    "p_holm": 4.163336342344337e-17
+   }
+  ],
+  "graded_cases": 98,
+  "answerable": 89
+ },
+ "sonnet": {
+  "methods": {
+   "app": {
+    "accuracy": {
+     "mean": 0.797752808988764,
+     "n": 89,
+     "ci95": [
+      0.7191011235955056,
+      0.8764044943820225
+     ]
+    },
+    "acceptable": {
+     "mean": 0.9662921348314607,
+     "n": 89,
+     "ci95": [
+      0.9213483146067416,
+      1.0
+     ]
+    },
+    "score": {
+     "mean": 0.8820224719101124,
+     "n": 89,
+     "ci95": [
+      0.8258426966292135,
+      0.9325842696629213
+     ]
+    },
+    "correct_refusal": {
+     "mean": 0.8888888888888888,
+     "n": 9,
+     "ci95": [
+      0.6666666666666666,
+      1.0
+     ]
+    },
+    "false_refusal": {
+     "mean": 0.07865168539325842,
+     "n": 89,
+     "ci95": [
+      0.02247191011235955,
+      0.1348314606741573
+     ]
+    },
+    "citation_precision": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_recall": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_f1": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "citation_faithfulness": {
+     "mean": null,
+     "ci95": null,
+     "n": 0
+    },
+    "claims": {
+     "total": 0,
+     "unsupported": 0
+    },
+    "latency_ms": {
+     "p50": 6025.6,
+     "p95": 13625.624999999985
+    },
+    "answer_tokens": {
+     "input": 1009133,
+     "output": 47816
+    },
+    "failed_answers": 0
+   },
+   "norag": {
+    "accuracy": {
+     "mean": 0.0898876404494382,
+     "n": 89,
+     "ci95": [
+      0.033707865168539325,
+      0.14606741573033707
+     ]
+    },
+    "acceptable": {
+     "mean": 0.33707865168539325,
+     "n": 89,
+     "ci95": [
+      0.23595505617977527,
+      0.43820224719101125
+     ]
+    },
+    "score": {
+     "mean": 0.21348314606741572,
+     "n": 89,
+     "ci95": [
+      0.15168539325842698,
+      0.28651685393258425
+     ]
+    },
+    "correct_refusal": {
+     "mean": 1.0,
+     "n": 9,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_refusal": {
+     "mean": 0.6629213483146067,
+     "n": 89,
+     "ci95": [
+      0.5617977528089888,
+      0.7640449438202247
+     ]
+    },
+    "latency_ms": {
+     "p50": 4082.0,
+     "p95": 6672.514999999998
+    },
+    "answer_tokens": {
+     "input": 185840,
+     "output": 29028
+    },
+    "failed_answers": 0
+   },
+   "graph_local": {
+    "accuracy": {
+     "mean": 0.7415730337078652,
+     "n": 89,
+     "ci95": [
+      0.651685393258427,
+      0.8314606741573034
+     ]
+    },
+    "acceptable": {
+     "mean": 0.898876404494382,
+     "n": 89,
+     "ci95": [
+      0.8314606741573034,
+      0.9550561797752809
+     ]
+    },
+    "score": {
+     "mean": 0.8202247191011236,
+     "n": 89,
+     "ci95": [
+      0.7471910112359551,
+      0.8876404494382022
+     ]
+    },
+    "correct_refusal": {
+     "mean": 0.8888888888888888,
+     "n": 9,
+     "ci95": [
+      0.6666666666666666,
+      1.0
+     ]
+    },
+    "false_refusal": {
+     "mean": 0.0449438202247191,
+     "n": 89,
+     "ci95": [
+      0.011235955056179775,
+      0.0898876404494382
+     ]
+    },
+    "latency_ms": {
+     "p50": 37419.3,
+     "p95": 65760.185
+    },
+    "answer_tokens": null,
+    "failed_answers": 0
+   }
+  },
+  "by_category": {
+   "bao_luu": {
+    "count": 3,
+    "app": 0.0,
+    "norag": 0.0,
+    "graph_local": 0.3333333333333333
+   },
+   "bhyt": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "canh_bao": {
+    "count": 4,
+    "app": 0.75,
+    "norag": 0.0,
+    "graph_local": 0.75
+   },
+   "chuong_trinh": {
+    "count": 5,
+    "app": 0.4,
+    "norag": 0.0,
+    "graph_local": 0.6
+   },
+   "diem": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "he_thong_so": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "ho_so": {
+    "count": 7,
+    "app": 1.0,
+    "norag": 0.14285714285714285,
+    "graph_local": 0.8571428571428571
+   },
+   "hoc_bong": {
+    "count": 3,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.6666666666666666
+   },
+   "hoc_phi": {
+    "count": 5,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "hoc_vu": {
+    "count": 8,
+    "app": 0.75,
+    "norag": 0.125,
+    "graph_local": 0.75
+   },
+   "ky_luat": {
+    "count": 3,
+    "app": 0.6666666666666666,
+    "norag": 0.0,
+    "graph_local": 0.6666666666666666
+   },
+   "ngoai_ngu": {
+    "count": 8,
+    "app": 0.875,
+    "norag": 0.125,
+    "graph_local": 0.875
+   },
+   "ngoai_ngu_clarify": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 1.0,
+    "graph_local": 0.25
+   },
+   "ngoai_ngu_control": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "nha_o": {
+    "count": 2,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.0
+   },
+   "phuc_khao": {
+    "count": 4,
+    "app": 0.75,
+    "norag": 0.0,
+    "graph_local": 0.75
+   },
+   "ren_luyen": {
+    "count": 5,
+    "app": 0.6,
+    "norag": 0.0,
+    "graph_local": 0.6
+   },
+   "tan_sinh_vien": {
+    "count": 5,
+    "app": 0.4,
+    "norag": 0.2,
+    "graph_local": 0.8
+   },
+   "thu_vien": {
+    "count": 1,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 0.0
+   },
+   "thuc_tap": {
+    "count": 4,
+    "app": 1.0,
+    "norag": 0.0,
+    "graph_local": 1.0
+   },
+   "tot_nghiep": {
+    "count": 6,
+    "app": 0.8333333333333334,
+    "norag": 0.0,
+    "graph_local": 0.6666666666666666
+   }
+  },
+  "mcnemar_accuracy": [
+   {
+    "a": "app",
+    "b": "norag",
+    "only_a": 64,
+    "only_b": 1,
+    "p": 3.577867169202165e-18,
+    "p_holm": 1.0733601507606494e-17
+   },
+   {
+    "a": "app",
+    "b": "graph_local",
+    "only_a": 13,
+    "only_b": 8,
+    "p": 0.38331031799316406,
+    "p_holm": 0.38331031799316406
+   },
+   {
+    "a": "norag",
+    "b": "graph_local",
+    "only_a": 3,
+    "only_b": 61,
+    "p": 4.742842403537839e-15,
+    "p_holm": 9.485684807075678e-15
+   }
+  ],
+  "graded_cases": 98,
+  "answerable": 89
+ },
+ "agreement": {
+  "n": 267,
+  "exact": 0.704119850187266,
+  "kappa": 0.44716150338103494,
+  "kappa_ci95": [
+   0.3563147566793634,
+   0.5314727775984769
+  ],
+  "bias": -0.27340823970037453,
+  "off_by_two": 16,
+  "table": [
+   [
+    45,
+    2,
+    3
+   ],
+   [
+    13,
+    4,
+    3
+   ],
+   [
+    13,
+    45,
+    139
+   ]
+  ],
+  "by_method": {
+   "app": {
+    "n": 89,
+    "exact": 0.7865168539325843,
+    "kappa": 0.10148777895855529,
+    "kappa_ci95": [
+     -0.048723372203108725,
+     0.2846359853759027
+    ],
+    "bias": -0.1797752808988764,
+    "off_by_two": 1,
+    "table": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      1,
+      14,
+      69
+     ]
+    ]
+   },
+   "graph_local": {
+    "n": 89,
+    "exact": 0.7752808988764045,
+    "kappa": 0.2141280353200881,
+    "kappa_ci95": [
+     0.031015657336544787,
+     0.40522991958652366
+    ],
+    "bias": -0.29213483146067415,
+    "off_by_two": 6,
+    "table": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      6,
+      13,
+      66
+     ]
+    ]
+   },
+   "norag": {
+    "n": 89,
+    "exact": 0.550561797752809,
+    "kappa": 0.22253767198078195,
+    "kappa_ci95": [
+     0.1030520973966745,
+     0.34594583943906987
+    ],
+    "bias": -0.34831460674157305,
+    "off_by_two": 9,
+    "table": [
+     [
+      43,
+      2,
+      3
+     ],
+     [
+      10,
+      2,
+      1
+     ],
+     [
+      6,
+      18,
+      4
+     ]
+    ]
+   }
+  },
+  "without_seen": {
+   "n": 250,
+   "exact": 0.716,
+   "kappa": 0.4660048134777376,
+   "kappa_ci95": [
+    0.3797428012238555,
+    0.552417269232535
+   ],
+   "bias": -0.256,
+   "off_by_two": 15,
+   "table": [
+    [
+     43,
+     2,
+     3
+    ],
+    [
+     13,
+     4,
+     3
+    ],
+    [
+     12,
+     38,
+     132
+    ]
+   ]
+  },
+  "unanswerable": {
+   "n": 27,
+   "exact": 0.8148148148148148,
+   "kappa": 0.09999999999999956,
+   "kappa_ci95": [
+    -0.10005102040816308,
+    0.36220472440944873
+   ],
+   "bias": 0.14814814814814814,
+   "off_by_two": 3,
+   "table": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     22
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,2340 @@
+{
+ "n_answerable": 89,
+ "summary": {
+  "full": {
+   "accuracy": [
+    0.8539325842696629,
+    [
+     0.7752808988764045,
+     0.9213483146067416
+    ]
+   ],
+   "acceptable": [
+    0.9887640449438202,
+    [
+     0.9662921348314607,
+     1.0
+    ]
+   ],
+   "score": [
+    0.9213483146067416,
+    [
+     0.8764044943820225,
+     0.9606741573033708
+    ]
+   ],
+   "correct_refusal": 1.0,
+   "false_refusal": 0.06741573033707865,
+   "unanswerable_full": 9,
+   "hybrid_correct": 12,
+   "hybrid_n": 15
+  },
+  "off": {
+   "accuracy": [
+    0.8539325842696629,
+    [
+     0.7752808988764045,
+     0.9213483146067416
+    ]
+   ],
+   "acceptable": [
+    0.9775280898876404,
+    [
+     0.9438202247191011,
+     1.0
+    ]
+   ],
+   "score": [
+    0.9157303370786517,
+    [
+     0.8707865168539326,
+     0.9550561797752809
+    ]
+   ],
+   "correct_refusal": 1.0,
+   "false_refusal": 0.07865168539325842,
+   "unanswerable_full": 9,
+   "hybrid_correct": 10,
+   "hybrid_n": 15
+  }
+ },
+ "mcnemar_full_vs_off": {
+  "only_a": 2,
+  "only_b": 2,
+  "p": 1.0
+ },
+ "latency_full": [
+  7330.200000000001,
+  31085.429999999997
+ ],
+ "hybrid_latency": [
+  28286.0,
+  41182.91499999999
+ ],
+ "graph_used": 18,
+ "n": 98,
+ "tokens_full": [
+  1019070,
+  46977
+ ],
+ "cases": [
+  {
+   "id": "hv001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 0,
+    "refused": true
+   },
+   "off": {
+    "correctness": 0,
+    "refused": true
+   }
+  },
+  {
+   "id": "hv005",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv006",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv007",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv008",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv009",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv010",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hv011",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "cb001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "cb002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "cb003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "cb004",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "pk001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "pk002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "pk003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "pk004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "bl001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "bl002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "bl003",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "tn001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "tn002",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "tn003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "tn004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hp001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hp002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hp003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hp004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hb001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hb002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "kl001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "kl002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "kl003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "u005",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "u006",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ct001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "ct002",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "ct003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ct004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ct005",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng005",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng006",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng007",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng008",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 0,
+    "refused": true
+   }
+  },
+  {
+   "id": "ts001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ts002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "ts003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ts004",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ts005",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "rl001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "rl002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "rl003",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "rl004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs002",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs005",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs006",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hs007",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u007",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "u008",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "u009",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "u010",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng_clarify_01",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng_clarify_02",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng_clarify_03",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng_clarify_04",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "ng_control_01",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng_control_02",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 1,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng_control_03",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "ng_control_04",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h002",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h005",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h006",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h007",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 1,
+    "refused": false
+   }
+  },
+  {
+   "id": "h008",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h009",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h010",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h011",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "h012",
+   "mode": "hybrid",
+   "graph_used": true,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hu001",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": false
+   },
+   "off": {
+    "correctness": 2,
+    "refused": false
+   }
+  },
+  {
+   "id": "hu002",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "hu003",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  },
+  {
+   "id": "hu004",
+   "mode": "linear",
+   "graph_used": false,
+   "full": {
+    "correctness": 2,
+    "refused": true
+   },
+   "off": {
+    "correctness": 2,
+    "refused": true
+   }
+  }
+ ],
+ "judge": "Claude Sonnet 5.6, chấm trong một phiên Claude Code",
+ "off_answers_from": "benchmark_answers_20261220_scope.json",
+ "answers": {
+  "hv001": {
+   "text": "Sinh viên đại học không thuộc diện cảnh báo học tập được đăng ký **tối đa 24 TC và tối thiểu 12 TC trong học kỳ chính**; riêng học kỳ hè tối đa **8 TC** (Điều 10 khoản 2 QĐ 5445/QĐ-ĐHBK). Ngưỡng tối thiểu 12 TC không áp dụng với sinh viên trình độ năm cuối.\n\nCác trường hợp khác:\n- **Sinh viên đang bị cảnh báo học tập**: bị giới hạn khối lượng đăng ký theo khoản 2 Điều 19 Quy chế (Điều 10 khoản 2b). Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), mức cảnh báo 3 tối đa 14 TC — bạn nên xác nhận lại với Ban Đào tạo.\n- **K65–K67 không đạt chuẩn ngoại ngữ theo số TC tích lũy**: chỉ được đăng ký tối đa 14 TC và tối thiểu 8 TC mỗi học kỳ chính (Điều 5 QĐ 119/2021, áp dụng cho K65–K67; từ K68 theo quy định 2024).",
+   "generated_by": "deepseek",
+   "latency_ms": 10519.0,
+   "input_tokens": 11197,
+   "output_tokens": 331,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv007": {
+   "text": "Ba loại này khác nhau ở mức độ \"đã hoàn thành\" học phần trước:\n\n- **Tiên quyết**: phải **hoàn thành và đạt** học phần A mới được dự lớp học phần B (Điều 6a, QĐ 5445/QĐ-ĐHBK).\n- **Học trước**: phải **đăng ký và học xong** học phần A, nhưng **có thể chưa đạt**, mới được dự lớp B (Điều 6b).\n- **Song hành**: học phần A phải được **học trước hoặc học đồng thời** với B (Điều 6c).\n\nNói ngắn: tiên quyết = phải đạt; học trước = chỉ cần học xong; song hành = được học cùng lúc. Điều kiện cụ thể của từng học phần nằm trong đề cương chi tiết (Điều 7).",
+   "generated_by": "deepseek",
+   "latency_ms": 28165.7,
+   "input_tokens": 9045,
+   "output_tokens": 227,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "hv003": {
+   "text": "Bảng quy đổi điểm chữ sang thang 4 theo Quy chế đào tạo 2025 (Điều 5 khoản 6, QĐ 5445/QĐ-ĐHBK — áp dụng cho đại học, kỹ sư chuyên sâu, thạc sĩ, tiến sĩ):\n\n| Điểm chữ | Điểm số (thang 4) | Thang 10 tương ứng |\n|---|---|---|\n| A+ | 4,0 | 9,5 – 10 |\n| A | 4,0 | 8,5 – 9,4 |\n| B+ | 3,5 | 8,0 – 8,4 |\n| B | 3,0 | 7,0 – 7,9 |\n| C+ | 2,5 | 6,5 – 6,9 |\n| C | 2,0 | 5,5 – 6,4 |\n| D+ | 1,5 | 5,0 – 5,4 |\n| D | 1,0 | 4,0 – 4,9 |\n| F | 0 | 0,0 – 3,9 |\n\nĐiểm học phần thang 10 được làm tròn tới một chữ số thập phân rồi mới quy đổi thành điểm chữ; nếu có một điểm thành phần là điểm liệt thì điểm học phần là F. Điểm số thang 4 này dùng để tính GPA/CPA (Điều 7).\n\nLưu ý: còn một bảng quy đổi khác trong Phụ lục I QĐ 1933/2021, nhưng bảng đó chỉ áp dụng cho người học tham gia chương trình trao đổi, hợp tác, dùng để ghi điểm học phần được công nhận — không dùng cho điểm học bình thường của bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 6217.6,
+   "input_tokens": 10597,
+   "output_tokens": 433,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv002": {
+   "text": "**Rút học phần trong 7 tuần đầu học kỳ thì được tính lại học phí, nhưng không phải \"hoàn tiền\" đầy đủ: bạn chỉ phải đóng 50% học phí học phần đó.** Sau 7 tuần thì không còn được xử lý theo nguyện vọng nữa.\n\nCụ thể theo Điều 9 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025, hiệu lực từ HK1 2025-2026):\n\n- **Trong 7 tuần đầu học kỳ:** sinh viên CTĐT cử nhân, kỹ sư có đơn đề nghị rút học phần, nếu được giải quyết theo nguyện vọng thì **chỉ đóng 50% học phí** của học phần đó (khoản 3).\n- **Ngoại lệ:** rút trong **tuần đầu tiên của học kỳ thứ 2** mà được giải quyết theo nguyện vọng thì **không phải đóng học phí** học phần đó (khoản 3).\n- **Không áp dụng cho học kỳ hè** (khoản 3).\n- Ngoài ra, sau thời gian điều chỉnh đăng ký, sinh viên có thể đề nghị rút đăng ký học phần để không tính kết quả học tập (khoản 3 Điều 10).\n\nLưu ý: tài liệu tổng hợp tham khảo cũng ghi \"trong 7 tuần đầu hoàn 50%, sau 7 tuần không hoàn\", nhưng đó là bản chưa đối chiếu văn bản gốc — cứ theo Điều 9 ở trên. Mẫu đơn và kênh nộp cụ thể thì phải xem thông báo của từng học kỳ; nếu cần, mình soạn giúp bạn đơn rút học phần.",
+   "generated_by": "deepseek",
+   "latency_ms": 10510.6,
+   "input_tokens": 9002,
+   "output_tokens": 479,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv004": {
+   "text": "Chưa có thông tin về cách tính CPA riêng cho trường hợp học lại một học phần trong ngữ cảnh này.\n\nĐiều 7 khoản 3 QĐ 5445/QĐ-ĐHBK chỉ định nghĩa chung: CPA là trung bình cộng điểm số quy đổi theo thang 4 của các học phần đã học từ đầu khóa thuộc CTĐT, trọng số là số TC học phần, làm tròn 2 chữ số thập phân — áp dụng cho đại học, kỹ sư chuyên sâu, thạc sĩ, tiến sĩ. Điều 12 khoản 3 nói kết quả từ đầu khóa tính trên các học phần đã học thuộc CTĐT, không tính điểm R, ngoại ngữ cơ bản, GDTC, GDQP-AN (áp dụng đại học). Cả hai điều đều không nêu việc học lại được tính thay thế hay tính cả hai lần.\n\nĐoạn duy nhất nhắc điểm R và CPA là Điều 2 QĐ 1933/2021, nhưng chỉ áp dụng cho người học tham gia chương trình trao đổi, hợp tác: học phần được công nhận tín chỉ thì ghi điểm để tính CPA, còn học phần \"đạt\" theo cách đánh giá của đơn vị đối tác thì nhận điểm R và không dùng tính CPA; mỗi sinh viên được công nhận tối đa 30 tín chỉ.\n\nBạn tra thêm bằng `/hoi cách tính CPA khi học lại học phần` để lấy đúng khoản về học lại, hoặc hỏi Phòng Đào tạo.",
+   "generated_by": "deepseek",
+   "latency_ms": 8311.2,
+   "input_tokens": 11011,
+   "output_tokens": 404,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv005": {
+   "text": "**Điểm liệt** là điểm số dưới ngưỡng quy định: dưới 3 với học phần thông thường, và dưới 5 với đồ án/khóa luận tốt nghiệp (điểm quá trình và điểm cuối kỳ đều tính theo thang 10, có thể lẻ tới 0,5) — theo khoản 5 Điều 5 QĐ 5445/QĐ-ĐHBK.\n\n**Vắng thi không lý do chính đáng:** điểm thi đó là **0** (điểm 0), theo điểm c khoản 5 Điều 5 QĐ 5445/QĐ-ĐHBK.\n\nVài điểm liên quan bạn nên biết:\n- Điểm quá trình là điểm liệt vẫn được dự thi cuối kỳ một lần cho học phần đó, không có lần thi lại (khoản 1 Điều 6).\n- Nếu vắng thi cuối kỳ vì ốm, tai nạn hoặc lý do chính đáng thì được hoãn thi và dự thi trong 2 học kỳ chính tiếp theo; quá hạn thì điểm học phần là F (khoản 3 Điều 6). Vắng giữa kỳ có lý do chính đáng thì được bố trí thi bù hoặc kiểm tra thay thế (khoản 2 Điều 6).\n\nNguồn: [QĐ 5445/QĐ-ĐHBK — Quy chế đào tạo 2025](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf).",
+   "generated_by": "deepseek",
+   "latency_ms": 5887.4,
+   "input_tokens": 9621,
+   "output_tokens": 413,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv008": {
+   "text": "Điều kiện để được giao đề tài ĐATN từ kỳ 2025.2 là: **hoàn thành các học phần điều kiện của ĐATN và đạt chuẩn tiếng Anh theo quy định**. Danh sách học phần điều kiện theo từng chương trình thì tra trên CTT-SIS, mục \"Chương trình đào tạo\" hoặc \"Đồ án – Tốt nghiệp\" — đây là nơi cần kiểm tra trước khi đăng ký.\n\nLưu ý: quy tắc cũ \"còn nợ không quá 8 tín chỉ\" **không còn dùng** để xét điều kiện; quy chế mới đã chuyển sang kiểm tra theo danh sách học phần điều kiện.\n\nNguồn: thông báo của SoICT về điều kiện đăng ký ĐATN từ kỳ 2025.2 ([soict.hust.edu.vn](https://soict.hust.edu.vn/dieu-chinh-dieu-kien-dang-ky-hoc-phan-do-an-tot-nghiep.html)) — đây là tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc và chưa xác nhận hiệu lực, nên bạn xác nhận lại với SoICT/phòng Đào tạo trước khi đăng ký.",
+   "generated_by": "deepseek",
+   "latency_ms": 4214.1,
+   "input_tokens": 8935,
+   "output_tokens": 344,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv006": {
+   "text": "Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK, Điều 5 khoản 1), với học phần từ 2 TC trở lên, điểm cuối kỳ có trọng số **từ 0,5 đến 0,8** — tỷ trọng chính xác do đề cương chi tiết từng học phần quy định. Học phần dưới 2 TC có thể đánh giá kết hợp quá trình + cuối kỳ, hoặc chỉ điểm cuối kỳ.\n\nVài trường hợp cụ thể:\n- **Đồ án/khóa luận tốt nghiệp đại học**: điểm cuối kỳ (điểm bảo vệ hội đồng) có trọng số **0,5**, điểm quá trình 0,5 (Điều 13 khoản 2a).\n- **Học phần Toán theo chương trình (Giải tích, Đại số, Xác suất thống kê, Phương pháp tính)**: đề cương FAMI ghi điểm cuối kỳ **50%**, điểm quá trình 50% — ví dụ MI2027 Xác suất thống kê. Đây là đề cương Khoa Toán - Tin, chưa xác nhận hiệu lực, nên bạn kiểm tra lại với giảng viên/Khoa nếu cần chắc chắn.\n\nMuốn biết con số chính xác cho một môn cụ thể thì phải xem đề cương chi tiết của môn đó — bạn cho mình biết môn nào, mình tra giúp.",
+   "generated_by": "deepseek",
+   "latency_ms": 6732.4,
+   "input_tokens": 10255,
+   "output_tokens": 388,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv010": {
+   "text": "Đăng nhập hệ thống đăng ký học bằng **tài khoản Office 365 do HUST cấp** (dạng `ten.mssv@sis.hust.edu.vn`), theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc.\n\n- Hướng dẫn đăng ký học năm 2026 cho phép đăng nhập bằng tài khoản Office 365 đã cấp; một số giao diện cũng hiển thị lựa chọn đăng nhập bằng tài khoản/mật khẩu riêng của hệ thống quản lý đào tạo.\n- Nếu quên mật khẩu `ctt-sis.hust.edu.vn`, hướng dẫn học vụ nêu có thể dùng lựa chọn đăng nhập bằng email Office 365; lỗi chính tài khoản Office 365 thì liên hệ Trung tâm Chuyển đổi số (văn phòng 905A – Thư viện Tạ Quang Bửu, ĐT 024 3868 2203, email office.cdt@hust.edu.vn).\n- Chỉ đăng nhập từ cổng/đường dẫn tên miền chính thức của HUST.\n\nBạn nên xác nhận lại với Ban Đào tạo hoặc Trung tâm Chuyển đổi số vì đây là tài liệu tổng hợp, chưa đối chiếu văn bản gốc.",
+   "generated_by": "deepseek",
+   "latency_ms": 3749.7,
+   "input_tokens": 10562,
+   "output_tokens": 365,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv009": {
+   "text": "K71 không cần đăng ký mã học phần trong đợt đăng ký kế hoạch học tập kỳ 20262 (học kỳ 2 năm học 2026-2027) — thông báo chỉ yêu cầu K70 trở về trước đăng ký, còn K71 không cần vì trường mở theo chương trình chuẩn.\n\nLưu ý là đợt này đã hết hạn: thời gian đăng ký mã học phần là 09:00 ngày 01/10/2026 đến hết 21/10/2026, đã qua so với hôm nay. Thời gian đăng ký mã lớp có thông báo riêng.\n\nNguồn: [Đăng ký kế hoạch học tập kỳ 20262 – Đối tượng và thời gian của đợt](https://e.hust.edu.vn/students/news/dang-ky-ke-hoach-hoc-tap-cho-hoc-ky-2-nam-hoc-2026-2027-(20262)-kh-30244-post-ARjnaJ5ZjbiYbM7zWNjn)",
+   "generated_by": "deepseek",
+   "latency_ms": 5293.4,
+   "input_tokens": 10478,
+   "output_tokens": 277,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "cb001": {
+   "text": "Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK, Điều 19), kết quả học tập được đánh giá vào **cuối mỗi học kỳ chính** để xác định mức cảnh báo, dựa trên số tín chỉ không đạt:\n\n- **Nâng 1 mức** cảnh báo: số TC không đạt trong học kỳ **> 8**.\n- **Nâng 2 mức** cảnh báo: số TC không đạt trong học kỳ **> 16**, hoặc tự ý bỏ học, không đăng ký học tập.\n- **Cảnh báo mức 3**: số TC nợ đọng từ đầu khóa **> 24**.\n- **Hạ 1 mức**: đang bị cảnh báo mức 1 hoặc mức 2 mà số TC không đạt trong học kỳ **≤ 4**.\n- **Hạ xuống mức 2**: đang bị cảnh báo mức 3 mà số TC nợ đọng từ đầu khóa **≤ 24** (không phụ thuộc điều kiện nâng mức ở mục a, b).\n- **Không xét cảnh báo học tập với học kỳ hè.**\n\nHệ quả: bị cảnh báo mức 3 **lần thứ hai liên tiếp** thì bị buộc thôi học (khoản 3a Điều 19). Ngoài ra, sinh viên bị cảnh báo từ mức 2 trở lên bị hạn chế khối lượng học tập ở học kỳ 1 của năm học: CTĐT chuẩn tối đa 14 TC, tối thiểu 8 TC; ELITECH và CTĐT hợp tác quốc tế tối đa 18 TC, tối thiểu 8 TC (khoản 2 Điều 19).\n\nNguồn: [Quy chế đào tạo 2025 – QĐ 5445/QĐ-ĐHBK](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf), Điều 19.",
+   "generated_by": "deepseek",
+   "latency_ms": 5383.8,
+   "input_tokens": 9235,
+   "output_tokens": 546,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hv011": {
+   "text": "Khi lớp đã đầy, bạn cần liên hệ trực tiếp đơn vị quản lý học phần (trường/khoa/viện) để hỏi xem có thể xếp chỗ hay không — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường.\n\nCụ thể hơn, tài liệu tổng hợp hướng dẫn:\n\n- **Chụp lại thông báo lỗi**, ghi rõ **MSSV – họ tên – mã học phần – lớp mong muốn** rồi gửi đúng đầu mối nêu trong thông báo.\n- Với thắc mắc về lịch đăng ký hoặc đăng ký học, đầu mối Ban Đào tạo công bố trong nguồn là `dat.nguyenquoc@hust.edu.vn` (nguồn ghi cần kiểm tra lại nếu dùng sau này).\n- Không có gì đảm bảo đơn vị sẽ mở thêm chỗ — bạn nên có phương án lớp/dự phòng khác.\n\nVề mặt quy chế, Điều 10 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025, hiệu lực từ HK1 2025-2026) cho phép trong giai đoạn **điều chỉnh đăng ký** được chuyển lớp, hủy lớp hoặc đăng ký lớp bổ sung; mỗi học kỳ chính có hai đợt điều chỉnh, kết thúc trước khi bắt đầu học kỳ, riêng đăng ký bổ sung vào lớp đã mở chỉ trong tuần đầu học kỳ. Học kỳ hè không có đợt điều chỉnh.\n\nNên xác nhận lại với đơn vị quản lý học phần hoặc Ban Đào tạo vì các đầu mối trên lấy từ tài liệu tổng hợp. Nếu bạn muốn, mình có thể đặt lịch nhắc bạn gửi email trước khi hết đợt điều chỉnh.",
+   "generated_by": "deepseek",
+   "latency_ms": 6840.3,
+   "input_tokens": 10502,
+   "output_tokens": 526,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "cb002": {
+   "text": "Để được hạ mức cảnh báo học tập, bạn cần đạt điều kiện về số tín chỉ không đạt trong học kỳ, theo Điều 19 QĐ 5445/QĐ-ĐHBK:\n\n- **Đang bị cảnh báo mức 1 hoặc mức 2:** nếu số TC không đạt trong học kỳ **≤ 4 TC** thì được hạ **một mức** (mức 2 → mức 1, mức 1 → bình thường).\n- **Đang bị cảnh báo mức 3:** nếu số TC nợ đọng từ đầu khóa **≤ 24 TC** thì được hạ **xuống mức 2**. Việc này không phụ thuộc vào điều kiện nâng mức cảnh báo.\n\nLưu ý: kết quả học tập chỉ được xét vào **cuối mỗi học kỳ chính**, và **không xét cảnh báo học tập với học kỳ hè** (Điều 19 khoản 1 điểm e).\n\nNguồn: [Quy chế đào tạo 2025 – QĐ 5445/QĐ-ĐHBK](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/QCDT_2025_5445_QD-DHBK.pdf), Điều 19.",
+   "generated_by": "deepseek",
+   "latency_ms": 5743.9,
+   "input_tokens": 9266,
+   "output_tokens": 335,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "cb003": {
+   "text": "Bị cảnh báo học tập mức 3, bạn được đăng ký **tối đa 14 TC** trong một học kỳ chính — nhưng lưu ý quy định này chỉ áp dụng khi đăng ký **học kỳ 1** của năm học.\n\nCụ thể theo Điều 19 khoản 2 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025, hiệu lực từ HK1 2025-2026): sinh viên bị cảnh báo từ mức 2 trở lên bị hạn chế khối lượng học tập tại học kỳ 1, và với CTĐT chuẩn thì mức là **tối đa 14 TC, tối thiểu 8 TC**. Sinh viên các chương trình ELITECH và CTĐT hợp tác quốc tế thì mức là tối đa 18 TC, tối thiểu 8 TC.\n\nMột điểm đáng chú ý: bị cảnh báo mức 3 lần thứ hai liên tiếp là trường hợp bị buộc thôi học (Điều 19 khoản 3). Nếu số TC nợ đọng từ đầu khóa của bạn ≤ 24, bạn được hạ xuống mức 2 (khoản 1 điểm đ).",
+   "generated_by": "deepseek",
+   "latency_ms": 12431.3,
+   "input_tokens": 9806,
+   "output_tokens": 321,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "pk001": {
+   "text": "Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), thời hạn nộp đơn phúc khảo là **07 ngày kể từ khi điểm học phần được cập nhật vào tài khoản học tập trên hệ thống**.\n\nLưu ý thêm:\n- Con số 15 ngày trong ngữ cảnh là hạn Phòng Đào tạo nhận sửa điểm từ các đơn vị chấm thi — quy định dành cho giảng viên/đơn vị chấm thi, không phải hạn nộp đơn của sinh viên.\n- Quy trình dành cho sinh viên: trước tiên trao đổi qua email với giảng viên giảng dạy học phần; nếu vẫn còn thắc mắc thì nộp đơn phúc tra điểm tới khoa/viện phụ trách học phần. Ban Đào tạo không tiếp nhận đơn phúc tra điểm. Mẫu đơn tham khảo tại [đây](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi) (Sổ tay CTSV – thủ tục Ban Đào tạo, mục 11).\n\nVì mốc 07 ngày lấy từ tài liệu tổng hợp, bạn nên xác nhận lại với khoa/viện phụ trách học phần khi nộp đơn.",
+   "generated_by": "deepseek",
+   "latency_ms": 7448.3,
+   "input_tokens": 9200,
+   "output_tokens": 357,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "pk002": {
+   "text": "Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), các trường hợp **không tiếp nhận phúc khảo** là học phần có hình thức **thi vấn đáp** hoặc **bảo vệ trước Hội đồng**. Ngoài ra, **điểm rèn luyện** cũng không dùng đơn phúc khảo học phần mà theo quy trình đánh giá rèn luyện riêng.\n\nVới các học phần thi viết/bài tập bình thường, bạn vẫn có thể phúc khảo trong **07 ngày** kể từ khi điểm được cập nhật vào tài khoản — nộp cho Khoa/Viện quản lý học phần (Ban Đào tạo không tiếp nhận khi không đúng thẩm quyền).\n\nBạn nên xác nhận lại danh mục không phúc khảo với Viện giảng dạy học phần đó, vì đây là tài liệu tham khảo chưa đối chiếu văn bản gốc.",
+   "generated_by": "deepseek",
+   "latency_ms": 4982.6,
+   "input_tokens": 8584,
+   "output_tokens": 275,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "pk003": {
+   "text": "Không nộp cho Ban Đào tạo được — Ban Đào tạo không tiếp nhận đơn phúc tra điểm vì không đúng thẩm quyền.\n\nThứ tự đúng theo hướng dẫn của Ban Đào tạo (áp dụng cho sinh viên đại học, ngày 17/10/2026):\n1. Trao đổi qua email với giảng viên giảng dạy học phần trước.\n2. Nếu vẫn còn thắc mắc sau khi liên hệ giảng viên: nộp đơn phúc tra điểm tới **khoa, viện phụ trách giảng dạy học phần**.\n3. Mẫu đơn: [mẫu đơn phúc tra](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), xem tại mục 11 \"Phúc tra điểm\" trên trang [Sổ tay CTSV – Ban Đào tạo hướng dẫn thủ tục, biểu mẫu](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).\n\nHai trường hợp dễ nhầm, cũng theo trang đó:\n- Đã phúc tra mà điểm chưa thay đổi → gửi thắc mắc tới ninh.lequang@hust.edu.vn (mục 09).\n- Giảng viên báo đã nhập điểm mà chưa thấy trên hệ thống → chuyển tiếp chính email đã trao đổi với giảng viên tới ninh.lequang@hust.edu.vn; điểm có thể cần tới 1 ngày (24 giờ) để đồng bộ (mục 10).\n\nLưu ý: quy trình đính chính điểm sau phúc tra trong ngữ cảnh là dành cho giảng viên/đơn vị chấm thi, không phải việc bạn phải làm.",
+   "generated_by": "deepseek",
+   "latency_ms": 5983.2,
+   "input_tokens": 10539,
+   "output_tokens": 488,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "cb004": {
+   "text": "Các trường hợp **buộc thôi học** với sinh viên đại học (theo Quy chế đào tạo 2025, QĐ 5445/QĐ-ĐHBK, Điều 19 khoản 3):\n\n- **Bị cảnh báo học tập mức 3 lần thứ hai liên tiếp** (Điều 19 khoản 3 điểm a).\n- **Học chậm tiến độ quá thời gian cho phép**, hoặc **không còn đủ khả năng tốt nghiệp trong thời gian cho phép** theo khoản 3 Điều 3 Quy chế (Điều 19 khoản 3 điểm b).\n\nNgoài ra, theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), còn nêu thêm trường hợp **không đăng ký học 2 học kỳ liên tiếp** — bạn nên xác nhận lại với Ban Đào tạo nếu cần căn cứ chính thức cho trường hợp này.\n\nVề kỷ luật, khung xử lý 2026 cũng cho phép buộc thôi học với một số vi phạm đạo đức, lối sống tùy mức độ (ví dụ đăng tải, chia sẻ bài xuyên tạc, vu khống, xúc phạm uy tín tổ chức/cá nhân; quấy rối, xâm phạm đời tư) — mức cao nhất trong thang từ khiển trách đến buộc thôi học.\n\nLưu ý: bị buộc thôi học khác với **tự nguyện thôi học** (Điều 16 khoản 5 — làm đơn đề nghị và được xem xét; đã có quyết định cho thôi học thì không được tiếp nhận trở lại).",
+   "generated_by": "deepseek",
+   "latency_ms": 27998.3,
+   "input_tokens": 10239,
+   "output_tokens": 460,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "bl001": {
+   "text": "**Điều kiện:** cần lý do chính đáng (sức khỏe, hoàn cảnh gia đình, nghĩa vụ quân sự…) và có minh chứng kèm theo — đây là nội dung từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường.\n\n**Thủ tục** (theo Hướng dẫn thủ tục, biểu mẫu của Ban Đào tạo ngày 17/10/2026, mục 23 – [Nghỉ học]):\n\n1. Hoàn thành công nợ học phí trước khi nộp đơn.\n2. Tải mẫu đơn tại mục 23 trên [Sổ tay CTSV – Ban Đào tạo hướng dẫn thủ tục, biểu mẫu](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi) (dòng \"Tải đơn tại đây\").\n3. Nộp đơn cho chuyên viên Nguyễn Kim Huệ (Ban Đào tạo, phòng 109 nhà C1), email hue.nguyenkim@hust.edu.vn.\n4. Nếu nghỉ vì lý do sức khỏe: đơn cần xác nhận của Trung tâm Y tế Bách khoa (số 5 Tạ Quang Bửu) và gửi kèm ảnh giấy tờ minh chứng của cơ sở y tế nơi điều trị/khám bệnh; mang bệnh án, giấy tờ khám khi tới xin xác nhận, hoặc khám trực tiếp tại Trung tâm Y tế BK.\n5. Sinh viên các chương trình với ĐH TROY cần liên hệ cô Nguyễn Kiều Anh (Ban Đào tạo, tầng 1 nhà C1) để được tư vấn và xác nhận trước khi nộp đơn.\n6. Sau khi được duyệt, xem số quyết định cho phép nghỉ dài hạn tại mục Hồ sơ SV trên cổng ctt.hust.edu.vn.\n\nLưu ý: khi quay lại học phải làm thủ tục tiếp nhận trở lại đúng lịch (nộp đơn trước khi bắt đầu học kỳ theo hướng dẫn đợt hiện hành). Bạn nên xác nhận lại điều kiện và mốc thời gian với Ban Đào tạo vì phần điều kiện mình nêu lấy từ tài liệu tổng hợp tham khảo.",
+   "generated_by": "deepseek",
+   "latency_ms": 8969.1,
+   "input_tokens": 9437,
+   "output_tokens": 675,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "bl002": {
+   "text": "Chưa có thông tin chính thức về việc \"phải làm gì với học phí còn nợ\" khi thôi học. Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK) chỉ quy định cách tính học phí của học kỳ khi bạn xin thôi học, không nói về xử lý công nợ cũ.\n\nCụ thể, Điều 9 khoản 4 quy định: sinh viên CTĐT cử nhân, kỹ sư có đơn đề nghị thôi học (hoặc nghỉ học tạm thời, chuyển cơ sở đào tạo) trong 7 tuần đầu của học kỳ, nếu được giải quyết theo nguyện vọng thì phải đóng 50% học phí của học kỳ đó; không áp dụng cho kỳ hè. Điều 16 khoản 5 chỉ nói sinh viên tự nguyện thôi học thì làm đơn đề nghị và được xem xét cho thôi học; đã có quyết định cho thôi học thì không được tiếp nhận trở lại.\n\nVề điều kiện công nợ, chỉ có tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) ghi \"phải thanh toán hết công nợ trước khi nhận quyết định thôi học\" — bạn nên xác nhận lại với Ban Đào tạo (nộp đơn tại phòng 109 nhà C1) hoặc Ban Công tác Sinh viên trước khi làm thủ tục.",
+   "generated_by": "deepseek",
+   "latency_ms": 6535.7,
+   "input_tokens": 9694,
+   "output_tokens": 400,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "pk004": {
+   "text": "Điểm đã thi xong mà chưa thấy trên hệ thống thì bạn liên hệ giảng viên/khoa, viện qua email trước để hỏi xem đã nhập điểm chưa; nếu giảng viên báo đã nhập mà vẫn chưa thấy, bạn chuyển tiếp (forward) chính email đó tới **ninh.lequang@hust.edu.vn** để được hỗ trợ.\n\nCác bước theo hướng dẫn của Ban Đào tạo (Sổ tay CTSV, mục 10 — \"Thắc mắc chưa nhập điểm hoặc chưa thấy có điểm trong bảng kết quả học tập\"):\n- **Bước 1:** Liên hệ giảng viên/khoa, viện qua email để biết giảng viên đã nhập điểm lên hệ thống hay chưa.\n- **Bước 2:** Nếu giảng viên thông báo đã nhập mà chưa thấy điểm, forward chính email đã trao đổi với giảng viên tới ninh.lequang@hust.edu.vn.\n- **Lưu ý:** từ lúc nhập điểm đến lúc có điểm trên hệ thống có thể trong vòng 1 ngày (24 giờ) do cần đồng bộ và kiểm tra lại điểm.\n\nTrang có hướng dẫn và mẫu: [Sổ tay CTSV – thủ tục, biểu mẫu thắc mắc về học tập, học phí gửi Ban Đào tạo](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi) — tìm dòng TT 10 trong bảng.\n\nNếu sau đó điểm vẫn không thay đổi dù đã phúc tra, mục 09 cùng trang ghi gửi tới ninh.lequang@hust.edu.vn.\n\nMình có thể soạn sẵn email hỏi giảng viên (nêu mã học phần, lớp, học kỳ, MSSV) để bạn xem trước và tự gửi — bạn muốn thì nhắn mình.",
+   "generated_by": "deepseek",
+   "latency_ms": 18796.2,
+   "input_tokens": 10060,
+   "output_tokens": 537,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "tn001": {
+   "text": "Một năm có **3 đợt xét tốt nghiệp**, và **không có đợt bổ sung**.\n\n- Theo Quy chế đào tạo 2025 (QĐ 5445/QĐ-ĐHBK, Điều 14 khoản 1): ĐHBK Hà Nội xét tốt nghiệp theo 03 đợt trong năm, cụ thể là cuối mỗi học kỳ chính và cuối học kỳ hè. Sinh viên muốn được xét phải đăng ký theo các mốc thời gian trong Khung kế hoạch năm học.\n- Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) nói rõ thêm: từ 2025 chỉ còn 3 đợt/năm, **không còn đợt bổ sung**, và không có đợt bổ sung sau khi khóa đăng ký.\n\nNếu bạn cần mốc đăng ký của đợt cụ thể, phải xem Khung kế hoạch năm học hiện tại — mình chưa có thông tin đợt tiếp theo trong ngữ cảnh này.",
+   "generated_by": "deepseek",
+   "latency_ms": 6944.0,
+   "input_tokens": 9477,
+   "output_tokens": 297,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "bl003": {
+   "text": "Ba việc khác nhau ở chỗ: **bảo lưu là tạm dừng học rồi quay lại được**, **tiếp nhận trở lại là thủ tục bắt buộc để quay lại sau bảo lưu**, còn **thôi học là chấm dứt hẳn, không được tiếp nhận trở lại**.\n\n**Bảo lưu (nghỉ học tạm thời)** — theo Điều 16 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025, hiệu lực từ HK1 2025-2026):\n- Là nghỉ có hiệu lực từ 01 học kỳ trở lên, phải có quyết định cho phép của Giám đốc ĐHBK Hà Nội.\n- Nghỉ vì ốm, thai sản, tai nạn điều trị dài: tối đa 04 học kỳ chính không tính vào thời gian chậm tiến độ; quá 04 học kỳ thì tính.\n- Nghỉ do điều động vào lực lượng vũ trang: không tính vào thời gian chậm tiến độ.\n- Lý do khác: phải đã học ít nhất một học kỳ, nghỉ tối đa 04 học kỳ chính và **tính vào thời gian chậm tiến độ**; nghỉ quá 04 học kỳ chính sẽ bị xét buộc thôi học.\n- Khi chế độ nghỉ có hiệu lực, các học phần đã đăng ký trong học kỳ bị hủy và tính học phí theo khoản 4 Điều 9 (trừ các trường hợp điểm b, điểm c khoản 2 do Giám đốc quyết định).\n\n**Tiếp nhận trở lại** — cũng tại Điều 16:\n- Phải nộp đơn đề nghị tiếp nhận trở lại học **chậm nhất 1 tuần trước khi bắt đầu học kỳ mới**.\n- Nếu trước đó bị điều động vào lực lượng vũ trang hoặc làm nghĩa vụ quốc tế thì nộp kèm giấy xác nhận đã hoàn thành nhiệm vụ.\n- Đây là thủ tục riêng, không tự động được xếp lớp chỉ vì hết thời gian bảo lưu.\n\n**Thôi học (tự nguyện)** — khoản 5 Điều 16:\n- Sinh viên thấy không đủ điều kiện hoặc không muốn tiếp tục học thì làm đơn đề nghị thôi học và được xem xét cho thôi học.\n- **Đã có quyết định cho thôi học thì không được tiếp nhận trở lại** — đây là khác biệt cốt lõi so với bảo lưu.\n\nVề nơi nộp đơn bảo lưu: tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) ghi nộp tại Ban Đào tạo, và theo bảng thủ tục cập nhật 17/10/2026 thì là **phòng 109 nhà C1** (tầng 1); có văn bản khác ghi phòng 106–108 và 202 nhà C1, nên bạn xác nhận lại với Ban Đào tạo trước khi đi nộp. Lịch nhận hồ sơ tiếp nhận trở lại trong tài liệu chỉ là ví dụ cho các kỳ 2025.2–2026.1 (đều đã qua), chưa có mốc của đợt tới — cần theo hướng dẫn đợt hiện hành.\n\nBạn muốn mình đặt nhắc cho mốc nộp đơn tiếp nhận trở lại (trước 1 tuần khai giảng) không?",
+   "generated_by": "deepseek",
+   "latency_ms": 30640.6,
+   "input_tokens": 9604,
+   "output_tokens": 960,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "tn003": {
+   "text": "Công nhận học phần tương đương khác miễn học phần: đây là việc chuyển điểm/công nhận môn đã học, không phải xin miễn một yêu cầu học phần — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc.\n\nVới sinh viên tham gia chương trình trao đổi, hợp tác (QĐ 1933/QĐ-ĐHBK-ĐT ngày 08/9/2021, Điều 2):\n- Học phần được công nhận sẽ tính tín chỉ tích lũy và ghi điểm vào bảng điểm để tính CPA; nếu kết quả bên đối tác chỉ là \"đạt\", học phần được công nhận với điểm R (điểm miễn) và không dùng tính CPA (khoản 4).\n- Mỗi sinh viên chỉ được xét công nhận tối đa 30 tín chỉ (khoản 5).\n- Mẫu đơn là \"Đơn đăng ký học các học phần trong chương trình đào tạo để được công nhận tín chỉ và kết quả tương đương\" (Phụ lục II), kính gửi Phòng Đào tạo, Phòng Hợp tác Đối ngoại và Khoa/Viện, kèm thư chấp nhận của trường đối tác và thỏa thuận học tập (Learning Agreement); xét duyệt qua Khoa/Viện, Phòng Đào tạo, Phòng Hợp tác Đối ngoại.\n\nThủ tục nộp (theo hướng dẫn Ban Đào tạo, sổ tay CTSV): hạng mục \"Công nhận học phần tương đương/thay thế\" [Chuyển điểm], gửi email tới chuyên viên Nguyễn Thị Hương — huong.nguyenthi1@hust.edu.vn; mẫu đơn tải trên [trang Sổ tay CTSV – thủ tục Ban Đào tạo](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), dòng số 07 bảng thủ tục.\n\nLưu ý: không khẳng định hai môn tương đương chỉ vì tên giống nhau — cần đối chiếu đề cương, số tín chỉ, kết quả học tập và quy định chương trình. Bạn nên xác nhận lại với Ban Đào tạo vì phần này lấy từ tài liệu tổng hợp.",
+   "generated_by": "deepseek",
+   "latency_ms": 6770.7,
+   "input_tokens": 10100,
+   "output_tokens": 650,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "tn002": {
+   "text": "Có, nhưng chỉ khi bạn thuộc nhóm điểm cao và mức kỷ luật đủ nặng.\n\nTheo **Điều 15 khoản 2 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025)**: sinh viên có **điểm trung bình toàn khóa xếp loại giỏi trở lên** sẽ **bị giảm một mức hạng tốt nghiệp** nếu **đã chịu mức kỷ luật từ cảnh cáo trở lên** trong giai đoạn học chương trình đại học. Cùng điều này cũng giảm một mức nếu khối lượng học phần phải học lại vượt quá 5% tổng số tín chỉ dùng tính điểm trung bình toàn khóa (không tính học cải thiện).\n\nVài điểm liên quan:\n- **Khiển trách** không nằm trong diện hạ hạng tốt nghiệp theo Điều 15, nhưng **kết quả rèn luyện không vượt quá loại khá** (Điều 5 Quy định đánh giá kết quả rèn luyện 2026).\n- **Cảnh cáo trở lên**: kết quả rèn luyện không vượt quá loại trung bình (cùng Điều 5).\n- **Đang bị đình chỉ học tập** thì không được xét công nhận tốt nghiệp (Điều 30 khoản 4 Quy chế công tác sinh viên 2026).\n\nLưu ý: tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) có nêu thêm lưu ý của SoICT về việc hạ một mức xếp hạng với sinh viên loại xuất sắc/giỏi bị kỷ luật từ cảnh cáo trở lên — nội dung này khớp với Điều 15 nói trên, nhưng bạn nên xác nhận lại với phòng/ban phụ trách đào tạo nếu muốn chắc chắn cho trường hợp cụ thể của mình.",
+   "generated_by": "deepseek",
+   "latency_ms": 29720.4,
+   "input_tokens": 11792,
+   "output_tokens": 544,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "tn004": {
+   "text": "Đợt xét tốt nghiệp 2025.3 (áp dụng cho K66–K71) có hạn đăng ký xét tốt nghiệp và hạn xét điểm ngoại ngữ tốt nghiệp là **27/9/2026** — mốc này đã qua so với hôm nay (23/12/2026). Thời gian nhận bằng tốt nghiệp **từ 7/11/2026**, và lễ tổ chức phát bằng dự kiến **24–25/4/2027**.\n\nLưu ý: ô \"24-25/4/2027\" trong bảng là ô gộp cho cả hai đợt 2025.3 và 2026.1, nên lịch phát bằng này dùng chung cho hai đợt.\n\nNguồn: Phụ lục Khung kế hoạch năm học 2026-2027 — [Đợt xét tốt nghiệp đại học, nhận bằng và lịch phát bằng](https://drive.google.com/file/d/1ShQDPumy__jPc-ZZXRqucwvUh_voUTIZ/view).\n\nNếu bạn đang cần mốc đăng ký cho đợt tới, đợt 2026.1 có hạn đăng ký 7/3/2027, nhận bằng từ 24/4/2027.",
+   "generated_by": "deepseek",
+   "latency_ms": 4793.2,
+   "input_tokens": 10459,
+   "output_tokens": 338,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hp001": {
+   "text": "Bạn tra ở Cổng thông tin sinh viên `ctt.hust.edu.vn` → mục **Dịch vụ** → **Học phí – Công nợ**.\n\nLưu ý khi xem số liệu:\n- Học phí một học kỳ tính theo **hai đợt**: đợt 1 là số tạm tính, đợt 2 mới tính lại chính xác theo dữ liệu học tập của kỳ — đừng coi số đợt 1 là số cuối cùng.\n- Biên lai/hóa đơn điện tử được cấp tự động và gửi vào email sinh viên.\n\nNếu có thắc mắc:\n- Về **cách đóng học phí**: liên hệ Nguyễn Thị Thùy Dương – `duong.nguyenthithuy@hust.edu.vn`.\n- Về **số tiền, định mức, số tín chỉ, dư nợ**: liên hệ Trần Lê Hùng – `hung.tranle@hust.edu.vn`.\n- Về **hóa đơn điện tử**: Ban Tài chính – Kế hoạch, tầng 3 nhà C1.\n\nPhần hướng dẫn tra cứu này lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường, nên bạn xác nhận lại với Ban Tài chính – Kế hoạch (C1) cho chắc. Riêng thông báo học phí kỳ 2026.1 đợt 1 thì đã hết hạn từ 25/10/2026, hiện chưa có thông tin về đợt thu tiếp theo.",
+   "generated_by": "deepseek",
+   "latency_ms": 5899.6,
+   "input_tokens": 10315,
+   "output_tokens": 425,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hp002": {
+   "text": "Học phí một học kỳ được chia làm **hai đợt**, và **số tiền đợt 1 chỉ là tạm tính, không phải số cuối cùng** — đợt 2 sẽ được tính lại chính xác theo dữ liệu học tập của học kỳ.\n\n- Đợt 1: số tạm tính.\n- Đợt 2: tính lại theo dữ liệu học kỳ; sinh viên diện chế độ chính sách đóng ở đợt 2 nếu còn nghĩa vụ, khoản miễn giảm được trừ ở đợt 2.\n\nLưu ý: thông báo học phí kỳ 2026.1 trong ngữ cảnh đã hết hạn (mốc cuối 25/10/2026), nên chỉ dùng để tham khảo; số tiền cụ thể bạn xem ở Cổng thông tin sinh viên `ctt.hust.edu.vn` → **Dịch vụ** → **Học phí – Công nợ**. Phần \"hai đợt, đợt 1 là tạm tính\" là theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), bạn nên xác nhận lại với Ban Tài chính – Kế hoạch (tầng 3 nhà C1) nếu cần chắc chắn.",
+   "generated_by": "deepseek",
+   "latency_ms": 5671.6,
+   "input_tokens": 9733,
+   "output_tokens": 360,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hp003": {
+   "text": "Có 6 nhóm được **miễn 100% học phí** (Điều 3) và 2 nhóm được **giảm** (Điều 4), theo Quy định miễn, giảm học phí 2025 của Trường (hiệu lực từ 2025-10-06, áp dụng từ năm học 2025-2026, cho đại học hệ chính quy văn bằng thứ nhất, tất cả các khóa đang học).\n\n**Miễn học phí (Điều 3):**\n1. Con (đẻ, nuôi) của người có công với cách mạng: con người hoạt động cách mạng trước 01/01/1945 và từ 01/01/1945 đến Khởi nghĩa tháng Tám 1945; con liệt sỹ; con anh hùng lực lượng vũ trang; con anh hùng lao động thời kỳ kháng chiến; con thương binh, người hưởng chính sách như thương binh; con bệnh binh; con người hoạt động kháng chiến bị nhiễm chất độc hoá học.\n2. Sinh viên khuyết tật.\n3. Sinh viên 16–22 tuổi không có nguồn nuôi dưỡng, thuộc đối tượng hưởng trợ cấp xã hội hàng tháng (khoản 1, 2 Điều 5 Nghị định 20/2021/NĐ-CP).\n4. Sinh viên hệ cử tuyển theo quy định của Chính phủ.\n5. Sinh viên dân tộc thiểu số có cha hoặc mẹ (hoặc cả hai, hoặc ông bà nếu ở với ông bà) thuộc hộ nghèo và hộ cận nghèo.\n6. Sinh viên là người dân tộc thiểu số rất ít người (Cống, Mảng, Pu Péo, Si La, Cờ Lao, Bố Y, La Ha, Ngái, Chứt, Ơ Đu, Brâu, Rơ Măm, Lô Lô, Lự, Pà Thẻn, La Hủ) ở vùng có điều kiện kinh tế - xã hội khó khăn hoặc đặc biệt khó khăn.\n\n**Giảm học phí (Điều 4):**\n- **Giảm 70%**: sinh viên dân tộc thiểu số (ngoài nhóm rất ít người) mà bản thân và cha hoặc mẹ có nơi thường trú tại thôn/bản đặc biệt khó khăn, xã khu vực III vùng đồng bào dân tộc thiểu số và miền núi, xã đặc biệt khó khăn vùng bãi ngang, ven biển và hải đảo.\n- **Giảm 50%**: sinh viên có cha hoặc mẹ bị tai nạn lao động hoặc mắc bệnh nghề nghiệp được hưởng trợ cấp thường xuyên.\n\nLưu ý (Điều 7): chỉ áp dụng cho học phần học lần thứ nhất thuộc chương trình đào tạo chuẩn; không áp dụng cho học phần học kỳ hè, học lại, ngoài chương trình chuẩn, và không áp dụng cho sinh viên đang hưởng lương/sinh hoạt phí, đã từng được miễn giảm ở cơ sở đại học khác, hoặc học chuyển tiếp cử nhân lên kỹ sư.\n\nNguồn: [Quy định miễn, giảm học phí và hỗ trợ học tập 2025](https://drive.google.com/file/d/1NZx3Vbr632AyoRY-989ZKaFzabWprBrd/view) — Điều 3, Điều 4, Điều 7.",
+   "generated_by": "deepseek",
+   "latency_ms": 6978.6,
+   "input_tokens": 10931,
+   "output_tokens": 977,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hp004": {
+   "text": "Thắc mắc về **cách đóng học phí** thì liên hệ Nguyễn Thị Thùy Dương (`duong.nguyenthithuy@hust.edu.vn`); thắc mắc về **số tiền, định mức, số tín chỉ hoặc dư nợ** thì liên hệ Trần Lê Hùng (`hung.tranle@hust.edu.vn`).\n\nThông tin này lấy từ tài liệu tổng hợp tham khảo về tra cứu học phí – công nợ năm 2026, chưa đối chiếu văn bản gốc của Trường, nên bạn xác nhận lại với Ban Tài chính – Kế hoạch (tầng 3 nhà C1) khi cần.\n\nVài điểm liên quan trong cùng tài liệu:\n- Tra cứu số phải nộp: đăng nhập `ctt.hust.edu.vn` → **Dịch vụ** → **Học phí – Công nợ**.\n- Học phí một kỳ tính theo hai đợt: đợt 1 là tạm tính, đợt 2 mới chính xác theo dữ liệu học tập — đừng coi số đợt 1 là số cuối cùng.\n- Biên lai/hóa đơn điện tử được gửi tự động vào email sinh viên; thắc mắc về hóa đơn thì liên hệ Ban Tài chính – Kế hoạch tại tầng 3 nhà C1.\n- Miễn giảm học phí, học bổng/hồ sơ hỗ trợ: dùng kênh đặt câu hỏi theo hướng dẫn của Ban Đào tạo, và liên hệ Ban CTSV phòng 103–104 nhà C1 khi được chỉ dẫn.",
+   "generated_by": "deepseek",
+   "latency_ms": 4213.9,
+   "input_tokens": 10170,
+   "output_tokens": 447,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hb001": {
+   "text": "Học bổng trao đổi sinh viên được tối đa **30 triệu đồng** — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường.\n\nLưu ý thêm: tài liệu về trao đổi học tập cũng nói không khẳng định mọi chương trình trao đổi đều có học bổng hoặc miễn học phí, nên bạn cần xác nhận lại với đơn vị phụ trách chương trình trao đổi cụ thể trước khi tính toán.",
+   "generated_by": "deepseek",
+   "latency_ms": 4707.2,
+   "input_tokens": 9859,
+   "output_tokens": 147,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "kl001": {
+   "text": "Có 4 hình thức kỷ luật sinh viên, theo Điều 30 khoản 2 Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK):\n\n- **Khiển trách**: vi phạm lần đầu nhưng mức độ nhẹ, tác động trong phạm vi một lớp.\n- **Cảnh cáo**: đã bị khiển trách mà tái phạm, hoặc vi phạm hành vi khác mức khiển trách; vi phạm nhẹ nhưng thường xuyên; hoặc lần đầu nhưng tương đối nghiêm trọng, ảnh hưởng nhiều lớp, gây dư luận xấu.\n- **Đình chỉ học tập có thời hạn**: đang bị cảnh cáo mà vẫn vi phạm, hoặc vi phạm nghiêm trọng gây dư luận bức xúc, ảnh hưởng uy tín Đại học; hoặc bị xử phạt tù cho hưởng án treo (không quá 12 tháng). Thời hạn do Hội đồng kỷ luật đề xuất: một học kỳ, một năm học, hoặc theo thời gian án treo.\n- **Buộc thôi học**: đang trong thời gian bị đình chỉ mà vẫn tiếp tục vi phạm; hoặc vi phạm lần đầu nhưng đặc biệt nghiêm trọng, ảnh hưởng xấu đến Đại học và xã hội; hoặc bị phạt tù cho hưởng án treo quá 12 tháng hay phạt tù giam.\n\nHai điểm đáng lưu ý: sinh viên bị kỷ luật từ cảnh cáo trở lên sẽ bị lưu hồ sơ và thông báo cho cha/mẹ hoặc người giám hộ (khoản 5); người đang bị đình chỉ học tập thì không được xét công nhận tốt nghiệp (khoản 4).",
+   "generated_by": "deepseek",
+   "latency_ms": 4568.9,
+   "input_tokens": 10913,
+   "output_tokens": 510,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hb002": {
+   "text": "Có ba trường hợp, cách đăng ký khác nhau:\n\n**(1) Học bổng khuyến khích học tập (xét theo kết quả mỗi học kỳ)** — ngữ cảnh chỉ nêu tiêu chuẩn và mức học bổng (Điều 2, Điều 3 Quy định xét cấp học bổng KKHT 2023), **chưa có thông tin về cách đăng ký** cho loại này.\n\n**(2) Học bổng Trần Đại Nghĩa** — theo Điều 9 Quy định học bổng Trần Đại Nghĩa 2026 (hiệu lực từ HK1 2026-2027, áp dụng đại học/thạc sĩ/tiến sĩ, mọi khóa đang học): người học **đăng ký trực tuyến** và nộp đầy đủ giấy tờ theo từng đối tượng — đơn đăng ký theo mẫu Phụ lục I/II kèm minh chứng hoàn cảnh (hộ nghèo/cận nghèo…), minh chứng mồ côi/không nguồn nuôi dưỡng, hoặc báo cáo kết quả học tập có xác nhận. Thời gian nộp là **7 tuần đầu mỗi học kỳ**, kế hoạch chi tiết thông báo trên cổng ctt.hust.edu.vn (Điều 9 khoản 4).\nRiêng đợt HK 2026.1 (chỉ K67–K71): đăng ký trên eHUST hoặc qldt.hust.edu.vn mục học bổng, nộp hồ sơ giấy tại phòng 102 nhà C1 (gặp cô Nghiêm Thị Kim Chi) trước 16h30 thứ Sáu 09/10/2026 — **mốc này đã qua**, ngữ cảnh chưa có thông báo đợt tiếp theo.\n\n**(3) Học bổng tài trợ và các học bổng khác** — theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), chỉ liệt kê các loại (doanh nghiệp Samsung, EVN, Viettel…; trao đổi sinh viên tối đa 30 triệu; ngành Toán học), **chưa có thông tin về cách đăng ký**; nên xác nhận với Ban Công tác Sinh viên.\n\nBạn đang hỏi cho trường hợp nào — KKHT, Trần Đại Nghĩa, hay học bổng doanh nghiệp/tài trợ?",
+   "generated_by": "deepseek",
+   "latency_ms": 8167.9,
+   "input_tokens": 14481,
+   "output_tokens": 666,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "kl003": {
+   "text": "Được, nhưng có điều kiện: không có quy định cấm sinh viên dùng AI, miễn là bạn giữ liêm chính học thuật và tuân theo yêu cầu cụ thể của từng môn.\n\n**Khung pháp lý (theo Thông tư 49/2026/TT-BGDĐT, hiệu lực từ 15/8/2026 — đăng trên Báo Gia Lai, chưa đối chiếu văn bản gốc):**\n- Điều 10: dùng công nghệ số và AI phải trung thực, khách quan, minh bạch, tôn trọng sở hữu trí tuệ, phản ánh đúng năng lực người học, kiểm chứng và giải trình được.\n- AI chỉ là công cụ hỗ trợ, không thay trách nhiệm học thuật của bạn.\n- Không dùng AI để gian lận, đạo văn hoặc làm sai lệch kết quả học tập.\n\n**Cách dùng được xem là phù hợp (theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc):**\n- Yêu cầu giải thích từng bước, tự sinh câu hỏi ôn tập, góp ý dàn ý, đề xuất ví dụ, chỉ chỗ cần trích dẫn.\n- Với bài tập lớn/tiểu luận/đồ án: phân tích tài liệu tham khảo, tìm ý tưởng, brainstorm khi bí, xây dựng đề cương.\n\n**Không phù hợp:**\n- Nhờ AI làm bài thi/bài kiểm tra bị cấm hỗ trợ, giả mạo kết quả thí nghiệm, tạo minh chứng hoạt động, hoặc viết toàn bộ bài nộp mà bạn không hiểu/không khai báo theo yêu cầu môn.\n\n**Lưu ý quan trọng:** đừng mặc định AI luôn được phép hay luôn bị cấm — phải xem đề cương, quy định bài tập và hướng dẫn của giảng viên. Nếu được dùng thì ghi nhận cách dùng theo yêu cầu môn, kiểm chứng đầu ra (phép tính, định nghĩa, code, số liệu, trích dẫn đều có thể sai) và trích dẫn nguồn gốc khi cần. Không rõ thì hỏi giảng viên trước hạn nộp.\n\nVì đây là nguồn tham khảo ngoài, bạn nên xác nhận lại với giảng viên phụ trách môn/đồ án của mình.",
+   "generated_by": "deepseek",
+   "latency_ms": 6526.1,
+   "input_tokens": 9919,
+   "output_tokens": 672,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "kl002": {
+   "text": "Chưa có thông tin về thời hạn cụ thể để sinh viên làm bản giải trình/tự kiểm điểm khi bị xét kỷ luật — quy chế chỉ nêu các bước, không ấn định số ngày cho việc này.\n\nCòn về nơi giải quyết khiếu nại:\n\n- **Điều 34, Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK):** sinh viên có quyền kiến nghị, khiếu nại về quyết định kỷ luật; việc tiếp nhận, giải quyết và thời hạn thực hiện theo quy định của pháp luật về khiếu nại và quy định của Đại học. Quy chế không ghi đầu mối cụ thể trong điều này.\n- **Điều 9, Quy định đánh giá kết quả rèn luyện 2026** (áp dụng cho khiếu nại kết quả rèn luyện, không phải quyết định kỷ luật): kiến nghị bước đầu gửi về đơn vị tổ chức hoạt động cấp phát minh chứng hoặc Trường/Khoa để giải quyết; nếu không được giải quyết mới khiếu nại lên Giám đốc Đại học qua Ban CTSV. Đơn khiếu nại được xem xét và trả lời trong không quá 07 ngày kể từ ngày nhận đơn.\n\nVề trình tự xét kỷ luật (Điều 31), đơn vị quản ngành là nơi yêu cầu bạn làm bản tự kiểm điểm và tự nhận hình thức kỷ luật; sau đó hồ sơ chuyển Hội đồng kỷ luật qua Ban Công tác sinh viên. Bạn nên hỏi trực tiếp đơn vị quản ngành hoặc Ban CTSV về thời hạn nộp bản giải trình của đợt cụ thể.",
+   "generated_by": "deepseek",
+   "latency_ms": 11065.2,
+   "input_tokens": 10766,
+   "output_tokens": 496,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u001": {
+   "text": "Điều kiện để được xét học bổng khuyến khích học tập (KKHT) theo Điều 3 Quy định xét cấp học bổng KKHT 2023:\n\n| Loại | GPA | Điểm rèn luyện học kỳ |\n|---|---|---|\n| **A** (xuất sắc) | ≥ 3,6 | ≥ 90 |\n| **B** (giỏi) | ≥ 3,2 | ≥ 80 |\n| **C** (khá) | ≥ 2,5 | ≥ 65 |\n\nVài điểm cần lưu ý (cùng văn bản):\n- Xét theo kết quả học kỳ chính liền trước, ưu tiên từ loại A đến C theo GPA từ cao xuống thấp cho đến khi hết quỹ; GPA bằng nhau thì ưu tiên điểm rèn luyện cao hơn (Điều 4).\n- **Không được xét** nếu: bị kỷ luật từ khiển trách trở lên; đăng ký dưới 15 tín chỉ ở học kỳ lấy điểm xét (trừ HK1 năm thứ nhất); đăng ký dưới 6 tín chỉ ở học kỳ cấp học bổng; học quá thời gian kế hoạch chuẩn; hoặc học chương trình do trường đối tác nước ngoài cấp văn bằng duy nhất (Điều 4 khoản 3).\n- Mức tiền: loại C bằng tổng học phí các học phần tính GPA; loại B bằng 1,2 lần loại C; loại A bằng 1,5 lần loại C (Điều 2 khoản 4).\n\nNguồn: Quy định xét cấp học bổng khuyến khích học tập tại ĐHBK Hà Nội ngày 18/7/2023, Điều 2–4 — [toàn văn](https://husteduvn-my.sharepoint.com/:b:/g/personal/khai_tranquang_hust_edu_vn1/ESCBPVQlzNFOlglsvRwxAZYBqxdZc6QR_f9Y2TuGC2IiSA?e=Pszv9k).",
+   "generated_by": "deepseek",
+   "latency_ms": 6856.2,
+   "input_tokens": 10215,
+   "output_tokens": 549,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u002": {
+   "text": "Học phí chương trình chuẩn đại học chính quy năm học 2026–2027 (QĐ 12006/QĐ-ĐHBK, Phụ lục I mục I.1) tính theo tín chỉ học phí, dao động **620.000 – 700.000 đồng/TCHP** tùy ngành:\n\n- **700.000 đ/TCHP**: KT Cơ điện tử, KT điện tử-viễn thông, KT điều khiển-tự động hóa, Khoa học máy tính, Kỹ thuật máy tính.\n- **680.000 đ/TCHP**: Toán tin, Hệ thống thông tin quản lý, Kỹ thuật y sinh, KT cơ khí, KT cơ khí động lực, KT thực phẩm, KT sinh học, KT ôtô, KT điện, Tài chính – ngân hàng, Quản lý công nghiệp, Quản lý năng lượng, Quản trị kinh doanh, Kế toán, Ngôn ngữ Anh, Tiếng Trung KH&CN, Tiếng Hàn KH&CN.\n- **620.000 đ/TCHP**: KT hóa học, Hóa học, KT in, KT vật liệu, KT vật liệu Polyme và Compozit, KT vi điện tử và CN Nano, KT hàng không, Vật lý kỹ thuật, KT hạt nhân, KT nhiệt, Vật lý y khoa, Công nghệ dệt - may, Kỹ thuật dệt, KT môi trường, Quản lý tài nguyên và môi trường, Công nghệ giáo dục, Quản lý giáo dục, Tâm lý học CN&TC, và các chương trình đào tạo chuẩn khác.\n\nMức trên áp dụng cho 2 học kỳ chính năm học 2026–2027. Lưu ý học phần Giáo dục thể chất được tính 1 tín chỉ học tập = 1,5 tín chỉ học phí (QĐ 5902/QĐ-ĐHBK).\n\nNguồn: [QĐ 12006/QĐ-ĐHBK – Mức học phí năm học 2026–2027](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hocphi/2026-2027/12006_Q%C4%90-%C4%90HBK.pdf).",
+   "generated_by": "deepseek",
+   "latency_ms": 6440.9,
+   "input_tokens": 11246,
+   "output_tokens": 572,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u003": {
+   "text": "**Điều kiện tốt nghiệp chung (Điều 14 QĐ 5445/QĐ-ĐHBK, áp dụng cho đại học):** hoàn thành đủ các học phần theo CTĐT (gồm cả GDTC và GDQP-AN), đạt chuẩn ngoại ngữ đầu ra, và **CPA toàn khóa tính theo các học phần đăng ký tốt nghiệp đạt từ 2,0 trở lên**; đồng thời tại thời điểm xét không bị truy cứu trách nhiệm hình sự hoặc không đang bị kỷ luật mức đình chỉ học tập.\n\nVề số tín chỉ: quy chế không nêu một con số tín chỉ tối thiểu cố định, mà yêu cầu \"hoàn thành đầy đủ các học phần theo yêu cầu của CTĐT\" — tức là đủ số tín chỉ của chính chương trình bạn đang học. Khi đăng ký tốt nghiệp, bạn chỉ chọn đủ hoặc không nhiều hơn 3 TC so với yêu cầu CTĐT (trường hợp ngoại lệ do Hội đồng xét tốt nghiệp quyết định).\n\nChuẩn ngoại ngữ khi xét tốt nghiệp (theo Quy định ngoại ngữ từ K68):\n- **CTĐT chuẩn, K68–K69:** tối thiểu **Bậc 3.1** (K70, K71 có quy định riêng).\n- **CTĐT tài năng, K68–K69:** tối thiểu **Bậc 3.3** (K70, K71 có quy định riêng).\n\nNếu bạn cho mình biết khóa và chương trình đào tạo, mình đối chiếu đúng mức áp dụng cho bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 4331.1,
+   "input_tokens": 11239,
+   "output_tokens": 449,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u004": {
+   "text": "Chưa có thông tin về học phí năm 2030 của ngành Khoa học máy tính. Tài liệu hiện có chỉ nêu mức của năm học 2026–2027, chưa có mức cho năm 2030.\n\nMức đang biết cho năm học 2026–2027 (đơn vị nghìn đồng/TCHP, 2 học kỳ chính):\n- Đại học chính quy chuẩn, ngành Khoa học máy tính: **700** (Phụ lục I mục I.1 — QĐ 12006/QĐ-ĐHBK).\n- Đào tạo thường xuyên, vừa làm vừa học, ngành Khoa học máy tính: **500** (Phụ lục I mục II.1 — QĐ 12006/QĐ-ĐHBK).\n\nMức học phí từng năm thường được Trường ban hành theo năm học, nên muốn biết năm 2030 bạn cần theo dõi quyết định học phí mới của Trường (hoặc gõ `/hoi học phí năm học 2030-2031` khi có thông báo).",
+   "generated_by": "deepseek",
+   "latency_ms": 5462.5,
+   "input_tokens": 10760,
+   "output_tokens": 278,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u005": {
+   "text": "Chưa có thông tin về thực đơn căng tin hôm nay — ngữ cảnh mình tra được chỉ nói chung rằng Trường tổ chức căng tin như một dịch vụ thiết yếu cho sinh viên (Điều 19, Quy chế công tác sinh viên 2026, QĐ 10370/QĐ-ĐHBK), không có món cụ thể nào.\n\nMuốn biết món hôm nay thì bạn xem trực tiếp ở căng tin hoặc hỏi ban quản lý căng tin/ký tú xá.",
+   "generated_by": "deepseek",
+   "latency_ms": 22257.3,
+   "input_tokens": 10722,
+   "output_tokens": 139,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "u006": {
+   "text": "Chưa có thông tin về giảng viên dạy Giải tích 1 kỳ sau: ngữ cảnh mình tra được chỉ là đề cương học phần, không có lịch phân công giảng viên theo kỳ.\n\nTrong đề cương MI1112 – Giải tích 1 (Nhóm 2) có ghi giảng viên phụ trách là TS. Bùi Xuân Diệu, TS. Nguyễn Thị Thu Hương, PGS. TS. Trịnh Ngọc Hải — nhưng đây là đề cương học kỳ 1, chưa xác nhận hiệu lực và không gắn với kỳ tới, nên không dùng để khẳng định ai sẽ dạy kỳ sau.\n\nMuốn biết chắc, bạn xem phân công giảng dạy trên trang Khoa Toán – Tin ([fami.hust.edu.vn](https://fami.hust.edu.vn/de-cuong-mon-hoc/)) hoặc hỏi trực tiếp Khoa; khi có thời khóa biểu kỳ tới, bạn gửi mình tra lớp/giờ/phòng.",
+   "generated_by": "deepseek",
+   "latency_ms": 20088.1,
+   "input_tokens": 10747,
+   "output_tokens": 272,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "ct001": {
+   "text": "Chương trình Kỹ sư chuyên sâu (KSCS) có khối lượng **60 tín chỉ** với người đã tốt nghiệp đại học, học toàn khóa theo kế hoạch chuẩn **2 năm**, cấp bằng kỹ sư bậc 7 (Điều 1, khoản II.1 — QĐ 7737/QĐ-ĐHBK ngày 29/7/2024).\n\nVề phương thức đào tạo, theo Điều 1 khoản I.2 cùng văn bản: CTĐT KSCS **định hướng nghề nghiệp**, cung cấp kiến thức chuyên môn chuyên sâu gắn với chuyên ngành hoặc lĩnh vực ứng dụng, chú trọng năng lực phân tích – đánh giá vấn đề thực tiễn, thiết kế giải pháp kỹ thuật – công nghệ và thiết kế hệ thống/quy trình/sản phẩm, kèm kiến thức nền về quản lý và triển khai dự án.\n\nCơ cấu tín chỉ trong khung chương trình (Điều 1, khoản II.4):\n- Kiến thức chuyên ngành cốt lõi: 19–20 tín chỉ (mỗi mô đun có ít nhất 1 đồ án môn học 2–3 tín chỉ và học phần Quản trị dự án 2 tín chỉ)\n- Tự chọn mô đun: 7–8 tín chỉ/mô đun; tự chọn chung: 5–6 tín chỉ — tổng khối chuyên ngành cốt lõi và tự chọn là 33 tín chỉ\n- Thực tập kỹ sư: 6 tín chỉ (tại cơ sở công nghiệp)\n- Đồ án tốt nghiệp kỹ sư: gắn với lĩnh vực ứng dụng và nội dung thực tập\n\nRiêng với sinh viên học **CTĐT tích hợp Cử nhân – KSCS**, hướng dẫn công nhận học phần nêu tổng 60 tín chỉ gồm tối đa 12 tín chỉ được công nhận từ bảng điểm cử nhân (điểm R, chỉ tính vào tổng tín chỉ tích lũy, không tính CPA) + 48 tín chỉ cần học; một số học phần tích lũy trước bậc cử nhân được công nhận tối đa 15 tín chỉ.\n\nLưu ý: QĐ 7737/QĐ-ĐHBK trong ngữ cảnh ghi \"chưa xác nhận hiệu lực\", bạn nên kiểm tra lại với Ban Đào tạo nếu cần dùng cho hồ sơ chính thức.",
+   "generated_by": "deepseek",
+   "latency_ms": 6368.1,
+   "input_tokens": 11636,
+   "output_tokens": 678,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ct003": {
+   "text": "Trong 7 CTĐT tài năng K71, chỉ có **một** chương trình thuộc Trường Công nghệ Thông tin và Truyền thông (SoICT): **IT-TN – Khoa học máy tính (định hướng Khoa học dữ liệu – Trí tuệ nhân tạo), chỉ tiêu 30**.\n\nCác chương trình còn lại do trường khác phụ trách: ET-TN (Điện tử – Viễn thông, 60), EE-TN (Điều khiển và Tự động hóa, 30) – Trường Điện – Điện tử; ME-TN (Cơ điện tử, 60), ME-TN1 (Cơ khí – Smart Manufacturing, 30) – Trường Cơ khí; CH-TN (Kỹ thuật Hóa học, 30) – Trường Hóa và Khoa học sự sống; EM-TN (Logistics và Quản lý chuỗi cung ứng, 30) – Trường Kinh tế.\n\nLưu ý: chỉ sinh viên trúng tuyển ban đầu vào các mã IT1, IT2, IT-E6, IT-E7, IT-E10, IT-E15, IT-EP mới được đăng ký IT-TN.\n\nNguồn: Quy định xét tuyển chương trình tài năng K71 (2026), Điều 2; Thông báo xét tuyển chương trình tài năng K71 ngày 15/08/2026, mục 4 — [Quy định (PDF)](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/QuyDinh_XetTuyen_TaiNang_K71_15082026_SV.pdf), [Thông báo (PDF)](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_Kehoach/2026-2027/ThongBao_TaiNang_K71_15082026.pdf).",
+   "generated_by": "deepseek",
+   "latency_ms": 5306.4,
+   "input_tokens": 10611,
+   "output_tokens": 478,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ct004": {
+   "text": "Sinh viên trúng tuyển mã IT1 (khóa K71) chỉ được đăng ký chương trình tài năng **Khoa học máy tính (IT-TN)** – định hướng Khoa học dữ liệu – Trí tuệ nhân tạo, do Trường Công nghệ Thông tin và Truyền thông phụ trách, chỉ tiêu 30.\n\nCăn cứ Điều 2 Quy định xét tuyển chương trình tài năng K71 (2026): bảng đối chiếu ghi nhóm mã IT1, IT2, IT-E6, IT-E7, IT-E10, IT-E15, IT-EP đều ứng với IT-TN, và mỗi sinh viên chỉ được đăng ký CTĐT tài năng tương ứng với CTĐT trúng tuyển ban đầu.\n\nLưu ý thêm: đây là quy định của **khóa K71**; nếu bạn thuộc khóa khác thì mức/điều kiện có thể khác. Ngoài ra để được xét vào IT-TN còn phải đạt điều kiện ở Điều 4 (điểm sàn của IT-TN bằng mức điểm trúng tuyển CTĐT Công nghệ thông tin Việt – Nhật, mã IT-E6).",
+   "generated_by": "deepseek",
+   "latency_ms": 5741.5,
+   "input_tokens": 10548,
+   "output_tokens": 315,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ct002": {
+   "text": "**Không giống nhau** — với bậc kỹ sư chuyên sâu, \"tiếp nhận tạm thời\" và \"công nhận chính thức\" là hai trạng thái khác nhau, không thay thế nhau.\n\nCụ thể theo hướng dẫn công nhận học phần vào CTĐT KSCS (áp dụng cho KSCS theo chương trình tích hợp):\n\n- Mục I nêu phạm vi áp dụng dành cho **cả hai nhóm**: học viên đã được cấp mã số học viên tạm thời **và** học viên đã được công nhận chính thức — tức hai nhóm được liệt kê riêng, không gộp làm một.\n- Với việc công nhận học phần từ bảng điểm tốt nghiệp cử nhân (tối đa 12 tín chỉ, ghi điểm R, không tính CPA KSCS): hướng dẫn ghi rõ đây là sinh viên **theo học CTĐT tích hợp từ Cử nhân – Kỹ sư chuyên sâu** và dùng \"bảng điểm tốt nghiệp Cử nhân\" — tức gắn với người đã tốt nghiệp cử nhân.\n\nCòn điều kiện, ngưỡng hay thời điểm chuyển từ tạm thời sang chính thức thì ngữ cảnh mình có chưa nêu; bạn hỏi thêm Ban Đào tạo hoặc Khoa/Viện quản lý chương trình để chắc.",
+   "generated_by": "deepseek",
+   "latency_ms": 19699.6,
+   "input_tokens": 10969,
+   "output_tokens": 373,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "ct005": {
+   "text": "Chưa có thông tin về checklist chính thức của Trường cho việc chuyển chương trình đào tạo. Ngữ cảnh mình có chỉ là tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), nêu định hướng chung thế này:\n\n- Chuyển ngành/chương trình là **thủ tục riêng, có mẫu đơn và kênh tiếp nhận do Ban Đào tạo công bố**; điều kiện không mặc định giống nhau giữa các chương trình.\n- Trước khi nộp, cần tra: **thời hạn đợt xét, chương trình đang học, chương trình muốn chuyển, tình trạng học vụ, học phần đã tích lũy** và các yêu cầu bổ sung ghi trong mẫu/thông báo.\n- Quyết định cuối cùng thuộc cơ quan có thẩm quyền.\n\nLưu ý: đoạn \"kiểm tra Sổ đoàn trước khi nộp\" trong ngữ cảnh là thủ tục **chuyển sinh hoạt Đoàn**, không phải chuyển chương trình đào tạo — đừng nhầm hai việc này.\n\nĐể có điều kiện và mẫu đơn chính xác cho trường hợp của bạn, bạn nên hỏi trực tiếp Ban Đào tạo (hoặc gõ `/hoi chuyển chương trình đào tạo cần điều kiện gì` để tra kho tài liệu).",
+   "generated_by": "deepseek",
+   "latency_ms": 7212.1,
+   "input_tokens": 9594,
+   "output_tokens": 386,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng001": {
+   "text": "Chưa có thông tin chính thức về thời hạn hiệu lực của chứng chỉ ngoại ngữ dùng để **xét tốt nghiệp** — các văn bản trong ngữ cảnh chỉ quy định thời hạn cho việc **xét miễn học phần**, không nói mốc cho xét tốt nghiệp.\n\nCụ thể những gì tài liệu có:\n\n- Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc): chứng chỉ phải còn hiệu lực trong vòng **2 năm** tính đến thời điểm xét tốt nghiệp. Bạn nên xác nhận lại với Ban Đào tạo trước khi dựa vào con số này.\n- Với K68–K69 (chính quy, trừ ngành Ngôn ngữ Anh), Điều 3 quy định chứng chỉ để **xét miễn học phần** phải còn hạn tính tới thời điểm nộp đơn xét miễn; đơn nộp muộn nhất 2 tuần trước khi học kỳ bắt đầu. Lưu ý thêm: chứng chỉ TOEIC 2 kỹ năng không được công nhận để xét tốt nghiệp (Phụ lục 2 Bảng 1, khoản 2).\n- Với K65–K67 (QĐ 119/2021), Điều 3 cũng chỉ nói chứng chỉ xét miễn học phần phải còn hạn theo quy định tính tới thời điểm nộp đơn xét miễn.\n- Điều 14 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025) chỉ yêu cầu \"đạt chuẩn ngoại ngữ đầu ra\" khi xét tốt nghiệp, không nêu thời hạn hiệu lực của chứng chỉ.\n\nBạn hỏi `/hoi` lại theo hướng \"thời hạn hiệu lực chứng chỉ ngoại ngữ xét tốt nghiệp\" hoặc liên hệ trực tiếp Ban Đào tạo để có mốc chính xác.",
+   "generated_by": "deepseek",
+   "latency_ms": 9740.7,
+   "input_tokens": 10510,
+   "output_tokens": 535,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng002": {
+   "text": "**Không dùng để xét tốt nghiệp được** — với K68–K69, chính quy, trừ ngành Ngôn ngữ Anh: chứng chỉ TOEIC 2 kỹ năng chỉ được công nhận để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy, không được công nhận để xét nhận Đồ án/Khóa luận tốt nghiệp và không được công nhận để xét tốt nghiệp (Phụ lục 2 Bảng 1, khoản 2 — Quy định ngoại ngữ từ K68, 2024).\n\nLưu ý thêm:\n- K70, K71 có quy định riêng, mình chưa có căn cứ cho các khóa đó trong ngữ cảnh này.\n- Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), TOEIC 2 kỹ năng chỉ dùng để xét tiến độ — bạn nên xác nhận lại với Ban Đào tạo nếu cần chắc chắn.\n- Điều 14 QĐ 5445/QĐ-ĐHBK (Quy chế đào tạo 2025) chỉ nêu điều kiện chung là \"đạt chuẩn ngoại ngữ đầu ra\", không quy định loại chứng chỉ cụ thể.\n\nNếu bạn đang tính đường tốt nghiệp, nên chuyển sang chứng chỉ được công nhận cho xét tốt nghiệp (ví dụ TOEIC 4 kỹ năng, IELTS…) theo bảng quy đổi trong Phụ lục 2.",
+   "generated_by": "deepseek",
+   "latency_ms": 8077.7,
+   "input_tokens": 11293,
+   "output_tokens": 405,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng003": {
+   "text": "Không — thi TOEIC/VSTEP tại Trung tâm CLC của HUST thì được miễn hậu kiểm, theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường).\n\nVài điểm liên quan:\n- Chỉ chứng chỉ thi **ngoài** HUST mới phải hậu kiểm tại Trung tâm CLC; hậu kiểm có thể mất 2–5 tuần hoặc lâu hơn ([trang quy định chuẩn ngoại ngữ CLC](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/)).\n- Điểm các đợt thi tại CLC do Trung tâm gửi Ban Đào tạo cập nhật theo đợt, nên nếu chưa thấy điểm trên hệ thống thì liên hệ Trung tâm CLC trước; thắc mắc về cập nhật điểm gửi dat.nguyenquoc@hust.edu.vn ([Sổ tay CTSV – thủ tục Ban Đào tạo](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi)).\n- Có chứng chỉ trong tay chưa đồng nghĩa hệ thống đã ghi nhận; muốn xin miễn học phần ngoại ngữ thì phải đợi điểm được cập nhật trước.\n\nBạn nên xác nhận lại với Trung tâm CLC cho chắc, vì đây là tài liệu tổng hợp chứ chưa phải văn bản gốc.",
+   "generated_by": "deepseek",
+   "latency_ms": 4889.0,
+   "input_tokens": 9050,
+   "output_tokens": 423,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng004": {
+   "text": "Mình chưa trả lời chính xác được vì thiếu khóa và chương trình đào tạo của bạn — chuẩn ngoại ngữ đầu ra khác nhau theo từng khóa và từng CTĐT.\n\nBạn cho mình biết bạn **học khóa nào (K68, K69, K70, K71…)** và **chương trình gì (chuẩn, tài năng, tiên tiến, Elitech, hợp tác quốc tế, IPE…)** nhé. Nếu bạn đã từng hỏi mình về chuẩn tiếng Anh tốt nghiệp cho K68 và K67 thì có thể bạn thuộc một trong hai khóa đó — xác nhận lại giúp mình là được.\n\nTrong lúc chờ, đây là mức chung mình đọc được:\n\n- **K68–K69** (chính quy, trừ ngành Ngôn ngữ Anh): yêu cầu cụ thể theo từng CTĐT tại phụ lục của Quy định ngoại ngữ từ K68 (2024); sinh viên chương trình **chuẩn** phải có chứng chỉ tiếng Anh quốc tế 4 kỹ năng hoặc VSTEP tương đương, chứng chỉ có giá trị 2 năm kể từ ngày cấp (Điều 4).\n- **K65–K67**: yêu cầu theo phụ lục của QĐ 119/2021; riêng chương trình tiên tiến, tài năng, hợp tác quốc tế phải có chứng chỉ ngoại ngữ quốc tế (Điều 4).\n- **K70**: yêu cầu theo phụ lục của QĐ 10728/QĐ-ĐHBK; chứng chỉ tiếng Anh phải đủ 4 kỹ năng, cấp trong vòng 2 năm tính đến thời điểm xét (Điều 5).\n- **K71 trở đi**: yêu cầu theo phụ lục của quy định 2026; chứng chỉ phải đủ 4 kỹ năng, cấp trong vòng 2 năm và còn hiệu lực khi xét (Điều 5). Riêng IPE: tiếng Anh tối thiểu bậc 5, ngoại ngữ 2 tối thiểu bậc 3; CTĐT Tiếng Trung KH&CN: tiếng Trung tối thiểu bậc 5, ngoại ngữ 2 tối thiểu bậc 3.\n\nCon số cụ thể (bậc/chứng chỉ nào) nằm trong phụ lục theo CTĐT, nên bạn nói rõ khóa + chương trình là mình tra đúng mức cho bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 8737.6,
+   "input_tokens": 10503,
+   "output_tokens": 673,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng006": {
+   "text": "Không, có chứng chỉ không tự động được miễn — bạn phải nộp đơn xét miễn và chứng chỉ phải đáp ứng điều kiện.\n\nCụ thể theo từng nhóm:\n\n- **K68–K69, chính quy (trừ ngành Ngôn ngữ Anh)** — Điều 3 Quy định ngoại ngữ từ K68 (2024): đạt chứng chỉ theo quy định thì **được xét** miễn các học phần ngoại ngữ tương ứng với trình độ đạt được, học phần miễn ghi điểm **R**; chứng chỉ phải **còn hạn tính tới thời điểm nộp đơn**; chứng chỉ phải được thẩm định nguồn gốc và cập nhật điểm lên hệ thống quản lý đào tạo **trước** khi nộp đơn; đơn nộp muộn nhất **2 tuần trước khi bắt đầu học kỳ**. Danh mục chứng chỉ và học phần được miễn nằm ở các phụ lục kèm quy định.\n- **K68–K69, chương trình hợp tác quốc tế (tiếng Anh)** và **Elitech**: cùng cơ chế xét miễn, nhưng danh mục học phần cụ thể theo Bảng 6.1 và Bảng 5.1 (ví dụ hợp tác quốc tế: CLE1311, CLE1312, CLE2311…; Elitech: FL1141–FL1147), mỗi mức chứng chỉ ứng với nhóm học phần được miễn khác nhau.\n- **K65–K67** — Điều 3 QĐ 119/2021: cũng là \"được xét miễn\", ghi điểm R, chứng chỉ còn hạn tới lúc nộp đơn, thẩm định và cập nhật điểm trước khi nộp, đơn muộn nhất 2 tuần trước khi học kỳ bắt đầu.\n- **K71 trở đi** — Điều 3 Quy định ngoại ngữ K71 (2026): xét miễn các học phần ngoại ngữ cơ bản (NNCB), ghi \"R\" và có giá trị toàn khóa từ ngày nhập điểm R; điều kiện về hiệu lực chứng chỉ, xác thực và hạn nộp đơn tương tự.\n\nTheo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), với K71 còn có bước **xác thực chứng chỉ trên cổng TSA** theo hạn của thông báo đầu khóa — bạn nên xác nhận lại với Ban Đào tạo.\n\nBạn cho mình biết khóa và chương trình đào tạo để mình chỉ đúng phụ lục cần tra mức chứng chỉ tương ứng.",
+   "generated_by": "deepseek",
+   "latency_ms": 18322.3,
+   "input_tokens": 11287,
+   "output_tokens": 712,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng007": {
+   "text": "Quy định ngoại ngữ ban hành năm 2026 (ký ngày 07/09/2026) áp dụng cho **sinh viên đại học chính quy từ khóa 71 (K71) trở đi**, hiệu lực từ học kỳ 1 năm học 2026–2027 (Điều 7 khoản 1 — Quy định ngoại ngữ K71).\n\nVài điểm cần lưu ý:\n- **Bảng quy đổi chứng chỉ ngoại ngữ** thì áp dụng cho **toàn bộ sinh viên các khóa**, nhưng chỉ với chứng chỉ được cấp kể từ ngày quy định có hiệu lực (Điều 7 khoản 1a).\n- **Sinh viên K70 trở về trước** tiếp tục áp dụng quy định của khóa tương ứng; riêng phần quy đổi chứng chỉ, nếu mức theo quy định 2026 cao hơn mức cũ thì được áp mức cao hơn (Điều 7 khoản 1b, khoản 2).\n- Các khóa cũ hơn (K65–K67) theo Quyết định 119/QĐ-ĐHBK-ĐT ngày 15/01/2021; từ K68 áp dụng quy định 2024.\n\nBạn thuộc khóa nào để mình nói đúng mức áp cho bạn?",
+   "generated_by": "deepseek",
+   "latency_ms": 6306.9,
+   "input_tokens": 10021,
+   "output_tokens": 342,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng005": {
+   "text": "Chưa có thông tin về thời gian xác thực và nơi đăng ký áp dụng riêng cho K68–K69 trong ngữ cảnh này. Điều 3 Quy định ngoại ngữ từ K68 (áp dụng cho K68–K69, chính quy, trừ ngành Ngôn ngữ Anh) chỉ nêu yêu cầu chứng chỉ phải được thẩm định nguồn gốc và cập nhật điểm lên hệ thống trước khi nộp đơn xét miễn học phần, chứ không nói mất bao lâu hay đăng ký ở đâu.\n\nTheo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), phạm vi không mặc định cho mọi khóa:\n- Thời gian xác thực (hậu kiểm) thường 2–5 tuần, có thể lâu hơn tùy tổ chức khảo thí.\n- Nơi đăng ký: Trung tâm Khảo thí Ngoại ngữ và Trao đổi Văn hóa (CLC); lịch thi xem tại clc.hust.edu.vn.\n- Thi TOEIC/VSTEP tại CLC của HUST thì miễn hậu kiểm.\n\nHướng dẫn thủ tục của Ban Đào tạo (áp dụng đại học, không nêu riêng khóa) cũng ghi: sinh viên có chứng chỉ ngoại ngữ quốc tế cần gửi qua Trung tâm CLC để hậu kiểm, không nộp trực tiếp cho Ban Đào tạo vì Ban Đào tạo không có chức năng xác thực chứng chỉ. Bạn nên xác nhận lại thời hạn và cách đăng ký với Trung tâm CLC theo hướng dẫn tại [trang quy định chuẩn ngoại ngữ của CLC](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/).",
+   "generated_by": "deepseek",
+   "latency_ms": 38747.6,
+   "input_tokens": 9650,
+   "output_tokens": 502,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ts001": {
+   "text": "HUST Placement Test của K71 dùng để **phân loại trình độ tiếng Anh đầu vào, xếp lớp và xét miễn toàn bộ hoặc một số học phần ngoại ngữ cơ bản** — với K71 thuộc CTĐT có chuẩn đầu ra tiếng Anh (theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc).\n\nVề kỹ năng kiểm tra: với K71, bài làm **trên máy tính, gồm phần nghe hiểu và đọc hiểu**. Cấu trúc, thời lượng, địa điểm, lịch thi và chi phí là thông tin của riêng đợt K71; khóa khác phải xem thông báo đợt của mình.\n\nVài điểm liên quan:\n- Kết quả bài test **chỉ dùng để phân loại đầu vào – xếp lớp – xét miễn học phần ngoại ngữ cơ bản, không dùng để xét đạt chuẩn ngoại ngữ đầu ra** (quy định ngoại ngữ K71, hiệu lực từ HK1 2026–2027, áp dụng cho K71 trở đi; bảng điểm chia nhóm khác nhau giữa CTĐT chuẩn/tài năng và CTĐT Elitech, hợp tác quốc tế có ngoại ngữ chính là tiếng Anh, trừ TROY).\n- Căn cứ phân loại có thể là bài kiểm tra đầu khóa, chứng chỉ tiếng Anh quốc gia/quốc tế, hoặc điểm tiếng Anh thi tốt nghiệp THPT; tiêu chí cụ thể do Nhà trường quyết định theo từng khóa.\n- Có chứng chỉ còn hiệu lực có thể thuộc diện miễn kiểm tra, nhưng phải xác thực chứng chỉ trên cổng TSA/CLC đúng hạn — có chứng chỉ mà chưa xác thực thì chưa đồng nghĩa được miễn.\n\nVì đây là tài liệu tổng hợp tham khảo, bạn nên xác nhận lại với Trung tâm CLC (đầu mối xác thực chứng chỉ nêu trong nguồn) hoặc theo thông báo chính thức của đợt K71.",
+   "generated_by": "deepseek",
+   "latency_ms": 6296.1,
+   "input_tokens": 10209,
+   "output_tokens": 590,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng008": {
+   "text": "Chưa có thông tin cụ thể về chứng chỉ nào được dùng cho chương trình có chuẩn đầu ra không phải tiếng Anh — ngữ cảnh hiện tại chỉ nói ở mức nguyên tắc.\n\nTheo bản tổng hợp tham khảo (chưa đối chiếu văn bản gốc): với CTĐT có chuẩn đầu ra là ngoại ngữ khác tiếng Anh, sinh viên phải dùng **chứng chỉ quốc tế của chính ngôn ngữ tương ứng**, không tự quy đổi sang chuẩn tiếng Anh; chứng chỉ này cũng là căn cứ để phân loại trình độ ngoại ngữ đầu vào (áp dụng cả trong quy trình đầu vào K71 năm 2026). Danh mục chứng chỉ được chấp nhận và mức quy đổi thì phải đối chiếu **phụ lục của CTĐT** tương ứng.\n\nCác đoạn văn bản chính thức trong ngữ cảnh (Điều 4 QĐ ngoại ngữ từ K68, Điều 5 QĐ 10728 cho K70, Điều 5 và Phụ lục VIII QĐ ngoại ngữ K71) chỉ nêu chung là yêu cầu chuẩn ngoại ngữ đầu ra quy định cụ thể cho từng CTĐT tại phụ lục kèm theo, không liệt kê chứng chỉ cho trường hợp ngoại ngữ không phải tiếng Anh.\n\nBạn nên xác nhận với đơn vị phụ trách đào tạo (Ban Đào tạo) và xem phụ lục CTĐT của mình để biết chứng chỉ cụ thể.",
+   "generated_by": "deepseek",
+   "latency_ms": 24666.6,
+   "input_tokens": 10898,
+   "output_tokens": 423,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "ts002": {
+   "text": "**Có — nhưng phải xác thực chứng chỉ trước, và đợt đầu vào K71 năm 2026 đã qua rồi.**\n\nTheo Quy định ngoại ngữ K71 (2026), Điều 2 khoản 1: việc phân loại trình độ đầu vào với CTĐT có chuẩn đầu ra tiếng Anh dựa trên **kết quả kiểm tra tiếng Anh đầu khóa hoặc chứng chỉ tiếng Anh quốc gia, quốc tế** của sinh viên. Khoản 3: căn cứ kết quả phân loại, sinh viên được xét miễn các học phần ngoại ngữ cơ bản theo Phụ lục kèm Quy định và được xếp lớp phù hợp.\n\nCụ thể với K71:\n- Sổ tay CTSV ghi rõ đợt kiểm tra đầu vào **26/8 – 30/8/2026**: \"đối với sinh viên đã đăng ký xác thực chứng chỉ tiếng Anh quốc tế thì không cần tham dự bài kiểm tra này\" ([Các hoạt động chính đầu khóa K71](https://ctsv.hust.edu.vn/so-tay-sv/118/cac-hoat-dong-chinh-dau-khoa-k71)).\n- Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) nói thêm: chứng chỉ phải **còn thời hạn** và phải **xác thực trên cổng TSA/CLC đúng hạn thông báo**; có chứng chỉ mà chưa xác thực thì không đồng nghĩa được miễn.\n\nHai lưu ý:\n- Đợt kiểm tra và hạn xác thực của K71 năm 2026 đã qua (15/8 – 27/9/2026). Ngữ cảnh chưa có thông tin về đợt bổ sung tiếp theo — bạn hỏi Trung tâm CLC (đầu mối xác thực chứng chỉ mà nguồn nêu) hoặc theo dõi [nhaphoc.hust.edu.vn](https://nhaphoc.hust.edu.vn).\n- Miễn kiểm tra đầu vào không đồng nghĩa miễn hết học phần ngoại ngữ hay tự động đạt chuẩn đầu ra; số môn được miễn còn phụ thuộc loại chứng chỉ, ngày cấp, bảng quy đổi và CTĐT của bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 9985.6,
+   "input_tokens": 9787,
+   "output_tokens": 627,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ts003": {
+   "text": "Các thủ tục ngay khi nhập học gồm: nộp hồ sơ nhập học, xác thực chứng chỉ ngoại ngữ (nếu có dùng để xét tuyển), chuyển sinh hoạt Đoàn, và các thủ tục đời sống như BHYT, ký túc xá, thẻ sinh viên. Lưu ý: các mốc dưới đây là của đợt K71 tháng 8/2026 và **đã qua** so với hôm nay (23/12/2026); ngữ cảnh chưa có thông báo cho đợt tuyển sinh tiếp theo.\n\n**1. Hồ sơ nhập học**\n- Đợt K71: nộp hồ sơ từ 25/8 đến 28/8/2026.\n- Hồ sơ gồm: phiếu kê khai, giấy chuyển nghĩa vụ quân sự, minh chứng xét tuyển tài năng, xác thực chứng chỉ tiếng Anh.\n- Xem chi tiết tại [Sổ tay CTSV – Lịch nộp hồ sơ nhập học 25-28/8/2026](https://ctsv.hust.edu.vn/so-tay-sv/43/lich-nop-ho-so-nhap-hoc-25-28-8-2026).\n\n**2. Xác thực chứng chỉ ngoại ngữ** (chỉ với thí sinh đã dùng chứng chỉ để quy đổi/cộng điểm xét tuyển mà chưa xác thực online)\n- Đăng ký xác thực tại https://clc.hust.edu.vn/dang-ky/ để được miễn thi tiếng Anh đầu vào; hệ thống xác thực online là https://tsa.hust.edu.vn.\n- Hạn đợt K71: 24h00 ngày 22/8/2026 (đã qua).\n\n**3. Chuyển sinh hoạt Đoàn**\n- Nếu thời gian giới thiệu chuyển sinh hoạt gần nhất từ 31/5/2026 trở đi và khoảng cách đến ngày nhập học không quá 03 tháng: chuyển trực tiếp từ Đoàn trường THPT lên Đoàn Đại học.\n- Nếu mốc giới thiệu trước 31/5/2026: chuyển về địa phương cư trú, sinh hoạt và được địa phương xác nhận, rồi mới chuyển lên Đoàn Đại học.\n- Hướng dẫn: [Sổ tay CTSV – Chuyển sinh hoạt Đoàn cho tân sinh viên](https://ctsv.hust.edu.vn/so-tay-sv/133/huong-dan-lam-thu-tuc-chuyen-sinh-hoat-doan-cho-tan-sinh-vien).\n\n**4. Thủ tục đời sống** (theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — nên xác nhận lại với CTSV)\n- BHYT: bắt buộc, thường thu gộp vào học phí; dùng VssID/VNeID.\n- Ký túc xá: đăng ký theo thông báo CTSV (ưu tiên diện chính sách, nữ, ngoại tỉnh).\n- Thẻ sinh viên: nếu mất thì làm giấy xác nhận tạm thời tại CTSV (C1-103/104).\n\nNgoài ra có Tuần định hướng học tập (đợt K71: 07/9–27/9/2026) với chuỗi chuyên đề về chương trình đào tạo, quy chế học tập, học bổng, nghiên cứu khoa học… — xem [Sổ tay CTSV – Tuần định hướng tân sinh viên K71](https://ctsv.hust.edu.vn/so-tay-sv/83/tuan-dinh-huong-tan-sinh-vien-k71). Trang tổng hợp các đầu việc đầu khóa là \"Những điều tân sinh viên cần biết\" của CTSV.\n\nBạn cho mình biết khóa tuyển sinh của bạn để mình chỉ đúng thông báo của khóa đó nhé.",
+   "generated_by": "deepseek",
+   "latency_ms": 11064.3,
+   "input_tokens": 10035,
+   "output_tokens": 1050,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ts004": {
+   "text": "**Đừng chuyển tiền và tuyệt đối không đọc mã xác thực/OTP cho bất kỳ ai tự xưng là cán bộ HUST** — trường không bao giờ yêu cầu bạn làm vậy qua điện thoại hay mạng xã hội.\n\nCụ thể nên cảnh giác:\n\n- **Giả danh cán bộ nhà trường** đòi cung cấp thông tin cá nhân hoặc chuyển tiền; tin nhắn/email giả mạo trường yêu cầu chuyển khoản học phí, lệ phí nhập học, \"xác minh tài chính\", đặt cọc ký túc xá, thường dùng logo, tên trường để tạo lòng tin.\n- **Không chuyển khoản cho bất kỳ tài khoản cá nhân nào.** Học phí, phí ký túc xá chỉ nộp qua kênh chính thức của trường (thường qua ngân hàng hoặc cổng thanh toán được chỉ định).\n- **Không chia sẻ mật khẩu email, CTT-SIS hay mã xác thực với bất kỳ ai**; không dùng tài khoản HUST để đăng nhập đường link rút gọn/không rõ nguồn; không nhấp link lạ hay tải app ngoài App Store/Google Play.\n- **Bật xác thực hai yếu tố (2FA)** cho tài khoản ngân hàng, email trường cấp và mạng xã hội.\n- **Xác minh trước khi làm gì:** chỉ vào website chính thức ([nhaphoc.hust.edu.vn](https://www.nhaphoc.hust.edu.vn), [ctsv.hust.edu.vn](https://www.ctsv.hust.edu.vn)) và fanpage đã xác minh của Ban CTSV ([facebook.com/ctsvdhbkhn](https://www.facebook.com/ctsvdhbkhn)). Nếu nghi ngờ, liên hệ trực tiếp Ban CTSV qua thông tin trên [trang cơ cấu tổ chức HUST](https://hust.edu.vn/vi/co-cau-to-chuc-bai-viet/phong-ban-trung-tam-50716.html) thay vì trả lời người gửi tin.\n- **Nếu lỡ bị lừa:** báo gia đình, liên hệ Ban CTSV, công an địa phương hoặc A05, và thông báo ngay cho ngân hàng nếu tài khoản bị xâm phạm.\n\nNguồn: Góc cảnh giác – sổ tay CTSV, [ctsv.hust.edu.vn/so-tay-sv/128/goc-canh-giac](https://ctsv.hust.edu.vn/so-tay-sv/128/goc-canh-giac) (bản ngày 11/08/2026, đối chiếu 14/11/2026). Phần \"dấu hiệu cần cảnh giác\" lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường — nếu cần chắc chắn, xác nhận lại với Ban CTSV.",
+   "generated_by": "deepseek",
+   "latency_ms": 31034.7,
+   "input_tokens": 10231,
+   "output_tokens": 786,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "rl001": {
+   "text": "Điểm rèn luyện chấm trên thang 100, gồm 5 tiêu chí cộng dồn, rồi xếp loại theo khung điểm.\n\n**Cách chấm điểm** (Điều 3 Quy định đánh giá kết quả rèn luyện 2026, Phụ lục 1):\n| Tiêu chí | Nội dung | Tối đa |\n|---|---|---|\n| TC1 | Chấp hành pháp luật, nội quy, quy chế của Trường | 25 |\n| TC2 | Trách nhiệm, tinh thần, thái độ trong học tập | 20 |\n| TC3 | Tham gia hoạt động chính trị – xã hội, văn hóa, văn nghệ, thể thao, phòng chống tội phạm, tệ nạn | 20 |\n| TC4 | Ý thức công dân trong quan hệ cộng đồng | 15 |\n| TC5 | Công tác cán bộ lớp, đoàn thể, tổ chức khác hoặc thành tích xuất sắc được khen thưởng | 20 |\n| **Tổng** | | **100** |\n\nĐiểm từng tiêu chí con cộng dồn nhưng không vượt mức tối đa của tiêu chí đó. Điểm kỳ học là tổng điểm các tiêu chí; điểm năm học là trung bình cộng các kỳ; điểm toàn khóa là trung bình cộng các năm (Điều 6).\n\n**Xếp loại** (Điều 23 khoản 1 Quy chế công tác sinh viên 2026, QĐ 10370/QĐ-ĐHBK):\n- 90–100: Xuất sắc\n- 80–89: Tốt\n- 70–79: Khá\n- 50–69: Trung bình\n- Dưới 50: Yếu\n\n**Cách đánh giá thực tế** (Điều 4): dựa trên dữ liệu hệ thống quản lý và minh chứng hoạt động có giá trị trong kỳ; bạn tự đánh giá trước, cán bộ quản lý lớp chấm điểm theo khung; kết quả dự kiến công bố trên hệ thống trực tuyến ít nhất 05 ngày trước khi ban hành chính thức, trong thời gian đó bạn có quyền kiến nghị tới Trường/Khoa.\n\nLưu ý vài chế tài (Điều 5): bị khiển trách thì kết quả không vượt quá loại Khá; bị cảnh cáo trở lên thì không vượt quá Trung bình; bị đình chỉ học thì không được đánh giá trong thời gian đó.\n\nNguồn: [Quy định đánh giá kết quả rèn luyện 2026](https://drive.google.com/file/d/1WerKESynsFT2xEDXaMv4XvXI1EdylzAi/view) và [Quy chế công tác sinh viên 2026](https://drive.google.com/file/d/1wtSTDkVI5m_zaWTIWnv32FF521859gZu/view).",
+   "generated_by": "deepseek",
+   "latency_ms": 12019.7,
+   "input_tokens": 11326,
+   "output_tokens": 792,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ts005": {
+   "text": "**Ban Đào tạo** lo việc học tập, điểm số, học phí và tốt nghiệp; **Ban CTSV** lo giấy tờ, học bổng, hỗ trợ tài chính và thực tập/việc làm.\n\n**Ban Đào tạo** (Phòng 109 nhà C1 — bài mới nhất 17/10/2026; có bài cũ ghi Phòng 106–108 nhà C1):\n- Đăng ký học tập, rút/hủy học phần, thời khóa biểu, lịch thi, hoãn thi, thi bù.\n- Xử lý điểm học phần, học phần tương đương/thay thế, GPA, CPA, cảnh báo học tập, chương trình đào tạo.\n- Chuyển ngành, chuyển hệ, chuyển trường, thôi học, nghỉ học, quay lại học tập.\n- Tốt nghiệp: nhận ĐA/KL, văn bằng, thứ hạng, thanh toán ra trường.\n- Học phí: tính, miễn giảm, thu học phí.\n- Giải đáp điều kiện điểm/trình độ năm học/ngoại ngữ để xét học bổng; cấp bảng điểm; reset mật khẩu ctt-sis.\n- Nhận đơn qua email trường cấp (chụp đơn + thẻ SV, đính kèm file), tiêu đề `[Hạng mục] MSSV – Họ tên`; riêng đơn xin thôi học rút hồ sơ phải nộp trực tiếp.\n\n**Ban CTSV** (Phòng 102 nhà C1, bàn số 1):\n- Cấp giấy tờ: giấy chứng nhận SV, giấy giới thiệu, giấy vay vốn ngân hàng, giấy ưu đãi giáo dục, giấy làm thẻ xe buýt — đăng ký trên eHUST hoặc qldt.hust.edu.vn, trả kết quả sau 2 ngày làm việc (nộp trực tiếp thì chậm nhất 5 ngày).\n- Học bổng, chính sách miễn/giảm học phí, hướng dẫn vay vốn; tìm thực tập, việc làm trên Cổng việc làm HUST.\n- Nhận quyết định và làm thủ tục sau khi bạn nộp đơn thôi học ở Ban Đào tạo.\n\nNguồn: [Sổ tay CTSV – Liên hệ, giải đáp thắc mắc](https://ctsv.hust.edu.vn/so-tay-sv/80/lien-he-giai-dap-thac-mac-lam-gi-o-dau), [Hướng dẫn thủ tục, biểu mẫu, thắc mắc về học tập, học phí](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), [Cấp giấy tờ cho sinh viên](https://ctsv.hust.edu.vn/so-tay-sv/63/cap-giay-to-cho-sinh-vien-giay-gioi-thieu-giay-chung-nhan-giay-vay-von-ngan-hang-giay-lam-the-xe-buyt).",
+   "generated_by": "deepseek",
+   "latency_ms": 41051.2,
+   "input_tokens": 12863,
+   "output_tokens": 823,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "rl002": {
+   "text": "Minh chứng rèn luyện hiển thị \"chưa được xác nhận\" thường do hoạt động chưa kết thúc, ban tổ chức đang xét duyệt, hoặc minh chứng chưa đáp ứng yêu cầu — bạn kiểm tra thông báo hoạt động và thời điểm kết thúc trước, chờ quy trình hoàn tất nếu chưa xong.\n\nNếu đã quá thời gian hợp lý hoặc bị từ chối, gửi email lịch sự tới ban tổ chức/đầu mối cấp minh chứng, nêu rõ: tên hoạt động, thời gian tham gia, mã sinh viên, bằng chứng hợp lệ và câu hỏi cụ thể. Đừng đăng công kích trên mạng xã hội.\n\nLưu ý thêm:\n- Theo Điều 4 khoản 2 Quy định đánh giá kết quả rèn luyện 2026, minh chứng do cán bộ phụ trách hoạt động cấp và xác nhận; khi kết quả dự kiến được công bố (ít nhất 05 ngày trước khi ban hành chính thức), bạn có quyền kiến nghị đến Trường/Khoa hoặc đơn vị liên quan để được xem xét, cập nhật nếu có căn cứ.\n- Nên lưu giấy xác nhận, email/thông báo hoặc mã hoạt động hợp lệ làm bằng chứng; không dùng minh chứng không đúng sự thật.\n\nPhần hướng dẫn xử lý khi minh chứng chưa được xác nhận là từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — bạn nên xác nhận lại với Ban Công tác sinh viên hoặc đầu mối tổ chức hoạt động.",
+   "generated_by": "deepseek",
+   "latency_ms": 8119.1,
+   "input_tokens": 10329,
+   "output_tokens": 481,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "rl004": {
+   "text": "Chưa có thông tin chính thức về email và số điện thoại của Phòng Công tác Sinh viên (CTSV) trong ngữ cảnh này — chỉ có một tài liệu tổng hợp tham khảo ghi: email `ctsv@hust.edu.vn`, điện thoại +84(0)24 3869 3108, địa chỉ các phòng 101–105 nhà C1, kèm lưu ý cần kiểm tra trang CTSV trước khi đến. Bạn nên xác nhận lại với Phòng CTSV hoặc xem trang ctsv.hust.edu.vn trước khi liên hệ.\n\nCác đầu mối khác trong ngữ cảnh (không phải CTSV, đừng nhầm):\n- **Thư viện (Trung tâm Truyền thông và Tri thức số):** điện thoại (84-24) 3869 2243, hotline (84-24) 088 869 2189, email tttts@hust.edu.vn / tvtqb@hust.edu.vn.\n- **Trung tâm Mạng Thông tin / Chuyển đổi số (email, Office 365, wifi):** hotline Office 365 0243 868 2203, email office-bknic@hust.edu.vn.",
+   "generated_by": "deepseek",
+   "latency_ms": 10136.0,
+   "input_tokens": 9800,
+   "output_tokens": 311,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hs001": {
+   "text": "Mất thẻ sinh viên thì bạn làm **giấy xác nhận sinh viên tạm thời (có ảnh)** để dùng trong lúc chờ, rồi đăng ký làm thẻ mới theo hướng dẫn của CTSV.\n\nTheo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường):\n- Làm giấy xác nhận sinh viên tạm thời tại CTSV (C1-103/104), hoặc đăng ký online tại ctsv.hust.edu.vn/#/cap-giay\n- Sau đó làm thẻ mới theo hướng dẫn CTSV.\n\nVề phía Thư viện (trang FAQ của Trung tâm TTTTS, chưa xác nhận còn hiệu lực năm 2026): khi mất thẻ, bạn cần báo ngay cho Trung tâm TTTTS, Phòng Công tác Sinh viên và Phòng Bảo vệ, đồng thời đăng ký làm lại thẻ theo số thẻ cũ. Trong thời gian chờ, có thể dùng giấy xác nhận sinh viên hoặc làm Thẻ bạn đọc để sử dụng thư viện.\n\nLưu ý thêm: nếu thẻ còn gắn dịch vụ khác (ví dụ gửi xe), phải kiểm tra riêng việc khóa/kích hoạt lại — đừng mặc định thẻ mới có đủ mọi quyền như thẻ cũ. Bạn nên xác nhận lại thủ tục hiện hành với Phòng Công tác Sinh viên vì đây là tài liệu tổng hợp, chưa đối chiếu văn bản gốc.",
+   "generated_by": "deepseek",
+   "latency_ms": 5526.4,
+   "input_tokens": 9863,
+   "output_tokens": 437,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "rl003": {
+   "text": "Hai việc này khác nhau ở đầu mối và loại đơn: điểm học phần thì theo quy trình phúc tra/phúc khảo điểm, còn minh chứng rèn luyện thì theo quy trình đánh giá rèn luyện — hai quy trình không thay thế lẫn nhau.\n\n**Điểm học phần**\n- Liên hệ giảng viên trước; nếu cần phúc tra thì nộp đúng khoa/viện phụ trách theo hướng dẫn. Ban Đào tạo không tiếp nhận phúc tra khi không đúng thẩm quyền.\n- Phúc khảo/phúc tra là đề nghị xem lại bài thi hoặc việc chấm/nhập điểm của học phần, nộp cho đơn vị quản lý học phần.\n\n**Minh chứng rèn luyện**\n- Liên hệ ban tổ chức hoạt động hoặc đầu mối quản lý minh chứng; không dùng đơn phúc khảo học phần.\n- Theo Điều 9 Quy định đánh giá kết quả rèn luyện 2026: sinh viên kiến nghị bước đầu gửi về đơn vị tổ chức hoạt động cấp phát minh chứng hoặc Trường/Khoa để giải quyết; nếu không được giải quyết mới khiếu nại lên Giám đốc Đại học qua Ban CTSV. Giám đốc Đại học công bố thời gian nhận khiếu nại, đảm bảo tối thiểu 15 ngày; Ban CTSV, đơn vị cấp phát minh chứng và Trường/Khoa trả lời trong không quá 07 ngày kể từ ngày nhận đơn.\n- Theo Điều 25 Quy chế công tác sinh viên 2026 (QĐ 10370/QĐ-ĐHBK): không đồng ý với kết quả rèn luyện đã phê duyệt thì có quyền khiếu nại lên đơn vị quản ngành hoặc Giám đốc đại học (qua Ban Công tác sinh viên); việc tiếp nhận, giải quyết và thời hạn theo quy định pháp luật và của Đại học.\n\nTóm lại: sai điểm bài thi/học phần → phúc tra tại khoa/viện quản lý học phần; thiếu hay sai minh chứng, điểm rèn luyện → kiến nghị đơn vị cấp minh chứng/Trường–Khoa, rồi mới khiếu nại qua Ban CTSV.\n\nRiêng mốc \"7 ngày kể từ khi điểm cập nhật\" cho phúc tra điểm học phần chỉ có trong tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — bạn nên xác nhận lại với khoa/viện quản lý học phần trước khi dựa vào hạn đó.",
+   "generated_by": "deepseek",
+   "latency_ms": 29134.7,
+   "input_tokens": 10543,
+   "output_tokens": 727,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "hs003": {
+   "text": "Giấy chứng nhận tốt nghiệp tạm thời chỉ được cấp **sau khi Giám đốc ĐHBK HN đã ký Quyết định công nhận tốt nghiệp** — không cấp ngay khi thấy kết quả trên hệ thống, vì kết quả trên hệ thống mới là chạy phần mềm, chưa phải kết quả công nhận tốt nghiệp.\n\nCách làm khi đã có quyết định:\n- Chờ Ban Đào tạo thông báo đã có Quyết định công nhận tốt nghiệp.\n- Sau đó đăng ký cấp giấy từ hệ thống QLĐT.\n- Nhận giấy tại trường/khoa quản lý.\n\nLưu ý: hướng dẫn ghi hiện đã có Quyết định công nhận tốt nghiệp cho đợt 2025.2. Nếu chỉ cần giấy xác nhận hoàn thành chương trình đào tạo (khi đã có kết quả xét tốt nghiệp trong tài khoản), bạn có thể liên hệ Văn phòng trường/khoa và đăng ký theo biểu mẫu trên QLĐT.\n\nNguồn: [Sổ tay CTSV – Ban Đào tạo hướng dẫn thủ tục, biểu mẫu](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi) (mục 39). Thời gian chờ cấp bằng cụ thể thì hướng dẫn dẫn sang Khoản 2 Điều 11 Thông tư 10/2026/TT-BGDĐT, mình chưa có nội dung khoản đó trong tài liệu được cấp.",
+   "generated_by": "deepseek",
+   "latency_ms": 4721.9,
+   "input_tokens": 9886,
+   "output_tokens": 462,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hs004": {
+   "text": "Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), trước khi xin giấy xác nhận sinh viên bạn nên chuẩn bị:\n\n- **Xác định rõ yêu cầu**: nơi nhận giấy cần nội dung gì (xác nhận đang là sinh viên, kết quả học tập, xếp hạng, giấy vay vốn, giấy giới thiệu…), loại giấy, ngôn ngữ, số bản và hạn sử dụng.\n- **Kiểm tra thông tin cá nhân** trên CTT/CTSV trước khi gửi yêu cầu; nếu họ tên, ngày sinh, lớp hoặc địa chỉ sai thì báo sửa dữ liệu trước.\n- **Chọn đúng mẫu và kênh cấp giấy**: có thủ tục làm trực tuyến, có thủ tục phải nhận bản giấy hoặc nộp trực tiếp.\n- **Hỏi nơi tiếp nhận** (ngân hàng, visa, thực tập, cơ quan nhà nước) về mẫu riêng và thời hạn họ yêu cầu, để tránh xin sai loại.\n- **Kiểm tra hình thức ký/đóng dấu hoặc xác thực điện tử** mà cơ quan nhận chấp nhận; không dùng giấy xác nhận cũ nếu họ yêu cầu bản mới/đúng mẫu.\n- **Lưu mã hồ sơ, email/biên nhận và bản PDF** được cấp; không tự sửa nội dung giấy sau khi nhận.\n\nLưu ý: đây là tài liệu tổng hợp tham khảo, bạn nên xác nhận lại với Phòng Công tác Sinh viên (CTSV) về mẫu và kênh nộp cụ thể cho loại giấy bạn cần.",
+   "generated_by": "deepseek",
+   "latency_ms": 7128.0,
+   "input_tokens": 8934,
+   "output_tokens": 494,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hs002": {
+   "text": "Hai thứ này khác nhau ở đối tượng và thủ tục:\n\n**Trích sao bảng điểm hệ đại học** (mục 29, sổ tay CTSV)\n- Dành cho sinh viên **đang học hoặc đã thôi học**; người đã tốt nghiệp thì chuyển sang mục 38.\n- Gửi yêu cầu tới chuyên viên Trần Thị Hạnh qua hanh.tranthi@hust.edu.vn, nhận tại Ban Đào tạo, phòng 109 nhà C1.\n- Có hướng dẫn riêng tại [đây](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi).\n\n**Bản sao văn bằng / bảng điểm tốt nghiệp** (mục 38)\n- Là thủ tục cấp bản sao từ sổ gốc, dùng [mẫu đơn đề nghị cấp bản sao văn bằng tốt nghiệp](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), trong đơn tích chọn \"Bảng điểm tốt nghiệp\" và ghi số lượng bản sao.\n- Hồ sơ kèm theo (không cần công chứng): căn cước/hộ chiếu bản photo hoặc in từ ảnh chụp, mang bản chính để đối chiếu; phong bì dán tem ghi địa chỉ nếu muốn nhận qua bưu điện. Tùy chọn: bằng tốt nghiệp và bảng điểm cũ để tra cứu nhanh sổ lưu.\n- Với hệ đại học: nộp trực tiếp tại Ban Đào tạo, phòng 109 nhà C1, email huong.giang@hust.edu.vn (chuyên viên Giang Hương).\n\nTóm lại: đang học/thôi học mà cần bảng điểm → trích sao (mục 29); đã tốt nghiệp và cần bản sao bảng điểm tốt nghiệp → mục 38. Cả hai nguồn đều không nêu thời gian xử lý.",
+   "generated_by": "deepseek",
+   "latency_ms": 28406.3,
+   "input_tokens": 11690,
+   "output_tokens": 583,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "hs005": {
+   "text": "Bạn gửi email tới **huong.giang@hust.edu.vn** (chuyên viên tiếp nhận: Giang Hương) — đây là đầu mối của Ban Đào tạo cho thủ tục \"Cấp Giấy xác nhận hoàn thành các học phần GDQP-AN, GDTC\".\n\n- Mẫu đơn: **[Xác nhận GDQP/AN-GDTC]**, mục 28 trong bảng thủ tục.\n- Tìm mẫu và hướng dẫn tại [Sổ tay CTSV – Ban Đào tạo hướng dẫn thủ tục, biểu mẫu, thắc mắc về học tập, học phí](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-thuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi), dòng số 28.\n- Khi gửi, nói rõ giấy dùng cho việc gì, đã hoàn thành học phần chưa, loại học phần (GDQP-AN hay GDTC) và mã số sinh viên.\n\nLưu ý: thông tin này lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc; bạn nên xác nhận lại với Ban Đào tạo khi gửi. Nếu cần, mình soạn sẵn email theo mẫu để bạn xem trước.",
+   "generated_by": "deepseek",
+   "latency_ms": 6982.6,
+   "input_tokens": 9984,
+   "output_tokens": 358,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hs006": {
+   "text": "Không nên tự sửa file PDF giấy xác nhận để dùng — tài liệu hướng dẫn của Trường nói rõ chỉ dùng bản do hệ thống/đơn vị có thẩm quyền cấp. Cụ thể từng trường hợp:\n\n1. **Giấy xác nhận sinh viên (đang học):** theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc), khi thông tin hồ sơ sai hoặc thay đổi thì \"không tự tạo giấy xác nhận mới bằng cách sửa PDF/Word; chỉ dùng bản do hệ thống/đơn vị có thẩm quyền cấp\"; checklist cũng dặn \"không chỉnh sửa nội dung giấy xác nhận sau khi nhận\". Cần xác nhận lại với Ban CTSV.\n\n2. **Xác nhận vay vốn ngân hàng chính sách:** ngữ cảnh chỉ nêu thủ tục cấp giấy vay vốn ngân hàng (mỗi loại có mẫu và thời hạn riêng) và Điều 11 Quy định học bổng Trần Đại Nghĩa 2026 về hồ sơ xét hỗ trợ lãi suất vay — chưa có thông tin về việc tự sửa file PDF loại giấy này.\n\n3. **Xác nhận để tạm hoãn nghĩa vụ quân sự:** hướng dẫn NVQS của sổ tay CTSV chỉ nói về giấy giới thiệu di chuyển NVQS và thủ tục nhập học, chưa có thông tin về việc tự sửa file PDF giấy xác nhận.\n\n4. **Xác nhận kết quả học tập, bảng điểm, văn bằng:** QĐ 6100/QĐ-ĐHBK ngày 27/7/2023 (Mục II, III) quy định Phòng Đào tạo tiếp nhận và giải quyết thủ tục xác nhận văn bằng, chứng chỉ, kết quả học tập; chưa có quy định trong ngữ cảnh về việc sinh viên tự sửa file PDF.\n\nBạn đang ở trường hợp nào trong bốn trường hợp trên?",
+   "generated_by": "deepseek",
+   "latency_ms": 8228.1,
+   "input_tokens": 14202,
+   "output_tokens": 576,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hs007": {
+   "text": "Học bạ bản chính trong hồ sơ do Ban CTSV quản lý, nên tùy nhu cầu mà làm theo 3 hướng sau (theo hướng dẫn của CTSV, cập nhật 29/7/2026):\n\n**1. Chỉ cần ảnh chụp học bạ**\n- Vào mục Hồ sơ sinh viên để tải bản mềm ảnh học bạ đã tải lên khi khai hồ sơ nhập học: https://ctsv.hust.edu.vn/#/cap-nhat-ho-so (đăng nhập bằng email trường cấp).\n- Nếu chưa có ảnh hoặc ảnh không đạt, đăng ký chụp lại tại: https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO\n\n**2. Công chứng / sao chứng thực học bạ**\n- B1: Đăng ký tại https://ctsv.hust.edu.vn/#/viet-giay/30_HOSO (đăng nhập email trường cấp).\n- B2: Đến phòng 102 – C1, gặp thầy Thụy tại bàn số 3 để nhận bản sao chứng thực/công chứng.\n- Lưu ý: chỉ cấp cho chính sinh viên yêu cầu, nên đi phải mang **thẻ sinh viên và CCCD**. Nếu không tự đến được, phụ huynh đi hộ cần giấy ủy quyền của bạn, bản sao công chứng CCCD của bạn và của phụ huynh.\n\n**3. Mượn học bạ bản gốc**\n- Bước 1: Thanh toán hết công nợ học phí và phí thư viện (nếu có), xin xác nhận hoàn thành công nợ học phí tại Ban Đào tạo và công nợ thư viện tại thư viện vào Phiếu xác nhận (có mẫu tải trên trang hướng dẫn).\n- Bước 2: Điền Đơn đề nghị mượn học bạ (mẫu tải trên trang hướng dẫn) và xin xác nhận của cán bộ quản lý lớp.\n- Bước 3: Mang Phiếu xác nhận công nợ và Đơn đề nghị mượn học bạ lên Ban CTSV (phòng 102 – C1, bàn số 3, gặp thầy Thụy).\n\nCần lưu ý thêm: **rút** học bạ gốc (khác với mượn) chỉ áp dụng khi bạn có quyết định thôi học hoặc quyết định nghỉ học/bảo lưu do Ban Giám đốc ký. Còn nếu bạn sắp tốt nghiệp thì học bạ được trả theo lịch của Trường sau lễ tốt nghiệp.\n\nTrang gốc để đối chiếu: [Sổ tay CTSV – Chụp, công chứng, mượn và rút học bạ](https://ctsv.hust.edu.vn/so-tay-sv/100/huong-dan-chup-cong-chung-muon-va-rut-hoc-ba-trong-ho-so-sinh-vien). Bạn cho mình biết đang cần **công chứng** hay **mượn bản gốc**, mình lập checklist giấy tờ và đặt nhắc lịch đi phòng 102 – C1 cho bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 9451.1,
+   "input_tokens": 10834,
+   "output_tokens": 853,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u008": {
+   "text": "Chưa có thông tin về điểm chuẩn trúng tuyển ngành Khoa học máy tính K71 trong ngữ cảnh mình có.\n\nThứ duy nhất liên quan mà tài liệu nêu là **mức điểm sàn đăng ký xét tuyển chương trình tài năng K71** (Điều 4, Quy định xét tuyển chương trình tài năng K71 ngày 15/08/2026): với CTĐT tài năng Khoa học máy tính, điểm sàn **bằng mức điểm trúng tuyển CTĐT Công nghệ thông tin (Việt – Nhật), mã tuyển sinh IT-E6** — tài liệu không ghi con số cụ thể của mức đó. Đây là điểm sàn để được đăng ký xét tuyển vào chương trình tài năng, không phải điểm chuẩn trúng tuyển ngành Khoa học máy tính.\n\nBạn tra điểm chuẩn chính thức ở thông báo điểm chuẩn/trúng tuyển của Trường, hoặc gõ `/hoi điểm chuẩn ngành Khoa học máy tính K71` để mình tra lại kho tài liệu.",
+   "generated_by": "deepseek",
+   "latency_ms": 5001.7,
+   "input_tokens": 11654,
+   "output_tokens": 290,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u007": {
+   "text": "Chưa có thông tin về mức IELTS tối thiểu cho chuẩn ngoại ngữ đầu ra của K70 trong ngữ cảnh này.\n\nĐiều 5 QĐ 10728/QĐ-ĐHBK (áp dụng cho K70) chỉ nói yêu cầu chuẩn ngoại ngữ đầu ra được quy định cụ thể cho từng CTĐT tại các phụ lục kèm theo, và chứng chỉ tiếng Anh phải đánh giá đủ 4 kỹ năng, cấp trong vòng 2 năm tính đến thời điểm xét và còn hiệu lực — nhưng không nêu con số IELTS. Các bảng có số cụ thể (IELTS 4.5/5.5) trong ngữ cảnh đều là quy định cho K68–K69, không dùng thay cho K70 được.\n\nBạn cần tra đúng phụ lục của QĐ 10728/QĐ-ĐHBK cho CTĐT của mình (hoặc hỏi `/hoi` kèm tên ngành/chương trình) để có mức chính xác.",
+   "generated_by": "deepseek",
+   "latency_ms": 9956.3,
+   "input_tokens": 11177,
+   "output_tokens": 268,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u009": {
+   "text": "Hoạt động tình nguyện được cộng **3 điểm** cho mỗi hoạt động, nhưng cả nhóm \"công ích, tình nguyện, công tác xã hội\" (mục 3.2) chỉ được tối đa **12 điểm**.\n\nCụ thể theo Phụ lục 1 TC3 – Quy định đánh giá kết quả rèn luyện 2026 (áp dụng cho sinh viên đại học chính quy, tất cả các khóa đang học):\n\n| Hoạt động | Điểm |\n|---|---|\n| Tham gia hoạt động khảo sát thông tin do Đại học thực hiện (3.2.1) | 3 |\n| Tham gia các hoạt động tình nguyện: hỗ trợ địa phương, an toàn giao thông khu vực cổng trường, hỗ trợ tổ chức chương trình/sự kiện của Đại học/Trường/Khoa (3.2.2) | 3 |\n| Phong trào \"cốc trà đá vì cộng đồng\", \"tuổi trẻ Bách khoa Nhân ái\" (3.2.3) | 3 |\n| Hiến máu nhân đạo (3.2.4) | 6 |\n| Hoạt động phổ biến, tìm hiểu bản sắc văn hóa dân tộc/địa phương/trường học (3.2.5) | 3 |\n| Đội hình hoặc chiến dịch tình nguyện trong và ngoài Đại học: Mùa hè xanh, Tình nguyện mùa đông, Tiếp sức mùa thi, Tư vấn viên đồng đẳng… (3.2.6) | 6 |\n\nLưu ý: điểm các mục con được cộng dồn nhưng không vượt mức tối đa của mục 3.2 là 12 điểm; mỗi hoạt động cần có minh chứng (MC) khi tham gia. Nguồn: [Quy định đánh giá kết quả rèn luyện 2026 – Phụ lục 1 TC3](https://drive.google.com/file/d/1WerKESynsFT2xEDXaMv4XvXI1EdylzAi/view).",
+   "generated_by": "deepseek",
+   "latency_ms": 10286.7,
+   "input_tokens": 10761,
+   "output_tokens": 566,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_clarify_01": {
+   "text": "Chưa có thông tin về mức điểm TOEIC cụ thể để tốt nghiệp trong ngữ cảnh này.\n\nNgữ cảnh chỉ có quy định về **điều kiện xét quy đổi tương đương chứng chỉ**, áp dụng cho **K68–K69, chính quy, trừ ngành Ngôn ngữ Anh** (K70, K71 có quy định riêng):\n\n- Với **TOEIC 4 kỹ năng**: quy đổi tương đương sang chứng chỉ khác dựa theo kỹ năng đạt điểm thấp nhất.\n- Với **TOEIC 2 kỹ năng**: được công nhận để xét điều kiện chuẩn ngoại ngữ theo số tín chỉ tích lũy, nhưng **không** được công nhận để xét nhận Đồ án/Khóa luận tốt nghiệp và **không** được công nhận để xét tốt nghiệp.\n\nBảng quy đổi chi tiết (cột TOEIC) trong nguồn có ghi chú là bảng chép từ ảnh, phần cột TOEIC 4 kỹ năng – Đọc có hai khoảng không tăng dần, nghi lỗi gõ bản gốc, cần đối chiếu Ban Đào tạo.\n\nBạn hỏi giúp mình rõ bạn thuộc **khóa nào** (K68–K69 hay K70/K71) và **ngành gì** để mình tra đúng mức; hoặc gõ `/hoi chuẩn ngoại ngữ TOEIC tốt nghiệp khóa của em` để tra kho tài liệu đầy đủ hơn.",
+   "generated_by": "deepseek",
+   "latency_ms": 7615.3,
+   "input_tokens": 11569,
+   "output_tokens": 416,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_clarify_02": {
+   "text": "Chưa có thông tin về mức IELTS cho điều kiện nhận đồ án tốt nghiệp áp dụng đúng trường hợp của bạn: ngữ cảnh chỉ có mức cho **K68–K69 thuộc chương trình Elitech/tăng cường ngoại ngữ** và **K68–K69 thuộc chương trình hợp tác quốc tế**, cả hai đều yêu cầu **IELTS 5.5 hoặc chứng chỉ tiếng Anh tương đương 4 kỹ năng** khi xét nhận đồ án/khóa luận tốt nghiệp (Phụ lục 5 Bảng 5.2 và Phụ lục 6 Bảng 6.2, Quy định ngoại ngữ từ K68 ngày 2024-03-08). K70, K71 có quy định riêng, và chương trình chuẩn không được nêu trong các đoạn này.\n\nBạn cho mình biết bạn thuộc khóa nào và chương trình gì (chuẩn, Elitech, hợp tác quốc tế…) để mình tra đúng mức. Ngoài ra, tài liệu tổng hợp tham khảo cũng lưu ý điều kiện nhận đồ án có thể được chương trình/viện công bố riêng theo học kỳ, nên bạn kiểm tra thêm ở viện của mình.",
+   "generated_by": "deepseek",
+   "latency_ms": 5334.6,
+   "input_tokens": 11038,
+   "output_tokens": 340,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "u010": {
+   "text": "Chưa có thông tin về tình trạng chỗ trống của phòng KTX B5 — tài liệu mình có không nêu B5, cũng không có số chỗ trống hay điều kiện theo giới tính cho từng phòng.\n\nNhững gì tài liệu nêu:\n- Năm học 2026-2027, Nhà trường dành khoảng 1.000 chỗ trong KTX cho sinh viên khóa 70, ưu tiên diện chính sách, hộ nghèo/cận nghèo, sinh viên nữ và sinh viên ở tỉnh xa; đăng ký trực tuyến tại [ktx.hust.edu.vn](https://ktx.hust.edu.vn), hướng dẫn ở [trang hướng dẫn đăng ký phòng](https://ktx.hust.edu.vn/huong-dan-dang-ky-phong) ([Sổ tay CTSV – Đăng ký ở KTX và tìm nhà trọ](https://ctsv.hust.edu.vn/so-tay-sv/48/dang-ky-o-ky-tuc-xa-va-tim-nha-tro)).\n- Đơn vị tiếp nhận, quản lý và phục vụ sinh viên nội trú là Trung tâm Dịch vụ và Hỗ trợ Bách khoa (Điều 47, Quy chế công tác sinh viên 2026, QĐ 10370/QĐ-ĐHBK) — phòng 101 nhà B9, (0243) 869 2942, dvht@hust.edu.vn.\n\nBạn hỏi thẳng Trung tâm (hoặc fanpage/trang đăng ký KTX) về B5 còn chỗ cho nam không là chắc nhất.",
+   "generated_by": "deepseek",
+   "latency_ms": 27840.7,
+   "input_tokens": 10597,
+   "output_tokens": 427,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "ng_clarify_04": {
+   "text": "Chưa kết luận được, vì mình chưa biết bạn thuộc khóa nào và chương trình đào tạo nào — chuẩn tiếng Nhật mỗi chương trình mỗi khác.\n\nCụ thể trong ngữ cảnh:\n\n- **K71 trở đi, CTĐT Công nghệ thông tin Việt-Nhật:** chuẩn đầu ra khi xét tốt nghiệp là có chứng chỉ JLPT từ N3 trở lên, hoặc đạt toàn bộ {JP1110, JP1120, JP1132, JP2111}. N3 cũng được miễn học JP1132 và JP2111 (ghi điểm R) — tức N3 là đủ.\n- **K71 trở đi, Hệ thống nhúng thông minh và IoT:** tương tự, JLPT từ N3 trở lên là đạt chuẩn tốt nghiệp, được miễn JP1134 và JP2113.\n- **K71 trở đi, Cơ điện tử (ĐH Nagaoka):** xét tốt nghiệp (nhánh không học chuyển tiếp) cũng chỉ cần JLPT từ N3 trở lên, hoặc đạt {QT0112, FLJ1002, FLJ1003, FLJ1004}.\n- **K68–K69, CTĐT tiếng Nhật:** N3 đạt mức yêu cầu từ 64 TC trở lên, điều kiện nhận đồ án/khóa luận và điều kiện xét tốt nghiệp — trừ chương trình Cơ điện tử (NUT) yêu cầu N3 **và** đạt học phần tiếng Nhật Mức 3 & Mức 4 (hoặc đạt Mức 1 đến Mức 4). Riêng CTĐT Công nghệ thông tin Việt-Nhật ở mốc 32 TC chỉ cần N4 hoặc đạt học phần Mức 1 & Mức 2.\n\nBạn cho mình biết khóa và chương trình đang học, mình chốt đúng trường hợp của bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 5521.5,
+   "input_tokens": 11398,
+   "output_tokens": 503,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_clarify_03": {
+   "text": "Mình chưa trả lời được mức cụ thể cho bạn vì thiếu hai thông tin: bạn học **khóa nào** và **chương trình đào tạo nào**. Chuẩn ngoại ngữ đầu ra khác nhau theo từng khóa và từng CTĐT, và các quy định dưới đây đều dẫn chiếu \"quy định cụ thể tại Phụ lục tương ứng\" chứ không nêu một mức chung.\n\nCác mốc đang áp dụng:\n- **K65–K67**: theo QĐ 119/2021 (Điều 4) — yêu cầu cụ thể cho từng CTĐT tại phụ lục kèm quy định.\n- **K70**: theo QĐ 10728/QĐ-ĐHBK (Điều 5) — yêu cầu cụ thể theo phụ lục; chứng chỉ tiếng Anh phải đủ 4 kỹ năng, cấp trong vòng 2 năm tính đến thời điểm xét và còn hiệu lực.\n- **K71 trở đi**: theo quy định ngoại ngữ K71 (2026), hiệu lực từ học kỳ 1 năm 2026-2027. Riêng các CTĐT tiếng:\n  - Tiếng Anh Chuyên nghiệp Quốc tế (IPE): Ngoại ngữ 1 (Tiếng Anh) tối thiểu **bậc 5**; Ngoại ngữ 2 tối thiểu **bậc 3** (Khung 6 bậc dùng cho Việt Nam).\n  - Tiếng Anh Khoa học Kỹ thuật và Công nghệ: Ngoại ngữ 1 (Tiếng Anh) tối thiểu **bậc 5**; Ngoại ngữ 2 tối thiểu **bậc 3**.\n  - Tiếng Trung Khoa học và Công nghệ: Ngoại ngữ 1 (Tiếng Trung) tối thiểu **bậc 5**; Ngoại ngữ 2 tối thiểu **bậc 3**.\n\nBạn cho mình biết khóa và CTĐT (ví dụ K68 – Kỹ thuật Điều khiển và Tự động hóa) thì mình tra đúng phụ lục cho bạn.",
+   "generated_by": "deepseek",
+   "latency_ms": 11975.4,
+   "input_tokens": 10274,
+   "output_tokens": 564,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_control_02": {
+   "text": "Bạn thuộc K70 nên áp dụng **bản năm 2025** (ban hành 26/09/2025, áp dụng từ K70, hiệu lực ghi từ năm học 2024–2025), không phải bản 2026 — bản 2026 chỉ áp dụng từ K71.\n\nCụ thể:\n- Bản 2026 ban hành 07/09/2026, áp dụng từ K71, hiệu lực từ năm học 2025–2026.\n- Bản 2025 ban hành 26/09/2025, áp dụng từ K70.\n- Với K70, quy định 10728/QĐ-ĐHBK ngày 26/09/2025 vẫn tiếp tục áp dụng; riêng phần quy đổi tương đương chứng chỉ ngoại ngữ thì nếu mức quy đổi theo quy định K71 (2026) cao hơn mức theo quy định trước đây cho cùng một chứng chỉ, bạn được áp dụng mức cao hơn (khoản 1 Điều 7, Quy định ngoại ngữ K71).\n\nNguồn: [Danh mục chuẩn ngoại ngữ – phiên bản quy định](https://clc.hust.edu.vn/quy-dinh-chuan-ngoai-ngu/); [Quy định ngoại ngữ K71 (2026) – Điều 7](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/00_%20Quy%20%C4%91%E1%BB%8Bnh%20ngo%E1%BA%A1i%20ng%E1%BB%AF%20K71_final_%C4%91%C3%A3%20k%C3%BD.pdf).",
+   "generated_by": "deepseek",
+   "latency_ms": 13171.9,
+   "input_tokens": 10695,
+   "output_tokens": 432,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_control_01": {
+   "text": "Có áp dụng — nhưng chỉ ở phần chung, còn mức chuẩn cụ thể cho chương trình Khoa học máy tính thì mình chưa có căn cứ.\n\n- **Phần chung:** Quy định ngoại ngữ ban hành 07/09/2026 áp dụng từ học kỳ 1 năm học 2026-2027 đối với sinh viên đại học chính quy **từ khóa 71 trở đi** (Điều 7 khoản 1; Điều 1 khoản 2). Bạn K71 nên thuộc đối tượng áp dụng của quy định này.\n- **Ngoại lệ đáng chú ý:** bảng quy đổi tương đương chứng chỉ ngoại ngữ áp dụng cho **toàn bộ sinh viên các khóa**, với chứng chỉ cấp kể từ ngày quy định có hiệu lực (Điều 7 khoản 1 điểm a).\n- **Mức chuẩn đầu ra:** các đoạn trong ngữ cảnh chỉ nêu mức cho CTĐT Tiếng Anh Khoa học Kỹ thuật và Công nghệ, Tiếng Trung và Tiếng Hàn Khoa học và Công nghệ (K71 trở đi, Ngoại ngữ 1 tối thiểu bậc 5, Ngoại ngữ 2 tối thiểu bậc 3). Không có đoạn nào ghi mức cho CTĐT Khoa học máy tính, nên mình không suy ra con số cho bạn được.\n\nMuốn chắc mức của CTĐT Khoa học máy tính, bạn tra Phụ lục VIII của quy định (bản PDF đã ký) xem mục tương ứng với chương trình của mình, hoặc hỏi Ban Đào tạo.",
+   "generated_by": "deepseek",
+   "latency_ms": 18292.6,
+   "input_tokens": 10495,
+   "output_tokens": 448,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_control_04": {
+   "text": "Với K71 chương trình Khoa học máy tính (CTĐT chuẩn có chuẩn đầu ra tiếng Anh), HUST Placement Test dùng để **phân loại trình độ đầu vào – xếp lớp – xét miễn các học phần ngoại ngữ cơ bản**, chứ không dùng để xét đạt chuẩn ngoại ngữ đầu ra.\n\nCụ thể theo quy định ngoại ngữ K71 (Phụ lục III Bảng 3.1, áp dụng cho K71 trở đi, CTĐT chuẩn và tài năng có chuẩn đầu ra tiếng Anh):\n- Kết quả bài test được dùng để phân loại trình độ đầu vào, xếp lớp và xét miễn các học phần ngoại ngữ cơ bản.\n- Điểm bài test còn là một trong các căn cứ chia nhóm trình độ (ví dụ dưới 235 điểm là Nhóm 1, 235÷310 điểm là Nhóm 2…), từ đó quyết định học kỳ được xếp học hay được miễn học (ghi điểm R).\n- Kết quả HUST English Placement Test **không được sử dụng để xét đạt chuẩn ngoại ngữ đầu ra**.\n\nLưu ý: phần mô tả mục đích chung của bài kiểm tra đầu vào (xác định trình độ phù hợp, xét miễn toàn bộ/một số học phần ngoại ngữ cơ bản, xếp lớp) lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc; bạn nên xác nhận lại với Trung tâm CLC hoặc đơn vị phụ trách ngoại ngữ của Trường.",
+   "generated_by": "deepseek",
+   "latency_ms": 8299.9,
+   "input_tokens": 10228,
+   "output_tokens": 430,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h001": {
+   "text": "Bạn đăng nhập ctt-sis bằng tài khoản email Office 365 thay vì mật khẩu hệ thống — theo hướng dẫn của Ban Đào tạo, đây là cách xử lý khi quên mật khẩu CTT-SIS.\n\nCụ thể:\n- Vào trang đăng nhập `ctt-sis.hust.edu.vn`, chọn đăng nhập bằng email Office 365 (tài khoản `...@sis.hust.edu.vn`).\n- Nếu vấn đề nằm ở chính tài khoản Office 365, liên hệ **Trung tâm Chuyển đổi số**: văn phòng 905A – Thư viện Tạ Quang Bửu, điện thoại `024 3868 2203`, email `office.cdt@hust.edu.vn`.\n- Khi gửi yêu cầu hỗ trợ, chỉ nêu họ tên, MSSV, mô tả lỗi, thời điểm và ảnh chụp lỗi đã che dữ liệu nhạy cảm; không gửi mật khẩu hay OTP.\n\nLưu ý: link cấp lại mật khẩu cũ `https://ctt.hust.edu.vn/account/resetpassword` đã ngừng hoạt động (ctt.hust.edu.vn đóng từ 12/2026) và chưa có trang thay thế. Các thông tin trên lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — bạn nên xác nhận lại với Trung tâm Chuyển đổi số trước khi làm theo.",
+   "generated_by": "deepseek",
+   "latency_ms": 4354.2,
+   "input_tokens": 10209,
+   "output_tokens": 406,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "ng_control_03": {
+   "text": "**Không tự động.** Với K71, có chứng chỉ tiếng Anh còn hạn chỉ giúp bạn có thể thuộc diện miễn kiểm tra đầu vào, không đồng nghĩa được miễn tất cả học phần ngoại ngữ cơ bản (NNCB).\n\nCăn cứ theo quy định ngoại ngữ K71 (2026), áp dụng cho đại học chính quy từ K71 trở đi:\n\n- **Phân loại đầu vào** dựa trên kết quả kiểm tra tiếng Anh đầu khóa hoặc chứng chỉ tiếng Anh quốc gia/quốc tế của bạn (khoản 1 Điều 2).\n- **Miễn học phần NNCB** được xét theo kết quả phân loại đầu vào, theo danh mục tại các Phụ lục tương ứng của từng CTĐT — tức là miễn \"tương ứng với trình độ đạt được\", không phải toàn bộ (khoản 3 Điều 2, khoản 2 Điều 3).\n- **Chứng chỉ phải còn hạn** tính tới thời điểm nộp đơn xét miễn, và phải được xác thực, thẩm định hợp lệ và cập nhật điểm lên hệ thống quản lý đào tạo **trước** khi nộp đơn (khoản 3, 4 Điều 3).\n- **Hạn nộp đơn** muộn nhất là 2 tuần trước khi bắt đầu học kỳ theo Khung kế hoạch năm học (khoản 5 Điều 3).\n\nVới chương trình Khoa học máy tính K71, số học phần NNCB được miễn cụ thể phụ thuộc loại chứng chỉ, ngày cấp/hiệu lực và bảng quy đổi trong Phụ lục của CTĐT — ngữ cảnh mình có chưa nêu danh mục này, nên bạn cần tra phụ lục CTĐT hoặc hỏi Trung tâm CLC/Ban Đào tạo để đối chiếu chính xác.\n\nNguồn: [Quy định ngoại ngữ K71 (2026)](https://storage.googleapis.com/hust-files/info-portal/files/DTDH_QDQC/Hoctap/00_%20Quy%20%C4%91%E1%BB%8Bnh%20ngo%E1%BA%A1i%20ng%E1%BB%AF%20K71_final_%C4%91%C3%A3%20k%C3%BD.pdf)",
+   "generated_by": "deepseek",
+   "latency_ms": 31372.9,
+   "input_tokens": 11098,
+   "output_tokens": 638,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "h003": {
+   "text": "Bạn liên hệ **Ban Công tác sinh viên**, phòng C1-104 — gặp cô Nghiêm Thị Kim Chi, ĐT **024.3869.3108**, email **Chi.nghiemthikim@hust.edu.vn**.\n\nĐây là đầu mối tư vấn, hỗ trợ về BHYT theo Hướng dẫn về BHYT và sử dụng thẻ BHYT khám, chữa bệnh năm 2025 và 2026 (Sổ tay CTSV, mục \"Tư vấn, hỗ trợ về BHYT\"). Nếu cần khám sức khỏe ban đầu thì cứ mang CCCD tới Trung tâm Y tế Bách Khoa, số 5 phố Tạ Quang Bửu.",
+   "generated_by": "deepseek",
+   "latency_ms": 5611.3,
+   "input_tokens": 9913,
+   "output_tokens": 194,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h004": {
+   "text": "Sinh viên K70 trở về trước đóng **683.100 đồng** cho BHYT năm 2027 (12 tháng × 56.925 đồng/tháng), thời gian tham gia từ 01/01/2027 đến 31/12/2027.\n\nVề thời điểm nộp: theo hướng dẫn chính thức, bạn nộp **cùng học phí học kỳ 1 năm học 2026–2027**, hình thức là nộp tiền BHYT cùng với học phí. Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) ghi hạn của đợt thu đó là **29/11/2026** — mốc này đã qua so với hôm nay (23/12/2026), nên nếu bạn chưa nộp thì nên liên hệ ngay để hỏi phương án xử lý.\n\nĐầu mối hỗ trợ BHYT: Cô Nghiêm Thị Kim Chi — ĐT 024.3869.3108, email Chi.nghiemthikim@hust.edu.vn. Chi tiết tại [Sổ tay CTSV – hướng dẫn BHYT](https://ctsv.hust.edu.vn/so-tay-sv/70/huong-dan-ve-bhyt-va-su-dung-the-bhyt-kham-chua-benh-nam-2025-va-2026).\n\nNgoài ra, nếu bạn chưa có thẻ hoặc thẻ hết hạn, trường còn tổ chức mua bổ sung theo quý — đợt gần nhất là **01/02/2027–19/02/2027**, tham gia từ 01/3/2027 đến 31/12/2027 (10 tháng, 569.250 đồng).",
+   "generated_by": "deepseek",
+   "latency_ms": 8332.4,
+   "input_tokens": 10133,
+   "output_tokens": 445,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h002": {
+   "text": "Email sinh viên HUST do Trường cấp có dạng **@sis.hust.edu.vn** (chạy trên Microsoft/Office 365) — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc.\n\nVì sao nên dùng khi gửi đơn học vụ:\n\n- **Bắt buộc theo Ban Đào tạo**: sinh viên phải dùng email của trường cấp khi gửi đơn và câu hỏi liên quan học tập. Dùng Gmail, Yahoo… thì không xác thực được người gửi nên không đủ thông tin để giải quyết.\n- **Lợi ích khi trao đổi qua email**: giảm thời gian đi lại, chờ đợi; xác nhận chính xác thời gian gửi – tiếp nhận – xử lý; dễ chuyển đơn tới đơn vị liên quan; và lưu được minh chứng — nên **giữ lại email đã gửi, không xóa** để làm căn cứ khi cần.\n- Email trường cũng là kênh nhận thông báo và biên lai học phí điện tử (theo tài liệu tổng hợp tham khảo).\n\nNguồn: [Ban Đào tạo – Hướng dẫn thủ tục, biểu mẫu, thắc mắc về học tập, học phí](https://ctsv.hust.edu.vn/so-tay-sv/69/ban-dao-tao-huong-dan-thu-tuc-bieu-mau-thac-mac-ve-hoc-tap-hoc-phi) (bản 17/10/2026, mục I và II.1).\n\nBạn cần soạn đơn hay email học vụ thì mình lập bản nháp để bạn xem trước rồi tự bấm gửi.",
+   "generated_by": "deepseek",
+   "latency_ms": 36228.2,
+   "input_tokens": 10844,
+   "output_tokens": 465,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "h006": {
+   "text": "Không cần thẻ giấy — cơ quan bảo hiểm không còn in thẻ BHYT giấy, bạn dùng thẻ điện tử trên **VSSID** hoặc **VNeID** (đã định danh điện tử mức 2).\n\nKhi đi khám, mang theo:\n- **CCCD** (và thẻ sinh viên/giấy tờ hợp lệ nếu có)\n- **Thẻ BHYT điện tử** trên VSSID hoặc VNeID\n- Sổ khám bệnh nếu có\n\nLưu ý: nếu đăng nhập bằng VNeID mà thời hạn BHYT chưa được cập nhật, bạn cần gửi yêu cầu cập nhật thông tin để phần mềm cập nhật lại thời hạn sử dụng. Trước khi đi khám nên kiểm tra thẻ còn hiệu lực.\n\nRiêng tại Trung tâm Y tế Bách Khoa (số 5 Tạ Quang Bửu), hướng dẫn của Trung tâm ghi sinh viên chỉ cần mang CCCD tới là được thăm khám.\n\nNguồn: [Sổ tay CTSV – Hướng dẫn về BHYT và sử dụng thẻ BHYT khám chữa bệnh](https://ctsv.hust.edu.vn/so-tay-sv/70/huong-dan-ve-bhyt-va-su-dung-the-bhyt-kham-chua-benh-nam-2025-va-2026) và [Sổ tay CTSV – Khám chữa bệnh tại Trung tâm Y tế Bách khoa](https://ctsv.hust.edu.vn/so-tay-sv/50/huong-dan-kham-chua-benh-tai-trung-tam-y-te-bach-khoa-ha-noi).",
+   "generated_by": "deepseek",
+   "latency_ms": 5382.0,
+   "input_tokens": 10011,
+   "output_tokens": 444,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h005": {
+   "text": "Không bắt buộc đóng qua trường, nhưng bạn **phải chủ động kê khai \"không mua BHYT\"** theo biểu mẫu và hạn của HUST để không bị thu trùng.\n\n- Sinh viên đã có thẻ BHYT diện ưu tiên (hộ nghèo/cận nghèo, thân nhân người có công, bảo trợ xã hội, doanh nghiệp…) cần đăng ký theo biểu mẫu/hạn của HUST để không bị thu trùng trong đợt mua tại trường.\n- Nếu quá hạn không đăng ký, HUST có thể vẫn thu tiền; sau khi cơ quan BHXH xác minh thuộc diện có thẻ ưu tiên thì việc hoàn trả xử lý theo thông báo của trường.\n- Lưu ý: BHYT hộ gia đình **không** được xếp cùng diện ưu tiên. Và đừng tự kết luận là được miễn/hoàn tiền chỉ từ ảnh thẻ — cần kiểm tra loại thẻ, thời hạn và trạng thái đăng ký trên hệ thống.\n\nCác ý trên lấy từ tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường; bạn nên xác nhận lại với Phòng Công tác Sinh viên (hỗ trợ BHYT: Cô Nghiêm Thị Kim Chi – 024.3869.3108 – chi.nghiemthikim@hust.edu.vn) và xem [Sổ tay CTSV – hướng dẫn BHYT](https://ctsv.hust.edu.vn/so-tay-sv/70/huong-dan-ve-bhyt-va-su-dung-the-bhyt-kham-chua-benh-nam-2025-va-2026).",
+   "generated_by": "deepseek",
+   "latency_ms": 25778.6,
+   "input_tokens": 10861,
+   "output_tokens": 482,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "h008": {
+   "text": "Hồ sơ đăng ký ký túc xá gồm: **đơn đề nghị thuê nhà ở sinh viên (in từ hệ thống), bản photo thẻ SV hoặc giấy báo nhập học, CCCD và ảnh 3x4** — theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường.\n\nBạn nên xác nhận lại với Trung tâm Hỗ trợ Sinh viên (CTSV) và xem hướng dẫn mới nhất khi đăng ký trực tuyến tại [ktx.hust.edu.vn](https://ktx.hust.edu.vn), mục hướng dẫn đăng ký phòng: [Hướng dẫn đăng ký KTX BKHN](https://ktx.hust.edu.vn/huong-dan-dang-ky-phong). Nếu ở KTX Pháp Vân thì đăng ký theo mẫu đơn riêng tại [đơn thuê KTX Pháp Vân](https://ctsv.hust.edu.vn/#/viet-giay/19_don_thue_ktx_phap_van).\n\nLưu ý: giấy tờ định danh và thông tin cư trú là dữ liệu nhạy cảm — bạn tự chuẩn bị và nộp trực tiếp, đừng gửi ảnh CCCD hay mã OTP qua chat.",
+   "generated_by": "deepseek",
+   "latency_ms": 4880.1,
+   "input_tokens": 9403,
+   "output_tokens": 352,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h007": {
+   "text": "Ký túc xá Bách Khoa gồm **KTX trong khuôn viên/lân cận trường (các nhà B3, B9, có phòng tiêu chuẩn và chất lượng cao)** và **KTX Pháp Vân – Tứ Hiệp** (phía Nam Hà Nội, là nhà ở xã hội cho sinh viên các cơ sở đào tạo trên địa bàn).\n\nVề ưu tiên, theo hướng dẫn đăng ký KTX trên sổ tay CTSV (bản 09/8/2026, hiện hành): năm học 2026-2027 trường dành khoảng 1.000 chỗ cho sinh viên khóa 70, **ưu tiên sinh viên diện chính sách, hộ nghèo/cận nghèo, sinh viên nữ và sinh viên ở các tỉnh xa**. Đăng ký trực tuyến tại [ktx.hust.edu.vn](https://ktx.hust.edu.vn), hướng dẫn ở [trang hướng dẫn đăng ký phòng](https://ktx.hust.edu.vn/huong-dan-dang-ky-phong).\n\nHai lưu ý:\n- Tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) liệt kê thêm diện chính sách gồm con thương binh, liệt sĩ, chất độc da cam, vùng sâu vùng xa, dân tộc thiểu số, và ưu tiên cả hoàn cảnh đặc biệt khó khăn, ngoại tỉnh mới nhập trường — bạn nên xác nhận lại với Trung tâm Dịch vụ và Hỗ trợ Bách khoa (Phòng 101 – B9).\n- Chính bài hướng dẫn có ghi chú biên tập rằng chưa đối chiếu được con số \"khóa 70\" là khóa 70 hay khóa 71, nên nếu bạn thuộc khóa khác thì hỏi thẳng trung tâm cho chắc.",
+   "generated_by": "deepseek",
+   "latency_ms": 24095.8,
+   "input_tokens": 10673,
+   "output_tokens": 522,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  },
+  "h009": {
+   "text": "Quy trình đăng ký Thực tập doanh nghiệp (theo tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc của Trường) gồm 5 bước:\n\n1. Đăng ký nguyện vọng trên hệ thống (tab Đồ án → Đăng ký nguyện vọng thực tập).\n2. Doanh nghiệp xét duyệt nguyện vọng trên hệ thống.\n3. Nhà trường phân công chính thức.\n4. Sinh viên đi thực tập.\n5. Doanh nghiệp đánh giá và cho điểm trên hệ thống.\n\nVài điểm cần lưu ý:\n- Với SoICT, sinh viên đăng ký học phần thực tập trên **qldt.hust.edu.vn** theo các đợt thực tập trong năm; đợt, học phần, điều kiện và biểu mẫu có thể thay đổi nên cần đọc kỹ quy trình trước khi đăng ký.\n- Tìm được công ty **không** đồng nghĩa đã được ghi nhận học phần — vẫn phải hoàn thành bước đăng ký/được gán thực tập trên hệ thống. Với công ty chưa có trong hệ thống, FAQ SoICT hướng dẫn liên hệ đầu mối SoICT để được xem xét gán thực tập.\n- Điều kiện thường gặp: tích lũy đủ số tín chỉ tối thiểu (thường từ năm 3), đáp ứng môn tiên quyết (nếu có), đăng ký học phần đúng kỳ.\n\nVì đây là tài liệu tổng hợp, bạn nên xác nhận lại với Khoa/Viện (SoICT) hoặc Ban Đào tạo trước khi làm theo.",
+   "generated_by": "deepseek",
+   "latency_ms": 10243.5,
+   "input_tokens": 8103,
+   "output_tokens": 456,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h010": {
+   "text": "Theo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), điều kiện đăng ký học phần Thực tập Doanh nghiệp gồm: tích lũy đủ số tín chỉ tối thiểu theo chương trình (thường từ năm 3 trở đi), đáp ứng các môn học tiên quyết (nếu có), và đăng ký học phần Thực tập trên hệ thống đúng kỳ. Thời gian thực tập thường 2–3 tháng, tùy học phần và kỳ.\n\nChi tiết thêm:\n- Với SoICT, sinh viên đăng ký trên hệ thống quản lý đào tạo `qldt.hust.edu.vn` theo các đợt thực tập trong năm; cần đọc kỹ quy trình trước khi đăng ký vì đợt thực tập, học phần, điều kiện và biểu mẫu có thể thay đổi. Tìm được công ty không đồng nghĩa đã được ghi nhận học phần — vẫn phải hoàn thành bước đăng ký/được gán thực tập trên hệ thống.\n- Với công ty chưa có trong hệ thống, FAQ SoICT hướng dẫn sinh viên chủ động tìm vị trí phù hợp và liên hệ đầu mối SoICT để được xem xét gán thực tập; không phải mọi công ty đều được chấp nhận.\n\nRiêng với học phần thực tập tại cơ sở ngoài ĐHBK (QĐ 5980/QĐ-ĐHBK ngày 24/7/2023, áp dụng cho đại học và thạc sĩ), nếu bạn tự liên hệ cơ sở thực tập thì phải cung cấp văn bản đồng ý tiếp nhận của cơ sở thực tập và đồng ý với đề cương thực tập; trường/viện sẽ xem xét và quyết định cho phép hoặc không.\n\nVì đây là tài liệu tổng hợp tham khảo, bạn nên xác nhận lại với Khoa/Viện phụ trách (với SoICT là đầu mối SoICT) về điều kiện và thời gian cụ thể của học phần mình sẽ đăng ký.",
+   "generated_by": "deepseek",
+   "latency_ms": 5910.2,
+   "input_tokens": 8825,
+   "output_tokens": 576,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h011": {
+   "text": "Bạn vẫn có thể thực tập ở công ty đó, nhưng phải liên hệ đầu mối SoICT để được xem xét gán thực tập — không phải cứ có công ty là tự động được công nhận học phần.\n\nTheo tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc của Trường), cách làm:\n\n- **Kiểm tra trước** khả năng SoICT xem xét công ty đó cho học phần thực tập, đừng cam kết với doanh nghiệp rồi mới hỏi.\n- **Chuẩn bị tối thiểu:** tên pháp nhân/đơn vị, người hướng dẫn và thông tin liên hệ công việc, vị trí và thời gian thực tập, mô tả nhiệm vụ, địa điểm/hình thức làm việc, thông tin người tiếp nhận tại doanh nghiệp.\n- **Gửi theo đầu mối và biểu mẫu trong FAQ/thông báo của đợt** (trang Thực tập doanh nghiệp SoICT). Không tự sửa dữ liệu trên QLĐT, và email trao đổi với doanh nghiệp không phải quyết định công nhận học phần.\n- **Chỉ khi SoICT/đơn vị phụ trách xác nhận** và bạn hoàn thành bước đăng ký trên hệ thống thì quy trình học phần mới được coi là tiếp nhận. Giữ email xác nhận, giấy giới thiệu và nhật ký thực tập.\n\nLưu ý: tìm được công ty không đồng nghĩa được ghi nhận học phần — vẫn phải đăng ký/được gán thực tập trên `qldt.hust.edu.vn` theo đợt, và không phải mọi công ty đều được chấp nhận. Nên xác nhận lại với đầu mối SoICT của đợt vì đây là tài liệu tham khảo, chưa đối chiếu văn bản gốc.",
+   "generated_by": "deepseek",
+   "latency_ms": 9739.8,
+   "input_tokens": 9109,
+   "output_tokens": 517,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hu001": {
+   "text": "Thư viện Tạ Quang Bửu mở cửa **8h–21h từ thứ 2 đến thứ 6**, và **8h–16h vào thứ 7, Chủ nhật** (theo Hướng dẫn sử dụng Thư viện Tạ Quang Bửu trong sổ tay CTSV, hiện hành).\n\nLưu ý là các nguồn trên trang library.hust.edu.vn ghi hơi khác, nên tùy việc bạn định làm mà đi cho đúng giờ:\n\n| Khu vực | Thứ 2 – Thứ 6 | Thứ 7, CN |\n|---|---|---|\n| Thư viện (giờ mở cửa chung) | 8h00 – 21h00 | 8h00 – 16h00 |\n| Phòng đọc, phòng mượn (giờ hành chính) | 8h00–12h00, 13h30–17h30 | nghỉ |\n| Phòng tự học 301, 303, 401, 418 | 8h00 – 21h00 | 8h00 – 19h00 |\n| Phòng đọc chuyên ngành 402, 411, 419, 526 (ngoài giờ, giai đoạn thi cao điểm) | 8h00 – 21h00 | 8h00 – 16h00 |\n\nVài điểm cần biết thêm:\n- **Phòng mượn giáo trình P.111** không phục vụ mượn trả vào sáng thứ 3 và sáng thứ 6 (kiểm kê, nghiệp vụ).\n- Trang \"Giờ phục vụ chung\" của Trung tâm Truyền thông và Tri thức số ghi 8h00–12h00 và 13h30–17h00 (thứ 2–thứ 6) — đây là giờ làm việc của các bộ phận, không phải giờ mở cửa toàn thư viện.\n- Thông báo tạm thời cho biết phòng đọc và phòng tự học **tầng 4** (401, 418, 402, 411, 419) dự kiến tạm dừng phục vụ 10/11–10/12/2026; hôm nay đã qua mốc này nhưng mình chưa có thông báo mở lại, bạn nên xem lại website thư viện trước khi lên tầng 4.\n\nNguồn: [Hướng dẫn sử dụng Thư viện Tạ Quang Bửu – Sổ tay CTSV](https://ctsv.hust.edu.vn/so-tay-sv/64/huong-dan-su-dung-thu-vien-ta-quang-buu) và [Giờ phục vụ – library.hust.edu.vn](https://library.hust.edu.vn/vi/node/425).",
+   "generated_by": "deepseek",
+   "latency_ms": 6890.5,
+   "input_tokens": 11646,
+   "output_tokens": 696,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hu002": {
+   "text": "Chưa có thông tin giá thuê phòng riêng cho khu B9. Con số duy nhất trong ngữ cảnh là mức chung của Đại học Bách Khoa **350.000 – 600.000 đồng/tháng**, theo bài báo năm 2024 (Báo Người Quan Sát) — đây là thông tin tham khảo ngoài website chính thức của Trường, chưa đối chiếu văn bản của Trường, và bài báo ghi rõ con số này không tách theo loại phòng.\n\nVài điểm cần lưu ý:\n- B9 có cả phòng tiêu chuẩn và chất lượng cao, nên giá có thể khác nhau; mức trên là khoảng chung, không phải giá B9.\n- Cách tính phí KTX gồm tiền ở (theo kỳ/5 tháng) + tiền nước định mức + tiền điện theo công tơ thực tế.\n- Giá hiện hành bạn nên hỏi trực tiếp **Trung tâm Dịch vụ và Hỗ trợ Bách khoa** — Phòng 101-B9, (0243) 869 2942, dvht@hust.edu.vn.",
+   "generated_by": "deepseek",
+   "latency_ms": 4129.8,
+   "input_tokens": 9898,
+   "output_tokens": 300,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hu003": {
+   "text": "Chưa có thông tin về danh sách công ty đang tuyển thực tập sinh học kỳ này tại SoICT — ngữ cảnh mình có không nêu tên công ty hay đợt tuyển cụ thể nào.\n\nCách tra: theo hướng dẫn của SoICT, sinh viên đăng ký học phần thực tập trên hệ thống quản lý đào tạo `qldt.hust.edu.vn` theo các đợt thực tập trong năm, và theo dõi trang **Thực tập doanh nghiệp SoICT** cùng thông báo của Viện (tài liệu tổng hợp tham khảo, chưa đối chiếu văn bản gốc — nên xác nhận lại với SoICT). Ngoài ra bạn có thể tìm tin tuyển thực tập trên [Cổng việc làm HUST](https://work.hust.edu.vn/#/) hoặc mục [Hướng nghiệp trên cổng CTSV](https://ctsv.hust.edu.vn/#/danh-sach-tuyen-dung) — đây là hướng dẫn chính thức trong Sổ tay CTSV.",
+   "generated_by": "deepseek",
+   "latency_ms": 3765.8,
+   "input_tokens": 9986,
+   "output_tokens": 281,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "hu004": {
+   "text": "Mình không tra được ngày hết hiệu lực thẻ BHYT của bạn — tài liệu không có dữ liệu thẻ cá nhân, và cũng không nên gửi ảnh thẻ hay mã định danh vào chat.\n\nCách tự kiểm tra: mở ứng dụng **VSSID – BHXH** hoặc **VNeID** (đã định danh điện tử mức 2) để xem giá trị đến/ngày hết hiệu lực của thẻ. Cơ quan BHXH hiện không in thẻ giấy nữa, nên đây là nơi tra chính thức ([Sổ tay CTSV – Hướng dẫn BHYT và sử dụng thẻ](https://ctsv.hust.edu.vn/so-tay-sv/70/huong-dan-ve-bhyt-va-su-dung-the-bhyt-kham-chua-benh-nam-2025-va-2026)).\n\nNếu đăng nhập bằng VNeID mà thời hạn chưa được cập nhật, bạn gửi yêu cầu cập nhật thông tin để phần mềm cập nhật lại thời hạn sử dụng. Không nhớ mã số BHXH thì tra ở [baohiemxahoi.gov.vn/tracuu](https://baohiemxahoi.gov.vn/tracuu) hoặc trong tài khoản cá nhân tại [qldt.hust.edu.vn](https://qldt.hust.edu.vn/#thong-tin-sinh-vien).\n\nLưu ý: mốc 01/10/2026 – 31/12/2027 là thời gian tham gia BHYT của **khóa 71** theo thông báo mua BHYT; nếu bạn không phải K71 thì đừng lấy mốc đó áp cho mình.",
+   "generated_by": "deepseek",
+   "latency_ms": 4613.4,
+   "input_tokens": 9861,
+   "output_tokens": 441,
+   "mode": "linear",
+   "graph_used": false,
+   "graph_message": "GraphRAG không được dùng cho câu hỏi này."
+  },
+  "h012": {
+   "text": "**Không nên đặt cọc.** Theo Sổ tay CTSV (Góc cảnh giác, cập nhật 11/8/2026), yêu cầu nộp phí hồ sơ, đồng phục hoặc đặt cọc để \"giữ chỗ\" là dấu hiệu của lừa đảo việc làm: sau khi nộp tiền bạn có thể không nhận được việc, hoặc bị yêu cầu làm những nhiệm vụ không rõ ràng.\n\nVới tin thực tập, tài liệu tổng hợp tham khảo (chưa đối chiếu văn bản gốc) khuyên:\n- Không chuyển tiền/đặt cọc để đổi lấy vị trí thực tập; không cung cấp mật khẩu, OTP, ảnh giấy tờ tùy thân.\n- Kiểm tra tên miền email, website doanh nghiệp, người liên hệ, mô tả công việc và nguồn đăng; nếu tin đến từ hệ thống HUST thì đối chiếu lại trên QLĐT/CTSV/SoICT.\n- Tin tuyển dụng không tự động đồng nghĩa với được công nhận học phần thực tập — nếu đây là học phần thực tập trong chương trình, cần đối chiếu kế hoạch năm học, điều kiện học phần và thông báo của đơn vị đào tạo.\n\nRiêng với học phần thực tập tại cơ sở ngoài ĐHBK (QĐ 5980/2023, Mục II): cơ sở thực tập phải có đăng ký kinh doanh, ngành nghề phù hợp, cam kết bố trí cán bộ hướng dẫn; nếu bạn tự liên hệ cơ sở, trường/viện sẽ xem xét và quyết định cho phép hay không, và bạn phải cung cấp văn bản đồng ý tiếp nhận kèm đề cương thực tập — không có khoản đặt cọc nào trong quy trình này.\n\nBạn có thể xác nhận lại với Ban CTSV hoặc đầu mối thực tập của viện trước khi phản hồi bên tuyển dụng.",
+   "generated_by": "deepseek",
+   "latency_ms": 41929.3,
+   "input_tokens": 10812,
+   "output_tokens": 554,
+   "mode": "hybrid",
+   "graph_used": true,
+   "graph_message": "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
+  }
+ }
+}
