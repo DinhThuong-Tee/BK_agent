@@ -251,6 +251,8 @@ Lệnh quét lại:
 
 Mới nhất ở trên. Mỗi dòng có dạng: ngày · bước · việc đã làm · số test pass · ghi chú.
 
+- 2026-12-23 · ngoài bước (chủ dự án yêu cầu) · **Local và global có trích dẫn** (`docs/search_modes_plan.md`, đổi Q1): tìm thêm đoạn văn bản cho từng ý của bản tổng hợp GraphRAG, model trả lời viết từ các đoạn đó; bỏ đường trả thẳng chữ GraphRAG và `RetrievalStatus.answerable`. Thử chọn đoạn trên 10 bản tổng hợp đã lưu: 7–12 trích dẫn, thêm 1–4 giây; chưa chạy lại với model thật.
+
 - 2026-12-23 · ngoài bước (chủ dự án yêu cầu) · **Bốn chế độ truy hồi: linear, hybrid, local, global** (`docs/search_modes_plan.md`). `graph` đổi thành `local`, thêm `global` (level 0, giới hạn 100 s); local/global trả thẳng chữ GraphRAG, không trích dẫn, lỗi thì quay về linear. Chạy thật 5 câu × 4 chế độ: `evals/report/search_modes_20261223.md` (global 10 lượt gọi, ~106k token/câu; local/global có chỗ thiếu căn cứ). · 3712 pass, 511 subtests; 2 lỗi có sẵn (`test_portal_timetable`, `test_removed_commands` do `docs/huong_dan/` chưa commit); vitest 243
 
 - 2026-12-22 · ngoài bước (chủ dự án yêu cầu) · **Đưa kết quả chấm tay vào Chương 4** (`report_latex/`, ngoài git): viết lại mục 4.4, sửa hình quy trình, nhận xét 4.3 và hạn chế 4.9; build PDF 70 trang. Chương 1, 2, 5, 6, Tóm tắt, Abstract chưa đồng bộ.

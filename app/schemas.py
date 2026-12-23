@@ -15,8 +15,8 @@ class RetrievalMode(StrEnum):
     GLOBAL = "global"
 
 
-# GraphRAG alone: no passages, so no citations; GraphRAG's own text is the answer.
-PURE_GRAPH_MODES = frozenset({RetrievalMode.LOCAL, RetrievalMode.GLOBAL})
+# The GraphRAG summary leads: passages are also searched for each of its points, and the answer cites those.
+GRAPH_LED_MODES = frozenset({RetrievalMode.LOCAL, RetrievalMode.GLOBAL})
 
 
 class McpCallAnswer(BaseModel):
@@ -161,11 +161,6 @@ class RetrievalStatus(BaseModel):
     graph_message: str | None = None
     selected_mode: RetrievalMode
     selection_reason: str
-
-    @property
-    def answerable(self) -> bool:
-        """There is something to answer from: cited passages, or GraphRAG's text in a GraphRAG-only mode."""
-        return self.linear or (self.graph and self.selected_mode in PURE_GRAPH_MODES)
 
 
 class ChatResponse(BaseModel):

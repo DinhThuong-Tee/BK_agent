@@ -54,7 +54,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Các bước
 
 1. `QuestionRouter` chọn theo từ khóa: `linear` (BM25 + E5 + entity graph), `hybrid` (linear + GraphRAG local), `local`
-   hoặc `global` (chỉ GraphRAG, cho câu về quan hệ hoặc tổng quan; không có trích dẫn, ghi rõ chưa đối chiếu).
+   hoặc `global` (câu về quan hệ hoặc tổng quan: GraphRAG gợi ý các ý, rồi tìm đoạn văn bản cho từng ý).
 2. Truy hồi các đoạn quy chế (tool `mcp__documents__search_regulations` khi chạy trong vòng agent).
 3. Model `answer` viết câu trả lời chỉ từ các đoạn tìm được, luôn kèm nguồn; không đủ căn cứ thì nói rõ.
 

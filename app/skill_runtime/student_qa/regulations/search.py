@@ -13,7 +13,7 @@ from app.contracts.regulations import RegulationSearchInput, RegulationSearchRes
 from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter, RetrievalPlan
-from app.schemas import PURE_GRAPH_MODES, Citation, RetrievalMode, RetrievalStatus
+from app.schemas import GRAPH_LED_MODES, Citation, RetrievalMode, RetrievalStatus
 from app.core import progress
 from app.core.persona.personalization import search_profile
 from app.core.pii import redact_user_text
@@ -41,7 +41,7 @@ def readable(text: str) -> str:
 GRAPH_HEADER = ("[Microsoft GraphRAG — bản tổng hợp tự động, chưa đối chiếu với văn bản gốc; chỉ dùng điều "
                 "khớp với các đoạn có nguồn ở trên]")
 _DATA_REFS = re.compile(r"\s*\[Data:[^\]]*\]")
-# The plan of a GraphRAG-only question whose GraphRAG query gave nothing: it is answered from the passages.
+# The plan of a local or global question whose GraphRAG query gave nothing: it is answered from the passages.
 FALLBACK_REASON = "GraphRAG không trả lời được nên dùng các văn bản tìm được."
 GLOBAL_WAIT = "Đang tổng hợp toàn bộ đồ thị tri thức (khoảng 1 phút)"
 
@@ -136,6 +136,42 @@ def with_form_passages(selection: RegulationSelection, bm25, question: str, limi
     return replace(selection, context=context, citations=citations)
 
 
+# A local or global question reads its own passages and up to this many more, found with the points of the GraphRAG
+# summary: the summary names topics the question does not ("tổng quan" names none), the passages back them.
+GRAPH_PASSAGES = 6
+GRAPH_POINTS = 12          # of the summary, searched one by one
+GRAPH_POINT_CHARS = (60, 600)  # a shorter point says too little to search with; a longer one is cut
+_MARKDOWN = re.compile(r"[#*_`>|]+")
+
+
+def graph_points(text: str) -> list[str]:
+    """The points of a GraphRAG summary, each paragraph with the headings above it, without record ids or marks."""
+    points, headings = [], []
+    for block in re.split(r"\n\s*\n|\n(?=#)|(?<=\n)(?=#)", _DATA_REFS.sub("", text)):
+        lines = [line for line in block.strip().splitlines() if line.strip()]
+        while lines and lines[0].startswith("#"):
+            level = len(lines[0]) - len(lines[0].lstrip("#"))
+            headings = [item for item in headings if item[0] < level] + [(level, lines.pop(0))]
+        body = " ".join(" ".join(lines).split())
+        if len(body) >= GRAPH_POINT_CHARS[0]:
+            title = headings[-1][1] if headings else ""
+            points.append(" ".join(_MARKDOWN.sub(" ", f"{title} {body}").split())[:GRAPH_POINT_CHARS[1]])
+    return points[:GRAPH_POINTS]
+
+
+def with_graph_passages(selection: RegulationSelection, retriever, summary: str) -> RegulationSelection:
+    """Add the passages that match the summary's points best: the first of every point, then the second."""
+    found = [retriever.search(point, 2) for point in graph_points(summary)]
+    known = {item.passage.id for item in selection.context}
+    extra = []
+    for rank in range(2):
+        for hits in found:
+            if len(hits) > rank and hits[rank].passage.id not in known and len(extra) < GRAPH_PASSAGES:
+                known.add(hits[rank].passage.id)
+                extra.append(hits[rank])
+    return replace(selection, context=[*selection.context, *extra], citations=[*selection.citations, *extra])
+
+
 # The passages of a question searched ahead (``prefetch``) wait this long for the search that asks for them; a few at
 # most. They come from the corpus on this computer only (BM25 and the local E5 model), never from GraphRAG.
 PREFETCH_SECONDS = 60
@@ -188,14 +224,12 @@ class RegulationsSearchTool:
         if (mode is RetrievalMode.AUTO and plan.mode is RetrievalMode.GLOBAL
                 and not getattr(self.graph, "global_enabled", True)):
             plan = RetrievalPlan(RetrievalMode.HYBRID, "GraphRAG global đang tắt nên dùng hybrid.")
-        use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
         selection = select_regulation_passages(
             query, self.linear, self.bm25, self.top_k,
             variant=self.context_variant, hybrid_enabled=self.hybrid_enabled,
-        ) if use_linear else None
-        if selection:
-            selection = with_official_passages(selection, self.bm25, query, self.top_k)
-        if selection and wants_form(query):
+        )
+        selection = with_official_passages(selection, self.bm25, query, self.top_k)
+        if wants_form(query):
             selection = with_form_passages(selection, self.bm25, query, self.top_k)
         return query, plan, selection
 
@@ -228,10 +262,8 @@ class RegulationsSearchTool:
     def search(self, request: RegulationSearchInput) -> RegulationSearchResult:
         query, plan, selection = (self._take_prefetched(request.query, request.mode)
                                   or self._passages(request.query, request.mode))
-        use_linear = plan.mode in {RetrievalMode.LINEAR, RetrievalMode.HYBRID}
-        use_graph = plan.mode is RetrievalMode.HYBRID or plan.mode in PURE_GRAPH_MODES
-        linear_results = selection.context if selection else []
-        if use_linear and not linear_results:
+        use_graph = plan.mode is not RetrievalMode.LINEAR
+        if not selection.context:
             # GraphRAG only adds to cited passages: without one, its unchecked summary would be the whole answer
             # (a greeting or emoji matched no word and was answered from it with no citation, skills review #1).
             use_graph = False
@@ -246,21 +278,22 @@ class RegulationsSearchTool:
                 asked = redact_user_text(query, keep=names)
                 graph_context, graph_status = (self.graph.query(asked, "global") if method == "global"
                                                else self.graph.query(asked))
-        if plan.mode in PURE_GRAPH_MODES and not graph_context:
-            _, _, selection = self._passages(request.query, RetrievalMode.LINEAR)
-            linear_results = selection.context if selection else []
-            plan = RetrievalPlan(RetrievalMode.LINEAR, FALLBACK_REASON)
+        if plan.mode in GRAPH_LED_MODES and not graph_context:
+            if use_graph:
+                plan = RetrievalPlan(RetrievalMode.LINEAR, FALLBACK_REASON)
+        elif plan.mode in GRAPH_LED_MODES:
+            selection = with_graph_passages(selection, self.linear, graph_context)
         if graph_context:
             # The CLI returns free text without a verifiable source passage.
             graph_status = "GraphRAG chưa có nguồn kiểm chứng cho phần nội dung tổng hợp."
         evidence = "\n\n".join(f"{context_header(item.passage.source, item.passage.section, item.passage.text)}\n"
-                               f"{readable(item.passage.text)}" for item in linear_results)
+                               f"{readable(item.passage.text)}" for item in selection.context)
         if graph_context:
             # Labelled as unchecked and without its "[Data: …]" record ids, so the answer model does not treat it
             # as a source of the regulations or copy the ids (review F128).
             evidence = f"{evidence}\n\n{GRAPH_HEADER}\n{_DATA_REFS.sub('', graph_context).strip()}".strip()
         citations = []
-        for item in (selection.citations if selection else []):
+        for item in selection.citations:
             source = label(item.passage.source, item.passage.text)
             anchor = locate(source.source_id, source.url, item.passage.text) if source.verified else None
             citations.append(Citation(
@@ -275,7 +308,7 @@ class RegulationsSearchTool:
             citations=citations,
             context=evidence,
             retrieval=RetrievalStatus(
-                linear=bool(linear_results), graph=bool(graph_context), graph_message=graph_status,
+                linear=bool(selection.context), graph=bool(graph_context), graph_message=graph_status,
                 selected_mode=plan.mode, selection_reason=plan.reason,
             ),
         )

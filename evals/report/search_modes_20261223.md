@@ -1,5 +1,7 @@
 # Chạy thật bốn chế độ tìm kiếm (2026-12-23)
 
+> Đo ở commit `589cb4b`, khi `local` và `global` còn trả thẳng chữ GraphRAG. Từ sau đó hai chế độ này có đoạn văn bản và trích dẫn.
+
 5 câu, mỗi câu chạy cả bốn chế độ (ép chế độ), qua `StudentAdvisoryService.answer` như app. Riêng global câu 1 chạy bằng thư viện GraphRAG để đếm token. Index `output/` cũ hơn corpus. Không có giám khảo chấm; nhận xét là đọc tay một lượt, chưa đối chiếu từng con số với văn bản gốc.
 
 ## Thời gian (giây)

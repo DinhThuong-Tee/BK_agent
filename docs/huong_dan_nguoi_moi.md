@@ -368,9 +368,9 @@ Mỗi đoạn mở đầu bằng ngữ cảnh: văn bản nào, áp dụng cho k
 5. `QuestionRouter` (`routing.py`) chia bốn chế độ bằng từ khóa (không gọi LLM): `linear` (tra cứu cụ thể), `hybrid`
    (so sánh, nhiều ý: linear + GraphRAG local), `local` (quan hệ quanh một đối tượng) và `global` (tổng quan).
 
-**Bước C: trả lời** (`service.py`): không tìm được đoạn nào thì **từ chối**, không gọi model. Ở `hybrid`, bản tổng hợp của GraphRAG
-không bao giờ là căn cứ duy nhất vì nó không trích được nguồn. Riêng `local` và `global` trả thẳng chữ của GraphRAG,
-ghi rõ chưa đối chiếu; GraphRAG lỗi thì quay về `linear`.
+**Bước C: trả lời** (`service.py`): không tìm được đoạn nào thì **từ chối**, không gọi model. Bản tổng hợp của GraphRAG
+không bao giờ là căn cứ duy nhất vì nó không trích được nguồn. Ở `local` và `global`, app tìm thêm đoạn văn bản cho từng ý
+của bản tổng hợp (`with_graph_passages`) rồi model viết từ các đoạn đó; GraphRAG lỗi thì quay về `linear`.
 
 ### 7.8. Mô hình (`app/core/models/`)
 

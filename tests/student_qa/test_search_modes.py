@@ -1,4 +1,4 @@
-"""The four search modes (docs/search_modes_plan.md): what each one searches, how local and global answer, and how
+"""The four search modes (docs/search_modes_plan.md): what each one searches, how local and global find their passages, and how
 the GraphRAG CLI is called for them. No model is called: GraphRAG is a stand-in or a small child process."""
 import json
 import os
@@ -6,7 +6,6 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -14,12 +13,12 @@ import pytest
 from app.contracts.regulations import RegulationSearchInput
 from app.core import progress
 from app.core.settings import AppSettings
-from app.schemas import PURE_GRAPH_MODES, RetrievalMode
+from app.schemas import GRAPH_LED_MODES, RetrievalMode
 from app.skill_runtime.student_qa.regulations import graphrag_adapter
 from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
-from app.skill_runtime.student_qa.regulations.search import FALLBACK_REASON
-from app.skill_runtime.student_qa.service import GRAPH_ANSWER_NOTE, StudentAdvisoryService
+from app.skill_runtime.student_qa.regulations.search import FALLBACK_REASON, graph_points
+from app.skill_runtime.student_qa.service import GRAPH_LED_NOTES, StudentAdvisoryService
 
 OVERVIEW = "Tổng quan các quy định về học bổng"
 RELATION = "Mối quan hệ giữa cảnh báo học tập và học bổng"
@@ -58,16 +57,42 @@ def search(service, question, mode=RetrievalMode.AUTO):
 
 
 @pytest.mark.parametrize("question,method", [(RELATION, "local"), (OVERVIEW, "global")])
-def test_local_and_global_answer_with_graphrag_text_and_no_citation(made, question, method):
+def test_local_and_global_are_answered_from_cited_passages(made, question, method):
     graph = Graph()
     service = made(graph)
-    with patch.object(StudentAdvisoryService, "_generate") as generate:
+    with patch.object(StudentAdvisoryService, "_generate", return_value=("Trả lời", "deepseek")) as generate:
         answer = service.answer(question, RetrievalMode.AUTO)
-    generate.assert_not_called()
-    assert graph.asked == [method]
-    assert answer.generated_by == f"graphrag-{method}" and answer.retrieval.answerable
-    assert answer.answer == f"{GRAPH_ANSWER_NOTE}\n\nBản tổng hợp."
-    assert answer.citations == [] and answer.links == [] and not answer.retrieval.linear
+    asked, context = generate.call_args.args[:2]
+    assert graph.asked == [method] and answer.retrieval.selected_mode.value == method
+    assert asked == question + GRAPH_LED_NOTES[RetrievalMode(method)]
+    assert context.index("[Nguồn: ") < context.index("Bản tổng hợp.") and "[Data:" not in context
+    assert answer.answer == "Trả lời" and answer.citations and answer.retrieval.linear
+
+
+@pytest.mark.parametrize("mode,cited", [(RetrievalMode.LOCAL, True), (RetrievalMode.GLOBAL, True),
+                                        (RetrievalMode.HYBRID, False)])
+def test_each_point_of_the_summary_brings_its_own_cited_passage(made, mode, cited):
+    """The question matches kb_01 only; the summary's point on dormitories is backed by kb_02."""
+    service = made(Graph("## Ký túc xá\n\n" + "Sinh viên nội trú ký túc xá đăng ký phòng ở theo từng năm. " * 2))
+    (service.config.input_dir / "kb_02.md").write_text(
+        "# Ký túc xá\nSinh viên nội trú ký túc xá đăng ký phòng ở theo năm.\n", encoding="utf-8")
+    searched = search(service, "học bổng khuyến khích", mode)
+    sources = [citation.source for citation in searched.citations]
+    assert sources[0] == "kb_01.md" and ("kb_02.md" in sources) == cited
+    assert len(sources) == len(set(citation.id for citation in searched.citations))
+    assert all(f"[Nguồn: {source} |" in searched.context for source in sources)
+
+
+def test_no_matching_passage_means_no_graph_query_and_no_answer(made):
+    graph = Graph()
+    answer = made(graph).answer("xyzzy", RetrievalMode.GLOBAL)
+    assert graph.asked == [] and answer.generated_by == "no-retrieval" and not answer.retrieval.linear
+
+
+def test_graph_points_keep_their_heading_and_drop_record_ids():
+    body = "Mức học bổng loại C bằng tổng học phí các học phần tính điểm trung bình học kỳ"
+    assert graph_points(f"# Tổng quan\n\n## Học bổng\n{body} [Data: Reports (1, 2)].\n\nNgắn.\n### Mức\n**{body}**") == [
+        f"Học bổng {body}.", f"Mức {body}"]
 
 
 @pytest.mark.parametrize("question", [RELATION, OVERVIEW])
@@ -149,16 +174,6 @@ def test_a_child_past_the_limit_is_killed_and_reported():
         graphrag_adapter._run_cancellable([sys.executable, "-c", "import time; time.sleep(60)"], 0.1, {"text": True})
 
 
-def test_agent_tool_shows_the_summary_of_a_local_question():
-    from app.skill_runtime.student_qa.agent_tools import render
-    from app.skill_runtime.student_qa.retrieval import api
-
-    found = SimpleNamespace(found=True, mode="local", graph_summary="Bản tổng hợp.", passages=[], citations=[])
-    with patch.object(api, "retrieve", return_value=found):
-        result = api.search_for_agent(RELATION)
-    assert result["summary"] == "Bản tổng hợp." and "chưa đối chiếu" in render(result)
-
-
 def test_every_option_of_a_global_query_exists_in_the_installed_cli(tmp_path):
     """A misspelt option fails only at run time (exit 2), and the stand-ins above accept anything."""
     executable = MicrosoftGraphRAGAdapter._executable()
@@ -174,8 +189,8 @@ def test_every_option_of_a_global_query_exists_in_the_installed_cli(tmp_path):
 
 
 def test_router_on_the_overview_and_relationship_questions():
-    """evals/regulations/search_modes.jsonl: a question worded with a keyword gets its GraphRAG-only mode; one worded
-    otherwise is a known miss and must stay in a mode that cites its passages."""
+    """evals/regulations/search_modes.jsonl: a question worded with a keyword gets local or global; one worded
+    otherwise is a known miss and stays in linear or hybrid."""
     path = Path(__file__).resolve().parents[2] / "evals/regulations/search_modes.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -183,4 +198,4 @@ def test_router_on_the_overview_and_relationship_questions():
         if row["keyword"]:
             assert mode.value == row["intent"], row["id"]
         else:
-            assert mode not in PURE_GRAPH_MODES, row["id"]
+            assert mode not in GRAPH_LED_MODES, row["id"]

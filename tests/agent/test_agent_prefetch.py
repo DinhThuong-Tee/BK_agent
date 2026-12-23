@@ -38,7 +38,7 @@ class Passages:
         self.calls.append((query, search_profile.get(), threading.current_thread().name))
         if self.fail:
             raise RuntimeError('index not loaded')
-        return query, SimpleNamespace(mode=RetrievalMode.LINEAR, reason='test'), None
+        return query, SimpleNamespace(mode=RetrievalMode.LINEAR, reason='test'), SimpleNamespace(context=[], citations=[])
 
 
 @pytest.fixture

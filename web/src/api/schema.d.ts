@@ -3037,12 +3037,12 @@ export interface components {
             query: string;
             /**
              * Found
-             * @description Có đoạn có nguồn, hoặc (local, global) có bản tổng hợp chưa đối chiếu; False thì đừng trả lời như thể quy chế có nói
+             * @description Có ít nhất một đoạn có nguồn; False thì đừng trả lời như thể quy chế có nói
              */
             found: boolean;
             /**
              * Mode
-             * @description linear (BM25 + vector), hybrid (linear + GraphRAG local), local hoặc global (chỉ GraphRAG, không có đoạn văn bản)
+             * @description linear (BM25 + vector), hybrid (linear + GraphRAG local), local hoặc global (GraphRAG dẫn đường, thêm đoạn văn bản cho từng ý của nó)
              */
             mode: string;
             /** Graph */

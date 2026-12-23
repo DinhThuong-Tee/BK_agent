@@ -1,7 +1,7 @@
 """Retrieval-path choice for regulation questions (app/skill_runtime/student_qa/regulations/routing.py)."""
 import pytest
 
-from app.schemas import PURE_GRAPH_MODES, RetrievalMode
+from app.schemas import GRAPH_LED_MODES, RetrievalMode
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 
 LINEAR, HYBRID = RetrievalMode.LINEAR, RetrievalMode.HYBRID
@@ -72,7 +72,7 @@ def test_auto_plan(question, expected):
 def test_only_overviews_and_relationships_go_without_cited_sources():
     router = QuestionRouter()
     for question, expected in CASES:
-        assert (router.plan(question, RetrievalMode.AUTO).mode in PURE_GRAPH_MODES) == (expected in (LOCAL, GLOBAL))
+        assert (router.plan(question, RetrievalMode.AUTO).mode in GRAPH_LED_MODES) == (expected in (LOCAL, GLOBAL))
 
 
 @pytest.mark.parametrize("mode", [LINEAR, HYBRID, LOCAL, GLOBAL])

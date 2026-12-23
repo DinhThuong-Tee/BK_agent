@@ -16,10 +16,13 @@ class GraphWithoutSources:
 class RegulationsProvenanceTests(unittest.TestCase):
     def test_graph_summary_has_no_fabricated_citation(self):
         with TemporaryDirectory() as temp:
+            path = Path(temp) / "regulation.md"
+            path.write_text("# Điều 1\n\nCác quy định về phúc tra điểm học phần nộp tại khoa quản lý học phần.\n", encoding="utf-8")
             tool = RegulationsSearchTool(LinearGraphRetriever(Path(temp)), GraphWithoutSources())
             result = tool.search(RegulationSearchInput(query="So sánh các quy định", mode=RetrievalMode.LOCAL))
-        self.assertTrue(result.context)
-        self.assertEqual(result.citations, [])
+        self.assertIn("Tổng hợp từ chỉ mục GraphRAG.", result.context)
+        self.assertEqual([citation.source for citation in result.citations], ["regulation.md"])
+        self.assertNotIn("GraphRAG", result.citations[0].excerpt)
         self.assertTrue(result.retrieval.graph)
         self.assertIn("chưa có nguồn kiểm chứng", result.retrieval.graph_message)
 

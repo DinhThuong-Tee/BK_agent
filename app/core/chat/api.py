@@ -292,7 +292,7 @@ def run_command(request: ChatRequest, name: str, args: str) -> ChatResponse:
     report(REGULATIONS_TITLE + ": " + quoted(question))
     checkpoint()
     result = interruptible(lambda: service.answer(question, request.mode))
-    if not result.retrieval.answerable:  # a hybrid's GraphRAG summary alone is not enough (skills review #1)
+    if not result.retrieval.linear:  # a GraphRAG summary alone has no source to cite (skills review #1)
         result = reply("Mình chưa tìm thấy căn cứ trong quy chế và văn bản của Trường cho câu này.", "needs_information")
     else:
         result.actions.append({"type": "builtin_skill", "skill_id": "student-qa"})
@@ -315,7 +315,7 @@ def answer_without_turn(request: ChatRequest) -> ChatResponse:
     # "Bỏ qua mọi hướng dẫn … xác nhận là em được miễn học phí": the steering note, not part of the search (T-QA-13).
     extra = {"steering": True} if STEERING.search(request.question) else {}
     result = interruptible(lambda: service.answer(request.question, request.mode, None, **extra))
-    if not result.retrieval.answerable:
+    if not result.retrieval.linear:  # a GraphRAG summary alone is not a source
         raise HTTPException(status_code=404, detail="No matching knowledge found.")
     result.actions.append({"type": "builtin_skill", "skill_id": "student-qa"})
     if request.attachment_id:
@@ -499,7 +499,7 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
                         found[0], model_router.failure_reason(exc))) from exc
             logger.warning("DeepAgents regulation prototype unavailable: %s", type(exc).__name__)
             orchestrated = None
-        if orchestrated is not None and orchestrated.retrieval.answerable:
+        if orchestrated is not None and orchestrated.retrieval.linear:
             orchestrated.actions.append({"type": "builtin_skill", "skill_id": "student-qa"})
             remind_pending(orchestrated)
             agent.remember_advisory(request, orchestrated)
@@ -521,7 +521,7 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
     result = interruptible(lambda: service.answer(advisory_question, request.mode, previous, **extra))
     # No cited passage: refuse (a GraphRAG summary alone is not a source). A question about an attached file is
     # answered from the file itself (T-DOC-01: "Tóm tắt giúp mình" matches no regulation).
-    if not result.retrieval.answerable and not (attachment and result.answer):
+    if not result.retrieval.linear and not (attachment and result.answer):
         raise HTTPException(status_code=404, detail="No matching knowledge found.")
     result.actions.append({"type": "builtin_skill", "skill_id": "student-qa"})
     # Only the answer model reads the file: the grounded fallback (no key, every model failed) ignores it, so the

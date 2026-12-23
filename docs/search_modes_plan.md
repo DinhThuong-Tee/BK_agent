@@ -3,6 +3,16 @@
 Trạng thái: **đã làm bước 1–5 (không đổi tên lớp ở bước 6)**, lập và làm ngày 2026-12-23. Kết quả chạy thật:
 `evals/report/search_modes_20261223.md`. Mục 2 mô tả hiện trạng trước khi sửa.
 
+> **Đổi quyết định Q1 (chủ dự án, 2026-12-23):** `local` và `global` kèm đoạn văn bản để có trích dẫn. Các mục bên dưới
+> nói hai chế độ này "không trích dẫn", "trả thẳng chữ GraphRAG" hay có `answerable` là bản cũ. Luồng hiện tại:
+>
+> 1. tìm đoạn theo câu hỏi như linear; không có đoạn nào thì từ chối, không gọi GraphRAG;
+> 2. gọi GraphRAG `local` hoặc `global`; lỗi thì trả lời bằng `linear`;
+> 3. tách bản tổng hợp thành từng ý (`graph_points`, tối đa 12), tìm đoạn khớp cho mỗi ý, thêm tối đa 6 đoạn mới;
+> 4. model trả lời viết theo `ANSWER_RULES` từ các đoạn; ý chỉ có trong bản tổng hợp thì không nêu.
+>
+> Khác `hybrid` ở bước 3: `hybrid` chỉ có đoạn tìm theo câu hỏi.
+
 ## 1. Mục tiêu
 
 | Chế độ | Thành phần | Dùng khi | Nguồn trích dẫn |

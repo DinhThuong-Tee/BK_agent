@@ -10,7 +10,7 @@ OpenAI = llm.OPENAI  # the SDK class, imported on first use (goal 18); tests pat
 from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftGraphRAGAdapter
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
-from app.schemas import PURE_GRAPH_MODES, ChatResponse, RetrievalMode
+from app.schemas import GRAPH_LED_MODES, ChatResponse, RetrievalMode
 from app.core.settings import ROOT as PROJECT_ROOT, AppSettings
 from app.contracts.regulations import RegulationSearchInput
 from app.skill_runtime.student_qa.regulations import RegulationsSearchTool
@@ -61,16 +61,20 @@ def answer_links(context: str, citations=()) -> list[str]:
     return source_links(passages, *(citation.url for citation in citations))
 
 
-# Said above an answer written by GraphRAG itself (local and global): no passage backs it.
-GRAPH_ANSWER_NOTE = ("_Tổng hợp tự động từ đồ thị tri thức (GraphRAG), chưa đối chiếu với văn bản gốc và không có "
-                     "trích dẫn. Hãy xác nhận số liệu, thời hạn với đơn vị phụ trách._")
+# Said after a local or global question: the summary shows what to cover, only the passages are a source.
+GRAPH_LED_NOTES = {
+    RetrievalMode.LOCAL: ("\n(Ghi chú của hệ thống: câu hỏi về mối liên hệ. Nêu từng mối liên hệ mà các đoạn có nguồn ghi, "
+                          "kèm số Điều hoặc tên văn bản. Bản tổng hợp GraphRAG chỉ gợi ý nên xem gì; điều chỉ có trong đó "
+                          "thì không nêu.)"),
+    RetrievalMode.GLOBAL: ("\n(Ghi chú của hệ thống: câu hỏi cần cái nhìn toàn cảnh. Trình bày theo nhóm chủ đề, đủ các nhóm "
+                           "mà các đoạn có nguồn nói tới, mỗi nhóm vài ý chính kèm số Điều hoặc tên văn bản. Bản tổng hợp "
+                           "GraphRAG chỉ gợi ý các nhóm; điều chỉ có trong đó thì không nêu.)"),
+}
 
 
 def found_detail(searched) -> str:
     """What the regulations search found, for its step line: "6 đoạn từ 2 văn bản: Quy chế đào tạo; Sổ tay CTSV"."""
     citations = searched.citations
-    if searched.retrieval.graph and searched.retrieval.selected_mode in PURE_GRAPH_MODES:
-        return f"Tổng hợp bằng GraphRAG {searched.retrieval.selected_mode.value}"
     if not citations:
         return "Không thấy đoạn nào khớp trong quy chế"
     titles = list(dict.fromkeys(citation.title or citation.source for citation in citations))
@@ -380,33 +384,21 @@ NGỮ CẢNH:
         # an accented question, so its words matched nothing and the topic was lost (review F010).
         restore = self.linear.restore_diacritics
         query = f"{restore(previous)} {restore(question)}" if previous else question
-        # A GraphRAG-only answer reads neither the student's file nor ANSWER_RULES: such a turn needs the answer model.
+        # A question about the student's file, or one that steers, gains nothing from a slow local or global search.
         if (mode is RetrievalMode.AUTO and (attachment or steering or STEERING.search(question))
-                and self.router.plan(restore(query), mode).mode in PURE_GRAPH_MODES):
+                and self.router.plan(restore(query), mode).mode in GRAPH_LED_MODES):
             mode = RetrievalMode.HYBRID
         return self.answer_searched(question, self.search(query, mode), previous, attachment, steering)
-
-    def _graph_answer(self, searched) -> ChatResponse:
-        """The answer of a local or global question: GraphRAG's own text, with no citation and no clickable link."""
-        text = searched.context.partition(GRAPH_HEADER)[2].strip()
-        progress.detail(found_detail(searched))
-        report(progress.answer_title())
-        return ChatResponse(answer=f"{GRAPH_ANSWER_NOTE}\n\n{public_wording(text)}", citations=[],
-                            retrieval=searched.retrieval, links=[],
-                            generated_by=f"graphrag-{searched.retrieval.selected_mode.value}")
 
     def answer_searched(self, question: str, searched, previous: str | None = None,
                         attachment: str | None = None, steering: bool = False) -> ChatResponse:
         """The answer from a search already made: ``answer`` after its search, and the agent loop's finish after
         its search_regulations step (app/skill_runtime/student_qa/agent_tools.py), so the passages are not searched twice."""
-        if searched.retrieval.selected_mode in PURE_GRAPH_MODES and searched.retrieval.graph:
-            if not (attachment or steering or STEERING.search(question)):
-                return self._graph_answer(searched)
-            # The agent loop searched before the file or the steering was weighed: answer from passages instead.
-            searched = self.search(searched.query, RetrievalMode.LINEAR)
         # "Nghỉ học được không?": each reading's rules join the context, and the model answers them all (ambiguity.py).
         # A partly accented question ("nghi học được không") is read with its diacritics restored (skills review B).
-        found = () if previous else (ambiguity.readings(question)
+        # A local or global question covers every reading already: its summary's points brought their passages.
+        led = GRAPH_LED_NOTES.get(searched.retrieval.selected_mode, "") if searched.retrieval.graph else ""
+        found = () if previous or led else (ambiguity.readings(question)
                                      or ambiguity.readings(self.linear.restore_diacritics(question)))
         if found and searched.retrieval.linear:
             searched = self._with_readings(searched, found)
@@ -420,6 +412,7 @@ NGỮ CẢNH:
         progress.checkpoint()  # Dừng: the passages are found, the answer model is not called yet
         started = time.monotonic()
         extra = {"steering": True} if steering else {}  # ``steering``: the student's own words steered (STEERING)
+        question += led
         with tracing.naming("answer"):
             answer, generated_by = (self._generate(question, searched.context, previous, attachment, **extra) if attachment
                                     else self._generate(question, searched.context, previous, **extra))

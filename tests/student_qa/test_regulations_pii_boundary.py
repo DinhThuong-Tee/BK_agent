@@ -66,10 +66,11 @@ class RegulationPIIBoundaryTests(unittest.TestCase):
 
     def test_graph_query_redacts_user_identifiers_before_external_retrieval(self):
         with TemporaryDirectory() as temp:
+            (Path(temp) / "kb.md").write_text("# Học phí\nSinh viên có MSSV đóng học phí theo học kỳ.\n", encoding="utf-8")
             service = StudentAdvisoryService(AppSettings(input_dir=Path(temp), graph_enabled=False))
             with patch.object(service.graph, "query", return_value=(None, "test")) as graph_query:
                 service.regulations_tool.search(RegulationSearchInput(
-                    query="MSSV 2026123456 hỏi quy chế", mode=RetrievalMode.LOCAL,
+                    query="MSSV 2026123456 hỏi học phí", mode=RetrievalMode.LOCAL,
                 ))
         self.assertNotIn("2026123456", graph_query.call_args.args[0])
 
