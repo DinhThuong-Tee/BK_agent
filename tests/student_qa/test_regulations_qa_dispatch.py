@@ -23,10 +23,6 @@ from app.core.settings import AppSettings, ROOT
 from scripts.eval_regulations import load_cases
 
 
-def no_orchestrator():
-    return SimpleNamespace(agent_orchestrator_enabled=False)
-
-
 def test_74_old_cases_match_response_citations_receipts_and_replay(tmp_path):
     previous = json.loads((ROOT / "evals/regulations/model_full_74.json").read_text(encoding="utf-8"))
     old_ids = {row["id"] for row in previous["cases"]}
@@ -40,7 +36,6 @@ def test_74_old_cases_match_response_citations_receipts_and_replay(tmp_path):
     client = TestClient(app)
     with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(chat_api, "settings", no_orchestrator()), \
          patch.object(chat_api, "service", service), \
          patch.object(chat_api.agent, "handle", return_value=None), \
          patch.object(chat_api, "keyword_routes", return_value=()), \
@@ -102,7 +97,6 @@ def test_uploaded_same_id_stays_on_user_skill_routes(tmp_path):
          patch.object(skills, "log_skill_event"), \
          patch.object(AppSettings, "deepseek_api_key", new_callable=PropertyMock, return_value="fake"), \
          patch("openai.OpenAI", return_value=fake_client), \
-         patch.object(chat_api, "settings", no_orchestrator()), \
          patch.object(chat_api.agent, "handle", return_value=None), \
          patch.object(chat_api, "keyword_routes", return_value=()), \
          patch.object(chat_api.student_requests, "requested_template", return_value=None), \

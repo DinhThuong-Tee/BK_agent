@@ -23,7 +23,6 @@ def test_chat_uses_temporary_storage_and_fake_model(tmp_path):
          patch.object(chat_store, "postgres_url", return_value=""), \
          patch.object(chat_api.agent, "handle", return_value=None), \
          patch.object(chat_api, "select_skills", return_value=([], "smoke")), \
-         patch.object(chat_api, "settings", SimpleNamespace(agent_orchestrator_enabled=False)), \
          patch.object(chat_api.service, "_generate", return_value=("Câu trả lời thử.", "fake")),          patch.object(chat_api.service.graph, "enabled", False):
         response = TestClient(app).post("/v1/chat", json=payload)
     assert response.status_code == 200

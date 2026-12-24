@@ -45,7 +45,7 @@ from app.core.persona import personalization
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas import ChatRequest, ChatResponse, ChatResponseOut
-from app.core.settings import DOCUMENT_TEXT_LIMIT, settings
+from app.core.settings import DOCUMENT_TEXT_LIMIT
 from app.core.session_guard import session_guard
 from app.skill_runtime.custom_skills.skill_router import select_skills
 
@@ -481,29 +481,6 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
             agent.remember_advisory(request, result)
         remind_pending(result)
         return result
-    if settings.agent_orchestrator_enabled and request.session_id:
-        report("Tra cứu quy chế bằng công cụ: " + quoted(advisory_question))
-        checkpoint()
-        try:
-            from app.skill_runtime.student_qa.orchestrator import RegulationsOrchestrator
-            orchestrated = RegulationsOrchestrator(service).answer(
-                advisory_question, str(request.session_id), request.mode,
-            )
-        except Exception as exc:
-            import openai
-            if model_router.active() and isinstance(exc, openai.APIError):
-                # The orchestrator's model failed: stop and say so, no fallback answer (owner, 2026-12-02).
-                found = model_router.chain("answer")
-                if found:
-                    raise model_router.ModelFailed(model_router.failed_message(
-                        found[0], model_router.failure_reason(exc))) from exc
-            logger.warning("DeepAgents regulation prototype unavailable: %s", type(exc).__name__)
-            orchestrated = None
-        if orchestrated is not None and orchestrated.retrieval.linear:
-            orchestrated.actions.append({"type": "builtin_skill", "skill_id": "student-qa"})
-            remind_pending(orchestrated)
-            agent.remember_advisory(request, orchestrated)
-            return orchestrated
     # "Còn K67 thì sao?" continues the previous regulations question in this chat.
     previous = follow_up.previous_for(advisory_question, agent.advisory_topic(request))
     report(REGULATIONS_TITLE + ": " + quoted(f"{previous} → {advisory_question}" if previous else advisory_question))

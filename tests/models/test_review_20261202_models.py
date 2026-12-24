@@ -187,7 +187,7 @@ def test_an_empty_remote_reading_is_not_reported_as_missing_tesseract(monkeypatc
     assert "Tesseract" not in failed.value.detail and "không đọc được chữ" in failed.value.detail
 
 
-# --- the regulations answer and the DeepAgents orchestrator also follow the router ---------------------------------
+# --- the regulations answer also follows the router ---------------------------------
 
 def bare_service(config):
     from app.skill_runtime.student_qa.service import StudentAdvisoryService
@@ -213,16 +213,6 @@ def test_the_regulations_answer_without_any_model_stops(on, monkeypatch):
     monkeypatch.setattr(service, "_grounded_fallback", lambda context: pytest.fail("no quoted passages"), raising=False)
     with pytest.raises(model_router.ModelFailed, match="Cài đặt model"):
         service._generate("Điều kiện tốt nghiệp?", "NGỮ CẢNH")
-
-
-def test_the_orchestrator_model_comes_from_the_router(on):
-    pytest.importorskip("langchain_openai")
-    from app.skill_runtime.student_qa.orchestrator import RegulationsOrchestrator
-    with pytest.raises(model_router.ModelFailed):
-        RegulationsOrchestrator._configured_model()
-    model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")
-    chat = RegulationsOrchestrator._configured_model()
-    assert chat.model_name == "qwen2.5:7b" and str(chat.openai_api_base).startswith("http://127.0.0.1:11434")
 
 
 # --- owner, 2026-12-02: a failing model stops the turn, says which model and why, and nothing falls back ------------

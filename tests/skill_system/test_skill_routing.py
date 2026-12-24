@@ -121,21 +121,6 @@ class SkillRoutingTests(unittest.TestCase):
         answer.assert_called_once()
         self.assertFalse(self.model_messages)
 
-    def test_agent_orchestrator_is_opt_in_and_keeps_legacy_default(self):
-        from app.schemas import RetrievalStatus, RetrievalMode
-        fallback = reply("Câu trả lời qua orchestrator")
-        fallback.generated_by = "deepagents-regulations-prototype"
-        fallback.retrieval = RetrievalStatus(linear=True, graph=False, selected_mode=RetrievalMode.LINEAR,
-                                             selection_reason="fake regulation evidence")
-        fake_agent = SimpleNamespace(answer=lambda question, conversation_id, mode: fallback)
-        with patch("app.core.chat.api.settings", SimpleNamespace(agent_orchestrator_enabled=True)), \
-             patch("app.core.chat.api.select_skills", return_value=([], "no_custom_match")), \
-             patch("app.skill_runtime.student_qa.orchestrator.RegulationsOrchestrator", return_value=fake_agent) as build:
-            response = self.ask("Điều kiện tốt nghiệp là gì?")
-        self.assertEqual(response.json()["answer"], "Câu trả lời qua orchestrator")
-        self.assertEqual(response.json()["generated_by"], "deepagents-regulations-prototype")
-        build.assert_called_once()
-
     def test_disabled_skill_is_not_eligible(self):
         self.client.patch("/v1/skills/study-plan", json={"enabled": False})
         fallback = reply("Luồng mặc định")

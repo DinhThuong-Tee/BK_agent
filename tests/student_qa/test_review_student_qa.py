@@ -318,17 +318,6 @@ def test_long_stream_is_cleaned_a_bounded_number_of_times():
     assert all(len(a) <= len(b) for a, b in zip(seen, seen[1:]))
 
 
-# --- F089: the prototype's in-memory checkpoint keeps only recent conversations -----------------------------------
-def test_orchestrator_checkpoint_keeps_recent_threads(monkeypatch):
-    from app.skill_runtime.student_qa import orchestrator
-    monkeypatch.setattr(orchestrator, "MAX_THREADS", 2)
-    monkeypatch.setattr(orchestrator, "_recent_threads", type(orchestrator._recent_threads)())
-    saver = MagicMock()
-    for thread in ("a", "b", "a", "c", "d"):
-        orchestrator._remember_thread(saver, thread)
-    assert [call.args[0] for call in saver.delete_thread.call_args_list] == ["b", "a"]
-
-
 # --- F142: endpoint repair knows the reviewed aliases --------------------------------------------------------------
 def test_missing_endpoints_uses_aliases():
     from app.skill_runtime.student_qa.indexing.json_graph_extraction import Graph, missing_endpoints

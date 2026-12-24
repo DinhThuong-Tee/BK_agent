@@ -78,7 +78,7 @@ còn tên "BK-Copilot" và một "chuỗi xử lý cũ" nằm cạnh đường x
 | **Langfuse** | công cụ theo dõi lời gọi LLM | `app/core/tracing.py` | xem agent đã nghĩ và gọi gì để gỡ lỗi |
 | **pytest, vitest** | khung kiểm thử Python và JS | `tests/`, `web/src/**/*.test.tsx` | sửa code mà biết ngay có hỏng không |
 
-`requirements.txt` còn có `deepagents` và `langgraph`, thuộc đường phụ cho skill người dùng. Vòng agent chính được
+Vòng agent chính được
 **tự viết** trong `app/core/agent/runtime.py`.
 
 ---

@@ -106,8 +106,6 @@ def dialogue(tmp_path, monkeypatch):
             stack.enter_context(patch.object(chat_api, 'select_skills', return_value=(list(selected), 'test')))
             stack.enter_context(patch.object(chat_api, 'keyword_routes', return_value=()))
             stack.enter_context(patch.object(chat_api.student_requests, 'requested_template', return_value=None))
-            stack.enter_context(patch.object(chat_api, 'settings', SimpleNamespace(
-                agent_orchestrator_enabled=False)))
             if intent is not None:
                 stack.enter_context(patch.object(task_intents, 'extract', return_value=intent))
             response = chat_api.chat(request, None)

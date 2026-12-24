@@ -20,9 +20,6 @@ wasmtime>=51,<52
 # GraphRAG 3.x supports Python 3.13. It is optional at runtime: the API
 # continues serving LinearRAG results until the graph index is available.
 graphrag>=3.0.1,<4
-deepagents>=0.7.22,<1
-langgraph>=1,<2
-langchain-openai>=1,<2
 # Telemetry (LANGFUSE_* in .env). Re-run pip install -r requirements.txt after pulling: an old .venv
 # without it turns telemetry off without a message (F146).
 langfuse>=4,<6

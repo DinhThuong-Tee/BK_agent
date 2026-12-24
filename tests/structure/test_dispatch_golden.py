@@ -37,7 +37,6 @@ PENDING = {'id': 'p-1', 'intent': {'action': 'calendar_add'}, 'awaiting_confirma
 def isolated_chat_store(tmp_path, monkeypatch):
     monkeypatch.setattr(chat_api.chat_store, 'DB_PATH', tmp_path / 'chat.db')
     monkeypatch.setattr(chat_api.chat_store, 'postgres_url', lambda: '')
-    monkeypatch.setattr(chat_api, 'settings', dataclasses.replace(chat_api.settings, agent_orchestrator_enabled=False))
 
 
 @dataclass(frozen=True)

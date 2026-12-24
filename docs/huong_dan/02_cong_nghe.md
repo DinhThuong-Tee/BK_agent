@@ -119,8 +119,7 @@ Dự án đã đọc mã nguồn của nhiều framework rồi mới quyết đ�
 Thay vào đó, họ **chép ý tưởng nhỏ** (trần token, sửa JSON một lần, duyệt theo hash) vào code của mình.
 
 **Bài học:** framework giúp đi nhanh lúc đầu, nhưng khi có yêu cầu nghiêm ngặt (không được làm hai lần), bạn phải hiểu
-chính xác nó làm gì. `requirements.txt` vẫn còn `deepagents`/`langgraph` cho một đường phụ (skill người dùng, mặc định
-tắt).
+chính xác nó làm gì.
 
 ## 8. Kết nối ngoài
 

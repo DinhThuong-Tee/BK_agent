@@ -9,7 +9,6 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.core.tasks import intents as task_intents
 from app.skill_runtime.student_requests import student_requests
-from app.skill_runtime.student_qa import telemetry
 from app.core.settings import ROOT
 from app.skill_runtime.student_qa import service
 
@@ -88,8 +87,7 @@ def test_preview_does_not_import_mail_clients_call_model_trace_or_network():
     with patch("builtins.__import__", side_effect=guarded_import), \
          patch("socket.create_connection", side_effect=AssertionError("draft must not open a network connection")), \
          patch.object(service, "OpenAI", side_effect=AssertionError("draft must not call the answer model")), \
-         patch.object(task_intents, "OpenAI", side_effect=AssertionError("draft must not call the intent model")), \
-         patch.object(telemetry, "record_regulations_trace", side_effect=AssertionError("draft must not emit trace")):
+         patch.object(task_intents, "OpenAI", side_effect=AssertionError("draft must not call the intent model")):
         assert client.get("/v1/student-requests").status_code == 200
         for template_id, (fields, _, _, _) in CASES.items():
             assert client.post("/v1/student-requests/draft", json={"template_id": template_id, "fields": fields}).status_code == 200

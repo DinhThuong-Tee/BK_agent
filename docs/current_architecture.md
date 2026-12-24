@@ -26,7 +26,7 @@ flowchart TD
     LEGACY --> TASK[Tác vụ và pending]
     LEGACY --> PROJECT[Hỏi đáp dự án]
     LEGACY --> FORM[Soạn mẫu đơn]
-    LEGACY --> USER[Skill người dùng / DeepAgents]
+    LEGACY --> USER[Skill người dùng]
     LEGACY --> QA[Hỏi đáp quy chế]
     TASK & PROJECT & FORM & USER & QA --> SAVE[Lưu state và receipt]
     SAVE --> RESPONSE[Trả phản hồi]
@@ -57,7 +57,7 @@ Câu trả lời do model viết chỉ được có link bấm được tới đ
 bịa) vẫn hiện nguyên địa chỉ nhưng chỉ là chữ, không phải thẻ `<a>`.
 
 - Server gửi danh sách `links` trong `ChatResponse` (`app/core/links.py: source_links`):
-  - hỏi đáp quy chế và DeepAgents: địa chỉ trong các đoạn nguồn đưa cho model cộng `url` của trích dẫn
+  - hỏi đáp quy chế: địa chỉ trong các đoạn nguồn đưa cho model cộng `url` của trích dẫn
     (`service.answer_links`); bản tổng hợp GraphRAG và tệp đính kèm không được tính;
   - hỏi đáp dự án: địa chỉ trong các đoạn tài liệu của dự án;
   - bản xem trước và danh sách có chữ do model viết hoặc lấy từ dịch vụ khác (tiêu đề, ghi chú lịch, tiêu đề
@@ -76,6 +76,5 @@ bịa) vẫn hiện nguyên địa chỉ nhưng chỉ là chữ, không phải t
 
 `app/` còn các façade để bảo toàn import và điểm monkeypatch cũ. Kiểm thử kiến trúc
 (`tests/structure/test_architecture_imports.py`) còn **2 ngoại lệ import**: `skill_bridge → registry` (có chủ ý) và
-`custom_skills.skills → registry`. Skill người dùng nằm ở `user_skills/`; hướng dẫn của orchestrator ở
-`app/skill_runtime/student_qa/deepagents/prompt.md`. Xem [cách thêm skill](local_skills.md) và
+`custom_skills.skills → registry`. Skill người dùng nằm ở `user_skills/`. Xem [cách thêm skill](local_skills.md) và
 [việc còn lại](remaining_work.md).

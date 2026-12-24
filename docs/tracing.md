@@ -76,7 +76,6 @@ quyết định, tool lỗi ERROR, reasoning, việc nền trong trace của lư
   `password`, `secret`, `authorization`, `cookie`, `X-BK-Agent-Key`…, và chữ có dạng key/token ở bất cứ đâu
   (`sk-…`, `pk-lf-…`, `Bearer …`, token Google `ya29.…`/`1//…`, token bot Telegram, `password=…`) thành `[đã che]`.
   Lời lỗi trong `status_message` cũng qua bước này, và chỉ gửi khi trace được ghi chữ (ở nơi khác chỉ có loại lỗi).
-- Đường DeepAgents cũ vẫn có trace riêng tối giản (`app/skill_runtime/student_qa/telemetry.py`).
 
 ## Chạy Langfuse trên máy
 

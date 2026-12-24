@@ -135,7 +135,7 @@ R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, 
 `main_path_only`, `model_invocable`, `settings.agent_main_path`, `.env.example`. Golden `agent_system_prompt.txt`
 không được đổi (kiểm bằng test hiện có).
 
-R7. **DeepAgents** (chỉ khi Q2 = gỡ): `orchestrator.py`, cờ, `deepagents` trong `requirements.txt`.
+R7 đã làm (2026-12-25). **DeepAgents** (Q2 = gỡ): `orchestrator.py`, cờ, `deepagents` trong `requirements.txt`.
 
 R8. **Script, eval, tài liệu.** Chuyển script ở mục 2 vào `scripts/archive/` (ghi lý do ở đầu tệp);
 `eval_agent_main_path.py` chỉ đo đường agent; sửa `CLAUDE.md`, `app/core/CLAUDE.md`, `skills/CLAUDE.md`,

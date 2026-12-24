@@ -24,10 +24,6 @@ SESSION_ID = "33333333-3333-4333-8333-333333333333"
 REQUEST_ID = "44444444-4444-4444-8444-444444444444"
 
 
-def no_orchestrator():
-    return SimpleNamespace(agent_orchestrator_enabled=False)
-
-
 def seed_projects():
     with project_store.connection() as (conn, p):
         fields = project_store.FIELDS
@@ -87,15 +83,13 @@ def test_project_chat_receipt_citations_model_redaction_and_isolation(tmp_path):
         with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), \
              patch.object(chat_store, "postgres_url", return_value=""):
             seed_projects()
-            with patch.object(chat_api, "settings", no_orchestrator()), \
-                 patch.object(project_advisor, "settings", model_settings), \
+            with patch.object(project_advisor, "settings", model_settings), \
                  patch.object(project_advisor, "OpenAI", return_value=fake_client), \
                  patch.object(chat_api.project_store, "bind_session", side_effect=traced_bind) as bind, \
                  patch.object(chat_api.project_advisor, "answer", side_effect=traced_answer) as advisor, \
                  patch.object(chat_store, "claim_receipt", side_effect=traced_claim) as claim, \
                  patch.object(chat_store, "put_receipt", side_effect=traced_save) as save, \
-                 patch.dict(sys.modules, {"langfuse": SimpleNamespace(get_client=forbidden_langfuse)}), \
-                 patch("app.skill_runtime.student_qa.orchestrator.record_regulations_trace", side_effect=AssertionError("no telemetry")):
+                 patch.dict(sys.modules, {"langfuse": SimpleNamespace(get_client=forbidden_langfuse)}):
                 first = client.post("/v1/chat", json=payload)
                 assert first.status_code == 200, first.text
                 stored = chat_store.receipt(SESSION_ID, REQUEST_ID)
@@ -127,8 +121,7 @@ def test_project_chat_receipt_citations_model_redaction_and_isolation(tmp_path):
 def test_hoi_and_session_conflict_come_before_project_chat():
     answered = reply("Quy chế", "done")
     answered.retrieval.linear = True
-    with patch.object(chat_api, "settings", no_orchestrator()), \
-         patch.object(chat_api.project_store, "bind_session") as bind, \
+    with patch.object(chat_api.project_store, "bind_session") as bind, \
          patch.object(chat_api.service, "answer", return_value=answered) as regulations, \
          patch.object(chat_api, "claim_advisory_request", return_value=None), \
          patch.object(chat_api.agent, "remember_advisory"), \
@@ -144,8 +137,7 @@ def test_hoi_and_session_conflict_come_before_project_chat():
     bind.assert_not_called()  # /hoi answers before the project route binds the session
 
     # «/skill …» is no longer a command (owner, 2026-12-11): in a project it is a question for the project advisor.
-    with patch.object(chat_api, "settings", no_orchestrator()), \
-         patch.object(chat_api.project_store, "bind_session") as bind, \
+    with patch.object(chat_api.project_store, "bind_session") as bind, \
          patch.object(chat_api, "claim_advisory_request", return_value=None), \
          patch.object(chat_api.agent, "remember_advisory"), \
          patch.object(chat_api.project_advisor, "answer", return_value=reply("Dự án", "done")) as advisor:
