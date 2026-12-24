@@ -267,7 +267,8 @@ class ChatWithoutPortalTests(unittest.TestCase):
     def test_course_codes_without_timetable_ask_for_it(self):
         result = self.ask({"action": "class_register", "registrations": [{"course_code": "AC2010"}]}, "Đăng ký lớp cho AC2010")
         self.assertEqual(result.task_status, "needs_information")
-        self.assertIn("data/tkb/", result.answer)
+        self.assertIn("gửi vào khung chat", result.answer)
+        self.assertNotIn("data/tkb", result.answer)
 
     def test_pasted_timetable_rows_plan_with_cohort(self):
         text = "Đăng ký lớp cho AC2020, mình K70S\n" + "\n".join("\t".join(row) for row in [HEADER, *SHEET])
@@ -275,7 +276,8 @@ class ChatWithoutPortalTests(unittest.TestCase):
         result = self.ask(request, text)
         # Both AC2020 classes name K70S: two numbered options (skill_specs 7.2 step 6), more free seats first.
         self.assertEqual(result.task_status, "needs_information", result.answer)
-        self.assertLess(result.answer.index("| 174416 |"), result.answer.index("| 174417 |"))
+        card = next(action for action in result.actions if action["type"] == "timetable_options")
+        self.assertEqual([option["class_codes"] for option in card["options"]], [["174416"], ["174417"]])
         self.assertIn("phương án 1 hay 2", result.answer)
         result = self.ask(request, "Phương án 1")
         self.assertEqual(result.task_status, "awaiting_confirmation", result.answer)

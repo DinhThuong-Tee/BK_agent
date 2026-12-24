@@ -271,6 +271,51 @@ class RouteMapAction(BaseModel):
     maps_url: str
 
 
+class TimetableMeeting(BaseModel):
+    """One weekly meeting of a class, or of the lecture it goes with (``class_code`` says which)."""
+    day: Literal["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+    start: str  # "06:45"
+    end: str
+    session: str | None = None
+    periods: str = ""  # "1-3", numbered within the session as the timetable prints them; empty: a lab, by the clock
+    weeks: str = ""  # "22,25-31,33-40"
+    room: str = ""
+    kind: str = ""
+    class_code: str
+
+
+class TimetableClass(BaseModel):
+    class_code: str
+    course_code: str = ""
+    title: str = ""
+    kind: str = ""
+    seats: str = ""  # "4/140"; empty: the file does not say
+    note: str = ""
+    schedule: str = ""
+    meetings: list[TimetableMeeting] = Field(default_factory=list)
+
+
+class TimetableOption(BaseModel):
+    class_codes: list[str]
+    summary: str = ""
+
+
+class TimetableOptionsAction(BaseModel):
+    """The clash-free class choices of a term, one weekly grid per option turned with ‹ ›
+    (mcp_servers/services/academic_registration/timetable_card.py). Read only: nothing is drafted or registered."""
+    type: Literal["timetable_options"]
+    semester: str = ""
+    classes: list[TimetableClass]
+    options: list[TimetableOption]  # empty: nothing fits; the card says why (``notes``)
+    # What was planned, for the card to plan again around the classes the student keeps («Chọn lớp cố định»):
+    # POST /v1/tools/academic-registration/plan_classes. No course codes (an answer stored before): no such button.
+    course_codes: list[str] = Field(default_factory=list)
+    wishes: str = ""
+    cohort: str = ""
+    fixed_classes: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
 class RouteOriginPickerAction(BaseModel):
     """The ward base map the wayfinding skill shows when it does not know where the student is: pressing a point (or
     «Vị trí của tôi») sends «Chỉ đường đến <destination> từ <lat>,<lon>». The image is a linear lat/lon projection inside the
@@ -341,7 +386,8 @@ class AskUserAction(BaseModel):
 ChatAction = Annotated[
     SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectGoogleAction
     | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
-    | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction,
+    | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction
+    | TimetableOptionsAction,
     Field(discriminator="type"),
 ]
 

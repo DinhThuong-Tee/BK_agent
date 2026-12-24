@@ -61,6 +61,6 @@ bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_s
 | `mcp__timetable__draft_portal_timetable_calendar` | timetable-lookup | app | draft | timetable | codes |
 | `mcp__timetable__draft_portal_timetable_refresh` | timetable-lookup | app | draft | timetable | — |
 | `mcp__timetable__draft_registration` | academic-registration | app | draft | timetable | items, kind, operation, semester |
-| `mcp__timetable__plan_classes` | academic-registration | local | none | timetable | cohort, **course_codes**, semester, wishes |
+| `mcp__timetable__plan_classes` | academic-registration | local | none | timetable | cohort, **course_codes**, fixed_classes, list_classes, semester, wishes |
 | `mcp__timetable__read_portal_timetable` | timetable-lookup | app | none | timetable | — |
 | `mcp__timetable__read_timetable` | timetable-lookup | local | none | timetable | **query** |

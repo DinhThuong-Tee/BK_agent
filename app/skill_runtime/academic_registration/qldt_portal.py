@@ -89,8 +89,10 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="qldt-portal")
         self.playwright = self.context = self.page = None
         self.context_closed = False  # set by the browser when the student closes the window
-        # One portal operation at a time across all chats; a second one is told to wait instead of queueing.
+        # One portal operation at a time across all chats. A read waits for the read before it (one question may ask
+        # for two, at the same time); anything next to a registration step or other write is told to wait instead.
         self.busy = threading.Lock()
+        self.writing = False  # the operation holding ``busy`` is not a read-only one
         # A registration step left the window waiting for the student (the confirmation dialog and its reCAPTCHA,
         # the sign-in, the classes ticked earlier): a read-only operation then leaves the window open.
         self.holding = False
@@ -113,9 +115,11 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
                 self._drop_browser()
 
     def run(self, operation, *args):
-        if not self.busy.acquire(blocking=False):
+        queued = operation in READ_ONLY and not self.writing
+        if not (self.busy.acquire(blocking=False) or queued and self.busy.acquire(timeout=RUN_TIMEOUT)):
             return {"status": "busy", "message": "Cổng QLĐT đang thực hiện một yêu cầu khác. Chưa gửi gì cho yêu cầu này; "
                                                  "hãy đợi một lát rồi nhắn 'tiếp tục'."}
+        self.writing = operation not in READ_ONLY
         try:
             future = self.executor.submit(self._operate, operation, *args)
         except Exception:

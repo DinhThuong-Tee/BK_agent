@@ -1,0 +1,185 @@
+/* Thẻ các phương án thời khóa biểu (web/src/cards/TimetableOptionsCard.tsx). Mỗi học phần một sắc (--tt-hue) pha trong
+   suốt lên nền thẻ nên đọc được ở cả chế độ sáng và tối; còn lại chỉ dùng biến màu có sẵn. */
+.timetable-card {
+  margin: 12px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  position: relative;
+}
+.timetable-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.timetable-title { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; }
+.timetable-title strong { color: var(--ink); font-size: 15px; }
+.timetable-title span { color: var(--muted); font-size: 13px; }
+.timetable-turn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.timetable-turn:hover:not(:disabled) { background: var(--hover); border-color: var(--accent); color: var(--accent); }
+.timetable-turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.timetable-turn:disabled { opacity: 0.35; cursor: default; }
+.timetable-scroll { overflow-x: auto; padding: 0 0 8px; }
+.timetable-grid { display: grid; }
+.timetable-day { padding: 6px 2px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink); }
+.timetable-day small { margin-left: 4px; font-weight: 400; color: var(--muted); }
+.timetable-day.is-off { color: var(--muted); }
+.timetable-hours { position: relative; }
+.timetable-hours span { position: absolute; right: 4px; font-size: 11px; line-height: 1; color: var(--muted); }
+.timetable-column {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--tt-hour));
+}
+.timetable-column.is-off { background-color: var(--hover); }
+.timetable-block { position: absolute; margin: 0; padding: 0 1px; box-sizing: border-box; }
+.timetable-block-text {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 3px 2px 3px 4px;
+  overflow: hidden;
+  border-left: 3px solid hsl(var(--tt-hue) 62% 52%);
+  border-radius: 5px;
+  background: linear-gradient(hsl(var(--tt-hue) 70% 52% / 0.2) 0 0), var(--card);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.32;
+}
+.timetable-block { cursor: default; }
+.timetable-block:focus-visible { outline: none; }
+.timetable-block.is-open .timetable-block-text, .timetable-block:focus-visible .timetable-block-text { box-shadow: 0 0 0 2px hsl(var(--tt-hue) 62% 52%); }
+.timetable-block-text > * { flex: none; overflow: hidden; }
+.timetable-block-text strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+.timetable-pin { display: inline; }
+.timetable-block-text em { margin-top: 2px; color: var(--ink-2); font-size: 10.5px; font-style: normal; line-height: 1.25; }
+.timetable-popup {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: var(--menu-shadow);
+}
+.timetable-popup > strong { display: block; margin-bottom: 6px; font-size: 14px; }
+.timetable-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.timetable-popup dt { color: var(--muted); }
+.timetable-popup dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.timetable-popup small { color: var(--muted); }
+.timetable-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--hover);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: text;
+}
+.timetable-code:hover { border-color: var(--accent); color: var(--accent); }
+.timetable-code svg { width: 13px; height: 13px; }
+.timetable-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.timetable-list { border-top: 1px solid var(--line); }
+.timetable-list summary { padding: 10px 12px; color: var(--ink-2); font-size: 14px; cursor: pointer; }
+.timetable-list summary:hover { background: var(--hover); }
+.timetable-list table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.timetable-list th, .timetable-list td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.timetable-list th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.timetable-list td:nth-child(3), .timetable-list td:nth-child(5) { white-space: nowrap; }
+.timetable-list td small { display: block; color: var(--muted); }
+.timetable-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: hsl(var(--tt-hue) 62% 52%); }
+.timetable-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.timetable-foot .chat-action { margin: 0; }
+
+/* «Chọn lớp cố định» (FixedClassesPanel.tsx) */
+.timetable-plan { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.timetable-choose, .timetable-keep {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.timetable-choose:hover:not(:disabled), .timetable-keep:hover { background: var(--hover); border-color: var(--accent); }
+.timetable-choose.is-main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.timetable-choose.is-main:hover:not(:disabled) { background: var(--accent-hover); }
+.timetable-choose:disabled { opacity: 0.6; cursor: default; }
+.timetable-keep { width: 100%; margin-top: 8px; }
+.timetable-pin { color: var(--accent); }
+.timetable-choices { max-height: 420px; overflow-y: auto; border-bottom: 1px solid var(--line); }
+.timetable-choices details + details { border-top: 1px solid var(--line); }
+.timetable-choices summary { padding: 9px 12px; color: var(--ink); font-size: 14px; cursor: pointer; }
+.timetable-choices summary:hover { background: var(--hover); }
+.timetable-kept { float: right; margin-left: 8px; color: var(--muted); font-size: 13px; }
+.timetable-kept.is-on { color: var(--accent); font-weight: 600; }
+.timetable-group { min-width: 0; margin: 0; padding: 0 12px 8px; border: 0; }
+.timetable-group legend { padding: 4px 0; color: var(--ink); font-size: 13px; font-weight: 600; }
+.timetable-group legend small { color: var(--muted); font-weight: 400; }
+.timetable-choice {
+  display: grid;
+  grid-template-columns: auto 62px 1fr auto;
+  gap: 2px 10px;
+  align-items: start;
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.timetable-choice:hover { background: var(--hover); }
+.timetable-choice:has(input:checked) { background: var(--accent-soft); }
+.timetable-choice.is-shut { color: var(--muted); }
+.timetable-choice input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent); }
+.timetable-choice-code { font-weight: 600; }
+.timetable-choice small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.timetable-choice small.timetable-warn { color: var(--warn-ink); }
+.timetable-choice-seats { color: var(--muted); }
+.timetable-notes { margin: 0; padding: 8px 12px 8px 28px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 13px; line-height: 1.5; }

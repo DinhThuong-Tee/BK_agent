@@ -31,7 +31,7 @@ def test_options_follow_the_wishes_and_draft_nothing():
 
 def test_missing_timetable_and_bad_input():
     missing = plan({"course_codes": ["IT9999"]}).json()["data"]
-    assert missing["found"] is False and "data/tkb/" in missing["text"]
+    assert missing["found"] is False and "gửi vào khung chat" in missing["text"] and "data/tkb" not in missing["text"]
     assert plan({"course_codes": ["AC1000"], "semester": "abc"}).status_code == 409
     assert plan({"course_codes": []}).status_code == 422
 

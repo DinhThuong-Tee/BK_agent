@@ -20,7 +20,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.codes import SEMESTER, SEMESTER_HINT, normalize_code
 from app.core.routing_text import rule_text
 from app.core.tasks.helpers import now_local, reply
-from mcp_servers.services.academic_registration import class_table, timetable
+from mcp_servers.services.academic_registration import class_table, timetable, timetable_card
 from app.skill_runtime.academic_registration.qldt_portal import portal
 from app.skill_runtime.academic_registration.task_courses import CourseRegistrationMixin
 from app.skill_runtime.personal_calendar import calendar_store
@@ -250,9 +250,10 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
             return
         state.pop("draft_options", None)
         wishes = class_table.time_wishes(question)
-        if wishes["avoid"] or wishes["prefer"] or class_table.COURSE_CODE.search(question.upper()):
+        if any(wishes[key] for key in ("avoid", "less", "prefer", "compact")) or class_table.COURSE_CODE.search(question.upper()):
             # A new request sets the spans to avoid; a reply such as "kỳ 20261" keeps those of the request.
             state["registration_wishes"] = wishes
+            state["registration_wishes_text"] = " ".join(question.split())[:300]  # for the card to plan again
 
     def registration(self, intent, state, session):
         if intent.action not in {"course_register", "class_register"}:
@@ -297,8 +298,8 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
             if not any(row.get("course_code") in courses for row in table):
                 unreadable = timetable.unreadable_note(intent.semester)
                 return reply((term_note + "\n" if term_note else "") + (unreadable + "\n" if unreadable else "")
-                             + "Mình chưa có thời khóa biểu chứa " + ", ".join(courses) + ". Đặt file thời khóa biểu của kỳ (.xlsx hoặc .csv) "
-                             "vào thư mục data/tkb/, hoặc dán/chụp bảng lớp ở Bước 1 trên QLĐT; hoặc nhắn thẳng mã lớp.", "needs_information")
+                             + "Mình chưa có thời khóa biểu chứa " + ", ".join(courses) + ". " + timetable.SEND_FILE
+                             + " Hoặc dán/chụp bảng lớp ở Bước 1 trên QLĐT, hay nhắn thẳng mã lớp.", "needs_information")
             offered = state.get("draft_options") or {}
             if offered.get("choice") and offered.get("courses") == courses:
                 # skill_specs 7.2 step 6: the option the student picked becomes the draft.
@@ -320,7 +321,11 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
                     options = [[{"class_code": row["class_code"], "course_code": row.get("course_code")} for row in option]
                                for option in plan["options"]]
                     state["draft_options"] = {"action": "class_register", "courses": courses, "options": options, "notes": notes}
-                    return reply(self.options_preview(plan, by_class, notes, intent.semester), "needs_information", links=[])
+                    return reply(self.options_preview(plan, by_class, notes, intent.semester), "needs_information", links=[],
+                                 actions=[timetable_card.card(
+                                     plan["options"], table, intent.semester, courses=courses, notes=notes,
+                                     wishes=state.get("registration_wishes_text", "") if state.get("registration_wishes") else "",
+                                     cohort=" ".join(state.get("registration_cohort", ())))])
                 items = [{"class_code": row["class_code"], "course_code": row.get("course_code")} for row in plan["selection"]]
         missing = [entry.get("title") or entry.get("course_code") or "một mục" for entry in items if not entry.get("class_code")]
         if not items or missing:
@@ -488,12 +493,8 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
     def options_preview(plan, by_class, notes, term=None):
         """Up to three numbered clash-free options to choose from (skill_specs 7.2 step 6); nothing is drafted yet."""
         parts = [f"Có nhiều cách xếp lớp không trùng lịch{f' kỳ {term}' if term else ''}. Các phương án khác nhau nhiều nhất:"]
-        for number, option in enumerate(plan["options"], 1):
-            parts += [f"\nPhương án {number}:", "| Mã lớp | Mã học phần | Loại lớp | Lịch học |", "|---|---|---|---|"]
-            for row in option:
-                schedule = "; ".join(class_table.meeting_text(meeting) for meeting in by_class.get(row["class_code"], row).get("meetings", [])) or "—"
-                parts.append("| " + " | ".join(clean(value) for value in (row["class_code"], row.get("course_code") or "—",
-                                                                          row.get("kind") or "—", schedule)) + " |")
+        shown = timetable_card.card(plan["options"], list(by_class.values()), term)
+        parts.append(timetable_card.brief(plan["options"], shown))  # the weekly grids are the card under this text
         others = plan["alternatives"] + 1 - len(plan["options"])
         if others > 0:
             parts.append(f"\nCòn {others}{'+' if plan['alternatives'] >= 50 or plan.get('truncated') else ''} tổ hợp khác; "
@@ -510,7 +511,7 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
         rows = ["| Mã lớp | Mã học phần | Loại lớp | Lịch học | Số lượng ĐK | Ghi chú |", "|---|---|---|---|---|---|"]
         for entry in selection:
             row = by_class.get(entry["class_code"], {})
-            schedule = "; ".join(class_table.meeting_text(meeting) for meeting in row.get("meetings", [])) or "—"
+            schedule = timetable_card.schedule_text(row, by_class) or "—"
             seats = f"{row['registered']}/{row['capacity']}" if row.get("capacity") else "—"
             rows.append("| " + " | ".join(clean(value) for value in (
                 entry["class_code"], entry.get("course_code") or "—", row.get("kind") or "—", schedule, seats, row.get("note") or "—")) + " |")

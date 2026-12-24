@@ -14,6 +14,7 @@ import { RequestCard } from "./RequestCard";
 import { RouteMapCard } from "./RouteMapCard";
 import { RouteOriginPicker } from "./RouteOriginPicker";
 import { ScriptRunCard } from "./ScriptRunCard";
+import { TimetableOptionsCard } from "./TimetableOptionsCard";
 import type { CardContext, CardProps, CardSpec } from "./types";
 
 function SkillBadge({ action }: CardProps<"builtin_skill">) {
@@ -87,6 +88,7 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
   file_download: { Card: FileDownload, replay: "interactive" },  // a link; the file is built when it is pressed
   mcp_call: { Card: McpCallCard, replay: "interactive" },  // replayed: shown without buttons (ctx.live false)
   ask_user: { Card: AskUserCard, replay: "interactive" },  // live while it is ctx.liveQuestion, even replayed
+  timetable_options: { Card: TimetableOptionsCard, replay: "interactive" },  // everything is in the action
 };
 
 /** The card of one action; a "static" card replayed from history waits for "Mở lại" before it loads anything. */

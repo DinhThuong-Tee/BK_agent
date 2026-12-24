@@ -9,16 +9,22 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import re
 import zipfile
 from collections import Counter
 from pathlib import Path
+from uuid import uuid4
 from xml.etree import ElementTree
 
 from app.core.routing_text import fold
 from app.core.settings import ROOT
 
 FOLDER = ROOT / "data" / "tkb"
+# How the student gives the app a timetable file. No answer names FOLDER: the student never has to open the app's own
+# folders; the chat upload puts the file there (save_upload).
+SEND_FILE = ("Bạn tải file TKB của kỳ (.xlsx hoặc .csv) từ trang của Trường rồi gửi vào khung chat của BK-Agent (kéo thả file "
+             "vào là được); mình đọc và giữ lại để tra cả những lần sau.")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 WEEKDAYS = {"2": "T2", "3": "T3", "4": "T4", "5": "T5", "6": "T6", "7": "T7", "8": "CN", "cn": "CN"}
@@ -138,7 +144,11 @@ def rows_from_table(table: list[list[str]]) -> list[dict]:
             continue
         meeting = {"weekday": weekday}
         if get(row, "bd").isdigit() and get(row, "kt").isdigit():
-            meeting["periods"] = [int(get(row, "bd")), int(get(row, "kt"))]
+            first, last = int(get(row, "bd")), int(get(row, "kt"))
+            # Lab (TN) rows of the 20262 file hold the clock there ("645", "0915"), not tiết 1-14: as periods they
+            # never clashed with a lecture's "2-3" (2026-12-24). Thời_gian has the same clock, read below.
+            if 1 <= first <= last <= 14:
+                meeting["periods"] = [first, last]
         clock = re.fullmatch(r"(\d{2})(\d{2})\s*-\s*(\d{2})(\d{2})", get(row, "thoigian"))
         if clock:
             meeting["clock"] = [f"{clock[1]}:{clock[2]}", f"{clock[3]}:{clock[4]}"]
@@ -173,6 +183,34 @@ def read_file(path: Path) -> list[dict]:
         except UnicodeDecodeError:
             continue
     return []
+
+
+def rows_term(rows: list[dict]) -> str | None:
+    """The semester in the Kỳ column (most common value)."""
+    terms = Counter(_digits(row.get("term")) for row in rows if _digits(row.get("term")))
+    return terms.most_common(1)[0][0] if terms else None
+
+
+def save_upload(filename: str, data: bytes, rows: list[dict], folder: Path | None = None) -> Path:
+    """Keep a timetable the student sent in chat as the newest file of its term, for load() here and in the MCP server.
+
+    The term goes into the name, so "tkb.xlsx" of a new term does not replace the one of the last term; the same file
+    sent again for the same term does. Raises OSError when it cannot be written (the old copy is open in Excel)."""
+    folder = folder or FOLDER
+    given = Path(filename)
+    stem = re.sub(r"[^\w\- ]+", "_", given.stem).strip(" _")[:100] or "TKB"
+    term = rows_term(rows)
+    if term and term not in stem:
+        stem += f"_{term}"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (stem + given.suffix.lower())
+    partial = folder / f"{path.name}.{uuid4().hex}.part"  # not a name _files lists: never read half written
+    try:
+        partial.write_bytes(data)
+        os.replace(partial, path)
+    finally:
+        partial.unlink(missing_ok=True)
+    return path
 
 
 def _files(folder: Path) -> list[Path]:
@@ -225,9 +263,8 @@ def _digits(semester) -> str:
 
 def file_term(path: Path) -> str | None:
     """The semester of a file: its Kỳ column (most common value), else a 20xxy code in its name."""
-    terms = Counter(_digits(row.get("term")) for row in _rows(path) if _digits(row.get("term")))
-    if terms:
-        return terms.most_common(1)[0][0]
+    if term := rows_term(_rows(path)):
+        return term
     named = re.search(r"(?<!\d)(20\d{3})(?!\d)", path.stem)
     return named[1] if named else None
 
@@ -255,14 +292,14 @@ def unreadable_note(semester: str | None = None, folder: Path | None = None) -> 
     notes = []
     error = file_error(folder / name) if name and not rows else None
     if error:
-        notes.append(f"Tệp {name} trong data/tkb/ không đọc được ({error}). Hãy tải lại file thời khóa biểu của kỳ "
-                     "hoặc mở bằng Excel rồi lưu lại thành .xlsx hoặc .csv.")
+        notes.append(f"File thời khóa biểu {name} không đọc được ({error}). Bạn tải lại file của kỳ, hoặc mở bằng "
+                     "Excel rồi lưu lại thành .xlsx, và gửi vào khung chat nhé.")
     elif name and not rows:
-        notes.append(f"Tệp {name} trong data/tkb/ không đọc được lớp nào: cần dòng tiêu đề có cột Mã_lớp và Mã_HP "
+        notes.append(f"File thời khóa biểu {name} không đọc được lớp nào: cần dòng tiêu đề có cột Mã_lớp và Mã_HP "
                      "ở sheet đầu tiên.")
     old = sorted(path.name for path in folder.glob("*.xls")) if folder.is_dir() else []
     if old:
-        notes.append("Tệp .xls chưa đọc được (" + ", ".join(old) + "); hãy lưu lại thành .xlsx hoặc .csv.")
+        notes.append("Tệp .xls chưa đọc được (" + ", ".join(old) + "); bạn mở bằng Excel, lưu lại thành .xlsx rồi gửi vào khung chat nhé.")
     return " ".join(notes) or None
 
 
@@ -273,5 +310,5 @@ def missing_term_note(semester: str | None, folder: Path | None = None) -> str |
     if not _digits(semester) or not files or any(file_term(path) == _digits(semester) for path in files):
         return None
     others = sorted({term for term in map(file_term, files) if term})
-    return (f"Chưa có thời khóa biểu kỳ {semester} trong data/tkb/" + (f" (đang có kỳ {', '.join(others)})" if others else "")
+    return (f"Chưa có thời khóa biểu kỳ {semester}" + (f" (đang có kỳ {', '.join(others)})" if others else "")
             + "; mình chỉ dùng bảng lớp bạn dán/chụp, không dùng thời khóa biểu của kỳ khác.")

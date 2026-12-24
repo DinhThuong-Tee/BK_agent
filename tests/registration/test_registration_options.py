@@ -124,7 +124,9 @@ def test_the_whole_exchange(tmp_path):
         ask = lambda text: agent.handle(ChatRequest(question=text, session_id=session, request_id=uuid4()))  # noqa: E731
         offered = ask("Đăng ký lớp cho AC1000\n" + sheet)
         assert offered.task_status == "needs_information" and "Phương án 2:" in offered.answer
-        assert "| 100002 |" in offered.answer.split("Phương án 2:")[1]
+        assert "100002 (AC1000" in offered.answer.split("Phương án 2:")[1]
+        card = next(action for action in offered.actions if action["type"] == "timetable_options")
+        assert [option["class_codes"] for option in card["options"]] == [["100001"], ["100002"]]
         again = ask("Phương án 5")
         assert again.task_status == "needs_information" and "Chỉ có 2 phương án" in again.answer
         draft = ask("Phương án 2")

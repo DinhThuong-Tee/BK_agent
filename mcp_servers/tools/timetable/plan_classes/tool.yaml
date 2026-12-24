@@ -2,7 +2,7 @@ name: plan_classes
 title: Xếp lớp không trùng lịch
 version: 1.0.0
 description: >
-  Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương án
+  Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ: tối đa 3 phương án
   khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Dùng khi sinh viên hỏi nên chọn
   lớp nào cho các học phần định học. Chỉ đọc: không tạo bản nháp, không mở cổng QLĐT; muốn đăng ký thì gọi
   draft_registration với mã lớp cụ thể khi sinh viên yêu cầu. Kỳ sai dạng hay mã học phần lạ thì INVALID_INPUT.
@@ -34,7 +34,17 @@ inputSchema:
       type: string
       maxLength: 300
       default: ""
-      description: 'Nguyện vọng giờ học bằng lời, ví dụ "tránh sáng thứ 7, học buổi chiều"'
+      description: 'Nguyện vọng giờ học, chép đủ lời sinh viên, ví dụ "nghỉ thứ 4 và chiều thứ 6, học buổi sáng, hạn chế học chiều, ít ngày"'
+    fixed_classes:
+      type: array
+      items: { type: string }
+      maxItems: 40
+      default: []
+      description: "Mã lớp sinh viên muốn giữ cố định; app chỉ xếp phần còn lại. Nhiều mã cùng học phần và cùng loại = chọn một trong số đó"
+    list_classes:
+      type: boolean
+      default: false
+      description: "true = kèm choices: mọi lớp của các học phần để sinh viên tự chọn"
   required: [course_codes]
   additionalProperties: false
 outputSchema:
@@ -48,6 +58,9 @@ outputSchema:
     notes: { type: array, items: { type: string } }
     alternatives: { type: integer }
     text: { type: string, description: Các phương án dạng bảng (Markdown) }
+    card: { type: object, description: Các phương án dạng lưới tuần cho thẻ thời khóa biểu trong khung chat }
+    choices: { type: array, items: { type: object }, description: Mọi lớp của từng học phần (khi list_classes) }
+    card_text: { type: string, description: "Tóm tắt vài dòng đi kèm thẻ (mã lớp, số ngày, lưu ý)" }
   required: [found, options, text]
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
@@ -56,9 +69,10 @@ runs: local
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:
   order: 4
-  description: 'Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương
-    án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Chỉ đọc: không tạo bản nháp, không
-    mở cổng QLĐT.'
+  description: 'Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ: tối đa 3 phương
+    án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Kết quả hiện thành thẻ lưới tuần có nút
+    «Chọn lớp cố định» mở danh sách mọi lớp để sinh viên tự tích rồi xếp lại, nên cũng dùng khi sinh viên muốn xem hay tự chọn lớp.
+    Chỉ đọc: không tạo bản nháp, không mở cổng QLĐT.'
   inputSchema:
     type: object
     properties:
@@ -75,7 +89,12 @@ agent_prompt:
         description: Khóa của sinh viên để ưu tiên lớp ghi khóa đó, ví dụ "K68"
       wishes:
         type: string
-        description: Nguyện vọng giờ học bằng lời, ví dụ "tránh sáng thứ 7, học buổi chiều"
+        description: Nguyện vọng giờ học, chép đủ lời sinh viên, ví dụ "nghỉ thứ 4 và chiều thứ 6, học buổi sáng, hạn chế học chiều, ít ngày"
+      fixed_classes:
+        type: array
+        items:
+          type: string
+        description: Mã lớp sinh viên muốn giữ cố định; app chỉ xếp phần còn lại. Nhiều mã cùng học phần và cùng loại = chọn một trong số đó
     additionalProperties: false
     required:
     - course_codes

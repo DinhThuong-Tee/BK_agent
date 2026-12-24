@@ -943,6 +943,8 @@
       "params": [
         "cohort",
         "course_codes",
+        "fixed_classes",
+        "list_classes",
         "semester",
         "wishes"
       ],

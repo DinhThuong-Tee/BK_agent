@@ -116,7 +116,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "So các lớp đã lưu trên máy với file TKB của kỳ trong data/tkb: lớp nào đổi giờ, phòng, tuần học hay bị hủy. Dùng khi sinh viên hỏi lịch đã lưu còn khớp TKB không. Chỉ đọc, không sửa lịch (sửa lịch là bản nháp riêng trong chat, sinh viên duyệt). Thiếu file TKB hay chưa có lớp đã lưu thì found=false và text nói thiếu gì. Được dùng bởi skill: timetable-lookup.",
+      "description": "So các lớp đã lưu trên máy với file TKB của kỳ: lớp nào đổi giờ, phòng, tuần học hay bị hủy. Dùng khi sinh viên hỏi lịch đã lưu còn khớp TKB không. Chỉ đọc, không sửa lịch (sửa lịch là bản nháp riêng trong chat, sinh viên duyệt). Thiếu file TKB hay chưa có lớp đã lưu thì found=false và text nói thiếu gì. Được dùng bởi skill: timetable-lookup.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1481,7 +1481,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ (data/tkb/): tối đa 3 phương án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Dùng khi sinh viên hỏi nên chọn lớp nào cho các học phần định học. Chỉ đọc: không tạo bản nháp, không mở cổng QLĐT; muốn đăng ký thì gọi draft_registration với mã lớp cụ thể khi sinh viên yêu cầu. Kỳ sai dạng hay mã học phần lạ thì INVALID_INPUT. Được dùng bởi skill: academic-registration.",
+      "description": "Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ: tối đa 3 phương án khác nhau, bỏ lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Dùng khi sinh viên hỏi nên chọn lớp nào cho các học phần định học. Chỉ đọc: không tạo bản nháp, không mở cổng QLĐT; muốn đăng ký thì gọi draft_registration với mã lớp cụ thể khi sinh viên yêu cầu. Kỳ sai dạng hay mã học phần lạ thì INVALID_INPUT. Được dùng bởi skill: academic-registration.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1500,6 +1500,20 @@
             "minItems": 1,
             "type": "array"
           },
+          "fixed_classes": {
+            "default": [],
+            "description": "Mã lớp sinh viên muốn giữ cố định; app chỉ xếp phần còn lại. Nhiều mã cùng học phần và cùng loại = chọn một trong số đó",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 40,
+            "type": "array"
+          },
+          "list_classes": {
+            "default": false,
+            "description": "true = kèm choices: mọi lớp của các học phần để sinh viên tự chọn",
+            "type": "boolean"
+          },
           "semester": {
             "default": "",
             "description": "Kỳ, ví dụ \"20261\"; rỗng = kỳ của file TKB mới nhất",
@@ -1508,7 +1522,7 @@
           },
           "wishes": {
             "default": "",
-            "description": "Nguyện vọng giờ học bằng lời, ví dụ \"tránh sáng thứ 7, học buổi chiều\"",
+            "description": "Nguyện vọng giờ học, chép đủ lời sinh viên, ví dụ \"nghỉ thứ 4 và chiều thứ 6, học buổi sáng, hạn chế học chiều, ít ngày\"",
             "maxLength": 300,
             "type": "string"
           }
@@ -1523,6 +1537,21 @@
         "properties": {
           "alternatives": {
             "type": "integer"
+          },
+          "card": {
+            "description": "Các phương án dạng lưới tuần cho thẻ thời khóa biểu trong khung chat",
+            "type": "object"
+          },
+          "card_text": {
+            "description": "Tóm tắt vài dòng đi kèm thẻ (mã lớp, số ngày, lưu ý)",
+            "type": "string"
+          },
+          "choices": {
+            "description": "Mọi lớp của từng học phần (khi list_classes)",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
           },
           "found": {
             "type": "boolean"
@@ -1762,12 +1791,12 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Tra thời khóa biểu của Trường từ file TKB đã tải về data/tkb: giờ, phòng, tuần học, trạng thái của lớp. query: mã lớp 6 số và/hoặc mã học phần (ví dụ \"IT3080\"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ \"20261\"). Dùng khi sinh viên hỏi một lớp hay học phần học lúc nào, ở đâu. found=false thì text nói thiếu gì; không tự đoán lịch học. Không đăng ký lớp, không đọc cổng QLĐT. Được dùng bởi skill: timetable-lookup.",
+      "description": "Tra thời khóa biểu của Trường từ file TKB sinh viên đã gửi cho app: giờ, phòng, tuần học, trạng thái của lớp. query: mã lớp 6 số, mã học phần (ví dụ \"IT3080\") hoặc tên học phần (ví dụ \"bóng đá 1 2\"), có thể thêm thứ, buổi (sáng/chiều/tối) và kỳ (ví dụ \"20261\"). Dùng khi sinh viên hỏi một lớp hay học phần học lúc nào, ở đâu. found=false thì text nói thiếu gì; không tự đoán lịch học. Không đăng ký lớp, không đọc cổng QLĐT. Được dùng bởi skill: timetable-lookup.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "query": {
-            "description": "Mã lớp và/hoặc mã học phần, ví dụ \"IT3080 chiều thứ 3 20261\"",
+            "description": "Mã lớp, mã học phần hoặc tên học phần, ví dụ \"IT3080 chiều thứ 3 20261\"",
             "maxLength": 200,
             "minLength": 1,
             "type": "string"

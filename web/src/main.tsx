@@ -13,6 +13,7 @@ import "./styles/theme-tokens.css";
 import "./styles/project-home.css";
 import "./styles/student_requests.css";
 import "./styles/route-map.css";
+import "./styles/timetable.css";
 import "./chat/chat.css";
 // Giao diện BK (trang chủ, thanh bên trắng, khung câu trả lời): nạp cuối để đè lên các lớp trên.
 import "./styles/bk-ui.css";
