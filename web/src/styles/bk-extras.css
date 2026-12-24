@@ -244,6 +244,8 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
 .meta-check { display:inline-flex; margin-right:4px; color:var(--ok); vertical-align:-3px; }
 .meta-check svg { width:14px; height:14px; }
 
+/* bk-rise luôn dùng fill «backwards», không «both»/«forwards»: hiệu ứng transform còn giữ sau khi chạy xong làm phần tử
+   thành khung chứa của position:fixed, danh sách của layout/Select.tsx mở lệch chỗ rồi tự đóng. */
 @keyframes bk-rise { from { opacity:0; transform:translateY(8px); } }
 @keyframes bk-fade-in { from { opacity:0; } }
 @keyframes bk-fade-out { to { opacity:0; } }
@@ -257,7 +259,7 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
 @keyframes bk-countdown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
 
 /* 1. Tin nhắn: câu hỏi vừa gửi và khung «Đang suy nghĩ…» nổi lên. */
-:root:not([data-motion="off"]) .message.is-fresh { animation:bk-rise var(--dur-slow) var(--ease-out) both; }
+:root:not([data-motion="off"]) .message.is-fresh { animation:bk-rise var(--dur-slow) var(--ease-out) backwards; }
 :root:not([data-motion="off"]) .message.typing.is-fresh { animation-delay:60ms; }
 
 /* 2. Hộp thoại (.bk-dialog, Ctrl+K, askConfirm): phóng nhẹ và hiện dần, nền mờ hiện dần; askConfirm còn mờ đi khi đóng
@@ -275,15 +277,15 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
 /* 4. Thẻ duyệt và thẻ hỏi lại của câu trả lời vừa tới nổi lên sau chữ; thẻ đổi thành dòng «đã xử lý» thì dòng đó hiện
    dần; ô góp ý mở ra; ✓ cạnh «Đã hoàn tất» được vẽ. */
 :root:not([data-motion="off"]) .message.is-live :is(.chat-confirm, .chat-ask, .chat-request-card, .chat-confirm-note) {
-  animation:bk-rise var(--dur-slow) var(--ease-out) 80ms both;
+  animation:bk-rise var(--dur-slow) var(--ease-out) 80ms backwards;
 }
 :root:not([data-motion="off"]) .chat-confirm-reject { animation:bk-rise var(--dur) var(--ease-out); }
 :root:not([data-motion="off"]) .message.is-live .meta-check path { stroke-dasharray:15; animation:bk-draw .35s var(--ease-out) .2s both; }
 
 /* 5. Các bước khi lượt đang chạy: bước mới trượt vào (bước đang chạy giữ shimmer), dấu ✓ bật ra khi xong. Danh sách
    «Đã làm N bước» mở/đóng mượt (::details-content, interpolate-size). */
-:root:not([data-motion="off"]) .typing .turn-step { animation:bk-rise var(--dur) var(--ease-out) both; }
-:root:not([data-motion="off"]) .typing .turn-step.running { animation:bk-rise var(--dur) var(--ease-out) both, bk-shimmer 2s linear infinite; }
+:root:not([data-motion="off"]) .typing .turn-step { animation:bk-rise var(--dur) var(--ease-out) backwards; }
+:root:not([data-motion="off"]) .typing .turn-step.running { animation:bk-rise var(--dur) var(--ease-out) backwards, bk-shimmer 2s linear infinite; }
 :root:not([data-motion="off"]) .typing .turn-step:not(.running) .turn-step-mark svg { animation:bk-pop var(--dur-slow) var(--ease-out); }
 :root:not([data-motion="off"]) { interpolate-size:allow-keywords; }
 :root:not([data-motion="off"]) .turn-steps::details-content {
@@ -304,13 +306,13 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
 
 /* ---- Nhóm 2 (2026-12-18) ---- */
 /* 7. Trang chủ trống: lời chào, ô soạn, gợi ý, «Hôm nay», các thẻ hiện lần lượt. */
-:root:not([data-motion="off"]) .chat-panel.is-home .message.welcome { animation:bk-rise var(--dur-slow) var(--ease-out) both; }
-:root:not([data-motion="off"]) .chat-panel.is-home .composer { animation:bk-rise var(--dur-slow) var(--ease-out) 40ms both; }
-:root:not([data-motion="off"]) .chat-panel.is-home .home-below > * { animation:bk-rise var(--dur-slow) var(--ease-out) 80ms both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .message.welcome { animation:bk-rise var(--dur-slow) var(--ease-out) backwards; }
+:root:not([data-motion="off"]) .chat-panel.is-home .composer { animation:bk-rise var(--dur-slow) var(--ease-out) 40ms backwards; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-below > * { animation:bk-rise var(--dur-slow) var(--ease-out) 80ms backwards; }
 :root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(2) { animation-delay:120ms; }
 :root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(3) { animation-delay:160ms; }
 :root:not([data-motion="off"]) .chat-panel.is-home .home-below > :nth-child(n+4) { animation-delay:200ms; }
-:root:not([data-motion="off"]) .chat-panel.is-home .home-cards > * { animation:bk-rise var(--dur-slow) var(--ease-out) 220ms both; }
+:root:not([data-motion="off"]) .chat-panel.is-home .home-cards > * { animation:bk-rise var(--dur-slow) var(--ease-out) 220ms backwards; }
 :root:not([data-motion="off"]) .chat-panel.is-home .home-cards > :nth-child(2) { animation-delay:260ms; }
 :root:not([data-motion="off"]) .chat-panel.is-home .home-cards > :nth-child(n+3) { animation-delay:300ms; }
 
