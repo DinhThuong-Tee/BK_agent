@@ -1,72 +1,141 @@
 # BK-Agent
 
-Trợ lý cá nhân cho sinh viên Đại học Bách khoa Hà Nội, chạy như một app desktop trên Windows. Bạn gõ yêu cầu bằng
-tiếng Việt; agent tự chọn công cụ, làm nhiều bước, và hỏi bạn trước mọi việc có hậu quả.
+**Xây dựng tác tử hỗ trợ đa tác vụ cho sinh viên**, đồ án tốt nghiệp ngành Khoa học máy tính, Đại học Bách khoa Hà Nội.
+Sinh viên thực hiện: Đinh Văn Thượng. Giảng viên hướng dẫn: TS. Trần Việt Trung.
 
-| Bạn gõ | BK-Agent làm |
+BK-Agent là một tác tử (agent) chạy trên máy tính cá nhân. Agent trả lời câu hỏi về quy chế kèm trích dẫn nguồn và hỗ trợ
+các tác vụ học vụ như lịch cá nhân, soạn đơn, đăng ký học phần. Mọi hành động có tác động ra bên ngoài đều phải được
+người dùng xác nhận.
+
+| Bạn nhắn | BK-Agent làm |
 |---|---|
-| "Điều kiện xét tốt nghiệp là gì?" | Tra quy chế, trả lời kèm trích dẫn nguồn |
-| "Nhắc tôi nộp bài 9h sáng mai" | Lập bản nháp lịch, chờ bạn duyệt rồi mới lưu |
-| "Tìm 3 buổi rảnh tuần này để ôn thi" | Đọc lịch của bạn, tính giờ trống, lập bản nháp |
-| "Đường tới D9" | Chỉ đường đi bộ trong khu Bách khoa |
-| "Soạn đơn xin bảo lưu" | Mở thẻ đơn theo mẫu; mail chỉ gửi khi bạn xác nhận |
+| "Điều kiện xét tốt nghiệp là gì?" | Tra quy chế, trả lời kèm nguồn |
+| "GPA kỳ vừa rồi của mình là bao nhiêu?" | Đọc cổng đào tạo trong cửa sổ Chrome bạn đã đăng nhập |
+| "Tìm 3 buổi tối trống tuần sau để ôn thi" | Đọc lịch, tính giờ trống, lập bản nháp chờ duyệt |
+| "Xếp giúp mình các lớp này không trùng giờ" | Đưa ra các phương án thời khóa biểu |
+| "Soạn đơn xin bảo lưu" | Mở mẫu đơn để bạn điền; email chỉ gửi khi bạn xác nhận |
+| "Chỉ đường tới D9" | Chỉ đường đi bộ trong khu Bách khoa |
+
+Hệ thống là ứng dụng cá nhân, phục vụ một người dùng trên một máy, và không phải sản phẩm chính thức của Đại học. Các câu
+trả lời về quy chế đều dẫn nguồn để người dùng kiểm tra, không thay thế văn bản gốc.
+
+## Mục lục
+
+- [Đóng góp chính](#đóng-góp-chính)
+- [Tính năng](#tính-năng)
+- [Cách hoạt động](#cách-hoạt-động)
+- [Cài đặt](#cài-đặt)
+- [Chạy ứng dụng](#chạy-ứng-dụng)
+- [Cấu hình](#cấu-hình)
+- [An toàn và dữ liệu](#an-toàn-và-dữ-liệu)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Kiểm thử và đánh giá](#kiểm-thử-và-đánh-giá)
+- [Hạn chế](#hạn-chế)
+- [Hướng phát triển](#hướng-phát-triển)
+- [Lỗi thường gặp](#lỗi-thường-gặp)
+- [Đọc tiếp](#đọc-tiếp)
+
+## Đóng góp chính
+
+- **Kho ngữ liệu quy chế có kiểm chứng:** 2.344 tệp từ nguồn chính thức của Đại học, có đối chiếu với bản gốc và kiểm tra
+  độ phủ tự động.
+- **Bộ truy hồi bốn chế độ có trích dẫn nguồn:** truy hồi cơ bản, hybrid search và hai chế độ GraphRAG (local, global).
+- **Kiến trúc trợ lý an toàn:** vòng lặp tác tử tự viết, dùng công cụ của một máy chủ MCP riêng; hành động ra bên ngoài
+  phải qua bước xác nhận bắt buộc.
+- **Quy trình đánh giá định lượng:** LLM judge đối chiếu với điểm chấm tay, bootstrap CI, McNemar test và Holm correction.
 
 ## Tính năng
 
-- **Hỏi đáp quy chế:** BM25 kết hợp vector E5 chạy trên máy, thêm GraphRAG local cho câu cần liên kết nhiều nơi.
-  Câu hỏi quan hệ hoặc tổng quan dùng GraphRAG local/global để tìm các ý cần nói, rồi tìm đoạn văn bản cho từng ý (cần
-  chỉ mục đồ thị). Câu trả lời luôn dẫn nguồn; không tìm được nguồn thì từ chối trả lời.
-- **Lịch cá nhân:** đọc, tìm giờ rảnh, lập bản nháp, chép lên Google Calendar để được nhắc, xuất tệp `.ics`.
-- **Học tập:** tra thời khóa biểu, xem điểm và tiến độ trên cổng QLĐT, chuẩn bị đăng ký và hủy lớp.
-- **Đơn từ, tài liệu, dự án học tập:** mẫu đơn và thủ tục, đọc ảnh và tệp đính kèm, hỏi đáp trên tài liệu của bạn.
-- **MCP:** 37 công cụ chia 7 nhóm, dùng được từ agent ngoài như Claude Code. Quyền cho agent ngoài mặc định tắt.
+- **Hỏi đáp quy chế:** tìm trong kho văn bản của Trường và trả lời kèm trích dẫn. Không tìm thấy căn cứ thì nói chưa có
+  thông tin, không đoán.
+- **Lịch cá nhân:** đọc lịch, tìm giờ trống, thêm, sửa, xóa, lập kế hoạch ôn thi, xuất tệp `.ics`. Lời nhắc do Google
+  Calendar gửi, nên cần kết nối Google nếu muốn được nhắc.
+- **Học tập:** tra thời khóa biểu, xem GPA, CPA và điểm từng môn, xếp lớp không trùng giờ, đăng ký hoặc hủy lớp.
+- **Đơn từ và email:** chọn mẫu đơn, xem trước, gửi qua Gmail của bạn sau khi xác nhận (mặc định tắt).
+- **Tài liệu:** đọc ảnh và tệp đính kèm, hỏi đáp trên tài liệu của từng dự án học tập.
+- **Mở rộng:** cài thêm skill dạng ZIP, hoặc cho agent khác (như Claude Code) dùng 37 công cụ MCP của app.
 
-## Yêu cầu
+## Cách hoạt động
 
-- Windows (cửa sổ app dùng WebView2)
-- Python 3.13
-- Node.js 20 và npm, để build giao diện
-- Một mô hình ngôn ngữ: khóa API của một nhà cung cấp tương thích OpenAI, hoặc Ollama chạy trên máy
-- Google Chrome, nếu dùng các chức năng đọc cổng đào tạo
+```mermaid
+flowchart TD
+    U[Tin nhắn] --> F{Xử lý nhanh?}
+    F -->|chào hỏi, /hoi, dự án| A[Trả lời]
+    F -->|còn lại| D[Agent chọn bước kế tiếp]
+    D -->|đọc dữ liệu| T[Công cụ đọc]
+    T --> D
+    D -->|thiếu thông tin| Q[Thẻ câu hỏi]
+    D -->|đủ thông tin| A
+    D -->|việc có hậu quả| N[Bản nháp]
+    N --> C{Bạn duyệt?}
+    C -->|Cho phép một lần| E[Kiểm tra lại, thực hiện, lưu biên nhận]
+    C -->|Từ chối| X[Không làm gì]
+```
+
+- **Vòng lặp tác tử** tự viết, không dùng framework, có giới hạn cứng về số bước, thời gian và token mỗi lượt.
+- **Hành động ra bên ngoài** đi theo chu trình bản nháp → xác nhận → kiểm tra lại → thực hiện → biên nhận.
+- **Skill và công cụ tách riêng:** `skills/` mô tả khi nào dùng, `mcp_servers/` và `app/skill_runtime/` chứa mã.
+
+Bộ định tuyến truy vấn chọn một trong bốn chế độ tìm quy chế:
+
+| Chế độ | Cách tìm | Dùng cho |
+|---|---|---|
+| Truy hồi cơ bản | BM25, đồ thị thực thể và vector E5, gộp bằng RRF | Câu tra cứu cụ thể |
+| Hybrid search | Truy hồi cơ bản, thêm GraphRAG local search | Câu cần liên kết nhiều ý |
+| Local search | GraphRAG tìm quanh một đối tượng, rồi tìm đoạn văn bản cho từng ý | Câu về mối quan hệ |
+| Global search | GraphRAG tổng hợp toàn bộ, rồi tìm đoạn văn bản cho từng ý | Câu tổng quan |
+
+"Hybrid search" ở đây là truy hồi cơ bản ghép GraphRAG, khác với nghĩa phổ biến là ghép BM25 với vector.
 
 ## Cài đặt
 
-Chạy trong PowerShell tại thư mục gốc của repo.
+### Cần có
+
+| Thành phần | Ghi chú |
+|---|---|
+| Windows | Cửa sổ app dùng WebView2 |
+| Python 3.13 | |
+| Node.js 20 và npm | Để build giao diện |
+| Một mô hình ngôn ngữ | Khóa API tương thích OpenAI, hoặc Ollama chạy trên máy |
+| Google Chrome | Chỉ khi dùng chức năng đọc cổng đào tạo |
+| Tesseract | Tùy chọn, để đọc chữ trong ảnh ngay trên máy |
+
+### Các bước
+
+Chạy trong PowerShell tại thư mục gốc của repo:
 
 ```powershell
+# 1. Thư viện Python
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-embedding.txt
 
+# 2. Giao diện (chưa build thì mọi trang trả lỗi 503)
 cd web
 npm install
 npm run build
 cd ..
-```
 
-Chưa build giao diện thì mọi trang trả lỗi 503.
-
-### Mô hình embedding (nên cài)
-
-Tìm kiếm theo ý nghĩa dùng `multilingual-e5-small`, app không tự tải. Tải một lần, khoảng 470 MB:
-
-```powershell
+# 3. Mô hình embedding, khoảng 470 MB (nên cài)
 .\.venv\Scripts\hf.exe download intfloat/multilingual-e5-small `
   onnx/model.onnx onnx/tokenizer.json onnx/config.json onnx/special_tokens_map.json onnx/tokenizer_config.json `
   --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 `
   --local-dir .cache\embeddings\models\multilingual-e5-small\614241f622f53c4eeff9890bdc4f31cfecc418b3
 ```
 
-Không có mô hình này, app vẫn chạy và chỉ tìm bằng BM25. Chỉ mục vector tự dựng ở luồng nền.
+Bỏ qua bước 3 thì app vẫn chạy, nhưng chỉ tìm theo từ khóa. Chỉ mục vector tự dựng ở luồng nền trong lần chạy đầu.
 
-## Chạy
+Chỉ mục GraphRAG (`output/`) không nằm trong repo. Không có nó, app trả lời từ các văn bản tìm được.
+
+## Chạy ứng dụng
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 bk_agent.py
 ```
 
-Đóng cửa sổ thì app thu xuống khay hệ thống và vẫn nhắc lịch; chọn "Thoát hẳn" ở khay để tắt. Lần đầu, mở trang
-**Cài đặt model** trong app để thêm mô hình và khóa API (khóa được lưu mã hóa). Dùng mô hình trên đám mây có thể
-tốn phí theo nhà cung cấp.
+Lần đầu, mở trang **Cài đặt model** trong app để thêm mô hình và khóa API. Khóa được lưu mã hóa trên máy. Mô hình trên
+đám mây có thể tính phí theo nhà cung cấp.
+
+Đóng cửa sổ thì app thu xuống khay hệ thống. Muốn tắt hẳn, chọn **Thoát hẳn** ở khay.
 
 Tạo lối tắt trên Desktop và Start Menu:
 
@@ -74,65 +143,124 @@ Tạo lối tắt trên Desktop và Start Menu:
 .\.venv\Scripts\python.exe -X utf8 -m desktop.shortcuts
 ```
 
-Chỉ chạy server, không mở cửa sổ:
+<details>
+<summary>Chỉ chạy server, không mở cửa sổ (dành cho phát triển)</summary>
+
+Mở hai cửa sổ PowerShell và đặt **cùng một** giá trị `MCP_APP_KEY`, vì agent đọc dữ liệu qua server MCP:
 
 ```powershell
+# Cửa sổ 1
+$env:MCP_APP_KEY = "<chuỗi ngẫu nhiên>"
 .\.venv\Scripts\python.exe -X utf8 -m uvicorn app.main:app --port 8000
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server      # cửa sổ PowerShell thứ hai
+
+# Cửa sổ 2
+$env:MCP_APP_KEY = "<chuỗi ngẫu nhiên>"
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server
 ```
 
-Giao diện ở <http://127.0.0.1:8000>, tài liệu API ở <http://127.0.0.1:8000/docs>. Vòng agent cần server MCP để đọc dữ
-liệu; khi mở tay như trên, đặt cùng một biến `MCP_APP_KEY` cho cả hai tiến trình.
+Giao diện ở <http://127.0.0.1:8000>, tài liệu API ở <http://127.0.0.1:8000/docs>. Hai cổng 8000 và 8001 là cố định.
 
-Cổng 8000 (app) và 8001 (MCP) là cố định. Đừng chạy cùng lúc với app BK-Copilot cũ.
+</details>
 
 ## Cấu hình
 
-Cấu hình tùy chọn nằm trong `.env`; xem từng biến trong [.env.example](.env.example). Các phần thiết lập riêng:
+App chạy được với cấu hình mặc định. Muốn thay đổi, chép `.env.example` thành `.env` rồi sửa; ý nghĩa từng biến ghi ngay
+trong [.env.example](.env.example). **Không commit `.env`.**
 
-- [Google Calendar](docs/google_calendar.md)
-- [Gửi mail sinh viên](docs/student_mail.md) (mặc định tắt)
-- [Lưu lịch sử chat bằng PostgreSQL](docs/postgresql_chat.md) (mặc định SQLite)
-- [Theo dõi lời gọi mô hình bằng Langfuse](docs/tracing.md)
+| Biến hay dùng | Mặc định | Ý nghĩa |
+|---|---|---|
+| `AGENT_MAX_STEPS` | 8 | Số bước tối đa mỗi lượt |
+| `AGENT_MAX_SECONDS` | 120 | Thời gian tối đa mỗi lượt |
+| `AGENT_MAX_TOKENS` | 180000 | Token tối đa cho các bước suy luận |
+| `GRAPHRAG_GLOBAL_ENABLED` | true | Cho phép câu tổng quan dùng GraphRAG global |
+| `STUDENT_MAIL_SEND_ENABLED` | false | Cho phép gửi email sau khi bạn xác nhận |
+| `LANGFUSE_ENABLED` | false | Ghi trace; chỉ bật khi Langfuse đang chạy |
+
+Thiết lập riêng: [Google Calendar](docs/google_calendar.md) · [Gửi email](docs/student_mail.md) ·
+[Mô hình](docs/model_settings.md) · [PostgreSQL](docs/postgresql_chat.md) · [Langfuse](docs/tracing.md)
 
 ## An toàn và dữ liệu
 
-- Ghi lịch, đăng ký hoặc hủy lớp, gửi mail và ghi lên Google đều hỏi duyệt mỗi lần.
-- Không công cụ agent nào gửi được mail, và agent không có công cụ chạy lệnh shell.
-- Dữ liệu cá nhân lưu trên máy. Nội dung cần để trả lời được gửi tới nhà cung cấp mô hình bạn chọn.
-- Server chỉ nghe trên chính máy bạn (`127.0.0.1`).
-- Câu trả lời quy chế dựa trên nguồn chính thức `*.hust.edu.vn`; hãy mở nguồn kèm theo để tự kiểm.
+- **Duyệt từng lần:** lưu lịch, đăng ký hoặc hủy lớp, gửi email và ghi lên Google đều cần bạn bấm đồng ý. Không có lựa
+  chọn "luôn cho phép".
+- **Agent bị giới hạn quyền:** không có công cụ gửi email hay chạy lệnh shell.
+- **Mật khẩu:** bạn tự đăng nhập cổng đào tạo trong Chrome. Đừng gửi mật khẩu vào chat.
+- **Dữ liệu nằm trên máy**, server chỉ nghe ở `127.0.0.1`. Khi dùng mô hình đám mây, nội dung cần để trả lời được gửi tới
+  nhà cung cấp bạn chọn.
+- **Agent ngoài:** quyền gọi công cụ bật tắt theo từng nhóm ở trang MCP. Hãy kiểm tra trang này trước khi dùng.
 
 ## Cấu trúc thư mục
 
 ```
-bk_agent.py, desktop/   Vỏ cửa sổ và khay hệ thống
-app/core/               Lõi: chat, vòng agent, bản nháp và xác nhận, mô hình, trí nhớ
-app/skill_runtime/      Code của từng skill
-skills/                 Mô tả bằng chữ của 14 skill (SKILL.md)
-mcp_servers/            Server công cụ MCP
+bk_agent.py, desktop/   Cửa sổ và khay hệ thống
+app/core/               Chat, vòng agent, bản nháp và xác nhận, mô hình, trí nhớ
+app/skill_runtime/      Mã của từng skill
+skills/                 Mô tả 14 skill (SKILL.md)
+mcp_servers/            Server MCP: 37 công cụ, 7 nhóm
 web/                    Giao diện React + Vite
 input/                  Kho văn bản quy chế đã cắt đoạn (sinh tự động, không sửa tay)
-scripts/, config/       Dựng kho văn bản, đánh chỉ mục, đánh giá
-tests/, evals/          Kiểm thử và bộ câu hỏi đo chất lượng
+config/, prompts/       Cấu hình và prompt
+scripts/                Dựng kho văn bản, đánh chỉ mục, đánh giá
+tests/, evals/          Kiểm thử và bộ câu hỏi đánh giá
 docs/                   Tài liệu
 ```
 
-## Kiểm thử
+## Kiểm thử và đánh giá
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -X utf8 -m pytest -q -p no:cacheprovider tests mcp_servers
 cd web; npm test
 ```
 
-**Chú ý chi phí:** `graphrag index`, `scripts/index_entities.py` (trừ `--dry-run`), `scripts/repair_index.py --execute`,
-`scripts/embed_existing_index.py --execute` và mọi `scripts/eval_*` có `--with-model` gọi API trả phí.
+Kết quả chính trong báo cáo đồ án (Chương 4):
+
+| Phép đo | Kết quả |
+|---|---|
+| Truy hồi cơ bản, 182 câu có nhãn | hit@6 0,857 (BM25: 0,819; p = 0,17) |
+| Trả lời đúng đủ, 89 câu có đáp án | 75,3% với truy hồi cơ bản |
+| Từ chối đúng, 9 câu không có đáp án | 9/9 |
+| Thời gian trả lời với truy hồi cơ bản, P50 / P95 | 6,0 / 13,6 giây |
+| Chọn đúng kỹ năng, 349 tin nhắn | 89,4% (chuỗi định tuyến cũ: 89,7%) |
+| Tác vụ nhiều bước, 24 nhiệm vụ × 3 lần | 69/72 lần đạt |
+| Ghi dữ liệu khi chưa được duyệt | 0 trong 72 lần chạy |
+
+Bộ tác vụ nhiều bước cũng đã dùng để sửa lỗi. Các số trên đo với giới hạn 100.000 token mỗi lượt; mã hiện tại dùng mặc
+định 180.000 và đã chỉnh prompt sau đó, nên chạy lại có thể cho số khác. Cách đo: [evals/agent/README.md](evals/agent/README.md).
+
+> **Chú ý chi phí.** Các lệnh sau gọi API trả phí: `graphrag index`, `scripts/index_entities.py` (trừ `--dry-run`),
+> `scripts/repair_index.py --execute`, `scripts/embed_existing_index.py --execute`, và mọi `scripts/eval_*` có
+> `--with-model`.
+
+## Hạn chế
+
+- Truy hồi trên câu hỏi mơ hồ còn khó (hit@6 khoảng 0,79–0,83).
+- Bộ câu hỏi đánh giá còn nhỏ, một phần đã dùng khi cải tiến hệ thống, và **chưa có đánh giá với người dùng thật**.
+- Điểm chấm tay chỉ do một người, là tác giả, thực hiện.
+- Agent chưa chính xác hơn chuỗi định tuyến cũ ở bước chọn kỹ năng; lợi ích nằm ở khả năng ghép nhiều công cụ.
+- Chỉ chạy trên Windows, cho một người dùng. Chức năng đọc cổng đào tạo có thể hỏng khi cổng đổi giao diện.
+
+## Hướng phát triển
+
+- Thử cộng trọng số điểm BM25 và E5 thay cho RRF, thêm bước re-ranking.
+- Kiểm tra tự động từng khẳng định với đoạn được trích dẫn.
+- Mở rộng bộ câu hỏi, có ít nhất hai người chấm độc lập và thử nghiệm với người dùng.
+- Giảm chi phí agent bằng danh mục công cụ hai tầng, đóng gói bộ cài đặt.
+
+## Lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Mọi trang báo lỗi 503 | Chưa build giao diện: chạy lại bước 2 ở phần Cài đặt |
+| Báo cổng 8000 đang bị dùng | Tắt chương trình chiếm cổng, hoặc chọn "Thoát hẳn" ở khay nếu app còn chạy |
+| Agent báo server MCP chưa chạy | Mở lại app. Nếu chạy tay, kiểm tra `MCP_APP_KEY` ở hai cửa sổ có giống nhau không |
+| Mô hình Ollama hết thời gian chờ | Dùng mô hình nhỏ hơn, tăng thời gian chờ ở **Cài đặt model**, hoặc dùng mô hình đám mây |
+| `logs/app.log` đầy lỗi "Failed to export spans" | Langfuse đang bật nhưng không chạy: đặt `LANGFUSE_ENABLED=false` |
 
 ## Đọc tiếp
 
-- [Kiến trúc đang chạy](docs/current_architecture.md)
-- [Server MCP](mcp_servers/README.md)
-- [Danh sách skill và cách tổ chức](skills/README.md)
-- [Kho văn bản đầu vào](docs/input_guide.md) và [quy trình sửa chỉ mục](docs/index_repair.md)
-- [Việc còn lại](docs/remaining_work.md)
-- [Thiết kế đích](docs/student_ai_agent_architecture.md) (chưa triển khai)
+- [Tài liệu học hệ thống từ đầu](docs/huong_dan/00_muc_luc.md) và [bản tóm tắt cho người mới](docs/huong_dan_nguoi_moi.md)
+- [Vòng agent](docs/agent_runtime.md) · [System prompt](docs/system_prompt.md) · [Bộ nhớ](docs/memory.md)
+- [Các chế độ tìm kiếm](docs/search_modes_plan.md) · [Kho văn bản](docs/input_guide.md) · [Sửa chỉ mục](docs/index_repair.md)
+- [Danh sách skill](skills/README.md) · [Server MCP](mcp_servers/README.md)
+- [Việc còn lại](docs/remaining_work.md) · [Nhật ký phát triển](docs/bk_agent_progress.md)
