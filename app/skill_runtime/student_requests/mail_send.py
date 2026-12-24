@@ -201,7 +201,7 @@ def connect(provider_id: str, request: Request, payload: ConnectRequest | None =
     return_to = (payload or ConnectRequest()).return_to
     with lock:
         oauth_pending.add(state, provider.id, verifier, return_to)
-    # The desktop window opens the provider in the system browser through this one-time link (oauth_handoff.py).
+    # The desktop window opens the provider in the system browser through this one-time link (app/core/oauth/handoff.py).
     handoff = oauth_handoff.offer(state, cookie=STATE_COOKIE, cookie_path=COOKIE_PATH, provider_url=url,
                                   query_key="mail", return_to=return_to,
                                   back_to=web_origin(request))

@@ -1,6 +1,6 @@
 """TaskAgent behaviour of the study-profile skill: writing confirmed facts to the private graph and reading it.
 
-Mixed into TaskAgent by app/core/tasks/task_agent.py (Skill.agent_mixin). Moved out of chat_tasks.py in Phase 4d.
+Mixed into TaskAgent by app/core/tasks/task_agent.py (Skill.agent_mixin).
 """
 from __future__ import annotations
 

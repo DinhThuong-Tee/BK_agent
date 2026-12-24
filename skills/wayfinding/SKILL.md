@@ -35,10 +35,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/wayfinding/scripts/api_tools.py` | `mcp__campus__find_place`, `mcp__campus__get_directions`, `mcp__campus__next_class` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.

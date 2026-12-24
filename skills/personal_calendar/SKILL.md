@@ -49,11 +49,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/personal_calendar/scripts/agent_tools.py` | `mcp__calendar__read_schedule`, `mcp__calendar__find_free_slots`, `mcp__calendar__reminder_channels`, `mcp__calendar__draft_calendar_change`, `mcp__calendar__draft_google_copy` |
-| `skills/personal_calendar/scripts/ics_export.py` | `mcp__calendar__export_ics` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill.

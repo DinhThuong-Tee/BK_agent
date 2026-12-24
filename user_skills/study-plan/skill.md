@@ -14,5 +14,5 @@ thành các bước nhỏ hoặc phân bổ thời gian học cá nhân.
 5. Nạp `examples/two-week-plan.md` khi cần kế hoạch ôn thi hai tuần.
 6. Trả về bảng việc cần làm theo ngày/tuần, kèm thời lượng và cách tự kiểm tra.
 
-Không tự thêm lịch vào Google Calendar hay Telegram. Nếu người dùng muốn lưu
+Không tự thêm lịch vào Google Calendar. Nếu người dùng muốn lưu
 lịch, hướng dẫn họ dùng chức năng lịch riêng trong BK-Copilot.

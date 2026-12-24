@@ -35,10 +35,10 @@ def test_the_map_is_current_and_names_every_skill_and_tool() -> None:
     assert data["shared"] == ["list_skills", "ping", "read_memory", "school_week"]
 
 
-def skill_md(steps: str, extra: str = "", migration: str = "| `x.py` | `mcp__campus__look` |") -> str:
+def skill_md(steps: str, extra: str = "") -> str:
     return (f"---\nid: demo\nname: Demo\ndescription: Thử.\n---\n\n# Demo\n\n{skill_map.SECTION}\n\n"
             f"Gọi `mcp__system__ping` trước.\n\n| Bước | Tool | Tham số | Khi nào |\n|---|---|---|---|\n{steps}\n\n"
-            f"{ERRORS}\n\n| Script cũ | Tool mới |\n|---|---|\n{migration}\n\n## Khi nào dùng\n\n{extra}\n")
+            f"{ERRORS}\n\n## Khi nào dùng\n\n{extra}\n")
 
 
 @pytest.fixture
@@ -73,7 +73,6 @@ def test_a_good_skill_passes(repo) -> None:
     (skill_md("| 1 | `mcp__campus__look` | `q` | x |").replace("Gọi `mcp__system__ping` trước.", ""), "ping"),
     (skill_md("| 1 | `mcp__campus__look` | `q` | x |", "Chạy `python skills/demo/scripts/a.py`."), "script cũ"),
     (skill_md("| 1 | `mcp__campus__look` | `q` | x |", "Xem `app/khong_co.py`."), "không tồn tại"),
-    (skill_md("| 1 | `mcp__campus__look` | `q` | x |", migration=""), "thiếu bảng chuyển đổi"),
     ("---\nid: demo\nname: Demo\ndescription: Thử.\n---\n\n# Demo\n", "thiếu mục"),
     (skill_md("| 1 | `mcp__campus__look` | `q` | x |", "x" * 8000), "phải dưới 8000"),
 ])
@@ -83,10 +82,9 @@ def test_each_mistake_is_caught(repo, text, words) -> None:
     assert any(words in problem for problem in problems), problems
 
 
-def test_old_scripts_in_the_migration_table_are_allowed_but_a_scripts_folder_is_not(repo) -> None:
+def test_a_scripts_folder_is_not_allowed(repo) -> None:
     lint, skills = repo
-    text = skill_md("| 1 | `mcp__campus__look` | `q` | x |",
-                    migration="| `skills/demo/scripts/api_tools.py` | `mcp__campus__look` |")
+    text = skill_md("| 1 | `mcp__campus__look` | `q` | x |")
     assert lint(text) == []
     (skills / "demo" / "scripts").mkdir()
     assert any("scripts/ còn tồn tại" in problem for problem in lint(text))

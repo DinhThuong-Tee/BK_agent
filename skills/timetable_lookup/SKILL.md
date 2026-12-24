@@ -37,11 +37,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/timetable_lookup/scripts/api_tools.py` | `mcp__timetable__classes_on`, `mcp__timetable__compare_timetable` |
-| `skills/timetable_lookup/scripts/agent_tools.py` | `mcp__timetable__read_timetable`, `mcp__timetable__read_portal_timetable`, `mcp__timetable__draft_portal_timetable_calendar`, `mcp__timetable__draft_portal_timetable_refresh` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.

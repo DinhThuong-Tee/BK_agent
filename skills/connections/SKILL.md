@@ -36,10 +36,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| — (skill không có script đọc dùng lại) | — |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill.

@@ -4,12 +4,12 @@ pytest imports this file before any test module, so the variable below is set be
 loads .env (load_dotenv never overrides a variable that is already set). Without it, a .env that points
 CHAT_DATABASE_URL at the real PostgreSQL chat store makes tests write there, or fail when it is down.
 
-Every test also gets its own SQLite files for the chat store, the private graph, the Telegram calendar
+Every test also gets its own SQLite files for the chat store, the private graph, the local calendar
 and the skill registry, and its own student-mail duplicate-guard file. The user-skill folder is an empty
 temporary folder too, so the real `user_skills/study-plan` is never listed and the user-skill selector
 returns before calling the intent model: no test pays for a model call by accident. Token, client and
-recipient files of Google Calendar, Telegram and student mail point into the test's own folder, and
-TELEGRAM_BOT_TOKEN is unset, so a test can neither read nor delete the owner's real sessions.
+recipient files of Google Calendar and student mail point into the test's own folder,
+so a test can neither read nor delete the owner's real sessions.
 Tests that patch these paths themselves still win: their patch is applied on top of this one.
 
 Sockets may only connect to loopback (asyncio on Windows needs a loopback socket pair): any other

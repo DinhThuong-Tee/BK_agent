@@ -34,7 +34,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 12 | Dọn ảnh bản đồ chỉ đường cũ | `/goal` | không | chưa |
 | 13 | Dọn dữ liệu tạm khác trong `data/` | `/goal` | không | chưa |
 | 14 | Lấp các lỗ che PII đã biết | `/goal` | không | chưa |
-| 15 | Telegram worker không gửi trùng, không bỏ sót sau restart | `/goal` | không | chưa |
+| 15 | ~~Gửi nhắc Telegram sau restart~~ | — | — | bỏ: Telegram đã gỡ (2026-12-19) |
 | 16 | Đồng bộ đầu mối trong mẫu đơn | `/goal` | không | chưa |
 | 17 | Tinh chỉnh truy hồi quy chế bằng chỉ số miễn phí | `/goal` | không | chưa |
 | 18 | Thời gian khởi động app desktop | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
@@ -134,12 +134,6 @@ Goal: Bước 5 còn việc "xóa chuỗi cũ". Lập danh sách code chỉ ch�
 
 ```
 /goal Lấp các trường hợp che PII còn thiếu trong docs/remaining_work.md (tên một chữ như «anh Hùng», tên không dấu sau «thay»/«co» mà không che nhầm «thay do an» = «thay đồ án», địa chỉ không có nhãn đứng trước): viết ca test trước (gồm ca không được che), rồi sửa app/core/pii.py. Không làm hỏng các ca hiện có, kể cả họ tên của chính sinh viên không bị che. Xong khi: ca mới pass, toàn bộ pytest pass, remaining_work.md cập nhật mục đã xong và mục còn lại.
-```
-
-### 15. Telegram worker không gửi trùng, không bỏ sót sau khởi động lại
-
-```
-/goal Định nghĩa và kiểm bằng test chính sách gửi của worker nhắc Telegram (app/skill_runtime/personal_calendar/telegram_calendar.py) khi app tắt rồi mở lại: lời nhắc đến hạn lúc app tắt gửi bù hay ghi «bị lỡ» theo một ngưỡng rõ ràng, không lời nhắc nào gửi hai lần sau restart (khóa idempotent theo id + lần diễn ra). Patch đồng hồ, không gọi Telegram thật. Xong khi: test restart pass, chính sách ghi trong docs, toàn bộ pytest pass.
 ```
 
 ### 16. Đồng bộ đầu mối trong mẫu đơn

@@ -138,7 +138,7 @@ class Provider:
         raise NotImplementedError
 
     def checked_client(self, config: object) -> dict:
-        """An upload from the connections page, checked and reduced to what ``client`` reads (oauth_clients.py)."""
+        """An upload from the connections page, checked and reduced to what ``client`` reads (app/core/oauth/clients.py)."""
         raise NotImplementedError
 
     def _saved(self) -> dict:

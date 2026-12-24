@@ -16,7 +16,7 @@ LOG_BACKUPS = retention.LOG_BACKUPS
 
 
 class RedactSecrets(logging.Filter):
-    """Mask credentials a library may print, such as the Telegram bot token inside an API URL."""
+    """Mask credentials a library may print, such as a bot token inside an API URL."""
 
     PATTERNS = (
         (re.compile(r"bot\d+:[A-Za-z0-9_-]+"), "bot[token đã che]"),
@@ -47,7 +47,7 @@ def configure_logging(log_dir: Path = LOG_DIR, console: bool = True) -> None:
         handler.setFormatter(formatter)
         handler.addFilter(RedactSecrets())
     logging.basicConfig(level=logging.INFO, handlers=handlers, force=True)
-    # httpx logs every request URL at INFO, and Telegram puts the bot token in the URL path.
+    # httpx logs every request URL at INFO, and some APIs put a token in the URL path.
     for name in ("httpx", "httpcore"):
         logging.getLogger(name).setLevel(logging.WARNING)
 

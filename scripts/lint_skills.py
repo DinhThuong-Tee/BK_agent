@@ -11,13 +11,12 @@ Exit 0 when clean, 1 with one line per problem. Checked, for each ``skills/<fold
   2026-12-18); the arguments named in «Tham số» are properties of the tool's ``inputSchema`` and include every
   required one;
 - its error table (``| error_code | ... |``) covers the six error codes of the server;
-- its migration table (``| Script cũ | Tool mới |``) exists, and every tool it names exists;
 - every ``mcp__<server>__<tool>`` anywhere in the file whose ``<server>`` is a sub-server (or the old name
   ``mcp_servers``) is a tool of that sub-server;
 - both ways between skills and tools: a tool whose ``tool.yaml`` lists the skill in ``skills`` is in its steps
   table, and a tool of its steps table lists the skill (or is shared: ``skills: []``);
 - the skill folder has no ``scripts/`` (the code is in app/skill_runtime/ since 4g), the text has no command running
-  an old script (``python … scripts/``, ``skills/<folder>/scripts``) outside the migration table, and every repo path
+  an old script (``python … scripts/``, ``skills/<folder>/scripts``) and every repo path
   it names in backticks exists;
 - what the agent loop's ``skill_view`` serves for the skill (its ``description`` and the body of SKILL.md,
   skills/registry.py ``skill_document``) is shorter than ``SKILL_VIEW_LIMIT`` (8000 characters,
@@ -44,20 +43,6 @@ CODES = ("INVALID_INPUT", "NOT_FOUND", "TIMEOUT", "UPSTREAM_ERROR", "PERMISSION_
 OLD_COMMAND = re.compile(r"python[^\n`]*\bscripts/|\bskills/[a-z_]+/scripts\b|\bskills\.[a-z_]+\.scripts\b")
 SKILL_VIEW_LIMIT = 8000  # app/core/agent/tools.py; tests/skill_system/test_lint_skills_limit.py keeps them equal
 REPO_PATH = re.compile(r"`((?:app|skills|mcp_servers|scripts|config|docs|tests|web|desktop)/[^`\s<>*{}]*)`")
-
-
-def _outside_migration(text: str) -> str:
-    """The text without the migration table (its rows name the old scripts on purpose)."""
-    kept, skipping = [], False
-    for line in text.splitlines():
-        is_row = line.lstrip().startswith("|")
-        if is_row and line.replace(" ", "").lower().startswith("|scriptcũ|"):
-            skipping = True
-        elif not is_row:
-            skipping = False
-        if not skipping:
-            kept.append(line)
-    return "\n".join(kept)
 
 
 def skill_view_text(skill_md: Path) -> str:
@@ -101,8 +86,6 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
             problems.append(f"{where}: gọi {step.tool} nhưng tool.yaml của nó không liệt kê skill {doc.id}")
     if missing_codes := [code for code in CODES if code not in doc.errors]:
         problems.append(f"{where}: bảng error_code thiếu {', '.join(missing_codes)}")
-    if not doc.migration:
-        problems.append(f"{where}: thiếu bảng chuyển đổi (| Script cũ | Tool mới |)")
     servers = {manifest.get("server") for manifest in tools.values()} | {"mcp_servers"}
     named = {(server, name) for server, name in skill_map.TOOL_NAME.findall(doc.text) if server in servers}
     if unknown_tools := sorted(f"mcp__{server}__{name}" for server, name in named
@@ -116,9 +99,9 @@ def lint_skill(doc: skill_map.SkillDoc, tools: dict[str, dict], skills_dir: Path
     if shown >= SKILL_VIEW_LIMIT:
         problems.append(f"{where}: skill_view trả {shown} ký tự, phải dưới {SKILL_VIEW_LIMIT} (bị cắt phần cuối): "
                         "chuyển phần chi tiết sang references/ và trỏ tới")
-    text = _outside_migration(doc.text)
+    text = doc.text
     for match in OLD_COMMAND.finditer(text):
-        problems.append(f"{where}: còn lệnh hay đường dẫn script cũ «{match.group(0)}» ngoài bảng chuyển đổi")
+        problems.append(f"{where}: còn lệnh hay đường dẫn script cũ «{match.group(0)}»")
     for path in REPO_PATH.findall(text):
         if not (skill_map.ROOT / path.split("::")[0].rstrip("/")).exists():
             problems.append(f"{where}: đường dẫn `{path}` không tồn tại")

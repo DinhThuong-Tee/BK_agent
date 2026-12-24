@@ -33,10 +33,6 @@ Trong chat của app, bước 5 dùng `draft_calendar` (tool của vòng agent, 
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| — (skill không có script) | — |
-
 ## Bước 1. Thu thập dữ liệu
 
 - Gọi `mcp__calendar__read_schedule` (hôm nay → 30 ngày tới) và `mcp__profile__read_graph` TRƯỚC khi hỏi. Không hỏi điều tool đã trả về. Không tool nào đọc lịch thi cá nhân trên cổng Trường: không thấy ngày thi thì hỏi, không đoán.

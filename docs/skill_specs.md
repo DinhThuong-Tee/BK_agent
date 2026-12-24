@@ -24,7 +24,7 @@ Ghi chú: phần này viết từ hiểu biết về các dự án tính đến 
 
 ## 2. Kiến trúc skill
 
-Mỗi skill là một thư mục `skills/<skill>/` ở gốc repo: `SKILL.md` (frontmatter là mô tả cho mô hình hiểu ý định; thân ghi các bước, action và tool), `references/cau_hoi_mau.md` (câu hỏi mẫu) và `scripts/` (code; `scripts/skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`). Core không cần sửa khi thêm skill: engine đọc khai báo qua `app/core/skills/bridge.py`. Lớp bản kê tin cậy cũ (`skill.yaml` / `handler.py` / cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`.
+Mỗi skill là một thư mục `skills/<skill>/` ở gốc repo: `SKILL.md` (frontmatter là mô tả cho mô hình hiểu ý định; thân ghi các bước, action và tool), `references/cau_hoi_mau.md` (câu hỏi mẫu); code nằm ở `app/skill_runtime/<skill>/` (`skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`). Core không cần sửa khi thêm skill: engine đọc khai báo qua `app/core/skills/bridge.py`. Lớp bản kê tin cậy cũ (`skill.yaml` / `handler.py` / cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`.
 
 ### 2.1 Cấu trúc thư mục
 
@@ -44,16 +44,16 @@ skills/
 ├── personal_calendar/      # personal-calendar; mọi skill khác cùng dạng
 │   ├── SKILL.md            # frontmatter (mô tả cho mô hình) + các bước, action, tool
 │   ├── references/cau_hoi_mau.md
-│   └── scripts/            # code; skill.py = SKILL = Skill(...)
+app/skill_runtime/<skill>/ # code; skill.py = SKILL = Skill(...)
 ├── student_qa/, academic_registration/, student_requests/, study_profile/, timetable_lookup/, wayfinding/
-├── academic_progress/, student_workflows/ (chỉ scripts/skill.py; mã ở app/core/tasks/task_agent.py)
+├── academic_progress/, student_workflows/ (chỉ khai báo skill.py; mã ở app/core/tasks/task_agent.py)
 └── connections/, document_reader/, study_projects/, custom_skills/ (gói tải lên nằm ở user_skills/)
 evals/routing/*.jsonl       # ca định tuyến từ khóa
 tests/structure/test_prompt_and_routes_golden.py, tests/golden/builtin_catalog.json
 tests/structure/test_architecture_imports.py  # luật phân lớp, SKILL_REQUIRES (DAG)
 ```
 
-### 2.2 Khai báo trong `scripts/skill.py` (chỉ phần nối mã)
+### 2.2 Khai báo trong `skill.py` (chỉ phần nối mã)
 
 | Trường | Dùng khi | Ghi chú |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Quy tắc: chỉ mô tả việc code làm được thật; viết đủ ý như
 
 ### 2.5 Thêm một skill mới
 
-1. Tạo `skills/<thư_mục>/` có `__init__.py`, `scripts/__init__.py` và `scripts/skill.py` với `SKILL = Skill(id=…, handler=…)`.
+1. Tạo `skills/<thư_mục>/` có `__init__.py`, `app/skill_runtime/<thư_mục>/__init__.py` và `app/skill_runtime/<thư_mục>/skill.py` với `SKILL = Skill(id=…, handler=…)`.
 2. Viết `SKILL.md` (frontmatter có `description` đủ «Dùng khi» / «Không dùng khi»; `actions` nếu có; thân ghi các bước và tool) và `references/cau_hoi_mau.md`.
 3. Thêm vào `SKILLS` trong `registry.py`.
 4. Khai báo thêm theo loại: `routes` (kèm ca `evals/routing`), `actions` + `agent_mixin`, `agent_tools`, router API, `requires` (+ `SKILL_REQUIRES`).
@@ -96,7 +96,7 @@ Quy tắc: chỉ mô tả việc code làm được thật; viết đủ ý như
 
 ### 2.6 Trường khai báo đề xuất bổ sung
 
-Hiện mỗi skill tự quyết trong code việc xác nhận, kiểm tra đầu ra và đọc dữ liệu cá nhân. Đề xuất đưa các quyết định này thành khai báo chung **trong `scripts/skill.py`** (không phải frontmatter `SKILL.md`), vì chúng không cần vào prompt nên không làm đổi golden prompt.
+Hiện mỗi skill tự quyết trong code việc xác nhận, kiểm tra đầu ra và đọc dữ liệu cá nhân. Đề xuất đưa các quyết định này thành khai báo chung **trong `skill.py`** (không phải frontmatter `SKILL.md`), vì chúng không cần vào prompt nên không làm đổi golden prompt.
 
 | Trường đề xuất | Đặt ở | Thay cho | Core dùng để |
 | --- | --- | --- | --- |
@@ -238,7 +238,7 @@ Con số ngưỡng cụ thể nên đặt sau khi chạy baseline trên `regulat
 
 ## 7. Luồng sự kiện từng skill
 
-Mỗi skill dưới đây có đặc tả theo dạng use case: tác nhân, tiền điều kiện, kích hoạt, luồng chính, luồng thay thế (A), ngoại lệ (E), hậu điều kiện và các sự kiện ghi vào trace. Các luồng bám theo code trên nhánh `fix/system-review-2026-11-18`: skill khai báo bằng `skill.py` + `skills.yaml` (từ 2026-12-03: `scripts/skill.py` + frontmatter `SKILL.md`), skill hỏi đáp tên là `student-qa`, duyệt hành động qua lệnh `confirm`/`cancel`.
+Mỗi skill dưới đây có đặc tả theo dạng use case: tác nhân, tiền điều kiện, kích hoạt, luồng chính, luồng thay thế (A), ngoại lệ (E), hậu điều kiện và các sự kiện ghi vào trace. Các luồng bám theo code trên nhánh `fix/system-review-2026-11-18`: skill khai báo bằng `skill.py` + `skills.yaml` (từ 2026-12-03: `skill.py` + frontmatter `SKILL.md`), skill hỏi đáp tên là `student-qa`, duyệt hành động qua lệnh `confirm`/`cancel`.
 
 So với sơ đồ mục 5, các luồng này đã sửa 5 điểm: validator chạy trước bước xác nhận; có nhánh sinh viên hủy hoặc sửa; có nhánh không khớp skill; có handoff; lần sửa thứ 3 thất bại thì trả lỗi thân thiện.
 
@@ -750,7 +750,7 @@ Kênh Google: thiếu token chỉ được phát hiện ở bước 7, sau khi s
 **Luồng phụ theo action**
 
 - **`calendar_list`:** bước 1 lấy khoảng thời gian (mặc định **7 ngày** từ hôm nay) và `query` (chỉ tên sự kiện; "lịch cá nhân", "của tôi", khoảng thời gian không phải tên) → đọc kho local hoặc Google (hai luồng riêng, không gộp) → trả danh sách đánh số, giữ trong state (`listed`) để sửa/xóa theo số. Toàn bộ `read_only`, không cần xác nhận.
-- **`calendar_update`:** chỉ áp cho lịch local: lịch vừa tạo (`last_calendar_event_id`) hoặc một số trong danh sách vừa đọc → xem trước → xác nhận → cập nhật (**side\_effect**). Với chuỗi lặp mặc định sửa cả chuỗi, giữ các buổi đã bỏ; mục trong danh sách vừa đọc kèm “chỉ buổi này” thì chỉ sửa buổi đó (chuỗi thêm `excluded_starts`, buổi đó thành lịch đơn mới). Xem trước ghi “trước → sau” và phạm vi (`change_lines`). Lịch có `google_copy` (nhắc cả Telegram và Google) được sửa theo trên Google. Sự kiện chỉ có trên Google và lịch lớp học bị từ chối: "Hiện chỉ hỗ trợ sửa lịch cá nhân trên máy để nhắc qua Telegram. Chưa sửa lịch Google hoặc lịch lớp học." Mong muốn thêm (hiện tại: chưa có): tìm theo tên.
+- **`calendar_update`:** chỉ áp cho lịch local: lịch vừa tạo (`last_calendar_event_id`) hoặc một số trong danh sách vừa đọc → xem trước → xác nhận → cập nhật (**side\_effect**). Với chuỗi lặp mặc định sửa cả chuỗi, giữ các buổi đã bỏ; mục trong danh sách vừa đọc kèm “chỉ buổi này” thì chỉ sửa buổi đó (chuỗi thêm `excluded_starts`, buổi đó thành lịch đơn mới). Xem trước ghi “trước → sau” và phạm vi (`change_lines`). Lịch có `google_copy` (có bản trên Google) được sửa theo trên Google. Sự kiện chỉ có trên Google và lịch lớp học bị từ chối: "Hiện chỉ hỗ trợ sửa lịch cá nhân trên máy để nhắc qua Telegram. Chưa sửa lịch Google hoặc lịch lớp học." Mong muốn thêm (hiện tại: chưa có): tìm theo tên.
 - **`calendar_delete`:** xác định phạm vi (một lịch, một buổi của chuỗi qua `excluded_starts`, cả chuỗi qua `delete_series`, tất cả trong khoảng qua `all_matches`) → liệt kê chính xác từng mục sẽ xóa → xác nhận → xóa (**side\_effect**; xóa Google bắt buộc xác nhận).
 - **Đưa TKB vào lịch:** đọc lớp từ TKB/danh sách đăng ký → mỗi lớp thành một chuỗi lặp theo tuần học (`periods`, `weekdays`) → xem trước một bản nháp cho cả bảng → xác nhận một lần → tạo (**side\_effect**). Lịch lớp đã tạo không sửa được bằng `calendar_update`.
 

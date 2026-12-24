@@ -36,10 +36,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/academic_progress/scripts/agent_tools.py` | `mcp__academic__get_gpa`, `mcp__academic__get_marks`, `mcp__academic__get_program`, `mcp__academic__estimate_progress` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.

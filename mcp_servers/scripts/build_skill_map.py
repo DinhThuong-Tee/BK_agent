@@ -60,7 +60,6 @@ class SkillDoc:
     section: str | None
     steps: list[Step] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)  # the codes of the error table
-    migration: list[tuple[str, str]] = field(default_factory=list)  # (script cũ, tool mới)
 
 
 def manifests(tools_dir: Path = TOOLS) -> dict[str, dict]:
@@ -116,8 +115,6 @@ def read_skill(folder: Path) -> SkillDoc:
                                       name.group(1) if name else ""))
         elif header[0] == "error_code":
             doc.errors = [row[0].strip("`") for row in table[1:]]
-        elif header[0] == "script cũ":
-            doc.migration = [(row[0], row[1]) for row in table[1:] if len(row) >= 2]
     return doc
 
 

@@ -43,7 +43,7 @@ def new_flow(**kwargs):
     except ImportError:
         raise HTTPException(503, "Cài requirements.txt để có google-auth-oauthlib.")
     try:
-        # The upload from the setup page (encrypted) or a hand-copied JSON file (oauth_clients.py).
+        # The upload from the setup page (encrypted) or a hand-copied JSON file (app/core/oauth/clients.py).
         config = oauth_clients.load(CLIENT_FILE)
         # Never accept endpoint URLs from a client file as network destinations.
         client = config["web"]
@@ -180,7 +180,7 @@ def save_client(payload: ClientUpload):
 
 
 class ConnectOptions(BaseModel):
-    return_to: Literal["/planner", "/", "/connections"] = "/"
+    return_to: Literal["/", "/connections"] = "/"
 
 
 @router.post("/connect", dependencies=[Depends(require_local_json)])
@@ -197,7 +197,7 @@ def connect(request: Request, payload: ConnectOptions):
         url, state = flow.authorization_url(access_type="offline", prompt="consent")
         pending.add(state, flow.code_verifier)
         destinations[state] = payload.return_to
-    # The desktop window opens the provider in the system browser through this one-time link (oauth_handoff.py).
+    # The desktop window opens the provider in the system browser through this one-time link (app/core/oauth/handoff.py).
     handoff = oauth_handoff.offer(state, cookie="google_oauth_state", cookie_path="/v1/google", provider_url=url,
                                   query_key="google", return_to=payload.return_to,
                                   back_to=web_origin(request))

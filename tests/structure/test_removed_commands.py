@@ -4,7 +4,7 @@ Only «/hoi <câu hỏi>» is still a command (app/core/chat/commands.py). Every
 asked for in plain words (agent loop, keyword routes) or done on the app's pages, so a doc, a SKILL.md, a reference
 or the web client that tells the student to type one of them is wrong.
 
-Scanned: docs/ (not docs/archive/ or docs/task_briefs/), skills/*/SKILL.md, skills/*/references/ and web/src. History
+Scanned: docs/, skills/*/SKILL.md, skills/*/references/ and web/src. History
 (the tracker's «Nhật ký», the old repo's improvement_*.md) names an old command by what it did («lệnh TKB»).
 """
 import re
@@ -21,8 +21,7 @@ TEXT_SUFFIXES = {".md", ".txt", ".yaml", ".yml", ".json", ".ts", ".tsx", ".css",
 
 
 def _current_docs() -> list[Path]:
-    docs = [path for path in (ROOT / "docs").rglob("*.md")
-            if not {"archive", "task_briefs"} & set(path.relative_to(ROOT / "docs").parts[:-1])]
+    docs = list((ROOT / "docs").rglob("*.md"))
     skills = [*(ROOT / "skills").glob("*/SKILL.md"),
               *(path for path in (ROOT / "skills").glob("*/references/**/*") if path.suffix in TEXT_SUFFIXES)]
     web = [path for path in (ROOT / "web" / "src").rglob("*") if path.is_file() and path.suffix in TEXT_SUFFIXES]

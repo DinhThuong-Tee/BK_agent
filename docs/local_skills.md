@@ -6,7 +6,7 @@ Mỗi thư mục con là một skill. Có thể thêm bằng cách sửa trực 
 tải ZIP ở trang `/skills`. Skill mẫu: [`study-plan/`](../user_skills/study-plan/).
 
 Các chức năng do ứng dụng cung cấp được đăng ký riêng dưới dạng **built-in skills**
-trong [`skills/registry.py`](../skills/registry.py) (mã ở `skills/<skill>/scripts/`, nối bằng `scripts/skill.py`; mô tả ở `skills/<skill>/SKILL.md`): hỏi đáp, lịch, đăng ký HUST,
+trong [`skills/registry.py`](../skills/registry.py) (mã ở `app/skill_runtime/<skill>/`, nối bằng `skill.py`; mô tả ở `skills/<skill>/SKILL.md`): hỏi đáp, lịch, đăng ký HUST,
 soạn đơn/email, hồ sơ học tập, dự án, kết nối, workflow và đọc tệp. Chúng được tự
 định tuyến từ nội dung chat và dùng handler đáng tin cậy của ứng dụng; trang Skills
 chỉ liệt kê, không cho bật/tắt. Skill ZIP của người dùng vẫn chỉ có capability tư
@@ -128,7 +128,7 @@ API: `GET /v1/skills`, `POST /v1/skills` (`application/zip`),
 |---|---|---|
 | `user_skills/` | `app/skill_runtime/custom_skills/skills.py` | Gói local và ZIP của người dùng; trạng thái trong `user_skills/.skills.sqlite3`. |
 | `app/skill_runtime/student_qa/deepagents/` | `app/skill_runtime/student_qa/orchestrator.py` | `SKILL.md` của DeepAgents (`student-qa`), nhánh đang tắt. |
-| `skills/<skill>/` | `app/core/chat/api.py`, `app/core/tasks/task_agent.py` | Mã Python của skill do ứng dụng sở hữu. Mỗi skill nối mã ở `scripts/skill.py`, mô tả ở `SKILL.md`; danh mục và ID giữ chỗ ở `registry.py`. |
+| `skills/<skill>/` | `app/core/chat/api.py`, `app/core/tasks/task_agent.py` | Mã Python của skill do ứng dụng sở hữu. Mỗi skill nối mã ở `app/skill_runtime/<skill>/skill.py`, mô tả ở `SKILL.md`; danh mục và ID giữ chỗ ở `registry.py`. |
 
 `user_skills/` là gói của người dùng (chỉ tư vấn, không chạy mã). `skill/` được đổi tên thành `user_skills/`
 ngày 16/11/2026; đường dẫn ảo `/skills/student-qa/SKILL.md` mà agent DeepAgents đọc giữ nguyên.

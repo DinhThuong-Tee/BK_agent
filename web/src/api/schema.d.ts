@@ -2292,7 +2292,7 @@ export interface components {
              * @default /
              * @enum {string}
              */
-            return_to: "/planner" | "/" | "/connections";
+            return_to: "/" | "/connections";
         };
         /** ConnectRequest */
         ConnectRequest: {

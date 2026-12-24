@@ -507,7 +507,7 @@ Mỗi vùng có file `CLAUDE.md` riêng ghi quy ước của vùng đó. Đọc 
 - Ghi chú dạng `review F012`, `T-X-04` là mã lỗi hay tình huống cũ, giải thích vì sao có đoạn code đó.
 - Một số tài liệu đã cũ: `docs/current_architecture.md` còn ghi code skill ở `skills/<skill>/skill.py`
   (nay ở `app/skill_runtime/`). `docs/student_ai_agent_architecture.md` là thiết kế đích, **chưa làm**.
-  `docs/archive/`, `notes/`, `scripts/archive/` là lịch sử.
+  `notes/`, `scripts/archive/` là lịch sử.
 
 **Bài tập nhỏ:**
 

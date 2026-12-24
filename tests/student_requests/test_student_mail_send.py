@@ -403,7 +403,7 @@ def test_oauth_callback_checks_state_and_never_echoes_codes(on, monkeypatch):
     monkeypatch.setattr(mail_providers, "finish", lambda provider, code, verifier: finished.append((provider.id, code, verifier)))
     http = client()
     started = http.post("/v1/student-requests/mail/gmail/connect", json={}).json()
-    # "handoff" is the one-time link the BK-Agent desktop window opens in the system browser (oauth_handoff.py)
+    # "handoff" is the one-time link the BK-Agent desktop window opens in the system browser (app/core/oauth/handoff.py)
     assert started.pop("handoff").startswith("/v1/desktop/oauth/")
     assert started == {"url": "https://accounts.google.com/x"}
     assert http.get("/v1/student-requests/mail/gmail/callback?state=OTHER&code=C").status_code == 400

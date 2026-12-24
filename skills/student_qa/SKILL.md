@@ -41,11 +41,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/student_qa/scripts/retrieval/api.py` | `mcp__documents__search_regulations` |
-| `skills/student_qa/scripts/retrieval/sources.py` | `mcp__documents__get_source_document` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill.

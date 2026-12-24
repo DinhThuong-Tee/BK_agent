@@ -41,11 +41,6 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 | `PERMISSION_DENIED` | Làm theo `hint`, không tự làm thay |
 | `INTERNAL` | Báo lỗi, không gọi lại |
 
-| Script cũ | Tool mới |
-|---|---|
-| `skills/study_profile/scripts/agent_data.py` | `mcp__profile__read_graph` |
-| `skills/study_profile/scripts/api_tools.py` | `mcp__profile__upcoming_deadlines`, `mcp__profile__check_registration` |
-
 ## Khi nào dùng
 
 `description` ở đầu file là điều kiện gọi skill.
