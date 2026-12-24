@@ -199,7 +199,7 @@ def test_graph_failures_give_vietnamese_messages_and_never_raise(tmp_path):
         messages.append(adapter.query("q")[1])
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"):
         for error in (subprocess.TimeoutExpired("graphrag", 45), FileNotFoundError("graphrag"), PermissionError()):
-            with patch.object(graphrag_adapter.subprocess, "run", side_effect=error):
+            with patch.object(graphrag_adapter, "_run_cancellable", side_effect=error):
                 context, message = adapter.query("q")
             assert context is None
             messages.append(message)
@@ -213,7 +213,7 @@ def test_graph_queries_are_bounded(tmp_path, monkeypatch):
     monkeypatch.setattr(graphrag_adapter, "GRAPH_QUEUE_SECONDS", 0.01)
     graphrag_adapter._GRAPH_SLOTS.acquire()  # one query is running
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-         patch.object(graphrag_adapter.subprocess, "run") as run:
+         patch.object(graphrag_adapter, "_run_cancellable") as run:
         assert adapter.query("q") == (None, MicrosoftGraphRAGAdapter.BUSY)
     run.assert_not_called()
 
@@ -229,9 +229,9 @@ def test_graph_child_gets_only_the_variables_it_needs(tmp_path, monkeypatch):
     adapter = graph_adapter(tmp_path)
     done = subprocess.CompletedProcess([], 0, stdout="ok\n", stderr="")
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-         patch.object(graphrag_adapter.subprocess, "run", return_value=done) as run:
+         patch.object(graphrag_adapter, "_run_cancellable", return_value=done) as run:
         adapter.query("q")
-    assert "TELEGRAM_BOT_TOKEN" not in run.call_args.kwargs["env"]
+    assert "TELEGRAM_BOT_TOKEN" not in run.call_args.args[2]["env"]
 
 
 def test_real_settings_keys_reach_the_graph_child():
@@ -247,7 +247,7 @@ def test_hybrid_search_survives_a_graph_timeout(tmp_path):
     service.graph = graph_adapter(tmp_path)
     service.regulations_tool.graph = service.graph
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-         patch.object(graphrag_adapter.subprocess, "run", side_effect=subprocess.TimeoutExpired("graphrag", 45)):
+         patch.object(graphrag_adapter, "_run_cancellable", side_effect=subprocess.TimeoutExpired("graphrag", 45)):
         result = service.regulations_tool.search(RegulationSearchInput(query="thủ tục bảo lưu",
                                                                        mode=RetrievalMode.HYBRID))
     assert result.retrieval.linear and not result.retrieval.graph

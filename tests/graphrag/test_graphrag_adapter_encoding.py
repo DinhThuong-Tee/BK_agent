@@ -16,9 +16,9 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
             adapter = MicrosoftGraphRAGAdapter(Path(root), output, True)
             done = SimpleNamespace(returncode=0, stdout="Nộp tại Ban Đào tạo\n", stderr="")
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter._run_cancellable", return_value=done) as run:
                 self.assertEqual(adapter.query("thủ tục?"), ("Nộp tại Ban Đào tạo", None))
-        kwargs = run.call_args.kwargs
+        kwargs = run.call_args.args[2]
         self.assertEqual(kwargs["encoding"], "utf-8")
         self.assertEqual(kwargs["env"]["PYTHONUTF8"], "1")
         self.assertIn(str(output), run.call_args.args[0])
@@ -42,7 +42,7 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
             failed = SimpleNamespace(returncode=1, stdout="",
                                      stderr="Traceback ...\nFileNotFoundError: C:\\Users\\sv\\settings.yaml\n")
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=failed) as run, \
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter._run_cancellable", return_value=failed) as run, \
                  self.assertLogs("app.skill_runtime.student_qa.regulations.graphrag_adapter", "WARNING") as logs:
                 answer, message = adapter.query("-1 điểm có bị cảnh báo không?")
         command = run.call_args.args[0]
@@ -66,14 +66,14 @@ class GraphRAGAdapterEncodingTests(unittest.TestCase):
             done = SimpleNamespace(returncode=0, stdout="Nộp tại Ban Đào tạo\n", stderr="")
             staged = []
 
-            def run(command, **kwargs):
+            def run(command, timeout, options):
                 settings = Path(command[command.index("--root") + 1]) / "settings.yaml"
                 staged.append(settings.read_text(encoding="utf-8"))
                 return failed if len(staged) == 1 else done
 
             with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
                  patch.dict("os.environ", {"GRAPHRAG_QUERY_FALLBACK_MODELS": "seller-b/deepseek-flash"}), \
-                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", side_effect=run), \
+                 patch("app.skill_runtime.student_qa.regulations.graphrag_adapter._run_cancellable", side_effect=run), \
                  self.assertLogs("app.skill_runtime.student_qa.regulations.graphrag_adapter", "WARNING"):
                 self.assertEqual(adapter.query("thủ tục?"), ("Nộp tại Ban Đào tạo", None))
         self.assertIn("model: seller-a/deepseek-flash", staged[0])

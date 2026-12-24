@@ -144,9 +144,9 @@ def test_graph_query_runs_the_cli_in_a_child_process(tmp_path):
     adapter = graph_adapter(tmp_path)
     done = subprocess.CompletedProcess([], 0, stdout="Phòng 109 nhà C1\n", stderr="")
     with patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
-         patch("app.skill_runtime.student_qa.regulations.graphrag_adapter.subprocess.run", return_value=done) as run:
+         patch("app.skill_runtime.student_qa.regulations.graphrag_adapter._run_cancellable", return_value=done) as run:
         assert adapter.query("bảo lưu nộp ở đâu") == ("Phòng 109 nhà C1", None)
-    assert run.call_args.kwargs["timeout"] == 45
+    assert run.call_args.args[1] == 45
     assert adapter.warm() is False
 
 

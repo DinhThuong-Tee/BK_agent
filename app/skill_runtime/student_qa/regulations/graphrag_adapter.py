@@ -75,8 +75,8 @@ def fallback_root(root: Path, temp: Path, model: str) -> Path:
 
 
 def _run_cancellable(command: list[str], timeout: float, options: dict) -> subprocess.CompletedProcess:
-    """``subprocess.run`` that also ends the child when the student presses Dừng: a global query left running would
-    go on paying for its model calls."""
+    """``subprocess.run`` that also ends the child when the student presses Dừng: a query left running would go on
+    paying for its model calls and keep its slot."""
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **options) as child:
         deadline = time.monotonic() + timeout
         try:
@@ -174,8 +174,7 @@ class MicrosoftGraphRAGAdapter:
                 # the desktop app runs under pythonw (no console): without this every query opened a terminal window
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
-            completed = (_run_cancellable(command, timeout, options) if whole
-                         else subprocess.run(command, capture_output=True, timeout=timeout, check=False, **options))
+            completed = _run_cancellable(command, timeout, options)
         except subprocess.TimeoutExpired:
             logger.warning("graphrag_query_timeout method=%s seconds=%s", method, timeout)
             return None, self.TIMED_OUT

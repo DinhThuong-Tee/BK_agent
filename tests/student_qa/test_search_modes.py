@@ -199,3 +199,23 @@ def test_router_on_the_overview_and_relationship_questions():
             assert mode.value == row["intent"], row["id"]
         else:
             assert mode not in GRAPH_LED_MODES, row["id"]
+
+
+def test_stop_ends_a_local_query_and_gives_its_slot_back(tmp_path):
+    """The local query ran on, paid, after Dừng: only the global one could be ended (2026-12-25)."""
+    adapter = adapter_in(tmp_path)
+    turn = progress.Turn()
+    turn.stop.set()
+    started = []
+    real = subprocess.Popen
+
+    def popen(command, **options):
+        started.append(real([sys.executable, "-c", "import time; time.sleep(60)"], **options))
+        return started[0]
+
+    with progress.reporting_to(lambda kind, payload: None, turn), \
+         patch.object(MicrosoftGraphRAGAdapter, "_executable", return_value="graphrag"), \
+         patch(f"{ADAPTER}.subprocess.Popen", side_effect=popen), pytest.raises(progress.Stopped):
+        adapter.query("mối liên hệ")
+    assert started[0].wait(timeout=10) is not None
+    assert graphrag_adapter._GRAPH_SLOTS._value == graphrag_adapter.GRAPH_MAX_CONCURRENT

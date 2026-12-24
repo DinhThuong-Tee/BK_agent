@@ -42,6 +42,9 @@ class QuestionRouter:
         "nộp cho", "đơn vị nào", "chuẩn bị gì", "cần chuẩn bị", "cần kiểm tra", "kiểm tra những gì",
         "tính thế nào", "được tính", "chấm thế nào", "ra sao", "thế nào là", "làm gì", "học phần nào", "khóa nào",
         "áp dụng cho", "được miễn", "đạt chuẩn",
+        # A noun phrase the agent loop's model writes as its query ("Chuẩn ngoại ngữ đầu ra K68 theo tín chỉ") names a
+        # concrete requirement: it paid for GraphRAG and about 30 s (2026-12-24).
+        "đầu ra", "chuẩn ngoại ngữ", "chuẩn tiếng anh", "yêu cầu ngoại ngữ",
     )
     # A picture of a whole area: GraphRAG global search over the community reports.
     _overview = _words(

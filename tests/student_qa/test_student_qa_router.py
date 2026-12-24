@@ -36,6 +36,10 @@ CASES = [
     ("HUST Placement Test của K71 để làm gì và kiểm tra những kỹ năng nào?", LINEAR),
     ("Có chứng chỉ tiếng Anh rồi thì có tự động được miễn học phần ngoại ngữ không?", LINEAR),
     ("Chứng chỉ tiếng Nhật N3 của em đã đạt chuẩn ngoại ngữ đầu ra chưa?", LINEAR),
+    # Noun phrases the agent loop's model writes as its query for one part of a question (2026-12-24).
+    ("Chuẩn ngoại ngữ đầu ra K68 theo tín chỉ", LINEAR),
+    ("Quy định chuẩn tiếng Anh đầu ra K68 chương trình chuẩn", LINEAR),
+    ("Quy định đầu ra tiếng anh?", LINEAR),
     # Relating or synthesising: add GraphRAG to the direct sources.
     ("So sánh bảo lưu và thôi học", HYBRID),
     ("Vì sao em bị cảnh báo học tập?", HYBRID),

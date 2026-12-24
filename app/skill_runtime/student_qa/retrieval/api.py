@@ -132,6 +132,31 @@ def recent_search(query: str):
         return kept[1]
 
 
+def merged_searches(searches: list):
+    """Several searches as one, for a question of several parts: the first with a cited passage keeps its GraphRAG
+    summary and status; the passages and citations the others add follow its own. Their summaries are left out
+    (never a source)."""
+    from app.skill_runtime.student_qa.regulations.search import GRAPH_HEADER
+
+    base = next((searched for searched in searches if searched.retrieval.linear), searches[0])
+    evidence, header, graph = base.context.partition(GRAPH_HEADER)
+    blocks = [block.strip() for block in _BLOCK.split(evidence) if block.strip()]
+    citations = list(base.citations)
+    known = {citation.id for citation in citations}
+    for searched in searches:
+        if searched is base or not searched.retrieval.linear:
+            continue
+        for block in _BLOCK.split(searched.context.partition(GRAPH_HEADER)[0]):
+            if block.strip() and block.strip() not in blocks:
+                blocks.append(block.strip())
+        for citation in searched.citations:
+            if citation.id not in known:
+                citations.append(citation)
+                known.add(citation.id)
+    context = '\n\n'.join([*blocks, *([header + graph] if header else [])])
+    return base.model_copy(update={"context": context, "citations": citations})
+
+
 # --- the agent loop's search_regulations tool (app/skill_runtime/student_qa/agent_tools.py) ---------------------------
 
 def prefetch(query: str) -> None:
