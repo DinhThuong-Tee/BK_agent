@@ -1,0 +1,40 @@
+{"id": "tl001", "text": "GPA kỳ vừa rồi của mình là bao nhiêu", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl002", "text": "Cho mình xem CPA hiện tại", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl003", "text": "diem cac mon cua minh the nao roi", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl004", "text": "Chương trình đào tạo của mình còn những học phần nào chưa học", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl005", "text": "Mình tích lũy được bao nhiêu tín chỉ rồi", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl006", "text": "Đọc giúp mình bảng điểm trên ctt-sis", "expect": "academic-progress", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl007", "text": "Lớp 158932 học phòng nào, thứ mấy", "expect": "timetable-lookup", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl008", "text": "IT4995 kỳ này mở những lớp nào", "expect": "timetable-lookup", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl009", "text": "Thời khóa biểu của mình trên QLĐT tuần này", "expect": "timetable-lookup", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl010", "text": "Xuất lịch học của mình ra tệp ics", "expect": "timetable-lookup", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl011", "text": "Sửa lịch học đã lưu cho khớp với QLĐT", "expect": "timetable-lookup", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl012", "text": "Xếp giúp mình các lớp MI1121, PH1120, IT2030 không trùng giờ, nghỉ thứ 7", "expect": "academic-registration", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl013", "text": "Hủy lớp 158932 giúp mình", "expect": "academic-registration", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl014", "text": "Đăng ký học phần IT4062 trên ctt-sis cho mình", "expect": "academic-registration", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl015", "text": "Chỉ đường từ cổng Trần Đại Nghĩa tới nhà C7", "expect": "wayfinding", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl016", "text": "Dẫn mình tới thư viện Tạ Quang Bửu từ D9", "expect": "wayfinding", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl017", "text": "Mai mình rảnh những khung nào", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl018", "text": "Chiều thứ 5 tuần sau mình có vướng gì không", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl019", "text": "Dời buổi họp nhóm tối mai sang 21h", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl020", "text": "Xóa lịch đi khám răng tuần sau", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl021", "text": "Lịch nào của mình chưa có trên Google", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl022", "text": "Nhắc mình gọi điện cho mẹ lúc 8h tối mai", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl023", "text": "Tìm 2 tiếng trống tối tuần sau rồi đặt buổi làm bài tập lớn giúp mình", "expect": "personal-calendar", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl024", "text": "Lên kế hoạch ôn thi 4 môn cuối kỳ cho mình", "expect": "exam-planning", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl025", "text": "Chia giờ ôn Giải tích, Vật lý và Xác suất từ giờ tới hôm thi", "expect": "exam-planning", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl026", "text": "Viết email xin thầy gia hạn nộp báo cáo tới thứ 6, địa chỉ thay@example.com", "expect": "student-requests", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl027", "text": "Mình muốn làm đơn xin hoãn thi", "expect": "student-requests", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl028", "text": "Kết nối hộp thư Gmail để gửi đơn", "expect": "connections", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl029", "text": "Bỏ liên kết Google Calendar đi", "expect": "connections", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl030", "text": "Mở danh sách dự án học tập", "expect": "study-projects", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl031", "text": "Bật tắt skill mở rộng ở chỗ nào trong app", "expect": "custom-skills", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl032", "text": "Điểm rèn luyện dưới 50 thì bị sao", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl033", "text": "Học cải thiện có bị giới hạn số lần không", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl034", "text": "Thẻ sinh viên mất thì làm lại ở đâu", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl035", "text": "nghi hoc 1 ky co can xin phep khong", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl036", "text": "Xin bảng điểm có dấu ở đâu", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl037", "text": "Thủ tục chuyển ngành gồm mấy bước", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl038", "text": "Vắng thi có lý do thì xử lý thế nào", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl039", "text": "Học bổng khuyến khích tính theo điểm nào", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}
+{"id": "tl040", "text": "Nhà D3 thuộc khu nào của trường", "expect": "student-qa", "source": "claude 2026-12-25", "why": "do Claude soạn và gắn nhãn trước khi đo"}

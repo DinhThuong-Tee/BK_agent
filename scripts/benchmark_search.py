@@ -6,6 +6,10 @@ retrieval  hit@k of BM25, E5 and linear on the labelled questions. Free. "bm25" 
 generate   answers of BM25, E5 and GraphRAG global (PAID: needs --paid). Linear, local and hybrid answers already exist
            in evals/report (benchmark_answers_20261220_scope.json and benchmark_answers_20261223_graph.json).
            Every answer is kept in reports/eval_runs/benchmark_search.cache.jsonl and never paid for twice.
+           local_app and global_app are the application's own local and global modes (GraphRAG leads, the answer cites
+           passages), with the application's limits (45 s, 100 s); a question GraphRAG did not answer in time is
+           answered as linear, as in the application, and counted (``graph_used``).
+Grading and the report: scripts/benchmark_search_judge.py.
 
     .venv\\Scripts\\python.exe -X utf8 scripts/benchmark_search.py retrieval
     .venv\\Scripts\\python.exe -X utf8 scripts/benchmark_search.py generate --methods bm25,e5,global --paid
@@ -31,6 +35,7 @@ from scripts import benchmark_retrieval as retrieval  # noqa: E402
 
 CACHE = answers.OUT / "benchmark_search.cache.jsonl"
 TOP_K = 6
+APP_MODES = ("local_app", "global_app")
 
 
 class Searchers:
@@ -90,6 +95,39 @@ class Searchers:
         return {"text": response.answer, "generated_by": response.generated_by,
                 "latency_ms": round((time.perf_counter() - started) * 1000, 1),
                 "input_tokens": record.get("input_tokens", 0), "output_tokens": record.get("output_tokens", 0)}
+
+
+class AppModes:
+    """The application's answer with one mode forced: "local_app" and "global_app"."""
+
+    def __init__(self) -> None:
+        from app.core.settings import AppSettings
+        from app.skill_runtime.student_qa.regulations import graphrag_adapter
+        from app.skill_runtime.student_qa.service import StudentAdvisoryService
+        import app.skill_runtime.student_qa.service as service_module
+
+        service_module.OpenAI = answers._capturing_openai()
+        graphrag_adapter.GRAPH_QUEUE_SECONDS = 600  # a question waits for a slot here instead of losing GraphRAG
+        self.service = StudentAdvisoryService(AppSettings(graph_enabled=True))
+        self.model = self.service.config.advisory_model
+        if not self.service.retriever.warm():
+            raise SystemExit("the E5 vector index is unavailable")
+
+    def answer(self, method: str, question: str) -> dict:
+        from app.schemas import RetrievalMode
+
+        record: dict = {}
+        answers._CALL.record = record
+        started = time.perf_counter()
+        try:
+            response = self.service.answer(question, RetrievalMode(method.removesuffix("_app")))
+        finally:
+            answers._CALL.record = None
+        return {"text": response.answer, "generated_by": response.generated_by,
+                "latency_ms": round((time.perf_counter() - started) * 1000, 1),
+                "input_tokens": record.get("input_tokens", 0), "output_tokens": record.get("output_tokens", 0),
+                "graph_used": response.retrieval.graph, "graph_message": response.retrieval.graph_message,
+                "mode": response.retrieval.selected_mode.value, "citations": len(response.citations)}
 
 
 class GlobalSearch:
@@ -196,7 +234,8 @@ def run_generate(methods: list[str], ids: set[str] | None, workers: int, global_
         cache.data = done_before | cache.data
     errors = Errors()
     logging.getLogger("graphrag").addHandler(errors)
-    searchers = Searchers() if set(methods) - {"global"} else None
+    searchers = Searchers() if set(methods) & {"bm25", "e5"} else None
+    modes = AppModes() if set(methods) & set(APP_MODES) else None
     graph = GlobalSearch(global_model) if "global" in methods else None
     if graph:
         print("global model:", graph.model, file=sys.stderr)
@@ -216,7 +255,7 @@ def run_generate(methods: list[str], ids: set[str] | None, workers: int, global_
                     print(f"{case['id']}: {failed} errors, not kept: {errors.last}", file=sys.stderr, flush=True)
                     return
             else:
-                result = searchers.answer(method, case["question"])
+                result = (modes if method in APP_MODES else searchers).answer(method, case["question"])
                 if result["generated_by"] == "grounded-fallback":
                     print(f"{case['id']}: the model did not answer, not kept", file=sys.stderr)
                     return
@@ -224,8 +263,8 @@ def run_generate(methods: list[str], ids: set[str] | None, workers: int, global_
             print(f"{method} {case['id']} in={result['input_tokens']:,} out={result['output_tokens']:,} "
                   f"calls={result.get('llm_calls', 1)} s={result['latency_ms'] / 1000:.0f}", file=sys.stderr, flush=True)
 
-        # One global question at a time: each already sends many requests at once.
-        with ThreadPoolExecutor(max_workers=1 if method == "global" else workers) as pool:
+        # One global question at a time: each already sends many requests at once. The app allows two local ones.
+        with ThreadPoolExecutor(max_workers={"global": 1, "global_app": 1, "local_app": 2}.get(method, workers)) as pool:
             list(pool.map(one, cases))
         done = [cache.get(f"answer:{method}:{case['set']}:{case['id']}") for case in cases]
         done = [answer for answer in done if answer]
@@ -248,7 +287,7 @@ def main() -> None:
     if not args.paid:
         parser.error("generate calls paid models: pass --paid")
     methods = args.methods.split(",")
-    if set(methods) - {"bm25", "e5", "global"}:
+    if set(methods) - {"bm25", "e5", "global", *APP_MODES}:
         parser.error("unknown method")
     run_generate(methods, set(args.ids.split(",")) if args.ids else None, args.workers,
                  args.global_model, args.shard)

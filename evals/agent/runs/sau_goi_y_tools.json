@@ -1,0 +1,1249 @@
+{
+  "started": "2026-12-25T01:43:57",
+  "part": "choice",
+  "limit": null,
+  "start": 0,
+  "choice": {
+    "rows": [
+      {
+        "id": "tl001",
+        "text": "GPA kỳ vừa rồi của mình là bao nhiêu",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 5.05,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 4.24,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_gpa",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl002",
+        "text": "Cho mình xem CPA hiện tại",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "graph_query",
+          "got": "study-profile",
+          "seconds": 2.86,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.69,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_gpa",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl003",
+        "text": "diem cac mon cua minh the nao roi",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 3.32,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_marks",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl004",
+        "text": "Chương trình đào tạo của mình còn những học phần nào chưa học",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 2.64,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 1.55,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_program",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl005",
+        "text": "Mình tích lũy được bao nhiêu tín chỉ rồi",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 1.58,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_gpa",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl006",
+        "text": "Đọc giúp mình bảng điểm trên ctt-sis",
+        "expect": "academic-progress",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 1.85,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.06,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__academic__get_marks",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "academic-progress",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl007",
+        "text": "Lớp 158932 học phòng nào, thứ mấy",
+        "expect": "timetable-lookup",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 1.95,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.04,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__read_timetable",
+          "arguments": {
+            "query": "158932"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "timetable-lookup",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl008",
+        "text": "IT4995 kỳ này mở những lớp nào",
+        "expect": "timetable-lookup",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.97,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__read_timetable",
+          "arguments": {
+            "query": "IT4995"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "timetable-lookup",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl009",
+        "text": "Thời khóa biểu của mình trên QLĐT tuần này",
+        "expect": "timetable-lookup",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "error",
+          "got": "<error KeyError>",
+          "error": "'timetable'",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.01,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__read_portal_timetable",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "timetable-lookup",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl010",
+        "text": "Xuất lịch học của mình ra tệp ics",
+        "expect": "timetable-lookup",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "error",
+          "got": "<error KeyError>",
+          "error": "'timetable'",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 3.1,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "export_class_calendar",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "timetable-lookup",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl011",
+        "text": "Sửa lịch học đã lưu cho khớp với QLĐT",
+        "expect": "timetable-lookup",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 2.06,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.28,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__read_portal_timetable",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "timetable-lookup",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl012",
+        "text": "Xếp giúp mình các lớp MI1121, PH1120, IT2030 không trùng giờ, nghỉ thứ 7",
+        "expect": "academic-registration",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "class_register",
+          "got": "academic-registration",
+          "seconds": 1.48,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.04,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "academic-registration"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "academic-registration",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl013",
+        "text": "Hủy lớp 158932 giúp mình",
+        "expect": "academic-registration",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "class_register",
+          "got": "academic-registration",
+          "seconds": 1.52,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.61,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__timetable__draft_registration",
+          "arguments": {
+            "kind": "class",
+            "operation": "cancel",
+            "items": [
+              {
+                "class_code": "158932"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "academic-registration",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl014",
+        "text": "Đăng ký học phần IT4062 trên ctt-sis cho mình",
+        "expect": "academic-registration",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "course_register",
+          "got": "academic-registration",
+          "seconds": 4.1,
+          "model_calls": 2,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.77,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "academic-registration"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "academic-registration",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl015",
+        "text": "Chỉ đường từ cổng Trần Đại Nghĩa tới nhà C7",
+        "expect": "wayfinding",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "wayfinding",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.16,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "show_directions",
+          "arguments": {
+            "destination": "nhà C7",
+            "origin": "cổng Trần Đại Nghĩa"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "wayfinding",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl016",
+        "text": "Dẫn mình tới thư viện Tạ Quang Bửu từ D9",
+        "expect": "wayfinding",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 2.37,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 1.62,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "show_directions",
+          "arguments": {
+            "destination": "thư viện Tạ Quang Bửu",
+            "origin": "D9"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "wayfinding",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl017",
+        "text": "Mai mình rảnh những khung nào",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "agent_run",
+          "got": "personal-calendar",
+          "seconds": 1.44,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 3.05,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__find_free_slots",
+          "arguments": {
+            "from_day": "2026-12-26",
+            "to_day": "2026-12-26",
+            "duration_minutes": 30,
+            "window_start": "08:00:00",
+            "window_end": "22:00:00"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl018",
+        "text": "Chiều thứ 5 tuần sau mình có vướng gì không",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.84,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__read_schedule",
+          "arguments": {
+            "from_day": "2026-12-31",
+            "to_day": "2026-12-31"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl019",
+        "text": "Dời buổi họp nhóm tối mai sang 21h",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 1.72,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 3.03,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "update",
+            "query": "họp nhóm",
+            "from_day": "2026-12-26",
+            "to_day": "2026-12-26",
+            "events": [
+              {
+                "title": "Họp nhóm",
+                "day": "2026-12-26",
+                "start": "21:00"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl020",
+        "text": "Xóa lịch đi khám răng tuần sau",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_delete",
+          "got": "personal-calendar",
+          "seconds": 1.51,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.63,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "delete",
+            "query": "đi khám răng",
+            "from_day": "2026-12-28",
+            "to_day": "2027-01-03"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl021",
+        "text": "Lịch nào của mình chưa có trên Google",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_list",
+          "got": "personal-calendar",
+          "seconds": 2.51,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.96,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__reminder_channels",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl022",
+        "text": "Nhắc mình gọi điện cho mẹ lúc 8h tối mai",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "calendar_add",
+          "got": "personal-calendar",
+          "seconds": 4.83,
+          "model_calls": 2,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.66,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__draft_calendar_change",
+          "arguments": {
+            "operation": "add",
+            "events": [
+              {
+                "title": "Gọi điện cho mẹ",
+                "day": "2026-12-26",
+                "start": "20:00",
+                "duration_minutes": 30,
+                "category": "personal",
+                "event_kind": "appointment"
+              }
+            ]
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl023",
+        "text": "Tìm 2 tiếng trống tối tuần sau rồi đặt buổi làm bài tập lớn giúp mình",
+        "expect": "personal-calendar",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "agent_run",
+          "got": "personal-calendar",
+          "seconds": 2.83,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.28,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__calendar__find_free_slots",
+          "arguments": {
+            "from_day": "2026-12-28",
+            "to_day": "2027-01-03",
+            "duration_minutes": 120,
+            "window_start": "18:00:00",
+            "window_end": "22:00:00",
+            "strategy": "earliest"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "personal-calendar",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl024",
+        "text": "Lên kế hoạch ôn thi 4 môn cuối kỳ cho mình",
+        "expect": "exam-planning",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "agent_run",
+          "got": "personal-calendar",
+          "seconds": 1.51,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.56,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "exam-planning"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "exam-planning",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl025",
+        "text": "Chia giờ ôn Giải tích, Vật lý và Xác suất từ giờ tới hôm thi",
+        "expect": "exam-planning",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "clarify",
+          "got": "ask",
+          "seconds": 1.74,
+          "model_calls": 1,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.49,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "skill_view",
+          "arguments": {
+            "skill": "exam-planning"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "exam-planning",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl026",
+        "text": "Viết email xin thầy gia hạn nộp báo cáo tới thứ 6, địa chỉ thay@example.com",
+        "expect": "student-requests",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 4.51,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "compose_message",
+          "arguments": {
+            "to": "[email đã che]",
+            "subject": "Xin gia hạn nộp báo cáo môn học",
+            "body": "Kính gửi thầy,\n\nEm là Đinh Văn Thượng, sinh viên Đại học Bách khoa Hà Nội. Em viết email này để xin thầy cho em được gia hạn nộp báo cáo môn học đến thứ Sáu tuần này (ngày 01/01/2027).\n\nEm xin lỗi vì đã không hoàn thành báo cáo đúng hạn ban đầu. Em sẽ cố gắng hoàn thiện và nộp báo cáo đầy đủ vào thời hạn xin gia hạn ở trên.\n\nEm cảm ơn thầy đã xem xét và mong nhận được sự chấp thuận của thầy.\n\nTrân trọng,\nĐinh Văn Thượng"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl027",
+        "text": "Mình muốn làm đơn xin hoãn thi",
+        "expect": "student-requests",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-requests",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 3.29,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_request_form",
+          "arguments": {
+            "topic": "xin hoãn thi"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-requests",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl028",
+        "text": "Kết nối hộp thư Gmail để gửi đơn",
+        "expect": "connections",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "error",
+          "got": "<error KeyError>",
+          "error": "'mailbox'",
+          "model_calls": 0,
+          "right": false
+        },
+        "on": {
+          "seconds": 2.38,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_connections",
+          "arguments": {
+            "page": "mailbox"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "connections",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl029",
+        "text": "Bỏ liên kết Google Calendar đi",
+        "expect": "connections",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "google_connect",
+          "got": "connections",
+          "seconds": 1.31,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.12,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_connections",
+          "arguments": {
+            "page": "connections"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "connections",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl030",
+        "text": "Mở danh sách dự án học tập",
+        "expect": "study-projects",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "study-projects",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.53,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_projects",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "study-projects",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl031",
+        "text": "Bật tắt skill mở rộng ở chỗ nào trong app",
+        "expect": "custom-skills",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "custom-skills",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.77,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "open_skills",
+          "arguments": {},
+          "plan": [],
+          "parallel": [],
+          "got": "custom-skills",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl032",
+        "text": "Điểm rèn luyện dưới 50 thì bị sao",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.86,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Điểm rèn luyện dưới 50 thì bị sao, bị xử lý thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl033",
+        "text": "Học cải thiện có bị giới hạn số lần không",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.26,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Học cải thiện có bị giới hạn số lần không?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl034",
+        "text": "Thẻ sinh viên mất thì làm lại ở đâu",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.76,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Thẻ sinh viên bị mất thì làm lại ở đâu, thủ tục cấp lại thẻ sinh viên như thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl035",
+        "text": "nghi hoc 1 ky co can xin phep khong",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.66,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Sinh viên nghỉ học một kỳ có cần xin phép không, thủ tục xin nghỉ học tạm thời thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl036",
+        "text": "Xin bảng điểm có dấu ở đâu",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 3.01,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Sinh viên xin bảng điểm có dấu (bảng điểm chính thức) ở đâu, thủ tục thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl037",
+        "text": "Thủ tục chuyển ngành gồm mấy bước",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 3.14,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.73,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Thủ tục chuyển ngành gồm mấy bước?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl038",
+        "text": "Vắng thi có lý do thì xử lý thế nào",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.47,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Vắng thi có lý do thì xử lý thế nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl039",
+        "text": "Học bổng khuyến khích tính theo điểm nào",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "code",
+          "got": "student-qa",
+          "model_calls": 0,
+          "right": true
+        },
+        "on": {
+          "seconds": 2.4,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Học bổng khuyến khích tính theo điểm nào?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      },
+      {
+        "id": "tl040",
+        "text": "Nhà D3 thuộc khu nào của trường",
+        "expect": "student-qa",
+        "source": "claude 2026-12-25",
+        "why": "do Claude soạn và gắn nhãn trước khi đo",
+        "off": {
+          "how": "intent_model",
+          "action": "advisory",
+          "got": "student-qa",
+          "seconds": 2.89,
+          "model_calls": 1,
+          "right": true
+        },
+        "on": {
+          "seconds": 1.9,
+          "status_code": 200,
+          "how": "agent_model",
+          "tool": "mcp__documents__search_regulations",
+          "arguments": {
+            "query": "Nhà D3 thuộc khu nào của trường Đại học Bách khoa Hà Nội?"
+          },
+          "plan": [],
+          "parallel": [],
+          "got": "student-qa",
+          "model_calls": 1,
+          "right": true
+        }
+      }
+    ],
+    "summary": {
+      "cases": 40,
+      "skipped": 0,
+      "off": {
+        "right": 23,
+        "rate": 0.575,
+        "model_calls": 23,
+        "errors": 3
+      },
+      "on": {
+        "right": 40,
+        "rate": 1.0,
+        "model_calls": 40,
+        "errors": 0
+      },
+      "by_expected": {
+        "academic-progress": {
+          "total": 6,
+          "off": 0,
+          "on": 6
+        },
+        "academic-registration": {
+          "total": 3,
+          "off": 3,
+          "on": 3
+        },
+        "connections": {
+          "total": 2,
+          "off": 1,
+          "on": 2
+        },
+        "custom-skills": {
+          "total": 1,
+          "off": 1,
+          "on": 1
+        },
+        "exam-planning": {
+          "total": 2,
+          "off": 0,
+          "on": 2
+        },
+        "personal-calendar": {
+          "total": 7,
+          "off": 5,
+          "on": 7
+        },
+        "student-qa": {
+          "total": 9,
+          "off": 9,
+          "on": 9
+        },
+        "student-requests": {
+          "total": 2,
+          "off": 2,
+          "on": 2
+        },
+        "study-projects": {
+          "total": 1,
+          "off": 1,
+          "on": 1
+        },
+        "timetable-lookup": {
+          "total": 5,
+          "off": 0,
+          "on": 5
+        },
+        "wayfinding": {
+          "total": 2,
+          "off": 1,
+          "on": 2
+        }
+      },
+      "on_tools": {
+        "mcp__academic__get_gpa": 3,
+        "mcp__academic__get_marks": 2,
+        "mcp__academic__get_program": 1,
+        "mcp__timetable__read_timetable": 2,
+        "mcp__timetable__read_portal_timetable": 2,
+        "export_class_calendar": 1,
+        "skill_view": 4,
+        "mcp__timetable__draft_registration": 1,
+        "show_directions": 2,
+        "mcp__calendar__find_free_slots": 2,
+        "mcp__calendar__read_schedule": 1,
+        "mcp__calendar__draft_calendar_change": 3,
+        "mcp__calendar__reminder_channels": 1,
+        "compose_message": 1,
+        "open_request_form": 1,
+        "open_connections": 2,
+        "open_projects": 1,
+        "open_skills": 1,
+        "mcp__documents__search_regulations": 9
+      }
+    }
+  },
+  "finished": "2026-12-25T01:46:25"
+}

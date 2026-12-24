@@ -450,6 +450,7 @@ def main() -> int:
     parser.add_argument("--start", type=int, default=0,
                         help="choice: skip the first N cases (go on after a run that stopped; numbering stays the same)")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--cases", type=Path, help="choice: another case file in the same format")
     args = parser.parse_args()
     if not args.with_model:
         parser.error("--with-model is required: this eval calls the configured (paid) models")
@@ -472,7 +473,7 @@ def main() -> int:
         stack.enter_context(patch.dict(server_link._state, {"client": server}))
         client = stack.enter_context(TestClient(app))
         if args.part in {"choice", "both"}:
-            report["choice"] = run_choice(client, load(CHOICE_CASES)[args.start:][:args.limit], calls, args.start)
+            report["choice"] = run_choice(client, load(args.cases or CHOICE_CASES)[args.start:][:args.limit], calls, args.start)
         if args.part in {"qa", "both"}:
             report["qa"] = run_qa(client, load(QA_CASES)[::max(1, args.every)][:args.limit], calls)
     report["finished"] = datetime.now().isoformat(timespec="seconds")

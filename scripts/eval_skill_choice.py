@@ -31,7 +31,8 @@ from skills import registry  # noqa: E402
 DEFAULT_CASES = ROOT / "evals" / "agent" / "skill_choice.jsonl"
 # The labels of the keyword routes (evals/routing/README.md) and the skill that owns each.
 KEYWORD_SKILL = {"connections": "connections", "skills": "custom-skills", "projects": "study-projects",
-                 "form": "student-requests", "wayfinding": "wayfinding"}
+                 "form": "student-requests", "wayfinding": "wayfinding",
+                 "timetable": "timetable-lookup", "mailbox": "connections"}
 
 
 def load(path: Path) -> list[dict]:

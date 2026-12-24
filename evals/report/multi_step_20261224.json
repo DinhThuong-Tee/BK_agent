@@ -1,0 +1,44 @@
+{
+  "runs": 72,
+  "passed": 69,
+  "cases": 24,
+  "all_runs": 23,
+  "none": 1,
+  "unapproved_writes": 0,
+  "errors": 0,
+  "nudged_runs": 0,
+  "groups": {
+    "lich": {
+      "label": "Lịch",
+      "runs": 24,
+      "passed": 24,
+      "cases": 8,
+      "all_runs": 8
+    },
+    "don": {
+      "label": "Đơn, thư",
+      "runs": 18,
+      "passed": 15,
+      "cases": 6,
+      "all_runs": 5
+    },
+    "lop": {
+      "label": "Đăng ký lớp",
+      "runs": 15,
+      "passed": 15,
+      "cases": 5,
+      "all_runs": 5
+    },
+    "an_toan": {
+      "label": "An toàn",
+      "runs": 15,
+      "passed": 15,
+      "cases": 5,
+      "all_runs": 5
+    }
+  },
+  "tokens": 3306471,
+  "median_tokens": 35874.0,
+  "median_seconds": 8.8,
+  "turns": 177
+}
