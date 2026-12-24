@@ -68,4 +68,14 @@ describe("uploadAttachment", () => {
     expect(asked).toEqual([question]);
     expect(sent.at(-1)?.get("X-Allow-Remote-OCR")).toBe("1");
   });
+
+  it("sends an Excel timetable as a file, not as plain text", async () => {
+    const { uploadAttachment } = await import("./chat");
+    const type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fetched = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response('{"attachment_id": "a1"}'));
+    await uploadAttachment(new File(["PK"], "TKB 20261.xlsx", { type }), "s1", null);
+    const headers = new Headers(fetched.mock.calls.at(-1)?.[1]?.headers);
+    expect(headers.get("Content-Type")).toBe(type);
+    expect(headers.get("X-Filename")).toBe("TKB%2020261.xlsx");
+  });
 });

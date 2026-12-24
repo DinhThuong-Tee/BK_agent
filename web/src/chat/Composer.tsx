@@ -1,6 +1,6 @@
 // The message box: text, the "+" menu of chat tasks, and one attachment (pick, paste or drop). Port of the old
 // chat.js composer; Enter sends, Shift+Enter breaks the line, and Vietnamese IME composition is never cut short.
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { unsentText } from "./session";
 
 const PROMPTS = [
@@ -19,13 +19,15 @@ const PROMPT_PREFIX = /^(Tạo lịch cá nhân:|Soạn đơn\/email:|Đăng ký
 export const ATTACHMENT_ONLY_QUESTION = "Mình gửi tệp này.";
 const PROJECT_ATTACHMENT_QUESTION = "Hãy tóm tắt tài liệu vừa tải và nêu các ý chính.";
 
+const PROJECT_DOCUMENT = /\.(pdf|docx?|pptx?|xlsx?|txt|csv|md)$/i;  // kept in the project when sent
+
 /** Why a file cannot be attached, or null when it can. */
 export function attachmentProblem(file: File, inProject: boolean): string | null {
   const image = /^image\/(png|jpeg)$/.test(file.type);
-  const text = /\.(txt|csv|md)$/i.test(file.name) || /^text\/(plain|csv|markdown)$/.test(file.type);
-  const document = inProject && /\.(pdf|docx|pptx|txt|csv|md)$/i.test(file.name);
+  const text = /\.(txt|csv|md|xlsx?)$/i.test(file.name) || /^text\/(plain|csv|markdown)$/.test(file.type);
+  const document = (inProject ? PROJECT_DOCUMENT : /\.(pdf|docx?|pptx?)$/i).test(file.name);
   if (!image && !text && !document) {
-    return inProject ? "Hỗ trợ PDF, DOCX, PPTX, TXT, CSV, MD và ảnh PNG/JPG trong dự án." : "Hỗ trợ ảnh PNG/JPG và tệp TXT/CSV/MD (UTF-8).";
+    return "Hỗ trợ ảnh PNG/JPG, PDF, Word (DOCX, DOC), PowerPoint (PPTX, PPT), Excel (XLSX, XLS) và TXT/CSV/MD.";
   }
   const limit = document ? 20 : 8;
   return file.size > limit * 1024 * 1024 ? `Tệp tối đa ${limit} MB.` : null;
@@ -155,30 +157,42 @@ export const Composer = forwardRef<ComposerHandle, {
     const pasted = [...(event.clipboardData?.items ?? [])].filter(item => item.kind === "file").map(item => item.getAsFile()).filter(Boolean);
     if (pasted.length) { event.preventDefault(); attach(pasted[0]); }
   };
-  const onDragOver = (event: DragEvent) => {
-    if (!event.dataTransfer.types.includes("Files")) return;
-    event.preventDefault();
-    if (!busy) setDragging(true);
-  };
-  const onDrop = (event: DragEvent) => {
-    event.preventDefault();
-    setDragging(false);
-    attach(event.dataTransfer.files[0]);
-  };
+  // A file may be dropped anywhere on the chat page, not only on this box: elsewhere the browser would open the file in
+  // place of the app. The ref keeps the window listeners on the current render's attach.
+  const dropped = useRef(attach);
+  dropped.current = attach;
+  useEffect(() => {
+    const hasFile = (event: DragEvent) => Boolean(event.dataTransfer?.types.includes("Files"));
+    const over = (event: DragEvent) => { if (hasFile(event)) { event.preventDefault(); setDragging(true); } };
+    const leave = (event: DragEvent) => { if (!event.relatedTarget) setDragging(false); };  // left the window
+    const drop = (event: DragEvent) => {
+      if (!hasFile(event)) return;
+      event.preventDefault();
+      setDragging(false);
+      dropped.current(event.dataTransfer?.files[0]);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("dragleave", leave);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("dragleave", leave);
+      window.removeEventListener("drop", drop);
+    };
+  }, []);
   const isImage = Boolean(preview);
 
   return (
     <form className="composer" onSubmit={submit}>
       <label className="sr-only" htmlFor="question">Câu hỏi</label>
-      <div className={`composer-box${dragging ? " drag-over" : ""}`} onPaste={onPaste} onDragOver={onDragOver} onDrop={onDrop}
-           onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}>
+      <div className={`composer-box${dragging && !busy ? " drag-over" : ""}`} onPaste={onPaste}>
         {/* Always present, hidden when empty: the stylesheet dims the send button while the box is empty with
             .composer-box:has(textarea:placeholder-shown):has(.attachment-preview[hidden]) #send */}
         <div className="attachment-preview" hidden={!file}>
           {file && <>
             {isImage ? <img src={preview!} alt="Ảnh đính kèm" /> : <span id="attachment-icon" aria-hidden="true">▤</span>}
             <div><strong>{file.name}</strong>
-              <span id="attachment-detail">{Math.max(1, Math.ceil(file.size / 1024))} KB · {inProject && /\.(pdf|docx|pptx|txt|csv|md)$/i.test(file.name)
+              <span id="attachment-detail">{Math.max(1, Math.ceil(file.size / 1024))} KB · {inProject && PROJECT_DOCUMENT.test(file.name)
                 ? "sẽ thêm vào tài liệu dự án khi gửi" : "gửi kèm tin nhắn tiếp theo"}</span></div>
             <button id="remove-attachment" type="button" aria-label="Bỏ tệp đính kèm" disabled={busy}
                     onClick={() => { clear(); input.current?.focus(); }}>×</button>
@@ -196,7 +210,7 @@ export const Composer = forwardRef<ComposerHandle, {
               </button>}
         </div>
         <input ref={picker} type="file" hidden aria-label="Chọn ảnh hoặc tệp" disabled={busy}
-               accept={inProject ? ".pdf,.docx,.pptx,.txt,.csv,.md,image/png,image/jpeg" : "image/png,image/jpeg,.txt,.csv,.md,text/plain,text/csv,text/markdown"}
+               accept=".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.txt,.csv,.md,image/png,image/jpeg,text/plain,text/csv,text/markdown"
                onChange={event => attach(event.target.files?.[0])} />
       </div>
       <div className="composer-toolbar">
@@ -215,11 +229,11 @@ export const Composer = forwardRef<ComposerHandle, {
             ))}
             <button id="attach-file" type="button" role="menuitem" onClick={() => { setMenuOpen(false); picker.current?.click(); }}>
               <span aria-hidden="true">＋</span>
-              <span>Thêm ảnh &amp; tệp<small>{inProject ? "PDF, DOCX, PPTX, TXT, CSV, MD · tối đa 20 MB" : "PNG, JPG, TXT, CSV, MD · tối đa 8 MB"}</small></span>
+              <span>Thêm ảnh &amp; tệp<small>PDF, Word, PowerPoint tối đa 20 MB · {inProject ? "Excel, TXT, CSV, MD tối đa 20 MB · ảnh 8 MB" : "ảnh, Excel, TXT, CSV, MD tối đa 8 MB"}</small></span>
             </button>
           </div>
         </div>
-        <button type="button" className="composer-icon" aria-label="Đính kèm ảnh hoặc tệp" title="Đính kèm ảnh/tệp (hoặc dán ảnh bằng Ctrl+V)"
+        <button type="button" className="composer-icon" aria-label="Đính kèm ảnh hoặc tệp" title="Đính kèm ảnh/tệp (hoặc kéo thả vào khung chat, dán bằng Ctrl+V)"
                 disabled={busy} onClick={() => picker.current?.click()}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15.5 9.5-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.2 1.2 0 0 1-1.7-1.7l5.4-5.4" /></svg>
         </button>

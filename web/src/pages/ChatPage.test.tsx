@@ -292,6 +292,18 @@ describe("ChatPage after a reload or a move", () => {
     vi.unstubAllGlobals();
   });
 
+  it("takes a file dropped anywhere on the page, not only on the message box", async () => {
+    server(() => new Response(JSON.stringify(answer("ok"))));
+    render(<ChatPage />);
+    await answered("Bản nháp mới");
+    const dataTransfer = { types: ["Files"], files: [new File(["PK"], "TKB20262.xlsx")] };
+    const messages = screen.getAllByText("Bản nháp mới")[0];
+    expect(fireEvent.dragOver(messages, { dataTransfer })).toBe(false);  // false: the browser does not open the file itself
+    expect(fireEvent.drop(messages, { dataTransfer })).toBe(false);
+    expect(await screen.findByText("TKB20262.xlsx")).toBeTruthy();
+    expect(fireEvent.drop(messages, { dataTransfer: { types: ["text/plain"], files: [] } })).toBe(true);  // dragged text is left alone
+  });
+
   it("stops an upload with Dừng and gives the question back with its file (F077)", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = String(input);

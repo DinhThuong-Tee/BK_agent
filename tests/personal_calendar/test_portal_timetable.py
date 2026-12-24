@@ -24,6 +24,7 @@ from app.skill_runtime.academic_registration import qldt_portal
 from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.personal_calendar.task_calendar import CLASS_REFRESH_QLDT
 from app.skill_runtime.timetable_lookup import agent_tools, portal_timetable
+from mcp_servers.services.timetable_lookup import compare
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 12, 9, 8, 0, tzinfo=TZ)
@@ -49,6 +50,7 @@ READ = {"status": "finished", "headers": HEADERS, "rows": ROWS, "paged": False}
 def clock(monkeypatch):
     portal_timetable._last.clear()
     monkeypatch.setattr(portal_timetable, "now_local", lambda: NOW)
+    monkeypatch.setattr(compare, "now_local", lambda: NOW)   # the refresh of saved classes reads it (task_refresh)
     monkeypatch.setattr("app.core.tasks.task_agent.now_local", lambda: NOW)
     yield
     portal_timetable._last.clear()

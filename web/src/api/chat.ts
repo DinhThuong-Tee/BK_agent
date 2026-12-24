@@ -185,16 +185,17 @@ export const loadHistory = (sessionId: string, projectId: string | null) =>
 export const REMOTE_OCR_DECLINED = "Chưa gửi ảnh ra ngoài. Bạn có thể nhập nội dung bằng văn bản.";
 
 /**
- * Upload one attachment. Outside a project only PNG/JPEG images and UTF-8 text are read; in a project the document
- * is also saved to it. When this computer cannot read an image itself the server answers 428 with a question
+ * Upload one attachment. Images, PDF, Word, PowerPoint, Excel and UTF-8 text are read (outside a project the
+ * server keeps the term's timetable file: ``timetable``); in a project the document is also saved to it. When this computer cannot read an image itself the server answers 428 with a question
  * (send it to the outside vision service?): ``confirmRemote`` asks the student, and only a yes resends it with
  * X-Allow-Remote-OCR (plan item R6).
  */
 export async function uploadAttachment(file: File, sessionId: string, projectId: string | null,
                                        confirmRemote: (question: string) => boolean | Promise<boolean> = () => false, signal?: AbortSignal) {
-  const type = projectId ? file.type || "application/octet-stream"
+  const type = projectId || /\.(xlsx?|docx?|pptx?|pdf)$/i.test(file.name) ? file.type || "application/octet-stream"
     : /^image\/(png|jpeg)$/.test(file.type) ? file.type : "text/plain";
-  const send = (remote: boolean) => api<{ attachment_id: string; saved_to_project?: boolean; truncated?: boolean; limit?: number }>(
+  const send = (remote: boolean) => api<{ attachment_id: string; saved_to_project?: boolean; truncated?: boolean; limit?: number;
+                                           timetable?: { name: string; term: string | null; classes: number } | null }>(
     `/v1/chat/attachments?session_id=${encodeURIComponent(sessionId)}${projectQuery(projectId, false)}`,
     { method: "POST", body: file, signal,
       headers: { "Content-Type": type, "X-Filename": encodeURIComponent(file.name), ...(remote ? { "X-Allow-Remote-OCR": "1" } : {}) } });

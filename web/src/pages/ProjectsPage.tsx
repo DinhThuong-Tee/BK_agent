@@ -162,7 +162,7 @@ export function ProjectsPage() {
                       <input type="file" accept={DOCUMENT_TYPES} hidden onChange={event => upload(event.target.files?.[0], event.target)} />
                     </label>
                   </div>
-                  <p>Hỗ trợ slide PPTX, PDF có lớp chữ, Word DOCX, TXT, MD, CSV. Tối đa 20 MB/tệp, 20 tệp/dự án. Tệp DOC/PPT cũ cần chuyển sang DOCX/PPTX; bản scan cần OCR.</p>
+                  <p>Hỗ trợ PDF có lớp chữ, Word, PowerPoint, Excel (cả DOC, PPT, XLS cũ), TXT, MD, CSV. Tối đa 20 MB/tệp, 20 tệp/dự án. Bản scan cần OCR.</p>
                   <div className="project-document-list">
                     {!documents.length ? <p className="empty-state">Chưa tải tài liệu nào.</p> : documents.map(doc => (
                       <div key={doc.id} className="project-document">

@@ -76,7 +76,7 @@ def export_calendar(args: NoArguments) -> Draft:
 READ_TIMETABLE = AgentTool(
     name='read_timetable',
     description=('Tra thời khóa biểu của Trường từ file TKB đã tải: giờ, phòng, tuần học của lớp. '
-                 'query: mã lớp 6 số và/hoặc mã học phần (ví dụ "IT3080"), có thể thêm thứ, buổi '
+                 'query: mã lớp 6 số, mã học phần (ví dụ "IT3080") hoặc tên học phần (ví dụ "bóng đá 1 2"), có thể thêm thứ, buổi '
                  '(sáng/chiều/tối) và kỳ (ví dụ "20261"). found=false thì text nói thiếu gì; không tự đoán lịch học. '
                  'Không đăng ký lớp.'),
     arguments=TimetableQuery,

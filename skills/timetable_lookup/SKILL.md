@@ -2,7 +2,7 @@
 id: timetable-lookup
 name: Tra cứu thời khóa biểu
 description: |
-  Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.
+  Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ: thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.
   Dùng khi:
   - tra một lớp hay các lớp của một học phần trong thời khóa biểu: phòng, thứ, giờ, tuần, trạng thái, không nhờ đăng ký
   Không dùng khi:
@@ -12,7 +12,7 @@ description: |
 
 # Tra cứu thời khóa biểu
 
-Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ (data/tkb): thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.
+Tra một lớp hay các lớp của một học phần trong file thời khóa biểu của kỳ: thứ, giờ, tuần, phòng, trạng thái. Chỉ đọc.
 
 ## MCP server `mcp_servers`
 

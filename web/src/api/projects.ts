@@ -13,7 +13,7 @@ export type ProjectSession = { id: string; title: string };
 
 export const PROJECT_FIELDS = ["name", "subject", "level", "student_goal", "deadlines", "custom_instructions", "student_notes"] as const;
 export const MAX_DOCUMENT = 20 * 1024 * 1024;
-export const DOCUMENT_TYPES = ".pdf,.docx,.pptx,.txt,.md,.csv";
+export const DOCUMENT_TYPES = ".pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.txt,.md,.csv";
 
 const base = (id: string) => `/v1/projects/${encodeURIComponent(id)}`;
 

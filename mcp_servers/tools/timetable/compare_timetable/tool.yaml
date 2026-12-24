@@ -2,7 +2,7 @@ name: compare_timetable
 title: Đối chiếu lịch học với file TKB
 version: 1.0.0
 description: >
-  So các lớp đã lưu trên máy với file TKB của kỳ trong data/tkb: lớp nào đổi giờ, phòng, tuần học hay bị hủy.
+  So các lớp đã lưu trên máy với file TKB của kỳ: lớp nào đổi giờ, phòng, tuần học hay bị hủy.
   Dùng khi sinh viên hỏi lịch đã lưu còn khớp TKB không. Chỉ đọc, không sửa lịch (sửa lịch là bản nháp riêng
   trong chat, sinh viên duyệt). Thiếu file TKB hay chưa có lớp đã lưu thì found=false và text nói thiếu gì.
   Được dùng bởi skill: timetable-lookup.

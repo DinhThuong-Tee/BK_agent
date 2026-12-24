@@ -71,7 +71,7 @@ def plan(now=None, qldt_classes: list[dict] | None = None) -> tuple[list[dict], 
     else:
         rows, name = timetable.load()
         if not name or not rows:
-            return [], ["Chưa có file thời khóa biểu đọc được trong data/tkb."], None
+            return [], ["Chưa có file thời khóa biểu đọc được. " + timetable.SEND_FILE], None
         term = timetable.file_term(timetable.FOLDER / name)
         gone = "không còn trong file hoặc đã hủy"
     by_code = {row["class_code"]: row for row in rows}

@@ -131,7 +131,7 @@ export function ProjectHomePage() {
                     </div>
                   ))}
                 </div>
-                <p className="project-file-help">PDF có lớp chữ, DOCX, PPTX, TXT, MD, CSV · tối đa 20 MB/tệp</p>
+                <p className="project-file-help">PDF có lớp chữ, Word, PowerPoint, Excel, TXT, MD, CSV · tối đa 20 MB/tệp</p>
                 <input ref={fileInput} type="file" accept={DOCUMENT_TYPES} hidden aria-label="Chọn tài liệu dự án" disabled={uploading}
                        onChange={event => upload(event.target.files?.[0])} />
               </section>

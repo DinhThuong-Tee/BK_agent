@@ -11,6 +11,7 @@ from pathlib import Path
 
 from app.core import school_calendar
 from app.core.clock import now_local
+from app.core.routing_text import fold
 from app.core.timeutil import period_span
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
@@ -42,6 +43,64 @@ def parse(args: str) -> dict:
             "courses": [code.upper() for code in COURSE.findall(rest)],
             "weekday": ("CN" if weekday[2] else f"T{weekday[1]}") if weekday else None,
             "session": SESSION_CODE.get(folded) if folded else None}
+
+
+ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6"}
+
+
+def _words(text) -> list[str]:
+    return [ROMAN.get(word, word) for word in re.findall(r"[a-z0-9]+", fold(str(text)))]
+
+
+def codes_by_name(rows: list[dict], text: str) -> list[str]:
+    """Course codes of the names ``text`` says, without diacritics: «bóng đá 1 2» → Bóng đá 1 and Bóng đá 2; a name
+    with no number means all of its numbers. The longest name wins («Chuyên sâu Bóng đá 3» is not «Bóng đá»). A name
+    of one short word («Toán») is left out: it is too likely an ordinary word of the question."""
+    courses: dict[tuple, dict[str, list[str]]] = {}
+    for row in rows:
+        words, code = _words(row.get("title") or ""), row.get("course_code")
+        number = words.pop() if len(words) > 1 and words[-1].isdigit() else ""
+        if not code or not words or (len(words) == 1 and len(words[0]) < 5):
+            continue
+        codes = courses.setdefault(tuple(words), {}).setdefault(number, [])
+        if code not in codes:
+            codes.append(code)
+    said = _words(text)
+    used: set[int] = set()
+    found: list[tuple[int, list[str]]] = []
+    for name in sorted(courses, key=len, reverse=True):
+        size = len(name)
+        for start in range(len(said) - size + 1):
+            if tuple(said[start:start + size]) != name or used.intersection(range(start, start + size)):
+                continue
+            used.update(range(start, start + size))
+            numbers, at = [], start + size
+            while at < len(said):
+                if said[at].isdigit() and len(said[at]) == 1:
+                    numbers.append(said[at])
+                elif not (numbers and said[at] in {"va", "voi"}):
+                    break
+                at += 1
+            wanted = numbers or sorted(courses[name])
+            found.append((start, [code for number in wanted for code in courses[name].get(number, [])]))
+    return list(dict.fromkeys(code for _, codes in sorted(found) for code in codes))
+
+
+def _first(found: list[dict], courses: list[str]) -> list[dict]:
+    """The LIMIT classes shown; several courses share the places, so a course of two classes is not pushed out."""
+    if len(courses) < 2 or len(found) <= LIMIT:
+        return found[:LIMIT]
+    share = max(1, LIMIT // len(courses))
+    seen: dict[str, int] = {}
+    picked = []
+    for index, row in enumerate(found):
+        code = row.get("course_code")
+        seen[code] = seen.get(code, 0) + 1
+        if seen[code] <= share:
+            picked.append(index)
+    picked = picked[:LIMIT]
+    picked += [index for index in range(len(found)) if index not in picked][:LIMIT - len(picked)]
+    return [found[index] for index in sorted(picked)]
 
 
 def _wanted(row: dict, query: dict) -> bool:
@@ -123,6 +182,11 @@ def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
     query = parse(args or "")
     if compare.asks(args or ""):  # «/tkb đối chiếu»: the saved classes against the term's file, read only
         return compare.answer(args or "", query["semester"], folder)
+    by_name = False
+    if not query["classes"] and not query["courses"]:
+        known, _ = timetable.load(folder, query["semester"])
+        query["courses"] = codes_by_name(known, SEMESTER.sub(" ", args or ""))
+        by_name = bool(query["courses"])
     if not query["classes"] and not query["courses"]:
         saved = saved_days.answer(args or "")  # «/tkb hôm nay», «/tkb tuần 12»: the timetable saved on this computer
         if saved is not None:
@@ -133,8 +197,7 @@ def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
     if not name:
         note = timetable.missing_term_note(query["semester"], folder)
         term = f" kỳ {query['semester']}" if query["semester"] else ""
-        return (note or f"Mình chưa có thời khóa biểu{term}. Bạn tải file TKB của kỳ từ trang của Trường rồi đặt vào "
-                        "thư mục data/tkb (định dạng .xlsx hoặc .csv) nhé."), "needs_information"
+        return f"{note or f'Mình chưa có thời khóa biểu{term}.'} {timetable.SEND_FILE}", "needs_information"
     if not rows:
         return (timetable.unreadable_note(query["semester"], folder)
                 or f"File thời khóa biểu {name} không đọc được lớp nào."), "needs_information"
@@ -145,13 +208,18 @@ def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
     if not found:
         return (f"Không thấy {codes}{' (' + filters + ')' if filters else ''} trong TKB kỳ {term} (file {name}). "
                 "Bạn kiểm tra lại mã lớp hoặc mã học phần nhé."), "needs_information"
-    shown = found[:LIMIT]
+    shown = _first(found, query["courses"])
     year = school_calendar.year_of_term(term)
     lines = [f"**Thời khóa biểu kỳ {term}**: {codes}{' — ' + filters if filters else ''} (file {name})"]
     today = now_local().date()
     if year and year.week_of(today):
         lines.append(f"Hôm nay {today:%d/%m/%Y} là tuần {year.week_of(today)} của năm học {year.name}; cột Tuần là tuần "
                      "năm học, trong ngoặc là ngày buổi đầu và buổi cuối.")
+    if by_name or len(query["courses"]) > 1:
+        titles = {row.get("course_code"): row.get("title") for row in found}
+        counts = [f"{titles[code]} ({code}): {sum(row.get('course_code') == code for row in found)} lớp"
+                  for code in query["courses"] if code in titles]
+        lines += ["", "; ".join(counts) + "."]
     lines += ["", *table(shown, year)]
     if len(found) > LIMIT:
         lines += ["", f"Còn {len(found) - LIMIT} lớp nữa chưa hiện; thêm thứ hoặc buổi để lọc, ví dụ «{codes} thứ 3 chiều»."]

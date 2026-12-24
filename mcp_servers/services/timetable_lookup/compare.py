@@ -117,8 +117,7 @@ def check(semester: str | None, folder=None) -> Report | tuple[str, str]:
     rows, name = timetable.load(folder, semester)
     if not name:
         note = timetable.missing_term_note(semester, folder)
-        return (note or "Mình chưa có file thời khóa biểu trong data/tkb để đối chiếu. Bạn tải file TKB của kỳ từ trang của "
-                         "Trường rồi đặt vào thư mục đó nhé."), "needs_information"
+        return f"{note or 'Mình chưa có file thời khóa biểu để đối chiếu.'} {timetable.SEND_FILE}", "needs_information"
     if not rows:
         return (timetable.unreadable_note(semester, folder) or f"File thời khóa biểu {name} không đọc được lớp nào."), \
             "needs_information"

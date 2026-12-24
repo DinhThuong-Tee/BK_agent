@@ -1,6 +1,8 @@
-"""Extract searchable text from local project documents without executing macros."""
+"""Extract searchable text from local documents (a project's, or one sent in a chat) without executing macros."""
 from __future__ import annotations
 
+import csv
+import io
 import math
 import re
 import time
@@ -13,6 +15,8 @@ from fastapi import HTTPException
 
 from app.core.routing_text import fold
 from app.db.repositories.project_store import documents
+from app.skill_runtime.study_projects import legacy_office
+from mcp_servers.services.academic_registration import timetable
 
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 MAX_EXTRACTED_CHARS = 300_000
@@ -21,6 +25,9 @@ MAX_ZIP_UNCOMPRESSED = 200 * 1024 * 1024
 MAX_XML_PART_BYTES = 8 * 1024 * 1024
 PDF_MAX_PAGES = 150
 PDF_SECONDS = 60.0  # reading a PDF stops here; the pages read so far are kept
+SHEETS = (".xlsx", ".xls")
+PAGED = {"pdf", "pptx", "ppt"}  # a form feed between pages or slides
+DOCUMENTS = (".pdf", ".docx", ".doc", ".pptx", ".ppt")  # read by extract_document in a plain chat too
 ENCRYPTED_PDF = "PDF có mật khẩu hoặc bị mã hóa. Hãy bỏ mật khẩu rồi tải lên lại."
 
 WORD_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -82,17 +89,18 @@ def _pdf_encrypted(data: bytes) -> bool:
     return b"/Encrypt" in data[-4096:] or b"/Encrypt" in data[:4096]
 
 
-def _pdf_text(data: bytes) -> str:
+def _pdf_text(data: bytes, enough: int | None = None) -> str:
     """The text of each page, joined by form feeds. Pages are counted before any is read, and reading stops after
     PDF_SECONDS: a malformed or very heavy PDF used to hold a worker thread for minutes (skills review 2026-12-08).
-    What was read in time is kept, with a note that the rest was not."""
+    What was read in time is kept, with a note that the rest was not. ``enough``: a chat reads only the first characters,
+    so a long book is read up to there instead of refused."""
     if _pdf_encrypted(data):
         raise HTTPException(422, ENCRYPTED_PDF)
     try:
         import pdfplumber
         with pdfplumber.open(BytesIO(data)) as pdf:
             total = len(pdf.pages)
-            if total > PDF_MAX_PAGES:
+            if total > PDF_MAX_PAGES and enough is None:
                 raise HTTPException(413, f"PDF tối đa {PDF_MAX_PAGES} trang.")
             started, pages = time.monotonic(), []
             for page in pdf.pages:
@@ -103,6 +111,8 @@ def _pdf_text(data: bytes) -> str:
                                  "các trang sau chưa được đọc.]")
                     break
                 pages.append(page.extract_text() or "")
+                if enough is not None and sum(map(len, pages)) > enough:
+                    break
             return "\f".join(pages)
     except HTTPException:
         raise
@@ -112,26 +122,89 @@ def _pdf_text(data: bytes) -> str:
         raise HTTPException(422, "Không đọc được PDF này; tệp có thể bị hỏng. Hãy lưu lại thành PDF rồi thử lại.")
 
 
-def extract_document(filename: str, data: bytes) -> str:
+def sheet_rows(filename: str, data: bytes) -> list[list[str]]:
+    """The first sheet of an Excel file (.xlsx, .xls, or a web page a site named .xls), without its empty rows."""
+    try:
+        if data.startswith(legacy_office.MAGIC):
+            if legacy_office.kind_of(data) != "xls":
+                raise HTTPException(422, "Tệp này không phải tệp Excel. Hãy kiểm tra lại tên tệp.")
+            table = legacy_office.xls_rows(data)
+        elif legacy_office.is_page(data):
+            table = legacy_office.read_page(data)[1]
+        else:
+            with ZipFile(BytesIO(data)) as book:
+                if sum(item.file_size for item in book.infolist()) > MAX_ZIP_UNCOMPRESSED:
+                    raise HTTPException(413, "Tệp Excel quá lớn sau khi giải nén.")
+            table = timetable.read_xlsx(data)
+    except legacy_office.LegacyError as exc:
+        raise HTTPException(422, str(exc)) from None
+    except HTTPException:
+        raise
+    except (*timetable.READ_ERRORS, RuntimeError, NotImplementedError) as exc:  # the last two: a password, an odd zip
+        raise HTTPException(422, f"Không đọc được tệp Excel ({timetable.read_error(exc)}). Hãy mở bằng Excel, lưu lại "
+                                 "thành .xlsx rồi gửi lại.")
+    return [row for row in table if any(row)]
+
+
+def table_text(table: list[list[str]]) -> str:
+    """CSV text, one line per row: a cell's own line breaks and tabs become spaces."""
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows([" ".join(value.split()) for value in row] for row in table)
+    return out.getvalue()
+
+
+def _word_or_slides(data: bytes, suffix: str) -> str:
+    """Word or PowerPoint, by what the file holds: a .doc may be a .docx, a web page or the old format."""
+    if data.startswith(legacy_office.MAGIC):
+        try:
+            kind = legacy_office.kind_of(data)
+            if kind == "doc":
+                return legacy_office.doc_text(data)
+            if kind == "ppt":
+                return "\f".join(legacy_office.ppt_slides(data))
+        except legacy_office.LegacyError as exc:
+            raise HTTPException(422, str(exc)) from None
+        raise HTTPException(422, "Tệp Word/PowerPoint không hợp lệ.")
+    if data.startswith(b"{\\rtf"):
+        raise HTTPException(422, "Tệp này là RTF. Hãy mở bằng Word, lưu lại thành .docx rồi gửi lại.")
+    if legacy_office.is_page(data):
+        return legacy_office.read_page(data)[0]
+    return _office_text(data, "docx" if suffix.startswith("doc") else "pptx")
+
+
+def extract_document(filename: str, data: bytes, enough: int | None = None) -> str:
+    """The text of a document. ``enough``: the caller keeps only this many characters (a chat attachment), so a longer
+    document is not refused."""
     suffix = filename.rsplit(".", 1)[-1].lower()
     if suffix == "pdf":
         if not data.startswith(b"%PDF-"):
             raise HTTPException(422, "Tệp PDF không hợp lệ.")
-        content = _pdf_text(data)
-    elif suffix in {"docx", "pptx"}:
-        content = _office_text(data, suffix)
+        content = _pdf_text(data, enough)
+    elif suffix in {"docx", "doc", "pptx", "ppt"}:
+        content = legacy_office.from_tcvn3(_word_or_slides(data, suffix))
+    elif suffix in {"xlsx", "xls"}:
+        content = legacy_office.from_tcvn3(table_text(sheet_rows(filename, data)))
     elif suffix in {"txt", "md", "csv"}:
         try:
             content = data.decode("utf-8-sig")
         except UnicodeDecodeError:
             raise HTTPException(422, "Tài liệu văn bản phải dùng mã hóa UTF-8.")
     else:
-        raise HTTPException(415, "Hỗ trợ PDF, DOCX (Word), PPTX (PowerPoint), TXT, MD, CSV. Với DOC/PPT cũ, hãy chuyển sang DOCX/PPTX.")
+        raise HTTPException(415, "Hỗ trợ PDF, Word (DOCX, DOC), PowerPoint (PPTX, PPT), Excel (XLSX, XLS), TXT, MD, CSV.")
     if not content.strip() or "\x00" in content:
-        raise HTTPException(422, "Tài liệu rỗng hoặc không trích xuất được chữ. Với bản scan, hãy OCR trước.")
-    if len(content) > MAX_EXTRACTED_CHARS:
+        raise HTTPException(422, "Tài liệu rỗng hoặc không trích xuất được chữ. Với bản scan, hãy OCR trước hoặc gửi ảnh chụp từng trang.")
+    if len(content) > MAX_EXTRACTED_CHARS and enough is None:
         raise HTTPException(413, "Nội dung trích xuất tối đa 300.000 ký tự.")
     return content
+
+
+def numbered_pages(filename: str, content: str) -> str:
+    """The text with its page or slide numbers, for a question about one of them; other documents unchanged."""
+    suffix = filename.rsplit(".", 1)[-1].lower()
+    if suffix not in PAGED:
+        return content
+    name = "Trang" if suffix == "pdf" else "Slide"
+    return "\n\n".join(f"[{name} {number}]\n{page.strip()}" for number, page in enumerate(content.split("\f"), 1) if page.strip())
 
 
 STOP_WORDS = {"cua", "cho", "toi", "the", "nao", "nhung", "duoc", "trong", "hay"}
@@ -160,13 +233,13 @@ def _document_chunks(doc) -> list[tuple]:
     if cached and cached[0] == stamp and cached[1] == filename:
         return cached[2]
     suffix = filename.rsplit(".", 1)[-1].lower()
-    pages = content.split("\f") if suffix in {"pdf", "pptx"} else [content]
+    pages = content.split("\f") if suffix in PAGED else [content]
     chunks = []
     for page_number, page in enumerate(pages, 1):
         for index, offset in enumerate(range(0, len(page), 1400), 1):
             chunk = page[offset:offset + 1600]
             terms = _terms(chunk)
-            section = (f"trang {page_number}" if suffix == "pdf" else f"slide {page_number}") if suffix in {"pdf", "pptx"} else f"đoạn {index}"
+            section = (f"trang {page_number}" if suffix == "pdf" else f"slide {page_number}") if suffix in PAGED else f"đoạn {index}"
             chunks.append((filename, section, chunk, Counter(terms), len(terms)))
     _chunk_cache.pop(doc["id"], None)
     while len(_chunk_cache) >= CHUNK_CACHE_DOCUMENTS:
@@ -195,7 +268,7 @@ def relevant_chunks(project_id: str, question: str, limit: int = 5):
             if score > 0:
                 ranked.append((score, filename, section, chunk))
     ranked.sort(key=lambda item: item[0], reverse=True)
-    if not ranked and re.search(r"\b(tai lieu|slide|pdf|word|pptx|docx|tom tat|bai giang)\b", fold(question)):
+    if not ranked and re.search(r"\b(tai lieu|slide|pdf|word|pptx?|docx?|xlsx?|excel|tom tat|bai giang)\b", fold(question)):
         # Generic requests such as "tóm tắt tài liệu vừa tải" have no lexical
         # overlap with the document. Prefer the most recently uploaded file.
         for doc in reversed(project_docs):
@@ -204,7 +277,7 @@ def relevant_chunks(project_id: str, question: str, limit: int = 5):
                 for index, offset in enumerate(range(0, len(page), 1600), 1):
                     chunk = page[offset:offset + 1600]
                     if chunk.strip():
-                        section = f"trang {page_number}" if suffix == "pdf" else f"slide {page_number}" if suffix == "pptx" else f"đoạn {index}"
+                        section = f"trang {page_number}" if suffix == "pdf" else f"slide {page_number}" if suffix in PAGED else f"đoạn {index}"
                         ranked.append((0.01, doc["filename"], section, chunk))
                         if len(ranked) >= limit:
                             return ranked

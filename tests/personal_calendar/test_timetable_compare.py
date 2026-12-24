@@ -72,7 +72,7 @@ def test_room_time_weeks_cancelled_and_missing_classes_are_told(setup):
 def test_no_file_or_nothing_saved_asks_for_it(setup):
     write, events = setup
     text, status = compare.answer("đối chiếu", None)
-    assert status == "needs_information" and "data/tkb" in text
+    assert status == "needs_information" and "gửi vào khung chat" in text and "data/tkb" not in text
     write(row("700001", "IT1110"))
     text, status = compare.answer("đối chiếu", None)
     assert status == "needs_information" and "chưa thấy lớp nào đã lưu" in text

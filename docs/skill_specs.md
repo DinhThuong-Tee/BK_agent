@@ -1429,7 +1429,7 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 
 **Kích hoạt:** tin nhắn có một tệp đính kèm (`attachment_id`). Loại tệp nhận được:
 
-- Chat thường: ảnh PNG/JPG (OCR) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB; văn bản dài hơn 30.000 ký tự được cắt còn 30.000 ký tự đầu và trang báo cho sinh viên (trước 2026-12-18 bị từ chối 413). PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG và tệp TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
+- Chat thường: ảnh PNG/JPG (OCR) , Excel (.xlsx, sheet đầu tiên; file TKB của kỳ được giữ nguyên ở `data/tkb/`, từ 2026-12-24) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB; văn bản dài hơn 30.000 ký tự được cắt còn 30.000 ký tự đầu và trang báo cho sinh viên (trước 2026-12-18 bị từ chối 413). PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG, tệp Excel (.xlsx) và TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
 - Chat dự án: thêm PDF có lớp chữ, DOCX, PPTX (kiểm cấu trúc), tối đa 20 MB, 150 trang, 300.000 ký tự, 20 tài liệu mỗi dự án; tài liệu được lưu vào dự án (xem 7.9).
 
 Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API nội bộ).
@@ -1471,7 +1471,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 
 **Luồng ngoại lệ**
 
-- **E1 bước 1 – định dạng không hỗ trợ / quá lớn / tệp nén / có mật khẩu:** "Mình chưa đọc được loại tệp này. Bạn gửi dạng ảnh hoặc văn bản giúp mình nhé." (Hiện tại: trong dự án trả 415; ngoài dự án trang web chặn ngay lúc chọn tệp với câu "Hỗ trợ ảnh PNG/JPG và tệp TXT/CSV/MD (UTF-8).", quá 8 MB thì "Tệp tối đa 8 MB.".)
+- **E1 bước 1 – định dạng không hỗ trợ / quá lớn / tệp nén / có mật khẩu:** "Mình chưa đọc được loại tệp này. Bạn gửi dạng ảnh hoặc văn bản giúp mình nhé." (Hiện tại: trong dự án trả 415; ngoài dự án trang web chặn ngay lúc chọn tệp với câu "Hỗ trợ ảnh PNG/JPG, tệp Excel (.xlsx) và TXT/CSV/MD (UTF-8).", quá 8 MB thì "Tệp tối đa 8 MB.".)
 - **E2 bước 3 – tệp hỏng hoặc rỗng:** trả 422 không đọc được; không đoán nội dung.
 - **E3 bước 3–4 – không có Tesseract và không được đồng ý dùng vision API (hoặc chưa cấu hình vision):** không đọc ảnh; chưa cấu hình thì trả 503, từ chối thì hiện "Chưa gửi ảnh ra ngoài…".
 - **E4 bước 5 – vision API lỗi** (timeout, 429, 401 khóa API sai, ảnh vượt kích thước): trả 503. Khi máy có Tesseract, vision chỉ chạy sau khi OCR cục bộ đọc kém và sinh viên đồng ý; lỗi vision vẫn trả 503, chưa quay về kết quả cục bộ (mong muốn: dùng kết quả cục bộ kèm cảnh báo).

@@ -232,6 +232,7 @@ export function ChatPage() {
           showToast(`${file.name} dài quá ${(result.limit ?? 30000).toLocaleString("vi-VN")} ký tự: BK-Agent chỉ đọc phần đầu tệp.`, "info");
         }
         setTyping(result.saved_to_project ? `Đã thêm ${file.name} vào tài liệu dự án. Đang trả lời câu hỏi…`
+          : result.timetable ? `Đã đọc file thời khóa biểu${result.timetable.term ? ` kỳ ${result.timetable.term}` : ""} (${result.timetable.classes.toLocaleString("vi-VN")} lớp). Đang trả lời…`
           : THINKING);
       }
       pendingRequest.save(projectId, body);

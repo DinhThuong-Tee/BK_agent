@@ -274,9 +274,10 @@ def test_tkb01_a_class_shows_room_day_time_and_file(client, tkb):
     assert "không phải số chỗ trực tiếp trên cổng" in answer
 
 
-def test_tkb02_no_file_explains_where_to_put_one(client, tkb):
+def test_tkb02_no_file_asks_to_send_it_in_chat(client, tkb):
     result = tkb_lookup("IT1110")
-    assert "data/tkb" in result["answer"] and result["task_status"] == "needs_information"
+    assert "gửi vào khung chat" in result["answer"] and "data/tkb" not in result["answer"]
+    assert result["task_status"] == "needs_information"
 
 
 def test_tkb03_forty_classes_show_fifteen_and_say_how_many_are_left(tkb):
