@@ -191,6 +191,12 @@ def render(attempts: list[Attempt], skipped: int = 0) -> str:
                      f"| {_cell(attempt.class_id)} | {_show(attempt.process)} | {_show(attempt.exam)} "
                      f"| {_cell(attempt.letter)} | {mark} |")
     lines += ["", f"- {len(courses)} môn, {len(attempts)} lần học."]
+    # Counted here: the answer model miscounted them from the table (52 for 54, 2026-12-24).
+    kept = {code: best(tries) for code, tries in courses.items()}
+    passed = [code for code, attempt in kept.items() if attempt is not None and attempt.letter != "F"]
+    owed = [code for code, attempt in kept.items() if attempt is not None and attempt.letter == "F"]
+    lines.append(f"- Đã qua (lần cao nhất từ D trở lên): {len(passed)} môn.")
+    lines.append(f"- Còn điểm F, chưa qua: {len(owed)} môn" + (f" ({', '.join(owed)})." if owed else "."))
     if retaken:
         lines.append("- Học lại / học cải thiện: " + "; ".join(
             f"{code} (" + " → ".join(f"{item.semester} {item.letter or '—'}" for item in tries) + ")"

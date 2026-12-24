@@ -185,6 +185,9 @@ def render(courses: list[Course], found: list[Group], skipped: int = 0) -> str:
                      + ". Số «Đã đạt» của các nhóm đó chưa đủ.")
     if skipped:
         lines.append(f"- {skipped} dòng không có mã học phần đúng dạng nên không hiện.")
+    lines += ["", "Trang không ghi tổng số tín chỉ tối thiểu để tốt nghiệp, và các nhóm tự chọn, mô đun chỉ cần học một "
+                  "phần nên không cộng dồn được: mình không tính ra số tín chỉ «còn thiếu». Muốn biết chính xác, dùng "
+                  "«Kiểm tra điều kiện tốt nghiệp» trên ctt-daotao.hust.edu.vn."]
     lines += ["", "Số liệu đọc trực tiếp từ trang; «TC» và «TC đạt» là con số trang ghi cho từng nhóm. Chỉ đọc, "
                   "mình không lưu gì."]
     return "\n".join(lines)
