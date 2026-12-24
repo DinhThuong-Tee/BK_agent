@@ -76,6 +76,10 @@ class AgentTool:
       writes the answer itself (a ChatResponse) instead of the agent model: the regulations answer keeps its own
       grounded writer and its sources (plan 5d). ``attachment`` is the text read from the file the chat holds ('' when
       none), data for the answer only. None: the agent model writes it from ``render`` of the results.
+    - ``answer_many(goal, calls, attachment, previous)``: used instead of ``answer`` when set. ``calls`` holds the
+      arguments of every call of this tool in the run, in order (a question of several parts, one search each);
+      ``previous``, the conversation's last question this tool was read for ('' when none), for a question that goes on
+      from it. None: ``answer`` gets the last call only.
     - ``verbatim``: on the main path, ``render`` of this read is shown to the student as it is (a table read from a
       portal: every row, every number) and the agent model writes only what the goal asks beyond it. A model that
       copied the ctt-sis marks dropped a column and stopped mid-row at its token limit (2026-12-15). Carried to the
@@ -98,6 +102,7 @@ class AgentTool:
     render: Callable[[dict], str] = lambda result: ''
     main_path_only: bool = False
     answer: Callable[[str, dict, str], Any] | None = None
+    answer_many: Callable[[str, list[dict], str, str], Any] | None = None
     verbatim: bool = False
     reusable: bool = False
     prefetch: Callable[[str], None] | None = None

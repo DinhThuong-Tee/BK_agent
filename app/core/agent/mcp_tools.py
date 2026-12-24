@@ -157,7 +157,10 @@ def _server_tool(manifest: dict) -> AgentTool:
         answer = server_link.call(name, arguments.model_dump(exclude_none=True))
         if answer['failed']:
             raise ToolRetry(answer['text'])
-        return {'text': server_link.text_of(answer['data'])}
+        kept = {'text': server_link.text_of(answer['data'])}
+        if answer['data'].get('card'):  # drawn under the answer (answer.compose); the model reads only the text
+            kept.update(card=answer['data']['card'], card_text=answer['data'].get('card_text') or '')
+        return kept
 
     verbatim = any((skill, name) in skill_bridge.verbatim_api_tools() for skill in manifest.get('skills') or ())
     shown = manifest.get('agent_prompt')

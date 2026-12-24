@@ -55,7 +55,9 @@ OPEN_REQUEST_FORM = AgentTool(
     name='open_request_form',
     description=('Mở thẻ mẫu đơn/email của Trường để sinh viên tự điền (phúc tra, thôi học, bảo lưu, rút học phần, '
                  'hoãn thi, học phí, học bổng…). template_id là mã mẫu nếu biết, bỏ trống thì app chọn theo topic (lời '
-                 'sinh viên). KHÔNG điền hộ, KHÔNG gửi: email chỉ đi khi sinh viên bấm «Xác nhận gửi».'),
+                 'sinh viên). KHÔNG điền hộ, KHÔNG gửi: email chỉ đi khi sinh viên bấm «Xác nhận gửi». Chỉ dùng khi sinh '
+                 'viên muốn làm, soạn hay nộp đơn; hỏi cách làm, cách điền, điều kiện hay thủ tục thì tra quy chế '
+                 '(search_regulations).'),
     arguments=RequestForm, run=open_request_form, drafts=True, main_path_only=True, title=title,
 )
 

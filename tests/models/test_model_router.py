@@ -387,3 +387,24 @@ def test_the_ollama_entry_is_named_just_ollama(on):
     model_router.save_settings(settings)
     assert model_router.get(model_router.OLLAMA_ID).label == "Ollama"
     assert json.loads(model_router.SETTINGS_FILE.read_text(encoding="utf-8"))["models"][0]["name"] == "Ollama"
+
+
+def test_a_call_that_never_answers_is_given_up_in_all(waits, monkeypatch):
+    """The SDK's timeout is per read: a connection kept alive without an answer held a decision for 5,397 s."""
+    import threading
+
+    release, calls = threading.Event(), []
+
+    def create(**request):
+        calls.append(request)
+        release.wait(10)
+
+    fake = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(routed_client, "_client", lambda item, key: fake)
+    monkeypatch.setattr(routed_client, "TOTAL_MARGIN", 0.05)
+    try:
+        with pytest.raises(ModelFailed) as failed:
+            RoutedClient("agent", 0.05).create(messages=[])
+    finally:
+        release.set()
+    assert isinstance(failed.value.__cause__, openai.APITimeoutError) and len(calls) == 2

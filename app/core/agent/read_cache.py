@@ -43,7 +43,12 @@ def _keeps(item: dict) -> bool:
         return False
     if agent_tools.drafts(name) or agent_tools.asks_first(name) is not None:
         return False
-    return len(json.dumps(item['result'], ensure_ascii=False, default=str)) <= ENTRY_CHARS
+    return len(json.dumps(_kept_result(item['result']), ensure_ascii=False, default=str)) <= ENTRY_CHARS
+
+
+def _kept_result(result: dict) -> dict:
+    """The result without its card: a follow-up reads the text, and the card would push it over ENTRY_CHARS."""
+    return {key: value for key, value in result.items() if key not in ('card', 'card_text')}
 
 
 def _signature(tool: str, arguments: dict) -> str:
@@ -82,7 +87,7 @@ def keep(state: dict, work: dict, now: datetime) -> None:
         return
     at = work.get('started_at') or now.isoformat()
     new = [{'run': work.get('id'), 'goal': str(work.get('goal') or '')[:300], 'at': at, 'tool': item['tool'],
-            'arguments': item.get('arguments') or {}, 'result': item['result']}
+            'arguments': item.get('arguments') or {}, 'result': _kept_result(item['result'])}
            for item in work.get('trace') or [] if _keeps(item)]
     signatures = {_signature(entry['tool'], entry['arguments']) for entry in new}
     older = [entry for entry in state.get(KEY) or []
@@ -138,6 +143,15 @@ def repeated_in(earlier: list[dict], trace: list[dict]) -> list[dict]:
         return earlier
     return [{**{key: entry[key] for key in ('goal', 'at', 'tool', 'arguments')}, 'result_summary': REPEATED}
             if _signature(entry['tool'], entry['arguments']) in again else entry for entry in earlier]
+
+
+def previous_question(state: dict, now: datetime) -> str:
+    """The student's words of the last earlier question that a tool writing its own answer (the regulations) was read
+    for, or ''."""
+    for entry in reversed(entries(state, now)):
+        if getattr(agent_tools.skill_tool(entry['tool']), 'answer', None) is not None:
+            return entry['goal']
+    return ''
 
 
 def for_answer(state: dict, now: datetime) -> list[str]:

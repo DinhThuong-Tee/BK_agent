@@ -35,7 +35,7 @@ yêu cầu, theo Hermes Agent) phần «Dùng khi / Không dùng khi» không c�
 trước khi chọn tool của một skill, trừ các trường hợp prompt có quy tắc riêng (trò chuyện, bộ nhớ, quy chế, lịch, bản
 nháp đang chờ, skill mở rộng). Prompt này khoảng 32 KB (trước đó khoảng 43 KB), giống nhau suốt lượt và suốt ngày (chỉ dòng ngày và mục «Ngày» ở cuối đổi), golden `tests/golden/agent_system_prompt.txt`.
 Giới hạn mỗi lượt trên đường chính (D5): `AGENT_MAX_STEPS` (8), `AGENT_MAX_SECONDS` (120) và `AGENT_MAX_TOKENS`
-(100.000): tổng token các lần gọi model quyết định của lượt, lấy từ `usage` của endpoint (không có thì ước từ số ký
+(180.000): tổng token các lần gọi model quyết định của lượt, lấy từ `usage` của endpoint (không có thì ước từ số ký
 tự, `runtime.used_tokens`). Chạm trần thì không hỏi model thêm bước nào, run thành `paused_limit` và «tiếp tục»
 chạy lại với trần mới; câu trả lời cuối (`answer.py`) là một lần gọi nữa, giới hạn bằng `max_tokens` riêng.
 JSON quyết định sai schema được gửi lại cho model một lần kèm chỗ sai (tối đa 12 giây, 2026-12-19); sai lần nữa thì run

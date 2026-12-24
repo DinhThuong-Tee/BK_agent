@@ -289,7 +289,7 @@ mục tìm kiếm trong luồng nền để server trả lời được ngay, v�
 
 Các "phanh" của vòng lặp:
 
-- trần **8 bước, 120 giây, 100.000 token** mỗi lượt (đường chính), để không chạy vô tận và không tốn tiền ngoài dự kiến;
+- trần **8 bước, 120 giây, 180.000 token** mỗi lượt (đường chính), để không chạy vô tận và không tốn tiền ngoài dự kiến;
 - chữ ký `seen`: model gọi lặp đúng một công cụ với đúng tham số thì bị chặn;
 - `progress.checkpoint()` chỉ đặt **giữa các bước**: nút Dừng không bao giờ cắt ngang một thao tác ghi.
 

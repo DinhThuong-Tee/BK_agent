@@ -7,6 +7,7 @@ endpoint and key) is patched here.
 """
 from __future__ import annotations
 
+import contextvars
 import logging
 import threading
 import time
@@ -24,6 +25,7 @@ _clients: dict[tuple, object] = {}
 RETRY_WAIT = 1.0      # seconds before the one retry of a call that failed for a passing reason
 RETRY_WAIT_MAX = 5.0  # an endpoint that asks for a longer wait (Retry-After) is not called again in this turn
 RETRY_TIMEOUT = 30.0  # seconds the retry gets at most when the first try ran out of time
+TOTAL_MARGIN = 10.0   # seconds past the request's timeout before the whole call is given up (``_within``)
 
 
 def _client(item: model_router.Model, key: str | None):
@@ -36,6 +38,34 @@ def _client(item: model_router.Model, key: str | None):
             client = _clients[cache_key] = OpenAI(api_key=key or "none", base_url=item.base_url,
                                                   timeout=model_router.DEFAULT_TIMEOUT, max_retries=0)
     return client
+
+
+def _within(send, seconds: float, base_url: str):
+    """``send()``, given up after ``seconds`` in all, as the SDK's own timeout error (so it is retried once).
+
+    The SDK's timeout is per read: an endpoint that keeps the connection alive without answering never reaches it (a
+    decision took 5,397 s on 2026-12-24; whether the machine slept is not known). The call left behind ends by itself
+    in its daemon thread and its result is dropped."""
+    import httpx
+    import openai
+
+    done = threading.Event()
+    outcome: dict = {}
+
+    def run() -> None:
+        try:
+            outcome["value"] = send()
+        except BaseException as error:  # noqa: BLE001 - raised again in the waiting thread
+            outcome["error"] = error
+        finally:
+            done.set()
+
+    threading.Thread(target=contextvars.copy_context().run, args=(run,), name="model-call", daemon=True).start()
+    if not done.wait(seconds):
+        raise openai.APITimeoutError(request=httpx.Request("POST", base_url))
+    if "error" in outcome:
+        raise outcome["error"]
+    return outcome["value"]
 
 
 def apply_options(item: model_router.Model, request: dict) -> dict:
@@ -118,7 +148,9 @@ class RoutedClient:
 
         def call(options: dict):
             send = _client(item, model_router.key_for(item)).chat.completions.create
-            return tracing.record_llm(item.model_id, options, lambda: send(model=item.model_id, **options),
+            limit = float(options.get("timeout") or model_router.DEFAULT_TIMEOUT) + TOTAL_MARGIN
+            return tracing.record_llm(item.model_id, options,
+                                      lambda: _within(lambda: send(model=item.model_id, **options), limit, item.base_url),
                                       provider=item.label, name=f"llm:{self.task}")
 
         # The same model once more after a failure that passes by itself (owner, 2026-12-19); never another model.

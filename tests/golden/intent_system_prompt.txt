@@ -52,7 +52,6 @@ Dùng khi:
 - kênh nhắc: app chỉ nhắc qua Google Calendar (không còn nhắc qua Telegram) và tự thêm lịch mới lên đó khi đã kết nối; chỉ điền calendar_provider = google khi người dùng nói rõ Google
 Không dùng khi:
 - hỏi mốc chung của Trường (lịch thi, hạn đăng ký, hạn nộp học phí, lịch năm học) → Hỏi đáp sinh viên
-- tìm giờ trống rồi xếp lịch, hay chuỗi nhiều bước dựa trên lịch thật → Tác vụ sinh viên (agent_run)
 - kết nối hoặc ngắt Google Calendar (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
 - đăng ký lớp trên cổng trường (dù có nhắc “lịch học”) → Đăng ký học HUST
 Ví dụ thuộc skill này: “Nhắc tôi 2h đi ngủ” | “Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé” | “Thứ 3 hằng tuần 7h họp nhóm đến hết tháng 12” | “Lịch tuần này của mình có gì?” | “Buổi đó muộn hơn nửa tiếng” | “Xóa lịch họp chiều nay” | “Tạo lịch trên Google Calendar 14h thứ 6 gặp thầy”
@@ -115,7 +114,7 @@ Dùng khi:
 - yêu cầu nhiều bước dựa trên dữ liệu thật: tìm giờ trống trong lịch rồi xếp lịch, đọc lịch và hồ sơ học tập rồi lên kế hoạch
 - tin nhắn không có chủ đề nào (“vậy có được không”, “trường hợp của em thì sao”) hoặc việc nhờ làm còn thiếu đối tượng: hỏi lại một câu cụ thể (clarify), không đề nghị việc người dùng chưa nhắc
 Không dùng khi:
-- một câu hỏi kiến thức, hay sinh viên kể tình huống của mình (“em bị cảnh báo rồi”, “em muốn nghỉ một thời gian”) → Hỏi đáp sinh viên (action advisory)
+- một câu hỏi kiến thức, hay sinh viên kể tình huống của mình (“em bị cảnh báo rồi”, “em muốn nghỉ một thời gian”) → Hỏi đáp sinh viên
 - một việc một bước đã đủ thông tin, như tạo lịch có ngày giờ cụ thể → Lịch cá nhân
 Ví dụ thuộc skill này: “Chốt” | “Hủy bản nháp đó” | “Tiếp tục” | “Các việc đang giữ là gì?” | “Tìm giúp mình 3 buổi trống trong tuần để ôn thi rồi đặt lịch”
 Ví dụ không thuộc: Nhắc tôi 14h30 mai nộp bài → Lịch cá nhân

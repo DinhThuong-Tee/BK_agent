@@ -11,7 +11,7 @@ description: |
   - yêu cầu nhiều bước dựa trên dữ liệu thật: tìm giờ trống trong lịch rồi xếp lịch, đọc lịch và hồ sơ học tập rồi lên kế hoạch
   - tin nhắn không có chủ đề nào (“vậy có được không”, “trường hợp của em thì sao”) hoặc việc nhờ làm còn thiếu đối tượng: hỏi lại một câu cụ thể (clarify), không đề nghị việc người dùng chưa nhắc
   Không dùng khi:
-  - một câu hỏi kiến thức, hay sinh viên kể tình huống của mình (“em bị cảnh báo rồi”, “em muốn nghỉ một thời gian”) → Hỏi đáp sinh viên (action advisory)
+  - một câu hỏi kiến thức, hay sinh viên kể tình huống của mình (“em bị cảnh báo rồi”, “em muốn nghỉ một thời gian”) → Hỏi đáp sinh viên
   - một việc một bước đã đủ thông tin, như tạo lịch có ngày giờ cụ thể → Lịch cá nhân
 actions:
 - order: 10

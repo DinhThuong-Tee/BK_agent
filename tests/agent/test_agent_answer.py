@@ -527,3 +527,12 @@ def test_quiet_tools_failures_are_not_the_answers_business():
              {'tool': 'read_timetable', 'arguments': {'query': 'B'}, 'result': {'text': 'ok'}}]
     assert agent_answer.failed_calls(trace) == [{'tool': 'read_timetable', 'arguments': {'query': 'A'},
                                                  'error': 'Không thấy.'}]
+
+
+def test_with_a_few_seconds_left_the_reads_are_answered_and_no_decision_is_asked(main_path, monkeypatch):
+    """A decision started with 3 s left ran out of time and ended the turn as a failed model (2026-12-25)."""
+    monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_seconds=120))
+    Writer(monkeypatch)
+    result, state = slow_run(monkeypatch, timetable_step(), read_seconds=117)  # a second decision would raise StopIteration
+    assert result.task_status == 'partial' and 'đã hết 120 giây' in result.answer
+    assert state['agent_run']['status'] == 'paused_limit'

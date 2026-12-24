@@ -14,7 +14,6 @@ description: |
   - kênh nhắc: app chỉ nhắc qua Google Calendar (không còn nhắc qua Telegram) và tự thêm lịch mới lên đó khi đã kết nối; chỉ điền calendar_provider = google khi người dùng nói rõ Google
   Không dùng khi:
   - hỏi mốc chung của Trường (lịch thi, hạn đăng ký, hạn nộp học phí, lịch năm học) → Hỏi đáp sinh viên
-  - tìm giờ trống rồi xếp lịch, hay chuỗi nhiều bước dựa trên lịch thật → Tác vụ sinh viên (agent_run)
   - kết nối hoặc ngắt Google Calendar (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
   - đăng ký lớp trên cổng trường (dù có nhắc “lịch học”) → Đăng ký học HUST
 actions:

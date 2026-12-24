@@ -402,7 +402,7 @@ def test_a_decision_counts_the_tokens_its_call_used():
 
 
 def test_the_token_cap_is_a_bounded_setting():
-    """AGENT_MAX_TOKENS (default 100.000) is read once at import, held between 10.000 and 1.000.000."""
+    """AGENT_MAX_TOKENS (default 180.000) is read once at import, held between 10.000 and 1.000.000."""
     from app.core.settings import settings
 
     assert 10_000 <= settings.agent_max_tokens <= 1_000_000

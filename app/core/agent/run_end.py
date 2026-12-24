@@ -17,7 +17,8 @@ def answer(work, state, image_text, now, persist, step=None):
     goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
     try:
         with progress.answer_titled(step):
-            result = agent_answer.compose(goal, work['trace'], image_text, earlier=read_cache.for_answer(state, now))
+            result = agent_answer.compose(goal, work['trace'], image_text, earlier=read_cache.for_answer(state, now),
+                                          previous=read_cache.previous_question(state, now))
     except Exception as exc:  # a routed model's failure is ModelFailed (BaseException): one_turn answers it
         work['status'] = 'interrupted'
         work['failure_type'] = type(exc).__name__
@@ -42,7 +43,7 @@ def with_answer(work, image_text, card):
     if not read:
         return card
     try:
-        own = agent_answer.compose(goal, read[-1:], image_text)
+        own = agent_answer.compose(goal, read, image_text)
     except Exception:  # the card is made: it is shown, and the missing part is said (ModelFailed goes to one_turn)
         return card.model_copy(update={'answer': UNANSWERED + '\n\n' + card.answer})
     actions = [*own.actions, *(action for action in card.actions if action not in own.actions)]

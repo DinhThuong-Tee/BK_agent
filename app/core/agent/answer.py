@@ -52,6 +52,9 @@ GUIDE_TASK = """
 Lượt này làm theo hướng dẫn skill dưới đây của app. Các tool đã chạy xong: không gọi thêm, chỉ viết phần hiện cho sinh viên ở bước đang tới. Khác với quy tắc «chỉ viết điều có trong results»: bạn được tự chia giờ, xếp buổi và viết nội dung từng buổi theo các bước của skill. Ngày thi, môn, chương và tín chỉ vẫn chỉ lấy từ dữ liệu; mỗi buổi phải nằm trong một khoảng trống có trong results hoặc earlier_results. Dữ liệu còn thiếu thì nói rõ, không bịa.
 
 """
+CARD_TASK = """
+
+Ngay dưới câu trả lời, app tự vẽ thẻ thời khóa biểu: mỗi phương án một lưới tuần, có nút ‹ › để chuyển phương án, kèm mã lớp, giờ, tuần, phòng và số lượng đăng ký; nút «Chọn lớp cố định» trên thẻ mở danh sách mọi lớp của từng môn (lớp chính và lớp thí nghiệm riêng) để sinh viên tích lớp muốn giữ rồi bấm «Xếp lại», nhóm không tích thì app tự chọn. Sinh viên muốn tự chọn lớp hay xem danh sách lớp thì chỉ họ bấm nút đó. Không chép lại bảng lớp hay lịch từng lớp, không kẻ bảng. Viết ngắn 3 đến 6 câu: đã làm theo điều kiện nào, mỗi phương án khác nhau ở điểm gì, và các lưu ý sinh viên cần biết (điều kiện chưa đáp ứng được, lớp chương trình riêng)."""
 CUT_OFF = ('\n\n_(Câu trả lời dài quá giới hạn của một lượt nên bị cắt ở đây. Hãy hỏi hẹp hơn, ví dụ từng học kỳ '
            'hoặc từng phần.)_')
 ATTACHMENT_CHARS = 10000  # of the attached file shown to the answer model (as to the step model, runtime._loop)
@@ -66,12 +69,30 @@ def answering_tool(trace: list[dict]):
     return None
 
 
+def answering_calls(trace: list[dict], tool) -> list[dict]:
+    """The arguments of every step of the run that ``tool`` read for, in order, each once: a question of several parts
+    is searched once per part, and the answer needs all of them (the CPA half was dropped, 2026-12-24)."""
+    calls: list[dict] = []
+    for item in trace:
+        ran = agent_tools.skill_tool(item.get('tool') or '')
+        arguments = item.get('arguments') or {}
+        if ran is not None and ran.name == tool.name and item.get('result') is not None and arguments not in calls:
+            calls.append(arguments)
+    return calls
+
+
 STREAM_HOLD = 64  # characters held back while the answer grows: an address or a word may be unfinished
 STREAM_STEP = 16
 ANSWERED_ABOVE = ('Phần của goal mà answered_above đã trả lời đứng ngay trên câu trả lời này: không '
                   'nhắc lại, không nói là chưa làm được phần đó; chỉ viết phần từ results.')
 
 
+# Told to the skill that writes its own answer when tables of the student's own data follow it: it wrote «chưa có thông
+# tin về GPA» right above the GPA table (2026-12-24). The prefix is the one student-qa cuts off before splitting a
+# question into parts.
+SHOWN_BELOW = ('\n(Ghi chú của hệ thống: dữ liệu cá nhân mà câu hỏi nhắc tới, như điểm, GPA, CPA, tín chỉ, chương trình '
+               'đào tạo, app đã đọc và hiện ngay dưới câu trả lời này. Chỉ trả lời phần quy chế, không viết rằng chưa có '
+               'hay không biết dữ liệu đó, không bảo sinh viên nhắn để đọc lại.)')
 # Lower case after the first word: the note goes through redact_user_data, which takes two capitalised words
 # ("Lần gọi") for a person's name.
 FAILED_NOTE = ('failed_calls: các lần gọi tool trong lượt này bị lỗi, error là lời báo của chính tool; nhắc tới '
@@ -133,12 +154,12 @@ def _read_stream(chunks, before: str) -> tuple[str, str | None]:
 
 def write(goal: str, results: list[str], answered_above: str | None = None, attachment: str = '',
           earlier: list[str] | None = None, failed: list[dict] | None = None, asked: list[dict] | None = None,
-          guide: str = ''):
+          guide: str = '', card: bool = False):
     """The agent model's answer from the shown results (``WRITE_TASK``); ``answered_above``: the part of the turn a
     skill already answered (shown first), so the model writes only the rest; ``attachment``: the text read from the
     file the chat holds (an image's OCR), which the step model saw too: without it, "đọc ảnh" was answered with
     "hãy gửi kèm ảnh" although the image had been read (2026-12-04); ``guide``: ``skill_guides``, the app's own text, so
-    it goes in the system prompt."""
+    it goes in the system prompt; ``card``: a timetable card is shown under the answer, so no table is written."""
     from app.core.tasks import intents as task_intents  # the OpenAI factory tests replace (as runtime.decide)
 
     client = llm.make_client('intent', config=settings, factory=task_intents.OpenAI)
@@ -161,7 +182,7 @@ def write(goal: str, results: list[str], answered_above: str | None = None, atta
             model=model, temperature=0.2, max_tokens=GUIDED_MAX_TOKENS if guide else MAX_TOKENS,
             **llm.thinking_options(model, settings),
             messages=[{'role': 'system', 'content': system_prompt.build_system_prompt(
-                          WRITE_TASK + (GUIDE_TASK + guide if guide else ''))},
+                          WRITE_TASK + (GUIDE_TASK + guide if guide else '') + (CARD_TASK if card else ''))},
                       {'role': 'user', 'content': json.dumps(redact_user_data(data), ensure_ascii=False)}],
             **({'stream': True} if streaming else {}))
         if streaming:
@@ -182,29 +203,57 @@ def _verbatim(name: str) -> bool:
     return bool(getattr(agent_tools.skill_tool(name), 'verbatim', False))
 
 
-def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[str] | None = None):
+def shown_card(trace: list[dict]) -> dict | None:
+    """The card of the run's last read that made one (``mcp_tools._server_tool``: the timetable options), or None:
+    a run that planned twice shows the choice it ended with."""
+    return next((item['result']['card'] for item in reversed(trace)
+                 if isinstance(item.get('result'), dict) and item['result'].get('card')), None)
+
+
+def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[str] | None = None,
+            previous: str = ''):
+    """``_compose``, with the card the run made under the answer."""
+    result = _compose(goal, trace, attachment, earlier, previous)
+    card = shown_card(trace)
+    return result.model_copy(update={'actions': [*result.actions, card]}) if card else result
+
+
+def _shown_text(item: dict) -> str:
+    """What the answer model reads of one result: the short text beside a card, else the rendered result."""
+    result = item['result']
+    if isinstance(result, dict) and result.get('card'):
+        return result.get('card_text') or ''
+    return agent_tools.render_result(item['tool'], result)
+
+
+def _compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[str] | None = None,
+            previous: str = ''):
     """The ChatResponse of a main-path run that the model finished; ``attachment``: see ``write``; ``earlier``: what
-    the conversation's earlier questions read (agent/read_cache.py ``for_answer``), for the agent model's part."""
+    the conversation's earlier questions read (agent/read_cache.py ``for_answer``), for the agent model's part;
+    ``previous``: the last question a tool with its own answer was read for (``previous_question``), for that tool."""
     found = answering_tool(trace)
     failed = failed_calls(trace)
     asked = student_answers(trace)
     guide = skill_guides(trace)
+    card = shown_card(trace) is not None
     shown_reads = [item for item in trace
                    if item.get('result') is not None and agent_tools.shows_result(item['tool'])
                    and getattr(agent_tools.skill_tool(item['tool']), 'answer', None) is None]
     as_is = [agent_tools.render_result(item['tool'], item['result']) for item in shown_reads if _verbatim(item['tool'])]
-    others = [agent_tools.render_result(item['tool'], item['result']) for item in shown_reads if not _verbatim(item['tool'])]
+    others = [_shown_text(item) for item in shown_reads if not _verbatim(item['tool'])]
     as_is, others = [text for text in as_is if text], [text for text in others if text]
     own = None
     if found is not None:
         tool, arguments = found
-        own = tool.answer(goal, arguments, attachment)
+        asked_goal = goal + SHOWN_BELOW if as_is else goal
+        own = (tool.answer_many(asked_goal, answering_calls(trace, tool), attachment, previous)
+               if tool.answer_many is not None else tool.answer(asked_goal, arguments, attachment))
     above = '\n\n'.join([*([own.answer] if own is not None else []), *as_is])
     if not above:
         progress.report(progress.answer_title())  # the model's line for its finish, else "Soạn câu trả lời"
         progress.checkpoint()  # Dừng: the results are read, the answer model is not called yet
         return progress.interruptible(lambda: write(goal, others, attachment=attachment, earlier=earlier,
-                                                    failed=failed, asked=asked, guide=guide))
+                                                    failed=failed, asked=asked, guide=guide, card=card))
     if own is not None and not as_is and not others:
         return own
     # The app's own text (the tables as read: their links stay clickable) and the skill's answer, kept whole.
@@ -218,7 +267,7 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     progress.report('Soạn phần trả lời còn lại')
     progress.checkpoint()
     rest = progress.interruptible(lambda: write(goal, others, answered_above=above, attachment=attachment,
-                                                earlier=earlier, failed=failed, asked=asked, guide=guide))
+                                                earlier=earlier, failed=failed, asked=asked, guide=guide, card=card))
     if links is not None or own is None:
         links = list(dict.fromkeys([*(links or []), *source_links(*as_is), *(rest.links or [])]))
     status = rest.task_status if rest.task_status == 'partial' else shown_answer.task_status

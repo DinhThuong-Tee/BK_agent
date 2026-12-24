@@ -61,7 +61,7 @@ def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):
     # Hermes Agent's tiers: identity and guidance, the system message (protocol, tools), then what changes: the skills
     # index, the date and last the days table.
     sections = ['# Danh tính', '# Giới hạn và an toàn', '# Nhiệm vụ của lượt này', '## Danh mục tool', '# Các skill',
-                'Hôm nay là 03/12/2026', '# Ngày\n- Thứ Năm 03/12/2026 (hôm nay)']
+                'Hôm nay là 03/12/2026', '# Ngày\n- Thứ Hai 30/11/2026 (tuần này, đã qua)']
     assert [text.index(section) for section in sections] == sorted(text.index(section) for section in sections)
     assert '\n- student-qa · Hỏi đáp sinh viên (lệnh /hoi; tool: mcp__documents__search_regulations): ' in text
     assert '\n- timetable-lookup · Tra cứu thời khóa biểu (tool: mcp__timetable__read_timetable, mcp__timetable__read_portal_timetable, mcp__timetable__draft_portal_timetable_calendar, mcp__timetable__draft_portal_timetable_refresh, draft_timetable_file_refresh, export_class_calendar): ' in text
@@ -114,7 +114,18 @@ def test_flag_on_sends_the_main_path_prompt_and_a_shorter_context(main_path, mon
     assert context['goal'] == 'Quy định đầu ra tiếng anh?'
 
 
-def test_the_days_block_names_each_weekday_to_the_end_of_next_week():
+def test_the_days_block_names_each_weekday_of_this_week_and_the_next():
     block = prompt_builder.build_environment_hints(datetime.fromisoformat('2026-12-03T12:00:00+07:00')).splitlines()
-    assert block[0] == '- Thứ Năm 03/12/2026 (hôm nay)' and block[1] == '- Thứ Sáu 04/12/2026 (tuần này)'
+    assert block[0] == '- Thứ Hai 30/11/2026 (tuần này, đã qua)' and len(block) == 14
+    assert block[3] == '- Thứ Năm 03/12/2026 (hôm nay)' and block[4] == '- Thứ Sáu 04/12/2026 (tuần này)'
     assert '- Thứ Năm 10/12/2026 (tuần sau)' in block and block[-1] == '- Chủ nhật 13/12/2026 (tuần sau)'
+
+
+def test_a_new_message_carries_the_keyword_rules_guess_as_a_hint(main_path, monkeypatch):
+    """chat/route_hint.py (2026-12-25): the guess is data in the first message; nothing is chosen by it."""
+    monkeypatch.setattr(agent_runtime.route_hint, 'suggested', lambda text: 'student-qa')
+    context = json.loads(sent_messages(monkeypatch)[0][1]['content'])
+    assert context['suggested_skill'] == 'student-qa' and context['goal'] == 'Quy định đầu ra tiếng anh?'
+    monkeypatch.setattr(agent_runtime.route_hint, 'suggested', lambda text: None)
+    assert 'suggested_skill' not in json.loads(sent_messages(monkeypatch)[0][1]['content'])
+    assert '- suggested_skill chỉ là gợi ý' in main_path_prompt()

@@ -22,6 +22,7 @@ from app.core.agent import rest as agent_rest
 from app.core.agent import run_end
 from app.core.agent import system_prompt
 from app.core.agent import tools as agent_tools
+from app.core.chat import route_hint
 from app.core.memory import context as memory_context
 from app.core.memory import store as memory_store
 from app.core.memory import tool as memory_tool
@@ -35,6 +36,8 @@ from app.core.tasks.intent_schema import Intent
 
 MAX_STEPS = 6     # the calendar loop (AGENT_MAIN_PATH off)
 MAX_SECONDS = 90
+# Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
+MIN_DECISION_SECONDS = 5
 
 
 def limits() -> tuple[int, int]:
@@ -235,8 +238,7 @@ def decide(context, timeout, response_observer=None):
 
 
 def run(agent, intent, state, session, now, user_text='', image_text=''):
-    """The loop. A Dừng or a failed model puts the chat state back as it was before the turn (no half-made draft),
-    except the run itself: once a step has finished it is kept as ``interrupted`` with its reads, and "tiếp tục"
+    """The loop. A Dừng or a failed model puts the chat state back as before the turn (no half-made draft), except the run: once a step has finished it is kept as ``interrupted`` with its reads, and "tiếp tục"
     continues it (task_agent's resume)."""
     before = copy.deepcopy(state)
     try:
@@ -396,6 +398,8 @@ def _main_context(work, state, image_text, turn, remaining_steps) -> dict:
     and the provider's prefix cache serves it (2026-12-16). An earlier read this run made again is one line there:
     its result is in observations."""
     context = {'now': turn['now'], 'goal': work['goal'], 'followup': work.get('followup'), 'recent': turn['recent']}
+    if turn.get('suggested_skill'):
+        context['suggested_skill'] = turn['suggested_skill']
     if turn['summary']:
         context['summary'] = turn['summary']
     context.update(tasks=task_memory.context(state), ocr_data_only=image_text[:10000])
@@ -476,6 +480,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
 
     max_steps, max_seconds = limits()
     max_tokens = token_limit()
+    least = MIN_DECISION_SECONDS if agent_tools.main_path() else 0
 
     def stopped(used_up: str, nothing_read: str = ''):
         return run_end.at_limit(work, state, image_text, now, persist, used_up, nothing_read or (
@@ -492,11 +497,13 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         # A new run: the reads a skill can start from the student's words alone (the regulations passages) run while
         # the model makes its first decision (goal 3b); the same words the model sees.
         agent_tools.prefetch(redact_user_data(work.get('goal') or ''))
+        if not (work.get('followup') or image_text or state.get('pending')):  # a new message alone (chat/route_hint.py)
+            turn['suggested_skill'] = route_hint.suggested(work.get('goal') or '')
     for step in range(max_steps):
         tool_trace[0].end()
         progress.checkpoint()  # between steps only: every tool here reads or drafts, none writes outside
         remaining = max_seconds - (clock.monotonic() - started)
-        if remaining <= 0 and not finish_now:  # the read marked last is in: its answer is still written
+        if remaining <= least and not finish_now:  # the read marked last is in: its answer is still written
             return stopped(f'{max_seconds} giây')
         if max_tokens is not None and tokens >= max_tokens and not finish_now:
             spent = f'{max_tokens:,}'.replace(',', '.') + ' token cho các bước suy luận'
@@ -602,6 +609,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                     made = agent_tools.make_draft(decision.tool, args, work, now)
                 if made.intent is not None and made.intent.action == 'resume' and not state.get('pending'):
                     raise ToolRetry('Không có bản nháp nào đang chờ.')  # show_waiting_draft with nothing waiting
+                if made.intent is not None and made.intent.action == 'resume' and (
+                        unchanged := agent_rest.refuse_unchanged(state, work.get('followup'))):
+                    raise ToolRetry(unchanged)
             except ToolRetry as exc:  # a slot that is not in the latest search: the model chooses again
                 refused.add(signature)
                 tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))

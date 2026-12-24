@@ -58,6 +58,11 @@ def skill_document(skill_id: str, file: str | None = None) -> str:
     return registry().skill_document(skill_id, file)
 
 
+def keyword_routes():
+    """The skills' keyword routes in dispatch order (app/core/chat/route_hint.py)."""
+    return registry().keyword_routes()
+
+
 def task_actions():
     return registry().task_actions()
 

@@ -64,7 +64,7 @@ def client(monkeypatch):
     monkeypatch.setattr(task_intents, 'extract', lambda *a, **k: (_ for _ in ()).throw(AssertionError('no intent model')))
     monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     # The answer at finish says what the run knew: its last ask_user result (no answer model in the tests).
-    monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, earlier=None: reply(
+    monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, earlier=None, previous=None: reply(
         'Xong theo: ' + repr([item.get('result') for item in trace if item['tool'] == 'ask_user'][-1:]), 'done'))
     with started() as http:
         yield http

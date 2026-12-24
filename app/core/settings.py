@@ -45,9 +45,9 @@ class AppSettings:
     # The main path's limits per turn (plan 5d); the calendar loop without the flag keeps 6 steps / 90 s.
     agent_max_steps: int = max(1, min(20, int(os.getenv("AGENT_MAX_STEPS", "8"))))
     agent_max_seconds: int = max(30, min(600, int(os.getenv("AGENT_MAX_SECONDS", "120"))))
-    # Tokens one main-path turn's decisions may use (plan D5): a turn measured on 2026-12-04 used about 10,000 a
-    # decision, so 100,000 leaves the 8 steps room and stops a run that loops on long observations.
-    agent_max_tokens: int = max(10_000, min(1_000_000, int(os.getenv("AGENT_MAX_TOKENS", "100000"))))
+    # Tokens one main-path turn's decisions may use (plan D5): a decision sends 18,000-20,000 (2026-12-24;
+    # 98,293 after five), so 100,000 stopped a run before its 8 steps; 180,000 leaves them room.
+    agent_max_tokens: int = max(10_000, min(1_000_000, int(os.getenv("AGENT_MAX_TOKENS", "180000"))))
     # How long an ``ask_user`` question card waits for the student (app/core/agent/questions.py): a card answered
     # later is refused, and a message typed after that tells the run the question timed out.
     ask_user_timeout_minutes: int = max(1, min(7 * 24 * 60, int(os.getenv("ASK_USER_TIMEOUT_MINUTES", "60"))))
