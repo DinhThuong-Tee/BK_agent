@@ -47,6 +47,7 @@ server ngoài app».
   - `routes`: API của trang (`/v1/mcp/…`) và endpoint MCP.
   - `client`: client MCP nội bộ của vòng agent cho server sinh viên thêm (mục «Agent của BK-Agent gọi tool MCP»).
   - `remote`: client Streamable HTTP cho MCP server ngoài app.
+  - `remote_check`: luật app nhận một server ngoài (địa chỉ, chữ trong mô tả và schema, đối số).
 - `app/core/agent/calls.py`: thẻ «Cho phép một lần» trong chat cho tool hỏi trước (mục «Server sinh viên thêm và server
   ngoài app»).
 - Trang: `web/src/mcp/` (`McpPage.tsx`, `ToolEditor.tsx`), route `/mcp`, tab «Nâng cao (MCP)» của mục «Cài đặt».
@@ -158,14 +159,18 @@ thực.
   ghi `url:`; app gọi `tools/list` ngay khi thêm và khi bấm «Làm mới», lưu danh sách vào `remote_tools.yaml` (tên
   `[A-Za-z0-9_-]{1,64}`, mô tả tối đa 1.000 ký tự, schema tối đa 8.000 ký tự). Mọi tool của server ngoài là tool hỏi
   trước, kể cả tool server tự ghi `readOnlyHint` (trang chỉ hiện gợi ý «server ghi “chỉ đọc”»).
-  - URL chỉ `http`/`https`; từ chối URL có user/password, có `#…`, hoặc trỏ vào chính app (cổng 8000 trên máy).
+  - URL phải là `https`; `http` chỉ nhận cho server chạy trên chính máy này (`127.0.0.1`, `localhost`, `::1`), trừ các
+    cổng của app (80, 8000, 8001). Từ chối URL có user/password, có `#…`, địa chỉ mạng nội bộ, và tên miền dẫn tới địa
+    chỉ nội bộ (kiểm trước request đầu tiên). Quy tắc ở `remote_check.py` (2026-12-25, M9 của `agent-review.md`).
+  - Mô tả và chữ trong schema của tool đi vào prompt của agent nên được quét mẫu chèn lệnh (`memory/threats.py`); ký tự
+    ẩn bị bỏ. Tool khớp mẫu, hoặc có schema không kiểm được, vẫn hiện trên trang MCP kèm lý do nhưng agent không thấy.
   - `remote.py`: mỗi request mở một phiên riêng (`initialize` → `notifications/initialized` → request), nhận JSON
     hoặc SSE, giữ `Mcp-Session-Id`, không theo chuyển hướng, chờ tối đa 30 giây, trả lời tối đa 2 MB, kết quả cắt ở
     20.000 ký tự.
   - Server ngoài không được app phục vụ lại ở `/mcp/<server>` (không có công tắc «Cho agent ngoài gọi»), không sửa tool
     được trên trang.
 - **Tool hỏi trước** (`mcp_tools.asks_first`, `agent/calls.py`): khi model chọn, app kiểm đối số trước (tham số của
-  catalog, hoặc khóa bắt buộc của schema server ngoài; sai thì `ToolRetry`), rồi run dừng ở thẻ `mcp_call` trong chat
+  catalog, hoặc toàn bộ JSON Schema của tool server ngoài, không chạy regex của schema và không tải `$ref`; sai thì `ToolRetry`), rồi run dừng ở thẻ `mcp_call` trong chat
   (trạng thái `awaiting_call`): tên server, dữ liệu đi đâu (URL ngoài app hoặc «API của app»), đối số. Nút «Cho phép
   một lần» / «Từ chối và góp ý» gửi một lượt chat có `ChatRequest.mcp_call {call_id, nonce, allow}`; `turn_intent` biến
   nó thành tiếp tục run, `runtime._answered_call` kiểm id, nonce (so hằng thời gian) và hạn 10 phút, gọi tool đúng một

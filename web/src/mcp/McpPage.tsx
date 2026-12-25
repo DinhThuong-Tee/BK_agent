@@ -285,8 +285,9 @@ export function McpPage() {
                     <li key={tool.name} className="mcp-tool">
                       <div className="mcp-tool-main">
                         <p className="mcp-tool-name"><code>{`mcp__${server.name}__${tool.name}`}</code>
-                          <span className="mcp-badge write">ngoài app · cần duyệt</span>
+                          <span className="mcp-badge write">{tool.blocked ? "bị chặn · agent không thấy" : "ngoài app · cần duyệt"}</span>
                           {tool.read_only_hint && <span className="mcp-badge" title="Server tự khai; app không kiểm được">server ghi «chỉ đọc»</span>}</p>
+                        {tool.blocked && <p className="mcp-muted">{tool.blocked}</p>}
                       </div>
                       <div className="mcp-actions">
                         <button type="button" className="mbtn" onClick={() => setViewing({ server: server.name, tool })}>Xem</button>

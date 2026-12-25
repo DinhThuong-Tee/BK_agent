@@ -82,10 +82,23 @@ describe("McpPage", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("says why a tool of an outside server is kept from the agent", async () => {
+    const outside = { name: "weather", title: "Thời tiết", description: "", url: "http://127.0.0.1:8000/mcp/weather",
+      folder: "mcp_servers/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
+      remote_tools: [{ name: "forecast", description: "…", input_schema: { type: "object" }, read_only_hint: true,
+        blocked: "Mô tả có dấu hiệu chèn lệnh (prompt_injection)." }] };
+    server({ "GET /v1/mcp/servers": () => ({ servers: [outside] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
+      "GET /v1/mcp/calls": () => ({ calls: [] }) });
+    render(<McpPage />);
+    expect(await screen.findByText(/có dấu hiệu chèn lệnh/)).toBeTruthy();
+    expect(screen.getByText("bị chặn · agent không thấy")).toBeTruthy();
+    expect(screen.queryByText("ngoài app · cần duyệt")).toBeNull();
+  });
+
   it("shows a server outside the app with its listed tools and refreshes it", async () => {
     const outside = { name: "weather", title: "Thời tiết", description: "", url: "http://127.0.0.1:8000/mcp/weather",
       folder: "mcp_servers/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
-      remote_tools: [{ name: "forecast", description: "Dự báo", input_schema: { type: "object" }, read_only_hint: true }] };
+      remote_tools: [{ name: "forecast", description: "Dự báo", input_schema: { type: "object" }, read_only_hint: true, blocked: null }] };
     const seen = server({ "GET /v1/mcp/servers": () => ({ servers: [outside] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
       "GET /v1/mcp/calls": () => ({ calls: [] }), "POST /v1/mcp/servers/weather/refresh": () => ({ ...outside, refresh_error: null }) });
     render(<McpPage />);

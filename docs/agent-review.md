@@ -546,7 +546,7 @@ bước xác nhận.
 - Đề xuất: ghi phạm vi cho dòng 109; đổi dòng 51 thành "Bạn không tự thực hiện thao tác nào"; thống nhất cách xử lý `TIMEOUT`; thêm mục "Khi tool lỗi".
   Golden đang khóa prompt, nên cần eval được duyệt trước khi đổi.
 
-**M9. MCP server ngoài app được tin hơi nhiều**
+**M9. MCP server ngoài app được tin hơi nhiều** (đã sửa 2026-12-25, `app/core/mcp/remote_check.py`)
 - Vị trí: `app/core/mcp/catalog.py:206`, `app/core/agent/mcp_tools.py:212`, `app/core/agent/mcp_tools.py:303`.
 - Mô tả: cho phép `http://`, không quét mô tả tool, chỉ kiểm khóa bắt buộc.
 - Tác động: lộ tham số trên đường truyền, hoặc mô tả độc hại lái model. Hiện chưa có server nào, và mỗi lời gọi đều cần duyệt.

@@ -16,7 +16,9 @@ export type Server = { name: string; title: string; description: string; url: st
                        // a server outside the app (HTTP): its URL and the tools its tools/list gave; every call
                        // the app's agent makes asks «Cho phép một lần» in the chat. refresh_error: the last read failed.
                        remote_url?: string | null; remote_tools?: RemoteTool[]; refresh_error?: string | null };
-export type RemoteTool = { name: string; description: string; input_schema: Record<string, unknown>; read_only_hint: boolean };
+// blocked: why the agent is not given this tool (words that give the model orders, a schema that cannot be checked).
+export type RemoteTool = { name: string; description: string; input_schema: Record<string, unknown>; read_only_hint: boolean;
+                           blocked?: string | null };
 export type Prompt = { name: string; description: string; arguments: { name: string; description: string; required: boolean }[] };
 export type Endpoint = { method: Method; path: string; summary: string; read_only: boolean; path_params: string[] };
 // A drafting tool's call (drafts: true) carries the draft's preview (the chat card's text); approving it runs the

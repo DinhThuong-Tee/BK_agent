@@ -36,7 +36,7 @@ PLATFORM = {f"app.core.{name}" for name in (
     "http_guard", "oauth.state", "oauth.handoff", "oauth.clients", "desktop_events", "models.router", "models.client",
     "models.ollama", "persona.personalization", "models.llm", "sqlite_db", "progress", "tracing", "links", "retention", "background_jobs",
     "persona.student_wording", "chat.quick_replies", "memory.threats", "memory.store",
-    "mcp.catalog", "mcp.endpoints", "mcp.approvals", "mcp.protocol", "mcp.core_tools", "mcp.client", "mcp.remote", "mcp.server_link", "win_job",
+    "mcp.catalog", "mcp.endpoints", "mcp.approvals", "mcp.protocol", "mcp.core_tools", "mcp.client", "mcp.remote", "mcp.remote_check", "mcp.server_link", "win_job",
     "guardrails", "memory.skill_lessons")} | {"app.chat_store", "app.chat_postgres"}
 ENGINE = {f"app.core.{name}" for name in (
     "chat.dispatcher", "tasks.task_agent", "tasks.intents", "tasks.intent_schema", "tasks.calendar_rules", "tasks.helpers", "tasks.memory", "tasks.gate", "tasks.session_locks", "tasks.advisory_memory",

@@ -34,7 +34,7 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from app.core.mcp import server_link
+from app.core.mcp import remote_check, server_link
 
 ROOT = Path(__file__).resolve().parents[3]
 MCP_ROOT = ROOT / "mcp_servers"
@@ -199,32 +199,41 @@ def local_path(endpoint: str) -> str:
 
 
 def remote_url(url: str) -> str:
-    """The URL of a server outside the app: http(s), no user or password in it (no sign-in, owner 2026-12-11), no
-    fragment, and not the app itself (its own tools are its own servers)."""
+    """The URL of a server outside the app: https (http only for a server on this computer), no user or password in it
+    (no sign-in, owner 2026-12-11), no fragment, not the app itself (its own tools are its own servers) and not a machine
+    of the local network (remote_check.address_refusal)."""
     text = url.strip()
     parts = urlsplit(text)
+    try:
+        port = parts.port
+    except ValueError:
+        raise CatalogError("Cổng trong URL của MCP server không hợp lệ.") from None
     if parts.scheme not in ("http", "https") or not parts.hostname:
-        raise CatalogError("URL của MCP server phải bắt đầu bằng http:// hoặc https://, ví dụ https://example.com/mcp.")
+        raise CatalogError(remote_check.NOT_HTTPS)
     if parts.username or parts.password:
         raise CatalogError("URL không được chứa tên đăng nhập hay mật khẩu; app chỉ nhận server không cần đăng nhập.")
     if parts.fragment:
         raise CatalogError("URL không kèm phần #.")
-    local = parts.hostname in ("127.0.0.1", "localhost", "::1")
-    if local and (parts.port or (443 if parts.scheme == "https" else 80)) == 8000:
-        raise CatalogError("Đây là chính BK-Agent; tool của app thêm bằng server bọc API, không qua URL.")
+    refused = remote_check.address_refusal(parts.scheme, parts.hostname, port)
+    if refused:
+        raise CatalogError(refused)
     return text
 
 
 def _remote_tool(item: object) -> dict | None:
-    """One tool of a ``tools/list`` answer as kept here, or None when it cannot be offered (a bad name, no schema)."""
+    """One tool of a ``tools/list`` answer as kept here, or None when it cannot be offered (a bad name, no schema).
+    ``blocked``: why the agent never sees it (words that give the model orders, a schema arguments cannot be checked
+    against; remote_check), worked out at every read, so a stricter rule also covers a server added before it."""
     if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not REMOTE_TOOL.match(item["name"]):
         return None
     schema = item.get("inputSchema") if isinstance(item.get("inputSchema"), dict) else {"type": "object"}
     if schema.get("type") != "object" or len(json.dumps(schema, ensure_ascii=False)) > MAX_REMOTE_SCHEMA:
         return None
     annotations = item.get("annotations") if isinstance(item.get("annotations"), dict) else {}
-    return {"name": item["name"], "description": str(item.get("description") or "")[:MAX_REMOTE_DESCRIPTION].strip(),
-            "input_schema": schema, "read_only_hint": annotations.get("readOnlyHint") is True}
+    description = remote_check.visible(str(item.get("description") or ""))[:MAX_REMOTE_DESCRIPTION].strip()
+    return {"name": item["name"], "description": description, "input_schema": schema,
+            "read_only_hint": annotations.get("readOnlyHint") is True,
+            "blocked": remote_check.threat(description, schema) or remote_check.schema_refusal(schema)}
 
 
 # --- files -----------------------------------------------------------------------------------------------------------

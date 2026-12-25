@@ -33,7 +33,7 @@ from pydantic import ConfigDict
 from app.core.mcp import catalog as mcp_catalog
 from app.core.mcp import client as mcp_client
 from app.core.mcp import remote as mcp_remote
-from app.core.mcp import server_link
+from app.core.mcp import remote_check, server_link
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import AgentTool, ToolArguments, ToolRetry
 
@@ -261,6 +261,8 @@ def _build(served: set[str]) -> None:
     for server in servers:
         if server['remote_url']:
             for tool in server['remote_tools']:
+                if tool['blocked']:  # its words give the model orders, or its schema cannot be checked (remote_check)
+                    continue
                 name = full_name(server['name'], tool['name'])
                 offered[name] = _approved_tool(server, tool)
                 ask[name] = {'server': server['name'], 'server_title': server['title'], 'tool': tool['name'],
@@ -292,8 +294,8 @@ def asks_first(name: str) -> dict | None:
 
 
 def check(name: str, arguments: dict) -> None:
-    """Refuse (ToolRetry) arguments a tool that asks first would refuse, before the card: an app tool's params, or a
-    required key of an outside tool's inputSchema."""
+    """Refuse (ToolRetry) arguments a tool that asks first would refuse, before the card: an app tool's params, or an
+    outside tool's whole inputSchema (remote_check)."""
     target = asks_first(name)
     if target is None:
         return
@@ -304,6 +306,6 @@ def check(name: str, arguments: dict) -> None:
             raise ToolRetry(str(failure)) from None
         return
     schema = McpArguments.SCHEMAS.get(_classes.get((target['server'], target['tool'])), {})
-    missing = [key for key in schema.get('required') or () if arguments.get(key) is None]
-    if missing:
-        raise ToolRetry('Thiếu tham số bắt buộc: ' + ', '.join(map(str, missing)) + '.')
+    refused = remote_check.arguments_refusal(schema, arguments)
+    if refused:
+        raise ToolRetry(refused)

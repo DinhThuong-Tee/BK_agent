@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING
 
+from app.core.mcp import remote_check
 from app.core.mcp.catalog import remote_url
 
 if TYPE_CHECKING:  # imported where a request is made: ~0.12 s of the desktop app's start otherwise (goal 18)
@@ -62,11 +63,17 @@ def _message(body: bytes, kind: str, message_id: int) -> dict:
 
 
 class _Session:
-    def __init__(self, url: str, transport: httpx.BaseTransport | None = None):
+    def __init__(self, url: str, transport: httpx.BaseTransport | None = None, timeout: float | None = None):
         import httpx
 
         self.url = remote_url(url)
-        self.client = httpx.Client(timeout=TIMEOUT, follow_redirects=False, transport=transport or TRANSPORT)
+        transport = transport or TRANSPORT
+        if transport is None:  # a real connection: the name must not lead into the local network
+            address = httpx.URL(self.url)
+            refused = remote_check.resolved_refusal(address.host, address.port)
+            if refused:
+                raise RemoteError(refused)
+        self.client = httpx.Client(timeout=TIMEOUT if timeout is None else timeout, follow_redirects=False, transport=transport)
         self.headers = {"Accept": ACCEPT, "Content-Type": "application/json"}
         self.next_id = 0
 
@@ -105,9 +112,9 @@ class _Session:
         self.client.close()
 
 
-def list_tools(url: str, transport: httpx.BaseTransport | None = None) -> list[dict]:
-    """The server's tools as ``tools/list`` gives them (every page, up to ``MAX_PAGES``)."""
-    session = _Session(url, transport)
+def list_tools(url: str, transport: httpx.BaseTransport | None = None, timeout: float | None = None) -> list[dict]:
+    """The server's tools as ``tools/list`` gives them (every page, up to ``MAX_PAGES``); ``timeout`` of each request."""
+    session = _Session(url, transport, timeout)
     try:
         session.open()
         tools, cursor = [], None

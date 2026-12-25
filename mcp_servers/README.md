@@ -115,7 +115,7 @@ Tham số có tên trùng với `{…}` trong đường dẫn thì điền vào 
   gọi đó chờ sinh viên bấm «Cho phép một lần» trên trang MCP. Quá 3 phút không duyệt thì lời gọi hết hạn, không gửi
   gì, và agent được báo lại.
 
-- **Server ngoài app:** `server.yaml` có `url:` (http/https, không user/password) thì đó là MCP server ở ngoài. App
+- **Server ngoài app:** `server.yaml` có `url:` (https, không user/password, không phải mạng nội bộ) thì đó là MCP server ở ngoài. App
   không phục vụ lại nó; agent của app thấy tool của nó và mỗi lần gọi chờ sinh viên bấm «Cho phép một lần» trong chat.
 
 ## Kết nối một agent
