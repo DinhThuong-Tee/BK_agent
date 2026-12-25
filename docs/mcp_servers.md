@@ -359,11 +359,13 @@ JSON như cũ và phải tự đặt thời gian chờ dài (Claude Code: `MCP_T
 
 - Server 8001 thật gọi như agent ngoài: thấy 21/37 tool, tool của chủ bị chặn.
 - Claude Code (để mặc định, chỉ được dùng một tool) nhờ `read_portal_timetable`: cửa sổ mở ở trang của Trường, chủ dự án
-  tự đăng nhập, Claude Code nhận kết quả sau khoảng một phút, hồ sơ Chrome bị xóa. Tài khoản đó đang không có lớp nào trên trang
-  Thời khoá biểu, nên **chưa thấy bảng có lớp** đi qua đường này.
-- Lần thử lộ ra một lỗi của đoạn đọc trang (dùng chung với app): bảng của QLĐT hiện ô «trống» trước khi các dòng tải xong, nên
-  mạng chậm thì bị đọc thành 0 lớp. Nay chỉ kết luận trống sau khi chờ 10 giây mà không có dòng nào
-  (`qldt_portal.TIMETABLE_EMPTY_MS`).
+  tự đăng nhập, Claude Code nhận trả lời, hồ sơ Chrome bị xóa. Nó cũng chờ đủ 130 giây khi không ai đăng nhập xong.
+- Hai lần đọc đầu trả lời **sai** là «chưa có lớp nào» trong khi trang có 8 dòng. Nguyên nhân: bảng của QLĐT hiện ô «trống»,
+  có lúc không kèm biểu tượng đang tải, cho tới khi API `…/timetables/student-timetable` trả lời, mà trang chỉ gọi API đó
+  sau vài dịch vụ khác (đo được 7 giây sau khi mở, có lần quá 10 giây). Lỗi có cả khi hỏi trong app. Nay chỉ kết luận
+  không có lớp khi API đó đã trả lời 200 mà 3 giây sau vẫn không có dòng nào; API lỗi hay không trả lời trong 40 giây thì
+  báo chưa đọc được (`qldt_portal._wait_timetable`). Đã thử bằng Chrome thật trên trang giả có API trả lời sau 12 giây;
+  **chưa đọc lại được trên QLĐT thật** sau khi sửa.
 - Chưa thử đăng nhập thật với `get_gpa`, `get_marks`, `get_program`.
 
 Giới hạn (`mcp_servers/RISKS.md` R19–R21): chỉ chặn đường MCP, chương trình khác trên cùng máy vẫn đọc được tệp trong

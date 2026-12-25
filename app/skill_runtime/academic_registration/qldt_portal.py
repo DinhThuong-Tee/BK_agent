@@ -37,9 +37,11 @@ AGGREGATE_RESULT_URL = "https://student.hust.edu.vn/api/v1/academic-result/aggre
 TIMETABLE_URL = "https://qldt.hust.edu.vn/students/learn/timetable"
 TIMETABLE_ROW = "tr.ant-table-row"
 TIMETABLE_READY = TIMETABLE_ROW + ", .ant-table-placeholder, .ant-empty"
-# The table shows its "empty" box while the rows are still on their way (rows 2 s late were read as none, 2026-12-25), so
-# "no class" is believed only after this long without a row.
-TIMETABLE_EMPTY_MS = 10000
+# The table shows its "empty" box, at times without a spinner, until this API of the portal has answered, and the page
+# calls it only after other services (7 s after opening, 2026-12-25; a fixed wait of 10 s still read 8 classes as none). So
+# "no class" needs its answer, then TIMETABLE_SETTLE seconds without a row; no answer in TIMETABLE_WAIT is no reading.
+TIMETABLE_API = "/timetables/student-timetable"
+TIMETABLE_WAIT, TIMETABLE_SETTLE = 40, 3
 # The table's leaf column titles (a grid over rowSpan/colSpan) and each row's cells as lines. Rows and titles inside
 # the copies Ant Design draws for fixed columns are left out, so a class is read once.
 TIMETABLE_SCRIPT = """() => {
@@ -369,9 +371,11 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
         page, status = self._signed_in_page(wait_for_sign_in, should_stop)
         if page is None:
             return {"status": status}
-        tab = page.context.new_page()
+        tab, answers = page.context.new_page(), []
         try:
             tab.set_default_timeout(self.timeout_ms)
+            tab.on("response", lambda response: answers.append((time.monotonic(), response.status))
+                   if urlsplit(response.url).path.endswith(TIMETABLE_API) and response.request.method == "GET" else None)
             tab.goto(TIMETABLE_URL, wait_until="domcontentloaded", timeout=30000)
             if urlsplit(tab.url).hostname == "login.microsoftonline.com":
                 return {"status": "authentication_required"}
@@ -379,10 +383,9 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
                 tab.wait_for_selector(TIMETABLE_READY, state="attached", timeout=20000)
             except Exception:
                 raise PortalMismatch("Không thấy bảng “Thời khoá biểu” trên QLĐT; app dừng lại, không đọc gì.") from None
-            try:
-                tab.wait_for_selector(TIMETABLE_ROW, state="attached", timeout=TIMETABLE_EMPTY_MS)
-            except Exception:
-                pass  # still no row: the student has no class there
+            missing = self._wait_timetable(tab, answers)
+            if missing:
+                return {"status": missing}
             tab.wait_for_timeout(500)  # the rows of a table that is still filling in
             got = tab.evaluate(TIMETABLE_SCRIPT) or {}
         finally:
@@ -392,6 +395,20 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
                 pass
         return {"status": "finished", "headers": got.get("headers") or [], "rows": got.get("rows") or [],
                 "paged": bool(got.get("paged"))}
+
+    @staticmethod
+    def _wait_timetable(tab, answers):
+        """None once the table can be read: it has a row, or its API answered and no row followed. Else why not."""
+        deadline = time.monotonic() + TIMETABLE_WAIT
+        while not tab.locator(TIMETABLE_ROW).count():
+            now = time.monotonic()
+            if answers and now - answers[-1][0] >= TIMETABLE_SETTLE:
+                code = answers[-1][1]
+                return None if code == 200 else "authentication_required" if code in (401, 403) else "unavailable"
+            if now >= deadline:
+                return "timeout"
+            tab.wait_for_timeout(250)
+        return None
 
     def _prepare(self, codes, operation="register", term=None):
         """Tick (or mark for cancellation) the classes and open the final confirmation dialog.

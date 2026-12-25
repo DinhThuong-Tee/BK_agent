@@ -4,6 +4,7 @@ trong lịch theo QLĐT, chỉ lưu sau «Cho phép một lần». Các ô theo 
 Lệnh «/tkb qldt [vào lịch | cập nhật]» đã bỏ (chủ dự án, 2026-12-11): test gọi thẳng code skill mà lệnh từng chạy và dựng
 TaskAgent bằng ý định ép sẵn như lệnh cũ (``into_calendar``, ``refresh``); bước xác nhận vẫn qua POST /v1/chat."""
 from datetime import datetime
+from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -244,30 +245,58 @@ def test_the_agent_read_waits_less_than_the_turn():
 
 
 class Tab:
-    def __init__(self, url=qldt_portal.TIMETABLE_URL, rows=ROWS):
-        self.url, self.closed, self.visited, self.rows, self.shown = url, False, [], rows, []
+    """The timetable page on a clock of its own: the "empty" box from the start, the API's answer ``(seconds, status)``
+    and the rows after ``rows_at`` seconds (None: never)."""
+
+    def __init__(self, url=qldt_portal.TIMETABLE_URL, api=(0, 200), rows_at=0):
+        self.url, self.closed, self.visited, self.api, self.rows_at, self.now = url, False, [], api, rows_at, 0.0
+        self.listen = None
+
+    def on(self, event, listener):
+        assert event == "response"
+        self.listen = listener
 
     def set_default_timeout(self, ms):
         pass
 
     def goto(self, url, **kwargs):
         self.visited.append(url)
+        self.answer("https://e.hust.edu.vn/student-services/api/v1/semesters", 200)
+        self.answer("https://e.hust.edu.vn/api/v2" + qldt_portal.TIMETABLE_API, 204, "OPTIONS")
+        self.wait_for_timeout(0)
+
+    def answer(self, url, status, method="GET"):
+        self.listen(SimpleNamespace(url=url, status=status, request=SimpleNamespace(method=method)))
 
     def wait_for_selector(self, selector, **kwargs):
-        """The page first shows the "empty" box; its rows are there once a row is waited for (``rows`` None: never)."""
-        if selector == qldt_portal.TIMETABLE_ROW:
-            if self.rows is None:
-                raise TimeoutError("Timeout 10000ms exceeded.")
-            self.shown = self.rows
+        assert selector == qldt_portal.TIMETABLE_READY  # the "empty" box is enough for it
 
     def wait_for_timeout(self, ms):
-        pass
+        self.now += ms / 1000
+        if self.api and self.now >= self.api[0]:
+            api, self.api = self.api, None
+            self.answer("https://e.hust.edu.vn/api/v2" + qldt_portal.TIMETABLE_API + "?payload=x", api[1])
+
+    def shown(self):
+        return ROWS if self.rows_at is not None and self.now >= self.rows_at else []
+
+    def locator(self, selector):
+        assert selector == qldt_portal.TIMETABLE_ROW
+        return SimpleNamespace(count=lambda: len(self.shown()))
 
     def evaluate(self, script):
-        return {"headers": HEADERS, "rows": self.shown, "paged": False}
+        return {"headers": HEADERS, "rows": self.shown(), "paged": False}
 
     def close(self):
         self.closed = True
+
+
+def read_tab(tab, signed_in=True):
+    browser = qldt_portal.QldtPortal()
+    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
+            patch.object(browser, "_signed_in", return_value=signed_in), \
+            patch.object(qldt_portal, "time", SimpleNamespace(monotonic=lambda: tab.now)):
+        return browser._my_timetable()
 
 
 class MainPage:
@@ -279,31 +308,35 @@ class MainPage:
 
 
 def test_the_portal_reads_the_timetable_in_a_tab_of_its_own():
-    browser, tab = qldt_portal.QldtPortal(), Tab()
-    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
-            patch.object(browser, "_signed_in", return_value=True):
-        got = browser._my_timetable()
-    assert got == {"status": "finished", "headers": HEADERS, "rows": ROWS, "paged": False}
+    tab = Tab()
+    assert read_tab(tab) == {"status": "finished", "headers": HEADERS, "rows": ROWS, "paged": False}
     assert tab.visited == [qldt_portal.TIMETABLE_URL] and tab.closed
 
 
-def test_a_timetable_without_a_row_is_empty_only_after_the_wait():
-    browser, tab = qldt_portal.QldtPortal(), Tab(rows=None)
-    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
-            patch.object(browser, "_signed_in", return_value=True):
-        assert browser._my_timetable() == {"status": "finished", "headers": HEADERS, "rows": [], "paged": False}
-    assert tab.closed
+@pytest.mark.parametrize("answered, rows_at", [(6.3, 7.2), (14, 15), (35, 37), (None, 5)])
+def test_a_slow_timetable_is_never_read_as_empty(answered, rows_at):
+    """2026-12-25: the page shows its "empty" box until its API answers, 7 s after opening and at times later than 10 s;
+    8 classes were read as none."""
+    got = read_tab(Tab(api=answered and (answered, 200), rows_at=rows_at))
+    assert got["status"] == "finished" and got["rows"] == ROWS
+
+
+@pytest.mark.parametrize("api, status", [
+    ((9, 200), "finished"), ((9, 500), "unavailable"), ((9, 401), "authentication_required"), (None, "timeout")])
+def test_no_class_only_when_the_portal_says_so(api, status):
+    tab = Tab(api=api, rows_at=None)
+    got = read_tab(tab)
+    assert got["status"] == status and not got.get("rows") and tab.closed
+    assert tab.now < qldt_portal.TIMETABLE_WAIT + 2
+    if status != "finished":
+        assert "chưa có lớp" not in portal_timetable.note(status)
 
 
 def test_the_portal_timetable_needs_a_sign_in():
-    browser, tab = qldt_portal.QldtPortal(), Tab(url="https://login.microsoftonline.com/x")
-    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
-            patch.object(browser, "_signed_in", return_value=False):
-        assert browser._my_timetable() == {"status": "authentication_required"}
+    tab = Tab(url="https://login.microsoftonline.com/x")
+    assert read_tab(tab, signed_in=False) == {"status": "authentication_required"}
     assert tab.visited == []
-    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
-            patch.object(browser, "_signed_in", return_value=True):
-        assert browser._my_timetable() == {"status": "authentication_required"}   # the session ended in between
+    assert read_tab(tab) == {"status": "authentication_required"}   # the session ended in between
     assert tab.closed
 
 
