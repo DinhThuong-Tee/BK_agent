@@ -26,6 +26,14 @@ _POINTS_BACK = re.compile(r"\b(?:truong hop (?:do|nay|tren)|cai do|viec do|thu t
                           r"vua roi|vua noi|vua hoi|ben tren|cung vay)\b")
 # Pronouns read on the original text: folded "đó"/"nó" would collide with "do" (because) and "nợ" (debt).
 _PRONOUNS = re.compile(r"(?<!\w)(?:đó|ấy|nó)(?!\w)", re.IGNORECASE)
+# What is left of "Còn K67 thì sao?" says nothing to search for: the follow-up's own words and a cohort.
+_EMPTY = re.compile(r"^(?:con|vay|the|nhung|neu|thi|sao|nao|nhu|la|gi|khoa|k?\d{2}|a|em|minh|ban|nhi|ha|nua|voi|cung|"
+                    r"do|ay|no|nay|tren|truong|hop|bao|nhieu|duoc|khong|co)$")
+
+
+def names_nothing(question: str) -> bool:
+    """A follow-up with no words of its own to search for ("Còn K67 thì sao?", not "Còn học phí K67 thì sao?")."""
+    return all(_EMPTY.match(word) for word in re.sub(r"[^\w\s]", " ", rule_text(question)).split())
 
 
 def is_follow_up(question: str) -> bool:
@@ -44,8 +52,8 @@ def is_follow_up(question: str) -> bool:
 def previous_for(question: str, previous_topic: str | None) -> str | None:
     """The earlier topic this question continues, or None when it starts a new topic.
 
-    The stored topic stays the last standalone question, so "Còn K67 thì sao?" followed by
-    "Còn K66 thì sao?" both stay anchored to it instead of growing a chain.
+    The stored topic (agent/read_cache.py ``topic``) stays the last standalone question, so "Còn K67 thì sao?"
+    followed by "Còn K66 thì sao?" both stay anchored to it instead of growing a chain.
     """
     if not previous_topic or not previous_topic.strip() or not is_follow_up(question):
         return None

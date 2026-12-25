@@ -83,6 +83,40 @@ def test_regulations_reads_are_not_given_to_the_answer_model():
     assert read_cache.entries(state, NOW) and read_cache.for_answer(state, NOW) == []
 
 
+def regulations_read(query):
+    return {'tool': 'search_regulations', 'arguments': {'query': query},
+            'result': {'found': True, 'passages': [], 'sources': [], 'detail': ''}}
+
+
+def test_a_chain_of_follow_ups_stays_on_the_question_that_names_the_topic():
+    state, topic = {}, 'Điều kiện học bổng loại A?'
+    for number, question in enumerate([topic, 'Còn K67 thì sao?', 'Còn K66 thì sao?', 'Còn K65 thì sao?']):
+        assert read_cache.previous_question(state, NOW) == (topic if number else '')
+        read_cache.keep(state, run(question, regulations_read(question)), NOW)
+    assert [entry['goal'] for entry in read_cache.entries(state, NOW)][-1] == 'Còn K65 thì sao?'  # goal: as typed
+    assert 'topic' not in read_cache.for_prompt(state, NOW)[0]
+    read_cache.keep(state, run('Học phí K68 bao nhiêu?', regulations_read('học phí')), NOW)
+    assert read_cache.previous_question(state, NOW) == 'Học phí K68 bao nhiêu?'  # a new topic takes over
+
+
+def test_the_topic_outlives_the_turns_and_minutes_of_its_own_read(monkeypatch):
+    monkeypatch.setattr(read_cache, 'settings', dataclasses.replace(read_cache.settings, read_cache_turns=2))
+    state, topic = {}, 'Điều kiện học bổng loại A?'
+    for number, question in enumerate([topic, 'Còn K67 thì sao?', 'Còn K66 thì sao?', 'Còn K65 thì sao?']):
+        asked = NOW + timedelta(minutes=40 * number)  # each run is kept when the next question comes
+        read_cache.keep(state, run(question, regulations_read(question), at=asked), asked + timedelta(minutes=40))
+    later = NOW + timedelta(minutes=160)
+    assert topic not in [entry['goal'] for entry in read_cache.entries(state, later)]
+    assert read_cache.previous_question(state, later) == topic
+
+
+def test_a_read_kept_before_topics_still_gives_its_question():
+    state = {}
+    read_cache.keep(state, run('Học lại?', regulations_read('học lại')), NOW)
+    del state[read_cache.KEY][0]['topic']
+    assert read_cache.previous_question(state, NOW) == 'Học lại?'
+
+
 def test_the_next_question_sees_the_reads_and_reuses_the_same_search(client, flag, monkeypatch):
     regulations(monkeypatch)
     calls = []

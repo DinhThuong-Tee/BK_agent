@@ -22,6 +22,7 @@ import json
 from datetime import datetime, timedelta
 
 from app.core.agent import tools as agent_tools
+from app.core.chat import follow_up
 from app.core.settings import settings
 
 KEY = 'read_cache'
@@ -81,12 +82,16 @@ def entries(state: dict, now: datetime) -> list[dict]:
 
 def keep(state: dict, work: dict, now: datetime) -> None:
     """Move a finished run's reads into the cache (newer reads of the same tool and arguments replace older ones),
-    and drop what is no longer fresh."""
+    and drop what is no longer fresh. ``topic``: the question the run's goal goes on from when it is a follow-up, else
+    the goal, so "Còn K67 thì sao?", "Còn K66 thì sao?" both stay anchored to the question that names the topic."""
     if not enabled():
         state.pop(KEY, None)
         return
     at = work.get('started_at') or now.isoformat()
-    new = [{'run': work.get('id'), 'goal': str(work.get('goal') or '')[:300], 'at': at, 'tool': item['tool'],
+    goal = str(work.get('goal') or '')[:300]
+    # As the run saw it when it started: the earlier question may have expired since.
+    topic = follow_up.previous_for(goal, previous_question(state, _at({'at': at}) or now)) or goal
+    new = [{'run': work.get('id'), 'goal': goal, 'topic': topic, 'at': at, 'tool': item['tool'],
             'arguments': item.get('arguments') or {}, 'result': _kept_result(item['result'])}
            for item in work.get('trace') or [] if _keeps(item)]
     signatures = {_signature(entry['tool'], entry['arguments']) for entry in new}
@@ -147,10 +152,10 @@ def repeated_in(earlier: list[dict], trace: list[dict]) -> list[dict]:
 
 def previous_question(state: dict, now: datetime) -> str:
     """The student's words of the last earlier question that a tool writing its own answer (the regulations) was read
-    for, or ''."""
+    for, or ''; for a follow-up, the question its chain started from (``topic``)."""
     for entry in reversed(entries(state, now)):
         if getattr(agent_tools.skill_tool(entry['tool']), 'answer', None) is not None:
-            return entry['goal']
+            return entry.get('topic') or entry['goal']  # an entry kept before 2026-12-25 has no topic
     return ''
 
 

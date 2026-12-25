@@ -377,20 +377,24 @@ NGỮ CẢNH:
                                                            searched.retrieval.selected_mode)})
             return searched
 
+    def follow_up_query(self, previous: str, question: str) -> str:
+        """The search of a follow-up: the earlier topic, then the question ("Còn K67 thì sao?" alone finds other rules)."""
+        # Restore diacritics on this question alone, so an accented earlier topic does not hide it.
+        # The earlier topic too: "thu tuc bao luu" before an accented follow-up was otherwise searched as part of
+        # an accented question, so its words matched nothing and the topic was lost (review F010).
+        restore = self.linear.restore_diacritics
+        return f"{restore(previous)} {restore(question)}"
+
     def answer(self, question: str, mode: RetrievalMode, previous: str | None = None,
                attachment: str | None = None, steering: bool = False) -> ChatResponse:
         """Answer from the regulations; ``previous`` is the earlier topic when this is a follow-up.
 
         ``attachment`` (text read from the student's file) is shown to the answer model only; the search uses the
         question alone, so the file's text never reaches GraphRAG."""
-        # Restore diacritics on this question alone, so an accented earlier topic does not hide it.
-        # The earlier topic too: "thu tuc bao luu" before an accented follow-up was otherwise searched as part of
-        # an accented question, so its words matched nothing and the topic was lost (review F010).
-        restore = self.linear.restore_diacritics
-        query = f"{restore(previous)} {restore(question)}" if previous else question
+        query = self.follow_up_query(previous, question) if previous else question
         # A question about the student's file, or one that steers, gains nothing from a slow local or global search.
         if (mode is RetrievalMode.AUTO and (attachment or steering or STEERING.search(question))
-                and self.router.plan(restore(query), mode).mode in GRAPH_LED_MODES):
+                and self.router.plan(self.linear.restore_diacritics(query), mode).mode in GRAPH_LED_MODES):
             mode = RetrievalMode.HYBRID
         return self.answer_searched(question, self.search(query, mode), previous, attachment, steering)
 

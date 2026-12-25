@@ -128,7 +128,7 @@ thư mục test một commit nhỏ nếu cần (R3a, R3b…). Code chưa đổi,
 route từ khóa trong `/v1/chat`, bộ chọn user skill và cờ tắt được xóa. Ba việc chuỗi cũ làm mà đường chính (mặc định
 của app từ 2026-12-08) không làm, nên các ca đó không có ca thay:
 1. Thẻ mẫu đơn sau một câu hỏi quy chế không còn ghi «Căn cứ từ câu trả lời trước» và không mang trích dẫn đó.
-2. Câu hỏi nối tiếp lấy câu quy chế của lượt liền trước, không neo vào câu gốc của chuỗi câu nối tiếp.
+2. Câu hỏi nối tiếp lấy câu quy chế của lượt liền trước, không neo vào câu gốc của chuỗi câu nối tiếp. **Đã sửa 2026-12-25.**
 3. Một lượt chỉ chạy một user skill; bộ chọn cũ có thể gộp hai.
 
 **Thay đổi phạm vi (2026-12-25):** giữ `chat/dispatcher.py`, `Route`/`Stage`/`Skill.routes`, các hàm `match*` và

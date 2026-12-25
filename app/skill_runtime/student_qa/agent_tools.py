@@ -5,7 +5,7 @@ import re
 
 from pydantic import Field
 
-from app.core.chat.follow_up import previous_for
+from app.core.chat.follow_up import names_nothing, previous_for
 from app.core.progress import quoted
 from app.core.skills.api import AgentTool, ToolArguments
 from app.schemas import ChatResponse, RetrievalMode
@@ -70,12 +70,19 @@ def answer_many(goal: str, calls: list[dict], attachment: str = '', previous: st
     question of several, but does not always: when it made fewer searches than there are parts, each part is searched
     here (passages only, never GraphRAG). A question of several parts also keeps the passages of the ``previous`` one it
     may go on from, since the model's own query can miss them ("CPA 1.9 thì có được xét không?" after "Điều kiện xét
-    tốt nghiệp là gì?" lost its CPA half both ways, 2026-12-24)."""
+    tốt nghiệp là gì?" lost its CPA half both ways, 2026-12-24). A query that is a follow-up as typed ("Còn K67 thì
+    sao?") names no topic and finds other rules: it is searched again after ``previous``, passages only; one with words
+    of its own ("Còn học phí K66 thì sao?") keeps the passages it found too (2026-12-25)."""
     from app.skill_runtime.student_qa.runtime_service import service
 
     queries = list(dict.fromkeys(str(call.get('query') or goal) for call in calls))
-    searches = [recent_search(query) or service.search(query, RetrievalMode.AUTO) for query in queries]
     parts = question_parts(goal)
+    framed = {query: service.follow_up_query(topic, query) for query in queries
+              if not parts and (topic := previous_for(query, previous))}
+    searches = [service.search(text, RetrievalMode.LINEAR) for text in framed.values()]
+    searches += [recent_search(query) or service.search(query, RetrievalMode.AUTO) for query in queries
+                 if query not in framed or not names_nothing(query)]
+    queries = [framed.get(query, query) for query in queries]
     missing = parts if len(queries) < len(parts) else []
     added = [text for text in [previous if parts else '', *missing] if text and text not in queries]
     searches += [recent_search(text) or service.search(text, RetrievalMode.LINEAR) for text in added]
