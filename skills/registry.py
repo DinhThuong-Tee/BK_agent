@@ -85,7 +85,7 @@ def _described(skills: tuple[Skill, ...]) -> tuple[Skill, ...]:
             if key in entry:
                 raise RegistryError(f"{folder.name}/SKILL.md: {key} is gone; write it in the description")
         description = str(entry["description"]).strip()
-        if skill.model_invocable and not ("\nDùng khi:" in description and "\nKhông dùng khi:" in description):
+        if not skill.agent_guide and not ("\nDùng khi:" in description and "\nKhông dùng khi:" in description):
             raise RegistryError(f"{folder.name}/SKILL.md: the description must say “Dùng khi:” and “Không dùng khi:”")
         described.append(replace(
             skill, name=entry.get("title") or entry["name"], description=description))
@@ -100,7 +100,7 @@ def _cases(entry: dict, key: str) -> list[str]:
     return [str(item).strip().rstrip(".") for item in items if str(item).strip()]
 
 
-ENTRIES: dict[str, dict] = {}  # SKILL.md entries (with their examples) by id, for the intent prompt
+ENTRIES: dict[str, dict] = {}  # SKILL.md entries (with their examples) by id
 
 
 SKILLS: tuple[Skill, ...] = _described((
@@ -137,11 +137,10 @@ def skill_index() -> tuple[tuple[str, str, str], ...]:
 def agent_skill_entries() -> tuple[dict, ...]:
     """The skills the agent loop's model may choose (docs/agent_main_path_plan.md 5c): id, name, the one-line summary,
     its «Không dùng khi» list, the command and the skill's own tool names. «Dùng khi» and the steps are not here: the
-    model reads them with ``skill_view`` (``skill_document``), as in Hermes Agent. A command-only skill is listed only
-    when it offers tools or is an ``agent_guide``; the loop never gets one of its commands to run."""
+    model reads them with ``skill_view`` (``skill_document``), as in Hermes Agent."""
     return tuple({"id": skill.id, "name": skill.name, "summary": skill.summary, "not_for": skill.not_for,
                   "command": ENTRIES[skill.id].get("lenh"), "tools": [tool.name for tool in skill.agent_tools]}
-                 for skill in SKILLS if skill.model_invocable or skill.agent_tools or skill.agent_guide)
+                 for skill in SKILLS)
 
 
 def skill_files(skill_id: str) -> tuple[str, ...]:
@@ -321,9 +320,6 @@ def validate() -> None:
                    f"agent tool {tool.name}: arguments must be a ToolArguments model")
             # A draft ends the run in the TaskAgent's confirmation card: it never writes the answer itself.
             _check(not (tool.drafts and tool.answer), f"agent tool {tool.name}: a drafting tool cannot write the answer")
-            # A command-only skill waits for a paid eval before the model may pick it (Skill.model_invocable).
-            _check(skill.model_invocable or tool.main_path_only,
-                   f"agent tool {tool.name}: {skill.id} is command only, so the tool must be main_path_only")
         api_names = [tool.name for tool in skill.api_tools]
         _check(len(api_names) == len(set(api_names)), f"{skill.id} declares an API tool twice")
         for tool in skill.api_tools:
@@ -340,9 +336,6 @@ def validate() -> None:
                    f"draft API tool {tool.name} of {skill.id}: a drafting tool without context, ToolArguments arguments")
             # Mail goes only through mail_send.py prepare -> «Xác nhận gửi» -> confirm (CLAUDE.md).
             _check(skill.id != "student-requests", f"draft API tool {tool.name}: no mail or request form over MCP")
-        if not skill.model_invocable:
-            # Keyword routes are allowed: they are code, not the model (wayfinding: "chỉ đường đến D9 …").
-            _check(not skill.actions, f"{skill.id} is command only and cannot declare intent actions")
         for needed in skill.requires:
             _check(needed in BY_ID, f"{skill.id} requires unknown skill {needed}")
         for route in skill.routes:

@@ -5,7 +5,6 @@ lần» (the portal is never opened here), and the form card is the one the keyw
 """
 from __future__ import annotations
 
-import dataclasses
 from datetime import datetime
 
 import pytest
@@ -21,7 +20,6 @@ NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
 
 @pytest.fixture
 def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
 
 

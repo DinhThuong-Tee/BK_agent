@@ -60,7 +60,6 @@ def started():
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     # The answer at finish says what the run knew: its last ask_user result (no answer model in the tests).
     monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, earlier=None, previous=None: reply(
         'Xong theo: ' + repr([item.get('result') for item in trace if item['tool'] == 'ask_user'][-1:]), 'done'))
@@ -314,7 +313,6 @@ def test_the_trace_records_the_question_the_answer_and_the_wait(client, monkeypa
     [(name, kwargs)] = [item for item in seen if item[0] == 'ask_user']
     assert kwargs['metadata']['question_id'] == card['question_id'] and kwargs['metadata']['outcome'] == 'skipped'
     assert kwargs['metadata']['wait_seconds'] >= 0 and kwargs['as_type'] == 'tool'
-
 
 
 def test_the_answer_writer_is_told_what_the_student_chose(monkeypatch):

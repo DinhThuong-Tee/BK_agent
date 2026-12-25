@@ -64,7 +64,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `course_register` → `TaskAgent.registration`
 - Action `class_register` → `TaskAgent.registration`
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/academic_registration/agent_tools.py`): `mcp__timetable__draft_registration` lập bản nháp
+- Tool của vòng agent (`app/skill_runtime/academic_registration/agent_tools.py`): `mcp__timetable__draft_registration` lập bản nháp
   đăng ký hoặc hủy lớp / học phần từ mã sinh viên nêu, rồi đi đúng `TaskAgent.registration` như yêu cầu gõ tay
   (kiểm mã, bảng lớp, trùng giờ, bản xem trước, «Cho phép một lần»). Tool không mở cổng QLĐT. Học phần vẫn chỉ là
   danh sách việc cần làm.

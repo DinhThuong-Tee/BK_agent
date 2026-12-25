@@ -15,7 +15,6 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError,
 from app import chat_store
 from app.core import progress, tracing
 from app.core.agent import calls as agent_calls
-from app.core.agent import prompt_builder
 from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
 from app.core.agent import rest as agent_rest
@@ -34,23 +33,19 @@ from app.core.pii import redact_user_data
 from app.core.skills.api import ToolRetry, ToolStop
 from app.core.tasks.intent_schema import Intent
 
-MAX_STEPS = 6     # the calendar loop (AGENT_MAIN_PATH off)
-MAX_SECONDS = 90
 # Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
 MIN_DECISION_SECONDS = 5
 
 
 def limits() -> tuple[int, int]:
-    """(steps, seconds) of one run: AGENT_MAX_STEPS / AGENT_MAX_SECONDS on the main path, else the calendar loop's."""
-    if agent_tools.main_path():
-        return settings.agent_max_steps, settings.agent_max_seconds
-    return MAX_STEPS, MAX_SECONDS
+    """(steps, seconds) of one run: AGENT_MAX_STEPS / AGENT_MAX_SECONDS."""
+    return settings.agent_max_steps, settings.agent_max_seconds
 
 
-def token_limit() -> int | None:
-    """The tokens one run's decisions may use (AGENT_MAX_TOKENS, plan D5) on the main path; the calendar loop has none.
-    The answer written at ``finish`` (agent/answer.py) is one more call, capped by its own max_tokens."""
-    return settings.agent_max_tokens if agent_tools.main_path() else None
+def token_limit() -> int:
+    """The tokens one run's decisions may use (AGENT_MAX_TOKENS, plan D5). The answer written at ``finish``
+    (agent/answer.py) is one more call, capped by its own max_tokens."""
+    return settings.agent_max_tokens
 
 
 def used_tokens(response, prompt: str, user: str) -> int:
@@ -192,8 +187,8 @@ def _clip_line(value, limit: int) -> str:
 
 
 def step_title(decision: Decision) -> str:
-    """The step's line: the model's own on the main path, the code's otherwise (and when it wrote none)."""
-    if decision.step and agent_tools.main_path():
+    """The step's line: the model's own, or the code's when it wrote none."""
+    if decision.step:
         return decision.step
     return tool_title(decision.tool, decision.arguments)
 
@@ -204,9 +199,9 @@ REPAIR_SECONDS = 12  # the second try of a decision whose JSON was wrong
 
 def decide(context, timeout, response_observer=None):
     client = llm.make_client('intent', config=settings, timeout=timeout, factory=task_intents.OpenAI)
-    # Main path: the shared system prompt with the decision protocol, skills index and tools as its system message
-    # (agent/system_prompt.py, docs/agent_main_path_plan.md 5c); otherwise the calendar loop's own classifier prompt.
-    prompt = system_prompt.build_decision_prompt() if agent_tools.main_path() else prompt_builder.LEGACY
+    # The shared system prompt with the decision protocol, skills index and tools as its system message
+    # (agent/system_prompt.py, docs/agent_main_path_plan.md 5c).
+    prompt = system_prompt.build_decision_prompt()
     model = llm.intent_models(settings)[0]
     options = llm.thinking_options(model, settings)
     user = json.dumps(redact_user_data(context), ensure_ascii=False)
@@ -286,14 +281,11 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     # skill_specs 7.6 continuation): the new draft replaces that one instead of the run starting over.
     open_draft = (old.get('status') == 'drafted' and old.get('pending_id') and pending.get('id') == old['pending_id']
                   and not pending.get('confirmed'))
-    # Main path (every message runs here, docs/agent_main_path_plan.md 5e): a waiting draft stays on the page while
-    # the run reads or answers; only a new draft replaces the run's own (the draft branch of _loop), and a draft of
-    # other work is held by TaskAgent.execute when a new one opens. The calendar loop clears it here, as before.
-    keep_draft = agent_tools.main_path()
+    # Every message runs here (docs/agent_main_path_plan.md 5e): a waiting draft stays on the page while the run reads
+    # or answers; only a new draft replaces the run's own (the draft branch of _loop), and a draft of other work is
+    # held by TaskAgent.execute when a new one opens.
     the_rest = continuing and agent_rest.asked_for(user_text, old)  # of a run that ended at a card
     if continuing and old and (open_draft or the_rest or old.get('status') not in {'drafted', 'completed', 'cancelled'}):
-        if open_draft and not keep_draft:
-            state['pending'] = None
         work = old
         if agent_questions.stale(work):  # the card was answered meanwhile: the agent never runs twice for it
             return reply(agent_questions.ALREADY, 'needs_information')
@@ -305,12 +297,9 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
         # Read-only observations can be recomputed; do not replay any terminal action.
         work['status'] = 'running'
     else:
-        if not keep_draft:
-            task_memory.archive_pending(state)
-            state['pending'] = None
         work = {'id': str(uuid4()), 'goal': user_text or intent.query, 'trace': [], 'status': 'running',
                 # What a tool kept (the free slots a plan was made of) serves the next message, "ok, lập lịch đi" (lich08).
-                'scratch': dict(old.get('scratch') or {}) if keep_draft else {}, 'started_at': now.isoformat()}
+                'scratch': dict(old.get('scratch') or {}), 'started_at': now.isoformat()}
         if old:
             read_cache.keep(state, old, now)  # its reads serve the next questions (agent/read_cache.py)
             state['agent_run_history'] = [*state.get('agent_run_history', []),
@@ -320,17 +309,16 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     persist = lambda: chat_store.put_state(session, state)
     persist()
     seen = set()
-    views = []
     tool_trace = [tracing.NOTHING]  # the step's tool in the trace; ended by the next step or when the run returns
-    _answered_call(work, now, views, persist)
+    _answered_call(work, now, persist)
     _answered_question(state, work, now, persist, user_text)
     try:
-        return _loop(agent, work, state, session, now, image_text, started, persist, seen, views, tool_trace)
+        return _loop(agent, work, state, session, now, image_text, started, persist, seen, tool_trace)
     finally:
         tool_trace[0].end()
 
 
-def _answered_call(work, now, views, persist):
+def _answered_call(work, now, persist):
     """The MCP call the run waited on (agent/calls.py): run it once when this turn is its «Cho phép một lần», else
     note why it did not run; either way the run goes on from there. Not interruptible: a call that started is let
     finish, and its result is kept with the run before the next step."""
@@ -355,7 +343,6 @@ def _answered_call(work, now, views, persist):
             else:
                 traced.update(output=tracing.content(result))
                 record(work, {'tool': name, 'arguments': call['arguments'], 'result': result})
-                views.append(agent_tools.render_result(name, result))
     persist()
 
 
@@ -373,17 +360,8 @@ def _answered_question(state, work, now, persist, typed):
     persist()
 
 
-def _calendar_context(work, state, image_text, remaining_steps, now) -> dict:
-    """The calendar loop's context (AGENT_MAIN_PATH off), as it always was."""
-    return {'now': now.isoformat(), 'goal': work['goal'], 'followup': work.get('followup'),
-            'recent': state.get('history', [])[-8:], 'tasks': task_memory.context(state),
-            'ocr_data_only': image_text[:10000], 'catalog': agent_tools.catalog(),
-            'skills': agent_tools.skill_index(),
-            'observations': observations(work['trace']), 'remaining_steps': remaining_steps}
-
-
 def _turn_data(state, now) -> dict:
-    """The main path's data that stays the same for the whole run: the conversation from its transcript
+    """The data that stays the same for the whole run: the conversation from its transcript
     (app/core/memory/context.py: the summary of the older turns and the recent ones; the chat state's short history
     when there is no transcript, no session or PostgreSQL) and the earlier questions' reads (agent/read_cache.py)."""
     conversation = memory_context.for_prompt()
@@ -392,7 +370,7 @@ def _turn_data(state, now) -> dict:
 
 
 def _main_context(work, state, image_text, turn, remaining_steps) -> dict:
-    """One decision's context on the main path. The skills and the catalogue are in the system prompt
+    """One decision's context. The skills and the catalogue are in the system prompt
     (agent/system_prompt.py). The keys run from what stays the same for the whole run to what each step changes
     (observations grow at their end, remaining_steps last), so a decision's message begins with the previous one's
     and the provider's prefix cache serves it (2026-12-16). An earlier read this run made again is one line there:
@@ -414,9 +392,9 @@ NOT_PARALLEL = {'memory', 'ask', 'ask_user', 'finish'}  # memory writes this com
 
 
 def _extra_reads(decision, work, seen, note) -> list[tuple]:
-    """The decision's ``parallel`` reads that may run (main path): a reading tool of the catalogue, valid arguments,
+    """The decision's ``parallel`` reads that may run: a reading tool of the catalogue, valid arguments,
     not the same call twice in the run. One that may not is an error in the observations, as a step's would be."""
-    if not decision.parallel or not agent_tools.main_path():
+    if not decision.parallel:
         return []
     calls = []
     for extra in decision.parallel:
@@ -474,13 +452,13 @@ def _read_batch(calls, state, work, now) -> list[tuple]:
     return outcomes
 
 
-def _loop(agent, work, state, session, now, image_text, started, persist, seen, views, tool_trace):
+def _loop(agent, work, state, session, now, image_text, started, persist, seen, tool_trace):
     """The steps of ``_run``: decide, check, run one tool; ``tool_trace[0]`` is the step's tool in the trace."""
     from app.core.tasks.task_agent import reply
 
     max_steps, max_seconds = limits()
     max_tokens = token_limit()
-    least = MIN_DECISION_SECONDS if agent_tools.main_path() else 0
+    least = MIN_DECISION_SECONDS
 
     def stopped(used_up: str, nothing_read: str = ''):
         return run_end.at_limit(work, state, image_text, now, persist, used_up, nothing_read or (
@@ -490,10 +468,10 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
     tokens = 0  # this turn's decisions; a "tiếp tục" turn starts again from 0
     refused = set()  # drafts a tool refused: the same call may run again once something new was read
     finish_now = False  # the previous read was marked last: finish without asking the model again
-    # Main path: what does not change while the run goes on is read once (the conversation's transcript and the
-    # earlier questions' reads: nothing in a run writes either); the steps only add observations.
-    turn = _turn_data(state, now) if agent_tools.main_path() else {}
-    if agent_tools.main_path() and not work['trace']:
+    # What does not change while the run goes on is read once (the conversation's transcript and the earlier
+    # questions' reads: nothing in a run writes either); the steps only add observations.
+    turn = _turn_data(state, now)
+    if not work['trace']:
         # A new run: the reads a skill can start from the student's words alone (the regulations passages) run while
         # the model makes its first decision (goal 3b); the same words the model sees.
         agent_tools.prefetch(redact_user_data(work.get('goal') or ''))
@@ -505,13 +483,12 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         remaining = max_seconds - (clock.monotonic() - started)
         if remaining <= least and not finish_now:  # the read marked last is in: its answer is still written
             return stopped(f'{max_seconds} giây')
-        if max_tokens is not None and tokens >= max_tokens and not finish_now:
+        if tokens >= max_tokens and not finish_now:
             spent = f'{max_tokens:,}'.replace(',', '.') + ' token cho các bước suy luận'
             return stopped(spent, f'Đã dừng vì lượt này đã dùng hết giới hạn {spent}, để tránh chi phí ngoài dự kiến. '
                            'Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục để xử lý phần còn lại.')
         context = (None if finish_now else  # no model call, so no context to build
-                   _main_context(work, state, image_text, turn, max_steps - step) if agent_tools.main_path()
-                   else _calendar_context(work, state, image_text, max_steps - step, now))
+                   _main_context(work, state, image_text, turn, max_steps - step))
         try:
             decision = (Decision(tool='finish') if finish_now else
                         progress.interruptible(lambda: decide(context, min(settings.intent_timeout_seconds, remaining))))
@@ -522,23 +499,23 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return reply('AI điều phối đang không phản hồi hoặc trả dữ liệu chưa hợp lệ. Chưa lưu lịch hay gửi đăng ký. Tiến trình đã giữ; nhắn tiếp tục để thử lại.', 'unavailable')
         tokens += decision._tokens
         work['tokens'] = tokens
-        if decision.plan and not work.get('plan') and agent_tools.main_path():
+        if decision.plan and not work.get('plan'):
             work['plan'] = decision.plan  # shown once per run; "tiếp tục" does not show it again
             progress.plan(decision.plan)
         signature = json.dumps(decision.model_dump(exclude={'plan', 'step', 'last', 'note', 'parallel'}), sort_keys=True,
                                ensure_ascii=False)
-        note = decision.note if agent_tools.main_path() else ''
-        if signature in seen and agent_tools.main_path() and any(item.get('result') for item in work['trace']):
+        note = decision.note
+        if signature in seen and any(item.get('result') for item in work['trace']):
             # The same step again after it gave its result (a memory patch sent twice, 2026-12-04): the work is
             # done, so the answer follows from what was read instead of a "stopped to avoid a loop" message.
             decision = Decision(tool='finish')
             signature = None
-        if decision.tool == 'ask' and agent_tools.main_path():  # the old plain question: a card with one text answer
+        if decision.tool == 'ask':  # the old plain question: a card with one text answer
             decision = Decision(tool='ask_user', step=decision.step, arguments={'questions': [
                 {'id': 'answer', 'question': str(decision.arguments.get('question') or '')[:300], 'type': 'text'}]})
         tool = agent_tools.find(decision.tool)
         # Main-path finish is no step of its own: its line names the answer step that follows (agent_answer.compose).
-        answers = decision.tool == 'finish' and agent_tools.main_path()
+        answers = decision.tool == 'finish'
         # A memory write is no step in the chat either (owner, 2026-12-03): it shows on the «Bộ nhớ» page only.
         quiet = answers or decision.tool == 'memory'
         if tool and not quiet:
@@ -560,11 +537,6 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                           'error': agent_tools.argument_error(exc)}, note)
             persist()
             continue
-        if decision.tool == 'ask':
-            work['status'] = 'needs_information'
-            persist()
-            # The question is model-written: no address in it is clickable (review F026).
-            return reply(args.question + '\nChưa lưu lịch hay thực hiện đăng ký.', 'needs_information', links=[])
         if decision.tool == 'ask_user':  # the run waits for the student's answer on its card (agent/questions.py)
             card = agent_questions.ask(work, args, now)
             work['status'] = 'needs_information'
@@ -574,16 +546,9 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             result = reply(agent_questions.text(args), 'needs_information', links=[])  # model-written: no links
             result.actions.append(card)
             return result
-        if decision.tool == 'finish' and agent_tools.main_path():
+        if decision.tool == 'finish':
             tool_trace[0].end()
             return run_end.answer(work, state, image_text, now, persist, decision.step)
-        if decision.tool == 'finish':
-            work['status'] = 'completed'
-            persist()
-            if not views:
-                views = [agent_tools.render_result(item['tool'], item['result']) for item in work['trace']
-                         if item.get('result') and agent_tools.shows_result(item['tool'])]
-            return reply('\n\n'.join(views) or 'Chưa có kết quả công cụ. Bạn muốn đọc lịch, tìm giờ trống hay xem dữ liệu học tập?', 'done' if views else 'needs_information')
         target = agent_tools.asks_first(decision.tool)
         if target is not None:  # an MCP call the student allows first (agent/calls.py): the run waits at its card
             values = args.model_dump(mode='json', exclude_none=True)
@@ -639,15 +604,13 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                 # (personal-calendar before_intent), and a pasted class table is kept (academic-registration).
                 words = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
                 waiting = state.get('pending') or {}
-                if agent_tools.main_path() and waiting.get('id') == work.get('pending_id') and not waiting.get('confirmed'):
+                if waiting.get('id') == work.get('pending_id') and not waiting.get('confirmed'):
                     state['pending'] = None  # the run's own unconfirmed draft: the new one replaces it, not held
                 agent._run_hooks('before_intent', made.intent, state, words, image_text)
                 result = agent.execute(made.intent, state, session)
                 work['pending_id'] = state.get('pending', {}).get('id') if state.get('pending') else None
-                # Main path: "drafted" only while a card waits (a course registration is a checklist: nothing waits,
-                # and tasks/gate.py must not keep the run open for it). The calendar loop keeps its old status.
-                waits = work['pending_id'] or not agent_tools.main_path()
-                work['status'] = 'drafted' if waits else 'completed'
+                # "drafted" only while a card waits (a course registration is a checklist: nothing waits).
+                work['status'] = 'drafted' if work['pending_id'] else 'completed'
             tool_trace[0].update(output=tracing.content({'task_status': result.task_status, **made.record}))
             record(work, {'tool': decision.tool, 'result': {'status': result.task_status, **made.record}}, note)
             persist()
@@ -688,13 +651,11 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             if traced is not tool_trace[0]:
                 traced.end()
             record(work, {'tool': name, 'arguments': call_args.model_dump(mode='json'), 'result': result}, call_note)
-            if name != 'skill_view':  # guidance for the model, not something to show the student
-                views.append(agent_tools.render_result(name, result))
         persist()
         if outcomes[0][2] is not None:
             continue  # the decision's own read failed: the model chooses again
         seen -= refused
-        finish_now = (decision.last and not failed and decision.tool != 'skill_view' and agent_tools.main_path())
+        finish_now = decision.last and not failed and decision.tool != 'skill_view'
     if finish_now:  # the last step allowed was a read marked last: nothing is left but its answer
         return run_end.answer(work, state, image_text, now, persist)
     return stopped(f'{max_steps} bước')

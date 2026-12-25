@@ -1,4 +1,4 @@
-"""The answer of an agent run that finishes on the main path (AGENT_MAIN_PATH; docs/agent_main_path_plan.md 5d).
+"""The answer of an agent run that finishes (docs/agent_main_path_plan.md 5d).
 
 The calendar loop without the flag shows the tools' results as they are (runtime ``finish``). On the main path:
 1. a skill tool that writes its own answer (``AgentTool.answer``) and ran in this turn writes it: the regulations

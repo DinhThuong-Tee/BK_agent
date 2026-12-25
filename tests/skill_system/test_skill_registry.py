@@ -96,7 +96,7 @@ def test_every_skill_is_described_in_its_skill_md(tmp_path, monkeypatch):
     for skill in registry.SKILLS:
         assert registry.read_entry(registry.folder_of(skill.id))["id"] == skill.id
         assert skill.name and skill.summary and "\n" not in skill.summary
-        if skill.model_invocable:
+        if not skill.agent_guide:
             assert "\nDùng khi:" in skill.description and "\nKhông dùng khi:" in skill.description, skill.id
     # A missing SKILL.md, a wrong id, an old dung_khi field or a description without its cases stops the app.
     first = registry.SKILLS[0]

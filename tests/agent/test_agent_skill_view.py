@@ -21,7 +21,7 @@ NOW = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
 def test_skill_view_is_a_read_only_tool_and_every_skill_is_indexed():
     entry = agent_tools.catalog()['skill_view']
     assert entry['terminal'] is False and set(entry['parameters']['properties']) == {'skill', 'file'}
-    index = agent_tools.skill_index()
+    index = [{'id': skill_id, 'name': name, 'summary': summary} for skill_id, name, summary in registry.skill_index()]
     assert [item['id'] for item in index] == [skill.id for skill in registry.SKILLS]
     assert all(item['summary'] and '\n' not in item['summary'] for item in index)
 

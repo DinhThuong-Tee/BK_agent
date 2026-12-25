@@ -3,7 +3,7 @@ registration, or a cancellation, from the codes the student named.
 
 The tool only builds the intent; the TaskAgent's ``registration`` checks the codes, the class table and the
 timetable, builds the clash-free selection and its preview, and waits for «Cho phép một lần» before the portal is
-touched (as for a typed request). Offered only on the main path (AGENT_MAIN_PATH).
+touched (as for a typed request).
 """
 from __future__ import annotations
 
@@ -56,5 +56,5 @@ DRAFT_REGISTRATION = AgentTool(
     description=('Lập bản nháp đăng ký hoặc hủy lớp (kind=class) / học phần (kind=course) từ mã sinh viên nêu; '
                  'semester dạng 20261 nếu sinh viên nói kỳ. App tự kiểm mã, bảng lớp, trùng giờ rồi hiện bản xem trước '
                  'chờ sinh viên duyệt; KHÔNG đăng ký hay hủy trên QLĐT.'),
-    arguments=RegistrationDraft, run=draft_registration, drafts=True, main_path_only=True, title=title,
+    arguments=RegistrationDraft, run=draft_registration, drafts=True, title=title,
 )

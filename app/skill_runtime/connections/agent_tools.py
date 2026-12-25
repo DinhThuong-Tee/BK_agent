@@ -2,7 +2,7 @@
 
 The card is the one the keyword route shows (routing.respond): the student checks, links or unlinks Google Calendar
 and the mailbox there, with its own buttons. The tool reads and writes nothing; Google sign-in still opens in
-the system browser from the card. Offered only on the main path (AGENT_MAIN_PATH).
+the system browser from the card.
 """
 from __future__ import annotations
 
@@ -27,6 +27,6 @@ OPEN_CONNECTIONS = AgentTool(
                  'connections), hoặc hộp thư Gmail/Outlook dùng gửi đơn (page = mailbox). Sinh viên tự bấm trên thẻ; '
                  'tool không kết nối hay ngắt gì. Chỉ mở khi sinh viên muốn kết nối hay ngắt; hỏi đã kết nối chưa hay '
                  'lịch nhắc qua đâu thì dùng reminder_channels.'),
-    arguments=ConnectionsCard, run=open_connections, drafts=True, main_path_only=True,
+    arguments=ConnectionsCard, run=open_connections, drafts=True,
     title=lambda arguments: 'Mở thẻ hộp thư' if arguments.get('page') == 'mailbox' else 'Mở thẻ Kết nối',
 )

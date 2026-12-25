@@ -1,13 +1,11 @@
 """A skill that is steps only (``Skill.agent_guide``: exam-planning): the decision model sees it, and the answer model
 gets its steps once the run opened it, so it can write the plan; other turns send what they always did."""
-import dataclasses
 from types import SimpleNamespace
 
 import pytest
 
 from app.core.agent import answer as agent_answer
 from app.core.agent import runtime as agent_runtime
-from app.core.agent import tools as agent_tools
 from app.core.memory import context as memory_context
 from skills import registry
 
@@ -25,7 +23,6 @@ def sent(monkeypatch):
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='## Kế hoạch ôn thi'), finish_reason='stop')])
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
     monkeypatch.setattr(agent_answer.llm, 'make_client', lambda *args, **kwargs: client)
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     return calls
 
 

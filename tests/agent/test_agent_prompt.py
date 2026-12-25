@@ -1,18 +1,15 @@
 """The agent loop's decision prompts (app/core/agent/system_prompt.py, prompt_builder.py; docs/agent_main_path_plan.md 5c).
 
-Golden copies: ``agent_decide_prompt_legacy.txt`` (the calendar loop's prompt, the one in use while AGENT_MAIN_PATH is
-off: it changes only with the paid probe) and ``agent_system_prompt.txt`` (the main-path prompt). Regenerate with
+Golden copy: ``agent_system_prompt.txt``. Regenerate with
 ``UPDATE_GOLDEN=1`` after a deliberate change (a SKILL.md description, an agent tool, the text in prompt_builder.py), as in
 tests/structure/test_prompt_and_routes_golden.py.
 """
 from __future__ import annotations
 
-import dataclasses
 import json
 from datetime import datetime
 from types import SimpleNamespace
 
-import pytest
 
 from app.core.agent import prompt_builder
 from app.core.agent import system_prompt
@@ -31,20 +28,11 @@ def main_path_prompt() -> str:
     return system_prompt.build_decision_prompt(NOW)
 
 
-@pytest.fixture
-def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
-def test_legacy_prompt_is_unchanged():
-    check('agent_decide_prompt_legacy.txt', prompt_builder.LEGACY)
-
-
-def test_main_path_prompt_golden(main_path):
+def test_main_path_prompt_golden():
     check('agent_system_prompt.txt', main_path_prompt())
 
 
-def test_main_path_prompt_golden_needs_no_old_builtin_server(main_path, monkeypatch, tmp_path):
+def test_main_path_prompt_golden_needs_no_old_builtin_server(monkeypatch, tmp_path):
     """R15 (đợt 2): the tools only mcp_servers has take their description, input schema and order from the
     ``agent_prompt`` of their tool.yaml, not from the old built-in servers of the MCP tab: with none of those
     servers, the prompt is still the golden, byte for byte."""
@@ -56,7 +44,7 @@ def test_main_path_prompt_golden_needs_no_old_builtin_server(main_path, monkeypa
     assert prompt.encode('utf-8') == (GOLDEN / 'agent_system_prompt.txt').read_bytes()  # byte for byte
 
 
-def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):
+def test_main_path_prompt_holds_persona_skills_tools_and_date():
     text = main_path_prompt()
     # Hermes Agent's tiers: identity and guidance, the system message (protocol, tools), then what changes: the skills
     # index, the date and last the days table.
@@ -74,11 +62,10 @@ def test_main_path_prompt_holds_persona_skills_tools_and_date(main_path):
         assert f'\n- {name}: ' in text
 
 
-def test_main_path_prompt_carries_the_students_personal_block(main_path, monkeypatch):
+def test_main_path_prompt_carries_the_students_personal_block(monkeypatch):
     monkeypatch.setattr(personalization, 'prompt_block', lambda data=None: '# Về sinh viên\n- Gọi sinh viên là: An')
     text = main_path_prompt()
     assert text.index('# Các skill') < text.index('# Về sinh viên') < text.index('Hôm nay là 03/12/2026')
-    assert '# Về sinh viên' not in prompt_builder.LEGACY
 
 
 def sent_messages(monkeypatch) -> list:
@@ -99,7 +86,7 @@ def sent_messages(monkeypatch) -> list:
     return sent
 
 
-def test_flag_on_sends_the_main_path_prompt_and_a_shorter_context(main_path, monkeypatch):
+def test_flag_on_sends_the_main_path_prompt_and_a_shorter_context(monkeypatch):
     system, user = sent_messages(monkeypatch)[0]
     assert system['content'].startswith('# Danh tính') and '## Danh mục tool' in system['content']
     context = json.loads(user['content'])
@@ -114,7 +101,7 @@ def test_the_days_block_names_each_weekday_of_this_week_and_the_next():
     assert '- Thứ Năm 10/12/2026 (tuần sau)' in block and block[-1] == '- Chủ nhật 13/12/2026 (tuần sau)'
 
 
-def test_a_new_message_carries_the_keyword_rules_guess_as_a_hint(main_path, monkeypatch):
+def test_a_new_message_carries_the_keyword_rules_guess_as_a_hint(monkeypatch):
     """chat/route_hint.py (2026-12-25): the guess is data in the first message; nothing is chosen by it."""
     monkeypatch.setattr(agent_runtime.route_hint, 'suggested', lambda text: 'student-qa')
     context = json.loads(sent_messages(monkeypatch)[0][1]['content'])

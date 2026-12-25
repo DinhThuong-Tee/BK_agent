@@ -70,13 +70,6 @@ def remember_done(pending: dict) -> None:
         logger.warning("could not note the confirmed work in the memory", exc_info=True)
 
 
-def _main_path() -> bool:
-    """AGENT_MAIN_PATH, read where the agent loop reads it (app/core/agent/tools.py), so tests patch one place."""
-    from app.core.agent import tools as agent_tools
-
-    return agent_tools.main_path()
-
-
 def task_step(intent) -> tuple[str, str | None]:
     """The step line of a task and its size: ("Tạo lịch", "2 lịch"), ("Đăng ký hoặc hủy lớp", "3 lớp")."""
     words = action_words(intent.action)
@@ -355,10 +348,10 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 result.answer = confirmations.button_wording(result.answer, confirm)
             elif state.get('pending') and (result.task_status in {'needs_information', 'authentication_required', 'setup_required', 'waiting'}
                                            or intent.action in {'tasks_list', 'calendar_list', 'graph_query'}
-                                           or (intent.action == 'agent_run' and _main_path())):
+                                           or intent.action == 'agent_run'):
                 # A read in between ("Các việc đang giữ là gì?") keeps the open draft on the page, so a typed
-                # "hủy"/"chốt" after it still names that draft (T-X-04). On the main path every message is an agent
-                # run, which keeps the waiting draft (agent/runtime.py): an answer in between keeps it shown too.
+                # "hủy"/"chốt" after it still names that draft (T-X-04). Every message is an agent run, which keeps the
+                # waiting draft (agent/runtime.py): an answer in between keeps it shown too.
                 pending = state['pending']
                 if pending['id'] != active_pending_id:
                     pending.setdefault('expires_at', (now_local() + timedelta(minutes=15)).isoformat())

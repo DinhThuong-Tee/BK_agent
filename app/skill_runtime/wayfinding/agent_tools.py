@@ -1,8 +1,7 @@
 """The wayfinding agent tool (Skill.agent_tools; docs/agent_main_path_plan.md 5g): the way to a building or room.
 
 Runs the same code as the keyword route (directions.answer) on «<đích> từ <điểm đi>»: config/wayfinding/ data built from
-OpenStreetMap, no map service; the answer, the route image and the origin picker are the route's own. Offered only
-on the main path (AGENT_MAIN_PATH): the intent model never picks the skill (Skill.model_invocable).
+OpenStreetMap, no map service; the answer, the route image and the origin picker are the route's own.
 The destination must be a place the keyword route would take (routing.destination: a place of the school, a gate, a
 named landmark, «lớp tiếp theo»); anything else goes back to the model (ToolRetry), as «X ở đâu?» and places outside
 the school stay with the regulations Q&A (decision 5).
@@ -36,6 +35,6 @@ SHOW_DIRECTIONS = AgentTool(
                  '"D3-5 301", "thư viện Tạ Quang Bửu", "lớp tiếp theo"); origin là điểm đi nếu sinh viên nói (cổng '
                  'Parabol, B5…), bỏ trống thì thẻ hỏi điểm đi. Chỉ khi sinh viên nhờ chỉ đường; "X ở đâu" thì '
                  'search_regulations.'),
-    arguments=Directions, run=show_directions, drafts=True, main_path_only=True,
+    arguments=Directions, run=show_directions, drafts=True,
     title=lambda arguments: f"Chỉ đường tới {arguments.get('destination', '')}".strip(),
 )

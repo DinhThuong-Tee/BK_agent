@@ -1,7 +1,6 @@
 """The agent loop's ``estimate_progress`` tool: CPA and credits computed from the grades saved in the study profile.
 
-Only the local estimate (progress.answer): it never opens the QLĐT window, which ``get_gpa`` does. Main path only
-(AGENT_MAIN_PATH): the intent model does not pick the skill until a paid eval (skill.py).
+Only the local estimate (progress.answer): it never opens the QLĐT window, which ``get_gpa`` does.
 
 ``get_gpa``, ``get_marks`` and ``get_program`` read the per-term summary, the marks per course and the training
 programme as API tools only (``Skill.api_tools``: POST /v1/tools/academic-progress/<name>, called by the tools
@@ -38,7 +37,6 @@ ESTIMATE_PROGRESS = AgentTool(
     title=lambda arguments: 'Tính tiến độ học tập từ hồ sơ',
     found=lambda result: 'Đã tính' if result.get('found') else 'Chưa đủ dữ kiện',
     render=lambda result: result.get('text', ''),
-    main_path_only=True,
 )
 
 
@@ -64,7 +62,6 @@ DRAFT_SAVE_MARKS = AgentTool(
     run=draft_save_marks,
     title=lambda arguments: 'Lập bản nháp lưu điểm vào hồ sơ học tập',
     drafts=True,
-    main_path_only=True,
 )
 
 

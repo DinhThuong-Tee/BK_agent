@@ -6,7 +6,7 @@ is replaced by the next question, its reads move here, in the chat state (``stat
 run's goal and time. A read stays while it belongs to one of the last ``READ_CACHE_TURNS`` questions and is younger
 than ``READ_CACHE_MINUTES``; 0 minutes turns the cache off.
 
-Two uses, main path only (the calendar loop without AGENT_MAIN_PATH is unchanged):
+Two uses:
 - ``earlier_reads`` in the decision context and ``earlier_results`` for the answer model: a question that follows up
   on, or asks again about, what was read can be answered from it without reading again. ``for_prompt`` is put
   together once per run (runtime._turn_data) and ``repeated_in`` shortens a read the run made again;
@@ -34,7 +34,7 @@ OMITTED = 'Kết quả đầy đủ đã lược khỏi ngữ cảnh; gọi lạ
 
 
 def enabled() -> bool:
-    return agent_tools.main_path() and settings.read_cache_minutes > 0
+    return settings.read_cache_minutes > 0
 
 
 def _keeps(item: dict) -> bool:

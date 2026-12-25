@@ -55,7 +55,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Route từ khóa (thứ tự 60), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/wayfinding/agent_tools.py`): `show_directions` (đích, điểm đi
+- Tool của vòng agent (`app/skill_runtime/wayfinding/agent_tools.py`): `show_directions` (đích, điểm đi
   nếu có) chạy `directions.answer`, chỉ với đích mà route từ khóa nhận (`routing.destination`); mô hình hiểu ý
   định vẫn không chọn skill này
 - Dùng code của skill: `study-profile`, `personal-calendar`

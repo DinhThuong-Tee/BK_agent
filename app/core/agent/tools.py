@@ -2,8 +2,7 @@
 
 The skills' tools (``Skill.agent_tools``, app/core/skills/api.py) are read through the bridge: tools that read
 (the calendar, the regulations, the study profile …) and tools that draft (``draft_calendar``: the run ends in the
-TaskAgent's «Cho phép một lần» card). A skill tool marked ``main_path_only`` is offered only while
-``AGENT_MAIN_PATH`` is on (docs/agent_main_path_plan.md). A tool with ``uses_context`` gets the turn's time and the
+TaskAgent's «Cho phép một lần» card). A tool with ``uses_context`` gets the turn's time and the
 run's scratch (``ToolContext``): ``find_free_slots`` keeps its slots there for ``draft_calendar``.
 
 ``skill_view`` is progressive disclosure (as in Hermes Agent's skills_tool): the loop's context lists each built-in
@@ -38,7 +37,6 @@ from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
 from app.core.skills.api import ToolContext
-from app.core.settings import settings
 
 logger = logging.getLogger(__name__)
 
@@ -79,15 +77,10 @@ TOOLS = {
                        'khi» và SKILL.md (các bước, action, tool nào dùng lúc nào); file = một tệp references/ được liệt kê trong kết quả (câu hỏi mẫu). Gọi '
                        'khi cần biết skill đó làm việc thế nào trước khi chọn bước tiếp theo.', SkillView),
     'ask': Tool('Hỏi đúng thông tin còn thiếu hoặc làm rõ yêu cầu ngoài công cụ được cấp.', Ask, True),
-    # The main path's question card (agent/questions.py); the calendar loop (flag off) keeps the plain ``ask``.
+    # The question card (agent/questions.py); a model that still says ``ask`` gets the card too (runtime._loop).
     'ask_user': Tool(agent_questions.DESCRIPTION, agent_questions.AskUser, True),
     'finish': Tool('Kết thúc, hiển thị dữ liệu công cụ đã đọc. Không khai báo thao tác thành công.', Finish, True),
 }
-
-
-def main_path() -> bool:
-    """AGENT_MAIN_PATH (docs/agent_main_path_plan.md): read here only, so tests patch ``tools.settings``."""
-    return settings.agent_main_path
 
 
 MEMORY_TOOLS = {
@@ -97,9 +90,7 @@ MEMORY_TOOLS = {
 
 
 def memory_tools() -> dict:
-    """The memory's tools offered now: main path only; ``memory`` while it is on, ``session_search`` on SQLite."""
-    if not main_path():
-        return {}
+    """The memory's tools offered now: ``memory`` while it is on, ``session_search`` on SQLite."""
     offered = dict(MEMORY_TOOLS)
     if not memory_store.enabled():
         offered.pop('memory')
@@ -109,19 +100,16 @@ def memory_tools() -> dict:
 
 
 def skill_tools() -> dict:
-    """The skills' tools the loop offers now, by the name the catalogue shows (on the main path the MCP name of each
-    tool with a twin, then the MCP-only reading tools); a name the engine already uses is refused."""
-    declared = [tool for tool in skill_bridge.agent_tools() if main_path() or not tool.main_path_only]
-    if not main_path():
-        offered = {tool.name: tool for tool in declared}
-    else:
-        rename = mcp_tools.renamer()
-        offered = {}
-        for tool in declared:
-            name = rename(tool.name)
-            twin_on_server = name != tool.name and mcp_tools.proxied(tool)
-            offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
-        offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
+    """The skills' tools the loop offers, by the name the catalogue shows (the MCP name of each tool with a twin, then
+    the MCP-only reading tools); a name the engine already uses is refused."""
+    declared = list(skill_bridge.agent_tools())
+    rename = mcp_tools.renamer()
+    offered = {}
+    for tool in declared:
+        name = rename(tool.name)
+        twin_on_server = name != tool.name and mcp_tools.proxied(tool)
+        offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
+    offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
     clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
     if clash:
         raise RuntimeError(f'skill agent tools reuse engine tool names: {sorted(clash)}')
@@ -131,7 +119,7 @@ def skill_tools() -> dict:
 def skill_tool(name: str):
     """A skill's tool by the catalogue's name, or by its plain name (a trace kept from before the MCP names)."""
     tools = skill_tools()
-    return tools.get(name) or (tools.get(mcp_tools.presented(name)) if main_path() else None)
+    return tools.get(name) or tools.get(mcp_tools.presented(name))
 
 
 def owner(name: str) -> str | None:
@@ -144,7 +132,7 @@ def owner(name: str) -> str | None:
 
 def asks_first(name: str) -> dict | None:
     """A tool that runs only after the student's «Cho phép một lần» for the call (mcp_tools.py): where it goes."""
-    if not main_path() or skill_tool(name) is None:
+    if skill_tool(name) is None:
         return None
     return mcp_tools.asks_first(name)
 
@@ -156,7 +144,7 @@ def check_call(name: str, arguments: dict) -> None:
 
 def find(name: str) -> Tool | None:
     """The tool the model named, engine or skill: its arguments model and whether it ends the run."""
-    if name in TOOLS and (name != 'ask_user' or main_path()):
+    if name in TOOLS:
         return TOOLS[name]
     if name in (memory := memory_tools()):
         return memory[name]
@@ -179,27 +167,17 @@ def shows_result(name: str) -> bool:
     return bool(tool and not tool.drafts)
 
 
-def asking_tool() -> str:
-    """The tool that asks the student: the question card on the main path, the plain question otherwise."""
-    return 'ask_user' if main_path() else 'ask'
-
-
 def catalog():
-    """The skills' reading tools, then skill_view, the skills' drafting tools, ask_user (ask with the flag off) and
-    finish (terminal ones last)."""
+    """The skills' reading tools, then skill_view, the skills' drafting tools, ask_user and finish (terminal ones
+    last)."""
     tools = skill_tools()
     entries = ([(name, tool.description, tool.arguments, False) for name, tool in tools.items() if not tool.drafts]
                + [(name, tool.description, tool.arguments, False) for name, tool in memory_tools().items()]
                + [('skill_view', TOOLS['skill_view'].description, TOOLS['skill_view'].arguments, False)]
                + [(name, tool.description, tool.arguments, True) for name, tool in tools.items() if tool.drafts]
-               + [(name, TOOLS[name].description, TOOLS[name].arguments, True) for name in (asking_tool(), 'finish')])
+               + [(name, TOOLS[name].description, TOOLS[name].arguments, True) for name in ('ask_user', 'finish')])
     return {name: {'description': description, 'parameters': arguments.model_json_schema(), 'terminal': terminal}
             for name, description, arguments, terminal in entries}
-
-
-def skill_index():
-    """[{id, name, summary}] of the built-in skills, for the loop's context."""
-    return [{'id': skill_id, 'name': name, 'summary': summary} for skill_id, name, summary in skill_bridge.skill_index()]
 
 
 def argument_error(exc) -> str:
@@ -223,9 +201,9 @@ def _call(name, args, run, now):
 
 
 def prefetch(text: str) -> None:
-    """Main path: each skill tool's ``prefetch`` (AgentTool) with the student's words, in a background thread with
+    """Each skill tool's ``prefetch`` (AgentTool) with the student's words, in a background thread with
     this turn's context, so the model's first decision does not wait for it. A failure only loses the head start."""
-    if not main_path() or not text.strip():
+    if not text.strip():
         return
     for name, tool in skill_tools().items():
         warm = getattr(tool, 'prefetch', None)

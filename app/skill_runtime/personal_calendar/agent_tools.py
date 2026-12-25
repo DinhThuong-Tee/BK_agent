@@ -418,7 +418,7 @@ REMINDER_CHANNELS = AgentTool(
     description=('Đọc Google Calendar (kênh nhắc duy nhất) đã kết nối chưa, và lịch sắp tới nào đã có trên Google, nào '
                  'chưa nên không có thông báo nhắc (lịch lưu lúc Google chưa kết nối). Dùng khi sinh viên hỏi lịch nhắc '
                  'qua đâu, đã kết nối chưa, vì sao lịch không lên Google; trả lời từ kết quả, không mở thẻ Kết nối.'),
-    arguments=NoArguments, run=reminder_channels, uses_context=True, main_path_only=True,
+    arguments=NoArguments, run=reminder_channels, uses_context=True,
     title=lambda arguments: 'Xem kết nối và kênh nhắc lịch',
     found=lambda result: f"{len(result.get('upcoming_reminders', []))} lịch nhắc sắp tới",
     render=render_channels,
@@ -428,7 +428,7 @@ DRAFT_GOOGLE_COPY = AgentTool(
     description=('Lập bản nháp đưa lịch nhắc đã lưu trên máy mà chưa có trên Google lên Google Calendar; query = tên '
                  'lịch, rỗng = mọi lịch nhắc sắp tới chưa có trên Google. App hiện bảng và thẻ «Cho phép một lần», '
                  'KHÔNG tự gửi; Google chưa kết nối thì thẻ mời đăng nhập.'),
-    arguments=GoogleCopy, run=draft_google_copy, drafts=True, main_path_only=True,
+    arguments=GoogleCopy, run=draft_google_copy, drafts=True,
     title=lambda arguments: 'Lập bản nháp đưa lịch lên Google' + (f": {arguments['query']}" if arguments.get('query') else ''),
 )
 DRAFT_CALENDAR_CHANGE = AgentTool(
@@ -439,5 +439,5 @@ DRAFT_CALENDAR_CHANGE = AgentTool(
                  'update/delete: query = tên lịch, hoặc target_index trong danh sách vừa đọc, from_day/to_day nếu '
                  'có; update kèm events chỉ gồm trường cần đổi. all_matches/delete_series chỉ khi sinh viên nói rõ. '
                  'Không tự chọn giờ: cần tìm giờ trống thì find_free_slots rồi draft_calendar. Thiếu ngày/giờ thì ask.'),
-    arguments=CalendarChange, run=draft_calendar_change, drafts=True, main_path_only=True, title=_change_title,
+    arguments=CalendarChange, run=draft_calendar_change, drafts=True, title=_change_title,
 )

@@ -7,9 +7,7 @@
 - ``draft_timetable_file_refresh``: the saved classes fixed from the term's timetable file (task_refresh.py), only on
   request;
 - ``export_class_calendar``: the button that downloads the saved classes as an .ics file (saved_days.export_answer):
-  the file is built on this computer and goes nowhere, so the run ends on that answer with no draft.
-
-Main path only (AGENT_MAIN_PATH): the intent model does not pick the skill until a paid eval (skill.py)."""
+  the file is built on this computer and goes nowhere, so the run ends on that answer with no draft."""
 from __future__ import annotations
 
 from pydantic import Field
@@ -85,7 +83,6 @@ READ_TIMETABLE = AgentTool(
                                                     if arguments.get('query') else ''),
     found=lambda result: 'Có lớp phù hợp' if result.get('found') else 'Chưa có kết quả',
     render=lambda result: result.get('text', ''),
-    main_path_only=True,
 )
 READ_PORTAL_TIMETABLE = AgentTool(
     name='read_portal_timetable',
@@ -98,7 +95,6 @@ READ_PORTAL_TIMETABLE = AgentTool(
     title=lambda arguments: portal_timetable.READING,
     found=lambda result: f"{result.get('classes', 0)} lớp" if result.get('found') else 'Chưa đọc được',
     render=lambda result: result.get('text', ''),
-    main_path_only=True,
 )
 DRAFT_PORTAL_TIMETABLE_CALENDAR = AgentTool(
     name='draft_portal_timetable_calendar',
@@ -109,7 +105,6 @@ DRAFT_PORTAL_TIMETABLE_CALENDAR = AgentTool(
     run=draft_portal_calendar,
     title=lambda arguments: 'Lập bản nháp đưa thời khóa biểu QLĐT vào lịch',
     drafts=True,
-    main_path_only=True,
 )
 DRAFT_PORTAL_TIMETABLE_REFRESH = AgentTool(
     name='draft_portal_timetable_refresh',
@@ -120,7 +115,6 @@ DRAFT_PORTAL_TIMETABLE_REFRESH = AgentTool(
     run=draft_portal_refresh,
     title=lambda arguments: 'Lập bản nháp sửa lịch học đã lưu theo QLĐT',
     drafts=True,
-    main_path_only=True,
 )
 DRAFT_TIMETABLE_FILE_REFRESH = AgentTool(
     name='draft_timetable_file_refresh',
@@ -132,7 +126,6 @@ DRAFT_TIMETABLE_FILE_REFRESH = AgentTool(
     run=draft_file_refresh,
     title=lambda arguments: 'Lập bản nháp sửa lịch học theo file TKB',
     drafts=True,
-    main_path_only=True,
 )
 EXPORT_CLASS_CALENDAR = AgentTool(
     name='export_class_calendar',
@@ -143,5 +136,4 @@ EXPORT_CLASS_CALENDAR = AgentTool(
     run=export_calendar,
     title=lambda arguments: 'Tạo tệp lịch học (.ics)',
     drafts=True,
-    main_path_only=True,
 )

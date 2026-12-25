@@ -354,7 +354,6 @@ def run_case(case: dict, calls=None) -> dict:
     monday = first_monday(datetime.now(LOCAL_TZ).date())
     with tempfile.TemporaryDirectory(prefix="multi-step-", ignore_cleanup_errors=True) as folder, ExitStack() as stack:
         portal = isolate(stack, Path(folder), case)
-        stack.enter_context(main_eval.flag(True))
         server = in_process.client(app, Path(folder) / "mcp-results", server_link.KEY)
         stack.enter_context(patch.dict(server_link._state, {"client": server}))
         seed_calendar(case.get("calendar", []), monday)

@@ -1,11 +1,9 @@
 """System-prompt assembly, after Hermes Agent's ``agent/system_prompt.py`` (docs/system_prompt.md).
 
 Every model that writes text the student reads gets ``build_system_prompt(system_message)``: the caller's own rules
-for the turn are the ``system_message``, as in Hermes. The agent loop's decision model (``runtime.decide``, while
-``AGENT_MAIN_PATH`` is on) gets ``build_system_prompt(build_decision_system_message(), valid_tool_names=...)``:
+for the turn are the ``system_message``, as in Hermes. The agent loop's decision model (``runtime.decide``) gets ``build_system_prompt(build_decision_system_message(), valid_tool_names=...)``:
 with tool names the skills index and the days table are added, as Hermes adds its skills index only when the agent
-has skill tools. With the flag off it gets ``prompt_builder.LEGACY``. The JSON classifiers (intent model, skill
-router) keep their own prompts.
+has skill tools. The other JSON classifiers keep their own prompts.
 
 Three tiers joined with a blank line, in Hermes's order, stable first so a provider's prefix cache can reuse the
 long start and what changes most comes last:
@@ -87,7 +85,7 @@ def _skills_prompt(valid_tool_names) -> str:
     """The skills index, only for a model that can open a skill (``skill_view``), as in Hermes."""
     if "skill_view" not in (valid_tool_names or ()):
         return ""
-    rename = mcp_tools.renamer() if agent_tools.main_path() else None  # MCP names (docs/mcp_plan.md M4)
+    rename = mcp_tools.renamer()  # MCP names (docs/mcp_plan.md M4)
     return f"{_pb.SKILLS_INDEX_HEADING}\n{_pb.build_skills_system_prompt(rename)}"
 
 

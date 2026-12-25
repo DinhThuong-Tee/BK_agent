@@ -50,7 +50,7 @@ def _drafted(run: dict) -> list[dict]:
 
 def asked_for(text: str, run: dict) -> bool:
     """Whether ``text`` only asks for the rest of ``run``, which ended at a card (a cancelled run has no rest)."""
-    if not agent_tools.main_path() or run.get('status') not in {'completed', 'drafted'} or not _drafted(run):
+    if run.get('status') not in {'completed', 'drafted'} or not _drafted(run):
         return False
     value = rule_text(text or '')
     return len(value.split()) <= MAX_WORDS and bool(_REST.search(value)) and not looks_like_question(text)

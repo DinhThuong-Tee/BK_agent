@@ -5,11 +5,9 @@ import dataclasses
 from datetime import datetime, timedelta
 from uuid import uuid4
 
-import pytest
 
 from app.core.agent import read_cache
 from app.core.agent import runtime as agent_runtime
-from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
 from app.skill_runtime.student_qa.runtime_service import service
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
@@ -24,12 +22,7 @@ def run(goal, *items, at=NOW):
     return {'id': str(uuid4()), 'goal': goal, 'started_at': at.isoformat(), 'trace': list(items)}
 
 
-@pytest.fixture
-def main(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
-def test_a_runs_reads_are_kept_with_its_goal_and_time(main):
+def test_a_runs_reads_are_kept_with_its_goal_and_time():
     state = {}
     read_cache.keep(state, run('Học bổng thế nào?', READ), NOW)
     [entry] = read_cache.entries(state, NOW + timedelta(minutes=5))
@@ -37,7 +30,7 @@ def test_a_runs_reads_are_kept_with_its_goal_and_time(main):
     assert read_cache.for_prompt(state, NOW)[0]['result'] == READ['result']
 
 
-def test_drafts_memory_skill_view_and_errors_are_not_kept(main):
+def test_drafts_memory_skill_view_and_errors_are_not_kept():
     state = {}
     read_cache.keep(state, run('x',
         {'tool': 'skill_view', 'arguments': {'skill': 'student-qa'}, 'result': {'content': 'SKILL'}},
@@ -47,7 +40,7 @@ def test_drafts_memory_skill_view_and_errors_are_not_kept(main):
     assert read_cache.entries(state, NOW) == []
 
 
-def test_reads_expire_after_the_minutes_and_past_the_last_questions(main, monkeypatch):
+def test_reads_expire_after_the_minutes_and_past_the_last_questions(monkeypatch):
     state = {}
     read_cache.keep(state, run('cũ', READ, at=NOW - timedelta(minutes=61)), NOW)
     assert read_cache.entries(state, NOW) == []
@@ -58,21 +51,21 @@ def test_reads_expire_after_the_minutes_and_past_the_last_questions(main, monkey
     assert [entry['goal'] for entry in read_cache.entries(state, NOW)] == ['câu 1', 'câu 2']
 
 
-def test_the_same_read_again_replaces_the_older_one(main):
+def test_the_same_read_again_replaces_the_older_one():
     state = {}
     read_cache.keep(state, run('lần 1', READ), NOW)
     read_cache.keep(state, run('lần 2', READ), NOW + timedelta(minutes=1))
     assert [entry['goal'] for entry in read_cache.entries(state, NOW + timedelta(minutes=1))] == ['lần 2']
 
 
-def test_off_at_zero_minutes_and_without_the_main_path(main, monkeypatch):
+def test_off_at_zero_minutes_and_without_the_main_path(monkeypatch):
     state = {}
     monkeypatch.setattr(read_cache, 'settings', dataclasses.replace(read_cache.settings, read_cache_minutes=0))
     read_cache.keep(state, run('x', READ), NOW)
     assert read_cache.KEY not in state and read_cache.entries(state, NOW) == []
 
 
-def test_old_reads_fold_to_one_line_past_the_prompt_budget(main, monkeypatch):
+def test_old_reads_fold_to_one_line_past_the_prompt_budget(monkeypatch):
     state = {}
     monkeypatch.setattr(read_cache, 'PROMPT_CHARS', 300)
     big = {'tool': 'session_search', 'arguments': {'query': 'a'}, 'result': {'results': ['x' * 200], 'count': 1}}
@@ -82,7 +75,7 @@ def test_old_reads_fold_to_one_line_past_the_prompt_budget(main, monkeypatch):
     assert 'result' in newer and 'result_summary' in older and 'result' not in older
 
 
-def test_regulations_reads_are_not_given_to_the_answer_model(main):
+def test_regulations_reads_are_not_given_to_the_answer_model():
     state = {}
     regulation = {'tool': 'search_regulations', 'arguments': {'query': 'học lại'},
                   'result': {'found': True, 'passages': [], 'sources': [], 'detail': ''}}

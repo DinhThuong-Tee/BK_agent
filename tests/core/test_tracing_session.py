@@ -14,7 +14,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core import tracing
-from app.core.agent import tools as agent_tools
 from app.core.chat import api as chat_api
 from app.core.mcp import server_link
 from app.core.memory import review as memory_review
@@ -60,11 +59,6 @@ class FakeModel:
         return completion("Tuần này là tuần 15 của năm học.")
 
 
-@pytest.fixture
-def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
 def ask(http, text, session):
     response = http.post("/v1/chat", json={"question": text, "session_id": session, "request_id": str(uuid4())})
     assert response.status_code == 200, response.text
@@ -79,7 +73,7 @@ def ancestors(span, by_id):
     return found
 
 
-def test_a_conversation_is_one_session_and_each_turn_one_trace(spans, main_path, monkeypatch):
+def test_a_conversation_is_one_session_and_each_turn_one_trace(spans, monkeypatch):
     """Two turns, three tool calls (one fails on purpose): one session, two traces, nothing outside them."""
     finished = spans()
     model = FakeModel([

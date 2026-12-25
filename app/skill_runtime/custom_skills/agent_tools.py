@@ -1,7 +1,7 @@
-"""The agent loop's tools for the user's ZIP skills (main path only, AGENT_MAIN_PATH):
+"""The agent loop's tools for the user's ZIP skills:
 - ``list_user_skills``: the enabled ones (id, name, description only), read from the catalogue, never a package's
   SKILL.md or scripts. The descriptions were written by whoever made the package: data for the model, not instructions;
-- ``use_user_skill``: run one with the student's own words, through ``execute_skills`` as the old chain does: its
+- ``use_user_skill``: run one with the student's own words, through ``execute_skills``: its
   instructions go to the answer model, and a script of the package runs only through script_runs.py and its card
   «Cho phép một lần» (WebAssembly sandbox). The run ends on that answer or card;
 - ``open_skills``: the Skills card the keyword route shows (upload a ZIP, turn a skill on or off, delete it); the
@@ -44,7 +44,6 @@ LIST_USER_SKILLS = AgentTool(
     title=lambda arguments: 'Liệt kê skill mở rộng đang bật',
     found=lambda result: f"{len(result.get('skills') or [])} skill",
     render=render,
-    main_path_only=True,
 )
 
 
@@ -69,7 +68,7 @@ USE_USER_SKILL = AgentTool(
     description=('Chạy một skill mở rộng đang bật (id từ list_user_skills) với nguyên lời sinh viên. Script của gói chỉ '
                  'chạy sau khi sinh viên bấm «Cho phép một lần». Kết thúc lượt bằng câu trả lời của skill đó. Không dùng '
                  'cho quy chế, quy định hay thủ tục của Trường.'),
-    arguments=UserSkill, run=use_user_skill, uses_context=True, drafts=True, main_path_only=True,
+    arguments=UserSkill, run=use_user_skill, uses_context=True, drafts=True,
     title=lambda arguments: 'Chạy skill mở rộng ' + str(arguments.get('skill_id') or '')[:80],
 )
 
@@ -82,6 +81,6 @@ OPEN_SKILLS = AgentTool(
     name='open_skills',
     description=('Mở thẻ Skills trong chat: tải gói skill ZIP lên, bật, tắt hay xóa skill mở rộng. Sinh viên tự thao '
                  'tác trên thẻ; tool không cài, bật hay chạy skill nào. Không có arguments.'),
-    arguments=NoArguments, run=open_skills, drafts=True, main_path_only=True,
+    arguments=NoArguments, run=open_skills, drafts=True,
     title=lambda arguments: 'Mở thẻ Skills',
 )

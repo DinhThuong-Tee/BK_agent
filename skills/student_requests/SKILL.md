@@ -51,10 +51,10 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Route từ khóa (thứ tự 50), chạy trước mô hình hiểu ý định
-- Tool của vòng agent (chỉ khi bật `AGENT_MAIN_PATH`, `app/skill_runtime/student_requests/agent_tools.py`): `open_request_form` mở đúng thẻ
+- Tool của vòng agent (`app/skill_runtime/student_requests/agent_tools.py`): `open_request_form` mở đúng thẻ
   mẫu mà route từ khóa mở (theo `template_id`, hoặc theo lời sinh viên). Tool không điền hộ và không gửi: email chỉ
   đi qua `mail_send.py` prepare → «Xác nhận gửi» → confirm.
-- Tool `compose_message` (cũng chỉ khi bật `AGENT_MAIN_PATH`): email tự do không theo mẫu gửi bất kỳ ai (hỏi thầy
+- Tool `compose_message` : email tự do không theo mẫu gửi bất kỳ ai (hỏi thầy
   cô, xin gặp, báo vắng, hỏi phòng ban, bạn bè, đơn vị ngoài Trường). Viết sẵn `subject` và `body` bằng tiếng Việt, lịch sự, ký tên sinh viên nếu «Về sinh
   viên» hay «Trí nhớ» có; không bịa MSSV, lớp hay địa chỉ. Chỉ điền `to` khi sinh viên tự nêu địa chỉ email đó;
   app bỏ mọi địa chỉ khác và để sinh viên tự gõ. Thẻ cho sửa rồi «Xem trước email»; thư chỉ gửi qua `mail_send.py`

@@ -2,12 +2,10 @@
 session search, the background review, and a chat that remembers within and across conversations."""
 from __future__ import annotations
 
-import dataclasses
 import json
 from types import SimpleNamespace
 from uuid import uuid4
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app import chat_store
@@ -263,12 +261,7 @@ def test_after_the_turn_a_failing_model_never_reaches_the_chat(monkeypatch):
 
 # --- the chat ---------------------------------------------------------------------------------------------------------
 
-@pytest.fixture
-def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
-def test_the_agent_remembers_within_and_across_conversations(main_path, monkeypatch):
+def test_the_agent_remembers_within_and_across_conversations(monkeypatch):
     decisions, contexts = [], []
 
     def decide(context_data, timeout):
@@ -311,7 +304,7 @@ def test_the_agent_remembers_within_and_across_conversations(main_path, monkeypa
         assert json.loads(sent[2]["messages"][1]["content"])["goal"] == "Đỗ Văn Thượng đây, hôm nay học gì"
 
 
-def test_a_memory_write_is_no_step_in_the_chat(main_path, monkeypatch):
+def test_a_memory_write_is_no_step_in_the_chat(monkeypatch):
     from datetime import datetime
 
     from app.core import progress
@@ -333,7 +326,7 @@ def test_a_memory_write_is_no_step_in_the_chat(main_path, monkeypatch):
     assert not [text for kind, text in shown if "Ghi nhớ" in str(text) or "Đã lưu" in str(text)]
 
 
-def test_a_patch_sent_twice_answers_and_the_next_turn_sees_the_new_name(main_path, monkeypatch):
+def test_a_patch_sent_twice_answers_and_the_next_turn_sees_the_new_name(monkeypatch):
     """2026-12-04: "tôi là đinh đức thượng" patched the name, the model sent the same patch again and the turn ended
     with "đã dừng để tránh lặp"; then "tôi là ai" got the old name from the frozen snapshot."""
     store.apply("user", [{"action": "add", "content": "Tên gọi: Thượng (Đinh Văn Thượng)"}])
@@ -361,12 +354,10 @@ def test_a_patch_sent_twice_answers_and_the_next_turn_sees_the_new_name(main_pat
         assert "Đinh Đức Thượng" in prompt and "Đinh Văn Thượng" not in prompt
 
 
-def test_the_memory_tools_are_offered_on_the_main_path_only(main_path, monkeypatch):
+def test_the_memory_tools_offered_follow_the_memory_switch(monkeypatch):
     assert {"memory", "session_search"} <= set(agent_tools.catalog())
     store.save_config(enabled=False)
     assert "memory" not in agent_tools.catalog() and "session_search" in agent_tools.catalog()
-    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=False))
-    assert not {"memory", "session_search"} & set(agent_tools.catalog())
 
 
 def test_the_memory_page_lists_saves_and_decides(monkeypatch):

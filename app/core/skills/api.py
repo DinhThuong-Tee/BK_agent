@@ -71,7 +71,6 @@ class AgentTool:
     - ``title(arguments)``: the step's line in the chat, from the arguments the model chose (app/core/progress.py);
     - ``found(result)``: the step's detail: counts and document names only, never the student's own data;
     - ``render(result)``: the text shown when the loop finishes with this result (not used for a draft);
-    - ``main_path_only``: offered only while ``AGENT_MAIN_PATH`` is on (plan 5e), so today's loop is unchanged;
     - ``answer(goal, arguments, attachment)``: on the main path, when the loop finishes after this tool, the skill
       writes the answer itself (a ChatResponse) instead of the agent model: the regulations answer keeps its own
       grounded writer and its sources (plan 5d). ``attachment`` is the text read from the file the chat holds ('' when
@@ -100,7 +99,6 @@ class AgentTool:
     title: Callable[[dict], str]
     found: Callable[[dict], str] = lambda result: ''
     render: Callable[[dict], str] = lambda result: ''
-    main_path_only: bool = False
     answer: Callable[[str, dict, str], Any] | None = None
     answer_many: Callable[[str, list[dict], str, str], Any] | None = None
     verbatim: bool = False
@@ -191,10 +189,6 @@ class Skill:
     # mail never (CLAUDE.md).
     draft_api_tools: tuple[AgentTool, ...] = ()
     requires: tuple[str, ...] = ()
-    # False: never picked by the intent model: reached by its fixed command (and its own keyword routes, if any),
-    # and left out of the intent prompt's "Các skill" block, so adding the skill leaves the golden prompt unchanged
-    # until a paid eval adds it (OpenClaw disable-model-invocation).
-    model_invocable: bool = True
     # A skill that is steps over other skills' tools (exam-planning): listed to the agent loop's model although it
     # declares no tool of its own, and once a run opened its SKILL.md the answer model gets those steps too
     # (app/core/agent/answer.py): the answer is a plan made by them, not only what the tools returned.

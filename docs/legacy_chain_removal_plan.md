@@ -1,6 +1,6 @@
 # Kế hoạch gỡ chuỗi cũ (goal 4, bước 5g còn lại)
 
-Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R5 và R7; còn R6, R8. Phạm vi R4/R5 đổi so với bản
+Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R7; còn R8. Phạm vi R4/R5 đổi so với bản
 dưới vì `chat/route_hint.py` (thêm ngày 2026-12-25) dùng route từ khóa và `gate.plain_question` trên đường chính,
 xem «Thay đổi phạm vi» trước R4.
 
@@ -156,6 +156,12 @@ mà không có ca thay:
 R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, giới hạn cũ, mọi nhánh `main_path()`,
 `main_path_only`, `model_invocable`, `settings.agent_main_path`, `.env.example`. Golden `agent_system_prompt.txt`
 không được đổi (kiểm bằng test hiện có).
+
+**R6 đã làm (2026-12-25):** gỡ `LEGACY` và golden của nó, ngữ cảnh và giới hạn của vòng lịch cũ, mọi nhánh
+`main_path()`, `AgentTool.main_path_only`, `Skill.model_invocable` (skill chỉ có các bước dùng `agent_guide` để được miễn
+«Dùng khi/Không dùng khi»), `AGENT_MAIN_PATH` trong `settings`, `.env.example` và test. `eval_agent_main_path.py` chỉ
+còn đo đường agent (khóa kết quả vẫn là `on`). Golden `agent_system_prompt.txt` không đổi. Dòng `AGENT_MAIN_PATH` còn
+trong `.env` của máy nào đó thì không còn tác dụng.
 
 R7 đã làm (2026-12-25). **DeepAgents** (Q2 = gỡ): `orchestrator.py`, cờ, `deepagents` trong `requirements.txt`.
 

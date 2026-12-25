@@ -25,7 +25,6 @@ os.environ["CHAT_DATABASE_URL"] = ""
 # (tests/core/test_tracing.py turns tracing on with its own in-memory exporter).
 os.environ["LANGFUSE_ENABLED"] = "false"
 # Tests run on the agent main path, like the app (docs/legacy_chain_removal_plan.md R3).
-os.environ["AGENT_MAIN_PATH"] = "true"
 # The memory's background work (compaction, review: docs/memory.md) calls a model after a turn; tests run it
 # themselves, synchronously, with a fake model.
 os.environ["MEMORY_BACKGROUND"] = "false"

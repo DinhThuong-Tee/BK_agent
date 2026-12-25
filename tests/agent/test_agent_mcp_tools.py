@@ -2,7 +2,6 @@
 app/core/agent/mcp_tools.py, app/core/mcp/server_link.py). tests/conftest.py puts the server in this process."""
 from __future__ import annotations
 
-import dataclasses
 import re
 from datetime import datetime
 
@@ -29,16 +28,11 @@ def plain(name: str) -> str:
     return name.split('__', 2)[2]
 
 
-@pytest.fixture
-def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
 def _on_server(tool) -> bool:
     return tool.run.__qualname__.startswith('on_server')
 
 
-def test_tools_with_a_twin_carry_the_servers_name(main_path):
+def test_tools_with_a_twin_carry_the_servers_name():
     catalog = agent_tools.catalog()
     assert full('search_regulations') in catalog and 'search_regulations' not in catalog
     assert full('find_free_slots') in catalog
@@ -56,7 +50,7 @@ def test_tools_with_a_twin_carry_the_servers_name(main_path):
     assert agent_tools.skill_tool('read_schedule') is agent_tools.skill_tool(full('read_schedule'))
 
 
-def test_plain_reads_run_on_the_server_and_the_rest_in_process(main_path):
+def test_plain_reads_run_on_the_server_and_the_rest_in_process():
     tools = agent_tools.skill_tools()
     assert {plain(name) for name, tool in tools.items() if _on_server(tool)} == ON_SERVER
     # The scratch and the turn's time (find_free_slots -> draft), the regulations' prefetch and answer, the drafts.
@@ -68,7 +62,7 @@ def test_plain_reads_run_on_the_server_and_the_rest_in_process(main_path):
         assert set(tools[full(name)].arguments.model_json_schema().get('properties', {})) <= set(schema['properties'])
 
 
-def test_a_twin_on_the_server_gives_what_the_skills_own_run_gave(main_path):
+def test_a_twin_on_the_server_gives_what_the_skills_own_run_gave():
     from app.core.skills import bridge as skill_bridge
     own = next(tool for tool in skill_bridge.agent_tools() if tool.name == 'read_graph')
     served = agent_tools.find(full('read_graph'))
@@ -78,7 +72,7 @@ def test_a_twin_on_the_server_gives_what_the_skills_own_run_gave(main_path):
     assert agent_tools.render_result(full('read_graph'), result) == own.render(before)
 
 
-def test_mcp_only_tools_are_the_servers_reading_ones(main_path):
+def test_mcp_only_tools_are_the_servers_reading_ones():
     tools = agent_tools.skill_tools()
     only = [name for name, tool in tools.items() if isinstance(tool.arguments, type)
             and issubclass(tool.arguments, mcp_tools.McpArguments)]
@@ -93,12 +87,12 @@ def test_mcp_only_tools_are_the_servers_reading_ones(main_path):
     assert set(agent_tools.catalog()[full('school_week')]['parameters']['properties']) == {'day'}
 
 
-def test_every_mcp_name_in_the_protocol_is_in_the_catalogue(main_path):
+def test_every_mcp_name_in_the_protocol_is_in_the_catalogue():
     named = set(re.findall(r'mcp__\w+?__\w+', prompt_builder.PROTOCOL))
     assert named and named <= set(agent_tools.catalog())
 
 
-def test_an_mcp_only_tool_runs_on_the_server(main_path):
+def test_an_mcp_only_tool_runs_on_the_server():
     args = agent_tools.find(full('school_week')).arguments.model_validate({'day': '2026-12-10'})
     result = agent_tools.execute_read(full('school_week'), args, {}, NOW)
     assert result['text'] and 'tuần' in result['text'].lower()
@@ -110,7 +104,7 @@ def test_an_mcp_only_tool_runs_on_the_server(main_path):
         agent_tools.execute_read(full('school_week'), bad, {}, NOW)
 
 
-def test_the_students_switches_do_not_stop_the_apps_own_calls(main_path, monkeypatch):
+def test_the_students_switches_do_not_stop_the_apps_own_calls(monkeypatch):
     monkeypatch.setattr(switches, 'is_on', lambda root, name: False)
     args = agent_tools.find(full('estimate_progress')).arguments.model_validate({})
     assert isinstance(agent_tools.execute_read(full('estimate_progress'), args, {}, NOW), dict)
@@ -119,7 +113,7 @@ def test_the_students_switches_do_not_stop_the_apps_own_calls(main_path, monkeyp
     assert server_link.call('estimate_progress', {})['code'] == 'PERMISSION_DENIED'
 
 
-def test_the_server_down_is_a_retry_the_model_reports(main_path, monkeypatch):
+def test_the_server_down_is_a_retry_the_model_reports(monkeypatch):
     def refuse(request):
         raise httpx.ConnectError('refused')
 
@@ -131,7 +125,7 @@ def test_the_server_down_is_a_retry_the_model_reports(main_path, monkeypatch):
             agent_tools.execute_read(full(name), args, {}, NOW)
 
 
-def test_owner_maps_both_kinds_to_their_skill(main_path):
+def test_owner_maps_both_kinds_to_their_skill():
     assert agent_tools.owner(full('read_schedule')) == 'personal-calendar'
     assert agent_tools.owner('draft_calendar') == 'personal-calendar'
     assert agent_tools.owner(full('next_class')) == 'wayfinding'
@@ -139,7 +133,7 @@ def test_owner_maps_both_kinds_to_their_skill(main_path):
     assert agent_tools.owner('finish') is None
 
 
-def test_the_portal_reads_are_verbatim_and_other_mcp_only_tools_are_not(main_path):
+def test_the_portal_reads_are_verbatim_and_other_mcp_only_tools_are_not():
     tools = agent_tools.skill_tools()
     for name in ('get_marks', 'get_gpa', 'get_program'):
         assert tools[full(name)].verbatim, name
@@ -147,7 +141,7 @@ def test_the_portal_reads_are_verbatim_and_other_mcp_only_tools_are_not(main_pat
     assert not tools[full('next_class')].verbatim
 
 
-def test_the_model_sees_what_it_saw_before_only_renamed(main_path):
+def test_the_model_sees_what_it_saw_before_only_renamed():
     # Bước 4h changes the names only: an MCP-only tool keeps the old built-in server's description and schema, in its
     # order (the tool.yaml's «Dùng khi …» text drew other skills' questions in the paid eval of 2026-12-16). Since
     # đợt 2 those words are the ``agent_prompt`` of the tool.yaml (D28), the old servers being gone (D30).

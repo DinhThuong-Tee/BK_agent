@@ -43,7 +43,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Các bước
 
-1. Chạy bằng tool của vòng agent (`AGENT_MAIN_PATH`), không qua mô hình hiểu ý định.
+1. Chạy bằng tool của vòng agent.
 2. Tiến độ (`mcp__academic__get_gpa`): đọc bảng điểm cá nhân tổng hợp trên QLĐT trong cửa sổ của app và trả tóm tắt tiến độ từng kỳ.
 3. Điểm từng môn (`mcp__academic__get_marks`): đọc trang «Điểm học phần» trên ctt-sis (`StudentCourseMarks.aspx`, tab riêng, đăng nhập riêng)
    và hiện mỗi lần học một dòng: học kỳ, mã, tên, tín chỉ, lớp, điểm quá trình, điểm thi, điểm chữ; môn học lại ghi
@@ -64,7 +64,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Tool chỉ đọc chỉ có ở MCP (vòng agent gọi qua server `mcp_servers`): `mcp__academic__get_gpa`, `get_marks`, `get_program`
 - Tool lập nháp của vòng agent: `draft_save_marks` (bản nháp `index_document` của hồ sơ học tập, qua «chốt» của
   TaskAgent; cần `get_marks` trước)
-- Tool chỉ đọc của vòng agent: `mcp__academic__estimate_progress`, chỉ tính từ điểm đã lưu, không mở cổng QLĐT; chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md)
+- Tool chỉ đọc của vòng agent: `mcp__academic__estimate_progress`, chỉ tính từ điểm đã lưu, không mở cổng QLĐT
 - Dùng code của skill: `study-profile`, `academic-registration`
 
 ## Code

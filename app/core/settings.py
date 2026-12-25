@@ -38,9 +38,6 @@ class AppSettings:
     graph_global_enabled: bool = os.getenv("GRAPHRAG_GLOBAL_ENABLED", "true").lower() == "true"
     # Leiden level global search reads: 0 has the fewest, broadest community reports (cheapest).
     graph_global_level: int = int(os.getenv("GRAPHRAG_GLOBAL_LEVEL") or "0")
-    # The agent loop as the chat's main path (docs/agent_main_path_plan.md 5e). On by default since 5g (owner,
-    # 2026-12-08); AGENT_MAIN_PATH=false goes back to the old chain (keyword routes, intent model, skill selector).
-    agent_main_path: bool = os.getenv("AGENT_MAIN_PATH", "true").lower() == "true"
     # The main path's limits per turn (plan 5d); the calendar loop without the flag keeps 6 steps / 90 s.
     agent_max_steps: int = max(1, min(20, int(os.getenv("AGENT_MAX_STEPS", "8"))))
     agent_max_seconds: int = max(30, min(600, int(os.getenv("AGENT_MAX_SECONDS", "120"))))

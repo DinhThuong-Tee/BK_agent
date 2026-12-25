@@ -37,7 +37,7 @@ def with_answer(work, image_text, card):
     although the regulations had been read (don04 of evals/agent/multi_step.jsonl, 2026-12-22). Only for a skill tool
     that writes its own answer, and only when the student asked: a rule read to choose the form is not answered."""
     goal = '\n'.join(filter(None, [work.get('goal'), work.get('followup')]))
-    if not agent_tools.main_path() or not ('?' in goal or has_strong_question(goal)):
+    if not ('?' in goal or has_strong_question(goal)):
         return card
     read = [item for item in work['trace'] if agent_answer.answering_tool([item]) is not None]
     if not read:
@@ -52,11 +52,10 @@ def with_answer(work, image_text, card):
 
 
 def at_limit(work, state, image_text, now, persist, used_up: str, nothing_read: str):
-    """The run reached a limit. On the main path what was already read is answered, with a note that the turn used up
-    ``used_up`` (the reads used to be lost); with nothing to answer from, or in the calendar loop, ``nothing_read``.
-    The run stays open for "tiếp tục" either way."""
+    """The run reached a limit. What was already read is answered, with a note that the turn used up ``used_up`` (the
+    reads used to be lost); with nothing to answer from, ``nothing_read``. The run stays open for "tiếp tục" either way."""
     read = any(item.get('result') is not None and agent_tools.shows_result(item['tool']) for item in work['trace'])
-    if not (agent_tools.main_path() and read):
+    if not read:
         work['status'] = 'paused_limit'
         persist()
         return reply(nothing_read, 'waiting')

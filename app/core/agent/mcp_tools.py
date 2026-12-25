@@ -171,7 +171,7 @@ def _server_tool(manifest: dict) -> AgentTool:
                 'description': ' '.join(str(manifest.get('description') or '').split())}
     server = manifest['server']
     return AgentTool(name=full_name(server, name), description=tool['description'],
-                     arguments=_arguments(server, {**tool, 'name': name}), run=run, main_path_only=True, verbatim=verbatim,
+                     arguments=_arguments(server, {**tool, 'name': name}), run=run, verbatim=verbatim,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 
@@ -186,7 +186,7 @@ def _tool(server: dict, tool: dict) -> AgentTool:
         return {'text': _text(answer['text'])}
 
     return AgentTool(name=full_name(server['name'], name), description=tool['description'],
-                     arguments=_arguments(server['name'], tool), run=run, main_path_only=True,
+                     arguments=_arguments(server['name'], tool), run=run,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 
@@ -213,7 +213,7 @@ def _approved_tool(server: dict, tool: dict) -> AgentTool:
 
     who = f"MCP server ngoài app ({urlsplit(server['remote_url']).hostname})" if outside else 'sinh viên'
     return AgentTool(name=full_name(server['name'], name), description=ASKS.format(who=who) + tool['description'],
-                     arguments=_arguments(server['name'], tool), run=run, main_path_only=True,
+                     arguments=_arguments(server['name'], tool), run=run,
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 

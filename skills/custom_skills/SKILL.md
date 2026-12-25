@@ -47,7 +47,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Route từ khóa (thứ tự 20), chạy trước mô hình hiểu ý định
 - Route từ khóa (thứ tự 40), chạy trước mô hình hiểu ý định
-- Tool của vòng agent, chỉ có khi bật `AGENT_MAIN_PATH` (docs/agent_main_path_plan.md):
+- Tool của vòng agent (docs/agent_main_path_plan.md):
   - `mcp__system__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
   - `use_user_skill`: chạy một skill đang bật với nguyên lời sinh viên qua `execute_skills` (như bộ chọn cũ); script
     của gói chỉ chạy sau «Cho phép một lần». Lượt kết thúc bằng câu trả lời hoặc card của skill đó;

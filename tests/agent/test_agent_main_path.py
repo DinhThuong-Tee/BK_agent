@@ -14,7 +14,6 @@ from fastapi.testclient import TestClient
 
 from app import chat_store
 from app.core.agent import runtime as agent_runtime
-from app.core.agent import tools as agent_tools
 from app.core.chat import api as chat_api
 from app.core.chat import main_path
 from app.core.tasks import intents as task_intents
@@ -47,7 +46,6 @@ def client():
 
 @pytest.fixture
 def flag(monkeypatch):
-    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
     retrieval_api._recent.clear()
 
 

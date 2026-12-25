@@ -1,6 +1,6 @@
 """The skill the app's own keyword rules guess for a new message, as a hint for the agent loop's model (2026-12-25).
 
-With AGENT_MAIN_PATH on, the model alone chooses the skill; on evals/agent/skill_choice.jsonl it missed a few messages
+The model alone chooses the skill; on evals/agent/skill_choice.jsonl it missed a few messages
 the old chain's rules got right ("Soạn đơn/email:", "Ngắt kết nối …"). The rules cost no model call, so their guess goes
 into the first decision's context as ``suggested_skill`` (runtime._loop). It is only a hint: PROTOCOL tells the model to
 ignore it when the goal fits another skill, and no rule here opens a card or runs a tool.

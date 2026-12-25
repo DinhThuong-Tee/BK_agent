@@ -26,7 +26,6 @@ NOW = datetime(2026, 12, 3, 9, 30, tzinfo=LOCAL_TZ)
 
 @pytest.fixture
 def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
     retrieval_api._recent.clear()
 

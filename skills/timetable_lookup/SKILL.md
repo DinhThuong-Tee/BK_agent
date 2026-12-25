@@ -85,8 +85,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   theo QLĐT, sau `mcp__timetable__read_portal_timetable`; `draft_timetable_file_refresh()`: chỉ khi sinh viên yêu cầu
   sửa lịch học đã lưu theo file TKB của kỳ. Lượt dừng ở thẻ «Cho phép một lần». `export_class_calendar()`: nút tải
   tệp `.ics` các lớp đã lưu (chỉ tạo tệp trên máy, không có thẻ duyệt). Các tool
-  này chỉ có khi bật `AGENT_MAIN_PATH`
-  (docs/agent_main_path_plan.md)
+này dành cho vòng agent
 - Dùng code của skill: `academic-registration`, `wayfinding` (lịch học đã lưu, đường đi bộ giữa hai lớp),
   `personal-calendar` (tệp `.ics`, lớp đã có trong lịch)
 

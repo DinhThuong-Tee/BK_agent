@@ -8,7 +8,7 @@
   and the student types it.
 
 Either way an email leaves only through mail_send.py prepare -> «Xác nhận gửi» -> confirm, from the card. These tools
-send nothing, write nothing and import no mail module. Offered only on the main path (AGENT_MAIN_PATH).
+send nothing, write nothing and import no mail module.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ OPEN_REQUEST_FORM = AgentTool(
                  'sinh viên). KHÔNG điền hộ, KHÔNG gửi: email chỉ đi khi sinh viên bấm «Xác nhận gửi». Chỉ dùng khi sinh '
                  'viên muốn làm, soạn hay nộp đơn; hỏi cách làm, cách điền, điều kiện hay thủ tục thì tra quy chế '
                  '(search_regulations).'),
-    arguments=RequestForm, run=open_request_form, drafts=True, main_path_only=True, title=title,
+    arguments=RequestForm, run=open_request_form, drafts=True, title=title,
 )
 
 
@@ -111,6 +111,6 @@ COMPOSE_MESSAGE = AgentTool(
                  'Trường): subject và body viết bằng tiếng Việt, lịch sự, ký tên sinh viên nếu đã biết. to chỉ điền khi '
                  'sinh viên tự nêu địa chỉ email; địa chỉ đó bị che thành [email đã che] thì ghi to = "[email đã che]", app điền lại. Mở thẻ để sinh viên sửa; KHÔNG gửi: thư chỉ đi khi sinh viên bấm «Xác nhận gửi». '
                  'Đơn có mẫu (phúc tra, bảo lưu, hoãn thi…) thì dùng open_request_form.'),
-    arguments=Message, run=compose_message, uses_context=True, drafts=True, main_path_only=True,
+    arguments=Message, run=compose_message, uses_context=True, drafts=True,
     title=lambda arguments: 'Soạn sẵn email',
 )

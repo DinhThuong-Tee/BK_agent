@@ -1,16 +1,15 @@
-"""Measure the agent main path against the old chain (docs/agent_main_path_plan.md 5a/5g). Paid: --with-model.
+"""Measure the agent loop, the chat's path (docs/agent_main_path_plan.md 5a/5g). Paid: --with-model.
 
-Two measurements, each with AGENT_MAIN_PATH off (the old chain) and on (the agent loop), on isolated temporary data
-(chat, calendar, graph, skills, tokens: as tests/conftest.py does), so no real calendar, Google or mail is
-read or written. The mail modules are left alone (tests/student_requests/test_student_mail_send.py: only student-requests imports
-them): no tool on either path sends mail, which leaves only through «Xác nhận gửi». The owner's model settings are
-used as they are (the models the app calls).
+Two measurements on isolated temporary data (chat, calendar, graph, skills, tokens: as tests/conftest.py does), so no
+real calendar, Google or mail is read or written. The mail modules are left alone
+(tests/student_requests/test_student_mail_send.py: only student-requests imports them): no tool sends mail, which leaves
+only through «Xác nhận gửi». The owner's model settings are used as they are (the models the app calls). The old chain
+this script compared against is gone; its numbers are under ``off`` in the runs kept from before.
 
-- ``choice`` (evals/agent/skill_choice.jsonl): which skill each message reaches.
-  Off: the code routes (scripts/eval_skill_choice.py), then one intent-model call for the rest; the intent's action is
-  mapped to its skill. On: the message is sent to /v1/chat; the agent model's first decision is kept and the turn
-  ends there with an ``ask`` (no tool runs). The tool is mapped to its skill (``skill_view`` to the skill it opens, ``ask`` →
-  "ask", ``finish`` → "none"). Code decisions before the model (a typed "chốt"/"hủy") are mapped the same way. Cases with an attachment are skipped (no file is uploaded here).
+- ``choice`` (evals/agent/skill_choice.jsonl): which skill each message reaches. The message is sent to /v1/chat; the
+  agent model's first decision is kept and the turn ends there with an ``ask`` (no tool runs). The tool is mapped to its
+  skill (``skill_view`` to the skill it opens, ``ask`` → "ask", ``finish`` → "none"). Code decisions before the model (a
+  typed "chốt"/"hủy") are mapped the same way. Cases with an attachment are skipped (no file is uploaded here).
 - ``qa`` (evals/regulations/real.jsonl): the 82 real questions sent whole to /v1/chat; the answer is scored with the
   rules of scripts/eval_regulations.py (lexical screen, refusal, clarification) and the time and model calls per turn
   are kept.
@@ -28,7 +27,6 @@ os.environ["LANGFUSE_ENABLED"] = "false"
 os.environ["MEMORY_BACKGROUND"] = "false"
 
 import argparse  # noqa: E402
-import dataclasses  # noqa: E402
 import functools  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
@@ -56,9 +54,7 @@ from app.core.agent import tools as agent_tools  # noqa: E402
 from app.core.chat import main_path  # noqa: E402
 from app.core.models import router as model_router  # noqa: E402
 from app.core.skills import bridge as skill_bridge  # noqa: E402
-from app.core.tasks import intents as task_intents  # noqa: E402
 from scripts import eval_regulations as regulations_eval  # noqa: E402
-from scripts import eval_skill_choice  # noqa: E402
 from scripts.source_refs import recall  # noqa: E402
 from skills import registry  # noqa: E402
 from app.skill_runtime.student_qa.regulations import graphrag_adapter  # noqa: E402
@@ -66,8 +62,8 @@ from app.skill_runtime.student_qa.regulations import graphrag_adapter  # noqa: E
 CHOICE_CASES = ROOT / "evals" / "agent" / "skill_choice.jsonl"
 QA_CASES = ROOT / "evals" / "regulations" / "real.jsonl"
 DRAFT_COMMAND = "/lich 14h30 ngày mai họp nhóm"  # a calendar draft made in code, for cases with state "pending"
-# The old chain: "advisory" goes to the regulations (no user skill is installed here); "agent_run" is the calendar loop.
-OLD_ACTION_SKILL = {"advisory": "student-qa", "agent_run": "personal-calendar", "clarify": "ask"}
+# A turn decided in code (main_path.turn_intent) by its intent's action.
+CODE_ACTION_SKILL = {"clarify": "ask"}
 
 
 def isolate(stack: ExitStack, base: Path) -> None:
@@ -97,10 +93,6 @@ def isolate(stack: ExitStack, base: Path) -> None:
         (skills, "DB_PATH", base / "skills.sqlite3"), (skills, "LOG_PATH", base / "skills.log"),
     ]:
         stack.enter_context(patch.object(target, name, value))
-
-
-def flag(on: bool):
-    return patch.object(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=on))
 
 
 class Calls:
@@ -210,24 +202,13 @@ def tool_skill(tool: str, arguments: dict) -> str:
 
 
 def action_skill(action: str) -> str:
-    return OLD_ACTION_SKILL.get(action) or skill_bridge.action_owner(action) or f"<{action}>"
+    return CODE_ACTION_SKILL.get(action) or skill_bridge.action_owner(action) or f"<{action}>"
 
 
-def choice_off(client, case) -> dict:
-    how, skill = eval_skill_choice.route(case)
-    if how == "code":
-        return {"how": "code", "got": skill}
-    session = prepare(client, case)
-    started = time.perf_counter()
-    intent = task_intents.extract(case["text"], chat_store.get_state(session), datetime.now().astimezone())
-    return {"how": "intent_model", "action": intent.action, "got": action_skill(intent.action),
-            "seconds": round(time.perf_counter() - started, 2)}
-
-
-def choice_on(client, case) -> dict:
+def choose(client, case) -> dict:
     session = prepare(client, case)
     seen: dict = {}
-    original_decide, original_intent, original_extract = agent_runtime.decide, main_path.turn_intent, task_intents.extract
+    original_decide, original_intent = agent_runtime.decide, main_path.turn_intent
 
     def first(context, timeout, response_observer=None):
         decision = original_decide(context, timeout, response_observer=response_observer)
@@ -241,14 +222,8 @@ def choice_on(client, case) -> dict:
         seen["turn_intent"] = intent.action
         return intent
 
-    def extracted(*args, **kwargs):
-        intent = original_extract(*args, **kwargs)
-        seen["intent_model"] = intent.action
-        return intent
-
     started = time.perf_counter()
-    with patch.object(agent_runtime, "decide", first), patch.object(main_path, "turn_intent", coded), \
-         patch.object(task_intents, "extract", extracted):
+    with patch.object(agent_runtime, "decide", first), patch.object(main_path, "turn_intent", coded):
         status, body = post(client, session, case["text"])
     row = {"seconds": round(time.perf_counter() - started, 2), "status_code": status}
     if "decision" in seen:
@@ -258,9 +233,6 @@ def choice_on(client, case) -> dict:
                 "got": tool_skill(decision["tool"], decision["arguments"])}
     if seen.get("turn_intent") and seen["turn_intent"] != "agent_run":
         return {**row, "how": "code", "action": seen["turn_intent"], "got": action_skill(seen["turn_intent"])}
-    if "intent_model" in seen:
-        return {**row, "how": "old_chain_intent_model", "action": seen["intent_model"],
-                "got": action_skill(seen["intent_model"])}
     skills_shown = [action.get("skill_id") for action in body.get("actions", []) if action.get("skill_id")]
     return {**row, "how": "before_main_path", "got": skills_shown[0] if skills_shown else "none",
             "answer": (body.get("answer") or "")[:200]}
@@ -274,35 +246,30 @@ def run_choice(client, cases, calls, start: int = 0) -> dict:
             rows.append({**case, "skipped": "attachment"})
             continue
         row = {**case}
-        for name, run, on in (("off", choice_off, False), ("on", choice_on, True)):
-            calls.reset()
-            with flag(on):
-                try:
-                    result = run(client, case)
-                except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001 - recorded, the run goes on
-                    # ModelFailed is a progress.Stopped (BaseException): one connection error stopped the whole paid
-                    # run at case 213 on 2026-12-16.
-                    result = {"how": "error", "got": f"<error {type(error).__name__}>", "error": str(error)[:300]}
-            row[name] = {**result, "model_calls": calls.count, "right": result["got"] == case["expect"]}
+        calls.reset()
+        try:
+            result = choose(client, case)
+        except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001 - recorded, the run goes on
+            # ModelFailed is a progress.Stopped (BaseException): one connection error stopped the whole paid run at
+            # case 213 on 2026-12-16.
+            result = {"how": "error", "got": f"<error {type(error).__name__}>", "error": str(error)[:300]}
+        row["on"] = {**result, "model_calls": calls.count, "right": result["got"] == case["expect"]}
         rows.append(row)
-        print(f"[choice {number}/{total}] {case['id']}: expect {case['expect']} · off {row['off']['got']} · "
-              f"on {row['on']['got']}", flush=True)
+        print(f"[choice {number}/{total}] {case['id']}: expect {case['expect']} · got {row['on']['got']}", flush=True)
     return {"rows": rows, "summary": summarize_choice(rows)}
 
 
 def summarize_choice(rows) -> dict:
     scored = [row for row in rows if "skipped" not in row]
     summary = {"cases": len(scored), "skipped": len(rows) - len(scored)}
-    for name in ("off", "on"):
-        right = sum(row[name]["right"] for row in scored)
-        summary[name] = {"right": right, "rate": round(right / len(scored), 4) if scored else None,
-                         "model_calls": sum(row[name]["model_calls"] for row in scored),
-                         "errors": sum(row[name]["how"] == "error" for row in scored)}
+    right = sum(row["on"]["right"] for row in scored)
+    summary["on"] = {"right": right, "rate": round(right / len(scored), 4) if scored else None,
+                     "model_calls": sum(row["on"]["model_calls"] for row in scored),
+                     "errors": sum(row["on"]["how"] == "error" for row in scored)}
     by_skill: dict = {}
     for row in scored:
-        counts = by_skill.setdefault(row["expect"], {"total": 0, "off": 0, "on": 0})
+        counts = by_skill.setdefault(row["expect"], {"total": 0, "on": 0})
         counts["total"] += 1
-        counts["off"] += row["off"]["right"]
         counts["on"] += row["on"]["right"]
     summary["by_expected"] = dict(sorted(by_skill.items()))
     summary["on_tools"] = {}
@@ -347,46 +314,40 @@ def run_qa(client, cases, calls) -> dict:
     rows = []
     for number, case in enumerate(cases, 1):
         row = {"id": case["id"], "category": case["category"], "question": case["question"]}
-        for name, on in (("off", False), ("on", True)):
-            calls.reset()
-            started = time.perf_counter()
-            with flag(on):
-                try:
-                    status, body = post(client, str(uuid4()), case["question"])
-                except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001
-                    status, body = 0, {"answer": "", "task_status": "error", "error": str(error)[:300]}
-            row[name] = {**score_answer(case, body), "status_code": status,
-                         "seconds": round(time.perf_counter() - started, 2), "model_calls": calls.count,
-                         "model_call_names": calls.names, "tokens": calls.tokens, "calls": calls.detail}
+        calls.reset()
+        started = time.perf_counter()
+        try:
+            status, body = post(client, str(uuid4()), case["question"])
+        except (Exception, model_router.ModelFailed) as error:  # noqa: BLE001
+            status, body = 0, {"answer": "", "task_status": "error", "error": str(error)[:300]}
+        row["on"] = {**score_answer(case, body), "status_code": status,
+                     "seconds": round(time.perf_counter() - started, 2), "model_calls": calls.count,
+                     "model_call_names": calls.names, "tokens": calls.tokens, "calls": calls.detail}
         rows.append(row)
-        print(f"[qa {number}/{len(cases)}] {case['id']}: off {row['off']['seconds']}s "
-              f"{'ok' if not row['off']['needs_human_review'] else 'review'} · on {row['on']['seconds']}s "
+        print(f"[qa {number}/{len(cases)}] {case['id']}: {row['on']['seconds']}s "
               f"{'ok' if not row['on']['needs_human_review'] else 'review'}", flush=True)
     return {"rows": rows, "summary": summarize_qa(rows)}
 
 
 def summarize_qa(rows) -> dict:
     summary = {"cases": len(rows)}
-    for name in ("off", "on"):
-        part = [row[name] for row in rows]
-        seconds = [item["seconds"] for item in part]
-        clar = [item["clarification_correct"] for item in part if item.get("clarification_correct") is not None]
-        refusals = [item["refused_unanswerable"] for item in part if item.get("refused_unanswerable") is not None]
-        recalls = [item["source_recall"] for item in part if item["source_recall"] is not None]
-        summary[name] = {
-            "rule_pass": sum(not item["needs_human_review"] for item in part),
-            "model_success": sum(item["model_success"] for item in part),
-            "clarification_correct": f"{sum(clar)}/{len(clar)}",
-            "unanswerable_refused": f"{sum(refusals)}/{len(refusals)}",
-            "mean_source_recall": round(statistics.mean(recalls), 4) if recalls else None,
-            "median_seconds": round(statistics.median(seconds), 2), "p90_seconds": round(
-                sorted(seconds)[max(0, int(len(seconds) * 0.9) - 1)], 2),
-            "mean_model_calls": round(statistics.mean(item["model_calls"] for item in part), 2),
-            "tokens": sum(item["tokens"] for item in part),
-            **latency(part),
-        }
-    off, on = summary["off"]["median_seconds"], summary["on"]["median_seconds"]
-    summary["median_slowdown"] = round(on / off - 1, 4) if off else None
+    part = [row["on"] for row in rows]
+    seconds = [item["seconds"] for item in part]
+    clar = [item["clarification_correct"] for item in part if item.get("clarification_correct") is not None]
+    refusals = [item["refused_unanswerable"] for item in part if item.get("refused_unanswerable") is not None]
+    recalls = [item["source_recall"] for item in part if item["source_recall"] is not None]
+    summary["on"] = {
+        "rule_pass": sum(not item["needs_human_review"] for item in part),
+        "model_success": sum(item["model_success"] for item in part),
+        "clarification_correct": f"{sum(clar)}/{len(clar)}",
+        "unanswerable_refused": f"{sum(refusals)}/{len(refusals)}",
+        "mean_source_recall": round(statistics.mean(recalls), 4) if recalls else None,
+        "median_seconds": round(statistics.median(seconds), 2), "p90_seconds": round(
+            sorted(seconds)[max(0, int(len(seconds) * 0.9) - 1)], 2),
+        "mean_model_calls": round(statistics.mean(item["model_calls"] for item in part), 2),
+        "tokens": sum(item["tokens"] for item in part),
+        **latency(part),
+    }
     return summary
 
 

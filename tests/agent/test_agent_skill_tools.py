@@ -15,21 +15,13 @@ from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
 from app.skill_runtime.timetable_lookup import agent_tools as timetable_tools
 
 NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
-# The skills' reading tools in catalogue order (skills/registry.py), skill_view, the drafting tools, ask, finish.
-TODAY = ['search_regulations', 'read_schedule', 'find_free_slots', 'read_graph', 'skill_view', 'draft_calendar',
-         'ask', 'finish']
 MAIN_PATH = {'read_timetable', 'read_portal_timetable', 'estimate_progress', 'list_user_skills'}
 MAIN_PATH_DRAFTS = {'draft_calendar_change', 'draft_registration', 'draft_portal_timetable_calendar', 'draft_portal_timetable_refresh', 'draft_timetable_file_refresh', 'export_class_calendar', 'draft_save_marks',
                     'show_directions', 'open_request_form', 'compose_message', 'open_projects',
                     'open_connections', 'use_user_skill', 'open_skills', 'show_waiting_draft'}
 
 
-@pytest.fixture
-def main_path(monkeypatch):
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
-
-
-def test_flag_on_adds_the_main_path_tools(main_path):
+def test_the_catalogue_offers_every_skill_tool():
     # The tools the server mcp_servers also has carry their sub-server's name, mcp__<server>__<tool>
     # (app/core/agent/mcp_tools.py).
     catalog = {name.split('__', 2)[2] if name.startswith('mcp__') else name: entry
@@ -47,14 +39,14 @@ def test_flag_on_adds_the_main_path_tools(main_path):
     assert all(catalog[name]['terminal'] for name in MAIN_PATH_DRAFTS)
 
 
-def test_skill_tools_refuse_unknown_arguments(main_path):
+def test_skill_tools_refuse_unknown_arguments():
     with pytest.raises(ValueError):
         agent_tools.find('estimate_progress').arguments.model_validate({'student_id': '2023'})
     with pytest.raises(ValueError):
         agent_tools.find('read_timetable').arguments.model_validate({'query': ''})
 
 
-def test_read_timetable_runs_the_tkb_lookup(main_path, monkeypatch):
+def test_read_timetable_runs_the_tkb_lookup(monkeypatch):
     monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: (f'TKB của {query}', 'done'))
     args = agent_tools.find('read_timetable').arguments(query='IT3080 thứ 3')
     result = agent_tools.execute_read('read_timetable', args, {}, NOW)
@@ -64,7 +56,7 @@ def test_read_timetable_runs_the_tkb_lookup(main_path, monkeypatch):
     assert agent_runtime.found('read_timetable', result) == 'Có lớp phù hợp'
 
 
-def test_estimate_progress_uses_saved_grades_only(main_path, monkeypatch):
+def test_estimate_progress_uses_saved_grades_only(monkeypatch):
     monkeypatch.setattr(progress_tools.progress, 'answer', lambda: ('Chưa có điểm nào', 'needs_information'))
     monkeypatch.setattr(progress_tools.portal_summary, 'command_answer',
                         lambda: pytest.fail('the tool must not open the QLĐT window'))
@@ -73,7 +65,7 @@ def test_estimate_progress_uses_saved_grades_only(main_path, monkeypatch):
     assert agent_runtime.found('estimate_progress', result) == 'Chưa đủ dữ kiện'
 
 
-def test_list_user_skills_shows_names_and_cuts_descriptions(main_path, monkeypatch):
+def test_list_user_skills_shows_names_and_cuts_descriptions(monkeypatch):
     monkeypatch.setattr(user_skill_tools, 'enabled_skill_metadata',
                         lambda: [{'id': 'study-plan', 'name': 'Lập kế hoạch', 'description': 'x' * 900, 'activation': []}])
     result = agent_tools.execute_read('list_user_skills', agent_tools.find('list_user_skills').arguments(), {}, NOW)
@@ -83,7 +75,7 @@ def test_list_user_skills_shows_names_and_cuts_descriptions(main_path, monkeypat
     assert agent_runtime.found('list_user_skills', result) == '1 skill'
 
 
-def test_the_loop_runs_a_skill_tool_and_answers_from_its_result(main_path, monkeypatch):
+def test_the_loop_runs_a_skill_tool_and_answers_from_its_result(monkeypatch):
     monkeypatch.setattr(timetable_tools.lookup, 'answer', lambda query: ('| IT3080 | Thứ 3 |', 'done'))
     from app.core.agent import answer as agent_answer
     from app.core.tasks.helpers import reply
@@ -108,18 +100,15 @@ def test_engine_names_cannot_be_taken_by_a_skill(monkeypatch):
         agent_tools.catalog()
 
 
-def _tool(name, arguments=ToolArguments, main_path_only=False):
+def _tool(name, arguments=ToolArguments):
     return AgentTool(name=name, description='x', arguments=arguments, run=lambda args: {},
-                     title=lambda arguments: 'x', found=lambda result: '', render=lambda result: '',
-                     main_path_only=main_path_only)
+                     title=lambda arguments: 'x', found=lambda result: '', render=lambda result: '')
 
 
 @pytest.mark.parametrize('skill, message', [
     (Skill(id='twice', name='x', description='x', handler='x', agent_tools=(_tool('read_graph'),)), 'read_graph'),
     (Skill(id='loose', name='x', description='x', handler='x', agent_tools=(_tool('loose', arguments=dict),)),
      'ToolArguments'),
-    (Skill(id='command-only', name='x', description='x', handler='x', model_invocable=False,
-           agent_tools=(_tool('early'),)), 'main_path_only'),
     (Skill(id='drafts-and-answers', name='x', description='x', handler='x',
            agent_tools=(dataclasses.replace(_tool('both'), drafts=True, answer=lambda goal, arguments, attachment: None),)),
      'cannot write the answer'),
@@ -129,12 +118,6 @@ def test_validate_refuses_bad_agent_tools(monkeypatch, skill, message):
     monkeypatch.setattr(registry, 'BY_ID', {**registry.BY_ID, skill.id: skill})
     with pytest.raises(registry.RegistryError, match=message):
         registry.validate()
-
-
-def test_command_only_skills_offer_tools_only_on_the_main_path():
-    for skill in registry.SKILLS:
-        if not skill.model_invocable:
-            assert all(tool.main_path_only for tool in skill.agent_tools), skill.id
 
 
 def test_the_calendar_tools_belong_to_personal_calendar():

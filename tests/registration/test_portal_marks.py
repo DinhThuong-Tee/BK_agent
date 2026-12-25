@@ -173,7 +173,7 @@ def test_saving_without_a_readable_page_writes_nothing():
 def test_the_agent_loop_has_the_save_draft_tool():
     from skills import registry
     tool = next(tool for tool in registry.BY_ID["academic-progress"].agent_tools if tool.name == "draft_save_marks")
-    assert tool.drafts and tool.main_path_only
+    assert tool.drafts
 
 
 # --- the tab while ctt-sis redirects to the sign-in (QldtPortal._course_marks) ---------------------------------------

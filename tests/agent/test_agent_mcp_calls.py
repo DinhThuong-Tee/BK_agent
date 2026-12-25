@@ -4,7 +4,6 @@ student's server and every tool of an outside server stop the run at an ``mcp_ca
 một lần» runs that one call; the run then goes on from the result."""
 from __future__ import annotations
 
-import dataclasses
 import json
 from uuid import uuid4
 
@@ -68,7 +67,6 @@ def client():
 
 @pytest.fixture
 def flag(monkeypatch):
-    monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
     monkeypatch.setattr(agent_answer, "write", lambda goal, results, answered_above=None, attachment="", **_:
                         reply("\n".join(results), "done", links=[]))
 

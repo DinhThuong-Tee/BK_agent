@@ -79,13 +79,13 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
     `strategy=spread` là của kế hoạch ôn thi (skill `exam-planning`);
   - `draft_calendar`: lập một bản nháp tối đa 14 buổi từ các `slot_id` vừa tính (không nhận giờ tự đặt), tên chung `title` hoặc `sessions` mỗi buổi một tên, đọc lại lịch ngay trước
     khi hiện, rồi kết thúc lượt ở card «Cho phép một lần». Tool này không lưu lịch hay gửi nhắc;
-  - `mcp__calendar__draft_calendar_change` (chỉ khi bật `AGENT_MAIN_PATH`): thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
+  - `mcp__calendar__draft_calendar_change`: thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
     nói, với các trường mà mô hình hiểu ý định điền cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và
     hiện card «Cho phép một lần» như yêu cầu gõ tay.
-  - `mcp__calendar__reminder_channels` (chỉ khi bật `AGENT_MAIN_PATH`): Google Calendar đã kết nối chưa, và lịch
+  - `mcp__calendar__reminder_channels`: Google Calendar đã kết nối chưa, và lịch
     sắp tới nào đã có trên Google, nào chưa nên không có thông báo nhắc. Dùng để trả lời "sao không nhắc qua Google", "đã kết
     nối chưa"; không mở thẻ Kết nối cho câu hỏi.
-  - `mcp__calendar__draft_google_copy` (chỉ khi bật `AGENT_MAIN_PATH`): bản nháp đưa lịch chưa có trên Google lên Google Calendar
+  - `mcp__calendar__draft_google_copy`: bản nháp đưa lịch chưa có trên Google lên Google Calendar
     (action `calendar_mirror` → `TaskAgent.calendar_mirror`, card «Cho phép một lần»).
 - Chỉ Google Calendar nhắc (Telegram đã bỏ, 2026-12-19). Lịch mới luôn lưu trên máy; Google đã kết nối thì thêm vào
   Google Calendar và Google nhắc theo số phút nhắc trước. Google chưa kết nối (hoặc phiên đã hết) thì bản xem trước nói
