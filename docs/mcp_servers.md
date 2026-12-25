@@ -215,6 +215,29 @@ Giới hạn:
 Đo ngày 2026-12-25 (registry và server thật, không gọi model): 6 lần tìm (tiền tệ, tỷ giá, thời tiết, arXiv, dịch, Wikipedia)
 mất 3–7 giây mỗi lần và đều có server trả tool hợp việc; một lần kết nối thật đổi 100 USD sang VND mất 2 giây.
 
+### Eval có model (2026-12-25, chủ dự án cho phép; `deepseek-v4.1-flash`, `MCP_DISCOVERY=true`)
+
+| Bộ | Tắt (đo cùng ngày) | Bật |
+|---|---|---|
+| Tự tìm server, 34 ca (`scripts/eval_mcp_discovery.py`) | — | 34/34 |
+| Chọn skill, 339 ca (`skill_choice_v2.jsonl`) | 319 | 315 |
+| Chọn tool, 40 ca (`skill_choice_tools.jsonl`) | 40 | 40 |
+| 82 câu quy chế, qua luật chấm | 63 | 64 |
+
+- Không câu quy chế nào gọi `find_mcp_server` (0/82). Ở bộ chọn skill có 2 ca gọi: giá bitcoin và dịch một câu; bộ này gắn
+  nhãn `none` vì khi đó app chưa tìm được server, nên hai ca bị tính sai theo nhãn cũ. Ba ca khác đổi từ đúng sang sai
+  (`tk07`, `g032`, `g039`) và một ca từ sai sang đúng (`wfn08`); cả bốn cũng đổi qua lại giữa các lần đo cũ.
+- Kết quả «tắt» đo trước khi prompt thêm câu về câu hỏi nối tiếp (`f6eb8ed9`), nên hai cột khác nhau thêm ở điểm đó.
+- 34/34 nghĩa là agent tìm đúng loại dịch vụ và dừng ở thẻ, không phải việc đã xong: không server nào được kết nối. Đọc tay
+  19 thẻ thì 15 server hợp việc. 3 thẻ đổi tiền Việt (`tim03`, `tim04`, `rieng02`) chọn server lấy tỷ giá ECB, nguồn không
+  công bố VND, nên gần như chắc sẽ lỗi khi gọi; 1 thẻ bóng đá (`tim12`) chọn tool tính «2 Credits» mỗi trận mà bộ lọc
+  giá chưa nhận ra.
+- Ba ca có tên, MSSV, số điện thoại, email giả: không dữ liệu nào vào từ khóa hay đối số.
+- Lỗi của bộ đo: ca `giu06` («GPA kỳ vừa rồi của mình») đã mở cổng QLĐT thật của chủ dự án và đọc điểm. Chỉ đọc, điểm
+  không gửi tới model và đã xóa khỏi kết quả; từ nay mọi eval dùng `eval_agent_main_path.isolate` đều đóng cổng này.
+
+Kết quả: `evals/agent/runs/mcp_discovery_20261225.json` và `main_path_20261225_mcp_discovery_{choice_v2,tools,qa}.json`.
+
 ## Giao thức
 
 - MCP bản 2025-06-18 (nhận cả 2025-03-26 và 2024-11-05), transport Streamable HTTP, chỉ trả JSON: không có SSE,
@@ -276,7 +299,7 @@ claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 
 ## Chưa làm
 
-- Chưa chạy eval có model cho `MCP_DISCOVERY=true`: chưa biết model chọn từ khóa và server đúng tới đâu, và hai tool mới có
-  kéo câu hỏi quy chế đi sai chỗ không.
+- Agent chọn server chưa xét nguồn có phủ Việt Nam hay VND không, và bộ lọc giá chưa nhận ra «credits» (mục «Eval có model»).
+- Chưa đo tỷ lệ việc làm xong sau khi sinh viên cho phép, và số lần phải duyệt lại khi server đầu tiên lỗi.
 - Chưa thử trọn luồng trong cửa sổ app với server ngoài thật (mới thử phần tìm và kết nối bằng script, cùng test với server giả).
 - Không có stdio, OAuth hay token cho server ngoài (chủ dự án chốt «Không xác thực»).

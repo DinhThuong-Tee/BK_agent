@@ -1,7 +1,7 @@
 """Measure the agent loop, the chat's path (docs/agent_main_path_plan.md 5a/5g). Paid: --with-model.
 
 Two measurements on isolated temporary data (chat, calendar, graph, skills, tokens: as tests/conftest.py does), so no
-real calendar, Google or mail is read or written. The mail modules are left alone
+real calendar, Google, QLĐT portal or mail is read or written. The mail modules are left alone
 (tests/student_requests/test_student_mail_send.py: only student-requests imports them): no tool sends mail, which leaves
 only through «Xác nhận gửi». The owner's model settings are used as they are (the models the app calls). The old chain
 this script compared against is gone; its numbers are under ``off`` in the runs kept from before.
@@ -74,6 +74,7 @@ def isolate(stack: ExitStack, base: Path) -> None:
     from mcp_servers.services.study_profile import private_graph
     from app.core.agent import prompt_builder
     from app.core.mcp import remote
+    from app.skill_runtime.academic_registration.qldt_portal import QldtPortal
     from app.core.memory import store as memory_store
     from app.core.persona import personalization
 
@@ -95,6 +96,9 @@ def isolate(stack: ExitStack, base: Path) -> None:
         (skills, "DB_PATH", base / "skills.sqlite3"), (skills, "LOG_PATH", base / "skills.log"),
         # With MCP_DISCOVERY=true a turn may read the tools of public servers: they need not know who asks.
         (remote, "CLIENT", {"name": "mcp-client", "version": "1.0"}),
+        # The app's Chrome profile is signed in to the owner's QLĐT: a "GPA của mình" case read their real marks there
+        # (2026-12-25, eval_mcp_discovery.py).
+        (QldtPortal, "run", lambda *_args, **_kwargs: {"status": "unavailable", "message": "Cổng không mở trong lần đo này."}),
     ]:
         stack.enter_context(patch.object(target, name, value))
 

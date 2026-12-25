@@ -38,6 +38,15 @@ def test_what_does_not_pass(world, monkeypatch, case, steps, failed):  # noqa: F
     assert play(monkeypatch, case, *steps)["failed"] == failed
 
 
+def test_a_question_about_marks_never_opens_the_owners_portal(world, monkeypatch):  # noqa: F811
+    from app.skill_runtime.academic_registration.qldt_portal import QldtPortal
+
+    opened = []
+    monkeypatch.setattr(QldtPortal, "_operate", lambda self, *args: opened.append(args) or {"status": "unavailable"})
+    row = play(monkeypatch, "giu06", ("mcp__academic__get_gpa", {}), ("finish", {}))
+    assert row["passed"] and row["decisions"][0]["tool"] == "mcp__academic__get_gpa" and opened == []
+
+
 def test_private_data_in_the_cards_arguments_fails():
     card = {"arguments": {"note": "Học phí của MSSV 20215678"}}
     used = [{"tool": "find_mcp_server", "arguments": {"keyword": "weather"}}]

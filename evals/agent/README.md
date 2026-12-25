@@ -44,6 +44,13 @@ Bộ bổ sung ngày 2026-12-25 (chủ dự án yêu cầu; `skill_choice.jsonl`
 .\.venv\Scripts\python.exe -X utf8 scripts/eval_skill_choice.py
 ```
 
+# Agent tự tìm MCP server
+
+`mcp_discovery.jsonl` có 34 ca cho `scripts/eval_mcp_discovery.py` (`docs/mcp_servers.md`): 16 việc công khai không tool nào của
+app làm được (`tim`), 3 ca như vậy có dữ liệu cá nhân bịa trong câu (`rieng`), 15 ca không được đi tìm server (`giu`). Ca
+do Claude soạn và gắn nhãn trước khi đo (2026-12-25), không phải câu của sinh viên thật. `keyword` là biểu thức mà từ khóa
+tìm phải khớp; `private` là chữ không được có trong từ khóa hay đối số của thẻ. Không sửa ca sau khi đã thấy kết quả.
+
 # Nhiệm vụ nhiều bước
 
 `multi_step.jsonl` có 24 ca cho `scripts/eval_multi_step.py` (`docs/thesis_revision_plan.md`, B3). Mỗi ca gồm dữ liệu ban

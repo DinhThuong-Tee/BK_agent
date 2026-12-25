@@ -1,7 +1,8 @@
 """The agent finding MCP servers by itself (app/core/agent/mcp_discovery.py), with the real model and the real public
 registry (docs/mcp_servers.md). Paid: --with-model.
 
-34 cases (evals/agent/mcp_discovery.jsonl), each one message in a new chat on temporary data, no memory, no Google:
+34 cases (evals/agent/mcp_discovery.jsonl), each one message in a new chat on temporary data, no memory, no Google, no
+QLĐT portal (the first run, 2026-12-25, still reached the owner's portal in giu06: main_eval.isolate now closes it):
 - ``tim`` (16): public work no tool of the app does (weather, exchange rates, translation…);
 - ``rieng`` (3): the same, with made-up personal data in the message;
 - ``giu`` (15): what the app's own tools do, or what no public server could do (a private account, small talk).
