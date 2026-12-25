@@ -1,4 +1,4 @@
-"""Shared text rules for the keyword routing layers in front of the intent model.
+"""Shared text rules for the keyword routing layers (they give the agent loop its skill hint).
 
 Messages are folded (lower case, no diacritics, đ -> d) so typed and accented Vietnamese match. Folding makes
 unrelated words collide, so the rules match whole words and handle the known collisions:

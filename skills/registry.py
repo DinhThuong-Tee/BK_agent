@@ -1,11 +1,10 @@
 """The built-in skills, collected from each ``app/skill_runtime/<folder>/skill.py`` (contract: app/core/skills/api.py).
 
 A skill is a folder ``skills/<folder>/``: ``SKILL.md`` (required; its YAML front matter holds the name, the
-description, the command and the intent-prompt lines, read here into the declarations; its body says the steps and
+description and the command, read here into the declarations; its body says the steps and
 tools). The description's first line is a one-sentence summary (Skills page, persona prompt); the rest says when to use
-the skill ("Dùng khi:") and when not ("Không dùng khi:", each case ending "→ <the right skill's name>"); the intent
-prompt gets all of it. ``references/cau_hoi_mau.md`` (examples that belong to the skill and ones that do not, for the
-intent prompt). The code is not in the folder (step 4g, docs/mcp_server_plan.md): reusable reads are tools of the MCP
+the skill ("Dùng khi:") and when not ("Không dùng khi:", each case ending "→ <the right skill's name>"); the agent
+loop reads all of it with ``skill_view``. ``references/cau_hoi_mau.md`` (examples that belong to the skill and ones that do not). The code is not in the folder (step 4g, docs/mcp_server_plan.md): reusable reads are tools of the MCP
 server ``mcp_servers``, and what the app runs is ``app/skill_runtime/<folder>/`` (``skill.py`` = ``SKILL = Skill(...)``,
 code wiring only).
 Adding a skill: create that folder and ``app/skill_runtime/<folder>/skill.py``, and list its ``SKILL`` in ``SKILLS``

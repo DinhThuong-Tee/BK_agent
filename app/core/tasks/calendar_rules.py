@@ -1,4 +1,4 @@
-"""Calendar requests read in code, without the intent model: a single explicit appointment, a reminder at a clock
+"""Calendar requests read in code, without a model: a single explicit appointment, a reminder at a clock
 time, follow-ups to an open draft, weekday words and whole-series deletes (app/core/tasks/intents.py calls them)."""
 from __future__ import annotations
 

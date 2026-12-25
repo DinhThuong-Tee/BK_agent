@@ -1,7 +1,7 @@
 # Câu hỏi mẫu: Đọc ảnh và tài liệu
 
-Registry đọc hai danh sách dưới đây vào khối "Các skill" của prompt hiểu ý định. Sửa ở đây thì chạy lại golden
-(`UPDATE_GOLDEN=1`, xem `skills/CLAUDE.md`). Ví dụ "không thuộc" ghi "câu → tên skill đúng".
+Registry đọc hai danh sách dưới đây khi import; hiện không prompt nào nhận chúng, vòng agent mở tệp này bằng
+`skill_view`. Ví dụ "không thuộc" ghi "câu → tên skill đúng".
 
 ## Thuộc skill này
 

@@ -25,7 +25,7 @@ ONE_OCCURRENCE_WORDS = ("chi buoi nay", "chi lan nay", "rieng buoi nay", "chi bu
 
 class CalendarTurnsMixin:
     def before_intent(self, intent, state, question, image_text):
-        """Read the calendar replies the intent model may miss from the student's own words (module docstring)."""
+        """Read the calendar replies an intent may miss from the student's own words (module docstring)."""
         words = fold(question or '')
         pending = (state.get('pending') or {}).get('intent') or {}
         state.pop(ALLOW_CONFLICT_TURN, None)  # only the turn that says "vẫn tạo" sets it

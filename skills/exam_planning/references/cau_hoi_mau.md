@@ -1,6 +1,6 @@
 # Câu hỏi mẫu: Kế hoạch ôn thi
 
-Skill này không vào prompt hiểu ý định (`model_invocable=False`); danh sách dưới đây để vòng agent và người đọc tham khảo.
+Skill này chỉ có các bước (`agent_guide=True`); danh sách dưới đây để vòng agent và người đọc tham khảo.
 
 ## Thuộc skill này
 

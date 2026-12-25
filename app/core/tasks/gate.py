@@ -12,7 +12,7 @@ from app.core.routing_text import fold, looks_like_question, rule_text
 # A request worded as a question ("Bạn có thể tạo lịch … không?", "Mình muốn đăng ký lớp … được không?",
 # "Tối nay mình rảnh lúc nào?"): is_task calls it a question, so the gate must look for the action itself.
 # The words are matched with their diacritics: folded, "đổi" is also "đối" ("đối với"), "hủy" is "huy", "bạn" is
-# "bản"/"bàn", which sent regulation questions ("quy định đối với sinh viên…") to the intent model. Folded forms
+# "bản"/"bàn", which sent regulation questions ("quy định đối với sinh viên…") to a model. Folded forms
 # are used only for a message typed without diacritics.
 _TASK_VERB = (r"\b(?:thêm|tạo|xóa|xoá|nhắc|báo|đặt lịch|đăng ký|đăng kí|hủy|huỷ|đổi|chuyển|cập nhật|ghi|rút|"
               r"lưu (?:lại|vào|điểm|tín chỉ))\b")
@@ -32,6 +32,6 @@ def asks_for_action(text: str) -> bool:
 
 
 def plain_question(text: str) -> bool:
-    """A standalone knowledge question: what the intent model would call advisory with no rewrite."""
+    """A standalone knowledge question: advisory, with nothing to rewrite."""
     return (looks_like_question(text) and not task_intents.is_task(text) and not asks_for_action(text)
             and not follow_up.is_follow_up(text))

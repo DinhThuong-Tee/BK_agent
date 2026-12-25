@@ -268,7 +268,7 @@ def model_failed(request: ChatRequest, message: str) -> ChatResponse:
 
 def run_command(request: ChatRequest, name: str, args: str) -> ChatResponse:
     """/hoi, the one fixed command (app/core/chat/commands.py): the regulations answer with its sources, in code, no
-    intent model or agent loop; it also runs in a project chat, where a regulations question otherwise had no way to a
+    agent loop; it also runs in a project chat, where a regulations question otherwise had no way to a
     cited answer (skills review #10)."""
     replay = claim_advisory_request(request)
     if replay is not None:
@@ -355,7 +355,7 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
         session_id = str(request.session_id)
         project_store.bind_session(project_id, session_id)
         # The Xác nhận / Hủy buttons, or a typed "chốt" / "hủy" for what waits (main_path.control_intent, in code: no
-        # intent model); with nothing waiting the word goes to the project advisor.
+        # agent loop); with nothing waiting the word goes to the project advisor.
         typed = None if request.control else main_path.control_intent(request.question, chat_store.get_state(session_id))
         if request.control or typed is not None:
             token = FORCED_INTENT.set(typed)

@@ -68,7 +68,7 @@ def routed() -> bool:
 
 def make_client(kind: Kind, *, config=None, timeout: float | None = None, factory: Callable | None = None,
                 public: bool = False):
-    """A client for the intent model, the advisory (answer) model or the vision OCR fallback.
+    """A client for the agent model, the advisory (answer) model or the vision OCR fallback.
 
     Real ``openai.OpenAI`` clients are kept per endpoint and key and reused (plan item 2.3): a new
     client per call opened a new HTTPS connection, TLS handshake included, before every model call. They are safe
@@ -137,7 +137,7 @@ def advisory_models(config=None) -> list[str]:
 
 
 def intent_models(config=None) -> list[str]:
-    """The intent model, then INTENT_FALLBACK_MODELS (at most two); ``["auto"]`` when routed."""
+    """The agent model (INTENT_MODEL in env mode), then INTENT_FALLBACK_MODELS (at most two); ``["auto"]`` when routed."""
     config = config or app_settings
     if routed():
         return [AUTO]

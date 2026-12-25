@@ -1,7 +1,7 @@
 """Route từ khóa của skill Tra cứu thời khóa biểu: câu hỏi lịch học đã lưu theo ngày hay tuần («hôm nay học gì», «tuần 12
 học những môn gì», «lịch học tuần này») chạy ``saved_days`` như /homnay, và «xuất / tải lịch học (ra file ics)» chạy
 như /tkb xuất; «đối chiếu / so sánh lịch học với file TKB», «lịch học có bị đổi phòng không» chạy như /tkb đối chiếu.
-Không qua mô hình hiểu ý định (skill vẫn ngoài prompt ý định).
+Không gọi model.
 
 Chỉ nhận khi câu có cả mốc ngày/tuần mà ``saved_days.parse`` đọc được và ý hỏi lịch học; câu có động từ thao tác lịch
 (tạo, thêm, xóa, sửa, nhắc, đưa vào…) và câu hỏi «trong lịch (của mình)» để lại cho tác vụ lịch, «lịch thi», «học kỳ» và câu tư vấn môn học để lại cho

@@ -4,8 +4,8 @@
 plain data plus references to its own code:
 - ``id`` and ``handler``; the words (``name`` and ``description``) are not written
   here but in the front matter of the skill's ``SKILL.md``, which the registry reads into these fields;
-- ``routes``: keyword matchers that claim a chat message before the intent model (see ``Stage``);
-- ``actions``: the intent model's ``action`` values it owns (their prompt lines are in SKILL.md);
+- ``routes``: keyword matchers that claim a chat message (see ``Stage``); today only a hint for the agent loop;
+- ``actions``: the ``Intent.action`` values it owns;
 - ``requires``: other skill IDs whose code it uses (checked by tests/structure/test_architecture_imports.py);
 - ``agent_tools``: tools the agent loop (app/core/agent/) offers its model: they read, or make a draft (``AgentTool``).
 """
@@ -117,8 +117,8 @@ class Stage(IntEnum):
     EXPLICIT = 10      # "/skill …"
     SCOPE = 20         # project chat
     PENDING = 30       # a task is waiting for this session
-    KEYWORD = 40       # keyword matchers in front of the intent model
-    TASK = 50          # the intent model and TaskAgent
+    KEYWORD = 40       # keyword matchers
+    TASK = 50          # TaskAgent
     FALLBACK = 90      # regulations Q&A
 
 
@@ -155,7 +155,7 @@ class Route:
 
 @dataclass(frozen=True, slots=True)
 class TaskAction:
-    """A value of the intent model's ``action`` this skill owns.
+    """A value of ``Intent.action`` this skill owns.
 
     ``order`` places it in the prompt's JSON enum. ``method`` is the TaskAgent method that runs it (provided by a
     skill's ``agent_mixin``); None means an engine verb (confirm, resume, cancel, …). ``opens_task=False`` runs it

@@ -1,4 +1,4 @@
-"""How students word things, for the models that read their questions (intent model and answer model).
+"""How students word things, for the models that read their questions (agent and answer models).
 
 Only the meaning of words, never a rule: the rules come from the cited sources. Found in the evaluation of 300 vague
 questions (2026-11-20), where "muốn rút đơn thôi học" was answered as how to submit one and "3.2 là loại gì" as a

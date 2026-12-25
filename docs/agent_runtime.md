@@ -1,40 +1,36 @@
 # Agent nhiều bước — giai đoạn 1
 
-BK-Copilot giữ luồng đơn bước cho lệnh lịch/đăng ký thông thường. Yêu cầu tìm giờ trống
-hoặc đọc lịch rồi lên lịch được phân loại `agent_run`, chạy vòng lặp chọn công cụ →
-kiểm tra đầu vào → thực thi → đưa kết quả vào lượt quyết định kế tiếp.
+Mọi tin nhắn của một cuộc trò chuyện chạy vòng lặp chọn công cụ → kiểm tra đầu vào → thực thi → đưa kết quả vào
+lượt quyết định kế tiếp (`app/core/chat/main_path.py`). Chuỗi cũ và cờ `AGENT_MAIN_PATH` đã gỡ
+([legacy_chain_removal_plan.md](legacy_chain_removal_plan.md)).
 
 Danh mục (`app/core/agent/tools.py::catalog`) gồm tool của engine (`skill_view`, `ask`, `finish`) và tool do skill
 khai báo trong `Skill.agent_tools` (hợp đồng `AgentTool` trong `app/core/skills/api.py`): `search_regulations`
 (student-qa), `read_schedule`, `find_free_slots`, `draft_calendar` (personal-calendar, từ 5d) và `read_graph`
-(study-profile). Tool đọc đứng trước, rồi `skill_view`, tool lập nháp (`drafts=True`), `ask`, `finish`. Khi bật
-`AGENT_MAIN_PATH` có thêm hai tool lập nháp: `draft_registration` (academic-registration: bản nháp đăng ký/hủy lớp đi
-đúng `TaskAgent.registration`; học phần cũng thành bản nháp chờ «Cho phép một lần», rồi chạy ở trang Đăng ký học phần của ctt-sis) và
-`open_request_form` (student-requests: `Draft.response` là thẻ mẫu của route từ khóa; không điền hộ, không gửi). Tool có `uses_context` nhận `ToolContext`: giờ của lượt và `scratch` của run (`find_free_slots` giữ các
+(study-profile). Tool đọc đứng trước, rồi `skill_view`, tool lập nháp (`drafts=True`), `ask_user`, `finish`. Trong đó có
+`draft_registration` (academic-registration: bản nháp đăng ký/hủy lớp đi đúng `TaskAgent.registration`; học phần cũng
+thành bản nháp chờ «Cho phép một lần», rồi chạy ở trang Đăng ký học phần của ctt-sis) và `open_request_form`
+(student-requests: `Draft.response` là thẻ mẫu; không điền hộ, không gửi). Tool có `uses_context` nhận `ToolContext`: giờ của lượt và `scratch` của run (`find_free_slots` giữ các
 khung ở đó cho `draft_calendar`). Tool lập nháp trả `Draft`; engine chạy hook `before_intent` rồi
 `TaskAgent.execute`, nên bản nháp đi đúng card «Cho phép một lần» như yêu cầu gõ tay. `ToolRetry` (Google không đọc
 được, `slot_id` lạ hoặc chồng nhau) vào quan sát để model chọn lại; `ToolStop` (lịch vừa đổi dưới bản nháp) trả lời
-và chờ sinh viên. Ba tool chỉ có khi
-bật `AGENT_MAIN_PATH` (giai đoạn 5b của [agent_main_path_plan.md](agent_main_path_plan.md)): `read_timetable`
-(timetable-lookup), `estimate_progress` (academic-progress, chỉ tính từ điểm đã lưu) và `list_user_skills`
-(custom-skills). Mỗi tool của skill tự viết tiêu đề bước, chi tiết bước và phần hiện cho sinh viên. AI không nhận công
+và chờ sinh viên. Còn có `read_timetable` (timetable-lookup), `estimate_progress` (academic-progress, chỉ tính từ điểm đã lưu) và
+`list_user_skills` (custom-skills). Mỗi tool của skill tự viết tiêu đề bước, chi tiết bước và phần hiện cho sinh viên. AI không nhận công
 cụ shell hay quyền tự gửi đăng ký.
 
-Skill nạp dần (2026-12-03, theo `skills_tool` của Hermes Agent): context mỗi bước có `skills` = id, tên và câu tóm
-tắt của các skill có sẵn. Cần biết các bước hay giới hạn của một skill thì model gọi `skill_view` (chỉ đọc): không có
+Skill nạp dần (2026-12-03, theo `skills_tool` của Hermes Agent): system prompt có id, tên và câu tóm tắt
+của các skill có sẵn. Cần biết các bước hay giới hạn của một skill thì model gọi `skill_view` (chỉ đọc): không có
 `file` thì nhận `description` + thân `SKILL.md`, có `file` thì nhận một tệp `references/` mà registry liệt kê. Id và
 tên tệp được kiểm theo danh sách, nên không đọc được đường dẫn khác hay skill ZIP của người dùng; tối đa 8.000 ký tự
 một lần. Nội dung đó chỉ để model đọc, không hiện trong câu trả lời.
-Prompt của bước quyết định (`app/core/agent/system_prompt.py`, chữ trong `prompt_builder.py`): khi tắt `AGENT_MAIN_PATH` là prompt phân loại JSON cũ
-(`LEGACY`, giữ từng byte, golden `tests/golden/agent_decide_prompt_legacy.txt`), skill và danh mục tool đi trong
-context. Khi bật (giai đoạn 5c của [agent_main_path_plan.md](agent_main_path_plan.md)), system prompt là persona chung
+Prompt của bước quyết định (`app/core/agent/system_prompt.py`, chữ trong `prompt_builder.py`) là persona chung
 (`build_decision_prompt`, theo 3 tầng của Hermes: danh tính, kỹ năng, cách làm việc, giới hạn → system message
 `build_decision_system_message` gồm giao thức chọn bước và danh mục tool kèm schema → «# Các skill» (mỗi skill một dòng: id,
-tên, lệnh, tool, câu tóm tắt; từ `registry.agent_skill_entries`), «Về sinh viên», «Trí nhớ», ngày, «# Ngày»); context bỏ `catalog` và `skills`. Từ 2026-12-04 (chủ dự án
+tên, lệnh, tool, câu tóm tắt; từ `registry.agent_skill_entries`), «Về sinh viên», «Trí nhớ», ngày, «# Ngày»); context không lặp lại danh mục và skill. Từ 2026-12-04 (chủ dự án
 yêu cầu, theo Hermes Agent) phần «Dùng khi / Không dùng khi» không còn trong prompt: model gọi `skill_view` để đọc nó
 trước khi chọn tool của một skill, trừ các trường hợp prompt có quy tắc riêng (trò chuyện, bộ nhớ, quy chế, lịch, bản
 nháp đang chờ, skill mở rộng). Prompt này khoảng 32 KB (trước đó khoảng 43 KB), giống nhau suốt lượt và suốt ngày (chỉ dòng ngày và mục «Ngày» ở cuối đổi), golden `tests/golden/agent_system_prompt.txt`.
-Giới hạn mỗi lượt trên đường chính (D5): `AGENT_MAX_STEPS` (8), `AGENT_MAX_SECONDS` (120) và `AGENT_MAX_TOKENS`
+Giới hạn mỗi lượt (D5): `AGENT_MAX_STEPS` (8), `AGENT_MAX_SECONDS` (120) và `AGENT_MAX_TOKENS`
 (180.000): tổng token các lần gọi model quyết định của lượt, lấy từ `usage` của endpoint (không có thì ước từ số ký
 tự, `runtime.used_tokens`). Chạm trần thì không hỏi model thêm bước nào, run thành `paused_limit` và «tiếp tục»
 chạy lại với trần mới; câu trả lời cuối (`answer.py`) là một lần gọi nữa, giới hạn bằng `max_tokens` riêng.
@@ -49,11 +45,11 @@ run đã tra quy chế thì câu trả lời có nguồn đứng trên thẻ (`r
 Tin sau là «làm nốt phần còn lại» thì run cũ chạy tiếp với goal ban đầu (`agent/rest.py`); thẻ thư hoặc mẫu đơn đã mở
 bị từ chối một lần nếu model gọi lại. «tiếp tục» vẫn như cũ.
 
-`AGENT_MAIN_PATH` mặc định bật từ 2026-12-08 (bước 5g); đặt `false` để quay về chuỗi cũ. Khi bật, vòng agent là đường chính của chat (`app/core/chat/main_path.py`, giai đoạn 5e): mọi tin
+Trước vòng agent chỉ còn các đường tắt trong code: tin
 nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/hoi`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng
 code; bản nháp đang chờ được giữ khi agent trả lời câu chen giữa. Tool `use_user_skill` chạy skill mở rộng qua
 `execute_skills`.
-Kết thúc lượt (`finish`): khi tắt cờ, app hiện kết quả các tool như cũ. Khi bật (5d, `app/core/agent/answer.py`):
+Kết thúc lượt (`finish`, `app/core/agent/answer.py`):
 - tool của skill có `answer` và đã chạy trong lượt thì tự viết câu trả lời. `search_regulations` dùng bộ viết câu trả
   lời quy chế (`service.answer_searched`) trên đúng các đoạn bước tìm kiếm đã lấy (`retrieval/api.py` nhớ 16 lần tìm
   gần nhất trong bộ nhớ tiến trình), giữ trích dẫn và luật link; không có đoạn có nguồn thì từ chối như `/hoi`, không

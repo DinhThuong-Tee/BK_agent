@@ -1,3 +1,4 @@
+# Lưu trữ 2026-12-25 (goal 4, docs/legacy_chain_removal_plan.md R8): đo việc chọn skill bằng route từ khóa rồi mô hình ý định; chuỗi đó đã gỡ, đường agent đo bằng eval_agent_main_path.py --part choice. Không còn chạy được.
 """Which skill each labelled message reaches, and how (no model calls): the baseline for the agent main path (5a).
 
 docs/agent_main_path_plan.md moves skill choice from code to the agent's model. This script measures today's

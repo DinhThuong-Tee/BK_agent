@@ -1,3 +1,4 @@
+# Lưu trữ 2026-12-25 (goal 4, docs/legacy_chain_removal_plan.md R8): đo bộ đọc yêu cầu lịch trong intents.extract, đã gỡ. Không còn chạy được.
 """Offline evaluation of the deterministic calendar-intent fallback.
 
 No AI provider is contacted. This does not measure the quality of

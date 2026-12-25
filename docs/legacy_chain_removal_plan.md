@@ -1,6 +1,6 @@
 # Kế hoạch gỡ chuỗi cũ (goal 4, bước 5g còn lại)
 
-Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R7; còn R8. Phạm vi R4/R5 đổi so với bản
+Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong hết (R0–R8). Phạm vi R4/R5 đổi so với bản
 dưới vì `chat/route_hint.py` (thêm ngày 2026-12-25) dùng route từ khóa và `gate.plain_question` trên đường chính,
 xem «Thay đổi phạm vi» trước R4.
 
@@ -169,6 +169,10 @@ R8. **Script, eval, tài liệu.** Chuyển script ở mục 2 vào `scripts/arc
 `eval_agent_main_path.py` chỉ đo đường agent; sửa `CLAUDE.md`, `app/core/CLAUDE.md`, `skills/CLAUDE.md`,
 `scripts/CLAUDE.md`, `docs/current_architecture.md`, `docs/agent_runtime.md`, `docs/system_prompt.md`,
 `agent_main_path_plan.md` 5g, `optimization_goals.md` (goal 4: xong). Tracker: số dòng giảm theo từng commit và tổng.
+
+**R8 đã làm (2026-12-25):** `eval_skill_choice.py`, `evaluate_intent_quality.py`, `eval_personal_calendar.py`,
+`probe_agent_workflow.py` vào `scripts/archive/`; `eval_routing_keywords.py` và `evals/routing/` giữ lại vì route từ
+khóa còn gợi ý skill. Tài liệu hiện hành đã sửa.
 
 Sau R8 có thể chạy lại eval trả phí chỉ cho đường agent để so với R0 (cần chủ dự án cho phép riêng); kết quả phải bằng R0
 vì R4–R7 không đổi đường chính.

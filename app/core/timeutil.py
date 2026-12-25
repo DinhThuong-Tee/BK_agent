@@ -1,4 +1,4 @@
-"""Weekly recurrence rules (RFC 5545 RRULE subset) shared by the calendar, the intent model and the study profile.
+"""Weekly recurrence rules (RFC 5545 RRULE subset) shared by the calendar, TaskAgent and the study profile.
 
 Only what the app writes is understood: ``RRULE:FREQ=WEEKLY;BYDAY=MO,WE[;UNTIL=YYYYMMDDTHHMMSSZ]``. UNTIL is the
 last moment of the local end day (23:59:59, UTC+7) written in UTC.

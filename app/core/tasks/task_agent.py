@@ -113,7 +113,7 @@ def credential_refusal(question: str) -> ChatResponse | None:
 
 
 def default_clarification(intent) -> str:
-    """The question asked when the intent model wants a clarification but wrote none (review 2026-12-02 f):
+    """The question asked when an intent asks for a clarification but carries none (review 2026-12-02 f):
     about the topic the request already shows, or neutral; never steering toward calendar or registration."""
     if intent.registrations:
         return "Bạn muốn đăng ký hay hủy lớp nào? Hãy gửi mã lớp (6 chữ số) hoặc mã học phần (như IT1110)."

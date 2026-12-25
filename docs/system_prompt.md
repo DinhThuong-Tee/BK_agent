@@ -47,7 +47,7 @@ Ngày 08/12/2026 chủ dự án yêu cầu dùng **cấu trúc và tên file, t�
 Không làm theo Hermes:
 - **File ngữ cảnh theo thư mục làm việc** (`AGENTS.md`, `HERMES.md`, `CLAUDE.md`, `.cursorrules`; `build_context_files_prompt`). Hermes là agent viết code nên đọc chúng từ thư mục đang làm việc. BK-Agent không có thư mục làm việc, nên phần này sẽ là code chết.
 - **Prompt dựng một lần mỗi phiên rồi lưu lại** (`_cached_system_prompt`). Ở đây prompt dựng lại mỗi lần gọi từ cùng dữ liệu, nên trong một ngày, một cuộc trò chuyện thì ra cùng một chữ. Riêng trong một lượt của vòng agent (`system_prompt.turn_cache`, mở ở `runtime.run`; 2026-12-16), tầng `stable`, system message quyết định và danh mục tool dựng một lần rồi dùng lại cho mọi bước quyết định và câu trả lời; tầng `volatile` vẫn dựng mỗi lần gọi (bộ nhớ ghi giữa lượt hiện từ bước sau). Chữ prompt không đổi (golden giữ nguyên).
-- Những phần chỉ BK-Agent có thì giữ: `LEGACY`, `CALENDAR_RULES`, `PROTOCOL` (trong `prompt_builder.py`), `build_decision_system_message()` (system message của vòng agent: giao thức và danh mục tool), `build_decision_prompt()` (cả prompt một bước quyết định), `skills_summary_text()` (danh sách kỹ năng một dòng mỗi skill).
+- Những phần chỉ BK-Agent có thì giữ: `CALENDAR_RULES`, `PROTOCOL` (trong `prompt_builder.py`), `build_decision_system_message()` (system message của vòng agent: giao thức và danh mục tool), `build_decision_prompt()` (cả prompt một bước quyết định), `skills_summary_text()` (danh sách kỹ năng một dòng mỗi skill).
 
 ## Cấu trúc prompt
 
@@ -111,15 +111,14 @@ Những model **viết chữ cho sinh viên đọc**, và bước quyết địn
 | Chat trong dự án: `study_projects/project_advisor.py` | `SYSTEM_PROMPT`: vai người hướng dẫn học tập (không phải danh tính thứ hai), dữ liệu của tin nhắn, mục «Nguồn» và «Cách hướng dẫn» |
 | Lời chào: `chat/api.py::small_talk_answer` | `persona.small_talk_task(kinds)` |
 | Câu trả lời của vòng agent: `agent/answer.py` | `WRITE_TASK` |
-| Bước quyết định của vòng agent khi bật `AGENT_MAIN_PATH`: `agent/runtime.py::decide` (`system_prompt.build_decision_prompt()`) | `build_decision_system_message()`: giao thức và danh mục tool; chỉ mục skill và «Ngày» ở tầng `volatile` |
+| Bước quyết định của vòng agent: `agent/runtime.py::decide` (`system_prompt.build_decision_prompt()`) | `build_decision_system_message()`: giao thức và danh mục tool; chỉ mục skill và «Ngày» ở tầng `volatile` |
 | Script của skill mở rộng: `custom_skills/script_runs.py` | `SCRIPT_ANSWER_TASK` |
 
 Các chỗ sau **không** dùng prompt này, và đây là chủ ý:
 
-- **Model hiểu ý định** (`app/core/tasks/intent_prompt.txt`). Prompt này bị khóa bởi `tests/golden/intent_system_prompt.txt`. CLAUDE.md quy định chỉ được đổi khi chủ dự án duyệt một eval trả phí. Model này cũng chỉ trả JSON, không viết gì cho sinh viên đọc.
-- **Bước quyết định của vòng agent khi tắt `AGENT_MAIN_PATH`** (`prompt_builder.LEGACY`) và **bộ chọn skill** (`skill_router`). Cả hai chỉ trả JSON. Khi bật cờ, bước quyết định nhận prompt chung với `build_decision_system_message()` làm system message. Thêm khoảng 1.250 token danh tính vào mỗi lần gọi sẽ làm chậm, dễ chạm hạn mức token/phút của nguồn miễn phí (Groq) và dễ làm hỏng JSON.
-
-Muốn đưa danh tính vào model hiểu ý định thì phải sửa golden và chạy eval định tuyến trả phí: hỏi chủ dự án trước.
+Hiện không còn model nào chạy ngoài prompt này trong một lượt chat: mô hình hiểu ý định, prompt `LEGACY` của vòng lịch
+cũ và bộ chọn user skill đã gỡ ngày 2026-12-25 ([legacy_chain_removal_plan.md](legacy_chain_removal_plan.md)). Các
+mục đo bên dưới nói về thời còn chúng.
 
 ## Trả lời nhanh lời chào
 
@@ -130,7 +129,7 @@ Muốn đưa danh tính vào model hiểu ý định thì phải sửa golden v�
 3. Tra quy chế: BM25 cộng vector, và có thể cả GraphRAG (khoảng 20 giây). GraphRAG chính là cửa sổ terminal bật lên, đã sửa riêng trong `regulations/graphrag_adapter.py`.
 4. Vì không tìm được nguồn, kết quả là lỗi 404 "No matching knowledge found".
 
-**Bây giờ:** `persona.small_talk_kinds` nhận ra lời chào bằng luật, rồi `chat_api.small_talk_answer` gọi **một** lần model trả lời (việc `answer`) với system prompt persona. Câu trả lời được stream như câu trả lời quy chế. Không gọi model hiểu ý định, bộ chọn skill hay tra quy chế.
+**Bây giờ:** `persona.small_talk_kinds` nhận ra lời chào bằng luật, rồi `chat_api.small_talk_answer` gọi **một** lần model trả lời (việc `answer`) với system prompt persona. Câu trả lời được stream như câu trả lời quy chế. Không vào vòng agent, không tra quy chế.
 
 Đến 02/12/2026, lời chào được trả lời từ mẫu cố định, không gọi model (dưới 1 ms). Ngày 03/12/2026 chủ dự án chọn để model viết câu trả lời và stream nó, chấp nhận phải chờ model (vài giây với Ollama). Model lỗi hoặc trả về rỗng thì lượt dừng với `ModelFailed` như mọi lần gọi model khác; không có mẫu dự phòng.
 

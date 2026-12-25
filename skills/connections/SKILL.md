@@ -46,7 +46,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 ## Action và tool
 
 - Action `google_connect` → `TaskAgent.google_connect`
-- Route từ khóa (thứ tự 10), chạy trước mô hình hiểu ý định
+- Route từ khóa (thứ tự 10), chỉ gợi ý skill cho model
 - Tool của vòng agent (`app/skill_runtime/connections/agent_tools.py`): `open_connections` mở đúng thẻ mà
   route từ khóa mở (Kết nối, hoặc hộp thư); tool không kết nối hay ngắt gì, sinh viên tự bấm trên thẻ
 

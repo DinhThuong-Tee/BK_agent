@@ -1,5 +1,5 @@
 """The one fixed chat command: «/hoi <câu hỏi>» answers from the school's regulations, with sources, in code, never
-through the intent model or the agent loop.
+through the agent loop.
 
 Owner, 2026-12-11: every other slash command (/lich, /dangky, /huylop, /tkb, /homnay, /chiduong, /tiendo, /don,
 /ketnoi, /model, /trogiup, /skill) is gone; those tasks are asked for in plain words (agent loop, keyword routes) or

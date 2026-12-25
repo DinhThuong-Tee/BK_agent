@@ -276,7 +276,7 @@ def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
 
 
 class CalendarChange(ToolArguments):
-    """A calendar request with the times the student gave: the fields the intent model fills for the same request."""
+    """A calendar request with the times the student gave: the fields TaskAgent takes for the same request."""
     operation: Literal['add', 'update', 'delete']
     events: list[EventDraft] = Field(default_factory=list, max_length=MAX_EVENTS)
     query: str = Field(default='', max_length=200)

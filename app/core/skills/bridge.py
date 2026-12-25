@@ -1,6 +1,6 @@
 """The one place the engine reads the skill registry (skills/registry.py), lazily.
 
-The engine (intent model, TaskAgent) must not import skills, but it needs what they declare: the intent actions,
+The engine (agent loop, TaskAgent) must not import skills, but it needs what they declare: the intent actions,
 the prompt's action lines, which TaskAgent method runs each action, and the mixins that provide those methods. The registry imports every skill, and skills import the engine, so the registry is
 read at call time, not import time. tests/structure/test_architecture_imports.py lists this as the single engine ->
 composition link.

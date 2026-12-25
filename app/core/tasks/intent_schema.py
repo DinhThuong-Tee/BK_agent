@@ -1,4 +1,4 @@
-"""The typed request the intent model returns (Intent) and its parts; Python validates every field."""
+"""A turn's typed request (Intent) and its parts; Python validates every field."""
 from __future__ import annotations
 
 from datetime import date, time

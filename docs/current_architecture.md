@@ -22,17 +22,17 @@ flowchart TD
     U[Người dùng] --> API[POST /v1/chat]
     API --> R[Kiểm tra request_id và fingerprint]
     R -->|receipt cũ hợp lệ| REPLAY[Phát lại phản hồi đã lưu]
-    R -->|yêu cầu mới| LEGACY[Kiểm tra ưu tiên trong chat_api]
-    LEGACY --> TASK[Tác vụ và pending]
-    LEGACY --> PROJECT[Hỏi đáp dự án]
-    LEGACY --> FORM[Soạn mẫu đơn]
-    LEGACY --> USER[Skill người dùng]
-    LEGACY --> QA[Hỏi đáp quy chế]
-    TASK & PROJECT & FORM & USER & QA --> SAVE[Lưu state và receipt]
+    R -->|yêu cầu mới| ORDER[Kiểm tra ưu tiên trong chat_api]
+    ORDER --> FIXED[/hoi, chào hỏi]
+    ORDER --> PROJECT[Hỏi đáp dự án]
+    ORDER --> AGENT[Vòng agent: model chọn tool]
+    AGENT --> READ[Tool đọc và câu trả lời]
+    AGENT --> DRAFT[Bản nháp qua TaskAgent]
+    FIXED & PROJECT & READ & DRAFT --> SAVE[Lưu state và receipt]
     SAVE --> RESPONSE[Trả phản hồi]
 ```
 
-Mỗi skill tự khai báo route keyword và action trong `skills/<skill>/skill.py`; không còn shadow router,
+Mỗi skill tự khai báo tool, action và route từ khóa (chỉ để gợi ý) trong `app/skill_runtime/<skill>/skill.py`; không còn shadow router,
 handler tin cậy hay cờ `*_ENABLED`. Thứ tự ưu tiên, vị trí claim và lưu receipt thuộc `app/core/chat/api.py`.
 
 ## Luồng xác nhận
@@ -63,7 +63,7 @@ bịa) vẫn hiện nguyên địa chỉ nhưng chỉ là chữ, không phải t
   - bản xem trước và danh sách có chữ do model viết hoặc lấy từ dịch vụ khác (tiêu đề, ghi chú lịch, tiêu đề
     sự kiện Google, ghi chú bảng lớp, thông báo của cổng QLĐT): `[]`;
   - skill người dùng: địa chỉ trong hướng dẫn và ngữ cảnh của skill;
-  - câu hỏi lại do model viết (`ask` của agent, `clarification` của intent): `[]`.
+  - câu hỏi lại do model viết (`ask_user` của agent): `[]`.
 - `links = null`: phản hồi do app tự soạn (trả lời tác vụ, danh sách mẫu đơn lấy từ bảng thủ tục đã kiểm),
   mọi link vẫn bấm được. Đường nào mới cho model viết chữ trả lời phải tự đặt `links`.
 - Trình duyệt (`web/src/chat/Markdown.tsx: linkPolicy`) so địa chỉ sau khi chuẩn hóa: scheme và host chữ

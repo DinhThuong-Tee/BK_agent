@@ -47,7 +47,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Route từ khóa (thứ tự 30), chạy trước mô hình hiểu ý định
+- Route từ khóa (thứ tự 30), chỉ gợi ý skill cho model
 - Tool của vòng agent (`app/skill_runtime/study_projects/agent_tools.py`): `open_projects` mở thẻ Dự án học
   tập như route từ khóa; tool không tạo hay xóa gì
 

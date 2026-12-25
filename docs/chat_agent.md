@@ -17,7 +17,7 @@ Cấu hình bộ hiểu yêu cầu riêng: `INTENT_BASE_URL`, `INTENT_API_KEY`, 
 
 Vòng lặp đọc lịch → tìm trống → lập bảng và bộ nhớ nhiều bản nháp được mô tả tại [agent_runtime.md](agent_runtime.md). Chốt bảng mới lưu lịch; chưa điều phối chuỗi thao tác HUST tùy ý.
 
-Đánh giá trực tiếp bằng **dữ liệu giả lập**, không dùng lịch/hội thoại thật: `python scripts/evaluate_intent_quality.py`. Báo cáo `reports/intent_quality_2026-10-23.json` ghi kết quả DeepSeek ở giai đoạn trước, chưa phải đánh giá diện rộng cho Qwen hiện tại. Kiểm tra agent Qwen mới: `python scripts/probe_agent_workflow.py --live`; kết quả tổng hợp tại `reports/agent_phase1_validation.md`. Kiểm thử offline nằm ở `tests/routing/test_semantic_understanding.py` và `tests/agent/test_agent_runtime.py`.
+_(Lịch sử: hai script dưới đây đã chuyển vào `scripts/archive/` cùng chuỗi cũ, 2026-12-25.)_ Đánh giá trực tiếp bằng **dữ liệu giả lập**, không dùng lịch/hội thoại thật: `python scripts/evaluate_intent_quality.py`. Báo cáo `reports/intent_quality_2026-10-23.json` ghi kết quả DeepSeek ở giai đoạn trước, chưa phải đánh giá diện rộng cho Qwen hiện tại. Kiểm tra agent Qwen mới: `python scripts/probe_agent_workflow.py --live`; kết quả tổng hợp tại `reports/agent_phase1_validation.md`. Kiểm thử offline nằm ở `tests/routing/test_semantic_understanding.py` và `tests/agent/test_agent_runtime.py`.
 
 Lịch cá nhân luôn được **lưu trên máy** và **chỉ nhắc qua Google Calendar**: nếu Google đã kết nối, lịch mới được gửi thêm lên đó; chưa kết nối thì bảng xem trước báo rõ là lịch sẽ không có thông báo nhắc. Kết nối sau thì nhắn “đưa lịch lên Google” để lịch cũ cũng được nhắc. Đăng ký HUST vẫn giữ luồng riêng.
 

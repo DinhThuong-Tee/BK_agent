@@ -196,6 +196,8 @@ cho tới hết giai đoạn 6.
 - Mỗi lần ghi memory hiện cho sinh viên xem trước.
 
 ### 5g. Đo lại, bật mặc định, dọn
+
+Phần «dọn» (gỡ chuỗi cũ và cờ `AGENT_MAIN_PATH`) xong ngày 2026-12-25: [legacy_chain_removal_plan.md](legacy_chain_removal_plan.md).
 - Chạy lại các phép đo của 5a với cờ bật. Chạy trả phí theo D6.
 - Tiêu chí bật mặc định:
   - tập chọn skill đạt ít nhất bằng định tuyến hiện tại;

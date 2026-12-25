@@ -17,7 +17,7 @@ Phần chi tiết của mục «Action và tool» trong `SKILL.md`, chuyển san
   sửa, kích thước), lượt chat kế tiếp ở bất kỳ cuộc trò chuyện nào chạy phần đối chiếu và báo một lần các lớp đã lưu
   lệch với file (tối đa 8 dòng, rồi «xem lại: nhắn “đối chiếu lịch học”»). Dấu file đã xét lưu ở
   `data/timetable-compare-seen.json`; file khớp hay chưa lưu lớp nào thì im lặng
-- Route từ khóa (thứ tự 55, `app/skill_runtime/timetable_lookup/routing.py`), chạy trước mô hình hiểu ý định: câu có mốc ngày/tuần và ý hỏi lịch
+- Route từ khóa (thứ tự 55, `app/skill_runtime/timetable_lookup/routing.py`), chỉ gợi ý skill cho model: câu có mốc ngày/tuần và ý hỏi lịch
   học («hôm nay học gì», «tuần 12 học những môn gì», «lịch học tuần này») chạy `saved_days`; «xuất / tải lịch học»
   ra nút tải `.ics`; «đối chiếu / so sánh / kiểm tra lịch học», «lịch học có bị đổi phòng / lớp nào bị hủy trong
   tkb mới» chạy phần đối chiếu (câu sửa «đổi phòng lịch học … thành …» không khớp). Câu tạo, sửa, xóa, nhắc, đưa lịch lên Google, «trong lịch của mình», lịch thi, học kỳ và tư

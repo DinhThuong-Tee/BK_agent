@@ -23,7 +23,7 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 | 2 | Thử đăng ký học phần trên ctt-sis thật | tin nhắn thường, trong đợt đăng ký | không | chưa |
 | 3a | Giảm chi phí mỗi lượt của vòng agent (đo offline) | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 3b | Đo độ trễ vòng agent bằng model thật | tin nhắn thường | **có** | chưa |
-| 4 | Gỡ chuỗi cũ sau khi agent là đường chính | tin nhắn thường | **có** (eval) | chưa |
+| 4 | Gỡ chuỗi cũ sau khi agent là đường chính | tin nhắn thường | **có** (eval) | xong (2026-12-25, [kế hoạch](legacy_chain_removal_plan.md)) |
 | 5 | Tăng tốc bộ test | `/goal` | không | chưa |
 | 6 | Gỡ ngoại lệ import (F3) | `/goal` | không | chưa |
 | 7 | Tách module dài trên 600 dòng | `/goal` | không | chưa |

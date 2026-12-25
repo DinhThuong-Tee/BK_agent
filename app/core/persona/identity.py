@@ -6,7 +6,7 @@ from ``persona()`` here.
 
 ``small_talk_kinds`` recognises a message that is only a greeting, "bạn là ai", "bạn làm được gì", thanks or goodbye;
 the answer model replies to it (streamed) with ``small_talk_task`` as its system message, from the guidance in
-``config/persona.yaml``: no intent model, no skill router, no regulations search, no GraphRAG.
+``config/persona.yaml``: no agent loop, no regulations search, no GraphRAG.
 A message with anything else in it ("chào bạn, điều kiện tốt nghiệp là gì?") is not small talk and takes the normal path.
 The instant replies keep the name from ``persona.yaml`` even when ``data/SOUL.md`` names the agent otherwise.
 """

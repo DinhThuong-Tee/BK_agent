@@ -51,7 +51,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Các bước
 
-1. Mô hình hiểu ý định (hoặc vòng agent) trích action và dữ kiện; Python kiểm từng trường.
+1. Vòng agent trích action và dữ kiện; Python kiểm từng trường.
 2. Skill soạn bản nháp và hiện bản xem trước; chưa ghi gì ra ngoài.
 3. Sinh viên chọn «Cho phép một lần» hoặc «Từ chối và góp ý»; không có "luôn cho phép".
 4. Kiểm lại dữ liệu ngay trước khi làm (lịch trùng, lớp còn chỗ, phiên đăng nhập…), rồi thực hiện.
@@ -80,7 +80,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
   - `draft_calendar`: lập một bản nháp tối đa 14 buổi từ các `slot_id` vừa tính (không nhận giờ tự đặt), tên chung `title` hoặc `sessions` mỗi buổi một tên, đọc lại lịch ngay trước
     khi hiện, rồi kết thúc lượt ở card «Cho phép một lần». Tool này không lưu lịch hay gửi nhắc;
   - `mcp__calendar__draft_calendar_change`: thêm, sửa hoặc xóa lịch theo đúng ngày giờ sinh viên
-    nói, với các trường mà mô hình hiểu ý định điền cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và
+    nói, với các trường mà `TaskAgent` nhận cho cùng yêu cầu; `TaskAgent.calendar` tìm lịch, kiểm tra và
     hiện card «Cho phép một lần» như yêu cầu gõ tay.
   - `mcp__calendar__reminder_channels`: Google Calendar đã kết nối chưa, và lịch
     sắp tới nào đã có trên Google, nào chưa nên không có thông báo nhắc. Dùng để trả lời "sao không nhắc qua Google", "đã kết

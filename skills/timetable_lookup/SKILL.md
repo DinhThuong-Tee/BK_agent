@@ -39,12 +39,12 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
+`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng tool của vòng agent.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
 
-1. Chạy bằng route từ khóa hoặc tool của vòng agent, không qua mô hình hiểu ý định.
+1. Chạy bằng tool của vòng agent; route từ khóa chỉ gợi ý.
 2. Đọc tệp thời khóa biểu đã tải về và trả bảng lớp tìm được.
 3. Cột Tuần là tuần năm học; khi năm học có trong `config/school_calendar.yaml`, câu trả lời nói hôm nay là tuần
    mấy và ghi ngày buổi đầu, buổi cuối của mỗi buổi học. Cột Giờ ghi giờ thật của các tiết (bảng khung giờ CTT).

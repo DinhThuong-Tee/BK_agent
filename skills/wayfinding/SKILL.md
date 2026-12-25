@@ -37,12 +37,12 @@ Client MCP (Claude Code) dùng tool của server `mcp_servers` (`http://127.0.0.
 
 ## Khi nào dùng
 
-`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng route từ khóa hoặc tool của vòng agent, mô hình hiểu ý định không chọn nó, nên đoạn này chưa vào prompt hiểu ý định.
+`description` ở đầu file là điều kiện gọi skill. Skill này chạy bằng tool của vòng agent.
 Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_mau.md`.
 
 ## Các bước
 
-1. Chạy bằng route từ khóa hoặc tool `show_directions` của vòng agent, không qua mô hình hiểu ý định.
+1. Chạy bằng tool `show_directions` của vòng agent; route từ khóa chỉ gợi ý.
 2. Tìm điểm đi/điểm đến trong danh bạ tòa nhà, tính đường bằng Dijkstra, trả chỉ dẫn chữ và ảnh bản đồ.
 3. «Lớp tiếp theo» lấy phòng của buổi học sắp tới trong lịch đã lưu trên máy (`next_class.py` của dịch vụ chỉ đường).
 4. «Giữa các lớp» («chỉ đường giữa các lớp», `transfers.py` của dịch vụ chỉ đường): trong lịch đã lưu, hai buổi học liền nhau (nghỉ dưới
@@ -54,10 +54,9 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Action và tool
 
-- Route từ khóa (thứ tự 60), chạy trước mô hình hiểu ý định
+- Route từ khóa (thứ tự 60), chỉ gợi ý skill cho model
 - Tool của vòng agent (`app/skill_runtime/wayfinding/agent_tools.py`): `show_directions` (đích, điểm đi
-  nếu có) chạy `directions.answer`, chỉ với đích mà route từ khóa nhận (`routing.destination`); mô hình hiểu ý
-  định vẫn không chọn skill này
+  nếu có) chạy `directions.answer`, chỉ với đích mà route từ khóa nhận (`routing.destination`)
 - Dùng code của skill: `study-profile`, `personal-calendar`
 
 ## Code
