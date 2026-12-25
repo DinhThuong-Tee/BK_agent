@@ -113,8 +113,8 @@ SEARCH_REGULATIONS = AgentTool(
     name='search_regulations',
     description=('Tra cứu quy chế, quy định, thủ tục, mốc thời gian, mức phí, đầu mối của Trường (skill '
                  'tra-cuu-quy-che). Gọi khi người dùng muốn BIẾT một điều trong quy chế/thủ tục, hoặc khi '
-                 'việc cần làm phụ thuộc quy định (hạn chót, điều kiện). query = câu hỏi nguyên văn. Chỉ '
-                 'nêu điều có trong passages kèm nguồn; found=false thì nói chưa tìm thấy căn cứ.'),
+                 'việc cần làm phụ thuộc quy định (hạn chót, điều kiện). query = câu hỏi nguyên văn; '
+                 'câu nối tiếp thì viết đủ chủ đề. Chỉ nêu điều có trong passages kèm nguồn; found=false thì nói chưa tìm thấy căn cứ.'),
     arguments=RegulationQuery,
     run=lambda args: search_for_agent(args.query),
     title=title,
