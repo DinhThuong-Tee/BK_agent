@@ -7,7 +7,8 @@ vào lịch» (``task_registration.registered_class_events``); buổi QLĐT ghi 
 ``FRESH_SECONDS`` để bước đưa vào lịch không phải mở lại cổng; không lưu xuống đĩa.
 
 Ô của trang (mẫu chủ dự án gửi 2026-12-09): «Học phần» = tên rồi «767793 - IT4998 (DATN)»; «Lịch học» = mỗi buổi là
-«Sáng T3, Tuần: 3-19», «Tiết 5 - 6 [10:15 - 11:45]», phòng, «Kỳ AB»; sau «Thay đổi:» là các thay đổi đánh số. Dòng
+«Sáng T3, Tuần: 3-19», «Tiết 5 - 6 [10:15 - 11:45]», phòng, «Kỳ AB»; sau «Thay đổi:» là các thay đổi đánh số, sau
+«Lịch thi:» là các buổi thi («1. Mã 205567: Kíp 1 ngày 14-01-2027 tại D6-306», số thứ tự có khi không có; 2026-12-25). Dòng
 không đọc được được báo, không đoán. Tên giảng viên, số buổi vắng và mã lớp trực tuyến không được giữ.
 """
 from __future__ import annotations
@@ -37,6 +38,10 @@ SLOT = re.compile(r"^(Sáng|Chiều|Tối)\s+(T\s*[2-7]|CN)\s*,\s*Tuần\s*:?\s*
 PERIODS = re.compile(r"^Tiết\s*(\d{1,2})\s*-\s*(\d{1,2})\s*(?:\[\s*(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*\])?$", re.I)
 PART = re.compile(r"^Kỳ\s+\S{1,4}$")
 CHANGES = re.compile(r"^Thay đổi\s*:?$", re.I)
+EXAMS = re.compile(r"^Lịch thi\s*:?$", re.I)
+EXAM = re.compile(r"^(?:\d{1,2}\.\s*)?Mã\s+(\w{1,12})\s*:\s*Kíp\s+(\w{1,4})\s+ngày\s+(\d{1,2})-(\d{1,2})-(20\d{2})"
+                  r"(?:\s+tại\s+(\S.{0,59}))?$", re.I)
+WEEKDAYS = ("T2", "T3", "T4", "T5", "T6", "T7", "CN")
 CHANGE_DAY = re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b")
 # A cancelled meeting, as the page writes it: "1. Buổi học ngày 15-10-2026, từ 10:15 đến 11:45 tại D5-202 nghỉ …".
 CANCELLED = re.compile(r"Buổi học ngày (\d{1,2})-(\d{1,2})-(20\d{2}),\s*từ (\d{1,2}):(\d{2}) đến \d{1,2}:\d{2}"
@@ -63,16 +68,34 @@ def updates(args: str) -> bool:
     return bool(UPDATE.search(fold(args or "")))
 
 
-def _schedule(lines: list[str]) -> tuple[list[dict], list[str], list[str]]:
-    """(meetings, changes, issues) of one «Lịch học» cell."""
-    meetings, changes, issues = [], [], []
-    meeting, in_changes = None, False
+def _exam(line: str) -> dict | None:
+    """{code, slot, day, room} of one line under «Lịch thi:»; None when it is not the form this module knows. The hours of
+    a «kíp» are not on the page, so they are not given."""
+    found = EXAM.match(line)
+    try:
+        return found and {"code": found[1], "slot": found[2], "room": found[6],
+                          "day": date(int(found[5]), int(found[4]), int(found[3]))}
+    except ValueError:
+        return None
+
+
+def _schedule(lines: list[str]) -> dict:
+    """{meetings, changes, exams, issues} of one «Lịch học» cell."""
+    meetings, changes, exams, issues = [], [], [], []
+    meeting, section = None, None
     for line in lines:
-        if in_changes:
+        if CHANGES.match(line) or EXAMS.match(line):
+            section = "changes" if CHANGES.match(line) else "exams"
+            continue
+        if section == "changes":
             changes.append(line[:300])
             continue
-        if CHANGES.match(line):
-            in_changes = True
+        if section == "exams":
+            exam = _exam(line)
+            if exam:
+                exams.append(exam)
+            else:
+                issues.append(f"lịch thi “{line[:120]}” không đọc được")
             continue
         slot = SLOT.match(line)
         if slot:
@@ -100,12 +123,12 @@ def _schedule(lines: list[str]) -> tuple[list[dict], list[str], list[str]]:
             meeting["room"] = line
             continue
         issues.append(f"dòng “{line[:80]}” không đọc được")
-    return meetings, changes, issues
+    return {"meetings": meetings, "changes": changes, "exams": exams, "issues": issues}
 
 
 def parse(headers: list[str], rows: list[list[list[str]]]) -> list[dict]:
     """Classes from the table: the shape of ``timetable.rows_from_table`` (class_code, course_code, title, kind,
-    meetings), plus ``changes`` and ``issues``. PortalData when the columns «Học phần» and «Lịch học» are missing."""
+    meetings), plus ``changes``, ``exams`` and ``issues``. PortalData when the columns «Học phần» and «Lịch học» are missing."""
     columns = {timetable.key(title): index for index, title in enumerate(headers or [])}
     if "hocphan" not in columns or "lichhoc" not in columns:
         raise PortalData("thiếu cột Học phần hoặc Lịch học")
@@ -120,13 +143,12 @@ def parse(headers: list[str], rows: list[list[list[str]]]) -> list[dict]:
         if code is None:
             if course:
                 classes.append({"class_code": "", "title": course[0][:120], "meetings": [], "changes": [],
-                                "issues": ["ô Học phần không có mã lớp và mã học phần"]})
+                                "exams": [], "issues": ["ô Học phần không có mã lớp và mã học phần"]})
             continue
-        meetings, changes, issues = _schedule(get(cells, "lichhoc"))
         title = next((line for line in course if not COURSE.match(line)), "")
         classes.append({"class_code": code[1], "course_code": code[2].upper(), "title": title[:120] or None,
-                        "kind": (code[3] or "").strip().upper() or None, "meetings": meetings,
-                        "changes": changes, "issues": issues})
+                        "kind": (code[3] or "").strip().upper() or None,
+                        **_schedule(get(cells, "lichhoc"))})
     return classes
 
 
@@ -224,6 +246,22 @@ OFFER = ("Mình chưa đưa lớp nào vào lịch của bạn. Muốn có lịc
          "phòng, giờ hay báo nghỉ: nhắn «cập nhật lịch học theo QLĐT».")
 
 
+def _exam_table(classes: list[dict], today: date) -> list[str]:
+    """The exams from today on, soonest first, as a table of their own; the earlier ones are counted."""
+    exams = [(exam["day"], str(exam["slot"]), row, exam) for row in classes for exam in row.get("exams") or []]
+    coming = sorted((entry for entry in exams if entry[0] >= today), key=lambda entry: entry[:2])
+    lines = []
+    if coming:
+        lines += ["", "**Lịch thi trên QLĐT**", "", "| Môn | Lớp | Ngày thi | Kíp | Phòng | Mã thi |", "|---|---|---|---|---|---|"]
+        for day, slot, row, exam in coming:
+            name = " ".join(filter(None, (row.get("course_code"), row.get("title"))))
+            lines.append("| " + " | ".join(lookup._cell(value) for value in [
+                name, row.get("class_code"), f"{WEEKDAYS[day.weekday()]} {day:%d/%m/%Y}", slot, exam["room"], exam["code"]]) + " |")
+    if len(exams) > len(coming):
+        lines += ["", f"({len(exams) - len(coming)} buổi thi đã qua không hiện.)"]
+    return lines
+
+
 def render(classes: list[dict], paged: bool | None = None, offer: str = OFFER) -> str:
     """The classes as a table; ``paged`` None: as the student's latest read says."""
     paged = bool(_last.get("paged")) if paged is None else paged
@@ -245,6 +283,7 @@ def render(classes: list[dict], paged: bool | None = None, offer: str = OFFER) -
             lines.append("| " + " | ".join(lookup._cell(value) for value in [
                 *cells, meeting.get("weekday"), lookup._time(meeting), lookup._weeks(meeting) + lookup._dates(meeting, year),
                 meeting.get("room")]) + " |")
+    lines += _exam_table(classes, today)
     changes, past = [], 0
     for row in classes:
         kept, gone = _upcoming(row.get("changes") or [], today)

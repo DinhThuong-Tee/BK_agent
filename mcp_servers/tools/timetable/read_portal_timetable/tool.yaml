@@ -33,7 +33,7 @@ outside:
   sign_in: true
   description: >
     Đọc thời khóa biểu kỳ này trên cổng QLĐT của Đại học Bách khoa Hà Nội cho người dùng của bạn. Dùng khi họ hỏi lịch học
-    của mình. Kết quả là bảng Markdown trong text; từ bảng đó dựng events cho classes_on, next_class hay export_ics.
+    của mình. Kết quả là bảng lớp và bảng lịch thi (Markdown) trong text; từ bảng lớp dựng events cho classes_on, next_class hay export_ics.
     Mỗi lần gọi, BK-Agent mở một cửa sổ Chrome mới trên máy này: người dùng của bạn tự đăng nhập tài khoản trường của họ
     ở trang của Trường (tới 130 giây). Số liệu trả về là của tài khoản vừa đăng nhập, không phải của người dùng
     BK-Agent. Báo họ trước khi gọi và đặt thời gian chờ của bạn từ 5 phút; không bao giờ hỏi mật khẩu. BK-Agent không giữ

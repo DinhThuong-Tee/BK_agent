@@ -59,7 +59,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 6. Thời khóa biểu trên QLĐT (`app/skill_runtime/timetable_lookup/portal_timetable.py`): thời khóa biểu của chính sinh viên trên QLĐT (trang
    «Thời khoá biểu», `/students/learn/timetable`), đọc trong cửa sổ Chrome của app (`qldt_portal._my_timetable`, tab
    riêng, chỉ đọc). Chưa đăng nhập thì app đưa cửa sổ lên trước và chờ tối đa 2 phút, đăng nhập xong thì tự đọc tiếp;
-   Dừng cắt lúc chờ. Câu trả lời là bảng lớp (thứ, giờ, tuần, phòng), các thay đổi QLĐT ghi cho buổi sắp tới, và lời
+   Dừng cắt lúc chờ. Câu trả lời là bảng lớp (thứ, giờ, tuần, phòng), bảng lịch thi (ngày, kíp, phòng; chỉ có số kíp, không có giờ), các thay đổi QLĐT ghi cho buổi sắp tới, và lời
    mời đưa vào lịch. Không tự đưa gì vào lịch; không giữ tên giảng viên, số buổi vắng hay mã lớp trực tuyến.
 7. Chỉ khi sinh viên yêu cầu («đưa thời khóa biểu vào lịch»): bản nháp `calendar_add` các lớp
    vừa đọc (giữ trong bộ nhớ của app 30 phút, quá hạn thì đọc lại cổng), dựng bằng đường «đưa lớp vào lịch»

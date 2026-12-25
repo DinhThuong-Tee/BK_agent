@@ -340,6 +340,61 @@ def test_the_portal_timetable_needs_a_sign_in():
     assert tab.closed
 
 
+# --- «Lịch thi:» in the «Lịch học» cell (owner, 2026-12-25: a table of its own) ------------------------------------------
+
+EXAM_ROWS = [
+    # after the changes, without a number; only a past change
+    [["1"], ["Tư tưởng Hồ Chí Minh", "175613 - SSH1151 (BT)"], ["Offline"], [],
+     ["Sáng T5, Tuần: 3,5,7", "Tiết 1 - 3 [06:45 - 09:10]", "D3-501", "Kỳ AB", "Thay đổi:",
+      "1. Buổi học ngày 15-10-2026, từ tiết 1 đến 3 tại D3-501 chuyển sang ngày 19-12-2026 tại D3,5-301 từ tiết 1 đến 3 (Lí do: x)",
+      "Lịch thi:", "Mã 205955: Kíp 1 ngày 10-01-2027 tại D5-504"], ["0"], [], [], ["-"]],
+    # right after the meetings: there is no change
+    [["2"], ["Technical Writing and Presentation", "172899 - IT2030 (LT+BT)"], ["Offline"], [],
+     ["Sáng T6, Tuần: 2-9,11-18", "Tiết 1 - 4 [06:45 - 10:05]", "D4-205", "Kỳ AB", "Lịch thi:",
+      "Mã 207962: Kíp 3 ngày 18-01-2027 tại D5-302"], ["0"], [], [], ["-"]],
+    # numbered, two of them, one before today
+    [["3"], ["Giải tích III", "176385 - MI1131 (BT)"], ["Offline"], [],
+     ["Sáng T7, Tuần: 2-9", "Tiết 5 - 6 [10:15 - 11:45]", "D9-201", "Kỳ AB", "Lịch thi:",
+      "1. Mã 201111: Kíp 2 ngày 07-11-2026 tại D9-101", "2. Mã 206811: Kíp 1 ngày 05-01-2027 tại D9-204"], ["0"], [], [], ["-"]],
+]
+
+
+def test_exams_are_a_table_of_their_own_soonest_first():
+    classes = portal_timetable.parse(HEADERS, EXAM_ROWS)
+    assert not any(row["issues"] for row in classes)
+    assert [len(row["changes"]) for row in classes] == [1, 0, 0]
+    text = portal_timetable.render(classes)
+    table = text[text.index("**Lịch thi trên QLĐT**"):].split("\n\n")[1].splitlines()
+    assert table == [
+        "| Môn | Lớp | Ngày thi | Kíp | Phòng | Mã thi |", "|---|---|---|---|---|---|",
+        "| MI1131 Giải tích III | 176385 | T3 05/01/2027 | 1 | D9-204 | 206811 |",
+        "| SSH1151 Tư tưởng Hồ Chí Minh | 175613 | CN 10/01/2027 | 1 | D5-504 | 205955 |",
+        "| IT2030 Technical Writing and Presentation | 172899 | T2 18/01/2027 | 3 | D5-302 | 207962 |"]
+    assert "(1 buổi thi đã qua không hiện.)" in text and "201111" not in text
+    changes = text[text.index("đã qua không hiện"):]
+    assert "Lịch thi:" not in text and "Mã 205955" not in changes and "không đọc được" not in text
+
+
+def test_an_exam_on_the_day_itself_is_shown_and_no_exam_shows_no_table(monkeypatch):
+    monkeypatch.setattr(portal_timetable, "now_local", lambda: datetime(2027, 1, 18, 20, 0, tzinfo=TZ))
+    text = portal_timetable.render(portal_timetable.parse(HEADERS, EXAM_ROWS))
+    assert "| 172899 | T2 18/01/2027 | 3 |" in text and "(3 buổi thi đã qua không hiện.)" in text
+    assert "Lịch thi" not in portal_timetable.render(portal_timetable.parse(HEADERS, ROWS))
+
+
+@pytest.mark.parametrize("line", ["Kíp 1 ngày 10-01-2027 tại D5-504", "Mã 205955: Kíp 1 ngày 31-02-2027 tại D5-504",
+                                  "Mã 205955: chưa xếp phòng"])
+def test_an_exam_line_it_does_not_know_is_told_not_guessed(line):
+    (row,) = portal_timetable.parse(HEADERS, [[["1"], ["Giải tích", "700001 - MI1111 (LT+BT)"], [], [], ["Lịch thi:", line]]])
+    assert row["exams"] == [] and row["issues"] == [f"lịch thi “{line}” không đọc được"]
+
+
+def test_an_exam_without_a_room_keeps_its_day():
+    (row,) = portal_timetable.parse(HEADERS, [[["1"], ["Giải tích", "700001 - MI1111 (LT+BT)"], [], [],
+                                               ["Lịch thi:", "Mã 205955: Kíp 1 ngày 10-01-2027", "Thay đổi:", "1. Đổi phòng"]]])
+    assert row["exams"][0]["room"] is None and row["changes"] == ["1. Đổi phòng"]
+
+
 # --- update from QLĐT (the old «/tkb qldt cập nhật»): the classes already in the calendar fixed from QLĐT ------------------------------------
 
 def changed_read(room="D9-201", cancel="1. Buổi học ngày 22-12-2026, từ 10:15 đến 11:45 tại D3-101 nghỉ (Lí do: x)",

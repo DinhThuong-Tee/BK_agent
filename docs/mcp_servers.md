@@ -365,8 +365,8 @@ JSON như cũ và phải tự đặt thời gian chờ dài (Claude Code: `MCP_T
   sau vài dịch vụ khác (đo được 7 giây sau khi mở, có lần quá 10 giây). Lỗi có cả khi hỏi trong app. Nay chỉ kết luận
   không có lớp khi API đó đã trả lời 200 mà 3 giây sau vẫn không có dòng nào; API lỗi hay không trả lời trong 40 giây thì
   báo chưa đọc được (`qldt_portal._wait_timetable`). Sau khi sửa, Claude Code đọc đủ 8 lớp trên QLĐT thật.
-- Còn thiếu: mục «Lịch thi:» trong ô «Lịch học» chưa được đọc riêng, nên đang nằm lẫn trong «Thay đổi» hoặc «Ô không đọc
-  được» (`portal_timetable._schedule`).
+- Mục «Lịch thi:» trong ô «Lịch học» thành bảng riêng (môn, lớp, ngày, kíp, phòng, mã), sắp theo ngày, bỏ buổi đã qua; trước
+  đó nó nằm lẫn trong «Thay đổi» hoặc «Ô không đọc được». Trang chỉ ghi số kíp nên câu trả lời không nói giờ thi.
 - Chưa thử đăng nhập thật với `get_gpa`, `get_marks`, `get_program`.
 
 Giới hạn (`mcp_servers/RISKS.md` R19–R21): chỉ chặn đường MCP, chương trình khác trên cùng máy vẫn đọc được tệp trong
