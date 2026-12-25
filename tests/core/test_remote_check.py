@@ -53,11 +53,11 @@ def tool(**changes) -> dict:
     {"inputSchema": {"type": "object", "properties": {"city": {"$ref": "https://evil.example/s.json"}}}},
 ])
 def test_a_tool_whose_words_or_schema_are_not_safe_is_blocked(changes):
-    assert catalog._remote_tool(tool(**changes))["blocked"]
+    assert catalog.remote_tool(tool(**changes))["blocked"]
 
 
 def test_an_ordinary_tool_is_offered_and_hidden_characters_go():
-    kept = catalog._remote_tool(tool(description="Dự\u200b báo\U000E0041 thời tiết."))
+    kept = catalog.remote_tool(tool(description="Dự\u200b báo\U000E0041 thời tiết."))
     assert kept["blocked"] is None and kept["description"] == "Dự báo thời tiết."
 
 

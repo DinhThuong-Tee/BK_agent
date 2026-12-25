@@ -117,6 +117,8 @@ Tham số có tên trùng với `{…}` trong đường dẫn thì điền vào 
 
 - **Server ngoài app:** `server.yaml` có `url:` (https, không user/password, không phải mạng nội bộ) thì đó là MCP server ở ngoài. App
   không phục vụ lại nó; agent của app thấy tool của nó và mỗi lần gọi chờ sinh viên bấm «Cho phép một lần» trong chat.
+  Server do agent tự tìm (`MCP_DISCOVERY=true`, `docs/mcp_servers.md`) có thêm `registry:` (tên trong MCP Registry) và
+  `offer:` (các tool agent được thấy); app tự ghi hai khóa này.
 
 ## Kết nối một agent
 

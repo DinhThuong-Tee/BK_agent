@@ -11,7 +11,9 @@ tells an agent when to call it and its input params.
 A server outside the app (docs/mcp_servers.md, owner 2026-12-11: HTTP only, no sign-in) has ``url`` in its
 server.yaml and no tools/ folder: its tools are what its own ``tools/list`` gave the last time the student added or
 refreshed it (``remote_tools.yaml``, written by ``put_remote_tools``). The app's agent calls them only after the
-student's «Cho phép một lần» in the chat, every time; they are never served again through /mcp/<server>. Names are lower-case words joined by single ``_`` so that the
+student's «Cho phép một lần» in the chat, every time; they are never served again through /mcp/<server>. One the agent
+found itself (agent/mcp_discovery.py) also has ``registry`` (its name in the MCP Registry) and ``offer`` (the tools the
+agent sees; the others are only listed on the page). Names are lower-case words joined by single ``_`` so that the
 double underscore of ``mcp__<server>__<tool>`` stays unambiguous. The MCP page writes these files; they may also be
 written by hand (a file the catalog cannot read is listed under the server's ``errors`` and its tool is not served).
 
@@ -220,7 +222,7 @@ def remote_url(url: str) -> str:
     return text
 
 
-def _remote_tool(item: object) -> dict | None:
+def remote_tool(item: object) -> dict | None:
     """One tool of a ``tools/list`` answer as kept here, or None when it cannot be offered (a bad name, no schema).
     ``blocked``: why the agent never sees it (words that give the model orders, a schema arguments cannot be checked
     against; remote_check), worked out at every read, so a stricter rule also covers a server added before it."""
@@ -328,19 +330,22 @@ def _server(folder: Path) -> dict:
             errors.append(f"{PROMPTS_DIR}/{path.name}: {failure}".splitlines()[0])
     skill = head.get("skill")
     url, remote = head.get("url") if isinstance(head.get("url"), str) else None, []
+    registry = head.get("registry") if url and isinstance(head.get("registry"), str) else None
+    offer = [str(tool) for tool in head["offer"]] if url and isinstance(head.get("offer"), list) else None
     if url:
         tools, prompts = [], []  # a server outside the app: nothing of the app is served through it
         try:
             url = remote_url(url)
             listed = _read_yaml(folder / REMOTE_FILE).get("tools") if (folder / REMOTE_FILE).is_file() else []
-            remote = [tool for tool in map(_remote_tool, listed or []) if tool][:MAX_TOOLS]
+            remote = [tool for tool in map(remote_tool, listed or []) if tool][:MAX_TOOLS]
         except (CatalogError, yaml.YAMLError, UnicodeDecodeError) as failure:
             errors.append(str(failure).splitlines()[0])
             url, remote = None, []
     return {"name": name, "title": str(head.get("title") or name), "description": str(head.get("description") or ""),
             "external": head.get("external") is True and not url, "folder": f"mcp_servers/{name}/", "tools": tools,
             "skill": skill if isinstance(skill, str) and SKILL_ID.match(skill) and not url else None,
-            "prompts": prompts, "errors": errors, "remote_url": url, "remote_tools": remote}
+            "prompts": prompts, "errors": errors, "remote_url": url, "remote_tools": remote,
+            "registry": registry, "offer": offer}
 
 
 def list_servers() -> list[dict]:
@@ -369,7 +374,13 @@ def get_tool(server: str, tool: str) -> dict | None:
     return next((item for item in found["tools"] if item["name"] == tool), None) if found else None
 
 
-def create_server(data: ServerIn) -> dict:
+def free_name(name: str) -> bool:
+    """No server has this name and no sub-server of mcp_servers owns it."""
+    return not _folder(name).exists() and name not in server_link.server_names() | {server_link.SERVER}
+
+
+def create_server(data: ServerIn, registry: str | None = None, offer: list[str] | None = None) -> dict:
+    """``registry``, ``offer``: of an outside server the agent found (never from the page)."""
     folder = _folder(data.name)
     if folder.exists():
         raise CatalogError(f"Đã có MCP server «{data.name}».")
@@ -380,7 +391,8 @@ def create_server(data: ServerIn) -> dict:
         raise CatalogError(f"Đã có {MAX_SERVERS} MCP server; hãy xóa bớt trước khi thêm.")
     head = {"title": data.title.strip() or data.name, "description": data.description.strip(), "external": data.external}
     if data.url:
-        head = {**head, "external": False, "url": remote_url(data.url)}
+        head = {**head, "external": False, "url": remote_url(data.url),
+                **({"registry": registry} if registry else {}), **({"offer": offer} if offer is not None else {})}
     _write_yaml(folder / SERVER_FILE, head)
     if not data.url:
         (folder / TOOLS_DIR).mkdir(exist_ok=True)
@@ -396,9 +408,16 @@ def update_server(name: str, data: ServerUpdate) -> dict:
     if found["skill"]:
         head["skill"] = found["skill"]  # written by hand in server.yaml, never by the page
     if found["remote_url"]:
-        head.update(external=False, url=found["remote_url"])
+        head.update(external=False, url=found["remote_url"], **{key: found[key] for key in ("registry", "offer") if found[key] is not None})
     _write_yaml(_folder(name) / SERVER_FILE, head)
     return get_server(name)  # type: ignore[return-value]
+
+
+def offer_tools(name: str, tools: list[str]) -> None:
+    """Let the agent also see these tools of a server it found itself."""
+    head = _read_yaml(_folder(name) / SERVER_FILE)
+    if isinstance(head.get("offer"), list):
+        _write_yaml(_folder(name) / SERVER_FILE, {**head, "offer": list(dict.fromkeys([*head["offer"], *tools]))})
 
 
 def delete_server(name: str) -> None:
@@ -437,7 +456,7 @@ def put_remote_tools(server: str, tools: list) -> dict:
         raise KeyError(server)
     if not found["remote_url"]:
         raise CatalogError("Chỉ server bên ngoài có danh sách tool đọc từ URL.")
-    kept = [tool for tool in map(_remote_tool, tools) if tool][:MAX_TOOLS]
+    kept = [tool for tool in map(remote_tool, tools) if tool][:MAX_TOOLS]
     _write_yaml(_folder(server) / REMOTE_FILE, {"tools": [
         {"name": tool["name"], "description": tool["description"], "inputSchema": tool["input_schema"],
          "annotations": {"readOnlyHint": tool["read_only_hint"]}} for tool in kept]})

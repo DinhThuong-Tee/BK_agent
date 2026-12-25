@@ -31,7 +31,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime
 
-from app.core.agent import mcp_tools
+from app.core.agent import mcp_discovery, mcp_tools
 from app.core.agent import prompt_builder as _pb
 from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
@@ -179,7 +179,8 @@ def format_tools_for_system_message() -> str:
 def build_decision_system_message() -> str:
     """The main path's system message for one decision (docs/agent_main_path_plan.md 5c): the decision protocol and
     the tool catalogue. The skills index and the days come in the volatile tier (``valid_tool_names``)."""
-    return f"{_pb.PROTOCOL}\n\n## Danh mục tool\n{format_tools_for_system_message()}"
+    protocol = _pb.PROTOCOL.replace(_pb.NO_TOOL, _pb.NO_TOOL_DISCOVERY) if mcp_discovery.enabled() else _pb.PROTOCOL
+    return f"{protocol}\n\n## Danh mục tool\n{format_tools_for_system_message()}"
 
 
 def build_decision_prompt(now: datetime | None = None) -> str:

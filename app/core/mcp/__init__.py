@@ -10,5 +10,7 @@ described (name, description, input params) so that any agent can call it; a ser
 - ``routes``: the management API (/v1/mcp/…) and the MCP endpoint (/mcp/<server>);
 - ``skill_api`` / ``drafts`` / ``core_tools``: the skills' and the core's code as HTTP routes the tools wrap;
 - ``client``: the app's own MCP client, for the agent loop (docs/mcp_plan.md M4);
-- ``remote``: a Streamable HTTP client for MCP servers outside the app (``url:`` in server.yaml).
+- ``remote``: a Streamable HTTP client for MCP servers outside the app (``url:`` in server.yaml); ``remote_check``: which
+  of them, their tools and the arguments of a call the app accepts;
+- ``registry``: search in the public MCP Registry (agent/mcp_discovery.py).
 """

@@ -48,6 +48,8 @@ server ngoài app».
   - `client`: client MCP nội bộ của vòng agent cho server sinh viên thêm (mục «Agent của BK-Agent gọi tool MCP»).
   - `remote`: client Streamable HTTP cho MCP server ngoài app.
   - `remote_check`: luật app nhận một server ngoài (địa chỉ, chữ trong mô tả và schema, đối số).
+  - `registry`: tìm server trong MCP Registry công khai (mục «Agent tự tìm MCP server»).
+- `app/core/agent/mcp_discovery.py`: hai tool `find_mcp_server` và `connect_mcp_server` của vòng agent.
 - `app/core/agent/calls.py`: thẻ «Cho phép một lần» trong chat cho tool hỏi trước (mục «Server sinh viên thêm và server
   ngoài app»).
 - Trang: `web/src/mcp/` (`McpPage.tsx`, `ToolEditor.tsx`), route `/mcp`, tab «Nâng cao (MCP)» của mục «Cài đặt».
@@ -179,6 +181,40 @@ thực.
   (không chờ lần nữa trên trang MCP; không bao giờ là endpoint `/v1/drafts/…`).
 - Tool của server ngoài không bao giờ tự chạy, nên không thể gửi dữ liệu ra ngoài khi sinh viên chưa thấy đối số.
 
+## Agent tự tìm MCP server (chủ dự án yêu cầu, 2026-12-25; mặc định tắt)
+
+Bật bằng `MCP_DISCOVERY=true` trong `.env` rồi mở lại app. Khi tắt, hai tool dưới đây không có trong danh mục và prompt
+giữ nguyên bản đã đo. Lý do mặc định tắt: từ khóa tìm kiếm rời khỏi máy, và prompt đổi mà chưa có eval với model.
+
+Khi không tool nào có sẵn làm được một việc công khai (thời tiết, tỷ giá, dịch chữ, tìm bài báo…):
+
+1. **`find_mcp_server(keyword, need)`** (tool đọc, `app/core/mcp/registry.py`) hỏi
+   `https://registry.modelcontextprotocol.io/v0.1/servers`.
+   - Thứ duy nhất gửi cho registry là `keyword`: 1–3 từ tiếng Anh, không số, không dấu, không có tên của sinh viên và không
+     khớp luật che tên người của `pii.py` (luật này không bắt được mọi tên người khác viết thường không dấu). `need` chỉ
+     dùng để xếp hạng trên máy.
+   - Chỉ giữ server đang hoạt động, Streamable HTTP qua `https` ở tên miền công khai, không đòi header nào (tức không cần
+     tài khoản), và mô tả không có mẫu chèn lệnh. Server ghi giá tiền bị trừ điểm; server ghi phủ toàn cầu được cộng.
+   - App đọc `tools/list` của 6 server hợp nhất cùng lúc (tối đa 12 giây), rồi đưa model tối đa 3 server, mỗi server tối
+     đa 4 tool hợp việc. Các server này chỉ nhận bước bắt tay MCP, không có dữ liệu nào của sinh viên.
+2. **`connect_mcp_server(server, tool, arguments)`** (tool hỏi trước) chỉ nhận server và tool có trong kết quả tìm gần
+   nhất, nên model không tự viết được địa chỉ. Đối số được kiểm theo schema, rồi run dừng ở thẻ `mcp_call` có thêm phần
+   `connects`: tên trong registry, địa chỉ, danh sách tool và lời nhắc đây là server của người lạ.
+3. Sinh viên bấm **«Kết nối và cho phép một lần»**: app đọc lại tool; mô tả hay schema khác lúc hiện thẻ thì dừng, không
+   gửi gì. Giống thì gọi đúng một lần.
+4. Gọi được thì server được lưu vào `mcp_servers/<tên>/server.yaml` với `registry:` (tên trong registry) và `offer:` (các
+   tool agent thấy). Tool khác của server chỉ hiện trên trang MCP. Các lần gọi sau dùng `mcp__<tên>__<tool>` và vẫn hỏi
+   từng lần. Giữ tối đa 5 server do agent tìm; quá số đó thì vẫn trả kết quả nhưng không lưu. Xóa ở trang MCP.
+
+Giới hạn:
+- Registry cho ai cũng đăng, nên không server nào được bảo chứng; kết quả là lời của server đó, và câu trả lời nêu tên nó.
+- Registry chỉ tìm theo tên server: từ khóa tiếng Việt không ra gì, từ khóa quá chung ra nhiều kết quả lạc đề.
+- App so định nghĩa tool ở lần kết nối, không so lại ở các lần gọi sau; thẻ của từng lần gọi vẫn hiện đúng đối số.
+- Không tìm server cần tài khoản, khóa API hay gói cài trên máy (npm, PyPI).
+
+Đo ngày 2026-12-25 (registry và server thật, không gọi model): 6 lần tìm (tiền tệ, tỷ giá, thời tiết, arXiv, dịch, Wikipedia)
+mất 3–7 giây mỗi lần và đều có server trả tool hợp việc; một lần kết nối thật đổi 100 USD sang VND mất 2 giây.
+
 ## Giao thức
 
 - MCP bản 2025-06-18 (nhận cả 2025-03-26 và 2024-11-05), transport Streamable HTTP, chỉ trả JSON: không có SSE,
@@ -240,5 +276,7 @@ claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 
 ## Chưa làm
 
-- Chưa thử với một MCP server ngoài app thật (chỉ có test với server giả).
+- Chưa chạy eval có model cho `MCP_DISCOVERY=true`: chưa biết model chọn từ khóa và server đúng tới đâu, và hai tool mới có
+  kéo câu hỏi quy chế đi sai chỗ không.
+- Chưa thử trọn luồng trong cửa sổ app với server ngoài thật (mới thử phần tìm và kết nối bằng script, cùng test với server giả).
 - Không có stdio, OAuth hay token cho server ngoài (chủ dự án chốt «Không xác thực»).

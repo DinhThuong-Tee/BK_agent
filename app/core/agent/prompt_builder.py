@@ -113,6 +113,13 @@ CALENDAR_RULES = (
 MAIN_CALENDAR_RULES = (CALENDAR_RULES.replace('find_free_slots', 'mcp__calendar__find_free_slots')
                        .replace(' thì ask. ', ' thì ask_user. '))  # the main path's question card
 
+NO_TOOL = "- Không skill hay tool nào làm được việc đó: finish, câu trả lời nói rõ việc đó chưa làm được."
+# In NO_TOOL's place while the agent may look for an MCP server by itself (agent/mcp_discovery.py, MCP_DISCOVERY).
+NO_TOOL_DISCOVERY = (
+    "- Không skill hay tool nào làm được việc đó mà nó là việc công khai, không cần dữ liệu riêng của sinh viên (thời tiết, "
+    "tỷ giá, dịch chữ…): find_mcp_server, rồi connect_mcp_server với server hợp nhất; không tự trả lời thay. Không có "
+    "server hợp, hoặc việc cần dữ liệu riêng: finish, câu trả lời nói rõ việc đó chưa làm được.")
+
 PROTOCOL = """Lượt này bạn điều phối công việc bằng tool. Mỗi lần chỉ chọn MỘT bước tiếp theo và trả duy nhất JSON {"step": "…", "note": "…", "tool": "tên", "arguments": {...}}, không viết chữ nào ngoài JSON. Phần hiện cho sinh viên do app dựng từ kết quả tool khi bạn chọn finish, hoặc là thẻ câu hỏi khi bạn chọn ask_user.
 
 ## Dữ liệu của lượt

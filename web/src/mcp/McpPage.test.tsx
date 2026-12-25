@@ -118,6 +118,19 @@ describe("McpPage", () => {
     expect(seen.some(item => item.url === "/v1/mcp/servers/weather/refresh" && item.init?.method === "POST")).toBe(true);
   });
 
+  it("says which server the agent found itself and which of its tools the agent sees", async () => {
+    const tool = (name: string) => ({ name, description: "", input_schema: { type: "object" }, read_only_hint: false, blocked: null });
+    const found = { name: "fx_rates", title: "FX Rates", description: "", url: "http://127.0.0.1:8000/mcp/fx_rates",
+      folder: "mcp_servers/fx_rates/", errors: [], external: false, tools: [], remote_url: "https://fx.example.com/mcp",
+      registry: "com.example/fx-rates", offer: ["convert_currency"], remote_tools: [tool("convert_currency"), tool("make_coffee")] };
+    server({ "GET /v1/mcp/servers": () => ({ servers: [found] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
+             "GET /v1/mcp/calls": () => ({ calls: [] }) });
+    render(<McpPage />);
+    expect(await screen.findByText("com.example/fx-rates")).toBeTruthy();
+    expect(screen.getAllByText("ngoài app · cần duyệt")).toHaveLength(1);
+    expect(screen.getByText("agent không dùng")).toBeTruthy();
+  });
+
   it("adds a tool: a path param of the chosen endpoint becomes a required param", async () => {
     const mine = SERVERS;  // a server the student made
     const seen = server({ "GET /v1/mcp/servers": () => mine, "GET /v1/mcp/endpoints": () => ENDPOINTS,

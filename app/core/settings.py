@@ -65,6 +65,10 @@ class AppSettings:
     # days is deleted, and the oldest go while the folder is over M MB; one a message of the last 24 hours uses stays.
     wayfinding_image_max_days: int = max(1, min(3650, int(os.getenv("WAYFINDING_IMAGE_MAX_DAYS", "30"))))
     wayfinding_image_max_mb: int = max(10, min(100_000, int(os.getenv("WAYFINDING_IMAGE_MAX_MB", "100"))))
+    # The agent may look for an MCP server in the public registry when no tool can do the work, and connect to one after
+    # the student's word (app/core/agent/mcp_discovery.py, docs/mcp_servers.md). Off by default: a search keyword leaves
+    # the computer, and the two tools change the measured prompt.
+    mcp_discovery: bool = os.getenv("MCP_DISCOVERY", "false").lower() == "true"
     # Sending student emails through the student's own Gmail account (two steps, student confirms).
     # Off by default; also needs a provider client file and a connected account (see docs/student_mail.md).
     student_mail_send_enabled: bool = os.getenv("STUDENT_MAIL_SEND_ENABLED", "false").lower() == "true"

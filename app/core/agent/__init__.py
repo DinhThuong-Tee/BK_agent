@@ -7,6 +7,7 @@
 - ``answer``: the answer of a run that finishes on the main path.
 - ``mcp_tools``: on the main path, the skills' tools by their MCP names, the MCP-only reading tools, and
   the ask-first tools of student and outside servers.
+- ``mcp_discovery``: ``find_mcp_server`` / ``connect_mcp_server``, off unless ``MCP_DISCOVERY=true``.
 - ``calls``: the «Cho phép một lần» card of an ask-first tool, and the student's answer to it.
 - ``questions``: the main path's ``ask_user`` question card (human in the loop), its answers and their checks.
 - ``read_cache``: the reads of the conversation's earlier questions, kept for its next ones.

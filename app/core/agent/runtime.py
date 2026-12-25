@@ -556,7 +556,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
         if target is not None:  # an MCP call the student allows first (agent/calls.py): the run waits at its card
             values = args.model_dump(mode='json', exclude_none=True)
             try:
-                agent_tools.check_call(decision.tool, values)
+                target = agent_tools.check_call(decision.tool, values, work)
             except ToolRetry as exc:
                 tool_trace[0].update(level='ERROR', status_message=tracing.failure(exc))
                 record(work, {'tool': decision.tool, 'arguments': values, 'error': str(exc)}, note)

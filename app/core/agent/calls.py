@@ -25,16 +25,25 @@ EXPIRED = 'Thẻ duyệt lời gọi này đã hết hạn nên nó không chạ
 
 
 def ask(work: dict, tool: str, arguments: dict, target: dict, description: str, now: datetime) -> dict:
-    """Keep the call in the run and return the ``mcp_call`` card (app/schemas.py McpCallAction)."""
+    """Keep the call in the run and return the ``mcp_call`` card (app/schemas.py McpCallAction). A connection to a
+    server the agent found (agent/mcp_discovery.py ``target``) brings the found tool's own ``description`` and
+    ``arguments`` to show, and ``connects``: the server's registry name, address and tools."""
     call = {'id': str(uuid4()), 'nonce': secrets.token_hex(32), 'tool': tool, 'arguments': arguments,
             'expires_at': (now + TTL).isoformat()}
     work['call'] = call
-    return {'type': 'mcp_call', 'call_id': call['id'], 'nonce': call['nonce'], 'server': target['server'],
-            'server_title': target['server_title'], 'tool': target['tool'], 'description': description[:1200],
-            'arguments': arguments, 'where': target['where'], 'expires_at': call['expires_at']}
+    card = {'type': 'mcp_call', 'call_id': call['id'], 'nonce': call['nonce'], 'server': target['server'],
+            'server_title': target['server_title'], 'tool': target['tool'],
+            'description': target.get('description', description)[:1200],
+            'arguments': target.get('arguments', arguments), 'where': target['where'], 'expires_at': call['expires_at']}
+    return {**card, 'connects': target['connects']} if target.get('connects') else card
 
 
 def text(target: dict) -> str:
+    if target.get('connects'):
+        return (f"Mình chưa có tool nào làm được việc này, nhưng tìm thấy MCP server «{target['server_title']}» "
+                f"({target['where']}) trên MCP Registry. Đây là server của người lạ, app không kiểm chứng được. Chưa gửi gì: "
+                f"bấm «Kết nối và cho phép một lần» để kết nối và gọi tool «{target['tool']}» với đúng tham số dưới đây, "
+                "hoặc «Từ chối».")
     where = (f"MCP server ngoài app ({target['where']}); tham số dưới đây sẽ được gửi tới máy chủ đó" if target['where']
              else 'API của app trên máy này')
     return (f"Để làm tiếp, mình cần gọi tool «{target['tool']}» của server «{target['server_title']}» ({where}). "

@@ -357,6 +357,14 @@ class FileDownloadAction(BaseModel):
     label: str = Field(max_length=120)
 
 
+class McpConnect(BaseModel):
+    """The new server of an ``mcp_call`` card: the agent found it in the public MCP Registry
+    (app/core/agent/mcp_discovery.py); allowing the call also keeps it on the MCP page with these tools."""
+    registry_name: str = Field(max_length=200)
+    url: str = Field(max_length=500)
+    tools: list[str] = Field(max_length=10)
+
+
 class McpCallAction(BaseModel):
     """The agent asks to call one MCP tool that needs the student's word first (a write tool of a server they made, or
     any tool of a server outside the app; app/core/agent/calls.py). Nothing has been sent: «Cho phép một lần» sends a
@@ -371,6 +379,7 @@ class McpCallAction(BaseModel):
     arguments: dict
     where: str = Field(max_length=255, description="Máy chủ ngoài app nhận dữ liệu; rỗng = API của app trên máy này")
     expires_at: str
+    connects: McpConnect | None = Field(None, description="Có khi lời gọi này kết nối một server mới do agent tìm thấy")
 
 
 class AskUserAction(BaseModel):

@@ -28,6 +28,9 @@ os.environ["LANGFUSE_ENABLED"] = "false"
 # The memory's background work (compaction, review: docs/memory.md) calls a model after a turn; tests run it
 # themselves, synchronously, with a fake model.
 os.environ["MEMORY_BACKGROUND"] = "false"
+# The agent finding MCP servers changes the prompt (the golden is the measured one) and asks a public registry; its own
+# tests turn it on with a fake one (tests/agent/test_mcp_discovery.py).
+os.environ["MCP_DISCOVERY"] = "false"
 
 import pytest
 

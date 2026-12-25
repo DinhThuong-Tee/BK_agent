@@ -15,7 +15,9 @@ export type Server = { name: string; title: string; description: string; url: st
                        skill?: string | null; prompts?: Prompt[];
                        // a server outside the app (HTTP): its URL and the tools its tools/list gave; every call
                        // the app's agent makes asks «Cho phép một lần» in the chat. refresh_error: the last read failed.
-                       remote_url?: string | null; remote_tools?: RemoteTool[]; refresh_error?: string | null };
+                       remote_url?: string | null; remote_tools?: RemoteTool[]; refresh_error?: string | null;
+                       // a server the agent found itself: its name in the MCP Registry, and the only tools the agent sees
+                       registry?: string | null; offer?: string[] | null };
 // blocked: why the agent is not given this tool (words that give the model orders, a schema that cannot be checked).
 export type RemoteTool = { name: string; description: string; input_schema: Record<string, unknown>; read_only_hint: boolean;
                            blocked?: string | null };

@@ -33,6 +33,18 @@ describe("McpCallCard", () => {
     expect(context.answerCall).toHaveBeenCalledWith({ call_id: "c1", nonce: action.nonce, allow: false }, "Chỉ hôm nay thôi");
   });
 
+  it("says a connection is a new, unverified server and shows its address", () => {
+    const context = ctx();
+    const connects = { registry_name: "com.example/weather", url: "https://weather.example.com/mcp", tools: ["forecast", "alerts"] };
+    render(<ActionCard action={{ ...action, connects }} ctx={context} />);
+    const card = screen.getByRole("region", { name: "Duyệt kết nối MCP server mới" });
+    expect(card.textContent).toContain("https://weather.example.com/mcp");
+    expect(card.textContent).toContain("không kiểm chứng được");
+    expect(card.textContent).toContain("forecast, alerts");
+    fireEvent.click(screen.getByRole("button", { name: "Kết nối và cho phép một lần" }));
+    expect(context.answerCall).toHaveBeenCalledWith({ call_id: "c1", nonce: action.nonce, allow: true }, "Kết nối và cho phép một lần");
+  });
+
   it("has no buttons when replayed from history", () => {
     render(<ActionCard action={action} ctx={ctx({ live: false })} />);
     expect(screen.queryByRole("button", { name: "Cho phép một lần" })).toBeNull();

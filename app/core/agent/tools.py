@@ -31,7 +31,7 @@ from app import chat_store
 from app.core import guardrails
 from app.core.memory import skill_lessons
 from app.core.memory import store as memory_store
-from app.core.agent import mcp_tools
+from app.core.agent import mcp_discovery, mcp_tools
 from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
@@ -110,6 +110,7 @@ def skill_tools() -> dict:
         twin_on_server = name != tool.name and mcp_tools.proxied(tool)
         offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
     offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
+    offered.update(mcp_discovery.tools())  # nothing unless MCP_DISCOVERY=true
     clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
     if clash:
         raise RuntimeError(f'skill agent tools reuse engine tool names: {sorted(clash)}')
@@ -134,12 +135,15 @@ def asks_first(name: str) -> dict | None:
     """A tool that runs only after the student's «Cho phép một lần» for the call (mcp_tools.py): where it goes."""
     if skill_tool(name) is None:
         return None
-    return mcp_tools.asks_first(name)
+    return mcp_discovery.ASKS if name == mcp_discovery.CONNECT else mcp_tools.asks_first(name)
 
 
-def check_call(name: str, arguments: dict) -> None:
-    """ToolRetry for arguments the tool that asks first would refuse, before its card is shown."""
+def check_call(name: str, arguments: dict, run: dict) -> dict:
+    """What the card of a tool that asks first shows (calls.ask); ToolRetry for arguments the tool would refuse."""
+    if name == mcp_discovery.CONNECT:  # the server it connects to is one the run found
+        return mcp_discovery.target(arguments, run.get('scratch') or {})
     mcp_tools.check(name, arguments)
+    return mcp_tools.asks_first(name)
 
 
 def find(name: str) -> Tool | None:

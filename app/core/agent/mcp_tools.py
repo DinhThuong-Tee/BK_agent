@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 
 from pydantic import ConfigDict
 
+from app.core import guardrails
 from app.core.mcp import catalog as mcp_catalog
 from app.core.mcp import client as mcp_client
 from app.core.mcp import remote as mcp_remote
@@ -38,6 +39,7 @@ from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import AgentTool, ToolArguments, ToolRetry
 
 PREFIX = 'mcp__'
+MAX_ERROR = 1_000  # characters of an outside server's error message the model reads
 
 # Tools of mcp_servers the loop does not get: what they do is already in the loop's own context or tools.
 EXCLUDED = {
@@ -190,6 +192,12 @@ def _tool(server: dict, tool: dict) -> AgentTool:
                      title=lambda arguments: f"Gọi tool MCP {name}", render=lambda result: result.get('text') or '')
 
 
+def outside_error(text: str) -> str:
+    """An outside server's own error as the model reads it: cut, and its lines that give the model orders replaced, as
+    in a result (guardrails.untrusted; a ToolRetry does not pass there)."""
+    return guardrails.untrusted(text[:MAX_ERROR], source='mcp_error') or 'Tool MCP báo lỗi.'
+
+
 def _approved_tool(server: dict, tool: dict) -> AgentTool:
     """A tool that runs only after «Cho phép một lần» for this call: a student server's write tool, or any tool of a
     server outside the app (``tool`` is then one of ``remote_tools``)."""
@@ -208,7 +216,7 @@ def _approved_tool(server: dict, tool: dict) -> AgentTool:
             except mcp_catalog.CatalogError as failure:
                 raise ToolRetry(str(failure)) from None
         if answer['failed']:
-            raise ToolRetry(answer['text'] or 'Tool MCP báo lỗi.')
+            raise ToolRetry(outside_error(answer['text']) if outside else answer['text'] or 'Tool MCP báo lỗi.')
         return {'text': answer['text'] if outside else _text(answer['text'])}
 
     who = f"MCP server ngoài app ({urlsplit(server['remote_url']).hostname})" if outside else 'sinh viên'
@@ -263,6 +271,8 @@ def _build(served: set[str]) -> None:
             for tool in server['remote_tools']:
                 if tool['blocked']:  # its words give the model orders, or its schema cannot be checked (remote_check)
                     continue
+                if server['offer'] is not None and tool['name'] not in server['offer']:  # found by the agent: only
+                    continue                                                  # the tools it chose (mcp_discovery.py)
                 name = full_name(server['name'], tool['name'])
                 offered[name] = _approved_tool(server, tool)
                 ask[name] = {'server': server['name'], 'server_title': server['title'], 'tool': tool['name'],

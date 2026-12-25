@@ -254,6 +254,8 @@ export function McpPage() {
                     {server.description && <p>{server.description}</p>}
                     {server.remote_url && <p className="mcp-muted">Server ngoài app · mỗi lần agent gọi đều cần bạn bấm
                       «Cho phép một lần» trong chat.</p>}
+                    {server.registry && <p className="mcp-muted">Agent tìm thấy trên MCP Registry (<code>{server.registry}</code>);
+                      agent chỉ thấy {server.offer?.length ?? 0} tool hợp với việc bạn nhờ.</p>}
                     {server.skill && <p className="mcp-muted">Resource: <code>SKILL.md</code> và <code>references/</code> của
                       skill <code>{server.skill}</code> (agent ngoài đọc được cả khi công tắc tắt).</p>}
                     {!!server.prompts?.length && <p className="mcp-muted">Prompt: {server.prompts.map(prompt =>
@@ -285,7 +287,8 @@ export function McpPage() {
                     <li key={tool.name} className="mcp-tool">
                       <div className="mcp-tool-main">
                         <p className="mcp-tool-name"><code>{`mcp__${server.name}__${tool.name}`}</code>
-                          <span className="mcp-badge write">{tool.blocked ? "bị chặn · agent không thấy" : "ngoài app · cần duyệt"}</span>
+                          <span className="mcp-badge write">{tool.blocked ? "bị chặn · agent không thấy"
+                            : server.offer && !server.offer.includes(tool.name) ? "agent không dùng" : "ngoài app · cần duyệt"}</span>
                           {tool.read_only_hint && <span className="mcp-badge" title="Server tự khai; app không kiểm được">server ghi «chỉ đọc»</span>}</p>
                         {tool.blocked && <p className="mcp-muted">{tool.blocked}</p>}
                       </div>
