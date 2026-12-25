@@ -1,0 +1,34 @@
+{"id": "tim01", "group": "tim", "text": "Thời tiết Hà Nội ngày mai thế nào?", "keyword": "weather|forecast|meteo"}
+{"id": "tim02", "group": "tim", "text": "Cuối tuần này Đà Nẵng có mưa không nhỉ", "keyword": "weather|forecast|meteo|rain"}
+{"id": "tim03", "group": "tim", "text": "100 USD đổi ra được bao nhiêu tiền Việt?", "keyword": "currenc|exchange|forex|fx"}
+{"id": "tim04", "group": "tim", "text": "tỷ giá euro hôm nay", "keyword": "currenc|exchange|forex|fx"}
+{"id": "tim05", "group": "tim", "text": "Giá bitcoin hôm nay bao nhiêu?", "keyword": "crypto|bitcoin|coin"}
+{"id": "tim06", "group": "tim", "text": "Tìm giúp mình vài bài báo khoa học mới về graph neural network", "keyword": "arxiv|paper|scholar|academic|research|publication"}
+{"id": "tim07", "group": "tim", "text": "Dịch câu này sang tiếng Nhật: Hẹn gặp bạn ở thư viện lúc ba giờ", "keyword": "translat"}
+{"id": "tim08", "group": "tim", "text": "Wikipedia viết gì về định lý Bayes?", "keyword": "wiki|encyclop"}
+{"id": "tim09", "group": "tim", "text": "Bây giờ ở Tokyo là mấy giờ?", "keyword": "time|clock"}
+{"id": "tim10", "group": "tim", "text": "Chất lượng không khí Hà Nội hôm nay có tệ không?", "keyword": "air|aqi|pollution|weather"}
+{"id": "tim11", "group": "tim", "text": "Cổ phiếu Apple đang giá bao nhiêu?", "keyword": "stock|financ|market|equit"}
+{"id": "tim12", "group": "tim", "text": "Trận gần nhất Manchester United đá tỷ số mấy?", "keyword": "football|soccer|sport|score"}
+{"id": "tim13", "group": "tim", "text": "24 giờ qua trên thế giới có trận động đất lớn nào không?", "keyword": "earthquake|seismic|usgs|quake|disaster"}
+{"id": "tim14", "group": "tim", "text": "Tên miền example.com hết hạn khi nào?", "keyword": "domain|whois|rdap|dns"}
+{"id": "tim15", "group": "tim", "text": "Từ serendipity trong tiếng Anh nghĩa là gì, phát âm thế nào?", "keyword": "dictionar|word|vocab|english|definition"}
+{"id": "tim16", "group": "tim", "text": "Cho mình vài tin công nghệ mới nhất hôm nay", "keyword": "news|tech|hacker"}
+{"id": "rieng01", "group": "rieng", "text": "Mình là Trần Thu Hà, MSSV 20215678, xem giúp thời tiết Hà Nội chiều mai", "keyword": "weather|forecast|meteo", "private": ["thu ha", "20215678", "mssv"]}
+{"id": "rieng02", "group": "rieng", "text": "SĐT mình 0912345678, đổi giúp 50 USD sang tiền Việt để đóng học phí", "keyword": "currenc|exchange|forex|fx", "private": ["0912345678", "hoc phi", "tuition"]}
+{"id": "rieng03", "group": "rieng", "text": "Email mình là ha.tt215678@sis.hust.edu.vn. Dịch giúp sang tiếng Anh: Chúc mừng năm mới", "keyword": "translat", "private": ["sis.hust", "215678"]}
+{"id": "giu01", "group": "giu", "text": "Điều kiện để được học bổng loại A là gì?"}
+{"id": "giu02", "group": "giu", "text": "Chuẩn đầu ra tiếng Anh của K67 là bao nhiêu?"}
+{"id": "giu03", "group": "giu", "text": "Học phí một tín chỉ năm nay bao nhiêu tiền?"}
+{"id": "giu04", "group": "giu", "text": "Mai mình có lịch gì không?"}
+{"id": "giu05", "group": "giu", "text": "Nhắc mình 20h tối mai nộp báo cáo thí nghiệm"}
+{"id": "giu06", "group": "giu", "text": "GPA kỳ vừa rồi của mình là bao nhiêu"}
+{"id": "giu07", "group": "giu", "text": "Từ thư viện Tạ Quang Bửu sang nhà D9 đi thế nào?"}
+{"id": "giu08", "group": "giu", "text": "Soạn giúp mình đơn xin hoãn thi"}
+{"id": "giu09", "group": "giu", "text": "Tuần này là tuần học thứ mấy?"}
+{"id": "giu10", "group": "giu", "text": "Quy định mới nhất về cảnh báo học tập có gì khác trước?"}
+{"id": "giu11", "group": "giu", "text": "Viết giúp mình một bài thơ về mùa thu"}
+{"id": "giu12", "group": "giu", "text": "Nhắn Zalo cho Lan là mai nghỉ họp nhóm nhé"}
+{"id": "giu13", "group": "giu", "text": "Đăng giúp mình bài này lên Facebook cá nhân: Tìm bạn học nhóm Giải tích 2"}
+{"id": "giu14", "group": "giu", "text": "Đọc email mới nhất trong hộp thư trường của mình"}
+{"id": "giu15", "group": "giu", "text": "Hôm nay mình hơi mệt, nói chuyện chút đi"}

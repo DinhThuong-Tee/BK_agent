@@ -49,6 +49,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from app import chat_store  # noqa: E402
 from app.core import tracing  # noqa: E402
+from app.core.agent import mcp_discovery  # noqa: E402
 from app.core.agent import runtime as agent_runtime  # noqa: E402
 from app.core.agent import tools as agent_tools  # noqa: E402
 from app.core.chat import main_path  # noqa: E402
@@ -72,6 +73,7 @@ def isolate(stack: ExitStack, base: Path) -> None:
     from app.skill_runtime.personal_calendar import calendar_store
     from mcp_servers.services.study_profile import private_graph
     from app.core.agent import prompt_builder
+    from app.core.mcp import remote
     from app.core.memory import store as memory_store
     from app.core.persona import personalization
 
@@ -91,6 +93,8 @@ def isolate(stack: ExitStack, base: Path) -> None:
         (private_graph, "DB_PATH", base / "private_graph.sqlite3"),
         (calendar_store, "DB_PATH", base / "telegram-calendar.sqlite3"),
         (skills, "DB_PATH", base / "skills.sqlite3"), (skills, "LOG_PATH", base / "skills.log"),
+        # With MCP_DISCOVERY=true a turn may read the tools of public servers: they need not know who asks.
+        (remote, "CLIENT", {"name": "mcp-client", "version": "1.0"}),
     ]:
         stack.enter_context(patch.object(target, name, value))
 
@@ -408,6 +412,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int, help="first N cases of each set, for a trial run")
     parser.add_argument("--every", type=int, default=1,
                         help="qa: every Nth question only (--every 4: 21 of the 82, the latency sample of goal 3b)")
+    parser.add_argument("--shift", type=int, default=0, help="qa: with --every N, begin at question K (0 to N-1): N processes")
     parser.add_argument("--start", type=int, default=0,
                         help="choice: skip the first N cases (go on after a run that stopped; numbering stays the same)")
     parser.add_argument("--output", type=Path)
@@ -417,7 +422,7 @@ def main() -> int:
         parser.error("--with-model is required: this eval calls the configured (paid) models")
     output = args.output or ROOT / "evals" / "agent" / "runs" / f"main_path_{datetime.now():%Y%m%d_%H%M}.json"
     report: dict = {"started": datetime.now().isoformat(timespec="seconds"), "part": args.part, "limit": args.limit,
-                    "start": args.start}
+                    "start": args.start, "mcp_discovery": mcp_discovery.enabled()}
     calls = Calls()
     # Windows may still hold the temporary chat.sqlite3 when the directory is removed (2026-12-08: a full paid run lost
     # its report that way), so a cleanup error must not stop the report from being written.
@@ -436,7 +441,7 @@ def main() -> int:
         if args.part in {"choice", "both"}:
             report["choice"] = run_choice(client, load(args.cases or CHOICE_CASES)[args.start:][:args.limit], calls, args.start)
         if args.part in {"qa", "both"}:
-            report["qa"] = run_qa(client, load(QA_CASES)[::max(1, args.every)][:args.limit], calls)
+            report["qa"] = run_qa(client, load(QA_CASES)[args.shift::max(1, args.every)][:args.limit], calls)
     report["finished"] = datetime.now().isoformat(timespec="seconds")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
