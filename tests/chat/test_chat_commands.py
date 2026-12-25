@@ -11,6 +11,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
 from app.core.tasks.intent_schema import Intent
 from app.main import app
+from tests.agent.fake_writer import deciding
 
 NO_MODEL = patch.object(task_intents, "semantic_extract", side_effect=AssertionError("a command never asks the model"))
 
@@ -91,7 +92,8 @@ def test_forced_intent_is_unused_outside_its_callers():
 
 def test_mailbox_connection_is_not_the_calendar(client):
     # T-REQ-N4: "Kết nối Gmail" answered with the Google Calendar sentence.
-    body = ask(client, "Kết nối Gmail")
+    with deciding(("open_connections", {"page": "mailbox"})):
+        body = ask(client, "Kết nối Gmail")
     assert "Google Calendar" not in body["answer"] and "hộp thư" in body["answer"]
     assert {"type": "builtin_manager", "manager": "connections"} in body["actions"]
 

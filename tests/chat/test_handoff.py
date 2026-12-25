@@ -38,52 +38,9 @@ def form_template(response):
 
 # student-qa → student-requests (T-X-01)
 
-def test_form_request_after_a_regulations_question_takes_its_procedure():
-    session = uuid4()
-    TaskAgent().remember_advisory(asked("Muốn bảo lưu thì cần giấy tờ gì?", session),
-                                  reply("Theo quy chế, sinh viên nộp đơn xin nghỉ học tạm thời…"),
-                                  topic="Muốn bảo lưu thì cần giấy tờ gì?")
-    with patch.object(chat_api, "require_local_json"):
-        response = chat_api.chat(asked("Soạn đơn luôn giúp mình", session), None)
-    assert form_template(response) == "leave"
-    assert "Muốn bảo lưu thì cần giấy tờ gì?" in response.answer
-    # The card did not replace the topic: the next request still refers to the same question.
-    assert chat_api.chat_store.get_state(str(session))["advisory_topic"] == "Muốn bảo lưu thì cần giấy tờ gì?"
-
-
 def cited(article, title, source_id="qd-dao-tao"):
     return Citation(id=f"{source_id}#{article}", source=f"{source_id}.md", section=article, excerpt="Sinh viên được nghỉ…",
                     score=0.9, article=article, source_id=source_id, title=title, url="https://ctt.hust.edu.vn/qd")
-
-
-def test_the_form_card_names_the_rule_the_answer_cited():
-    session = uuid4()
-    answer = reply("Theo quy chế, sinh viên nộp đơn xin nghỉ học tạm thời…")
-    answer.citations = [cited("Điều 15", "Quy chế đào tạo"), cited("Điều 15", "Quy chế đào tạo"),
-                        cited("Điều 16", "Quy chế đào tạo")]
-    TaskAgent().remember_advisory(asked("Muốn bảo lưu thì cần giấy tờ gì?", session), answer,
-                                  topic="Muốn bảo lưu thì cần giấy tờ gì?")
-    with patch.object(chat_api, "require_local_json"):
-        response = chat_api.chat(asked("Soạn đơn luôn giúp mình", session), None)
-        assert "Căn cứ từ câu trả lời trước: Điều 15, Quy chế đào tạo; Điều 16, Quy chế đào tạo." in response.answer
-        assert [c.article for c in response.citations] == ["Điều 15", "Điều 16"]  # one per article
-        # The card kept the topic and its sources: asking again still names them.
-        again = chat_api.chat(asked("Soạn đơn giúp mình", session), None)
-        assert len(again.citations) == 2
-        # A new regulations question without sources drops them; a named template never borrows them.
-        TaskAgent().remember_advisory(asked("Điểm danh tính thế nào?", session), reply("Không có thông tin."),
-                                      topic="Điểm danh tính thế nào?")
-        assert "advisory_sources" not in chat_api.chat_store.get_state(str(session))
-    named = form_routing.respond(Turn(question="Soạn đơn phúc tra", advisory_topic="Muốn bảo lưu?",
-                                      advisory_sources=(cited("Điều 15", "Quy chế").model_dump(),)),
-                                 form_routing.match(Turn(question="Soạn đơn phúc tra")))
-    assert "Căn cứ" not in named.answer and named.citations == []
-
-
-def test_form_request_without_an_earlier_question_lists_the_templates():
-    with patch.object(chat_api, "require_local_json"):
-        response = chat_api.chat(asked("Soạn đơn luôn giúp mình", uuid4()), None)
-    assert form_template(response) is None
 
 
 def test_a_named_template_wins_over_the_earlier_topic():

@@ -149,10 +149,10 @@ def test_the_engine_starts_each_prefetch_in_the_background_with_the_turns_contex
     assert seen == [('Quy định học lại?', SearchProfile(70, ''), 'prefetch-mcp__x__warm')]
 
 
-def test_the_engine_does_not_prefetch_off_the_main_path_or_for_no_words(monkeypatch):
+def test_the_engine_does_not_prefetch_for_no_words(monkeypatch):
     seen, done = [], threading.Event()
     monkeypatch.setattr(agent_tools, 'skill_tools', lambda: {'warm': warmed_tool(seen, done)})
-    REAL_PREFETCH('Quy định học lại?')  # AGENT_MAIN_PATH is off in tests
+    REAL_PREFETCH('  ')
     assert not done.wait(0.2) and seen == []
 
 

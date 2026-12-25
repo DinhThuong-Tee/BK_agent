@@ -13,6 +13,7 @@ from app.core.tasks import intents as task_intents
 from app.main import app
 from mcp_servers.services.wayfinding import addresses, directions, next_class, places, render
 from mcp_servers.services.wayfinding import graph as graph_mod
+from tests.agent.fake_writer import deciding
 
 
 @pytest.fixture(autouse=True)
@@ -156,9 +157,10 @@ def client():
         yield http
 
 
-def test_chat_answers_without_a_model(client):
-    response = client.post("/v1/chat", json={"question": "chỉ đường đến TC-208 từ thư viện",
-                                             "session_id": str(uuid4()), "request_id": str(uuid4())})
+def test_chat_answers_with_the_directions_tool(client):
+    with deciding(("show_directions", {"destination": "TC-208", "origin": "thư viện"})):
+        response = client.post("/v1/chat", json={"question": "chỉ đường đến TC-208 từ thư viện",
+                                                 "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200, response.text
     body = response.json()
     assert "tòa TC, phòng 208 (tầng 2)" in body["answer"]
@@ -208,11 +210,12 @@ def test_image_api_serves_only_drawn_images(client):
 
 
 def test_chat_answer_validates_the_route_map_action(client):
-    response = client.post("/v1/chat", json={"question": "chỉ đường đến D3-5-301 từ cổng Parabol",
-                                             "session_id": str(uuid4()), "request_id": str(uuid4())})
+    with deciding(("show_directions", {"destination": "D3-5-301", "origin": "cổng Parabol"})):
+        response = client.post("/v1/chat", json={"question": "chỉ đường đến D3-5-301 từ cổng Parabol",
+                                                 "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200, response.text
     actions = response.json()["actions"]
-    assert [a["type"] for a in actions] == ["route_map"]
+    assert [a["type"] for a in actions] == ["route_map", "builtin_skill"]
     assert set(actions[0]) == {"type", "image_url", "alt", "distance_m", "minutes", "maps_url"}
 
 
@@ -309,11 +312,12 @@ def test_picked_point_round_trip():
 
 
 def test_chat_answer_validates_the_picker_action(client):
-    response = client.post("/v1/chat", json={"question": "chỉ đường đến TC-208",
-                                             "session_id": str(uuid4()), "request_id": str(uuid4())})
+    with deciding(("show_directions", {"destination": "TC-208"})):
+        response = client.post("/v1/chat", json={"question": "chỉ đường đến TC-208",
+                                                 "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200, response.text
     actions = response.json()["actions"]
-    assert [a["type"] for a in actions] == ["route_origin_picker"]
+    assert [a["type"] for a in actions] == ["route_origin_picker", "builtin_skill"]
     assert client.get(actions[0]["image_url"]).status_code == 200
 
 
@@ -330,13 +334,14 @@ def test_plain_sentences_split_without_filler(text, dest, origin):
     assert directions.split(text) == (dest, origin)
 
 
-def test_keyword_route_answers_a_plain_sentence_without_a_model(client):
-    response = client.post("/v1/chat", json={"question": "Chỉ đường cho mình đến D3-5-301 từ cổng Parabol với",
-                                             "session_id": str(uuid4()), "request_id": str(uuid4())})
+def test_a_plain_sentence_gets_the_route_from_the_agent_tool(client):
+    with deciding(("show_directions", {"destination": "D3-5-301", "origin": "cổng Parabol"})):
+        response = client.post("/v1/chat", json={"question": "Chỉ đường cho mình đến D3-5-301 từ cổng Parabol với",
+                                                 "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200, response.text
     body = response.json()
     assert "**Từ Cổng Parabol đến tòa D3-5, phòng 301 (tầng 3)**" in body["answer"]
-    assert [a["type"] for a in body["actions"]] == ["route_map"]
+    assert [a["type"] for a in body["actions"]] == ["route_map", "builtin_skill"]
 
 
 def test_where_is_question_is_not_claimed():

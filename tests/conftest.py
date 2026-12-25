@@ -24,9 +24,8 @@ os.environ["CHAT_DATABASE_URL"] = ""
 # The local Langfuse listens on loopback, which the socket guard below allows: tests never send it traces
 # (tests/core/test_tracing.py turns tracing on with its own in-memory exporter).
 os.environ["LANGFUSE_ENABLED"] = "false"
-# The agent main path is on by default (plan 5g); tests start with it off and turn it on themselves (they patch
-# app.core.agent.tools.settings), so the flag-off tests keep checking the old chain while it exists.
-os.environ["AGENT_MAIN_PATH"] = "false"
+# Tests run on the agent main path, like the app (docs/legacy_chain_removal_plan.md R3).
+os.environ["AGENT_MAIN_PATH"] = "true"
 # The memory's background work (compaction, review: docs/memory.md) calls a model after a turn; tests run it
 # themselves, synchronously, with a fake model.
 os.environ["MEMORY_BACKGROUND"] = "false"

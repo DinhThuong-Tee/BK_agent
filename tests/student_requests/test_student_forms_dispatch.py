@@ -21,6 +21,7 @@ from app.skill_runtime.custom_skills import skills
 from app.core.settings import AppSettings
 from app.core.tasks.helpers import reply
 from app.skill_runtime.student_requests import routing as form_routing
+from tests.agent.fake_writer import deciding
 
 
 CASES = (
@@ -34,15 +35,6 @@ CASES = (
 )
 
 
-def test_form_request_precedes_task_agent_and_custom_skills():
-    with patch.object(chat_api.agent, "handle", side_effect=AssertionError("form precedes task agent")), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("form precedes custom skills")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Soạn email hỏi học phí", "session_id": str(uuid4()), "request_id": str(uuid4())})
-    assert response.status_code == 200
-    assert {"type": "student_request_form", "template_id": "tuition"} in response.json()["actions"]
-    assert {"type": "builtin_skill", "skill_id": "student-requests"} in response.json()["actions"]
-
-
 def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
     client = TestClient(app)
     original_import = builtins.__import__
@@ -54,11 +46,7 @@ def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
 
     with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(chat_api.agent, "handle", side_effect=AssertionError("unexpected task agent")), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("unexpected skill router")), \
-         patch.object(chat_api.student_requests, "requested_template", wraps=chat_api.student_requests.requested_template) as choose, \
          patch.object(form_routing, "reply", wraps=form_routing.reply) as make_reply, \
-         patch.object(chat_api.agent, "remember_advisory", wraps=chat_api.agent.remember_advisory) as remember, \
          patch.object(chat_store, "claim_receipt", wraps=chat_store.claim_receipt) as claim, \
          patch.object(chat_store, "put_receipt", wraps=chat_store.put_receipt) as save, \
          patch("builtins.__import__", side_effect=guarded_import), \
@@ -69,7 +57,9 @@ def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
             payload = {"question": question,
                        "session_id": str(uuid5(NAMESPACE_URL, "forms-session-" + name)),
                        "request_id": str(uuid5(NAMESPACE_URL, "forms-request-" + name))}
-            first = client.post("/v1/chat", json=payload)
+            template = {} if expected_template is None else {"template_id": expected_template}
+            with deciding(("open_request_form", {"topic": question, **template})):
+                first = client.post("/v1/chat", json=payload)
             assert first.status_code == 200, name
             stored = chat_store.receipt(payload["session_id"], payload["request_id"])
             replay = client.post("/v1/chat", json=payload)
@@ -78,8 +68,8 @@ def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
             assert chat_store.receipt(payload["session_id"], payload["request_id"]) == stored
             assert {"type": "student_request_form", "template_id": expected_template} in first.json()["actions"]
             assert {"type": "builtin_skill", "skill_id": "student-requests"} in first.json()["actions"]
-        assert choose.call_count == claim.call_count == len(CASES) * 2
-        assert make_reply.call_count == remember.call_count == save.call_count == len(CASES)
+        # A replay reads its receipt: it claims nothing and builds no second card.
+        assert claim.call_count == make_reply.call_count == save.call_count == len(CASES)
 
 
 def test_pending_task_takes_priority_over_form():
@@ -126,8 +116,7 @@ def test_uploaded_same_id_keeps_user_skill_routes(tmp_path):
          patch.object(skills, "SKILL_ROOT", tmp_path / "user-skills"), \
          patch.object(skills, "log_skill_event"), \
          patch.object(AppSettings, "deepseek_api_key", new_callable=PropertyMock, return_value="fake"), \
-         patch("openai.OpenAI", return_value=fake_client), \
-         patch.object(chat_api.agent, "handle", return_value=None):
+         patch("openai.OpenAI", return_value=fake_client):
         client = TestClient(app)
         uploaded = client.post("/v1/skills", content=package.getvalue(),
                                headers={"Content-Type": "application/zip"})
@@ -135,11 +124,12 @@ def test_uploaded_same_id_keeps_user_skill_routes(tmp_path):
         assert client.post("/v1/skills", content=allowed.getvalue(),
                            headers={"Content-Type": "application/zip"}).status_code == 201
         assert client.post("/v1/skills/safe-study-plan/versions/1.0.0/publish", json={}).status_code == 200
-        # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the selector sees it too.
-        with patch.object(chat_api, "select_skills", return_value=(["student-forms"], "user skill")) as select:
+        # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the agent reads it too.
+        run_skill = ("use_user_skill", {"skill_id": "student-forms"})
+        with deciding(run_skill) as decide:
             slashed = client.post("/v1/chat", json={"question": "/skill student-forms explain", "session_id": str(uuid4()), "request_id": str(uuid4())})
-        assert select.call_args.args[0] == "/skill student-forms explain"
-        with patch.object(chat_api, "select_skills", return_value=(["student-forms"], "user skill")):
+        assert decide.call_args.args[0]["goal"] == "/skill student-forms explain"
+        with deciding(run_skill):
             automatic = client.post("/v1/chat", json={"question": "Explain this", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert slashed.status_code == automatic.status_code == 200
         for response in (slashed, automatic):

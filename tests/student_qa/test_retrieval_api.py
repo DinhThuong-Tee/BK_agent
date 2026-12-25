@@ -72,7 +72,7 @@ def test_nothing_found_says_so():
 
 
 def test_the_agent_tool_searches_through_the_skill_and_shows_its_step():
-    assert "search_regulations" in agent_tools.catalog()
+    assert agent_tools.find("search_regulations") is not None
     args = agent_tools.find("search_regulations").arguments(query="đầu ra tiếng anh")
     with patch.object(service, "search", return_value=searched()):
         result = agent_tools.execute_read("search_regulations", args, {}, datetime.now())

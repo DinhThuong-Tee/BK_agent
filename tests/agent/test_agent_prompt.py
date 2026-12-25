@@ -99,13 +99,6 @@ def sent_messages(monkeypatch) -> list:
     return sent
 
 
-def test_flag_off_sends_the_legacy_prompt_with_skills_and_catalog_in_the_context(monkeypatch):
-    system, user = sent_messages(monkeypatch)[0]
-    assert system['content'] == prompt_builder.LEGACY
-    context = json.loads(user['content'])
-    assert {'catalog', 'skills'} <= set(context)
-
-
 def test_flag_on_sends_the_main_path_prompt_and_a_shorter_context(main_path, monkeypatch):
     system, user = sent_messages(monkeypatch)[0]
     assert system['content'].startswith('# Danh tính') and '## Danh mục tool' in system['content']

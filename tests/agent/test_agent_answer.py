@@ -163,14 +163,6 @@ def test_an_empty_answer_stops_the_run_without_pretending(main_path, monkeypatch
     assert state['agent_run']['status'] == 'interrupted'
 
 
-def test_flag_off_finish_still_shows_the_results(monkeypatch):
-    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
-    monkeypatch.setattr(agent_answer, 'compose', lambda *args: pytest.fail('the calendar loop has no answer step'))
-    monkeypatch.setattr(service, 'search', lambda query, mode=None: searched())
-    result, _ = run(monkeypatch, ('search_regulations', {'query': 'đầu ra tiếng anh'}), ('finish', {}))
-    assert result.answer.startswith('Trích từ quy chế:')
-
-
 def test_main_path_limits_come_from_the_settings(main_path, monkeypatch):
     monkeypatch.setattr(agent_runtime, 'settings', dataclasses.replace(agent_runtime.settings, agent_max_steps=2,
                                                                          agent_max_seconds=60))
@@ -261,10 +253,6 @@ def test_out_of_time_and_the_answer_fails_keeps_the_run(main_path, monkeypatch):
     result, state = slow_run(monkeypatch, timetable_step(), read_seconds=125)
     assert result.task_status == 'unavailable' and state['agent_run']['status'] == 'interrupted'
     assert state['agent_run']['trace'][0]['result']
-
-
-def test_flag_off_keeps_the_calendar_loop_limits():
-    assert agent_runtime.limits() == (agent_runtime.MAX_STEPS, agent_runtime.MAX_SECONDS) == (6, 90)
 
 
 class StreamingWriter:
@@ -409,22 +397,7 @@ def test_an_unknown_tool_still_stops(main_path, monkeypatch):
     assert result.task_status == 'needs_information'
 
 
-def test_the_calendar_loop_keeps_the_code_titles(monkeypatch):
-    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
-    decisions = iter([agent_runtime.Decision(tool='ask', arguments={'question': 'Ngày nào?'}, step='Hỏi ngày')])
-    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
-    state = {'pending': None, 'history': []}
-    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'x'))
-    assert [step['title'] for step in steps] == ['Hỏi lại bạn']
-
-
-def test_the_calendar_loop_shows_no_plan(monkeypatch):
-    monkeypatch.setattr(agent_runtime.chat_store, 'put_state', lambda session, state: None)
-    decisions = iter([agent_runtime.Decision(tool='ask', arguments={'question': 'Ngày nào?'}, plan=['Đọc lịch'])])
-    monkeypatch.setattr(agent_runtime, 'decide', lambda context, timeout: next(decisions))
-    state = {'pending': None, 'history': []}
-    _, _, steps = listened(lambda: agent_runtime.run(object(), Intent(action='agent_run'), state, 'session', NOW, 'x'))
-    assert all(step['kind'] != 'plan' for step in steps) and 'plan' not in state['agent_run']
+def test_a_plan_line_is_short():
     with pytest.raises(ValueError):
         agent_runtime.Decision(tool='finish', plan=['x' * 81])
 

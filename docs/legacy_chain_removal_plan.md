@@ -1,8 +1,8 @@
 # Kế hoạch gỡ chuỗi cũ (goal 4, bước 5g còn lại)
 
-Trạng thái: **chờ chủ dự án duyệt**. Chưa gỡ dòng nào. Trước commit gỡ đầu tiên phải có cả hai: chủ dự án duyệt kế hoạch
-này và chạy eval trả phí `scripts/eval_agent_main_path.py --with-model --part both` (mốc cuối cùng có cả hai đường,
-mục R0).
+Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R3 và R7; còn R4–R6, R8. Phạm vi R4/R5 đổi so với bản
+dưới vì `chat/route_hint.py` (thêm ngày 2026-12-25) dùng route từ khóa và `gate.plain_question` trên đường chính,
+xem «Thay đổi phạm vi» trước R4.
 
 Nguồn: [agent_main_path_plan.md](agent_main_path_plan.md) 5e/5g, [optimization_goals.md](optimization_goals.md) goal 4,
 code tại `7499545` (cây làm việc còn thay đổi chưa commit ở `agent/runtime.py`, `agent/tools.py`, `skills/api.py`,
@@ -122,6 +122,18 @@ chỉ còn gọi `service.answer`.
 R3. **Chuyển test sang cờ bật.** `tests/conftest.py` bỏ `AGENT_MAIN_PATH=false`; sửa từng nhóm test theo mục 3, mỗi
 thư mục test một commit nhỏ nếu cần (R3a, R3b…). Code chưa đổi, nên các ca chuyển sang phải pass trên code hiện tại:
 đó là bằng chứng hành vi không mất. Test của chuỗi cũ cần bật cờ tắt tạm thời bằng patch `agent_tools.settings`.
+
+**R3 đã làm (2026-12-25):** `tests/conftest.py` đặt `AGENT_MAIN_PATH=true`. Ca hành vi chuyển sang đường chính
+(model giả chọn tool; test lịch và hồ sơ học tập đặt ý định qua `main_path.turn_intent`); ca chỉ kiểm vòng lịch cũ,
+route từ khóa trong `/v1/chat`, bộ chọn user skill và cờ tắt được xóa. Ba việc chuỗi cũ làm mà đường chính (mặc định
+của app từ 2026-12-08) không làm, nên các ca đó không có ca thay:
+1. Thẻ mẫu đơn sau một câu hỏi quy chế không còn ghi «Căn cứ từ câu trả lời trước» và không mang trích dẫn đó.
+2. Câu hỏi nối tiếp lấy câu quy chế của lượt liền trước, không neo vào câu gốc của chuỗi câu nối tiếp.
+3. Một lượt chỉ chạy một user skill; bộ chọn cũ có thể gộp hai.
+
+**Thay đổi phạm vi (2026-12-25):** giữ `chat/dispatcher.py`, `Route`/`Stage`/`Skill.routes`, các hàm `match*` và
+`tasks/gate.plain_question`: `chat/route_hint.py` dùng chúng để gợi ý skill cho model (không gọi model). R4 chỉ gỡ
+thân chuỗi cũ của `chat()` và bộ chọn user skill; R5 gỡ phần còn lại của `gate.py` nếu không ai dùng.
 
 R4. **Gỡ thân chuỗi cũ của `chat()`, route từ khóa và bộ chọn user skill.** `dispatcher.py`, `Route`/`Stage`,
 `Skill.routes`, `match*`, `skill_router.py`, `follow_up.py` (nếu không còn ai dùng), test của chúng; sửa

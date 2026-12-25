@@ -24,7 +24,10 @@ from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.helpers import reply
 from app.core.tasks.intent_schema import Intent
-from app.skill_runtime.custom_skills import skills as custom_skills
+from app.core.agent import runtime as agent_runtime
+from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
+from app.skill_runtime.student_qa.runtime_service import service
+from tests.student_qa.test_retrieval_api import searched
 
 NOW = datetime(2026, 11, 3, 10, 0, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
 
@@ -90,24 +93,30 @@ def dialogue(tmp_path, monkeypatch):
     def reconstruct():
         agent[0] = TaskAgent()
 
-    def ask_api(text, *, expected_branch, intent=None, project_id=None, session_id=None, selected=()):
+    def ask_api(text, *, expected_branch, project_id=None, session_id=None, user_skill=None):
         request = ChatRequest(question=text, session_id=session_id or session, request_id=uuid4(), project_id=project_id)
         before = len(writes)
         answer = reply('Tư vấn học vụ')
         answer.retrieval.linear = True
+
+        def decide(context, timeout):
+            if user_skill:
+                return agent_runtime.Decision(tool='use_user_skill', arguments={'skill_id': user_skill})
+            if context['observations']:
+                return agent_runtime.Decision(tool='finish', arguments={})
+            return agent_runtime.Decision(tool='search_regulations', arguments={'query': text})
+
         with ExitStack() as stack:
             stack.enter_context(patch.object(chat_api, 'require_local_json'))
             stack.enter_context(patch.object(chat_api, 'agent', agent[0]))
             stack.enter_context(patch.object(chat_api.project_store, 'project_for_session', return_value=None))
             stack.enter_context(patch.object(chat_api.project_store, 'bind_session'))
-            skill = stack.enter_context(patch.object(custom_skills, 'execute_skills', return_value=reply('Skill')))
+            stack.enter_context(patch.object(user_skill_tools, 'enabled_skill_metadata', return_value=[{'id': 'study-plan'}]))
+            skill = stack.enter_context(patch.object(user_skill_tools, 'execute_skills', return_value=reply('Skill')))
             project = stack.enter_context(patch.object(chat_api.project_advisor, 'answer', return_value=reply('Dự án')))
-            advisor = stack.enter_context(patch.object(chat_api.service, 'answer', return_value=answer))
-            stack.enter_context(patch.object(chat_api, 'select_skills', return_value=(list(selected), 'test')))
-            stack.enter_context(patch.object(chat_api, 'keyword_routes', return_value=()))
-            stack.enter_context(patch.object(chat_api.student_requests, 'requested_template', return_value=None))
-            if intent is not None:
-                stack.enter_context(patch.object(task_intents, 'extract', return_value=intent))
+            stack.enter_context(patch.object(service, 'search', return_value=searched()))
+            advisor = stack.enter_context(patch.object(service, 'answer_searched', return_value=answer))
+            stack.enter_context(patch.object(agent_runtime, 'decide', side_effect=decide))
             response = chat_api.chat(request, None)
         actual = 'user_skill' if skill.called else ('project' if project.called else ('advisory' if advisor.called else 'other'))
         if log_path := os.getenv('BK_ROUTING_EVAL_LOG'):
@@ -293,8 +302,7 @@ def test_asked_back_rule_reading_keeps_a_pending_draft(dialogue):
 @pytest.mark.parametrize('title', TITLES)
 def test_academic_interruption_preserves_pending_and_can_confirm(dialogue, title):
     draft_id = dialogue.create(title)
-    response = dialogue.ask_api('Điều kiện tốt nghiệp là gì?', expected_branch='advisory',
-                                intent=Intent(action='advisory', query='Điều kiện tốt nghiệp là gì?'))
+    response = dialogue.ask_api('Điều kiện tốt nghiệp là gì?', expected_branch='advisory')
     assert 'bản nháp' in response.answer.lower()
     assert chat_store.get_state(str(dialogue.session))['pending']['id'] == draft_id
     assert dialogue.ask('ok', draft_id=draft_id, expected_branch='confirm', expect_write=True).task_status == 'done'
@@ -303,10 +311,9 @@ def test_academic_interruption_preserves_pending_and_can_confirm(dialogue, title
 
 @pytest.mark.parametrize('title', TITLES)
 def test_user_skill_interrupt_preserves_pending_and_can_confirm(dialogue, title):
-    # «/skill <id>» is gone (owner, 2026-12-11): the selector picks the user skill from the plain request.
+    # «/skill <id>» is gone (owner, 2026-12-11): the agent picks the user skill for the plain request.
     draft_id = dialogue.create(title)
-    response = dialogue.ask_api('Giúp tôi lập kế hoạch ôn thi', expected_branch='user_skill', selected=['study-plan'],
-                                intent=Intent(action='advisory', query='Giúp tôi lập kế hoạch ôn thi'))
+    response = dialogue.ask_api('Giúp tôi lập kế hoạch ôn thi', expected_branch='user_skill', user_skill='study-plan')
     assert response.answer.startswith('Skill')
     assert chat_store.get_state(str(dialogue.session))['pending']['id'] == draft_id
     assert dialogue.ask('ok', draft_id=draft_id, expected_branch='confirm', expect_write=True).task_status == 'done'
@@ -345,8 +352,7 @@ def test_missing_hour_then_advisory_keeps_draft(dialogue, title):
     missing = Intent(action='calendar_add', continuation=False, events=[{'title': title, 'day': '2026-11-04'}])
     assert dialogue.ask('Tạo lịch ngày mai', intent=missing, expected_branch='calendar_add').task_status == 'needs_information'
     old_id = chat_store.get_state(str(dialogue.session))['pending']['id']
-    response = dialogue.ask_api('Điều kiện tốt nghiệp là gì?', expected_branch='advisory',
-                                intent=Intent(action='advisory', query='Điều kiện tốt nghiệp là gì?'))
+    response = dialogue.ask_api('Điều kiện tốt nghiệp là gì?', expected_branch='advisory')
     assert 'bản nháp' in response.answer.lower()
     state = chat_store.get_state(str(dialogue.session))
     assert state['pending']['id'] == old_id

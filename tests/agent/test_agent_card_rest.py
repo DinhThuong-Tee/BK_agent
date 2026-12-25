@@ -91,10 +91,6 @@ def test_which_messages_ask_for_the_rest(flag):
     assert not rest.asked_for(REST, {})
 
 
-def test_flag_off_has_no_rest():
-    assert not rest.asked_for(REST, {'status': 'completed', 'trace': [{'tool': 'compose_message', 'result': {}}]})
-
-
 def test_a_question_and_a_form_in_one_message_get_both(client, flag, monkeypatch):
     regulations(monkeypatch)
     decide(monkeypatch, SEARCH, FORM)

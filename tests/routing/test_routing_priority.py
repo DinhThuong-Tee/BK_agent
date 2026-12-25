@@ -85,50 +85,6 @@ def test_pending_task_is_considered_before_manager_or_form():
     form.assert_not_called()
 
 
-def test_advisory_interrupt_reminds_user_and_keeps_pending():
-    request = ChatRequest(question='Điều kiện tốt nghiệp là gì?', session_id=uuid4(), request_id=uuid4())
-    pending = {'id': str(uuid4()), 'intent': {'action': 'calendar_add'}, 'awaiting_confirmation': True}
-    result = reply('Điều kiện học vụ')
-    result.retrieval.linear = True
-    with patch.object(chat_api, 'require_local_json'), \
-         patch.object(chat_api.project_store, 'project_for_session', return_value=None), \
-         patch.object(chat_api.chat_store, 'get_state', return_value={'pending': pending}), \
-         patch.object(chat_api.agent, 'handle', return_value=None) as handle, \
-         patch.object(chat_api.agent, 'advisory_question', return_value=request.question), \
-         patch.object(chat_api.agent, 'remember_advisory'), \
-         patch.object(chat_api, 'keyword_routes', return_value=()), \
-         patch.object(chat_api.student_requests, 'requested_template', return_value=None), \
-         patch.object(chat_api, 'select_skills', return_value=([], 'test')), \
-         patch.object(chat_api.service, 'answer', return_value=result):
-        response = chat_api.chat(request, None)
-    assert response.answer.startswith('Điều kiện học vụ')
-    assert 'bản nháp' in response.answer.lower() and 'chờ' in response.answer.lower()
-    assert pending['awaiting_confirmation']
-    handle.assert_called_once()
-
-
-def test_offline_academic_question_preserves_real_pending_draft():
-    now = datetime(2026, 11, 3, 10, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
-    request = ChatRequest(question='Điều kiện tốt nghiệp là gì?', session_id=uuid4(), request_id=uuid4())
-    pending = {'id': str(uuid4()), 'intent': {'action': 'calendar_add'}, 'awaiting_confirmation': True,
-               'expires_at': (now + timedelta(minutes=15)).isoformat()}
-    chat_api.chat_store.put_state(str(request.session_id), {'pending': pending, 'history': [], 'listed': []})
-    result = reply('Điều kiện học vụ')
-    result.retrieval.linear = True
-    with patch.object(chat_api, 'require_local_json'), \
-         patch.object(chat_api.project_store, 'project_for_session', return_value=None), \
-         patch('app.core.tasks.task_agent.now_local', return_value=now), \
-         patch.object(task_intents, 'settings', SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)), \
-         patch.object(chat_api, 'keyword_routes', return_value=()), \
-         patch.object(chat_api.student_requests, 'requested_template', return_value=None), \
-         patch.object(chat_api, 'select_skills', return_value=([], 'test')), \
-         patch.object(chat_api.service, 'answer', return_value=result):
-        response = chat_api.chat(request, None)
-    assert response.answer.startswith('Điều kiện học vụ')
-    assert 'bản nháp' in response.answer.lower()
-    assert chat_api.chat_store.get_state(str(request.session_id))['pending'] == pending
-
-
 def test_duplicate_project_request_is_claimed_before_advisor_runs():
     request = ChatRequest(question='Giải thích đạo hàm', project_id=uuid4(), session_id=uuid4(), request_id=uuid4())
     entered, release = Event(), Event()
@@ -169,25 +125,6 @@ def test_failed_project_read_can_retry_same_request_id():
         result = chat_api.chat(request, None)
     assert result.answer == 'đã thử lại'
     assert advisor.call_count == 2
-
-
-def test_failed_rag_read_can_retry_same_request_id():
-    request = ChatRequest(question='Điều kiện tốt nghiệp?', session_id=uuid4(), request_id=uuid4())
-    good = reply('đã thử lại')
-    good.retrieval.linear = True
-    with patch.object(chat_api, 'require_local_json'), \
-         patch.object(chat_api.project_store, 'project_for_session', return_value=None), \
-         patch.object(chat_api.agent, 'handle', return_value=None), \
-         patch.object(chat_api.agent, 'advisory_question', return_value=request.question), \
-         patch.object(chat_api, 'keyword_routes', return_value=()), \
-         patch.object(chat_api.student_requests, 'requested_template', return_value=None), \
-         patch.object(chat_api, 'select_skills', return_value=([], 'test')), \
-         patch.object(chat_api.service, 'answer', side_effect=[RuntimeError('offline'), good]) as answer:
-        with pytest.raises(RuntimeError):
-            chat_api.chat(request, None)
-        result = chat_api.chat(request, None)
-    assert result.answer == 'đã thử lại'
-    assert answer.call_count == 2
 
 
 def test_two_distinct_requests_in_same_session_do_not_run_concurrently():

@@ -33,10 +33,6 @@ def run(monkeypatch, decisions, goal='Đăng ký giúp mình', image_text=''):
     return result, state
 
 
-def test_the_tools_are_offered_only_on_the_main_path():
-    assert agent_tools.find('draft_registration') is None and agent_tools.find('open_request_form') is None
-
-
 def test_a_course_registration_waits_in_the_task_agent(main_path, monkeypatch):
     # "Đăng ký học phần" on ctt-sis is drafted like a class: ctt-sis is opened only after «Cho phép một lần».
     opened = []
@@ -93,10 +89,6 @@ MESSAGE = {'subject': 'Xin hẹn gặp', 'body': 'Kính gửi thầy,\n\nEm xin 
 def message_card(result):
     [card] = [action for action in result.actions if action['type'] == 'student_message_draft']
     return card
-
-
-def test_compose_message_is_offered_only_on_the_main_path():
-    assert agent_tools.find('compose_message') is None
 
 
 def test_the_message_card_opens_and_nothing_waits(main_path, monkeypatch):

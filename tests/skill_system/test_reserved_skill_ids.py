@@ -13,6 +13,7 @@ from skills.registry import BUILTIN_IDS
 from app.main import app
 from skills import registry
 from uuid import uuid4
+from tests.agent.fake_writer import deciding
 
 
 def package(skill_id: str) -> bytes:
@@ -62,7 +63,7 @@ def test_non_reserved_valid_zip_is_still_accepted(tmp_path):
 
 
 def test_existing_folder_with_reserved_id_keeps_the_user_skill_path(tmp_path):
-    """A hand-placed folder that predates reservation still runs when the selector picks it, only as a user skill
+    """A hand-placed folder that predates reservation still runs when the agent picks it, only as a user skill
     («/skill <id>» is gone, owner 2026-12-11).
 
     Kept from the removed trusted registry tests: it may answer as a user skill (text only), but it can never
@@ -70,7 +71,6 @@ def test_existing_folder_with_reserved_id_keeps_the_user_skill_path(tmp_path):
     """
     from types import SimpleNamespace
     from unittest.mock import PropertyMock
-    from app.core.chat import api as chat_api
     from app.core.settings import AppSettings
     root = tmp_path / "user-skills"
     folder = root / "study-projects"
@@ -89,9 +89,7 @@ def test_existing_folder_with_reserved_id_keeps_the_user_skill_path(tmp_path):
          patch.object(skills, "log_skill_event"), \
          patch.object(AppSettings, "deepseek_api_key", new_callable=PropertyMock, return_value="fake"), \
          patch("openai.OpenAI", return_value=fake_client), \
-         patch.object(chat_api.agent, "remember_advisory"), \
-         patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "select_skills", return_value=(["study-projects"], "test")):
+         deciding(("use_user_skill", {"skill_id": "study-projects"})):
         response = TestClient(app).post("/v1/chat", json={"question": "Giải thích đoạn này giúp mình", "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200
     assert response.json()["answer"] == "Legacy user response"

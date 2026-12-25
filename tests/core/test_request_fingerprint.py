@@ -11,6 +11,7 @@ from app import chat_store
 from app.core.chat import api as chat_api
 from app.schemas import ChatRequest, RetrievalMode
 from app.core.tasks.helpers import reply
+from tests.agent.fake_writer import deciding, writing
 
 
 def test_default_fingerprint_remains_compatible_with_existing_receipts():
@@ -35,20 +36,13 @@ def test_same_request_id_with_different_mode_is_not_replayed(tmp_path):
     session, request_id = uuid4(), uuid4()
     first = ChatRequest(question='Điều kiện tốt nghiệp?', session_id=session, request_id=request_id, mode=RetrievalMode.LINEAR)
     second = first.model_copy(update={'mode': RetrievalMode.LOCAL})
-    result = reply('nguồn')
-    result.retrieval.linear = True
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
          patch.object(chat_store, 'postgres_url', return_value=''), \
          patch.object(chat_api, 'require_local_json'), \
          patch.object(chat_api.project_store, 'project_for_session', return_value=None), \
-         patch.object(chat_api.agent, 'handle', return_value=None), \
-         patch.object(chat_api.agent, 'advisory_question', return_value=first.question), \
-         patch.object(chat_api, 'keyword_routes', return_value=()), \
-         patch.object(chat_api.student_requests, 'requested_template', return_value=None), \
-         patch.object(chat_api, 'select_skills', return_value=([], 'test')), \
-         patch.object(chat_api.service, 'answer', return_value=result) as answer:
+         deciding(('finish', {})) as decide, writing('nguồn'):
         assert chat_api.chat(first, None).answer == 'nguồn'
         with pytest.raises(HTTPException) as error:
             chat_api.chat(second, None)
     assert error.value.status_code == 409
-    answer.assert_called_once()
+    decide.assert_called_once()

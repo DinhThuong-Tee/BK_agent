@@ -206,29 +206,6 @@ def test_an_attachment_is_shown_to_the_answer_model_redacted_and_never_searched(
     assert "hust123" not in prompts[0] and "x" * 4001 not in prompts[0]
 
 
-def test_the_document_reader_badge_marks_an_attachment_actually_used():
-    from uuid import uuid4
-    seen = []
-    made_by = []
-
-    class Service:
-        def answer(self, question, mode, previous, attachment=None):
-            seen.append(attachment)
-            return answer("Trả lời.").model_copy(update={"generated_by": made_by[-1]})
-    request = {"question": "Quy định trong tệp này nói gì?", "session_id": str(uuid4()), "request_id": str(uuid4()),
-               "attachment_id": str(uuid4())}
-    # The grounded fallback never reads the file, so it gets no badge (review F047); an expired file is said so.
-    for stored, generated_by, badge, note in (("Nội dung tệp", "deepseek", True, None),
-                                              ("Nội dung tệp", "grounded-fallback", False, "chưa đọc được tệp"),
-                                              (None, "deepseek", False, "đã hết hạn")):
-        made_by.append(generated_by)
-        with patch.object(chat_api, "service", Service()), patch.object(chat_api, "select_skills", return_value=([], "")),              patch.object(agent, "handle", return_value=None), patch.object(agent, "remember_advisory"),              patch.object(chat_api, "claim_advisory_request", return_value=None),              patch.object(chat_api.chat_store, "attachment_text", return_value=stored):
-            body = TestClient(app).post("/v1/chat", json={**request, "request_id": str(uuid4())}, headers=HEADERS).json()
-        assert ({"type": "builtin_skill", "skill_id": "document-reader"} in body["actions"]) is badge
-        assert (note in body["answer"]) if note else "Lưu ý" not in body["answer"]
-    assert seen == ["Nội dung tệp", "Nội dung tệp", None]
-
-
 def test_a_question_about_the_file_is_answered_from_it_without_a_regulation(monkeypatch):
     # T-DOC-01/04: the file was labelled "không dùng làm nguồn", and with no matching regulation the answer was a 404.
     monkeypatch.setenv("DEEPSEEK_API_KEY", "test-key")

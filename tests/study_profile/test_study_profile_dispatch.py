@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
+from app.core.chat import main_path
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import course_checks
 from app.main import app
@@ -56,7 +56,7 @@ def test_academic_status_and_registration_checklist(tmp_path, status):
     with patch.object(private_graph, "DB_PATH", tmp_path / "graph.sqlite3"), \
          patch.object(chat_store, "DB_PATH", tmp_path / "chat.sqlite3"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+         patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW):
         seed_academic(status)
@@ -83,7 +83,7 @@ def test_schedule_status_boundary(tmp_path, start, end, expected):
     with patch.object(private_graph, "DB_PATH", tmp_path / "graph.sqlite3"), \
          patch.object(chat_store, "DB_PATH", tmp_path / "chat.sqlite3"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+         patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW), \
          patch("app.skill_runtime.personal_calendar.task_calendar.now_local", return_value=NOW), \
@@ -105,7 +105,7 @@ def test_missing_schedule_data_is_never_reported_as_clear(tmp_path):
     with patch.object(private_graph, "DB_PATH", tmp_path / "graph.sqlite3"), \
          patch.object(chat_store, "DB_PATH", tmp_path / "chat.sqlite3"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+         patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
          patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
          patch("app.core.tasks.task_agent.now_local", return_value=NOW), \
          patch("app.skill_runtime.personal_calendar.task_calendar.now_local", return_value=NOW):

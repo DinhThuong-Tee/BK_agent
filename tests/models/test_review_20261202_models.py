@@ -11,16 +11,19 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
+from app.core.agent import runtime as agent_runtime
 from app.core.chat import api as chat_api
 from app.core.models import llm
 from app.core.models import client as routed_client
 from app.core.models import router as model_router
 from app.core.tasks.helpers import reply
 from app.main import app
+from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
 from app.skill_runtime.custom_skills import skills
 from mcp_servers.services.document_reader import ocr
 from app.skill_runtime.study_projects import project_advisor
 from uuid import uuid4
+from tests.agent.fake_writer import deciding
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32
 
@@ -130,17 +133,14 @@ def test_user_skill_in_env_mode_still_needs_the_env_key(skill, monkeypatch):
 @pytest.mark.parametrize("status", ["unavailable", "needs_information"])
 def test_a_chosen_skill_that_cannot_run_is_told_to_the_student(status):
     failed = reply("Model chưa xử lý được skill lúc này. Chưa có hành động nào được thực hiện.", status)
-    with patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "keyword_routes", return_value=()), \
-         patch.object(chat_api.student_requests, "requested_template", return_value=None), \
-         patch.object(chat_api, "select_skills", return_value=(["study-plan"], "user skill")), \
-         patch.object(skills, "execute_skills", return_value=failed), \
-         patch.object(chat_api.service, "answer", side_effect=AssertionError("no silent regulations answer")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Lập kế hoạch ôn thi giúp mình", "session_id": str(uuid4()), "request_id": str(uuid4())})
+    with patch.object(user_skill_tools, "enabled_skill_metadata", return_value=[{"id": "study-plan"}]), \
+         patch.object(user_skill_tools, "execute_skills", return_value=failed), \
+         deciding(("use_user_skill", {"skill_id": "study-plan"})), \
+         patch.object(chat_api.service, "answer_searched", side_effect=AssertionError("no silent regulations answer")):
+        response = TestClient(app).post("/v1/chat", json={"question": "Lập kế hoạch ôn thi giúp mình",
+                                                          "session_id": str(uuid4()), "request_id": str(uuid4())})
     assert response.status_code == 200
-    answer = response.json()["answer"]
-    assert "`study-plan`" in answer and "chưa chạy được" in answer and "Model chưa xử lý được skill" in answer
-    assert "/hoi" in answer
+    assert "Model chưa xử lý được skill" in response.json()["answer"]
 
 
 # --- item 3: reading an image -------------------------------------------------------------------------------------
@@ -219,6 +219,7 @@ def test_the_regulations_answer_without_any_model_stops(on, monkeypatch):
 
 import json as _json
 from uuid import uuid4
+from tests.agent.fake_writer import deciding
 
 import httpx
 import openai
@@ -245,11 +246,13 @@ class Failing:
 
 @pytest.fixture
 def regulations_only():
-    """Straight to the regulations answer: no task agent, keyword route or user skill in front of it."""
-    with patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "keyword_routes", return_value=()), \
-         patch.object(chat_api.student_requests, "requested_template", return_value=None), \
-         patch.object(chat_api, "select_skills", return_value=([], "")):
+    """Straight to the regulations answer: the agent searches, then finishes."""
+    def decide(context, timeout):
+        if context["observations"]:
+            return agent_runtime.Decision(tool="finish", arguments={})
+        return agent_runtime.Decision(tool="search_regulations", arguments={"query": "điều kiện xét tốt nghiệp"})
+
+    with patch.object(agent_runtime, "decide", side_effect=decide):
         yield
 
 

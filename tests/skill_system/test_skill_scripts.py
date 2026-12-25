@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.skill_runtime.custom_skills import sandbox, skills
 from app.skill_runtime.custom_skills.skill_package import input_errors, schema_problem
+from tests.agent.fake_writer import deciding
 
 INSTALLED = Path(__file__).resolve().parents[2] / "data" / "python-wasi"
 needs_runtime = pytest.mark.skipif(not (INSTALLED / sandbox.VERSION / "python.wasm").is_file(),
@@ -311,13 +312,12 @@ def test_a_script_blocked_in_a_host_call_is_killed(runtime, monkeypatch):
     assert go(SUM, {"so": [4]}).status == "ok"
 
 
-def test_the_chat_returns_the_card_when_the_selector_picks_the_skill(client):
-    # «/skill <id>» is gone (owner, 2026-12-11): the user-skill selector is the way into the skill.
+def test_the_chat_returns_the_card_when_the_agent_runs_the_skill(client):
+    # «/skill <id>» is gone (owner, 2026-12-11): the agent's use_user_skill tool is the way into the skill.
     install(client)
     with patch("app.core.models.llm.model_ready", return_value=True), patch("app.core.models.llm.make_client"), \
          patch("app.core.models.llm.first_answer", return_value=('{"run_script": "cong", "input": {"so": [2, 3]}}', None)), \
-         patch("app.core.chat.api.agent.handle", return_value=None), \
-         patch("app.core.chat.api.select_skills", return_value=(["so-hoc"], "test")) as select, \
+         deciding(("use_user_skill", {"skill_id": "so-hoc"})), \
          patch.object(sandbox, "run") as run:
         response = client.post("/v1/chat", json={"question": "Cộng giúp mình 2 và 3",
                                                  "session_id": "22222222-2222-4222-8222-222222222222",
@@ -325,5 +325,4 @@ def test_the_chat_returns_the_card_when_the_selector_picks_the_skill(client):
     assert response.status_code == 200, response.text
     card = next(action for action in response.json()["actions"] if action["type"] == "script_run")
     assert card["input"] == {"so": [2, 3]} and card["skill_name"] == "Số học"
-    select.assert_called_once()
     run.assert_not_called()

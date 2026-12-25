@@ -56,10 +56,6 @@ def test_tools_with_a_twin_carry_the_servers_name(main_path):
     assert agent_tools.skill_tool('read_schedule') is agent_tools.skill_tool(full('read_schedule'))
 
 
-def test_legacy_path_keeps_the_plain_names():
-    assert not any(name.startswith('mcp__') for name in agent_tools.catalog())
-
-
 def test_plain_reads_run_on_the_server_and_the_rest_in_process(main_path):
     tools = agent_tools.skill_tools()
     assert {plain(name) for name, tool in tools.items() if _on_server(tool)} == ON_SERVER

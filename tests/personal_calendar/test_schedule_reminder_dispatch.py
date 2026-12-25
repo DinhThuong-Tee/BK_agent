@@ -14,6 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import chat_store
+from app.core.chat import main_path
 from app.core.tasks import intents as task_intents
 from app.skill_runtime.connections import google_calendar
 from app.skill_runtime.personal_calendar import calendar_store
@@ -87,7 +88,7 @@ def test_local_read_clock_edges_state_and_receipt(tmp_path, now):
              patch.object(chat_store, "postgres_url", return_value=""), \
              patch.object(private_graph, "DB_PATH", tmp_path / f"graph.sqlite3"), \
              patch.object(calendar_store, "DB_PATH", tmp_path / f"calendar.sqlite3"), \
-             patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+             patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
              patch("app.core.tasks.task_agent.DEFAULT_CALENDAR_PROVIDER", "local"), \
              patch("app.core.tasks.task_agent.now_local", return_value=now), \
              patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
@@ -115,7 +116,7 @@ def test_preview_saves_no_event_before_confirm(tmp_path, provider, now):
              patch.object(chat_store, "postgres_url", return_value=""), \
              patch.object(private_graph, "DB_PATH", tmp_path / f"graph-{provider}.sqlite3"), \
              patch.object(calendar_store, "DB_PATH", tmp_path / f"calendar-{provider}.sqlite3"), \
-             patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+             patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
              patch("app.core.tasks.task_agent.now_local", return_value=now), \
              patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
              patch.object(calendar_store, "save_events", side_effect=AssertionError("saved before chốt")), \
@@ -152,7 +153,7 @@ def test_google_read_never_saves_token(tmp_path):
              patch.object(google_calendar, "TOKEN_FILE", token), \
              patch.object(google_calendar, "read_calendar", side_effect=fake_read) as read, \
              patch.object(google_calendar, "save_credentials", side_effect=AssertionError("token write")), \
-             patch.object(task_intents, "extract", return_value=intent.model_copy(deep=True)), \
+             patch.object(main_path, "turn_intent", return_value=intent.model_copy(deep=True)), \
              patch("app.core.tasks.task_agent.now_local", return_value=now), \
              patch("app.core.tasks.task_agent.uuid4", return_value=TASK_ID), \
              no_external_calls():

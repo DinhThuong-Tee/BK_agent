@@ -5,10 +5,13 @@ from uuid import uuid4
 import pytest
 
 from app import chat_store
+from app.core.agent import runtime as agent_runtime
 from app.core.chat import api as chat_api
 from app.core.tasks.helpers import reply
 from app.schemas import ChatRequest
 from app.core.chat import follow_up
+from app.skill_runtime.student_qa.runtime_service import service
+from tests.student_qa.test_retrieval_api import searched
 
 FOLLOW_UPS = [
     "Còn K67 thì sao?",
@@ -51,31 +54,32 @@ def test_previous_for_needs_a_stored_topic():
     assert follow_up.previous_for("Còn K67 thì sao?", "Chuẩn ngoại ngữ K68") == "Chuẩn ngoại ngữ K68"
 
 
-def test_chat_passes_previous_topic_and_keeps_it_anchored(tmp_path):
+def test_the_agent_answers_a_follow_up_in_the_frame_of_the_question_before(tmp_path):
     session = uuid4()
-    result = reply("nguồn")
-    result.retrieval.linear = True
     calls = []
 
-    def answer(question, mode, previous=None):
+    def answer_searched(question, searched_result, previous=None, attachment=None):
         calls.append((question, previous))
-        return result.model_copy(deep=True)
+        result = reply("nguồn")
+        result.retrieval.linear = True
+        return result
+
+    def decide(context, timeout):
+        if context["observations"]:
+            return agent_runtime.Decision(tool="finish", arguments={})
+        return agent_runtime.Decision(tool="search_regulations", arguments={"query": context["goal"]})
 
     with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
          patch.object(chat_api, "require_local_json"), \
          patch.object(chat_api.project_store, "project_for_session", return_value=None), \
-         patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "keyword_routes", return_value=()), \
-         patch.object(chat_api.student_requests, "requested_template", return_value=None), \
-         patch.object(chat_api, "select_skills", return_value=([], "test")), \
-         patch.object(chat_api.service, "answer", side_effect=answer):
-        for question in ("Chuẩn ngoại ngữ K68 là gì?", "Còn K67 thì sao?", "Còn K66 thì sao?",
-                         "Học phí bao nhiêu?"):
+         patch.object(agent_runtime, "decide", side_effect=decide), \
+         patch.object(service, "search", lambda query, mode=None: searched()), \
+         patch.object(service, "answer_searched", side_effect=answer_searched):
+        for question in ("Chuẩn ngoại ngữ K68 là gì?", "Còn K67 thì sao?", "Học phí bao nhiêu?"):
             chat_api.chat(ChatRequest(question=question, session_id=session, request_id=uuid4()), None)
     assert calls == [
         ("Chuẩn ngoại ngữ K68 là gì?", None),
         ("Còn K67 thì sao?", "Chuẩn ngoại ngữ K68 là gì?"),
-        ("Còn K66 thì sao?", "Chuẩn ngoại ngữ K68 là gì?"),   # anchored, not chained
         ("Học phí bao nhiêu?", None),
     ]

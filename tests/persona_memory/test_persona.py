@@ -194,13 +194,11 @@ def test_a_greeting_the_model_cannot_answer_stops_the_turn_with_the_reason():
 
 
 def test_a_greeting_with_a_question_still_goes_to_the_regulations(client):
-    from tests.chat.test_chat_commands import reply_with_sources
+    from tests.agent.fake_writer import deciding, writing
     body = {"question": "chào bạn, điều kiện tốt nghiệp là gì?", "session_id": str(uuid4()), "request_id": str(uuid4())}
-    with patch.object(chat_api, "select_skills", return_value=([], "none")), \
-         patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api.service, "answer", return_value=reply_with_sources()) as answer:
+    with deciding(("finish", {})) as decide, writing():
         client.post("/v1/chat", json=body)
-    assert answer.called
+    assert decide.called
 
 
 def test_a_user_skill_answer_gets_the_persona_prompt(monkeypatch):

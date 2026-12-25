@@ -13,6 +13,7 @@ from app.core.agent import tools as agent_tools
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.task_agent import TaskAgent
 from skills import registry
+from tests.agent.fake_writer import writing
 
 NOW = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
 
@@ -74,13 +75,11 @@ def test_the_loop_lists_skills_reads_one_and_does_not_show_it_to_the_student(tmp
 
     session, state = str(uuid4()), {'pending': None, 'history': []}
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
-         patch.object(agent_runtime, 'decide', side_effect=decide):
+         patch.object(agent_runtime, 'decide', side_effect=decide), writing('Bạn muốn lập kế hoạch cho những môn nào?'):
         result = agent_runtime.run(TaskAgent(), Intent(action='agent_run'), state, session, NOW, 'Lập kế hoạch ôn thi.')
-    assert {item['id'] for item in contexts[0]['skills']} >= {'personal-calendar', 'student-qa'}
     observation = contexts[1]['observations'][-1]
     assert observation['tool'] == 'skill_view' and 'Các bước' in observation['result']['content']
     assert 'Các bước' not in result.answer and 'Dữ liệu đồ thị' not in result.answer
-    assert result.task_status == 'needs_information'  # nothing read that the student can see
 
 
 def test_step_title_names_the_skill():

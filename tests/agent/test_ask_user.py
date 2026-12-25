@@ -115,9 +115,7 @@ def test_the_tool_refuses_a_bad_card(bad):
         questions.AskUser.model_validate(bad)
 
 
-def test_the_catalogue_offers_ask_user_on_the_main_path_only(monkeypatch):
-    assert 'ask_user' not in agent_tools.catalog() and agent_tools.find('ask_user') is None
-    monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
+def test_the_catalogue_offers_ask_user_instead_of_the_plain_ask():
     catalog = agent_tools.catalog()
     assert 'ask_user' in catalog and 'ask' not in catalog and catalog['ask_user']['terminal']
     assert 'Chỉ hỏi khi thiếu một thông tin thật sự quyết định' in catalog['ask_user']['description']

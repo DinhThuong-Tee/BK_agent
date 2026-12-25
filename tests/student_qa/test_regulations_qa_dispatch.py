@@ -16,11 +16,13 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app import chat_store
-from app.core.chat import api as chat_api
+from app.core.agent import runtime as agent_runtime
+from app.skill_runtime.student_qa import runtime_service
 from app.skill_runtime.custom_skills import skills
 from app.skill_runtime.student_qa.service import StudentAdvisoryService
 from app.core.settings import AppSettings, ROOT
 from scripts.eval_regulations import load_cases
+from tests.agent.fake_writer import deciding
 
 
 def test_74_old_cases_match_response_citations_receipts_and_replay(tmp_path):
@@ -34,15 +36,18 @@ def test_74_old_cases_match_response_citations_receipts_and_replay(tmp_path):
         linear_top_k=6,
     ))
     client = TestClient(app)
+
+    def decide(context, timeout):
+        if context["observations"]:
+            return agent_runtime.Decision(tool="finish", arguments={})
+        return agent_runtime.Decision(tool="search_regulations", arguments={"query": context["goal"][:200]})
+
     with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), \
          patch.object(chat_store, "postgres_url", return_value=""), \
-         patch.object(chat_api, "service", service), \
-         patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "keyword_routes", return_value=()), \
-         patch.object(chat_api.student_requests, "requested_template", return_value=None), \
-         patch.object(chat_api, "select_skills", return_value=([], "test")), \
-         patch.object(service, "_generate", side_effect=lambda question, context, previous=None: ("Fake: " + question, "fake")) as generate, \
-         patch.object(service, "answer", wraps=service.answer) as answer, \
+         patch.object(runtime_service, "service", service), \
+         patch.object(agent_runtime, "decide", side_effect=decide), \
+         patch.object(service, "_generate", side_effect=lambda question, context, *args, **kwargs: ("Fake: " + question, "fake")) as generate, \
+         patch.object(service, "answer_searched", wraps=service.answer_searched) as answer, \
          patch.object(chat_store, "claim_receipt", wraps=chat_store.claim_receipt) as claim, \
          patch.object(chat_store, "put_receipt", wraps=chat_store.put_receipt) as save:
         for case in cases:
@@ -61,7 +66,7 @@ def test_74_old_cases_match_response_citations_receipts_and_replay(tmp_path):
             assert {"type": "builtin_skill", "skill_id": "student-qa"} in first.json()["actions"]
             assert first.json()["citations"], case["id"]
         assert generate.call_count == answer.call_count == 74
-        assert claim.call_count == 148
+        assert claim.call_count == 74  # a replay reads its receipt, it claims nothing
         assert save.call_count == 74
 
 
@@ -97,10 +102,7 @@ def test_uploaded_same_id_stays_on_user_skill_routes(tmp_path):
          patch.object(skills, "log_skill_event"), \
          patch.object(AppSettings, "deepseek_api_key", new_callable=PropertyMock, return_value="fake"), \
          patch("openai.OpenAI", return_value=fake_client), \
-         patch.object(chat_api.agent, "handle", return_value=None), \
-         patch.object(chat_api, "keyword_routes", return_value=()), \
-         patch.object(chat_api.student_requests, "requested_template", return_value=None), \
-         patch.object(chat_api.service, "answer", side_effect=AssertionError("built-in Q&A must not run")):
+         patch.object(runtime_service.service, "answer_searched", side_effect=AssertionError("built-in Q&A must not run")):
         client = TestClient(app)
         uploaded = client.post("/v1/skills", content=package.getvalue(),
                                headers={"Content-Type": "application/zip"})
@@ -108,11 +110,12 @@ def test_uploaded_same_id_stays_on_user_skill_routes(tmp_path):
         assert client.post("/v1/skills", content=allowed.getvalue(),
                            headers={"Content-Type": "application/zip"}).status_code == 201
         assert client.post("/v1/skills/safe-study-plan/versions/1.0.0/publish", json={}).status_code == 200
-        # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the selector sees it too.
-        with patch.object(chat_api, "select_skills", return_value=(["regulations-qa"], "user skill")) as select:
+        # «/skill <id>» is no longer a command (owner, 2026-12-11): it is plain text, so the agent reads it too.
+        run_skill = ("use_user_skill", {"skill_id": "regulations-qa"})
+        with deciding(run_skill) as decide:
             slashed = client.post("/v1/chat", json={"question": "/skill regulations-qa explain", "session_id": str(uuid4()), "request_id": str(uuid4())})
-        assert select.call_args.args[0] == "/skill regulations-qa explain"
-        with patch.object(chat_api, "select_skills", return_value=(["regulations-qa"], "user skill")):
+        assert decide.call_args.args[0]["goal"] == "/skill regulations-qa explain"
+        with deciding(run_skill):
             automatic = client.post("/v1/chat", json={"question": "Explain this", "session_id": str(uuid4()), "request_id": str(uuid4())})
         assert slashed.status_code == automatic.status_code == 200
         for response in (slashed, automatic):

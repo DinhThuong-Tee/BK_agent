@@ -44,15 +44,3 @@ def test_a_user_skill_answer_is_labelled_and_told_not_to_state_school_rules(fake
     system = fake.calls[0]["messages"][0]["content"]
     assert result.generated_by == "user-skill"
     assert "/hoi" in system and "quy định" in system
-
-
-def test_an_auto_selected_skill_that_fails_is_told_to_the_student(client):  # #67, changed by review 2026-12-02
-    # It used to fall through to the regulations answer silently; the student now learns the skill did not run.
-    failed = chat_api.reply("Model chưa xử lý được skill lúc này.", "unavailable")
-    with patch.object(chat_api, "select_skills", return_value=(["plan"], "router")), \
-         patch("app.skill_runtime.custom_skills.skills.execute_skills", return_value=failed), \
-         patch.object(chat_api.service, "answer", return_value=reply_with_sources()) as answer:
-        body = {"question": "Điều kiện tốt nghiệp là gì?", "session_id": str(uuid4()), "request_id": str(uuid4())}
-        result = client.post("/v1/chat", json=body).json()
-    assert not answer.called
-    assert "`plan`" in result["answer"] and "chưa chạy được" in result["answer"] and "/hoi" in result["answer"]

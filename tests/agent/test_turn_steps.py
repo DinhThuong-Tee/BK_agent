@@ -23,6 +23,7 @@ from app.core.progress import Stopped, Turn, checkpoint, report, reporting_to
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
+from tests.agent.fake_writer import writing
 from tests.chat.test_chat_stream import answer, events
 
 
@@ -297,7 +298,7 @@ def test_a_failed_model_keeps_the_run_and_tiep_tuc_goes_on_from_its_reads():
     def decide_again(context, timeout):
         seen.append(context["observations"])
         return agent_runtime.Decision(tool="finish", arguments={})
-    with patch.object(agent_runtime, "decide", side_effect=decide_again), \
+    with patch.object(agent_runtime, "decide", side_effect=decide_again), writing(), \
             patch("app.core.tasks.task_agent.now_local", return_value=datetime.fromisoformat("2026-10-23T12:00:00+07:00")):
         TaskAgent().execute(Intent(action="resume"), state, session)
     assert state["agent_run"]["id"] == run["id"] and state["agent_run"]["status"] == "completed"

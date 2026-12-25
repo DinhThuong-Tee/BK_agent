@@ -29,12 +29,6 @@ def main_path(monkeypatch):
     monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
 
 
-def test_flag_off_offers_the_tools_of_before():
-    assert list(agent_tools.catalog()) == TODAY
-    assert not (MAIN_PATH | MAIN_PATH_DRAFTS) & set(agent_tools.catalog())
-    assert agent_tools.find('read_timetable') is None
-
-
 def test_flag_on_adds_the_main_path_tools(main_path):
     # The tools the server mcp_servers also has carry their sub-server's name, mcp__<server>__<tool>
     # (app/core/agent/mcp_tools.py).
@@ -144,12 +138,11 @@ def test_command_only_skills_offer_tools_only_on_the_main_path():
 
 
 def test_the_calendar_tools_belong_to_personal_calendar():
-    # 5d: the engine keeps only skill_view, ask (ask_user on the main path) and finish; the calendar trio is the skill's (Skill.agent_tools).
+    # 5d: the engine keeps only skill_view, ask (offered as ask_user) and finish; the calendar trio is the skill's (Skill.agent_tools).
     assert set(agent_tools.TOOLS) == {'skill_view', 'ask', 'ask_user', 'finish'}
-    assert 'ask_user' not in agent_tools.catalog() and agent_tools.find('ask_user') is None  # flag off: plain ask
     owners = {tool.name: skill.id for skill in registry.SKILLS for tool in skill.agent_tools}
     assert {owners[name] for name in ('read_schedule', 'find_free_slots', 'draft_calendar')} == {'personal-calendar'}
-    catalog = agent_tools.catalog()
+    catalog = {name.split('__')[-1]: entry for name, entry in agent_tools.catalog().items()}  # mcp__<server>__<tool>
     assert catalog['draft_calendar']['terminal'] and not catalog['find_free_slots']['terminal']
     assert agent_tools.drafts('draft_calendar') and not agent_tools.shows_result('draft_calendar')
     assert agent_tools.render_result('draft_calendar', {'slots': []}) == ''

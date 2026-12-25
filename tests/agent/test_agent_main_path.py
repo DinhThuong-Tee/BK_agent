@@ -83,12 +83,6 @@ def test_a_keyword_message_goes_to_the_agent_not_the_route(client, flag, monkeyp
     assert decide.contexts  # the model chose the form; the keyword route did not
 
 
-def test_flag_off_keeps_the_old_chain(client, monkeypatch):
-    monkeypatch.setattr(agent_runtime, "decide", Decisions())  # any call fails: no steps
-    result = ask(client, "Soạn giúp mình đơn xin bảo lưu", str(uuid4()))
-    assert any(action["type"] == "student_request_form" for action in result["actions"])
-
-
 @pytest.mark.parametrize("ids", [{}, {"session_id": "00000000-0000-4000-8000-000000000001"}])
 def test_without_a_turn_a_message_is_a_regulations_question(client, flag, monkeypatch, ids):
     """No session or no request id (API, eval scripts): the regulations answer with its sources, in code; no keyword
