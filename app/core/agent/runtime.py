@@ -28,6 +28,7 @@ from app.core.memory import tool as memory_tool
 from app.core.models import llm
 from app.core.tasks import memory as task_memory
 from app.core.tasks import intents as task_intents
+from app.core.tasks.advisory_memory import fresh_advisory
 from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core.pii import redact_user_data
 from app.core.skills.api import ToolRetry, ToolStop
@@ -306,7 +307,7 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
                 {key: old.get(key) for key in ('id', 'goal', 'status')}][-8:]
         state['agent_run'] = work
     # The last regulations answer of this chat, for a tool that goes on from it (ToolContext.previous_answer).
-    work['previous_answer'] = {'topic': state.get('advisory_topic'), 'sources': state.get('advisory_sources', [])}
+    work['previous_answer'] = fresh_advisory(state, now)
     started = clock.monotonic()
     persist = lambda: chat_store.put_state(session, state)
     persist()

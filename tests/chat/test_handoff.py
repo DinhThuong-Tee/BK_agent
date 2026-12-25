@@ -1,6 +1,6 @@
 """Handoffs between skills (skill_specs 5 and 7.0 step 10): what one skill just gave is used by the next request,
 so the student does not repeat it. No model: intents are given by hand and the intent model's client is mocked."""
-from datetime import datetime
+from datetime import datetime, timedelta
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -9,6 +9,7 @@ import pytest
 from app.core.agent import run_end
 from app.core.agent import runtime as agent_runtime
 from app.core.chat import api as chat_api
+from app.core.tasks import advisory_memory
 from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.skills.api import Turn
@@ -50,12 +51,12 @@ def test_a_named_template_wins_over_the_earlier_topic():
     assert found.data["template_id"] == ""  # the topic names no procedure: the card lists the templates
 
 
-def run_form(state, arguments):
+def run_form(state, arguments, now=NOW):
     """One agent run that only opens a form card, on a chat in ``state``."""
     agent_runtime.decide, real = (lambda context, timeout: agent_runtime.Decision(tool="open_request_form",
                                                                                   arguments=arguments)), agent_runtime.decide
     try:
-        return agent_runtime.run(TaskAgent(), Intent(action="agent_run"), state, str(uuid4()), NOW,
+        return agent_runtime.run(TaskAgent(), Intent(action="agent_run"), state, str(uuid4()), now,
                                  "Soạn đơn giúp mình", "")
     finally:
         agent_runtime.decide = real
@@ -77,6 +78,44 @@ def test_the_form_card_cites_the_regulations_answer_before_it(monkeypatch):
 
     other = run_form(state, {"template_id": "grade_review"})  # another procedure: that rule is not its ground
     assert "Căn cứ" not in other.answer and not other.citations
+
+
+def test_an_old_regulations_answer_no_longer_names_the_form(monkeypatch):
+    topic = "Muốn bảo lưu thì cần giấy tờ gì?"
+    state = {"pending": None, "history": []}
+    monkeypatch.setattr(run_end.agent_answer, "answering_tool", lambda trace: ("search_regulations", {}))
+    monkeypatch.setattr(run_end.agent_answer, "compose",
+                        lambda *args, **kwargs: reply("Cần đơn.").model_copy(update={"citations": [cited("Điều 17", "Quy chế")]}))
+    run_end.answer({"goal": topic, "trace": []}, state, "", NOW, lambda: None)
+    assert form_template(run_form(state, {}, NOW + timedelta(minutes=30))) == "leave"
+    late = run_form(state, {}, NOW + timedelta(days=3))
+    assert form_template(late) is None and "vừa rồi" not in late.answer and not late.citations  # the templates' list
+    run_end.answer({"goal": "Còn K67 thì sao?", "trace": []}, state, "", NOW + timedelta(days=3), lambda: None)
+    assert state["advisory_topic"] == "Còn K67 thì sao?"  # nor does a follow-up go on from it
+
+
+def test_thanks_keep_the_topic_but_not_its_age(monkeypatch):
+    session, agent, topic = uuid4(), TaskAgent(), "Muốn bảo lưu thì cần giấy tờ gì?"
+    clock = advisory_memory.clock
+    monkeypatch.setattr(clock, "now_local", lambda: NOW)
+    agent.remember_advisory(asked(topic, session),
+                            reply("Cần đơn.").model_copy(update={"citations": [cited("Điều 17", "Quy chế")]}), topic=topic)
+    monkeypatch.setattr(clock, "now_local", lambda: NOW + timedelta(minutes=50))
+    agent.remember_advisory(asked("Cảm ơn bạn", session), reply("Không có gì!"), topic=topic)
+    state = chat_api.chat_store.get_state(str(session))
+    assert advisory_memory.fresh_advisory(state, NOW + timedelta(minutes=50))["topic"] == topic
+    assert advisory_memory.fresh_advisory(state, NOW + timedelta(minutes=70)) == {}
+
+
+def test_the_card_under_an_answer_keeps_the_source_it_names(monkeypatch):
+    card = reply("Căn cứ từ câu trả lời trước: Điều 17.").model_copy(update={"citations": [cited("Điều 17", "Quy chế")]})
+    own = [cited("Điều 20", "Quy chế"), cited("Điều 17", "Quy chế")]
+    monkeypatch.setattr(run_end.agent_answer, "answering_tool", lambda trace: ("search_regulations", {}))
+    for cites, expected in ((own[:1], ["Điều 20", "Điều 17"]), (own, ["Điều 20", "Điều 17"])):
+        monkeypatch.setattr(run_end.agent_answer, "compose", lambda *args, cites=cites, **kwargs:
+                            reply("Tối đa 3 học kỳ.").model_copy(update={"citations": cites}))
+        both = run_end.with_answer({"goal": "Nghỉ tối đa bao nhiêu kỳ, và mở luôn mẫu đơn?", "trace": [{}]}, "", card)
+        assert [citation.article for citation in both.citations] == expected and "Điều 17" in both.answer
 
 
 def test_a_failed_model_keeps_the_waiting_draft_on_the_page():

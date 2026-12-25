@@ -8,7 +8,7 @@ from app.core.agent import read_cache
 from app.core.agent import tools as agent_tools
 from app.core.chat import follow_up
 from app.core.routing_text import has_strong_question
-from app.core.tasks.advisory_memory import keep_advisory
+from app.core.tasks.advisory_memory import fresh_advisory, keep_advisory
 from app.core.tasks.helpers import reply
 
 UNANSWERED = 'Mình chưa soạn được phần trả lời câu hỏi của bạn; hãy hỏi lại riêng câu đó.'
@@ -30,7 +30,8 @@ def answer(work, state, image_text, now, persist, step=None):
     work['status'] = 'completed'
     if agent_answer.answering_tool(work['trace']) is not None:  # a regulations answer: a form asked next cites it
         asked = str(work.get('goal') or '')
-        keep_advisory(state, follow_up.previous_for(asked, state.get('advisory_topic')) or asked, result.citations)
+        earlier = fresh_advisory(state, now).get('topic')
+        keep_advisory(state, follow_up.previous_for(asked, earlier) or asked, result.citations, now)
     persist()
     return result
 
@@ -52,8 +53,11 @@ def with_answer(work, image_text, card):
     except Exception:  # the card is made: it is shown, and the missing part is said (ModelFailed goes to one_turn)
         return card.model_copy(update={'answer': UNANSWERED + '\n\n' + card.answer})
     actions = [*own.actions, *(action for action in card.actions if action not in own.actions)]
+    # The card may name the rule of an earlier answer ("Căn cứ từ câu trả lời trước: Điều 17"): its source stays too.
+    cited = {citation.id for citation in own.citations}
+    citations = [*own.citations, *(citation for citation in card.citations if citation.id not in cited)]
     return own.model_copy(update={'answer': own.answer + '\n\n' + card.answer, 'actions': actions,
-                                  'task_status': card.task_status})
+                                  'citations': citations, 'task_status': card.task_status})
 
 
 def at_limit(work, state, image_text, now, persist, used_up: str, nothing_read: str):

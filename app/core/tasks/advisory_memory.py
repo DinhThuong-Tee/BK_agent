@@ -3,9 +3,11 @@ the exchange in the history and the receipt, the dates it gave (handoff to perso
 (handoff to student-requests: the form card names them) and its topic (a follow-up continues it)."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta
+
 from app import chat_store
-from app.core import progress
-from app.core.settings import TURN_TEXT_LIMIT
+from app.core import clock, progress
+from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core.tasks import intents as task_intents
 from app.core.tasks.session_locks import session_lock
 
@@ -28,10 +30,30 @@ def advisory_sources(citations, limit=3):
     return sources
 
 
-def keep_advisory(state, topic, citations):
+FRESH_MINUTES = 60  # with the read cache off (READ_CACHE_MINUTES=0)
+
+
+def fresh_advisory(state, now):
+    """``{'topic', 'sources'}`` of the chat's last regulations answer while it is as fresh as the reads the next
+    questions may use (READ_CACHE_MINUTES), else ``{}``: a form card said "Theo câu hỏi vừa rồi" of a question three
+    days old (2026-12-25). A topic kept without its time is an old one."""
+    try:
+        at = datetime.fromisoformat(state['advisory_at'])
+    except (KeyError, TypeError, ValueError):
+        return {}
+    if not state.get('advisory_topic') or (at.tzinfo is None) != (now.tzinfo is None):
+        return {}
+    minutes = settings.read_cache_minutes or FRESH_MINUTES
+    if not now - timedelta(minutes=minutes) <= at <= now + timedelta(minutes=5):  # ahead of now: a clock set back
+        return {}
+    return {'topic': state['advisory_topic'], 'sources': state.get('advisory_sources', [])}
+
+
+def keep_advisory(state, topic, citations, now):
     """What an agent run's regulations answer leaves for a form card asked next (``advisory_topic``,
-    ``advisory_sources``), in ``state``, which the caller saves."""
+    ``advisory_sources``, ``advisory_at``), in ``state``, which the caller saves."""
     state['advisory_topic'] = topic[:1000]
+    state['advisory_at'] = now.isoformat()
     sources = advisory_sources(citations)
     if sources:
         state['advisory_sources'] = sources
@@ -62,9 +84,12 @@ class AdvisoryMemoryMixin:
             elif topic != state.get('advisory_topic') or not topic:
                 state.pop('advisory_sources', None)
             if topic:
+                if sources or topic[:1000] != state.get('advisory_topic'):  # "cảm ơn" keeps the topic, not its age
+                    state['advisory_at'] = clock.now_local().isoformat()
                 state['advisory_topic'] = topic[:1000]
             else:
                 state.pop('advisory_topic', None)
+                state.pop('advisory_at', None)
             chat_store.put_state(session, state)
             fingerprint = chat_store.request_fingerprint(request)
             saved = progress.with_steps(response.model_dump(mode='json'))  # the steps shown again with the history
