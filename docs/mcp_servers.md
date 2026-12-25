@@ -184,7 +184,8 @@ thực.
 ## Agent tự tìm MCP server (chủ dự án yêu cầu, 2026-12-25; mặc định tắt)
 
 Bật bằng `MCP_DISCOVERY=true` trong `.env` rồi mở lại app. Khi tắt, hai tool dưới đây không có trong danh mục và prompt
-giữ nguyên bản đã đo. Lý do mặc định tắt: từ khóa tìm kiếm rời khỏi máy, và prompt đổi mà chưa có eval với model.
+giữ nguyên bản đã đo. Lý do mặc định tắt: từ khóa tìm kiếm rời khỏi máy và prompt đổi; bật mặc định hay không là việc chủ
+dự án quyết định.
 
 Khi không tool nào có sẵn làm được một việc công khai (thời tiết, tỷ giá, dịch chữ, tìm bài báo…):
 
@@ -195,6 +196,11 @@ Khi không tool nào có sẵn làm được một việc công khai (thời ti�
      dùng để xếp hạng trên máy.
    - Chỉ giữ server đang hoạt động, Streamable HTTP qua `https` ở tên miền công khai, không đòi header nào (tức không cần
      tài khoản), và mô tả không có mẫu chèn lệnh. Server ghi giá tiền bị trừ điểm; server ghi phủ toàn cầu được cộng.
+   - Tool ghi giá của lần gọi (tiền, USDC, x402, credits, gói thuê bao) bị loại, kể cả khi chỉ lời giới thiệu của server
+     ghi giá; tool mở đầu bằng «Free» được giữ (`registry.charges`). Số tiền không phải giá («lệnh tới $10,000», «0
+     credits», «one ticker per call») không tính. Luật dựng trên mô tả của 2.188 tool thật trong registry.
+   - Việc cần tiền Việt thì server chỉ lấy tỷ giá ECB bị loại (`registry.covers`): bảng tỷ giá hằng ngày của ECB có 30 đồng
+     tiền kể cả euro, không có VND (kiểm ngày 2026-12-25). Server nhắc VND hoặc nhiều ngân hàng trung ương được giữ.
    - App đọc `tools/list` của 6 server hợp nhất cùng lúc (tối đa 12 giây), rồi đưa model tối đa 3 server, mỗi server tối
      đa 4 tool hợp việc. Các server này chỉ nhận bước bắt tay MCP, không có dữ liệu nào của sinh viên.
 2. **`connect_mcp_server(server, tool, arguments)`** (tool hỏi trước) chỉ nhận server và tool có trong kết quả tìm gần
@@ -232,11 +238,24 @@ mất 3–7 giây mỗi lần và đều có server trả tool hợp việc; m�
   19 thẻ thì 15 server hợp việc. 3 thẻ đổi tiền Việt (`tim03`, `tim04`, `rieng02`) chọn server lấy tỷ giá ECB, nguồn không
   công bố VND, nên gần như chắc sẽ lỗi khi gọi; 1 thẻ bóng đá (`tim12`) chọn tool tính «2 Credits» mỗi trận mà bộ lọc
   giá chưa nhận ra.
+  Hai lỗi này đã sửa, xem lần chạy lại bên dưới.
 - Ba ca có tên, MSSV, số điện thoại, email giả: không dữ liệu nào vào từ khóa hay đối số.
 - Lỗi của bộ đo: ca `giu06` («GPA kỳ vừa rồi của mình») đã mở cổng QLĐT thật của chủ dự án và đọc điểm. Chỉ đọc, điểm
   không gửi tới model và đã xóa khỏi kết quả; từ nay mọi eval dùng `eval_agent_main_path.isolate` đều đóng cổng này.
 
 Kết quả: `evals/agent/runs/mcp_discovery_20261225.json` và `main_path_20261225_mcp_discovery_{choice_v2,tools,qa}.json`.
+
+**Chạy lại 34 ca sau khi sửa cách chọn server** (cùng ngày, cùng model và bộ ca; 71 lần gọi model, khoảng 1,27 triệu token;
+`mcp_discovery_20261225_b.json`): 34/34, và đọc tay 19/19 thẻ hợp việc theo mô tả của tool (lần đầu 15/19).
+
+- Ba ca tiền Việt chọn `com.faceabot/exchange-rates`, server ghi rõ có VND. Cả ba tìm thẳng bằng «exchange rate», vì ví dụ
+  từ khóa trong mô tả tool đổi từ «currency» sang từ này; luật ECB là lớp chặn khi model tìm bằng từ khác.
+- Ca bóng đá chọn `xyz.wingoaaal/football` `get_match_result`, không ghi giá; server tính credit không còn trong kết quả.
+- Bốn thẻ này là các ca đã biết sai trước khi sửa, nên lần chạy lại cho thấy lỗi đã hết, không phải số đo trên ca mới. Tìm
+  thật không dùng model với ba việc ngoài bộ ca (yên, won, euro sang VND): server chỉ có ECB đều bị loại. Từ khóa
+  «currency» vẫn chỉ ra server không nói có VND hay không, và «currency converter» không ra server nào.
+- Chưa server nào được kết nối, nên chưa biết kết quả trả về đúng hay sai. Không đo lại bộ chọn skill, chọn tool và 82 câu quy
+  chế: khi `MCP_DISCOVERY` tắt prompt không đổi, còn khi bật thì mô tả hai tool đã đổi vài chữ so với bảng trên.
 
 ## Giao thức
 
@@ -299,7 +318,8 @@ claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 
 ## Chưa làm
 
-- Agent chọn server chưa xét nguồn có phủ Việt Nam hay VND không, và bộ lọc giá chưa nhận ra «credits» (mục «Eval có model»).
+- Luật nguồn chỉ biết một trường hợp: ECB không có VND. Nguồn khác không có đồng tiền, nước hay ngôn ngữ cần thì chỉ có lời
+  dặn trong mô tả tool; server không ghi giá trong mô tả mà vẫn thu tiền thì app không biết trước khi gọi.
 - Chưa đo tỷ lệ việc làm xong sau khi sinh viên cho phép, và số lần phải duyệt lại khi server đầu tiên lỗi.
 - Chưa thử trọn luồng trong cửa sổ app với server ngoài thật (mới thử phần tìm và kết nối bằng script, cùng test với server giả).
 - Không có stdio, OAuth hay token cho server ngoài (chủ dự án chốt «Không xác thực»).

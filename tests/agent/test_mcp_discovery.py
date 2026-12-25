@@ -166,6 +166,41 @@ def test_a_server_for_the_whole_world_comes_before_one_for_another_country():
     assert registry.fit({"weather"}, "coffee", "Global coffee prices.") == 0  # worldwide alone fits nothing
 
 
+@pytest.mark.parametrize("words, paid", [  # words of real tools in the registry, 2026-12-25
+    ("Football fixtures by date. Cost: 2 Credits / fixture returned (0 Credits if empty).", True),
+    ("[$0.01 USDC per call via x402] Best cross-chain bridge route.", True),
+    ("Insider purchase clusters. Price 0.03 USDC per call on eip155:8453.", True),
+    ("Paid (0.25 USDC per call); free alternatives: the Match of the Round.", True),
+    ("Live signals. Requires the Weight of Money subscription.", True),
+    ("Generate an image. Charges credits; free credits work with every model.", True),
+    ("FREE. Lists every data service with its price: $0.01 per call.", False),
+    ("Covers one ticker per call. No API key.", False),
+    ("Report an API issue (0 credits charged).", False),
+    ("Price impact for $100 to $100k trades of USDC.", False),
+    ("Enquiries. Nothing is bought, ordered or paid; it is free.", False),
+    ("Overnight swap cost or credit of holding a position.", False),
+])
+def test_a_price_of_the_call_is_told_from_an_amount_of_money(words, paid):
+    assert registry.charges(words) is paid
+
+
+def test_the_price_a_server_names_is_that_of_its_tools_except_the_free_ones():
+    assert registry.charges("Bitcoin price.", "Pay-per-call market data.")
+    assert not registry.charges("Free: the latest five headlines.", "Pay-per-call market data.")
+
+
+@pytest.mark.parametrize("words, covered", [
+    ("Convert an amount at the latest ECB reference rate.", False),
+    ("Rates of the European Central Bank since 1999.", False),
+    ("About 150 currencies from central banks (ECB and others).", True),
+    ("ECB rates, and VND from the State Bank of Vietnam.", True),
+    ("Live rates via Frankfurter.", True),  # its second version has the dong
+])
+def test_the_european_central_bank_has_no_rate_of_the_dong(words, covered):
+    assert registry.covers(registry.words("How many Vietnamese dong is 5000 yen"), words) is covered
+    assert registry.covers(registry.words("convert 100 USD to EUR"), words)
+
+
 # --- find ------------------------------------------------------------------------------------------------------------
 
 def test_a_search_gives_the_model_the_fitting_tools_and_sends_nothing_of_the_student(client, world, decide):
@@ -179,6 +214,29 @@ def test_a_search_gives_the_model_the_fitting_tools_and_sends_nothing_of_the_stu
     assert {message["method"] for _, message in world.asked} == {"initialize", "notifications/initialized", "tools/list"}
     assert "Trang" not in json.dumps(world.asked, ensure_ascii=False) and "USD" not in json.dumps(world.asked)
     assert catalog.list_servers() == [] or all(not server["registry"] for server in catalog.list_servers())
+
+
+def test_a_tool_that_costs_credits_is_not_offered(client, world, decide):
+    world.tools["fx.example.com"] = [{**CONVERT, "description": "Convert a currency amount. Cost: 2 Credits / call."}, RATES]
+    made = decide(FIND, ("finish", {}))
+    ask(client, "Đổi giúp 100 USD sang VND", str(uuid4()))
+    assert [tool["name"] for tool in last(made)["result"]["servers"][0]["tools"]] == ["list_rates"]
+
+
+def test_a_rate_server_without_the_dong_leaves_its_place_to_one_that_has_it(client, world, decide):
+    """The first says its source in its own words and is not even asked; the second only in those of a tool."""
+    world.entries = [entry("com.example/currency-ecb", "https://ecb.example.com/mcp", description="ECB currency exchange rates."),
+                     entry("com.example/currency-rates", "https://bank.example.com/mcp", description="Currency exchange rates."), entry()]
+    world.tools["ecb.example.com"] = [CONVERT]
+    world.tools["bank.example.com"] = [CONVERT, {**RATES, "description": "Exchange rates. Source: European Central Bank."}]
+    made = decide(FIND, ("finish", {}))
+    ask(client, "Đổi giúp 100 USD sang VND", str(uuid4()))
+    assert [server["server"] for server in last(made)["result"]["servers"]] == ["com.example/fx-rates"]
+    assert {host for host, _ in world.asked} == {"bank.example.com", "fx.example.com"}
+
+    made = decide(("find_mcp_server", {"keyword": "currency", "need": "convert USD to EUR at the exchange rate"}), ("finish", {}))
+    ask(client, "Đổi giúp 100 USD sang EUR", str(uuid4()))
+    assert len(last(made)["result"]["servers"]) == 3
 
 
 def test_nothing_found_says_so(client, world, decide):
