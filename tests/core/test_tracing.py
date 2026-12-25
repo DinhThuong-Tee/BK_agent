@@ -166,8 +166,7 @@ def test_the_chat_endpoint_traces_each_turn(spans):
             progress.detail("2 đoạn từ 1 văn bản: Quy chế đào tạo")
             return ChatResponse(answer="Cần đủ tín chỉ.", citations=[], generated_by="test", retrieval=RetrievalStatus(
                 linear=True, graph=False, selected_mode=RetrievalMode.AUTO, selection_reason="test"))
-    with patch.object(chat_api, "service", Service()), patch.object(chat_api, "select_skills", return_value=([], "")), \
-         patch.object(agent, "handle", return_value=None):
+    with patch.object(chat_api, "service", Service()), patch.object(agent, "handle", return_value=None):
         reply = TestClient(app).post("/v1/chat", json={"question": "Điều kiện xét tốt nghiệp là gì?"})
     assert reply.status_code == 200
     found = finished()

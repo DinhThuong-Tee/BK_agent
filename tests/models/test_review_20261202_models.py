@@ -323,21 +323,6 @@ def test_a_failing_ocr_model_answers_503_with_its_name(on, monkeypatch):
     assert failed.value.status_code == 503 and "Model Reader (reader-1) gặp lỗi" in failed.value.detail
 
 
-def test_the_skill_router_runs_with_the_router_model_and_stops_when_it_fails(on, monkeypatch):
-    from app.skill_runtime.custom_skills import skill_router
-    model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")
-    monkeypatch.setattr(skill_router, "enabled_skill_metadata", lambda: [{"id": "study-plan", "name": "Kế hoạch ôn thi",
-                                                                          "description": "Lập kế hoạch ôn thi"}])
-    monkeypatch.setattr(skill_router, "plausible_skills", lambda question, catalog: catalog)
-    monkeypatch.setattr(skill_router, "log_skill_event", lambda *args: None)
-    endpoint = Endpoint('{"selected": ["study-plan"], "clear_match": true, "reason": "plan"}')
-    monkeypatch.setattr(routed_client, "_client", lambda item, key: endpoint)
-    assert skill_router.select_skills("Lập kế hoạch ôn thi giúp mình")[0] == ["study-plan"]  # no .env key needed
-    monkeypatch.setattr(routed_client, "_client", lambda item, key: Failing(quota_error()))
-    with pytest.raises(model_router.ModelFailed, match="429"):
-        skill_router.select_skills("Lập kế hoạch ôn thi giúp mình")
-
-
 def test_the_step_running_when_the_model_failed_is_saved_and_streamed_as_stopped(on, regulations_only, monkeypatch):
     model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")
     monkeypatch.setattr(routed_client, "_client", lambda item, key: Failing(quota_error()))

@@ -25,8 +25,7 @@ def ask(client, text, session=None):
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, NO_MODEL, \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("a command never picks a user skill")):
+    with TestClient(app) as http, NO_MODEL:
         yield http
 
 

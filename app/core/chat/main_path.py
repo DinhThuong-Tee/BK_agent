@@ -1,9 +1,9 @@
-"""The agent loop as the chat's main path (AGENT_MAIN_PATH; docs/agent_main_path_plan.md 5e).
+"""The agent loop as the chat's path (docs/agent_main_path_plan.md 5e).
 
-With the flag on, ``chat()`` keeps its shortcuts in code (a password refused, the /hoi command, a project
-chat, small talk) and hands every other message to the agent loop, instead of the keyword routes, the intent model,
-the user-skill selector and the regulations default. The model chooses the skill from its description and the loop
-runs its tools; the old chain is not removed and still runs with the flag off.
+``chat()`` keeps its shortcuts in code (a password refused, the /hoi command, a project chat, small talk) and hands
+every other message of a conversation to the agent loop: the model chooses the skill from its description and the
+loop runs its tools. A message without a session or a request id is answered as a regulations question
+(chat/api.py::answer_without_turn).
 
 The turn goes through ``TaskAgent.handle`` with the intent built here in code (``FORCED_INTENT``), so the request id
 is claimed once, the attachment is read, the history is kept and a draft is stamped exactly as before, and no intent model is called:
@@ -21,7 +21,6 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
 - while work whose outcome is unknown is held (``uncertain_task``), "hủy" stops tracking it and "chốt" says to check
   the target app first (TaskAgent.execute), as "tiếp tục" does;
 - anything else starts a new run (an uncertain task stays in the state).
-A chat without a session or a request id keeps the old chain.
 """
 from __future__ import annotations
 
@@ -38,8 +37,8 @@ PENDING_REMINDER = "\n\nBạn vẫn còn một bản nháp đang chờ; hãy qua
 
 
 def takes(request, state: dict) -> bool:
-    """Whether this message runs on the main path."""
-    return agent_tools.main_path() and bool(request.session_id) and bool(request.request_id)
+    """Whether this message has a turn the agent loop can run in (a session and a request id)."""
+    return bool(request.session_id) and bool(request.request_id)
 
 
 CLOSED_CALL = 'Thẻ duyệt lời gọi này đã đóng (cuộc trò chuyện đã sang việc khác), nên không có gì được gọi.'

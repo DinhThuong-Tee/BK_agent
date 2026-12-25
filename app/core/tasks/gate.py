@@ -10,9 +10,7 @@ nothing in the chat could make the message a task:
   hợp đó?"), which the intent model rewrites into a standalone question.
 
 Measured on evals/routing/*.jsonl (tests/routing/test_task_gate.py): no task is skipped; about three quarters of the
-advisory messages that reach the TaskAgent no longer call the intent model *here*. While a user skill is enabled,
-the user-skill selector (custom_skills.skill_router.select_skills) still makes its own intent-model call for each
-advisory question, so those messages are not model-free yet (review F036).
+advisory messages that reach the TaskAgent no longer call the intent model *here*.
 """
 from __future__ import annotations
 

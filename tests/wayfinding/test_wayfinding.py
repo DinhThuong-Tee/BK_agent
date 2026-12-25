@@ -152,8 +152,7 @@ def test_chiduong_is_no_longer_a_command():
 @pytest.fixture
 def client():
     with TestClient(app) as http, \
-         patch.object(task_intents, "semantic_extract", side_effect=AssertionError("the keyword route never asks the model")), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("the keyword route never picks a user skill")):
+         patch.object(task_intents, "semantic_extract", side_effect=AssertionError("the keyword route never asks the model")):
         yield http
 
 

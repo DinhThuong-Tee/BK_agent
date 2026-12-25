@@ -93,8 +93,7 @@ def test_a_room_change_is_drafted_and_saved_only_after_the_button(setup):
     put_in_calendar("700001", "700002")
     write(row("700001", "D9-105"), row("700002", "TC-208"))
     session = str(uuid4())
-    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")), \
-            patch.object(chat_api, "select_skills", side_effect=AssertionError("no user skill")):
+    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
         draft = draft_refresh(session)
         assert draft["task_status"] == "awaiting_confirmation", draft["answer"]
         assert "• Học IT1110 LT lớp 700001: phòng TC-208 → D9-105" in draft["answer"]

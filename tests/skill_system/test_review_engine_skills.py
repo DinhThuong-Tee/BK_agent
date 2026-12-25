@@ -14,7 +14,6 @@ from fastapi.testclient import TestClient
 from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
 from app.main import app
-from app.skill_runtime.custom_skills import skill_router
 from app.skill_runtime.custom_skills.skill_package import SkillManifest
 
 
@@ -41,21 +40,6 @@ def test_requires_confirmation_is_refused():  # #61
     with pytest.raises(ValueError, match="requires_confirmation"):
         SkillManifest(id="exam-plan", version="1.0.0", name="x", description="x", capabilities=["advisory"],
                       requires_confirmation=True)
-
-
-CATALOG = [{"id": "study-plan", "name": "Lập kế hoạch học tập", "description": "Lập kế hoạch học theo mục tiêu, thời hạn và thời gian rảnh.",
-            "activation": ["Lập kế hoạch học tập hoặc ôn thi theo mục tiêu và thời hạn."]}]
-
-
-@pytest.mark.parametrize("question", ["Học phí học lại bao nhiêu?", "Thời hạn nộp đơn bảo lưu là khi nào?",
-                                      "Mục 3 quy định điều kiện tốt nghiệp thế nào?"])
-def test_common_school_words_do_not_wake_the_skill_router(question):  # #17
-    assert skill_router.plausible_skills(question, CATALOG) == []
-
-
-@pytest.mark.parametrize("question", ["Lập kế hoạch ôn thi giúp mình", "Tạo lộ trình ôn Giải tích"])
-def test_skill_requests_still_reach_the_router(question):
-    assert skill_router.plausible_skills(question, CATALOG) == CATALOG
 
 
 def test_ok_in_a_project_without_a_draft_goes_to_the_advisor():  # #18

@@ -163,7 +163,6 @@ def test_a_greeting_is_answered_by_the_model_without_the_intent_model_the_router
     body = {"question": "Xin chào", "session_id": str(uuid4()), "request_id": str(uuid4())}
     seen: list = []
     with patch.object(chat_api.llm, "make_client", return_value=_fake_model(seen)), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("no skill router")), \
          patch.object(chat_api.service, "answer", side_effect=AssertionError("no regulations search")):
         result = client.post("/v1/chat", json=body).json()
         again = client.post("/v1/chat", json=body).json()   # the same request_id replays the same answer

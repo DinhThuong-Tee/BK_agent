@@ -53,8 +53,7 @@ def test_regulations_question_streams_its_steps_then_the_answer():
         def answer(self, question, mode, previous):
             report("Đang soạn câu trả lời có trích dẫn…")
             return answer("Cần đủ tín chỉ.")
-    with patch.object(chat_api, "service", Service()), patch.object(chat_api, "select_skills", return_value=([], "")), \
-         patch.object(agent, "handle", return_value=None):
+    with patch.object(chat_api, "service", Service()), patch.object(agent, "handle", return_value=None):
         response = TestClient(app).post("/v1/chat/stream", json=BODY, headers=HEADERS)
     assert response.headers["content-type"].startswith("text/event-stream")
     got = events(response)
@@ -168,8 +167,7 @@ def test_the_stream_sends_new_text_as_delta_and_a_rewrite_as_replace():
             for snapshot in ("", "Cần ", "Cần đủ ", "Cần đủ ", "Khác hẳn "):
                 progress.answer_text(snapshot)
             return answer("Cần đủ tín chỉ.")
-    with patch.object(chat_api, "service", Service()), patch.object(chat_api, "select_skills", return_value=([], "")), \
-         patch.object(agent, "handle", return_value=None):
+    with patch.object(chat_api, "service", Service()), patch.object(agent, "handle", return_value=None):
         got = events(TestClient(app).post("/v1/chat/stream", json=BODY, headers=HEADERS))
     text_events = [(name, data["text"]) for name, data in got if name in ("delta", "replace")]
     assert text_events == [("delta", "Cần "), ("delta", "đủ "), ("replace", "Khác hẳn ")]

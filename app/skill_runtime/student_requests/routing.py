@@ -1,7 +1,7 @@
 """Keyword route: composing a student application or email (the form card).
 
 The matcher calls ``student_requests.requested_template`` through the module at call time, so tests that
-patch ``chat_api.student_requests.requested_template`` still take effect.
+patch ``student_requests.requested_template`` still take effect.
 """
 from __future__ import annotations
 

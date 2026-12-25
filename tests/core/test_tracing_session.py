@@ -63,7 +63,6 @@ class FakeModel:
 @pytest.fixture
 def main_path(monkeypatch):
     monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
-    monkeypatch.setattr(chat_api, "select_skills", lambda *a, **k: ([], ""))
 
 
 def ask(http, text, session):

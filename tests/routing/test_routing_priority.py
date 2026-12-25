@@ -69,22 +69,6 @@ def test_explicit_confirmation_wins_inside_project():
     advisor.assert_not_called()
 
 
-def test_pending_task_is_considered_before_manager_or_form():
-    request = ChatRequest(question='đổi sang 9h', session_id=uuid4(), request_id=uuid4())
-    pending = {'id': str(uuid4()), 'intent': {'action': 'calendar_add'}}
-    with patch.object(chat_api, 'require_local_json'), \
-         patch.object(chat_api.project_store, 'project_for_session', return_value=None), \
-         patch.object(chat_api.chat_store, 'get_state', return_value={'pending': pending}), \
-         patch.object(chat_api.agent, 'handle', return_value=reply('đang sửa', 'needs_information')) as agent, \
-         patch.object(chat_api, 'keyword_routes', return_value=()) as manager, \
-         patch.object(chat_api.student_requests, 'requested_template') as form:
-        response = chat_api.chat(request, None)
-    assert response.answer == 'đang sửa'
-    agent.assert_called_once()
-    manager.assert_not_called()
-    form.assert_not_called()
-
-
 def test_duplicate_project_request_is_claimed_before_advisor_runs():
     request = ChatRequest(question='Giải thích đạo hàm', project_id=uuid4(), session_id=uuid4(), request_id=uuid4())
     entered, release = Event(), Event()

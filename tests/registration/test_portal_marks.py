@@ -50,8 +50,7 @@ def fresh():
 @pytest.fixture
 def http():
     with TestClient(app) as client, \
-            patch.object(task_intents, "semantic_extract", side_effect=AssertionError("a confirmation never asks the model")), \
-            patch.object(chat_api, "select_skills", side_effect=AssertionError("a confirmation never picks a user skill")):
+            patch.object(task_intents, "semantic_extract", side_effect=AssertionError("a confirmation never asks the model")):
         yield client
 
 

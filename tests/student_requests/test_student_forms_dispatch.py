@@ -72,19 +72,6 @@ def test_form_responses_receipts_replay_and_no_mail_client(tmp_path):
         assert claim.call_count == make_reply.call_count == save.call_count == len(CASES)
 
 
-def test_pending_task_takes_priority_over_form():
-    pending = {"id": "pending", "intent": {"action": "calendar_add"}}
-    with patch.object(chat_api.project_store, "project_for_session", return_value=None), \
-         patch.object(chat_store, "get_state", return_value={"pending": pending}), \
-         patch.object(chat_api.agent, "handle", return_value=reply("Đang sửa", "needs_information")) as agent, \
-         patch.object(chat_api.student_requests, "requested_template", side_effect=AssertionError("pending first")):
-        response = TestClient(app).post("/v1/chat", json={"question": "Soạn email hỏi học phí",
-                                                        "session_id": str(uuid4()), "request_id": str(uuid4())})
-    assert response.status_code == 200
-    assert response.json()["answer"] == "Đang sửa"
-    agent.assert_called_once()
-
-
 def test_uploaded_same_id_keeps_user_skill_routes(tmp_path):
     sentinel = tmp_path / "executed"
     package = io.BytesIO()

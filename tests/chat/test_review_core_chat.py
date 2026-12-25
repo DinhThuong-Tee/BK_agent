@@ -55,8 +55,7 @@ def test_a_password_is_refused_on_every_route(extra):
     with patch.object(chat_api.service, "answer", side_effect=AssertionError("sent to /hoi or regulations")), \
          patch.object(custom_skills, "execute_skills", side_effect=AssertionError("sent to a user skill")), \
          patch.object(chat_api.project_advisor, "answer", side_effect=AssertionError("sent to the project model")), \
-         patch.object(chat_api.project_store, "bind_session", side_effect=AssertionError("stored")), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("sent to the skill selector")):
+         patch.object(chat_api.project_store, "bind_session", side_effect=AssertionError("stored")):
         result = TestClient(app).post("/v1/chat", json=body).json()
     assert result["task_status"] == "authentication_required"
     assert chat_store.get_state(session).get("history", []) == []  # nothing stored

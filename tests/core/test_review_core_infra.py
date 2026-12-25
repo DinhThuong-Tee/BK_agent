@@ -109,22 +109,6 @@ def test_catalogue_signature_follows_the_main_file(tmp_path, monkeypatch):
     assert skills._catalogue_signature() != before
 
 
-def test_skill_selector_skips_the_model_when_no_skill_is_plausible(monkeypatch):
-    """F036: every advisory question paid an intent-model call while any user skill was enabled."""
-    from app.skill_runtime.custom_skills import skill_router
-    catalog = [{"id": "cv-review", "name": "Sửa CV", "description": "Góp ý CV xin thực tập.", "activation": ["hồ sơ xin việc"]}]
-    monkeypatch.setattr(skill_router, "enabled_skill_metadata", lambda: catalog)
-    monkeypatch.setattr(skill_router, "settings", SimpleNamespace(intent_api_key="k"))
-    monkeypatch.setattr(skill_router, "log_skill_event", lambda *args, **kwargs: None)
-    seen = []
-    monkeypatch.setattr(skill_router, "decide", lambda question, items: seen.append(items) or skill_router.SkillChoice())
-    assert skill_router.select_skills("Điều kiện xét tốt nghiệp là gì?") == ([], "no_plausible_skill")
-    assert seen == []
-    skill_router.select_skills("Góp ý giúp mình bản CV")
-    skill_router.select_skills("Xem hồ sơ xin việc của mình")
-    assert len(seen) == 2 and seen[0] == catalog
-
-
 def test_nul_is_stripped_from_chat_and_project_input():
     # Review F133: PostgreSQL text cannot hold NUL, so it never gets past validation.
     from app.schemas import ChatRequest

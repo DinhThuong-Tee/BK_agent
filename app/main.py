@@ -12,7 +12,6 @@ from app.skill_runtime.student_requests.student_requests import router as studen
 from app.core.chat.routes import router as chat_routes
 from app.skill_runtime.custom_skills.skills import router as skills_router
 from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
-from app.skill_runtime.custom_skills.skill_router import select_skills
 from app.skill_runtime.personal_calendar import ics_export
 from app.skill_runtime.academic_registration.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes

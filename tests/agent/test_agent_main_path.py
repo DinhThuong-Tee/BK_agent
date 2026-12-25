@@ -42,8 +42,7 @@ class Decisions:
 @pytest.fixture
 def client():
     with TestClient(app) as http, \
-         patch.object(task_intents, "extract", side_effect=AssertionError("the main path never asks the intent model")), \
-         patch.object(chat_api, "select_skills", side_effect=AssertionError("the main path never picks a user skill")):
+         patch.object(task_intents, "extract", side_effect=AssertionError("the main path never asks the intent model")):
         yield http
 
 
@@ -89,7 +88,6 @@ def test_without_a_turn_a_message_is_a_regulations_question(client, flag, monkey
     route, intent model or agent loop (owner, 2026-12-16, goal 4 Q1)."""
     regulations(monkeypatch)
     monkeypatch.setattr(agent_runtime, "decide", Decisions())  # any agent decision fails
-    monkeypatch.setattr(chat_api, "keyword_routes", lambda: (_ for _ in ()).throw(AssertionError("keyword route")))
     response = client.post("/v1/chat", json={"question": "Quy định học lại thế nào?", **ids})
     assert response.status_code == 200, response.text
     result = response.json()
