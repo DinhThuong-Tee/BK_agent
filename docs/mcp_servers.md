@@ -254,8 +254,14 @@ Kết quả: `evals/agent/runs/mcp_discovery_20261225.json` và `main_path_20261
 - Bốn thẻ này là các ca đã biết sai trước khi sửa, nên lần chạy lại cho thấy lỗi đã hết, không phải số đo trên ca mới. Tìm
   thật không dùng model với ba việc ngoài bộ ca (yên, won, euro sang VND): server chỉ có ECB đều bị loại. Từ khóa
   «currency» vẫn chỉ ra server không nói có VND hay không, và «currency converter» không ra server nào.
-- Chưa server nào được kết nối, nên chưa biết kết quả trả về đúng hay sai. Không đo lại bộ chọn skill, chọn tool và 82 câu quy
+- Bộ đo không kết nối server nào, nên không cho biết kết quả trả về đúng hay sai (một ca thật ở dưới). Không đo lại bộ chọn skill, chọn tool và 82 câu quy
   chế: khi `MCP_DISCOVERY` tắt prompt không đổi, còn khi bật thì mô tả hai tool đã đổi vài chữ so với bảng trên.
+
+**Một ca kết nối thật** (cùng ngày, chủ dự án yêu cầu; model thật, server thật, dữ liệu tạm, qua `/v1/chat` ngoài cửa sổ app):
+«100 USD đổi ra được bao nhiêu tiền Việt?» → thẻ sau 11 giây → bấm «Kết nối và cho phép một lần» → trả lời sau 6 giây:
+2.571.300 VND, kèm nguồn (Ngân hàng Trung ương Nga, tính chéo qua RUB) và ngày. Hai nguồn khác cùng ngày cho 25.988 và 26.049
+VND/USD, tức kết quả thấp hơn khoảng 1,1–1,3%: dùng để tham khảo được, không phải giá đổi thật. Server chỉ nhận USD, VND và
+100, được gọi đúng một lần; bấm lại thẻ cũ không gọi gì.
 
 ## Giao thức
 
@@ -321,5 +327,5 @@ claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 - Luật nguồn chỉ biết một trường hợp: ECB không có VND. Nguồn khác không có đồng tiền, nước hay ngôn ngữ cần thì chỉ có lời
   dặn trong mô tả tool; server không ghi giá trong mô tả mà vẫn thu tiền thì app không biết trước khi gọi.
 - Chưa đo tỷ lệ việc làm xong sau khi sinh viên cho phép, và số lần phải duyệt lại khi server đầu tiên lỗi.
-- Chưa thử trọn luồng trong cửa sổ app với server ngoài thật (mới thử phần tìm và kết nối bằng script, cùng test với server giả).
+- Chưa thử trọn luồng trong cửa sổ app với server ngoài thật (mới thử một ca qua `/v1/chat` bằng script, cùng test với server giả).
 - Không có stdio, OAuth hay token cho server ngoài (chủ dự án chốt «Không xác thực»).
