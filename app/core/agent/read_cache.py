@@ -80,17 +80,38 @@ def entries(state: dict, now: datetime) -> list[dict]:
     return fresh
 
 
+def _topic(goal: str, earlier: str, trace: list[dict]) -> str:
+    """The question a follow-up asked after this run goes on from: the goal, or, when the goal is a follow-up itself,
+    the question its chain started from, so "Còn K67 thì sao?", "Còn K66 thì sao?" both stay on the one that names the
+    topic. A follow-up with words of its own moves the chain to the search the model wrote in full for it: after "Còn
+    học phí K66 thì sao?", "Còn K65 thì sao?" asks about the fees (it was answered as the scholarship question before
+    them, eval of 2026-12-25)."""
+    started = follow_up.previous_for(goal, earlier)
+    if started is None:
+        return goal
+    if not follow_up.names_nothing(goal):
+        for item in trace:
+            query = str((item.get('arguments') or {}).get('query') or '')
+            if query and _keeps(item) and _answers(item['tool']) and not follow_up.is_follow_up(query):
+                return query[:300]
+    return started
+
+
+def _answers(tool: str) -> bool:
+    """A tool that writes its own answer (the regulations)."""
+    return getattr(agent_tools.skill_tool(tool), 'answer', None) is not None
+
+
 def keep(state: dict, work: dict, now: datetime) -> None:
     """Move a finished run's reads into the cache (newer reads of the same tool and arguments replace older ones),
-    and drop what is no longer fresh. ``topic``: the question the run's goal goes on from when it is a follow-up, else
-    the goal, so "Còn K67 thì sao?", "Còn K66 thì sao?" both stay anchored to the question that names the topic."""
+    and drop what is no longer fresh. ``topic`` (``_topic``) is what a follow-up asked next goes on from."""
     if not enabled():
         state.pop(KEY, None)
         return
     at = work.get('started_at') or now.isoformat()
     goal = str(work.get('goal') or '')[:300]
     # As the run saw it when it started: the earlier question may have expired since.
-    topic = follow_up.previous_for(goal, previous_question(state, _at({'at': at}) or now)) or goal
+    topic = _topic(goal, previous_question(state, _at({'at': at}) or now), work.get('trace') or [])
     new = [{'run': work.get('id'), 'goal': goal, 'topic': topic, 'at': at, 'tool': item['tool'],
             'arguments': item.get('arguments') or {}, 'result': _kept_result(item['result'])}
            for item in work.get('trace') or [] if _keeps(item)]
@@ -154,7 +175,7 @@ def previous_question(state: dict, now: datetime) -> str:
     """The student's words of the last earlier question that a tool writing its own answer (the regulations) was read
     for, or ''; for a follow-up, the question its chain started from (``topic``)."""
     for entry in reversed(entries(state, now)):
-        if getattr(agent_tools.skill_tool(entry['tool']), 'answer', None) is not None:
+        if _answers(entry['tool']):
             return entry.get('topic') or entry['goal']  # an entry kept before 2026-12-25 has no topic
     return ''
 
@@ -166,7 +187,7 @@ def for_answer(state: dict, now: datetime) -> list[str]:
     texts, used = [], 0
     for entry in reversed(entries(state, now)):
         name = entry['tool']
-        if not agent_tools.shows_result(name) or getattr(agent_tools.skill_tool(name), 'answer', None) is not None:
+        if not agent_tools.shows_result(name) or _answers(name):
             continue
         text = agent_tools.render_result(name, entry['result'])
         if not text:

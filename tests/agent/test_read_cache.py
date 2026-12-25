@@ -99,6 +99,26 @@ def test_a_chain_of_follow_ups_stays_on_the_question_that_names_the_topic():
     assert read_cache.previous_question(state, NOW) == 'Học phí K68 bao nhiêu?'  # a new topic takes over
 
 
+def test_a_follow_up_that_names_something_else_moves_the_chain_to_the_models_full_query():
+    # Queries as the real model wrote them (eval of 2026-12-25): "Còn K65 thì sao?" was answered about scholarships.
+    state, fees = {}, 'Học phí đối với sinh viên khóa K66 là bao nhiêu?'
+    read_cache.keep(state, run('Điều kiện học bổng loại A?', regulations_read('Điều kiện học bổng loại A?')), NOW)
+    read_cache.keep(state, run('Còn học phí K66 thì sao?', regulations_read(fees)), NOW)
+    assert read_cache.previous_question(state, NOW) == fees
+    read_cache.keep(state, run('Còn K65 thì sao?', regulations_read('Học phí đối với sinh viên khóa K65 là bao nhiêu?')), NOW)
+    assert read_cache.previous_question(state, NOW) == fees  # no words of its own: the chain stays where it is
+
+
+def test_the_chain_stays_when_no_full_query_says_what_the_follow_up_names():
+    state, topic = {}, 'Điều kiện học bổng loại A?'
+    read_cache.keep(state, run(topic, regulations_read(topic)), NOW)
+    read_cache.keep(state, run('Thế nộp ở đâu?', regulations_read('Thế nộp ở đâu?')), NOW)  # searched as typed
+    assert read_cache.previous_question(state, NOW) == topic
+    # Another tool's query is not the search of the regulations question.
+    read_cache.keep(state, run('Thế nộp ở đâu?', READ, regulations_read('Thế nộp ở đâu?')), NOW)
+    assert read_cache.previous_question(state, NOW) == topic
+
+
 def test_the_topic_outlives_the_turns_and_minutes_of_its_own_read(monkeypatch):
     monkeypatch.setattr(read_cache, 'settings', dataclasses.replace(read_cache.settings, read_cache_turns=2))
     state, topic = {}, 'Điều kiện học bổng loại A?'

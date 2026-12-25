@@ -136,6 +136,18 @@ def test_a_follow_up_with_its_own_topic_keeps_what_it_found(monkeypatch):
     assert "]\nCòn K66 thì sao?" not in answer_for("Còn K66 thì sao?") and len(asked) == 1
 
 
+def test_the_answer_follows_the_chain_to_the_new_topic(tmp_path):
+    full = {"Còn học phí K66 thì sao?": "Học phí khóa K66 là bao nhiêu?", "Còn K65 thì sao?": "Học phí khóa K65 là bao nhiêu?",
+            "Thế nộp ở đâu?": "Nộp học phí ở đâu?"}
+    calls, searches = asked_in_one_chat(tmp_path, [TOPIC, "Còn học phí K66 thì sao?", "Còn K65 thì sao?",
+                                                   "Thế nộp ở đâu?", "Còn K64 thì sao?"],
+                                        query=lambda goal: full.get(goal, goal))
+    assert calls[2:] == [("Còn K65 thì sao?", "Học phí khóa K66 là bao nhiêu?"),
+                         ("Thế nộp ở đâu?", "Học phí khóa K66 là bao nhiêu?"),
+                         ("Còn K64 thì sao?", "Nộp học phí ở đâu?")]
+    assert ("Nộp học phí ở đâu? Còn K64 thì sao?", RetrievalMode.LINEAR) in searches  # searched as typed: framed by it
+
+
 def test_a_query_the_model_wrote_in_full_is_not_searched_again(tmp_path):
     full = "Chuẩn ngoại ngữ K67 là gì?"
     calls, searches = asked_in_one_chat(tmp_path, [TOPIC, "Còn K67 thì sao?"],
