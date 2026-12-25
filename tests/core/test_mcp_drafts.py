@@ -15,12 +15,12 @@ from app.main import app
 from app.skill_runtime.personal_calendar import calendar_store
 
 PAGE = {"Origin": "http://127.0.0.1:8000"}
+OWN = {server_link.HEADER: server_link.KEY}  # the app's own agent (mcp_servers/DECISIONS.md D32)
 ADD = {"operation": "add", "events": [{"title": "Họp nhóm đồ án", "day": "2030-12-20", "start": "14:00", "end": "15:00"}]}
 
 
 @pytest.fixture
 def client():
-    server_link.set_switch("calendar", True)  # the test's copy of servers.yaml (tests/conftest.py)
     return TestClient(app)
 
 
@@ -108,14 +108,15 @@ def test_bad_arguments_never_draft(client):
     assert result["isError"] is True and approvals.waiting() == []
 
 
-def test_write_tools_are_off_for_external_agents_and_marked_destructive(client):
+def test_write_tools_are_for_the_apps_own_agent_only_and_marked_destructive(client):
     change = server_link.manifests()["draft_calendar_change"]
     assert change["annotations"]["readOnlyHint"] is False and change["approval"] == "draft"
     assert change["inputSchema"]["properties"]["events"]["items"]["properties"]["title"]
-    server_link.set_switch("calendar", False)
+    server_link.set_switch("calendar", True)  # «Cho agent ngoài gọi» never opens a write (owner, 2026-12-25)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "draft_calendar_change", "arguments": ADD}}
-    refused = client.post("/v1/mcp/server/drafts", json=message)
-    assert refused.json()["error"]["code"] == protocol.NOT_ALLOWED and approvals.waiting() == []
+    for headers in ({}, {server_link.HEADER: ""}, {server_link.HEADER: "x" * 43}):
+        refused = client.post("/v1/mcp/server/drafts", json=message, headers=headers)
+        assert refused.json()["error"]["code"] == protocol.NOT_ALLOWED and approvals.waiting() == []
     assert titles() == []
 
 
@@ -123,12 +124,12 @@ def test_only_a_drafting_tool_of_the_server_is_drafted(client):
     """A read tool, an unknown name or a message that is not tools/call never reaches a draft."""
     for name in ("read_schedule", "nope", None):
         message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": {}}}
-        assert client.post("/v1/mcp/server/drafts", json=message).json()["error"]["code"] == protocol.INVALID_PARAMS
-    listing = client.post("/v1/mcp/server/drafts", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+        assert client.post("/v1/mcp/server/drafts", json=message, headers=OWN).json()["error"]["code"] == protocol.INVALID_PARAMS
+    listing = client.post("/v1/mcp/server/drafts", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, headers=OWN)
     assert listing.json()["error"]["code"] == protocol.INVALID_REQUEST
     assert client.post("/v1/mcp/server/drafts", content=b"{", headers={"content-type": "application/json"}).status_code == 400
     other = client.post("/v1/mcp/server/drafts", json={"jsonrpc": "2.0", "id": 1, "method": "tools/call"},
-                        headers={"Origin": "https://evil.example"})
+                        headers={**OWN, "Origin": "https://evil.example"})
     assert other.status_code == 403 and approvals.waiting() == []
 
 

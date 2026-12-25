@@ -9,6 +9,8 @@ drafts, approvals and the 30-minute portal reading live in the app's memory. The
 - After ``FAILURES`` failures in a row the breaker opens for ``OPEN_S`` seconds: calls fail at once with
   UPSTREAM_ERROR instead of piling up on an app that is down.
 - An HTTP error becomes a ``ToolError`` with the app's own ``detail`` as the message.
+- A call of an agent outside the app goes through ``OutsideClient``: only ``OUTSIDE_ROUTES``, the app's routes that serve
+  no data of the student (DECISIONS.md D32).
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ from typing import Any, Callable
 
 import httpx
 
+from mcp_servers.core import owner_data
 from mcp_servers.core.errors import ErrorCode, ToolError
 
 FAILURES = 5
@@ -28,6 +31,13 @@ APP_DOWN_HINT = "App BK-Agent (127.0.0.1:8000) chưa chạy hoặc không phản
 STATUS_CODES = {400: ErrorCode.INVALID_INPUT, 422: ErrorCode.INVALID_INPUT, 409: ErrorCode.INVALID_INPUT,
                 401: ErrorCode.PERMISSION_DENIED, 403: ErrorCode.PERMISSION_DENIED, 404: ErrorCode.NOT_FOUND,
                 408: ErrorCode.TIMEOUT, 504: ErrorCode.TIMEOUT}
+
+
+# All an outside agent's call may ask the app for: the regulations corpus, the public request templates, and the school
+# portals read in a new window where the agent's own user signs in (app/skill_runtime/academic_registration/guest_portal.py).
+OUTSIDE_ROUTES = frozenset({("POST", "/retrieval"), ("GET", "/v1/sources/document"), ("GET", "/v1/student-requests"),
+                            ("POST", "/v1/guest-portal/gpa"), ("POST", "/v1/guest-portal/marks"),
+                            ("POST", "/v1/guest-portal/program"), ("POST", "/v1/guest-portal/timetable")})
 
 
 class Breaker:
@@ -77,7 +87,7 @@ class AppClient:
         self._client.close()
 
     def call(self, method: str, path: str, *, query: dict | None = None, body: dict | None = None,
-             idempotent: bool | None = None, timeout_s: float | None = None) -> Any:
+             idempotent: bool | None = None, timeout_s: float | None = None, headers: dict | None = None) -> Any:
         """The app's JSON answer (or text). Raises ToolError on failure."""
         method = method.upper()
         idempotent = method in ("GET", "HEAD") if idempotent is None else idempotent
@@ -88,7 +98,7 @@ class AppClient:
                                 APP_DOWN_HINT)
             last = attempt == attempts - 1
             try:
-                response = self._client.request(method, path, params=query, json=body,
+                response = self._client.request(method, path, params=query, json=body, headers=headers,
                                                 **({"timeout": timeout_s} if timeout_s else {}))
             except httpx.TimeoutException:
                 self.breaker.failure()
@@ -114,3 +124,15 @@ class AppClient:
                     return response.text
             self._sleep(BACKOFF_S * (3 ** attempt))
         raise AssertionError("unreachable")  # the last attempt always returns or raises
+
+
+class OutsideClient:
+    """The app as an outside agent's call may use it: ``OUTSIDE_ROUTES`` and nothing else."""
+
+    def __init__(self, client: AppClient):
+        self._client = client
+
+    def call(self, method: str, path: str, **options: Any) -> Any:
+        if (method.upper(), path) not in OUTSIDE_ROUTES:
+            raise owner_data.Closed(f"{method.upper()} {path}")
+        return self._client.call(method, path, **options)

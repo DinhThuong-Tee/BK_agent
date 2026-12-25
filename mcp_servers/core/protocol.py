@@ -4,6 +4,9 @@ protocol code, no new dependency).
 
 - One endpoint per topic sub-server (``/mcp/<server>``: its tools only, owner 2026-12-18) and ``/mcp`` with every
   tool; ``server`` below is the sub-server, None for every tool.
+- ``trusted`` is the app's own agent (its key). Every other caller gets the tools' outside face (core/registry.py
+  ``Tool.face``): ``initialize`` and ``tools/list`` leave out the tools that work on the student's data, and the
+  others show the description and input schema meant for it.
 - ``initialize`` gives the server's ``instructions``, built from the registry (``instructions``), never by hand.
 - ``tools/list`` gives each tool's name, title, description, input schema, output schema (not for an async tool: its
   call answers with a job id) and annotations; the manifest's ``endpoint`` and project fields stay inside.
@@ -32,16 +35,29 @@ def result(message_id, value: dict) -> dict:
     return {"jsonrpc": "2.0", "id": message_id, "result": value}
 
 
-def summary(tool: Tool) -> str:
+def summary(tool: Tool, trusted: bool = True) -> str:
     """The first sentence of a tool's description: one line of the instructions."""
-    text = " ".join(tool.manifest.description.split())
+    text = " ".join(tool.face(trusted).description.split())
     end = text.find(". ")
     return (text if end < 0 else text[:end + 1])[:200]
 
 
-def instructions(registry: Registry, server: str | None = None) -> str:
+def outside_instructions(registry: Registry, server: str | None = None) -> str:
+    """What an agent outside the app reads: the tools it may call, and that its user's data comes from it."""
+    head = f"Server con {server} của BK-Agent {VERSION}" if server else f"Server MCP của BK-Agent {VERSION}"
+    lines = [f"{head}: tra cứu và tính toán cho sinh viên Đại học Bách khoa Hà Nội. Server không đọc và không trả dữ "
+             "liệu của người dùng BK-Agent. Tool nào cần lịch học, bảng điểm hay khoảng bận thì gửi dữ liệu của chính "
+             "người dùng của bạn trong arguments theo inputSchema; server chỉ tính trên dữ liệu đó, không lưu lại. Tool đọc "
+             "cổng của Trường mở một cửa sổ mới trên máy này để người dùng của bạn tự đăng nhập. Lỗi trả error_code, "
+             "message, hint.", ""]
+    return "\n".join(lines + [f"- {tool.name}: {summary(tool, False)}" for tool in registry.of(server, False)])
+
+
+def instructions(registry: Registry, server: str | None = None, trusted: bool = True) -> str:
     """The instructions of the server (or of one sub-server), grouped by the skills that use each tool (a tool of no
-    skill under «Chung»)."""
+    skill under «Chung»); for an outside agent, ``outside_instructions``."""
+    if not trusted:
+        return outside_instructions(registry, server)
     groups: dict[str, list[str]] = {}
     for tool in registry.of(server):
         line = f"- {tool.name}: {summary(tool)}"
@@ -57,10 +73,10 @@ def instructions(registry: Registry, server: str | None = None) -> str:
     return "\n".join(lines)
 
 
-def tool_entry(tool: Tool) -> dict:
-    manifest = tool.manifest
-    description = ("[Ngừng dùng] " if manifest.deprecated else "") + manifest.description.strip()
-    entry: dict = {"name": manifest.name, "description": description, "inputSchema": manifest.input_schema}
+def tool_entry(tool: Tool, trusted: bool = True) -> dict:
+    manifest, face = tool.manifest, tool.face(trusted)
+    description = ("[Ngừng dùng] " if manifest.deprecated else "") + face.description.strip()
+    entry: dict = {"name": manifest.name, "description": description, "inputSchema": face.input_schema}
     if manifest.title:
         entry["title"] = manifest.title
     if manifest.output_schema and not manifest.async_job:
@@ -71,14 +87,14 @@ def tool_entry(tool: Tool) -> dict:
     return entry
 
 
-def initialize(registry: Registry, params: object, server: str | None = None) -> dict:
+def initialize(registry: Registry, params: object, server: str | None = None, trusted: bool = True) -> dict:
     asked = params.get("protocolVersion") if isinstance(params, dict) else None
     return {"protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": server or SERVER_NAME,
                            "title": f"BK-Agent MCP tools · {server}" if server else "BK-Agent MCP tools",
                            "version": VERSION},
-            "instructions": instructions(registry, server)}
+            "instructions": instructions(registry, server, trusted)}
 
 
 def call_tool(executor: Executor, params: object, message_id, trusted: bool = False, server: str | None = None) -> dict:
@@ -100,19 +116,19 @@ def call_tool(executor: Executor, params: object, message_id, trusted: bool = Fa
 
 
 def handle(message: object, executor: Executor, trusted: bool = False, server: str | None = None) -> dict | None:
-    """One JSON-RPC message -> its answer, or None for a notification. ``trusted``: the app's own call (no switch);
-    ``server``: the sub-server of the endpoint (None: ``/mcp``, every tool)."""
+    """One JSON-RPC message -> its answer, or None for a notification. ``trusted``: the app's own call (no switch, every
+    tool); ``server``: the sub-server of the endpoint (None: ``/mcp``, every tool)."""
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or not isinstance(message.get("method"), str):
         return error(message.get("id") if isinstance(message, dict) else None, INVALID_REQUEST, "Yêu cầu JSON-RPC 2.0 sai")
     if "id" not in message:
         return None
     message_id, method, params = message["id"], message["method"], message.get("params")
     if method == "initialize":
-        return result(message_id, initialize(executor.registry, params, server))
+        return result(message_id, initialize(executor.registry, params, server, trusted))
     if method == "ping":
         return result(message_id, {})
     if method == "tools/list":
-        return result(message_id, {"tools": [tool_entry(tool) for tool in executor.registry.of(server)]})
+        return result(message_id, {"tools": [tool_entry(tool, trusted) for tool in executor.registry.of(server, trusted)]})
     if method == "tools/call":
         return call_tool(executor, params, message_id, trusted, server)
     return error(message_id, METHOD_NOT_FOUND, f"Không hỗ trợ {method}")

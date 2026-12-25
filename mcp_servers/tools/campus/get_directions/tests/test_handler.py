@@ -57,4 +57,4 @@ def test_the_image_is_served_by_the_app(monkeypatch) -> None:
 def test_bad_input_refused_like_the_old_code(arguments) -> None:
     with pytest.raises(ValidationError):
         api_tools.Route(**arguments)
-    assert list(load(Config()).get("get_directions").input_validator.iter_errors(arguments))
+    assert list(load(Config()).get("get_directions").inside.input_validator.iter_errors(arguments))

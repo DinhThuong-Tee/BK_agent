@@ -106,6 +106,7 @@ def test_new_tool_makes_a_valid_folder(tmp_path) -> None:
     registry = load(replace(Config(), tools_dir=tools, tools_package=None), env={})
     assert registry.names() == ["read_room"], registry.rejected
     assert registry.get("read_room").manifest.skills == ["wayfinding"]
+    assert registry.names(trusted=False) == []  # closed to agents outside the app until its label opens it (D32)
 
 
 def test_no_tool_sends_mail() -> None:

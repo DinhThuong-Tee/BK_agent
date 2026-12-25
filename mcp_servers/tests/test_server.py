@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
+from mcp_servers.core import protocol
 from mcp_servers.core.registry import load
 from mcp_servers.server import create_app
 
@@ -27,7 +28,11 @@ def rpc(http, method, params=None, message_id=1):
 def test_initialize_gives_generated_instructions(http) -> None:
     answer = rpc(http, "initialize", {"protocolVersion": "2025-03-26"})["result"]
     assert answer["protocolVersion"] == "2025-03-26" and answer["serverInfo"]["name"] == "mcp_servers"
-    assert "Skill wayfinding:\n- echo: Tool thử echo: trả lại chữ nhận được, chỉ dùng trong test." in answer["instructions"]
+    line = "- echo: Tool thử echo: trả lại chữ nhận được, chỉ dùng trong test."
+    assert line in answer["instructions"] and "Skill wayfinding" not in answer["instructions"]  # an agent outside the app
+    executor = http.app.state.executor
+    own = protocol.initialize(executor.registry, {}, trusted=True)["instructions"]
+    assert f"Skill wayfinding:\n{line}" in own
 
 
 def test_tools_list_hides_project_fields(http) -> None:

@@ -8,6 +8,7 @@ liền nhau không kịp đi bộ (``wayfinding.transfers``). Không đọc file
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
 from app.core import school_calendar
@@ -103,6 +104,20 @@ def _transfer_line(item: transfers.Transfer, with_day: bool) -> str:
             f"nghỉ {item.gap} phút, đi bộ khoảng {item.walk} phút.")
 
 
+@dataclass(frozen=True, slots=True)
+class Words:
+    """What the answer calls the timetable it read, why it may be empty, and its last line."""
+    timetable: str
+    missing: str
+    footer: str
+
+
+SAVED = Words("lịch đã lưu", "lớp chưa lưu",
+              "Chỉ gồm lịch học đã lưu trên máy (TKB đã ghi nhận, lớp đã đưa vào lịch); lịch cá nhân khác xem bằng "
+              "«lịch hôm nay» hoặc «lịch tuần này». Tải lịch học thành tệp .ics: nhắn «xuất lịch học».")
+GIVEN = Words("lịch gửi kèm", "lớp không có trong events", "Chỉ gồm các buổi học gửi kèm lời gọi (events).")
+
+
 def answer(args: str, today: date | None = None) -> tuple | None:
     """(chữ, trạng thái[, actions]) cho khoảng ngày/tuần được hỏi hay «xuất»; None khi tham số không hỏi ngày, tuần
     hay xuất tệp (khi đó /tkb tra file TKB)."""
@@ -118,6 +133,22 @@ def answer(args: str, today: date | None = None) -> tuple | None:
     events = next_class._events()
     if not any(is_class_event(event) for event in events):
         return f"Mình chưa thấy lịch học nào đã lưu trên máy. {SAVE_HINT}", "needs_information"
+    return _text(label, first, days, events, SAVED), "done"
+
+
+def answer_for(events: list[dict], when: str, today: date | None = None) -> tuple[str, str]:
+    """``answer`` for the classes the caller sent (personal_calendar/given_events.py): an agent outside the app asking
+    for its own user. Nothing saved on this computer is read."""
+    span = parse(when, today or now_local().date())
+    if span is None:
+        return (f"Chưa hiểu khoảng ngày «{when}». Ghi «hôm nay», «mai», «tuần này», «tuần sau», «tuần 12» hoặc «24/11».",
+                "needs_information")
+    if isinstance(span, str):
+        return span, "needs_information"
+    return _text(*span, events, GIVEN), "done"
+
+
+def _text(label: str, first: date, days: int, events: list[dict], words: Words) -> str:
     meetings = _meetings(events, first, days)
     last = first + timedelta(days=days - 1)
     year = school_calendar.year_of(first)
@@ -129,7 +160,7 @@ def answer(args: str, today: date | None = None) -> tuple | None:
         head = f"{label}, " if label else ""
         lines = [f"**{head}{WEEKDAYS[first.weekday()]} {first:%d/%m/%Y}** ({_week_text(first)})", ""]
         lines += [f"Nghỉ lễ: {name}." for _, name in holidays]
-        lines += [_line(*item) for item in meetings.get(first, [])] or ["Không có buổi học nào trong lịch đã lưu."]
+        lines += [_line(*item) for item in meetings.get(first, [])] or [f"Không có buổi học nào trong {words.timetable}."]
         lines += [_transfer_line(item, False) for item in tight]
     else:
         lines = [f"**{label} ({first:%d/%m}–{last:%d/%m/%Y}, {_week_text(first)})**"]
@@ -137,11 +168,9 @@ def answer(args: str, today: date | None = None) -> tuple | None:
         for day, items in meetings.items():
             lines += ["", f"**{WEEKDAYS[day.weekday()]} {day:%d/%m}**", *[_line(*item) for item in items]]
         if not meetings:
-            lines += ["", "Không có buổi học nào trong lịch đã lưu (tuần nghỉ, tuần thi hay lớp chưa lưu)."]
+            lines += ["", f"Không có buổi học nào trong {words.timetable} (tuần nghỉ, tuần thi hay {words.missing})."]
         if tight:
             lines += ["", *[_transfer_line(item, True) for item in tight]]
     if tight:
         lines += ["", transfers.NOTE]
-    lines += ["", "Chỉ gồm lịch học đã lưu trên máy (TKB đã ghi nhận, lớp đã đưa vào lịch); lịch cá nhân khác xem bằng "
-                  "«lịch hôm nay» hoặc «lịch tuần này». Tải lịch học thành tệp .ics: nhắn «xuất lịch học»."]
-    return "\n".join(lines), "done"
+    return "\n".join([*lines, "", words.footer])

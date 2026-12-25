@@ -4,8 +4,8 @@ BK-Agent app of this process. Each tool is called once with arguments that work 
 and the test refuses a tool missing from either table. Then the app is down: every ``runs: app`` tool answers
 UPSTREAM_ERROR, every local one still works.
 
-The student's switches are on here (in memory); that they refuse when off is tested in mcp_servers/tests and
-test_mcp_server_forward.py. A draft waits on the MCP page as in the app, and this test approves it there."""
+The calls are those of the app's own agent (its key), which every tool answers; what an agent outside the app gets is
+tested in mcp_servers/tests/test_outside.py. A draft waits on the MCP page as in the app, and this test approves it there."""
 import base64
 import io
 import threading
@@ -23,7 +23,6 @@ from fastapi.testclient import TestClient
 from app.core.clock import now_local
 from app.core.mcp import approvals, server_link
 from app.main import app
-from mcp_servers.core import switches
 from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
@@ -107,8 +106,6 @@ def test_the_tables_cover_every_tool() -> None:
 
 @pytest.fixture
 def app_client(monkeypatch):
-    for name in server_link.servers():  # the student switched every sub-server on (the test's copy, conftest)
-        server_link.set_switch(name, True)
     portal_timetable._last.clear()
     monkeypatch.setattr(portal_timetable, "now_local", lambda: NOW)
     monkeypatch.setattr("app.core.tasks.task_agent.now_local", lambda: NOW)
@@ -118,17 +115,16 @@ def app_client(monkeypatch):
 
 def _server(tmp_path, transport: httpx.MockTransport) -> TestClient:
     config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results",
-                     servers_file=server_link.SERVERS)
+                     servers_file=server_link.SERVERS, app_key=server_link.KEY)
     return TestClient(create_app(config, REGISTRY, AppClient("http://127.0.0.1:8000", 30, transport=transport)))
 
 
 @pytest.fixture
-def server(app_client, tmp_path, monkeypatch):
-    monkeypatch.setattr(switches, "is_on", lambda root, name: True)
-
+def server(app_client, tmp_path):
     def to_app(request: httpx.Request) -> httpx.Response:
         answer = app_client.request(request.method, request.url.raw_path.decode(), content=request.content or None,
-                                    headers={"content-type": request.headers.get("content-type", "")})
+                                    headers={"content-type": request.headers.get("content-type", ""),
+                                             server_link.HEADER: request.headers.get(server_link.HEADER, "")})
         return httpx.Response(answer.status_code, headers={"content-type": answer.headers.get("content-type", "")},
                               content=answer.content)
 
@@ -137,8 +133,8 @@ def server(app_client, tmp_path, monkeypatch):
 
 
 def call(client: TestClient, name: str, arguments: dict) -> dict:
-    answer = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                                       "params": {"name": name, "arguments": arguments}}).json()
+    answer = client.post("/mcp", headers={server_link.HEADER: server_link.KEY}, json={
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": arguments}}).json()
     assert "result" in answer, answer
     return answer["result"]
 
@@ -196,9 +192,7 @@ def test_every_tool_works_once_and_fails_once_as_meant(server, app_client) -> No
     assert approvals.waiting() == []
 
 
-def test_with_the_app_down_app_tools_say_upstream_error_and_local_ones_work(tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr(switches, "is_on", lambda root, name: True)
-
+def test_with_the_app_down_app_tools_say_upstream_error_and_local_ones_work(tmp_path) -> None:
     def down(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("connection refused", request=request)
 

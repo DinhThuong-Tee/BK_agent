@@ -41,10 +41,10 @@ def test_bad_input_refused_like_the_old_code(arguments) -> None:
     with pytest.raises(ValidationError):
         api_tools.Place(**arguments)
     tool = load(Config()).get("find_place")
-    assert list(tool.input_validator.iter_errors(arguments))
+    assert list(tool.inside.input_validator.iter_errors(arguments))
 
 
 def test_the_longest_text_is_accepted_by_both() -> None:
     arguments = {"text": "x" * 120}
     api_tools.Place(**arguments)
-    assert not list(load(Config()).get("find_place").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("find_place").inside.input_validator.iter_errors(arguments))

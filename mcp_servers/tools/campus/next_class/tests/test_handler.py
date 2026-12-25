@@ -44,4 +44,4 @@ def test_reads_the_real_stores_when_not_patched() -> None:
 def test_no_argument_accepted() -> None:
     with pytest.raises(ValidationError):
         api_tools.NoArguments(day="2026-12-03")
-    assert list(load(Config()).get("next_class").input_validator.iter_errors({"day": "2026-12-03"}))
+    assert list(load(Config()).get("next_class").inside.input_validator.iter_errors({"day": "2026-12-03"}))

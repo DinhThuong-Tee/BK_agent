@@ -60,4 +60,4 @@ def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
     from app.skill_runtime.personal_calendar.agent_tools import CalendarChange
 
     CalendarChange(**arguments)
-    assert not list(load(Config()).get("draft_calendar_change").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("draft_calendar_change").inside.input_validator.iter_errors(arguments))

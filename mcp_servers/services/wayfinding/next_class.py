@@ -47,7 +47,12 @@ def _occurrences(event: dict, begin: datetime, end: datetime):
 
 
 def find(now: datetime | None = None) -> NextClass | None:
-    """Buổi sắp tới sớm nhất có ghi phòng (bắt đầu từ 10 phút trước trở đi, trong 7 ngày).
+    """``pick`` trên lịch đã lưu trên máy."""
+    return pick(_events(), now)
+
+
+def pick(events: list[dict], now: datetime | None = None) -> NextClass | None:
+    """Buổi sắp tới sớm nhất có ghi phòng trong ``events`` (bắt đầu từ 10 phút trước trở đi, trong 7 ngày).
 
     Ưu tiên buổi học có phòng skill nhận ra, rồi sự kiện bất kỳ có phòng nhận ra, cuối cùng mới là sự kiện có phòng
     lạ (để nói rõ «chưa nhận ra phòng»): trước đây một lịch cá nhân ghi chỗ lạ («Online», «Sân Mỹ Đình») sớm hơn
@@ -55,7 +60,7 @@ def find(now: datetime | None = None) -> NextClass | None:
     now = now or now_local()
     begin, end = now - STARTED_GRACE, now + LOOK_AHEAD
     best: dict[int, NextClass] = {}  # hạng 0: buổi học, phòng nhận ra · 1: phòng nhận ra · 2: phòng lạ
-    for event in _events():
+    for event in events:
         room = str(event.get("room") or "").strip()
         if not room:
             continue

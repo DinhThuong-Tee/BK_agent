@@ -11,6 +11,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.executor import Executor
 from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
+from mcp_servers.tests.app_tools import AppExecutor
 
 
 def executor(text: str, failed: bool = False) -> tuple[Executor, list]:
@@ -22,7 +23,7 @@ def executor(text: str, failed: bool = False) -> tuple[Executor, list]:
                                          "result": {"content": [{"type": "text", "text": text}], "isError": failed}})
 
     client = AppClient("http://127.0.0.1:8000", 5, transport=httpx.MockTransport(record), sleep=lambda seconds: None)
-    return Executor(load(Config()), Config(), upstream=client), seen
+    return AppExecutor(load(Config()), Config(), upstream=client), seen
 
 
 def test_approved_draft_gives_the_receipt() -> None:

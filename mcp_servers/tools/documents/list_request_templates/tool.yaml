@@ -23,6 +23,8 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: app
+# Dữ liệu chung của Trường: agent ngoài app cũng gọi được (DECISIONS.md D32).
+data: shared
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

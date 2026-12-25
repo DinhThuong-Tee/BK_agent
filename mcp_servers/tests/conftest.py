@@ -1,5 +1,6 @@
 """Fake tools in a temporary tools folder, loaded from their files (``tools_package=None``). A fake tool sits in the
-sub-server ``test`` (``tools/test/<tool>/``) unless it names another; the temporary servers.yaml has ``test`` and
+sub-server ``test`` (``tools/test/<tool>/``) unless it names another, and is ``data: shared`` (any caller may call it;
+test_outside.py checks the other labels); the temporary servers.yaml has ``test`` and
 ``other``, both with «Cho agent ngoài gọi» on, so calls from tests pass the switch (test_switches.py checks off)."""
 from __future__ import annotations
 
@@ -24,7 +25,8 @@ def manifest(tool: str, **changes) -> dict:
             "inputSchema": {"type": "object", "properties": {"text": {"type": "string", "maxLength": 50}},
                             "additionalProperties": False},
             "outputSchema": {"type": "object", "properties": {"echo": {"type": "string"}}, "required": ["echo"]},
-            "annotations": {"readOnlyHint": True}, "skills": ["wayfinding"], "timeout_s": 2}
+            "annotations": {"readOnlyHint": True}, "skills": ["wayfinding"], "timeout_s": 2,
+            "data": "shared"}
     data.update(changes)
     return {key: value for key, value in data.items() if value is not None}
 

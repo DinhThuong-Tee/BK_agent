@@ -4,8 +4,8 @@
 
 writes tools/<server con>/<tên_tool>/ (tool.yaml, handler.py, __init__.py, tests/); the sub-server must be one of
 mcp_servers/servers.yaml (add it there first, with its folder's __init__.py, for a new topic). Then fill the TODO lines of tool.yaml (the
-description says when to use the tool and when not), write the handler, and run the tests. An existing folder is never
-overwritten.
+description says when to use the tool and when not), write the handler, and run the tests. The new tool is ``data: owner``:
+agents outside the app do not see it until its label says otherwise. An existing folder is never overwritten.
 """
 from __future__ import annotations
 

@@ -13,6 +13,7 @@ from app.core.chat.routes import router as chat_routes
 from app.skill_runtime.custom_skills.skills import router as skills_router
 from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
 from app.skill_runtime.personal_calendar import ics_export
+from app.skill_runtime.academic_progress import guest_reads as progress_guest_reads
 from app.skill_runtime.academic_registration.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes
 from app.core.tasks.task_agent import agent
@@ -31,6 +32,7 @@ from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as m
 from app.core.persona import personalization_routes
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from app.skill_runtime.student_qa.retrieval import sources as source_routes
+from app.skill_runtime.timetable_lookup import guest_reads as timetable_guest_reads
 from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_routes
 
 
@@ -80,6 +82,8 @@ app.include_router(wayfinding_routes.router)
 app.include_router(mcp_routes.router)
 app.include_router(mcp_server_page.router)
 app.include_router(skill_api.router)
+app.include_router(progress_guest_reads.router)  # the portals for an agent outside the app, in a window of its own
+app.include_router(timetable_guest_reads.router)
 app.include_router(mcp_drafts.router)
 mcp_client.attach(mcp_routes.forwarder(app))  # the agent loop calls MCP-only tools in process (docs/mcp_plan.md M4)
 app.include_router(web_router)

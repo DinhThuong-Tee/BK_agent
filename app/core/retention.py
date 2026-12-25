@@ -7,8 +7,9 @@ Một việc nền mỗi giờ (``run_due``, gắn vào worker của nhắc lị
   ``logs/app.log`` và ``logs/skills.log`` đã do ``RotatingFileHandler`` giữ trần, không làm gì ở đây.
 - Chữ của tệp đính kèm (OCR ảnh, tệp văn bản) trong kho chat hết hạn sau một giờ; dòng hết hạn bị xóa ở đây thay vì
   chờ lần tải tệp kế tiếp (``chat_store.purge_attachments``).
-- Thư mục tạm của một lần cài bị ngắt giữa chừng: ``data/ollama/.install-*`` (Ollama) và
-  ``data/python-wasi/python-wasi-*`` (runtime sandbox), cũ hơn ``STAGING_SECONDS``.
+- Thư mục tạm bị bỏ lại khi app tắt giữa chừng, cũ hơn ``STAGING_SECONDS``: lần cài ``data/ollama/.install-*`` (Ollama)
+  và ``data/python-wasi/python-wasi-*`` (runtime sandbox); cửa sổ cổng trường mở cho agent ngoài
+  ``data/guest-browser/guest-*`` (guest_portal.py tự xóa khi đọc xong).
 
 Không bao giờ đụng hồ sơ học tập, lịch, khóa, token, cài đặt hay lịch sử chat: module chỉ biết các đường ở trên.
 Mỗi bước lỗi thì ghi log và bỏ qua; không bước nào làm app dừng.
@@ -32,7 +33,7 @@ LOG_BACKUPS = 3
 EVERY_SECONDS = 3600
 STAGING_SECONDS = 24 * 3600  # một lần cài thật không kéo dài một ngày
 # (thư mục trong data/, mẫu tên) của thư mục tạm mà ollama.install / sandbox.ensure_runtime xóa khi xong.
-STAGING = (("ollama", ".install-*"), ("python-wasi", "python-wasi-*"))
+STAGING = (("ollama", ".install-*"), ("python-wasi", "python-wasi-*"), ("guest-browser", "guest-*"))
 
 _last_run: float | None = None
 _lock = threading.Lock()

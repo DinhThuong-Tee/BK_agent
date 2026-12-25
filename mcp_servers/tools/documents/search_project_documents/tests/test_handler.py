@@ -48,7 +48,7 @@ def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
     from app.skill_runtime.study_projects.api_tools import Search
 
     Search(**arguments)
-    assert not list(load(Config()).get("search_project_documents").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("search_project_documents").inside.input_validator.iter_errors(arguments))
 
 
 def test_an_id_that_could_leave_the_path_is_refused() -> None:

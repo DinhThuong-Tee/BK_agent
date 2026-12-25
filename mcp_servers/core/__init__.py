@@ -6,7 +6,8 @@
 - ``logging``: JSON lines on stderr (``request_id``, ``tool_name``, ``duration_ms``, ``status``); never stdout.
 - ``sandbox``: a path argument only inside the allowed folders, no ``..``, no symlink out of them.
 - ``registry``: scans ``tools/*``, checks each ``tool.yaml``, imports its handler; strict (CI) or runtime (a bad tool
-  is left out and listed by /readyz).
+  is left out and listed by /readyz). Its ``data`` label decides what an agent outside the app gets of a tool.
+- ``owner_data``: the student's stores are closed while an outside agent's handler runs.
 - ``executor``: input check -> concurrency limit -> timeout -> handler -> output check -> error mapping; the counts
   /metrics shows.
 - ``jobs``: long tools (``async_job``) run in the background, read at /jobs/{id}.

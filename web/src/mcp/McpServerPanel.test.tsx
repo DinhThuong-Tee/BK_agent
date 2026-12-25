@@ -2,9 +2,10 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { McpServerPanel } from "./McpServerPanel";
 
-const tool = (name: string, server: string, drafts = false, served: boolean | null = true, always = false) => ({
+const tool = (name: string, server: string, drafts = false, served: boolean | null = true, always = false,
+              outside = drafts ? "none" : "shared", outside_schema: object | null = null) => ({
   name, full_name: `mcp__${server}__${name}`, title: name, description: `Mô tả ${name}`, skills: [], server, always,
-  runs: "local", drafts, read_only: !drafts, served,
+  runs: "local", drafts, read_only: !drafts, served, outside, outside_schema,
   version: "1.0.0", timeout_s: 300,
   input_schema: { type: "object", properties: drafts ? {
     kind: { type: "string", enum: ["class", "course"], default: "class", description: "Loại đăng ký" },
@@ -15,7 +16,7 @@ const sub = (name: string, title: string, external: boolean, description = "") =
 const STATE = {
   name: "mcp_servers", url: "http://127.0.0.1:8001/mcp",
   status: { running: true, ready: true, version: "1.0.0", served: 3, rejected: [], app_upstream: null },
-  tools: [tool("ping", "system", false, true, true), tool("get_gpa", "academic"),
+  tools: [tool("ping", "system", false, true, true), tool("get_gpa", "academic", false, true, false, "sign_in"),
           tool("draft_registration", "timetable", true)],
   servers: [sub("academic", "Điểm và tiến độ học tập", false, "Đọc GPA"), sub("timetable", "Thời khóa biểu", true),
             sub("system", "Lõi BK-Agent", false)],
@@ -56,6 +57,26 @@ describe("McpServerPanel", () => {
     expect(within(system).getByText("mcp__system__ping")).toBeTruthy();
     expect(within(system).getByText("luôn gọi được")).toBeTruthy();
     expect(screen.queryByText("Mô tả get_gpa")).toBeNull();  // the list shows only the tool's name, as the page does
+  });
+
+  it("says what an agent outside the app gets of each tool", async () => {
+    const events = { type: "object", required: ["events"], properties: { events: { type: "array", description: "Lịch của họ" } } };
+    server({ "GET /v1/mcp/server": () => ({ ...STATE,
+      tools: [...STATE.tools, tool("classes_on", "timetable", false, true, false, "arguments", events)] }) });
+    render(<McpServerPanel onMessage={() => {}} />);
+    const timetable = await screen.findByRole("region", { name: "Server con timetable" });
+    expect(within(timetable).getByText("chỉ BK-Agent")).toBeTruthy();
+    expect(within(timetable).getByText("agent ngoài tự gửi dữ liệu")).toBeTruthy();
+    expect(within(timetable).getByText("Bật công tắc thì agent ngoài gọi được 1/2 tool, không tool nào đọc dữ liệu của bạn.")).toBeTruthy();
+    expect(within(screen.getByRole("region", { name: "Server con academic" })).getByText("agent ngoài tự đăng nhập")).toBeTruthy();
+    expect(within(screen.getByRole("region", { name: "Server con system" })).getByText("agent ngoài dùng được")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Xem chi tiết mcp__timetable__classes_on", hidden: true }));
+    expect(screen.getByText("Tham số khi agent ngoài gọi")).toBeTruthy();
+    expect(screen.getByText("Lịch của họ")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Đóng", hidden: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Xem chi tiết mcp__timetable__draft_registration", hidden: true }));
+    expect(screen.getByText("Không thấy và không gọi được, vì tool dùng dữ liệu hay tài khoản của bạn")).toBeTruthy();
+    expect(screen.queryByText("Tham số khi agent ngoài gọi")).toBeNull();
   });
 
   it("says when the server does not run and names a tool it left out", async () => {

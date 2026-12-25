@@ -1,14 +1,19 @@
 """The one way a tool runs (docs/mcp_server_plan.md, «Executor»): MCP ``tools/call`` and the tool's HTTP route both
 call ``Executor.call``, so they behave the same.
 
-1. size of the arguments (``max_input_bytes``), then the input schema: a bad call never reaches the handler; then
-   the student's «Cho agent ngoài gọi» switch of the tool's sub-server (core/switches.py): off is PERMISSION_DENIED,
-   except for a ``trusted`` call (the app's own agent loop, ``Config.app_key``; the app never asked its switches);
+1. the caller's face of the tool (core/registry.py ``Tool.face``): a ``trusted`` call (the app's own agent loop,
+   ``Config.app_key``) gets every tool; any other caller is an outside agent, for which a tool on the student's data is
+   PERMISSION_DENIED at once (owner, 2026-12-25; DECISIONS.md D32) and the others take its schema and handler. Then the
+   size of the arguments (``max_input_bytes``) and that input schema: a bad call never reaches the handler. Then, for an
+   outside agent, the student's «Cho agent ngoài gọi» switch of the tool's sub-server (core/switches.py): off is
+   PERMISSION_DENIED;
 2. a slot of the tool's ``max_concurrency`` (waits at most 5 s, else TIMEOUT: the tool is busy);
 3. the handler on the pool, waited for at most the tool's ``timeout_s``. A handler that runs over keeps its slot until
-   it really ends, so a hung tool cannot pile up threads; its late result is dropped;
+   it really ends, so a hung tool cannot pile up threads; its late result is dropped. An outside agent's handler runs
+   with the student's stores closed (core/owner_data.py) and reaches only the app routes with no student data
+   (core/upstream.py ``OUTSIDE_ROUTES``), so a handler that reads them by mistake fails instead of answering;
 4. the output: a dict, matching ``outputSchema`` when the tool has one; a long one is also written to
-   ``results_dir`` and linked (``resource_link``);
+   ``results_dir`` and linked (``resource_link``), except the data of an outside agent's user, which is not kept here;
 5. errors: ``ToolError`` keeps its code; anything else is INTERNAL with the request id, the trace only in the log.
 
 An ``async_job`` tool is checked (1) at once and answers with a job id; steps 2-5 run as the job.
@@ -25,12 +30,12 @@ from pathlib import Path
 from typing import Callable
 
 from mcp_servers.core import logging as mcp_logging
-from mcp_servers.core import sandbox, switches
+from mcp_servers.core import owner_data, sandbox, switches
 from mcp_servers.core.config import Config
 from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.jobs import Jobs
-from mcp_servers.core.registry import Registry, Tool
-from mcp_servers.core.upstream import AppClient
+from mcp_servers.core.registry import Face, Registry, Tool
+from mcp_servers.core.upstream import AppClient, OutsideClient
 
 SLOT_WAIT_S = 5.0
 PREVIEW_CHARS = 2_000
@@ -55,10 +60,11 @@ class Context:
     registry: Registry
     dry_run: bool
     _upstream: Callable[[], AppClient]
+    trusted: bool = False  # the app's own agent; False: an agent outside it
 
     @property
-    def upstream(self) -> AppClient:
-        return self._upstream()
+    def upstream(self) -> AppClient | OutsideClient:
+        return self._upstream() if self.trusted else OutsideClient(self._upstream())
 
     def path(self, value: object) -> Path:
         """A path argument, checked against the allowed folders (sandbox)."""
@@ -130,8 +136,10 @@ class Executor:
         self.metrics = Metrics()
         self._pool = ThreadPoolExecutor(max_workers=config.workers, thread_name_prefix="mcp-tool")
         self.jobs = Jobs(self._pool)
-        self._slots = {name: threading.BoundedSemaphore(tool.manifest.max_concurrency)
-                       for name, tool in registry.tools.items()}
+        # The app's agent and the agents outside it have slots of their own: a window waiting three minutes for an
+        # outside agent's user to sign in never keeps the student's own call waiting.
+        self._slots = {(name, trusted): threading.BoundedSemaphore(tool.manifest.max_concurrency)
+                       for name, tool in registry.tools.items() for trusted in (True, False)}
         self._upstream = upstream
         self._upstream_lock = threading.Lock()
 
@@ -158,25 +166,33 @@ class Executor:
         outcome = Outcome(request_id or uuid.uuid4().hex[:16], name)
         started = time.perf_counter()
         try:
-            arguments = self._checked_input(tool, arguments)
+            face = self._checked_face(tool, trusted)
+            arguments = self._checked_input(tool, face, arguments)
             if not trusted:
                 self._checked_switch(tool)
         except ToolError as failure:
             outcome.error = failure
             return self._done(outcome, started)
         if tool.manifest.async_job:
-            job = self.jobs.submit(name, lambda: self._job(tool, arguments, outcome.request_id))
+            job = self.jobs.submit(name, lambda: self._job(tool, face, arguments, outcome.request_id, trusted))
             outcome.structured = {"job_id": job.id, "status": job.status, "poll": f"/jobs/{job.id}"}
             outcome.job_id = job.id
             return self._done(outcome, started, status="accepted")
-        return self._done(self._run(tool, arguments, outcome), started)
+        return self._done(self._run(tool, face, arguments, outcome, trusted), started)
 
-    def _job(self, tool: Tool, arguments: dict, request_id: str) -> tuple[bool, dict]:
+    def _job(self, tool: Tool, face: Face, arguments: dict, request_id: str, trusted: bool) -> tuple[bool, dict]:
         started = time.perf_counter()
-        outcome = self._done(self._run(tool, arguments, Outcome(request_id, tool.name)), started)
+        outcome = self._done(self._run(tool, face, arguments, Outcome(request_id, tool.name), trusted), started)
         return outcome.ok, outcome.http_body()
 
-    def _checked_input(self, tool: Tool, arguments: object) -> dict:
+    def _checked_face(self, tool: Tool, trusted: bool) -> Face:
+        face = tool.face(trusted)
+        if face is None:
+            raise ToolError(ErrorCode.PERMISSION_DENIED, f"Tool {tool.name} làm việc trên dữ liệu riêng của người dùng "
+                            "BK-Agent, chỉ agent của BK-Agent gọi được.", owner_data.HINT)
+        return face
+
+    def _checked_input(self, tool: Tool, face: Face, arguments: object) -> dict:
         if arguments is None:
             arguments = {}
         if not isinstance(arguments, dict):
@@ -186,7 +202,7 @@ class Executor:
         if size > limit:
             raise ToolError(ErrorCode.INVALID_INPUT, f"Tham số quá lớn ({size} byte, tối đa {limit}).",
                             "Gửi ít dữ liệu hơn, hoặc đưa đường dẫn tệp thay cho nội dung.")
-        errors = sorted(tool.input_validator.iter_errors(arguments), key=lambda error: list(error.path))
+        errors = sorted(face.input_validator.iter_errors(arguments), key=lambda error: list(error.path))
         if errors:
             parts = [f"{'/'.join(map(str, error.path)) or '(gốc)'}: {error.message}" for error in errors[:5]]
             raise ToolError(ErrorCode.INVALID_INPUT, "Tham số sai: " + "; ".join(parts),
@@ -199,18 +215,20 @@ class Executor:
             raise ToolError(ErrorCode.PERMISSION_DENIED, f"Server con {server} của BK-Agent chưa bật «Cho agent ngoài "
                             f"gọi», nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
 
-    def _run(self, tool: Tool, arguments: dict, outcome: Outcome) -> Outcome:
-        slot = self._slots[tool.name]
+    def _run(self, tool: Tool, face: Face, arguments: dict, outcome: Outcome, trusted: bool) -> Outcome:
+        slot = self._slots[tool.name, trusted]
         if not slot.acquire(timeout=SLOT_WAIT_S):
             outcome.error = ToolError(ErrorCode.TIMEOUT, f"Tool {tool.name} đang chạy đủ "
                                       f"{tool.manifest.max_concurrency} lời gọi cùng lúc.", "Chờ vài giây rồi gọi lại 1 lần.")
             return outcome
         context = Context(outcome.request_id, tool.name, self.config, self.registry,
-                          bool(arguments.get("dry_run")) if tool.manifest.supports_dry_run else False, self.upstream)
+                          bool(arguments.get("dry_run")) if tool.manifest.supports_dry_run else False, self.upstream,
+                          trusted)
 
         def invoke():
             try:
-                return tool.run(arguments, context)
+                with owner_data.for_caller(trusted):
+                    return face.run(arguments, context)
             finally:
                 slot.release()
 
@@ -223,11 +241,17 @@ class Executor:
         try:
             value = future.result(timeout=tool.timeout_s)
             outcome.structured = self._checked_output(tool, value)
-            outcome.saved = self._saved(outcome)
+            if trusted or tool.manifest.data == "shared":  # the data of an outside agent's user is never written here
+                outcome.saved = self._saved(outcome)
         except FuturesTimeout:
             outcome.error = ToolError(ErrorCode.TIMEOUT, f"Tool {tool.name} chạy quá {tool.timeout_s:g} giây.")
         except ToolError as failure:
             outcome.error = failure
+        except owner_data.Closed as failure:  # a handler reached for the student's data: a bug here, never an answer
+            log.error("outside call of %s tried to open %s", tool.name, failure,
+                      extra={"request_id": outcome.request_id, "tool_name": tool.name})
+            outcome.error = ToolError(ErrorCode.PERMISSION_DENIED, f"Tool {tool.name} dừng lại vì chạm tới dữ liệu riêng "
+                                      "của người dùng BK-Agent; không có gì được đọc.", owner_data.HINT)
         except Exception:
             log.exception("tool %s failed", tool.name, extra={"request_id": outcome.request_id, "tool_name": tool.name})
             outcome.error = ToolError(ErrorCode.INTERNAL, f"Lỗi nội bộ của tool {tool.name} (request_id "

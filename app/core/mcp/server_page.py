@@ -9,11 +9,14 @@ its topic sub-servers with their «Cho agent ngoài gọi» switches, and the dr
   agents only; the app's own agent loop is never stopped by it (D22).
 - ``POST /v1/mcp/server/drafts``: a drafting tool of the server (``approval: draft``, mcp_servers/core/forward.py)
   as one JSON-RPC ``tools/call``. The draft is made in a hidden session, waits for «Cho phép một lần» on the MCP page
-  and answers with the receipt, exactly as the old MCP servers of the app did (``protocol.call_draft``); a sub-server
-  whose switch is off is refused before any draft (``protocol.NOT_ALLOWED``). It replaced ``POST /mcp/<server>`` of the old
-  built-in servers, removed in đợt 2 (D30).
+  and answers with the receipt, exactly as the old MCP servers of the app did (``protocol.call_draft``). A draft is on the
+  student's own calendar or registration, so only a call with the app's key makes one (owner, 2026-12-25; D32); any
+  other is refused before any draft (``protocol.NOT_ALLOWED``), whatever the switches say. It replaced
+  ``POST /mcp/<server>`` of the old built-in servers, removed in đợt 2 (D30).
 """
 from __future__ import annotations
+
+import hmac
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -24,6 +27,7 @@ from app.core.mcp import protocol, routes, server_link
 
 router = APIRouter(tags=["mcp"])
 UNKNOWN_SERVER = "Không có server con này."
+APP_ONLY = "Tool này ghi vào lịch hay đăng ký của người dùng BK-Agent, chỉ agent của BK-Agent gọi được."
 
 
 class SwitchIn(BaseModel):
@@ -42,12 +46,22 @@ def _servers(names: set[str]) -> list[dict]:
              "url": f"{server_link.URL}/mcp/{name}"} for name in order]
 
 
+def _outside(manifest: dict) -> str:
+    """What an agent outside the app gets of the tool (mcp_servers/core/registry.py, ``data``): "shared" (as the app's
+    agent), "arguments" (it sends its own user's data), "sign_in" (its user signs in to a new window) or "none"."""
+    data = manifest.get("data")
+    if data == "caller":
+        return "sign_in" if (manifest.get("outside") or {}).get("sign_in") is True else "arguments"
+    return "shared" if data == "shared" else "none"
+
+
 def _tool(name: str, manifest: dict, served: set[str] | None) -> dict:
     drafts = manifest.get("approval") == "draft"
     return {"name": name, "full_name": f"mcp__{manifest['server']}__{name}", "title": manifest.get("title") or name,
             "description": " ".join(str(manifest.get("description") or "").split()),
             "skills": list(manifest.get("skills") or ()), "server": manifest["server"],
-            "always": manifest.get("always_callable") is True,
+            "always": manifest.get("always_callable") is True, "outside": _outside(manifest),
+            "outside_schema": (manifest.get("outside") or {}).get("inputSchema"),
             "runs": manifest.get("runs") or "local", "drafts": drafts, "read_only": not drafts,
             "version": str(manifest.get("version") or ""), "timeout_s": manifest.get("timeout_s"),
             "input_schema": manifest.get("inputSchema") or {}, "output_schema": manifest.get("outputSchema") or {},
@@ -82,7 +96,8 @@ def put_switch(server: str, data: SwitchIn) -> dict:
 
 async def call_draft_tool(message: object, forward: protocol.Forward) -> dict:
     """One ``tools/call`` of a drafting tool of mcp_servers, answered as JSON-RPC (mcp_servers/core/forward.py reads
-    it): the draft at ``POST /v1/drafts/<skill>/<tool>``, then the wait for the student on the MCP page."""
+    it): the draft at ``POST /v1/drafts/<skill>/<tool>``, then the wait for the student on the MCP page. The caller has
+    checked that the message is the app's own (``server_draft``)."""
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0" or message.get("method") != "tools/call":
         return protocol.error(message.get("id") if isinstance(message, dict) else None, protocol.INVALID_REQUEST,
                               "Invalid Request")
@@ -92,10 +107,6 @@ async def call_draft_tool(message: object, forward: protocol.Forward) -> dict:
     if not manifest or manifest.get("approval") != "draft" or not manifest.get("skills"):
         return protocol.error(message_id, protocol.INVALID_PARAMS, f"Unknown tool: {name}")
     server = manifest["server"]
-    if not server_link.switch_on(server):
-        return protocol.error(message_id, protocol.NOT_ALLOWED,
-                              f"Server con «{server}» chưa bật «Cho agent ngoài gọi» trên trang MCP của BK-Agent; sinh viên "
-                              "bật ở đó thì agent ngoài mới gọi được.")
     arguments = params.get("arguments") or {}
     if not isinstance(arguments, dict):
         return protocol.result(message_id, protocol.tool_text("Đối số của tool phải là một object JSON.", failed=True))
@@ -111,4 +122,7 @@ async def server_draft(request: Request) -> JSONResponse:
         message = protocol.parse(await request.body())
     except ValueError:
         return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "Parse error"), status_code=400)
+    if not hmac.compare_digest(request.headers.get(server_link.HEADER, "").encode(), server_link.KEY.encode()):
+        return JSONResponse(protocol.error(message.get("id") if isinstance(message, dict) else None,
+                                           protocol.NOT_ALLOWED, APP_ONLY))
     return JSONResponse(await call_draft_tool(message, routes.forwarder(request.app, request.url.port or 8000)))

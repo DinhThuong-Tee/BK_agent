@@ -9,6 +9,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.skills.api import ToolContext, ToolRetry
 from app.skill_runtime.personal_calendar import agent_data
 from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
+from mcp_servers.services.personal_calendar import free_time
 from skills import registry
 
 NOW = datetime(2027, 1, 4, 8, 0, tzinfo=LOCAL_TZ)
@@ -56,22 +57,22 @@ def test_earliest_is_the_default_and_its_result_has_no_new_key(calendar):
 
 def test_spread_spaces_a_days_sessions_within_the_daily_limit():
     args = search(to_day='2027-01-05', window_start='08:00', duration_minutes=60, max_minutes_per_day=180)
-    slots, minutes = calendar_tools.spread_slots(args, [], NOW - timedelta(days=1))
+    slots, minutes = free_time.spread_slots(args, [], NOW - timedelta(days=1))
     assert [slot['start'] for slot in slots] == ['08:00', '14:00', '21:00'] * 2
     assert minutes == 360
 
 
 def test_spread_covers_the_longest_range_and_counts_what_it_does_not_show():
     args = search(to_day='2027-02-03', window_start='08:00', duration_minutes=60, max_minutes_per_day=240)
-    slots, minutes = calendar_tools.spread_slots(args, [], NOW - timedelta(days=1))
+    slots, minutes = free_time.spread_slots(args, [], NOW - timedelta(days=1))
     per_day = {day: [s for s in slots if s['day'] == day] for day in {s['day'] for s in slots}}
     assert len(per_day) == 31 and {len(found) for found in per_day.values()} == {2}
-    assert len(slots) == calendar_tools.MAX_SPREAD_SLOTS and minutes == 31 * 240
+    assert len(slots) == free_time.MAX_SPREAD_SLOTS and minutes == 31 * 240
 
 
 def test_spread_slots_never_overlap_each_other_or_the_calendar():
     busy = [event('2027-01-04', '09:15', '10:05'), event('2027-01-04', '13:00', '17:20')]
-    slots, _ = calendar_tools.spread_slots(search(to_day='2027-01-04', window_start='08:00', max_minutes_per_day=None),
+    slots, _ = free_time.spread_slots(search(to_day='2027-01-04', window_start='08:00', max_minutes_per_day=None),
                                            busy, NOW - timedelta(days=1))
     taken = sorted([(s['start'], s['end']) for s in slots] + [('09:15', '10:05'), ('13:00', '17:20')])
     assert slots and all(left[1] <= right[0] for left, right in zip(taken, taken[1:]))

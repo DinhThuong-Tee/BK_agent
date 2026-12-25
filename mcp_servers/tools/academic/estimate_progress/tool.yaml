@@ -24,6 +24,35 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
+# Agent ngoài app gửi dữ liệu của người dùng của họ trong arguments, không đọc gì đã lưu trên máy (DECISIONS.md D32).
+data: caller
+outside:
+  description: >
+    Tính CPA, tín chỉ đã tính và tín chỉ tích lũy từ bảng điểm bạn gửi trong courses, theo bảng quy đổi và quy tắc CPA
+    của quy chế Đại học Bách khoa Hà Nội hiện hành (có trích nguồn). Dùng khi người dùng của bạn đưa điểm và muốn tính
+    CPA hay tiến độ. Môn học lại thì gửi mỗi lần học một phần tử: chỉ lần điểm cao nhất được tính. Không phải số liệu
+    chính thức của Trường; nêu lại các giả định trong text. Không lưu gì.
+  inputSchema:
+    type: object
+    properties:
+      courses:
+        type: array
+        minItems: 1
+        maxItems: 200
+        items:
+          type: object
+          properties:
+            code: { type: string, minLength: 2, maxLength: 30, description: 'Mã học phần, ví dụ "IT3080"' }
+            title: { type: string, maxLength: 200 }
+            credits: { type: number, exclusiveMinimum: 0, maximum: 40, description: Số tín chỉ }
+            grade: { type: string, enum: [A+, A, B+, B, C+, C, D+, D, F], description: Điểm chữ }
+            score: { type: number, minimum: 0, maximum: 10, description: Điểm thang 10; chỉ cần khi không có grade }
+            equivalents: { type: array, maxItems: 10, items: { type: string, maxLength: 30 }, description: Mã các học phần tương đương }
+          required: [code, credits]
+          additionalProperties: false
+        description: Các môn đã có kết quả; mỗi môn cần grade hoặc score
+    required: [courses]
+    additionalProperties: false
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

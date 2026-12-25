@@ -37,13 +37,26 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
 - **Server con và công tắc:** thư mục cha của tool là server con của nó; `servers.yaml` ghi tiêu đề, mô tả và
   «Cho agent ngoài gọi» của từng server con, bật tắt ở thẻ server con trên trang MCP. Server con chưa bật thì tool trả
   `PERMISSION_DENIED` trước khi chạy (D6, D29, D31); chỉ `ping` (`always_callable: true`) luôn gọi được. `POST
-  /mcp/<server con>` chỉ có tool của server con đó; `POST /mcp` có mọi tool. Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
+  /mcp/<server con>` chỉ có tool của server con đó; `POST /mcp` có mọi tool người gọi được dùng. Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
+- **Agent ngoài dùng code, không dùng dữ liệu của chủ** (chủ dự án 2026-12-25, D32, D33): nhãn `data` trong `tool.yaml`
+  quyết định agent ngoài (mọi lời gọi không có khóa của app) làm được gì khi công tắc đã bật.
+
+  | `data` | Agent ngoài | Tool |
+  |---|---|---|
+  | `shared` | gọi như app | `find_place`, `get_directions`, `search_regulations`, `get_source_document`, `list_request_templates`, `ocr_image`, `read_timetable`, `plan_classes`, `school_week`, `ping` |
+  | `caller`, gửi dữ liệu | gửi dữ liệu của người dùng mình trong arguments; BK-Agent không lưu | `estimate_progress`, `check_registration`, `classes_on`, `compare_timetable`, `next_class`, `find_free_slots`, `export_ics` |
+  | `caller`, tự đăng nhập | app mở cửa sổ Chrome mới, người dùng của agent đó đồng ý và tự đăng nhập; đọc xong xóa | `get_gpa`, `get_marks`, `get_program`, `read_portal_timetable` |
+  | `owner` (mặc định khi thiếu nhãn) | không thấy trong `tools/list`, gọi thì `PERMISSION_DENIED` | 16 tool còn lại: hồ sơ, trí nhớ, lịch đã lưu, dự án, danh sách skill, mọi tool `draft_*` |
+
+  Tool `caller` có khối `outside` (mô tả, `inputSchema`, `handler` hoặc `sign_in: true`) và hàm `run_outside` trong
+  `handler.py`; tool `shared` chỉ có khối đó khi mô tả hay schema cần khác. Trong `run_outside`, chỗ nào mở kho của chủ
+  thì bị chặn (`core/owner_data.py`). Test: `tests/test_outside.py` gọi từng tool như người ngoài.
 - **Lỗi:** kết quả `isError: true` với `error_code` (`INVALID_INPUT`, `NOT_FOUND`, `TIMEOUT`, `UPSTREAM_ERROR`,
   `PERMISSION_DENIED`, `INTERNAL`), `message`, `hint`, `request_id`; bảng xử lý cho agent nằm trong mỗi `SKILL.md`.
 - **Thêm hay sửa tool:** `new_tool.py` → điền `tool.yaml` (mô tả nói khi nào dùng, khi nào không; `skills` ghi skill
-  dùng nó) → handler → test trong `tools/<server con>/<tool>/tests/` → thêm dòng vào bảng các bước của `SKILL.md` → chạy
+  dùng nó; `data` là nhãn ở mục trên) → handler → test trong `tools/<server con>/<tool>/tests/` → thêm dòng vào bảng các bước của `SKILL.md` → chạy
   `build_skill_map`, `lint_skills.py`, rồi sinh lại snapshot hợp đồng (`UPDATE_SNAPSHOT=1`,
-  `tests/test_contract.py`) nếu `tools/list` đổi có chủ ý.
+  `tests/test_contract.py`; một bản cho app, một bản cho agent ngoài) nếu `tools/list` đổi có chủ ý.
 - **Test:** `mcp_servers/` (registry, executor, giao thức HTTP và stdio, công tắc, cấu trúc, snapshot, từng tool) và
   `tests/core/test_mcp_server_e2e.py` (mỗi tool một lần thành công, một lần lỗi có chủ đích, qua MCP tới app thật trong
   tiến trình; app tắt thì tool `runs: app` báo `UPSTREAM_ERROR`), `tests/core/test_mcp_server_forward.py` (tương đương

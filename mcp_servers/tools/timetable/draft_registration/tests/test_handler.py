@@ -59,4 +59,4 @@ def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
     from app.skill_runtime.academic_registration import agent_tools
 
     agent_tools.RegistrationDraft(**arguments)
-    assert not list(load(Config()).get("draft_registration").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("draft_registration").inside.input_validator.iter_errors(arguments))

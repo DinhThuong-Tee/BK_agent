@@ -10,5 +10,5 @@ UPSTREAM_TIMEOUT_S = 230  # the app's wait for the student (180 s) plus drafting
 
 
 def run(arguments: dict, context) -> dict:
-    return forward.draft_tool(context, "timetable_lookup", "draft_portal_timetable_calendar",
+    return forward.draft_tool(context, "draft_portal_timetable_calendar",
                               {"codes": arguments.get("codes", [])}, UPSTREAM_TIMEOUT_S)

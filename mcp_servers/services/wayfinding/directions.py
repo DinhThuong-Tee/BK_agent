@@ -285,7 +285,7 @@ def answer(args: str) -> tuple[str, str] | tuple[str, str, list[dict]]:
         return transfers.answer()
     phrase = next_class.PHRASE.search(args)
     if phrase is None:
-        return _answer(args)
+        return to_place(args)
     progress.report("Đọc lịch học sắp tới (trên máy)")
     found = next_class.find()
     if found is None:
@@ -296,11 +296,18 @@ def answer(args: str) -> tuple[str, str] | tuple[str, str, list[dict]]:
         return (f"{head}\n\nMình chưa nhận ra phòng «{found.room}» trong khu Bách khoa nên chưa chỉ đường được. {SCOPE}",
                 "needs_information")
     _, origin_text = split(args[:phrase.start()] + " " + args[phrase.end():])
-    result = _answer(f"{found.room} từ {origin_text}" if origin_text else found.room)
+    result = to_place(f"{found.room} từ {origin_text}" if origin_text else found.room)
     return (f"{head}\n\n{result[0]}", *result[1:])
 
 
-def _answer(args: str) -> tuple[str, str] | tuple[str, str, list[dict]]:
+def names_the_timetable(args: str) -> bool:
+    """«lớp tiếp theo», «giữa các lớp»: ``answer`` reads the student's saved classes for these, ``to_place`` never."""
+    from mcp_servers.services.wayfinding import transfers  # transfers imports this module
+    return bool(next_class.PHRASE.search(args) or transfers.PHRASE.search(args))
+
+
+def to_place(args: str) -> tuple[str, str] | tuple[str, str, list[dict]]:
+    """``answer`` for a place named in ``args``, from the map data only."""
     target_text, origin_text = split(args)
     if not target_text:
         return f"Bạn muốn đến tòa hay phòng nào? Cú pháp: {USAGE}.", "needs_information"

@@ -1,7 +1,14 @@
 // «Xem» of one tool of mcp_servers: what its tool.yaml says (GET /v1/mcp/server), read only: description, where it
 // runs, the skills that use it, its parameters and result as lists, and each whole JSON schema folded below.
 import { ToolDialog } from "./ToolDialog";
-import type { JsonSchema, ServerTool } from "./types";
+import type { JsonSchema, Outside, ServerTool } from "./types";
+
+const OUTSIDE: Record<Outside, string> = {
+  shared: "Gọi được khi công tắc của server con bật; tool chỉ dùng dữ liệu chung của Trường",
+  arguments: "Gọi được khi công tắc của server con bật, với dữ liệu của người dùng của họ gửi kèm; không đọc dữ liệu của bạn",
+  sign_in: "Gọi được khi công tắc của server con bật; mỗi lần gọi mở một cửa sổ mới để người dùng của họ tự đăng nhập, không dùng phiên đăng nhập hay điểm đã lưu của bạn",
+  none: "Không thấy và không gọi được, vì tool dùng dữ liệu hay tài khoản của bạn",
+};
 
 /** "string (a|b)", "array<object>", "string | null": the type of one field as the list shows it. */
 function typeLabel(schema: JsonSchema): string {
@@ -45,12 +52,15 @@ export function ToolDetails({ tool, onClose }: { tool: ServerTool; onClose: () =
         <dt>Tên tool</dt><dd><code>{tool.full_name}</code></dd>
         <dt>Server con</dt><dd><code>{tool.server}</code></dd>
         <dt>Quyền</dt><dd>{tool.read_only ? "Chỉ đọc" : "Lập bản nháp, chờ bạn duyệt mới thực hiện"}</dd>
+        <dt>Agent ngoài</dt><dd>{OUTSIDE[tool.outside]}</dd>
         <dt>Nơi chạy</dt><dd>{tool.runs === "app" ? "Qua app BK-Agent (app phải đang chạy)" : "Ngay trong server MCP"}</dd>
         {tool.skills.length > 0 && <><dt>Skill dùng tool</dt><dd>{tool.skills.join(", ")}</dd></>}
         {tool.timeout_s != null && <><dt>Chờ tối đa</dt><dd>{tool.timeout_s} giây</dd></>}
         {tool.version && <><dt>Phiên bản</dt><dd>{tool.version}</dd></>}
       </dl>
       <SchemaSection title="Tham số" empty="Tool không có tham số." schema={tool.input_schema} showRequired />
+      {tool.outside === "arguments" && tool.outside_schema && (
+        <SchemaSection title="Tham số khi agent ngoài gọi" empty="Tool không có tham số." schema={tool.outside_schema} showRequired />)}
       <SchemaSection title="Kết quả trả về" empty="Tool không khai các trường kết quả." schema={tool.output_schema} />
     </ToolDialog>
   );

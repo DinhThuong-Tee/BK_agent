@@ -1,13 +1,14 @@
 // The MCP server mcp_servers on the MCP page: whether it runs at 127.0.0.1:8001, then its topic sub-servers (owner,
 // 2026-12-18; mcp_servers/servers.yaml), each with its own address /mcp/<server>, its «Cho agent ngoài gọi» switch, the
 // command that connects Claude Code to it, and its tools (mcp__<server>__<tool>). The app's own agent always calls
-// every sub-server; a switch only lets other agents in. Not reachable or not running: what to do (Thử lại, the command
-// that starts it; layout/EmptyState.tsx). «Xem» of a tool opens its details (ToolDetails.tsx).
+// every sub-server; a switch only lets other agents in, and only to the tools that do not use the student's data (each
+// tool says which: OUTSIDE). Not reachable or not running: what to do (Thử lại, the command that starts it;
+// layout/EmptyState.tsx). «Xem» of a tool opens its details (ToolDetails.tsx).
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { EmptyState } from "../layout/EmptyState";
 import { ToolDetails } from "./ToolDetails";
-import type { CentralServer, ServerTool, SubServer } from "./types";
+import type { CentralServer, Outside, ServerTool, SubServer } from "./types";
 
 /** How to start the server by hand (CLAUDE.md «Lệnh»); the desktop app starts it itself. */
 export const START_COMMAND = ".\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server";
@@ -17,12 +18,21 @@ const encode = encodeURIComponent;
 /** The Claude Code command that adds one sub-server (its tools are then mcp__<server>__<tool>, as SKILL.md names them). */
 export const connectCommand = (server: SubServer) => `claude mcp add --transport http ${server.name} ${server.url}`;
 
+/** What an agent outside the app gets of a tool, as its row says it; the title explains. */
+const OUTSIDE: Record<Outside, { label: string; title: string }> = {
+  shared: { label: "agent ngoài dùng được", title: "Chỉ dùng dữ liệu chung của Trường" },
+  arguments: { label: "agent ngoài tự gửi dữ liệu", title: "Tính trên dữ liệu agent ngoài gửi kèm, không đọc dữ liệu của bạn" },
+  sign_in: { label: "agent ngoài tự đăng nhập", title: "Mở cửa sổ mới để người dùng của agent ngoài đăng nhập tài khoản của họ, không dùng phiên đăng nhập của bạn" },
+  none: { label: "chỉ BK-Agent", title: "Dùng dữ liệu hay tài khoản của bạn: agent ngoài không thấy và không gọi được" },
+};
+
 function ToolRow({ tool, onView }: { tool: ServerTool; onView: (tool: ServerTool) => void }) {
   return (
     <li className="mcp-tool">
       <div className="mcp-tool-main">
         <p className="mcp-tool-name" title={tool.title}><code>{tool.full_name}</code>
           <span className={tool.read_only ? "mcp-badge" : "mcp-badge write"}>{tool.read_only ? "chỉ đọc" : "nháp · cần duyệt"}</span>
+          <span className="mcp-badge" title={OUTSIDE[tool.outside].title}>{OUTSIDE[tool.outside].label}</span>
           {tool.always && <span className="mcp-badge" title="Agent ngoài gọi được cả khi công tắc của server con tắt">luôn gọi được</span>}
           {tool.served === false && <span className="mcp-badge write" title="Xem lý do ở dòng «Tool bị loại»">không được phục vụ</span>}</p>
       </div>
@@ -36,6 +46,7 @@ function ToolRow({ tool, onView }: { tool: ServerTool; onView: (tool: ServerTool
 function SubServerCard({ server, tools, onView, onSwitch, onCopy }: {
   server: SubServer; tools: ServerTool[]; onView: (tool: ServerTool) => void; onSwitch: (server: SubServer, on: boolean) => void; onCopy: (text: string) => void;
 }) {
+  const open = tools.filter(tool => tool.outside !== "none").length;
   return (
     <section className="mcp-group" aria-label={`Server con ${server.name}`}>
       <div className="mcp-server-head">
@@ -43,9 +54,10 @@ function SubServerCard({ server, tools, onView, onSwitch, onCopy }: {
           <h3>{server.title} <code>{server.name}</code></h3>
           {server.description && <p className="mcp-muted">{server.description}</p>}
           <p className="mcp-muted"><code>{server.url}</code></p>
+          <p className="mcp-muted">Bật công tắc thì agent ngoài gọi được {open}/{tools.length} tool, không tool nào đọc dữ liệu của bạn.</p>
         </div>
         <div className="mcp-actions">
-          <label className="mcp-switch" title="Agent của BK-Agent luôn gọi được; công tắc này chỉ cho agent khác">
+          <label className="mcp-switch" title="Agent của BK-Agent luôn gọi được mọi tool; công tắc này chỉ cho agent khác, trên dữ liệu của họ">
             <input type="checkbox" checked={server.external} onChange={event => onSwitch(server, event.target.checked)} />
             Cho agent ngoài gọi</label>
           <button type="button" className="mbtn ghost" onClick={() => onCopy(connectCommand(server))}

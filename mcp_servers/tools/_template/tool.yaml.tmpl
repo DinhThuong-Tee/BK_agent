@@ -18,3 +18,7 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: {{runs}}
+# Dữ liệu của ai (DECISIONS.md D32). owner: của người dùng BK-Agent, agent ngoài app không thấy tool. shared: chỉ dữ liệu
+# chung của Trường, agent ngoài gọi được. caller: thêm khối outside (description, inputSchema, handler run_outside) để agent
+# ngoài gửi dữ liệu của người dùng của họ. Đổi khỏi owner thì thêm tool vào CALLS của mcp_servers/tests/test_outside.py.
+data: owner

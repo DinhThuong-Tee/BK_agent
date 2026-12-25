@@ -39,6 +39,51 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 15
 runs: local
+# Agent ngoài app gửi dữ liệu của người dùng của họ trong arguments, không đọc gì đã lưu trên máy (DECISIONS.md D32).
+data: caller
+outside:
+  description: >
+    Kiểm một danh sách học phần định đăng ký với dữ kiện bạn gửi: điều kiện tiên quyết, môn đã trượt, trần tín chỉ. Dùng
+    khi người dùng của bạn hỏi có đăng ký được các học phần đó không. courses gồm học phần định đăng ký (credits và
+    prerequisites; không có tiên quyết thì prerequisites: []) và các môn đã học (grade, score hoặc passed). Thiếu dữ kiện nào
+    thì missing nêu dữ kiện đó; không đoán thay. Chỉ là gợi ý, cổng QLĐT mới quyết định. Không đăng ký, không lưu gì.
+  inputSchema:
+    type: object
+    properties:
+      course_codes:
+        type: array
+        items: { type: string, minLength: 2, maxLength: 30 }
+        minItems: 1
+        maxItems: 30
+        description: 'Mã học phần định đăng ký, ví dụ ["IT3080", "MI1114"]'
+      courses:
+        type: array
+        maxItems: 200
+        items:
+          type: object
+          properties:
+            code: { type: string, minLength: 2, maxLength: 30 }
+            credits: { type: number, minimum: 0, maximum: 40 }
+            grade: { type: string, enum: [A+, A, B+, B, C+, C, D+, D, F] }
+            score: { type: number, minimum: 0, maximum: 10 }
+            passed: { type: boolean }
+            equivalents: { type: array, maxItems: 10, items: { type: string, maxLength: 30 } }
+            prerequisites: { type: array, maxItems: 20, items: { type: string, maxLength: 30 }, description: 'Mã các môn tiên quyết, cần đạt tất cả; [] = không có' }
+            prerequisite_groups:
+              type: array
+              maxItems: 20
+              items: { type: array, minItems: 1, maxItems: 20, items: { type: string, maxLength: 30 } }
+              description: 'Khi có lựa chọn: mỗi nhóm chỉ cần đạt một môn; thay cho prerequisites'
+            minimum_grade: { type: string, enum: [A+, A, B+, B, C+, C, D+, D], description: Điểm tối thiểu ở môn tiên quyết }
+            minimum_score: { type: number, minimum: 0, maximum: 10 }
+          required: [code]
+          additionalProperties: false
+        description: Dữ kiện về học phần định đăng ký và các môn đã học của người dùng của bạn
+      semester: { type: string, maxLength: 10, default: "", description: 'Kỳ đăng ký, ví dụ "20261"; cần khi gửi used_credits hay credit_limit' }
+      used_credits: { type: number, minimum: 0, maximum: 60, description: Số tín chỉ đã đăng ký trong kỳ }
+      credit_limit: { type: number, minimum: 0, maximum: 60, description: Trần tín chỉ của kỳ }
+    required: [course_codes, courses]
+    additionalProperties: false
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

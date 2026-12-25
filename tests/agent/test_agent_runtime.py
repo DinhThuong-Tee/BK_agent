@@ -15,6 +15,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks import memory as task_memory
 from app.skill_runtime.personal_calendar import agent_data as calendar_data
 from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
+from mcp_servers.services.personal_calendar import free_time
 from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
@@ -106,7 +107,7 @@ class AgentRuntimeTests(unittest.TestCase):
     def test_free_slots_excludes_past_and_honors_weekdays(self):
         args = calendar_tools.FreeSlots(from_day='2026-10-23', to_day='2026-10-25', duration_minutes=60,
                                     window_start='08:00', window_end='10:00', weekdays=[4, 6])
-        slots = calendar_tools.free_slots(args, [], self.now)
+        slots = free_time.free_slots(args, [], self.now)
         self.assertTrue(all(item['day'] == '2026-10-25' for item in slots))
 
     def test_unknown_tool_never_dispatches(self):
@@ -298,11 +299,11 @@ class AgentRuntimeTests(unittest.TestCase):
         # T-WF-08: the first day used to take all 12 places, so three sessions could only land on one day.
         args = calendar_tools.FreeSlots(from_day='2026-10-26', to_day='2026-11-01', duration_minutes=120,
                                      window_start='08:00', window_end='17:00')
-        slots = calendar_tools.free_slots(args, [], self.now)
+        slots = free_time.free_slots(args, [], self.now)
         self.assertEqual(len({slot['day'] for slot in slots}), 7)
         first_day = [slot['start'] for slot in slots if slot['day'] == '2026-10-26']
         self.assertEqual(first_day[:3], ['08:00', '10:00', '12:00'])  # back-to-back slots come before offsets
-        self.assertLessEqual(len(slots), calendar_tools.MAX_SLOTS)
+        self.assertLessEqual(len(slots), free_time.MAX_SLOTS)
 
     def test_a_google_read_failure_lets_the_run_read_this_computer(self):
         # T-WF-10 / T-X-07: Google not connected stopped the whole run; now the model sees why and reads locally.

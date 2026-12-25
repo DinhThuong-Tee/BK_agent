@@ -57,7 +57,7 @@ describe("McpPage", () => {
     const central = { name: "mcp_servers", url: "http://127.0.0.1:8001/mcp",
       status: { running: true, ready: true, version: "1.0.0", served: 1, rejected: [], app_upstream: null },
       tools: [{ name: "get_gpa", full_name: "mcp__academic__get_gpa", title: "GPA", description: "", skills: [],
-                server: "academic", always: false, runs: "app", drafts: false, read_only: true, served: true }],
+                server: "academic", always: false, outside: "sign_in", outside_schema: null, runs: "app", drafts: false, read_only: true, served: true }],
       servers: [{ name: "academic", title: "Điểm và tiến độ học tập", description: "", external: false,
                   url: "http://127.0.0.1:8001/mcp/academic" }] };
     server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS,

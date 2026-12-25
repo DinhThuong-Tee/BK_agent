@@ -111,8 +111,19 @@ class Report:
     no_code: int
 
 
+NOTHING_SAVED = ("Mình chưa thấy lớp nào đã lưu (còn buổi từ hôm nay) có mã lớp để đối chiếu{extra}. Bạn ghi nhận TKB "
+                 "hoặc «đưa các lớp vừa đăng ký vào lịch» trước nhé.")
+NOTHING_GIVEN = "Không lớp nào trong events vừa có class_code vừa còn buổi từ hôm nay để đối chiếu{extra}."
+
+
 def check(semester: str | None, folder=None) -> Report | tuple[str, str]:
-    """The comparison, or (text, "needs_information") when there is no file, no class in it or nothing saved."""
+    """``compare`` on the classes saved on this computer."""
+    return compare(next_class._events, semester, folder, NOTHING_SAVED)
+
+
+def compare(read_events, semester: str | None, folder, nothing: str) -> Report | tuple[str, str]:
+    """The classes ``read_events()`` gives against the term's file, or (text, "needs_information") when there is no
+    file, no class in it or nothing to compare (``nothing``)."""
     today = now_local()
     rows, name = timetable.load(folder, semester)
     if not name:
@@ -125,7 +136,7 @@ def check(semester: str | None, folder=None) -> Report | tuple[str, str]:
     year = school_calendar.year_of_term(term)
     by_code: dict[str, list[dict]] = {}
     no_code = 0
-    for event in next_class._events():
+    for event in read_events():
         if not is_class_event(event) or not _current(event, today):
             continue
         if year and event.get("school_year") and event["school_year"] != year.name:
@@ -136,8 +147,7 @@ def check(semester: str | None, folder=None) -> Report | tuple[str, str]:
             no_code += 1
     if not by_code:
         extra = f" ({no_code} lịch học không có mã lớp nên không đối chiếu được)" if no_code else ""
-        return (f"Mình chưa thấy lớp nào đã lưu (còn buổi từ hôm nay) có mã lớp để đối chiếu{extra}. Bạn ghi nhận TKB "
-                "hoặc «đưa các lớp vừa đăng ký vào lịch» trước nhé."), "needs_information"
+        return nothing.format(extra=extra), "needs_information"
     rows_by_code = {row["class_code"]: row for row in rows}
     lines = []
     for code, events in sorted(by_code.items()):
@@ -161,14 +171,23 @@ FIX_HINT = ("Lịch đã lưu không tự đổi. Nhắn «sửa lịch học th
 
 
 def answer(args: str, semester: str | None, folder=None) -> tuple[str, str]:
-    report = check(semester, folder)
+    return _text(check(semester, folder), "đã lưu", ["", FIX_HINT])
+
+
+def answer_for(events: list[dict], semester: str | None, folder=None) -> tuple[str, str]:
+    """``answer`` for the classes the caller sent (personal_calendar/given_events.py): an agent outside the app asking
+    for its own user. Nothing saved on this computer is read, only the university's timetable file."""
+    return _text(compare(lambda: events, semester, folder, NOTHING_GIVEN), "gửi kèm", [])
+
+
+def _text(report: Report | tuple[str, str], which: str, hint: list[str]) -> tuple[str, str]:
     if isinstance(report, tuple):
         return report
-    head = f"**Đối chiếu {report.compared} lớp đã lưu với file TKB kỳ {report.term or '?'}** (file {report.name})"
+    head = f"**Đối chiếu {report.compared} lớp {which} với file TKB kỳ {report.term or '?'}** (file {report.name})"
     if not report.changed:
-        body = ["Lịch đã lưu khớp với file: không lớp nào đổi giờ, phòng, tuần học hay bị hủy."]
+        body = [f"Lịch {which} khớp với file: không lớp nào đổi giờ, phòng, tuần học hay bị hủy."]
     else:
-        body = [f"{len(report.changed)} lớp lệch với file:", *report.changed, "", FIX_HINT]
+        body = [f"{len(report.changed)} lớp lệch với file:", *report.changed, *hint]
     if report.no_code:
         body.append(f"{report.no_code} lịch học không có mã lớp nên không đối chiếu được.")
     body += ["", "File TKB là bản Trường công bố lúc tải về; trạng thái trực tiếp xem trên cổng QLĐT."]

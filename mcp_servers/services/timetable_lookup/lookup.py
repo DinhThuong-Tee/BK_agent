@@ -177,27 +177,46 @@ def table(rows: list[dict], year=None) -> list[str]:
     return lines
 
 
+ASK_CODE = f"Bạn muốn tra lớp nào (mã lớp 6 số) hay học phần nào (như IT1110)? Cú pháp: {USAGE}."
+REGISTER_HINT = "Muốn đăng ký lớp thì nhắn «đăng ký lớp <mã lớp>»; app sẽ lập bản nháp chờ bạn xác nhận."
+NO_FILE = "Máy chạy BK-Agent chưa có file thời khóa biểu cần tra."
+
+
 def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
     """(text, status) of /tkb; status "done" or "needs_information"."""
-    query = parse(args or "")
     if compare.asks(args or ""):  # «/tkb đối chiếu»: the saved classes against the term's file, read only
-        return compare.answer(args or "", query["semester"], folder)
+        return compare.answer(args or "", parse(args or "")["semester"], folder)
+    found = _in_file(args or "", folder, timetable.SEND_FILE, [REGISTER_HINT])
+    if found is not None:
+        return found
+    saved = saved_days.answer(args or "")  # «/tkb hôm nay», «/tkb tuần 12»: the timetable saved on this computer
+    if saved is not None:
+        return saved
+    return f"{ASK_CODE} Xem lịch học đã lưu theo ngày hay tuần: {saved_days.USAGE}.", "needs_information"
+
+
+def answer_from_file(args: str, folder: Path | None = None) -> tuple[str, str]:
+    """``answer`` from the university's timetable file only, for an agent outside the app: «hôm nay», «tuần 12» and
+    «đối chiếu» would read the classes the student saved here, so they are not understood."""
+    found = _in_file(args or "", folder, NO_FILE, [])
+    return found or (f"{ASK_CODE} Lịch học theo ngày của người dùng của bạn: gọi classes_on với events.", "needs_information")
+
+
+def _in_file(args: str, folder: Path | None, no_file: str, last_lines: list[str]) -> tuple[str, str] | None:
+    """The classes of the codes or course names in ``args`` from the term's file; None when it names none."""
+    query = parse(args)
     by_name = False
     if not query["classes"] and not query["courses"]:
         known, _ = timetable.load(folder, query["semester"])
-        query["courses"] = codes_by_name(known, SEMESTER.sub(" ", args or ""))
+        query["courses"] = codes_by_name(known, SEMESTER.sub(" ", args))
         by_name = bool(query["courses"])
     if not query["classes"] and not query["courses"]:
-        saved = saved_days.answer(args or "")  # «/tkb hôm nay», «/tkb tuần 12»: the timetable saved on this computer
-        if saved is not None:
-            return saved
-        return (f"Bạn muốn tra lớp nào (mã lớp 6 số) hay học phần nào (như IT1110)? Cú pháp: {USAGE}. Xem lịch học đã "
-                f"lưu theo ngày hay tuần: {saved_days.USAGE}."), "needs_information"
+        return None
     rows, name = timetable.load(folder, query["semester"])
     if not name:
         note = timetable.missing_term_note(query["semester"], folder)
         term = f" kỳ {query['semester']}" if query["semester"] else ""
-        return f"{note or f'Mình chưa có thời khóa biểu{term}.'} {timetable.SEND_FILE}", "needs_information"
+        return f"{note or f'Mình chưa có thời khóa biểu{term}.'} {no_file}", "needs_information"
     if not rows:
         return (timetable.unreadable_note(query["semester"], folder)
                 or f"File thời khóa biểu {name} không đọc được lớp nào."), "needs_information"
@@ -228,5 +247,5 @@ def answer(args: str, folder: Path | None = None) -> tuple[str, str]:
         lines += ["", "Ô không đọc được trong file: " + "; ".join(issues) + "."]
     if not query["semester"]:
         lines += ["", f"Bạn không nêu kỳ nên mình dùng file mới nhất (kỳ {term})."]
-    lines += ["", DISCLAIMER, "Muốn đăng ký lớp thì nhắn «đăng ký lớp <mã lớp>»; app sẽ lập bản nháp chờ bạn xác nhận."]
+    lines += ["", DISCLAIMER, *last_lines]
     return "\n".join(lines), "done"

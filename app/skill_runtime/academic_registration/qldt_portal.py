@@ -12,6 +12,8 @@ Read-only operations share the window and its sign-in: ``_aggregate_result`` (/t
 ``_program`` (/tiendo chương trình) read the older site ctt-sis.hust.edu.vn, in a tab of the same window, with a sign-in
 of its own (``sis_pages.py``, inherited). ``_sis_courses`` adds or removes courses on ctt-sis "Đăng ký học phần" and
 presses "Gửi đăng ký" (``sis_courses.py``, inherited), after the student's «Cho phép một lần».
+
+This window and its profile are the student's. An agent outside the app gets another one (``guest_portal.py``).
 """
 from __future__ import annotations
 
@@ -168,6 +170,13 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
             return self._open_page()
 
     def _open_page(self):
+        page = self._window()
+        if not self._on_portal(page.url):
+            page.goto(self.start_url, wait_until="domcontentloaded", timeout=30000)
+        return page
+
+    def _window(self):
+        """The main tab of the window, launched when there is none yet; opens no address."""
         if self.context is None:
             from playwright.sync_api import sync_playwright
             self.playwright = sync_playwright().start()
@@ -186,8 +195,6 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
         if self.page is None or self.page.is_closed():
             self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
             self.page.set_default_timeout(self.timeout_ms)
-        if not self._on_portal(self.page.url):
-            self.page.goto(self.start_url, wait_until="domcontentloaded", timeout=30000)
         return self.page
 
     def _on_portal(self, url):

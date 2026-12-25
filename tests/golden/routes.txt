@@ -76,6 +76,10 @@ POST /v1/drafts/timetable-lookup/draft_portal_timetable_refresh
 POST /v1/google/client
 POST /v1/google/connect
 POST /v1/google/disconnect
+POST /v1/guest-portal/gpa
+POST /v1/guest-portal/marks
+POST /v1/guest-portal/program
+POST /v1/guest-portal/timetable
 POST /v1/mcp/calls/{call_id}/approve
 POST /v1/mcp/calls/{call_id}/continue
 POST /v1/mcp/calls/{call_id}/decline

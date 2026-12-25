@@ -1,6 +1,9 @@
 """Helpers for the tests of ``runs: app`` tools: the real registry and executor, the app replaced by a fake transport
-that records each request."""
+that records each request. The calls are those of the app's own agent (its key); ``trusted=False`` makes one of an agent
+outside it."""
 from __future__ import annotations
+
+from dataclasses import replace
 
 import httpx
 
@@ -8,6 +11,11 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.executor import Executor
 from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
+
+
+class AppExecutor(Executor):
+    def call(self, name, arguments, request_id=None, trusted=True):
+        return super().call(name, arguments, request_id, trusted)
 
 
 def executor(answer) -> tuple[Executor, list[httpx.Request]]:
@@ -19,7 +27,8 @@ def executor(answer) -> tuple[Executor, list[httpx.Request]]:
         return answer(request)
 
     client = AppClient("http://127.0.0.1:8000", 5, transport=httpx.MockTransport(record), sleep=lambda seconds: None)
-    return Executor(load(Config()), Config(), upstream=client), seen
+    config = replace(Config(), app_key="k" * 40)
+    return AppExecutor(load(config), config, upstream=client), seen
 
 
 def rpc(text: str, failed: bool = False):

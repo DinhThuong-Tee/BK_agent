@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 
+from mcp_servers.services.personal_calendar import given_events
 from mcp_servers.services.timetable_lookup import saved_days
 
 
@@ -12,4 +13,10 @@ def run(arguments: dict, context) -> dict:
     if answer is None:
         return {"found": False, "text": f"Chưa hiểu khoảng ngày «{when}». Cú pháp: {saved_days.USAGE}."}
     text, status, *_ = answer
+    return {"found": status == "done", "text": text}
+
+
+def run_outside(arguments: dict, context) -> dict:
+    """For an agent outside the app: the classes it sent, nothing saved here (DECISIONS.md D32)."""
+    text, status = saved_days.answer_for(given_events.events(arguments["events"]), arguments.get("when", "hôm nay"))
     return {"found": status == "done", "text": text}

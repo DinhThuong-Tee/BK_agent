@@ -33,7 +33,7 @@ from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
 from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
-from app.skill_runtime.personal_calendar import agent_tools as calendar_tools
+from mcp_servers.services.personal_calendar import free_time
 from app.skill_runtime.student_qa import service as service_module
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from app.skill_runtime.student_qa.runtime_service import service
@@ -220,7 +220,7 @@ def conversation(client, flag, monkeypatch):  # noqa: F811 (fixtures)
     monkeypatch.setattr(task_intents, 'OpenAI', fake)
     monkeypatch.setattr(task_agent, 'now_local', lambda: NOW)
     numbers = itertools.count(1)
-    monkeypatch.setattr(calendar_tools, 'uuid4', lambda: UUID(int=next(numbers)))
+    monkeypatch.setattr(free_time, 'uuid4', lambda: UUID(int=next(numbers)))
     generated = []
     monkeypatch.setattr(service, 'search', lambda query, mode=None: searched(context=CONTEXT))
     monkeypatch.setattr(service_module.StudentAdvisoryService, '_generate',

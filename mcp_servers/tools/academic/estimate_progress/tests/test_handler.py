@@ -51,4 +51,4 @@ def test_same_result_as_the_old_code(name) -> None:
 def test_no_argument_accepted() -> None:
     with pytest.raises(ValidationError):
         agent_tools.NoArguments(semester="20261")
-    assert list(load(Config()).get("estimate_progress").input_validator.iter_errors({"semester": "20261"}))
+    assert list(load(Config()).get("estimate_progress").inside.input_validator.iter_errors({"semester": "20261"}))

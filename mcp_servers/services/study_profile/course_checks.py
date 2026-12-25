@@ -1,7 +1,8 @@
 """Prerequisites, grades and the credit limit of a registration, checked against the private graph's facts.
 
-Reads the graph through private_graph.connection(), so a test that points private_graph.DB_PATH elsewhere moves
-this check with it.
+``academic_check`` reads the graph through private_graph.connection(), so a test that points private_graph.DB_PATH
+elsewhere moves this check with it; ``check`` is the same check on facts already read, or sent by a caller
+(``given_records``).
 """
 import json
 from decimal import Decimal
@@ -14,18 +15,48 @@ GRADE_RANKS = {grade: rank for rank, grade in enumerate(('F', 'D', 'D+', 'C', 'C
 
 
 def academic_check(registrations, semester):
-    """``credit_limit_exceeded`` is set apart from the other failures: registration refuses that draft, while a
-    missing prerequisite stays advice the student may overrule (skill_specs 7.2 A4)."""
-    missing, failures, selected = [], [], Decimal(0)
-    over_limit = False
-    no_credits = []  # courses of the registration without a saved credit count: the limit sum leaves them out
-    semester = normalize_code(str(semester)) if semester else None
+    """``check`` on the facts saved in the study profile."""
     with connection() as conn:
         rows = conn.execute("SELECT id, data, source FROM nodes WHERE kind IN ('Môn học', 'Mã lớp', 'Học kỳ', 'Đăng ký học phần') LIMIT 10001").fetchall()
     if len(rows) > 10000:
         return {'status': 'insufficient_data', 'certainty': 'unknown', 'missing': ['đồ thị quá lớn để kiểm tra tự động'],
                 'failures': [], 'selected_credits': 0, 'evidence_sources': []}
-    records = {row['id']: {'data': json.loads(row['data']), 'source': row['source']} for row in rows}
+    return check(registrations, semester,
+                 {row['id']: {'data': json.loads(row['data']), 'source': row['source']} for row in rows})
+
+
+GIVEN = 'caller'  # source of the facts an agent outside the app sent with its call
+
+
+def given_records(courses, semester=None, used_credits=None, credit_limit=None):
+    """``check``'s records from the facts a caller sent: courses (code, credits, grade, score, passed, equivalents,
+    prerequisites, prerequisite_groups, minimum_grade, minimum_score) and the semester's credits. ValueError for a code
+    that is not one."""
+    records = {}
+    for course in courses:
+        data = {key: value for key, value in course.items() if key != 'code' and value is not None}
+        for key in ('equivalents', 'prerequisites'):
+            if key in data:
+                data[key] = [normalize_code(code) for code in data[key]]
+        if 'prerequisite_groups' in data:
+            data['prerequisite_groups'] = [[normalize_code(code) for code in group] for group in data['prerequisite_groups']]
+        records['course:' + normalize_code(course['code'])] = {'data': data, 'source': GIVEN}
+    if semester:
+        term = {'used_credits': used_credits, 'credit_limit': credit_limit}
+        records['semester:' + normalize_code(semester)] = {
+            'data': {key: value for key, value in term.items() if value is not None}, 'source': GIVEN}
+    return records
+
+
+def check(registrations, semester, records):
+    """The registration against ``records`` ({node id: {data, source}}); nothing is read here.
+
+    ``credit_limit_exceeded`` is set apart from the other failures: registration refuses that draft, while a
+    missing prerequisite stays advice the student may overrule (skill_specs 7.2 A4)."""
+    missing, failures, selected = [], [], Decimal(0)
+    over_limit = False
+    no_credits = []  # courses of the registration without a saved credit count: the limit sum leaves them out
+    semester = normalize_code(str(semester)) if semester else None
     sources = set()
     equivalents = {}
     for node_id, record in records.items():
@@ -157,7 +188,9 @@ def academic_check(registrations, semester):
             elif no_credits:
                 limit_note = (f'giới hạn tín chỉ học kỳ {semester} mới tính trên các học phần đã có số tín chỉ; '
                               f'hồ sơ chưa có số tín chỉ của {", ".join(no_credits)} nên tổng có thể vượt giới hạn')
-    certainty = 'school-confirmed' if sources and sources <= {'portal-confirmed'} else 'user-declared' if sources and sources <= {'user-confirmed'} else 'mixed-or-unknown'
+    if limit_note and all(record['source'] == GIVEN for record in records.values()):
+        limit_note = limit_note.replace('hồ sơ', 'dữ liệu gửi kèm')
+    certainty = 'caller-declared' if sources and sources <= {GIVEN} else 'school-confirmed' if sources and sources <= {'portal-confirmed'} else 'user-declared' if sources and sources <= {'user-confirmed'} else 'mixed-or-unknown'
     return {"status": status, "certainty": certainty, "evidence_sources": sorted(sources),
             "missing": sorted(set(missing)), "failures": failures, "credit_limit_exceeded": over_limit,
             "credit_limit_note": limit_note,

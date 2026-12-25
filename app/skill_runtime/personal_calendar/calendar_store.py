@@ -16,6 +16,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.settings import ROOT
 from app.core.sqlite_db import open_db
 from app.skill_runtime.personal_calendar import calendar_schema
+from mcp_servers.core import owner_data
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 
@@ -32,6 +33,7 @@ def is_local(item) -> bool:
 
 @contextmanager
 def connection():
+    owner_data.check("lịch cá nhân (calendar_store)")  # closed while an outside agent's MCP call runs
     path = str(DB_PATH)
     # The migrations run once per file and process (again if the file was removed).
     needs_schema = path not in schema_ready or not DB_PATH.is_file()

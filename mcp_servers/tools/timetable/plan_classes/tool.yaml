@@ -65,6 +65,15 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
+# Dữ liệu chung của Trường (DECISIONS.md D32); agent ngoài app nhận khối outside, không đọc gì người dùng đã lưu.
+data: shared
+outside:
+  handler: handler:run
+  description: >
+    Xếp lớp không trùng lịch cho một danh sách học phần từ file thời khóa biểu của kỳ: tối đa 3 phương án khác nhau, bỏ
+    lớp đã đủ chỗ, ưu tiên lớp ghi đúng khóa, theo nguyện vọng giờ học. Dùng khi người dùng của bạn hỏi nên chọn lớp nào
+    cho các học phần định học. Chỉ đọc: không đăng ký lớp (người dùng tự đăng ký trên cổng QLĐT). Kỳ sai dạng hay mã
+    học phần lạ thì INVALID_INPUT.
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

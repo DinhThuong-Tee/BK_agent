@@ -13,4 +13,4 @@ UPSTREAM_TIMEOUT_S = 3590
 
 
 def run(arguments: dict, context) -> dict:
-    return forward.draft_tool(context, "academic_registration", "draft_registration", arguments, UPSTREAM_TIMEOUT_S)
+    return forward.draft_tool(context, "draft_registration", arguments, UPSTREAM_TIMEOUT_S)

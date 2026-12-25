@@ -56,4 +56,4 @@ def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
     from app.skill_runtime.personal_calendar.agent_tools import DateRange
 
     DateRange(**arguments)
-    assert not list(load(Config()).get("read_schedule").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("read_schedule").inside.input_validator.iter_errors(arguments))

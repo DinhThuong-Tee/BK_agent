@@ -22,6 +22,24 @@ annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
 timeout_s: 300
 max_concurrency: 1
 runs: app
+# Agent ngoài app: người dùng của họ tự đăng nhập trong một cửa sổ mới, tách khỏi phiên của người dùng BK-Agent
+# (DECISIONS.md D33).
+data: caller
+outside:
+  sign_in: true
+  description: >
+    Đọc chương trình đào tạo trên ctt-sis của Đại học Bách khoa Hà Nội cho người dùng của bạn: môn theo loại học phần, học
+    kỳ khuyến nghị, tín chỉ, điểm chữ khi đã học, tín chỉ từng nhóm. Dùng khi họ hỏi còn thiếu môn nào, nên học gì kỳ sau.
+    Kết quả là bảng Markdown trong text.
+    Mỗi lần gọi, BK-Agent mở một cửa sổ Chrome mới trên máy này: người dùng của bạn bấm «Đồng ý» rồi tự đăng nhập tài khoản
+    trường của họ (tổng cộng tới 130 giây). Số liệu trả về là của tài khoản vừa đăng nhập, không phải của người dùng
+    BK-Agent. Báo họ trước khi gọi và đặt thời gian chờ của bạn từ 5 phút; không bao giờ hỏi mật khẩu. BK-Agent không giữ
+    phiên hay số liệu nào, nên gọi lại là đăng nhập lại: đọc một lần rồi dùng lại kết quả. found=false thì text nói lý do
+    (từ chối, chưa đăng nhập, đang bận); không đoán số. Chỉ đọc. Cần app BK-Agent đang chạy.
+  inputSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

@@ -60,4 +60,4 @@ def test_good_arguments_are_accepted_like_the_old_model(arguments) -> None:
     from app.skill_runtime.personal_calendar.agent_tools import FreeSlots
 
     FreeSlots(**arguments)
-    assert not list(load(Config()).get("find_free_slots").input_validator.iter_errors(arguments))
+    assert not list(load(Config()).get("find_free_slots").inside.input_validator.iter_errors(arguments))

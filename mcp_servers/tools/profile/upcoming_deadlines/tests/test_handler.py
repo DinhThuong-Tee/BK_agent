@@ -39,4 +39,4 @@ def test_same_result_as_the_old_code(days) -> None:
 def test_no_argument_accepted() -> None:
     with pytest.raises(ValidationError):
         api_tools.NoArguments(days=3)
-    assert list(load(Config()).get("upcoming_deadlines").input_validator.iter_errors({"days": 3}))
+    assert list(load(Config()).get("upcoming_deadlines").inside.input_validator.iter_errors({"days": 3}))

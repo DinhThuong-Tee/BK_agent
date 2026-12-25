@@ -29,6 +29,15 @@ outputSchema:
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local
+# Dữ liệu chung của Trường (DECISIONS.md D32); agent ngoài app nhận khối outside, không đọc gì người dùng đã lưu.
+data: shared
+outside:
+  description: >
+    Tra thời khóa biểu của Đại học Bách khoa Hà Nội từ file TKB của kỳ: giờ, phòng, tuần học, trạng thái của lớp. query:
+    mã lớp 6 số, mã học phần (ví dụ "IT3080") hoặc tên học phần (ví dụ "bóng đá 1 2"), có thể thêm thứ, buổi
+    (sáng/chiều/tối) và kỳ (ví dụ "20261"). Dùng khi hỏi một lớp hay học phần học lúc nào, ở đâu. Tool không biết người
+    dùng của bạn học lớp nào: lịch theo ngày của họ thì gọi classes_on với events. found=false thì text nói thiếu gì;
+    không tự đoán lịch học. Chỉ đọc.
 # Mô tả, schema và thứ tự mà vòng agent của app thấy cho tool này (chép nguyên từ server cũ của tab MCP, gỡ ở đợt 2;
 # DECISIONS.md D28, D30); không có trong tools/list.
 agent_prompt:

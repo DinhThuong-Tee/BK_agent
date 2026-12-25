@@ -14,15 +14,15 @@ def test_a_good_tool_loads(config, add_tool) -> None:
     registry = load(config, env={})
     assert registry.names() == ["echo"] and registry.rejected == {}
     tool = registry.get("echo")
-    assert tool.run({"text": "a"}, type("C", (), {"dry_run": False})()) == {"echo": "a", "dry_run": False}
+    assert tool.inside.run({"text": "a"}, type("C", (), {"dry_run": False})()) == {"echo": "a", "dry_run": False}
     assert tool.timeout_s == 2
 
 
 def test_timeouts_are_capped_and_drafts_have_their_own_cap(config, add_tool) -> None:
     """A read stops at max_timeout_s; a drafting tool waits for the student (approval, «Tiếp tục») up to its own cap."""
     add_tool("long_read", timeout_s=5000)
-    add_tool("long_draft", timeout_s=5000, approval="draft", annotations={"readOnlyHint": False})
-    add_tool("short_draft", timeout_s=240, approval="draft", annotations={"readOnlyHint": False})
+    add_tool("long_draft", timeout_s=5000, approval="draft", data="owner", annotations={"readOnlyHint": False})
+    add_tool("short_draft", timeout_s=240, approval="draft", data="owner", annotations={"readOnlyHint": False})
     registry = load(config, env={})
     assert registry.get("long_read").timeout_s == config.max_timeout_s == 600
     assert registry.get("long_draft").timeout_s == config.max_draft_timeout_s == 3600

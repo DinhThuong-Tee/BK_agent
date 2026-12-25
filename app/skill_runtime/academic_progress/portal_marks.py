@@ -176,7 +176,7 @@ def _cell(text: str | None) -> str:
     return (text or "—").replace("|", "\\|")
 
 
-def render(attempts: list[Attempt], skipped: int = 0) -> str:
+def render(attempts: list[Attempt], skipped: int = 0, hint: str = SAVE_HINT) -> str:
     courses = by_course(attempts)
     retaken = {code: tries for code, tries in courses.items() if len(tries) > 1}
     lines = ["**Điểm từng môn** (ctt-sis, gồm cả các lần học lại)", "",
@@ -206,7 +206,7 @@ def render(attempts: list[Attempt], skipped: int = 0) -> str:
         lines.append("- Chưa có điểm chữ trong thang A+–F: " + ", ".join(waiting) + ".")
     if skipped:
         lines.append(f"- {skipped} dòng không đúng dạng (học kỳ hoặc mã học phần) nên không hiện.")
-    lines += ["", "Số liệu đọc trực tiếp từ trang, đối chiếu số dòng với ctt-sis nếu trang có nhiều trang. " + SAVE_HINT]
+    lines += ["", ("Số liệu đọc trực tiếp từ trang, đối chiếu số dòng với ctt-sis nếu trang có nhiều trang. " + hint).rstrip()]
     return "\n".join(lines)
 
 

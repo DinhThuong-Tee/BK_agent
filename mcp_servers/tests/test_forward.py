@@ -13,6 +13,9 @@ from mcp_servers.core.errors import ErrorCode, ToolError
 from mcp_servers.core.upstream import AppClient
 
 
+KEY = "k" * 40
+
+
 def context(handler) -> tuple[SimpleNamespace, list]:
     seen = []
 
@@ -21,7 +24,7 @@ def context(handler) -> tuple[SimpleNamespace, list]:
         return handler(request)
 
     client = AppClient("http://127.0.0.1:8000", 5, transport=httpx.MockTransport(record), sleep=lambda seconds: None)
-    return SimpleNamespace(request_id="r1", upstream=client), seen
+    return SimpleNamespace(request_id="r1", upstream=client, config=SimpleNamespace(app_key=KEY)), seen
 
 
 def rpc_answer(text: str, failed: bool = False) -> httpx.Response:
@@ -60,16 +63,17 @@ def test_read_tool_not_json_is_upstream_error() -> None:
 
 def test_draft_tool_calls_the_apps_drafts_endpoint_and_returns_the_receipt() -> None:
     ctx, seen = context(lambda request: rpc_answer("Đã lưu lịch 3 lớp."))
-    assert forward.draft_tool(ctx, "timetable_lookup", "draft_portal_timetable_calendar", {"codes": []}, 7) == {
+    assert forward.draft_tool(ctx, "draft_portal_timetable_calendar", {"codes": []}, 7) == {
         "text": "Đã lưu lịch 3 lớp."}
     assert seen[0].url.path == "/v1/mcp/server/drafts" and len(seen) == 1
+    assert seen[0].headers["x-bk-agent-key"] == KEY  # only the app's own agent drafts (DECISIONS.md D32)
     assert json.loads(seen[0].content) == {"jsonrpc": "2.0", "id": "r1", "method": "tools/call", "params": {
         "name": "draft_portal_timetable_calendar", "arguments": {"codes": []}}}
 
 
 def test_draft_tool_without_a_draft_returns_the_apps_words() -> None:
     ctx, _ = context(lambda request: rpc_answer("Không có lớp nào cần sửa."))
-    assert forward.draft_tool(ctx, "s", "t", {}, 5) == {"text": "Không có lớp nào cần sửa."}
+    assert forward.draft_tool(ctx, "t", {}, 5) == {"text": "Không có lớp nào cần sửa."}
 
 
 @pytest.mark.parametrize("text, code", [
@@ -83,7 +87,7 @@ def test_draft_tool_without_a_draft_returns_the_apps_words() -> None:
 def test_draft_tool_failures(text, code) -> None:
     ctx, _ = context(lambda request: rpc_answer(text, failed=True))
     with pytest.raises(ToolError) as raised:
-        forward.draft_tool(ctx, "s", "t", {}, 5)
+        forward.draft_tool(ctx, "t", {}, 5)
     assert raised.value.code is code
     if code is ErrorCode.INVALID_INPUT:
         assert raised.value.message == "Chưa có thời khóa biểu QLĐT đọc trong 30 phút qua."
@@ -97,7 +101,7 @@ def test_draft_tool_protocol_error_and_app_down() -> None:
     ctx, _ = context(lambda request: httpx.Response(200, json={"jsonrpc": "2.0", "id": "r1",
                                                                "error": {"code": -32602, "message": "Unknown tool: x"}}))
     with pytest.raises(ToolError) as raised:
-        forward.draft_tool(ctx, "s", "x", {}, 5)
+        forward.draft_tool(ctx, "x", {}, 5)
     assert raised.value.code is ErrorCode.UPSTREAM_ERROR and "Unknown tool" in raised.value.message
 
     def down(request):
@@ -105,16 +109,37 @@ def test_draft_tool_protocol_error_and_app_down() -> None:
 
     ctx, seen = context(down)
     with pytest.raises(ToolError) as raised:
-        forward.draft_tool(ctx, "s", "t", {}, 5)
+        forward.draft_tool(ctx, "t", {}, 5)
     assert raised.value.code is ErrorCode.UPSTREAM_ERROR and len(seen) == 1  # a draft is never sent twice
 
 
-def test_draft_tool_respects_the_outside_agent_switch() -> None:
-    """The app refuses this group while «Cho agent ngoài gọi» is off: PERMISSION_DENIED, sent once, never around."""
-    words = "Nhóm «timetable_lookup» chưa bật «Cho agent ngoài gọi» trên trang MCP của BK-Agent; ..."
+def test_a_draft_the_app_refuses_is_permission_denied_and_sent_once() -> None:
+    """The app drafts only for a call with its key: PERMISSION_DENIED with its words, sent once, never worked around."""
+    words = "Tool t ghi vào lịch hay đăng ký của người dùng BK-Agent, chỉ agent của BK-Agent gọi được."
     ctx, seen = context(lambda request: httpx.Response(200, json={"jsonrpc": "2.0", "id": "r1",
                                                                   "error": {"code": -32001, "message": words}}))
     with pytest.raises(ToolError) as raised:
-        forward.draft_tool(ctx, "timetable_lookup", "t", {}, 5)
+        forward.draft_tool(ctx, "t", {}, 5)
     assert raised.value.code is ErrorCode.PERMISSION_DENIED and raised.value.message == words
-    assert "timetable_lookup" in raised.value.hint and len(seen) == 1
+    assert raised.value.hint == forward.APP_ONLY_HINT and len(seen) == 1
+
+
+@pytest.mark.parametrize("answer, result", [
+    ({"found": True, "status": "finished", "text": "| GPA |"}, {"found": True, "text": "| GPA |"}),
+    ({"found": False, "status": "declined", "text": "Người dùng từ chối."}, {"found": False, "text": "Người dùng từ chối."}),
+])
+def test_guest_portal_asks_the_app_for_a_window_of_the_guests_own(answer, result) -> None:
+    ctx, seen = context(lambda request: httpx.Response(200, json=answer))
+    assert forward.guest_portal(ctx, "gpa") == result
+    assert seen[0].url.path == "/v1/guest-portal/gpa" and len(seen) == 1 and seen[0].extensions["timeout"]["read"] == 290
+
+
+def test_guest_portal_is_not_retried_and_not_guessed() -> None:
+    ctx, seen = context(lambda request: httpx.Response(200, json={}))
+    with pytest.raises(ToolError) as raised:
+        forward.guest_portal(ctx, "gpa")
+    assert raised.value.code is ErrorCode.UPSTREAM_ERROR and len(seen) == 1
+    ctx, seen = context(lambda request: httpx.Response(500, json={"detail": "lỗi"}))
+    with pytest.raises(ToolError):
+        forward.guest_portal(ctx, "gpa")
+    assert len(seen) == 1  # a second try would open a second window

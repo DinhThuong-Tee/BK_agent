@@ -17,11 +17,11 @@ def test_the_query_goes_as_given_and_the_answer_comes_back(arguments) -> None:
     assert json.loads(seen[0].content)["params"] == {"name": "draft_google_copy", "arguments": arguments}
 
 
-def test_the_switch_off_is_permission_denied() -> None:
+def test_the_app_refusing_the_caller_is_permission_denied() -> None:
     run, _ = executor(lambda request: __import__("httpx").Response(200, json={
-        "jsonrpc": "2.0", "id": "x", "error": {"code": -32001, "message": "Server này chưa cho agent ngoài gọi."}}))
+        "jsonrpc": "2.0", "id": "x", "error": {"code": -32001, "message": "Chỉ agent của BK-Agent gọi được."}}))
     error = run.call("draft_google_copy", {}).error
-    assert error.code.value == "PERMISSION_DENIED" and "personal_calendar" in error.hint
+    assert error.code.value == "PERMISSION_DENIED" and "không tự làm thay" in error.hint
 
 
 @pytest.mark.parametrize("arguments", [{"query": "x" * 201}, {"query": 1}, {"all": True}])

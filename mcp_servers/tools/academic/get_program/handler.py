@@ -11,3 +11,9 @@ UPSTREAM_TIMEOUT_S = 290  # the portal run stops after 180 s (qldt_portal.RUN_TI
 
 def run(arguments: dict, context) -> dict:
     return forward.read_tool(context, "academic-progress", "get_program", {}, UPSTREAM_TIMEOUT_S)
+
+
+def run_outside(arguments: dict, context) -> dict:
+    """For an agent outside the app: the same page in a new window where its own user signs in; nothing the student
+    saved or signed in to is used (app/skill_runtime/academic_registration/guest_portal.py; DECISIONS.md D33)."""
+    return forward.guest_portal(context, "program")

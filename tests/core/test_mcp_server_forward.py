@@ -58,24 +58,17 @@ def client(monkeypatch):
 
 
 @pytest.fixture
-def switched_on():
-    """The student turned «Cho agent ngoài gọi» on for the sub-servers with drafting tools (the test's copy of
-    servers.yaml)."""
-    for server in ("timetable", "calendar"):
-        server_link.set_switch(server, True)
-
-
-@pytest.fixture
 def context(client):
     """What a handler gets in the MCP server, its app client wired to the app of this process."""
     def to_app(request: httpx.Request) -> httpx.Response:
         answer = client.request(request.method, request.url.raw_path.decode(), content=request.content or None,
-                                headers={"content-type": request.headers.get("content-type", "")})
+                                headers={"content-type": request.headers.get("content-type", ""),
+                                         server_link.HEADER: request.headers.get(server_link.HEADER, "")})
         return httpx.Response(answer.status_code, headers={"content-type": answer.headers.get("content-type", "")},
                               content=answer.content)
 
     upstream = AppClient("http://127.0.0.1:8000", 30, transport=httpx.MockTransport(to_app))
-    yield SimpleNamespace(request_id="r1", upstream=upstream)
+    yield SimpleNamespace(request_id="r1", upstream=upstream, config=SimpleNamespace(app_key=server_link.KEY))
     upstream.close()
 
 
@@ -115,7 +108,7 @@ def test_a_read_that_fails_says_why(client, context):
     assert new["found"] is False and new["text"] == portal_timetable.note("unavailable")
 
 
-def test_the_calendar_draft_is_saved_only_after_the_page_approves(client, context, switched_on):
+def test_the_calendar_draft_is_saved_only_after_the_page_approves(client, context):
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         read_portal.run({}, context)
     thread, out = in_background(draft_calendar.run, {"codes": ["172188"]}, context)
@@ -127,7 +120,7 @@ def test_the_calendar_draft_is_saved_only_after_the_page_approves(client, contex
     assert [event["class_code"] for event in calendar_store.all_events()] == ["172188"]
 
 
-def test_a_declined_draft_saves_nothing_and_is_permission_denied(client, context, switched_on):
+def test_a_declined_draft_saves_nothing_and_is_permission_denied(client, context):
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         read_portal.run({}, context)
     thread, out = in_background(draft_calendar.run, {"codes": []}, context)
@@ -138,7 +131,7 @@ def test_a_declined_draft_saves_nothing_and_is_permission_denied(client, context
     assert calendar_store.all_events() == []
 
 
-def test_a_draft_without_a_reading_first_is_invalid_input(client, context, switched_on):
+def test_a_draft_without_a_reading_first_is_invalid_input(client, context):
     with pytest.raises(ToolError) as raised:
         draft_refresh.run({}, context)
     assert raised.value.code is ErrorCode.INVALID_INPUT
@@ -146,16 +139,16 @@ def test_a_draft_without_a_reading_first_is_invalid_input(client, context, switc
     assert approvals.waiting() == []
 
 
-def test_the_switch_off_refuses_the_draft_and_nothing_waits(client, context):
-    """«Cho agent ngoài gọi» is off by default for timetable_lookup: the app refuses this server as it refuses any
-    outside agent, and the tool says what the student can do; nothing is drafted or saved."""
-    assert server_link.switch_on("timetable_lookup") is False
+def test_a_draft_without_the_apps_key_is_refused_whatever_the_switch(client, context):
+    """A draft is on the student's own calendar: the app makes one only for its own agent, even while «Cho agent ngoài
+    gọi» is on (owner, 2026-12-25; D32); nothing is drafted or saved."""
+    server_link.set_switch("timetable", True)
+    context.config.app_key = None  # a server someone started by hand has no key of the app
     with patch.object(qldt_portal.portal, "run", return_value=READ):
         read_portal.run({}, context)
     with pytest.raises(ToolError) as raised:
         draft_calendar.run({"codes": []}, context)
-    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "Cho agent ngoài gọi" in raised.value.message
-    assert "timetable_lookup" in raised.value.hint
+    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "chỉ agent của BK-Agent" in raised.value.message
     assert approvals.waiting() == [] and calendar_store.all_events() == []
 
 
@@ -177,15 +170,16 @@ def test_the_portal_reads_equal_the_old_mcp_tools(client, context, tool, handler
     assert new == {**old["data"], "text": old["text"]} and new["text"]
 
 
-def test_a_registration_is_refused_while_the_switch_is_off(client, context):
-    assert server_link.switch_on("academic_registration") is False
+def test_a_registration_without_the_apps_key_is_refused(client, context):
+    server_link.set_switch("timetable", True)
+    context.config.app_key = "x" * 43
     with pytest.raises(ToolError) as raised:
         draft_registration.run({"items": [{"class_code": "700001"}]}, context)
-    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "academic_registration" in raised.value.hint
+    assert raised.value.code is ErrorCode.PERMISSION_DENIED
     assert approvals.waiting() == []
 
 
-def test_a_registration_without_codes_asks_back_and_nothing_waits(client, context, switched_on):
+def test_a_registration_without_codes_asks_back_and_nothing_waits(client, context):
     """No class or course named: the TaskAgent asks which; nothing is drafted, nothing waits on the page."""
     thread, out = in_background(draft_registration.run, {"kind": "class", "operation": "register", "items": []}, context)
     thread.join(20)
@@ -237,7 +231,7 @@ def test_the_ics_file_equals_the_calendar_pages_download(client, context):
     assert new["text"] == old.text and new["text"].startswith("BEGIN:VCALENDAR") and new["events"] == 0
 
 
-def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context, switched_on):
+def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context):
     arguments = {"operation": "add", "events": [{"title": "Ôn thi Giải tích", "day": _ahead(5), "start": "14:00",
                                                  "end": "15:00"}]}
     thread, out = in_background(draft_calendar_change.run, arguments, context)
@@ -249,15 +243,14 @@ def test_a_calendar_change_is_saved_only_after_the_page_approves(client, context
     assert [event["title"] for event in calendar_store.all_events()] == ["Ôn thi Giải tích"]
 
 
-def test_a_calendar_change_is_refused_while_the_switch_is_off(client, context):
-    assert server_link.switch_on("personal_calendar") is False
+def test_a_calendar_change_without_the_apps_key_is_refused(client, context):
+    context.config.app_key = None
     with pytest.raises(ToolError) as raised:
         draft_calendar_change.run({"operation": "delete", "query": "Họp"}, context)
-    assert raised.value.code is ErrorCode.PERMISSION_DENIED and "personal_calendar" in raised.value.hint
-    assert approvals.waiting() == []
+    assert raised.value.code is ErrorCode.PERMISSION_DENIED and approvals.waiting() == []
 
 
-def test_a_google_copy_without_google_asks_to_connect_and_nothing_waits(client, context, switched_on):
+def test_a_google_copy_without_google_asks_to_connect_and_nothing_waits(client, context):
     _saved_meeting()
     thread, out = in_background(draft_google_copy.run, {}, context)
     thread.join(20)

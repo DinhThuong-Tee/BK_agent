@@ -187,7 +187,8 @@ def compute(courses: list[dict], rules: Rules) -> Report:
             best[group] = item
     for item in [item for item in counted if best[group_of.get(item["code"], item["code"])] is not item]:
         kept = best[group_of.get(item["code"], item["code"])]
-        excluded.append({"code": item["code"], "reason": f"tương đương {kept['code']}; chỉ tính lần điểm cao nhất ({kept['grade']})"})
+        why = "học lại" if kept["code"] == item["code"] else f"tương đương {kept['code']}"
+        excluded.append({"code": item["code"], "reason": f"{why}; chỉ tính lần điểm cao nhất ({kept['grade']})"})
     counted = [item for item in counted if best[group_of.get(item["code"], item["code"])] is item]
     attempted = sum((item["credits"] for item in counted), Decimal(0))
     accumulated = sum((item["credits"] for item in counted if item["grade"] != "F"), Decimal(0))
@@ -208,6 +209,22 @@ NO_SOURCE = ("Kho tài liệu chưa có bảng quy đổi điểm hoặc quy t�
 UNREADABLE = "Mình chưa đọc được hồ sơ học tập lúc này, bạn thử lại sau ít phút nhé."
 
 
+@dataclass(frozen=True)
+class Words:
+    """What the answer says about where the courses came from."""
+    source: str
+    which: str
+    no_data: str
+    attempts: str
+
+
+SAVED = Words("tính từ dữ kiện bạn đã lưu", "đã lưu", NO_DATA,
+              "- Mỗi môn lấy điểm đang lưu trong hồ sơ; app chưa lưu nhiều lần học của một môn. Các học phần đã lưu là "
+              "tương đương nhau chỉ tính một lần, lấy điểm cao nhất.")
+GIVEN = Words("tính từ các môn gửi kèm lời gọi", "gửi kèm", "Không môn nào trong courses tính được vào CPA.",
+              "- Môn gửi nhiều lần (học lại) và các học phần tương đương nhau chỉ tính một lần, lấy điểm cao nhất.")
+
+
 def answer(rules_folder: Path | None = None) -> tuple[str, str]:
     """(text, status) of /tiendo; status "done", "needs_information" or "unavailable" (no source)."""
     try:
@@ -218,13 +235,26 @@ def answer(rules_folder: Path | None = None) -> tuple[str, str]:
         courses = saved_courses()
     except Exception:
         return UNREADABLE, "needs_information"
-    report = compute(courses, rules)
+    return _text(compute(courses, rules), SAVED)
+
+
+def answer_for(courses: list[dict], rules_folder: Path | None = None) -> tuple[str, str]:
+    """``answer`` for the courses the caller sent (code, credits, grade or score, title, equivalents): an agent outside
+    the app asking for its own user. Nothing saved on this computer is read."""
+    try:
+        rules = load_rules(rules_folder)
+    except NoSource:
+        return NO_SOURCE, "unavailable"
+    return _text(compute(courses, rules), GIVEN)
+
+
+def _text(report: Report, words: Words) -> tuple[str, str]:
     if report.cpa is None:
-        text = NO_DATA
+        text = words.no_data
         if report.excluded:
             text += "\n\nCác môn sau chưa được tính: " + "; ".join(f"{item['code']} ({item['reason']})" for item in report.excluded) + "."
         return text, "needs_information"
-    lines = ["**Tiến độ học tập** (tính từ dữ kiện bạn đã lưu, không phải số liệu chính thức của Trường)", "",
+    lines = [f"**Tiến độ học tập** ({words.source}, không phải số liệu chính thức của Trường)", "",
              "| Mã HP | Tên | Điểm chữ | Tín chỉ | Điểm số |", "|---|---|---|---|---|"]
     lines += [f"| {item['code']} | {item['title'] or ''} | {item['grade']}"
               + (f" (từ điểm {_num(_number(str(item['score'])))})" if item.get("score") is not None else "")
@@ -236,10 +266,9 @@ def answer(rules_folder: Path | None = None) -> tuple[str, str]:
         lines += ["", "Các môn sau không được tính vào CPA: "
                   + "; ".join(f"{item['code']} ({item['reason']})" for item in report.excluded) + "."]
     lines += ["", "**Giả định**",
-              "- Mọi môn đã lưu đều được tính. Học phần không thuộc chương trình đào tạo (ví dụ GDTC, GDQP-AN) có thể "
+              f"- Mọi môn {words.which} đều được tính. Học phần không thuộc chương trình đào tạo (ví dụ GDTC, GDQP-AN) có thể "
               "không tính vào CPA; app chưa tự loại, bạn kiểm lại.",
-              "- Mỗi môn lấy điểm đang lưu trong hồ sơ; app chưa lưu nhiều lần học của một môn. Các học phần đã lưu là "
-              "tương đương nhau chỉ tính một lần, lấy điểm cao nhất.",
+              words.attempts,
               "- Môn chỉ có điểm thang 10 được quy đổi sang điểm chữ theo bảng khoảng điểm của quy chế (làm tròn một chữ "
               "số thập phân).",
               "- Làm tròn nửa lên (0,005 → 0,01).",

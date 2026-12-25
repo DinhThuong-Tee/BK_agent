@@ -46,4 +46,4 @@ def test_bad_arguments_are_refused_by_the_schema_and_the_apps_model(arguments) -
     assert run.call("search_regulations", arguments).error.code.value == "INVALID_INPUT" and seen == []
     with pytest.raises(ValueError):
         RetrievalRequest(**arguments)
-    assert not list(load(Config()).get("search_regulations").input_validator.iter_errors({"query": "x" * 2000}))
+    assert not list(load(Config()).get("search_regulations").inside.input_validator.iter_errors({"query": "x" * 2000}))

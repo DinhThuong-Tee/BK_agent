@@ -224,7 +224,9 @@ OFFER = ("Mình chưa đưa lớp nào vào lịch của bạn. Muốn có lịc
          "phòng, giờ hay báo nghỉ: nhắn «cập nhật lịch học theo QLĐT».")
 
 
-def render(classes: list[dict]) -> str:
+def render(classes: list[dict], paged: bool | None = None, offer: str = OFFER) -> str:
+    """The classes as a table; ``paged`` None: as the student's latest read says."""
+    paged = bool(_last.get("paged")) if paged is None else paged
     today = now_local().date()
     year = _year()
     lines = ["**Thời khóa biểu của bạn trên QLĐT**"]
@@ -255,9 +257,9 @@ def render(classes: list[dict]) -> str:
     issues = [f"{row.get('class_code') or row.get('title')}: {issue}" for row in classes for issue in row.get("issues") or []]
     if issues:
         lines += ["", "Ô không đọc được trên trang: " + "; ".join(issues) + "."]
-    if _last.get("paged"):
+    if paged:
         lines += ["", "Bảng trên cổng có nhiều trang; mình chỉ đọc được trang đang hiện."]
-    lines += ["", OFFER]
+    lines += ["", offer] if offer else []
     return "\n".join(lines)
 
 

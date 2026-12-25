@@ -42,10 +42,14 @@ export function paramLabel(param: Param): string {
 /** Lower-case words joined by single "_": the "__" of mcp__<server>__<tool> stays unambiguous (catalog.NAME). */
 export const NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 // The MCP server mcp_servers (GET /v1/mcp/server, app/core/mcp/server_page.py): its tools from their tool.yaml and
-// its state from its own /readyz. served: null when the server does not answer. group: the «Cho agent ngoài gọi»
-// switch of the tool ("" = always callable, ping).
+// its state from its own /readyz. served: null when the server does not answer. outside: what an agent outside the app
+// gets of the tool while the switch of its sub-server is on (owner, 2026-12-25; mcp_servers/DECISIONS.md D32): the same
+// tool ("shared"), the tool on data it sends ("arguments", with outside_schema) or on the portal account its own user
+// signs in to ("sign_in"), or nothing ("none": the student's data).
+export type Outside = "shared" | "arguments" | "sign_in" | "none";
 export type ServerTool = { name: string; full_name: string; title: string; description: string; skills: string[];
                            server: string; always: boolean; runs: "local" | "app"; drafts: boolean; read_only: boolean;
+                           outside: Outside; outside_schema: JsonSchema | null;
                            served: boolean | null; version: string; timeout_s: number | null;
                            input_schema: JsonSchema; output_schema: JsonSchema };
 /** The part of a JSON schema that «Xem» reads; the whole schema is shown as JSON below it. */

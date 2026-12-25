@@ -15,6 +15,7 @@ from app.core.sqlite_db import open_db
 from app.core.codes import normalize_code
 from app.core.clock import LOCAL_TZ, LOCAL_UTC_OFFSET
 from app.core.settings import ROOT
+from mcp_servers.core import owner_data
 from mcp_servers.services.study_profile.schedule_times import (ScheduleDataMissing, occurrences, readable_occurrences,
                                                        takes_no_time)
 
@@ -79,6 +80,7 @@ _active: ContextVar[sqlite3.Connection | None] = ContextVar("private_graph_trans
 @contextmanager
 def connection():
     """A connection to the graph; inside ``transaction()`` the transaction's own, committed once at its end."""
+    owner_data.check("hồ sơ học tập (private_graph)")  # closed while an outside agent's MCP call runs
     active = _active.get()
     if active is not None:
         yield active
@@ -92,6 +94,7 @@ def transaction():
     """Every graph read and write inside goes through one connection and is committed together, or not at all
     (plan item P2: a document of facts used to open, set up and commit one connection per node and edge, and a
     failure half-way left the earlier writes behind). Nested calls join the outer transaction."""
+    owner_data.check("hồ sơ học tập (private_graph)")
     if _active.get() is not None:
         yield
         return

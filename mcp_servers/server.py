@@ -13,7 +13,9 @@ serves at http://127.0.0.1:8001:
 
 Only this machine may call it: the Host header must be the server's own address (no DNS rebinding) and an Origin, when
 sent, must be this server's or the app's page. A call with the app's key (``X-BK-Agent-Key`` = ``MCP_APP_KEY``, given
-only to the server the app starts) is the app's own agent loop: the «Cho agent ngoài gọi» switches do not stop it. A body over ``max_input_bytes`` (or over the largest
+only to the server the app starts) is the app's own agent loop: it gets every tool and the «Cho agent ngoài gọi» switches
+do not stop it. Any other call, stdio included, is an agent outside the app: it never sees the tools on the student's data
+and sends its own user's (core/registry.py ``data``; DECISIONS.md D32). A body over ``max_input_bytes`` (or over the largest
 ``max_input_bytes`` a tool.yaml asks for, plus the envelope) is refused before it is read. The port
 is fixed: when 8001 is taken the server says so on stderr and exits 1; it never picks another (as the app's 8000).
 """

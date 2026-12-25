@@ -44,5 +44,5 @@ def test_input_accepted_or_refused_like_the_old_code(arguments) -> None:
         old_accepts = True
     except ValidationError:
         old_accepts = False
-    errors = list(load(Config()).get("read_timetable").input_validator.iter_errors(arguments))
+    errors = list(load(Config()).get("read_timetable").inside.input_validator.iter_errors(arguments))
     assert old_accepts == (not errors)

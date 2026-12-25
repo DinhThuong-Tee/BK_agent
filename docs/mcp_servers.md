@@ -5,6 +5,9 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
+> **Cập nhật 2026-12-25 (`mcp_servers/DECISIONS.md` D32, D33):** agent ngoài chỉ dùng code của tool, không bao giờ nhận dữ
+> liệu của người dùng BK-Agent, kể cả khi «Cho agent ngoài gọi» đang bật. Xem mục «Agent ngoài dùng tool của BK-Agent».
+>
 > **Cập nhật 2026-12-18 (D31, `docs/mcp_server_plan.md` S11–S14):** server `mcp_servers` chia thành 7 server con
 > theo chủ đề (`mcp_servers/servers.yaml`, tool ở `mcp_servers/tools/<server con>/<tool>/`, endpoint
 > `http://127.0.0.1:8001/mcp/<server con>`); tên agent là `mcp__<server con>__<tool>`, `switches.yaml` và trường
@@ -298,7 +301,8 @@ VND/USD, tức kết quả thấp hơn khoảng 1,1–1,3%: dùng để tham kh�
   `study_projects`, `custom_skills`, `wayfinding` vì `next_class` đọc lịch, `bk_memory`, `academic_registration` vì
   `draft_registration` đăng ký trên tài khoản của sinh viên). Bật sẵn: `bk_agent`, `student_qa`, `student_requests`,
   `document_reader`. Từ đợt 2 các tên này là nhóm trong `mcp_servers/switches.yaml` (cùng giá trị, D29); công tắc
-  `external` của `server.yaml` chỉ còn cho server sinh viên tạo.
+  `external` của `server.yaml` chỉ còn cho server sinh viên tạo. Từ 2026-12-25, với server `mcp_servers`, bật công tắc cũng
+  không trao dữ liệu của chủ (D32).
 - **Route không bọc được** (`endpoints.DENIED_PREFIXES`):
   - `/mcp` và `/v1/mcp`, để một lời gọi không thể tự duyệt lời gọi khác;
   - `/v1/chat`, vì một chữ «chốt» gửi qua tool sẽ xác nhận bản nháp mà không qua card;
@@ -321,6 +325,37 @@ VND/USD, tức kết quả thấp hơn khoảng 1,1–1,3%: dùng để tham kh�
 ```powershell
 claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 ```
+
+## Agent ngoài dùng tool của BK-Agent (2026-12-25)
+
+Chủ dự án chốt: hệ thống khác được dùng **code** của tool, còn dữ liệu của người dùng BK-Agent là của riêng họ. Công tắc
+«Cho agent ngoài gọi» của server con quyết định agent ngoài có gọi được hay không; nhãn `data` của từng tool quyết định
+gọi được thì làm trên dữ liệu nào. Trang MCP hiện nhãn của từng tool.
+
+| Nhãn trên trang MCP | Số tool | Agent ngoài gọi thì |
+|---|---|---|
+| agent ngoài dùng được | 10 | chạy như trong app: chỉ đường, quy chế, mẫu đơn, tra lớp trong file của Trường, đọc ảnh |
+| agent ngoài tự gửi dữ liệu | 7 | phải gửi dữ liệu của người dùng mình trong arguments (môn đã học, lịch học…); không gửi thì `INVALID_INPUT`. BK-Agent tính rồi trả, không lưu |
+| agent ngoài tự đăng nhập | 4 | BK-Agent mở cửa sổ Chrome mới, chưa đăng nhập tài khoản nào |
+| chỉ BK-Agent | 16 | không thấy tool, gọi thì `PERMISSION_DENIED`: hồ sơ, trí nhớ, lịch đã lưu, dự án, mọi tool lập nháp |
+
+**Điểm và thời khóa biểu trên cổng trường** (`get_gpa`, `get_marks`, `get_program`, `read_portal_timetable`):
+
+1. Agent ngoài gọi tool, không gửi tài khoản hay mật khẩu.
+2. BK-Agent (app phải đang chạy) mở cửa sổ Chrome với hồ sơ trống. Trang đầu nói một ứng dụng khác xin đọc gì, có nút
+   «Đồng ý, tới trang đăng nhập» và «Từ chối».
+3. Người dùng của agent đó tự đăng nhập. Có 130 giây cho cả hai việc.
+4. BK-Agent đọc trang bằng đúng code của tool, trả bảng cho agent ngoài, đóng cửa sổ và xóa hồ sơ Chrome.
+
+Phiên đăng nhập của chủ (`data/hust-browser/`) không được mở, số liệu đọc được không vào hồ sơ học tập, không vào log.
+Từ chối, đóng cửa sổ hay hết giờ thì `found: false` kèm lý do.
+
+Đã thử (2026-12-25): Chrome thật tới cổng thật, hồ sơ mới bị đưa tới trang đăng nhập và được xóa sau mỗi lần; server
+8001 thật gọi như agent ngoài thì thấy 21/37 tool và mọi tool của chủ bị chặn. **Chưa thử** đăng nhập thật một tài khoản
+trong cửa sổ khách.
+
+Giới hạn (`mcp_servers/RISKS.md` R19–R21): chỉ chặn đường MCP, chương trình khác trên cùng máy vẫn đọc được tệp trong
+`data/` và gọi được API ở cổng 8000; cửa sổ mở trên máy chạy BK-Agent; mỗi lần đọc phải đăng nhập lại.
 
 ## Chưa làm
 

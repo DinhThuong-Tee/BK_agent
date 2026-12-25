@@ -108,9 +108,13 @@ def test_the_students_switches_do_not_stop_the_apps_own_calls(monkeypatch):
     monkeypatch.setattr(switches, 'is_on', lambda root, name: False)
     args = agent_tools.find(full('estimate_progress')).arguments.model_validate({})
     assert isinstance(agent_tools.execute_read(full('estimate_progress'), args, {}, NOW), dict)
-    # Without the app's key the server takes the call for an outside agent's, and the switch stops it.
+    # Without the app's key the server takes the call for an outside agent's: the switch stops a tool on public data,
+    # and a tool on the student's data is refused whatever the switch says (mcp_servers/DECISIONS.md D32).
     monkeypatch.setattr(server_link, 'KEY', 'x' * 43)
-    assert server_link.call('estimate_progress', {})['code'] == 'PERMISSION_DENIED'
+    assert server_link.call('school_week', {})['code'] == 'PERMISSION_DENIED'
+    monkeypatch.setattr(switches, 'is_on', lambda root, name: True)
+    assert server_link.call('read_graph', {'query': ''})['code'] == 'PERMISSION_DENIED'
+    assert server_link.call('school_week', {})['failed'] is False
 
 
 def test_the_server_down_is_a_retry_the_model_reports(monkeypatch):

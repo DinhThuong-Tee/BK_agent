@@ -34,3 +34,5 @@ tags: [preflight]
 timeout_s: 5
 runs: local
 always_callable: true
+# Dữ liệu chung của Trường: agent ngoài app cũng gọi được (DECISIONS.md D32).
+data: shared
