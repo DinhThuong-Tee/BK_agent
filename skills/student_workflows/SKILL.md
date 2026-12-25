@@ -13,17 +13,6 @@ description: |
   Không dùng khi:
   - một câu hỏi kiến thức, hay sinh viên kể tình huống của mình (“em bị cảnh báo rồi”, “em muốn nghỉ một thời gian”) → Hỏi đáp sinh viên
   - một việc một bước đã đủ thông tin, như tạo lịch có ngày giờ cụ thể → Lịch cá nhân
-actions:
-- order: 10
-  text: 'advisory: hỏi đáp kiến thức/quy chế/quy trình, không làm thay; kể cả câu hỏi nhắc tới đăng ký, hủy lớp, đơn, lịch thi hay một sinh viên giả định (“sinh viên bị cảnh báo đăng ký 24 tín chỉ thì sao”). clarify: cần làm rõ ý định/đối tượng.'
-- order: 40
-  text: 'confirm: đồng ý thực hiện bảng đang chờ chốt. resume: tiếp tục việc đang chờ. cancel: bỏ tác vụ đang chờ, không xóa lịch đã lưu.'
-- order: 70
-  text: 'agent_run: yêu cầu tìm giờ trống, chọn giờ phù hợp dựa trên lịch thật, hoặc chuỗi bước đọc lịch/đồ thị rồi lên lịch. query giữ nguyên đầy đủ mục tiêu và điều kiện. Không tự đoán giờ trống thành calendar_add.'
-- order: 71
-  text: 'tasks_list: xem các công việc/bản nháp đang giữ. task_switch: quay lại một tác vụ trong tasks, target_task_id lấy đúng ID đã có, không tự tạo. Nếu nhiều tác vụ cùng tên thì clarify.'
-- order: 72
-  text: Khi agent_work đang needs_information/interrupted/paused_limit và người dùng bổ sung cho mục tiêu đó thì agent_run với continuation=true, query giữ mục tiêu và bổ sung. Lệnh tạo lịch thông thường có ngày/giờ cụ thể vẫn dùng calendar_add, không cần agent_run.
 ---
 
 # Tác vụ sinh viên

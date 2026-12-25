@@ -7,7 +7,7 @@ from contextvars import ContextVar
 from datetime import date, datetime, timedelta, time
 from types import SimpleNamespace
 from uuid import UUID, uuid4, uuid5
-from pydantic import ValidationError, model_validator
+from pydantic import model_validator
 
 from fastapi import HTTPException
 
@@ -17,7 +17,6 @@ from app.core import pii
 from app.core.chat import quick_replies
 from app.core.memory import store as memory_store
 from app.core.skills import bridge as skill_bridge
-from app.core.tasks import gate as task_gate
 from app.core.tasks import intents as task_intents
 from app.core.tasks import memory as task_memory
 from app.core.tasks.advisory_memory import AdvisoryMemoryMixin
@@ -104,12 +103,6 @@ FORCED_INTENT: ContextVar[Intent | None] = ContextVar("forced_intent", default=N
 # False for a turn of a hidden session (an MCP write tool's draft, app/core/mcp/drafts.py): state and receipts are kept
 # as for any turn, but no chat message is recorded, so the session never becomes a conversation in the sidebar.
 RECORD_MESSAGES: ContextVar[bool] = ContextVar("record_messages", default=True)
-
-# The text the web client sends for a file without words (web/src/chat/Composer.tsx, ATTACHMENT_ONLY_QUESTION).
-# The two older strings are kept for a client built before the change; the first one is the current text.
-ATTACHMENT_ONLY_QUESTIONS = ("Mình gửi tệp này.", "Hãy xử lý nội dung lịch trong ảnh/tệp.", "Hãy xử lý nội dung lịch trong ảnh.")
-ATTACHMENT_ONLY_CLARIFICATION = ("Bạn muốn mình làm gì với tệp này: tóm tắt nội dung, thêm lịch vào lịch nhắc, "
-                                 "chọn lớp để đăng ký, hay lưu vào hồ sơ học tập?")
 
 
 def now_local():
@@ -214,19 +207,10 @@ class TaskAgentCore(AdvisoryMemoryMixin):
         session = str(request.session_id) if request.session_id else None
         state = chat_store.get_state(session) if session else {"pending": None, "history": [], "listed": []}
         self._run_hooks('before_turn', state, session)
-        forced = FORCED_INTENT.get()
-        if not forced and not session and not task_intents.is_task(request.question, bool(state.get("pending")), bool(request.attachment_id)):
-            return None
         if not session:
             return reply("Để thực hiện tác vụ, hãy dùng giao diện chat hoặc gửi session_id và request_id dạng UUID để giữ tiến trình hội thoại.", "needs_information")
         if not request.request_id:
             return reply("Thiếu request_id; giao diện chat sẽ tự tạo mã để tránh thực hiện lại khi gửi trùng.", "needs_information")
-        if not forced and task_gate.answers_without_model(request, state):
-            return None  # a plain question in a quiet chat: advisory without an intent-model call (plan item 2.3)
-        if (request.project_id and not forced and not request.control and not request.draft_id and not state.get('pending')
-                and (state.get('agent_run') or {}).get('status') != 'needs_information'
-                and task_intents.explicit_control(request.question) in {'confirm', 'cancel', 'ambiguous'}):
-            return None  # "ok"/"vâng" with nothing waiting answers the project advisor's own question (skills review #18)
         with session_lock(session):
             return self._handle(request, session)
 
@@ -259,46 +243,11 @@ class TaskAgentCore(AdvisoryMemoryMixin):
             else:
                 state["attachment_id"] = attachment
             chat_store.put_state(session, state)
-        try:
-            if request.control:
-                intent = Intent(action=request.control)  # the Xác nhận / Hủy button: no model call
-            elif FORCED_INTENT.get() is not None:
-                intent = FORCED_INTENT.get()  # built in code (main path, MCP drafts): no intent model call
-            elif request.attachment_id and request.question.strip() in ATTACHMENT_ONLY_QUESTIONS and not state.get("pending"):
-                # A file sent without words: ask what to do instead of guessing a calendar task (skill_specs 7.8 A1).
-                intent = Intent(action="clarify", clarification=ATTACHMENT_ONLY_CLARIFICATION)
-            else:
-                report("Phân tích yêu cầu")
-                # Dừng ends the intent model's wait at once: nothing is claimed or written before the checkpoint below.
-                intent = progress.interruptible(lambda: task_intents.extract(request.question, state, now_local(), image_text))
-                progress.detail("Hiểu là: " + action_words(intent.action))
-        except ValidationError as exc:
-            if any(error['loc'] and error['loc'][-1] in {'grade', 'minimum_grade'} for error in exc.errors()):
-                # skill_specs 7.5 E1 ("Lưu IT1110 điểm E+"): name the scale instead of the generic sentence.
-                return reply("Điểm chữ không hợp lệ: thang điểm của trường gồm A+, A, B+, B, C+, C, D+, D, F. "
-                             "Chưa ghi gì; hãy gửi lại điểm đúng.", "needs_information")
-            return reply("Dữ liệu nhận dạng có ngày/giờ hoặc trường chưa hợp lệ. Hãy gửi lại thông tin đúng bằng văn bản hoặc ảnh rõ hơn; chưa thực hiện tác vụ.", "needs_information")
-        except task_intents.IntentUnderstandingUnavailable as exc:
-            logger.warning("intent model unavailable: %s", type(exc).__name__)  # review F084: was silent
-            busy = state.get('pending') or state.get('uncertain_task')
-            if not busy and not task_intents.is_task(request.question) and not task_gate.asks_for_action(request.question):
-                # Without the intent model a message that asks nothing of the app (a question, or a statement such as
-                # "em rớt môn rồi") is still answered from the regulations, which cite their sources, instead of
-                # failing because a classifier is down. A request to act still gets the "try again" reply.
-                state['advisory_request'] = {'request_id': request_id, 'question': request.question}
-                chat_store.put_state(session, state)
-                return None
-            kept = ' và vẫn giữ công việc đang chờ' if busy else ''
-            failed = reply(f'Bộ hiểu yêu cầu AI đang phản hồi chậm hoặc gặp lỗi. Mình chưa thực hiện thay đổi{kept}; bạn có thể thử lại sau ít phút.', 'unavailable')
-            if state.get('pending'):
-                # The draft is kept, so the page keeps it too: "chốt"/"hủy" typed next still names it (T-X-04).
-                failed.actions.append({'type': 'pending_draft', 'draft_id': state['pending']['id'],
-                                       'expires_at': state['pending'].get('expires_at')})
-            return failed
-        except Exception:
-            logger.exception("intent extraction failed")
-            return reply("Chưa kết nối được AI để phân tích yêu cầu. Tác vụ chưa được thực hiện; hãy thử lại. Mình giữ nguyên công việc đang chờ.", "unavailable")
-        progress.checkpoint()  # Dừng: the request is understood but nothing is claimed or written yet
+        # The Xác nhận / Hủy button, or the intent built in code (main_path.turn_intent, MCP drafts).
+        intent = Intent(action=request.control) if request.control else FORCED_INTENT.get()
+        if intent is None:
+            return None
+        progress.checkpoint()  # Dừng: nothing is claimed or written yet
         control = request.control or task_intents.explicit_control(request.question)
         if intent.action == 'confirm' and control != 'confirm':
             intent = Intent(action='clarify', clarification='Bạn muốn sửa bản nháp hay xác nhận thực hiện?')
@@ -312,16 +261,6 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                                              fold(request.question.strip())):
             if intent.action not in {'calendar_add', 'calendar_update'} or intent.continuation is not True:
                 intent = Intent(action='clarify', clarification='Bạn muốn sửa bản nháp hay xác nhận thực hiện?')
-        if (intent.action == 'clarify' and not request.control and FORCED_INTENT.get() is None and not image_text
-                and not state.get('pending') and not state.get('uncertain_task')
-                and task_intents.clarify_offers_rule(request.question, intent.clarification)):
-            intent = Intent(action='advisory', query=request.question)
-        if intent.action == "advisory":
-            state['advisory_request'] = {'request_id': request_id, 'question': intent.query or request.question}
-            if not state.get('pending'):
-                state.pop('attachment_id', None)  # the answer used the file; nothing waits on it
-            chat_store.put_state(session, state)
-            return None
         self._run_hooks('before_intent', intent, state, request.question, image_text)
         # Registration codes must have actually appeared in user text or the uploaded data.
         evidence = "\n".join([request.question, image_text, *[turn["text"] for turn in state.get("history", []) if turn["role"] == "user"]]).upper()
@@ -335,16 +274,6 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                         provided_codes.add(normalized)
                     else:
                         setattr(item, field, None)
-        # Profile facts too: a course code the student never wrote is dropped, not saved under a made-up label (#44).
-        # Codes compare as normalize_code does ("mi-1110" is "MI1110"), in the text with spaces and hyphens removed too.
-        # A forced intent's facts were built in code from a read the student asked for (portal_marks.save_intent), not by a model.
-        compact = re.sub(r"[\s-]+", "", evidence)
-        dropped = [] if FORCED_INTENT.get() is not None else [fact.code for fact in intent.facts
-                   if not any(re.search(r"(?<![A-Z0-9._])" + re.escape(re.sub(r"[\s-]+", "", fact.code).upper()) + r"(?![A-Z0-9._])", text)
-                              for text in (evidence, compact))]
-        if dropped:
-            intent.facts = [fact for fact in intent.facts if fact.code not in dropped]
-            state["dropped_fact_codes"] = dropped
         state["provided_codes"] = sorted(provided_codes)
         delete_evidence = fold(request.question)
         if intent.all_matches and not re.search(r"(tat ca|toan bo|tat tan tat|xoa het|bo het|huy het|bo sach|xoa sach|ca tuan|ca ngay)", delete_evidence):
@@ -509,15 +438,6 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 state['agent_run']['status'] = 'cancelled'
             return reply("Đã hủy bản nháp đang chờ. Dữ liệu đã lưu trước đó (lịch, hồ sơ, lớp đã đăng ký) vẫn giữ nguyên.")
         if intent.action == "clarify":
-            if intent._ambiguous_time is not None and len(intent.events) == 1:
-                if state.get('pending'):
-                    task_memory.archive_pending(state)
-                draft = Intent(action='calendar_add', calendar_provider=intent.calendar_provider,
-                               events=intent.events, continuation=False)
-                state['pending'] = {'id': str(uuid4()), 'intent': draft.model_dump(mode='json'),
-                                    'ambiguous_time': list(intent._ambiguous_time)}
-                if intent._next_occurrence:
-                    state['pending']['next_occurrence'] = True
             # Retain image OCR as data for a follow-up specifying the operation.
             # A clarification may be model-written: no address in it is clickable (review F026).
             return reply(intent.clarification or default_clarification(intent), "needs_information", links=[])

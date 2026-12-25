@@ -3,16 +3,17 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 from uuid import uuid4
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from app.skill_runtime.personal_calendar import calendar_store as tg
 from mcp_servers.services.study_profile import private_graph
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent
+from tests.agent.fake_writer import intent_is
+from tests.agent.fake_writer import deciding
 
 
 class CalendarStoreTests(unittest.TestCase):
@@ -38,13 +39,13 @@ class CalendarStoreTests(unittest.TestCase):
         if intent.get('action') == 'confirm' and pending:
             self.last_draft_id = pending['id']
         draft_id = getattr(self, 'last_draft_id', None) if intent.get('action') == 'confirm' else None
-        with patch.object(task_intents, 'extract', return_value=Intent.model_validate(intent)), patch('app.core.tasks.task_agent.now_local', return_value=self.now):
+        with intent_is(Intent.model_validate(intent)), patch('app.core.tasks.task_agent.now_local', return_value=self.now):
             return TaskAgent().handle(ChatRequest(question=text, session_id=self.session, request_id=request_id or uuid4(), draft_id=draft_id))
 
     def test_token_in_chat_never_reaches_model_or_history(self):
-        with patch.object(task_intents, 'extract') as extract:
+        with deciding() as model:
             result = TaskAgent().handle(ChatRequest(question='123456:' + 'a' * 35, session_id=self.session, request_id=uuid4()))
-        extract.assert_not_called()
+        model.assert_not_called()
         self.assertIn('Không gửi token', result.answer)
         self.assertFalse(chat_store.get_state(str(self.session))['history'])
 
@@ -166,13 +167,11 @@ class CalendarStoreTests(unittest.TestCase):
         self.assertEqual(created.task_status, 'awaiting_confirmation')
         self.assertEqual(self.ask({'action': 'confirm'}, 'Chốt lịch').task_status, 'done')
 
-        config = Mock(intent_api_key='test-only', intent_local_fast_path=False)
-        semantic = Intent(action='calendar_list', query='cá nhân',
+        listing = Intent(action='calendar_list',
                           from_day='2026-11-02', to_day='2026-11-08')
         request = ChatRequest(question='Đọc lịch cá nhân của tôi tuần này',
                               session_id=self.session, request_id=uuid4())
-        with patch.object(task_intents, 'settings', config), \
-             patch.object(task_intents, 'semantic_extract', return_value=semantic), \
+        with intent_is(listing), \
              patch('app.core.tasks.task_agent.now_local', return_value=self.now):
             result = TaskAgent().handle(request)
         self.assertEqual(result.answer.count('Đi làm'), 4)
@@ -183,8 +182,7 @@ class CalendarStoreTests(unittest.TestCase):
                        from_day='2026-11-02', to_day='2026-11-08')
         request = ChatRequest(question='Đọc lịch không khớp tuần này',
                               session_id=self.session, request_id=uuid4())
-        with patch.object(task_intents, 'settings', config), \
-             patch.object(task_intents, 'semantic_extract', return_value=named), \
+        with intent_is(named), \
              patch('app.core.tasks.task_agent.now_local', return_value=self.now):
             result = TaskAgent().handle(request)
         self.assertNotIn('Đi làm', result.answer)

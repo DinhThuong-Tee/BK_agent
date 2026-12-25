@@ -13,6 +13,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import AcademicFact, Intent
 from mcp_servers.services.study_profile import private_graph
 from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
+from app.core.routing_text import rule_text
 
 NOW = datetime(2026, 11, 26, 10, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
 
@@ -105,52 +106,9 @@ class ProfilePreviewTests(unittest.TestCase):
 
 
 class ProfileRoutingTests(unittest.TestCase):
-    def extract(self, text, state=None):
-        config = SimpleNamespace(intent_api_key="key", intent_local_fast_path=False)
-        with patch.object(task_intents, "settings", config), \
-             patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model call")):
-            return task_intents.extract(text, state or {}, NOW)
-
     def test_own_eligibility_reads_the_profile(self):  # T-PRO-08, T-X-03 step 3
-        intent = self.extract("Mình đủ điều kiện học MI1124 chưa?")
-        self.assertEqual((intent.action, intent.query), ("graph_query", "MI1124"))
         self.assertTrue(task_intents.is_task("Mình đủ điều kiện học MI1124 chưa?"))
         self.assertFalse(task_intents.is_task("Điều kiện học MI1124 là gì?"))
-
-    def test_a_grade_off_the_scale_is_named(self):  # PRO-04, T-PRO-07
-        intent = self.extract("Lưu IT1110 điểm E+")
-        self.assertEqual(intent.action, "clarify")
-        self.assertIn("E+", intent.clarification)
-        self.assertIn("A+, A, B+", intent.clarification)
-
-    def test_a_prerequisite_statement_is_saved_without_the_model(self):  # T-PRO-10
-        for text in ("MI1124 là tiên quyết của MI1114", "MI1124 là môn tiên quyết của MI1114.",
-                     "Lưu giúp mình: mi1124 là điều kiện tiên quyết để học mi1114 nhé"):
-            intent = self.extract(text)
-            self.assertEqual(intent.action, "index_document", text)
-            self.assertEqual([(f.code, f.prerequisites) for f in intent.facts], [("MI1114", ["MI1124"])], text)
-        # An open draft keeps the model's reading (the statement may correct it).
-        with self.assertRaises(task_intents.IntentUnderstandingUnavailable):
-            self.extract("MI1124 là tiên quyết của MI1114", {"pending": {"id": "t", "intent": {"action": "index_document"}}})
-
-    def test_a_prerequisite_question_is_not_a_statement(self):
-        for text in ("MI1124 có phải là tiên quyết của MI1114 không?", "MI1124 là tiên quyết của MI1114 không",
-                     "MI1124 là tiên quyết của MI1114?", "MI1124 là tiên quyết của MI1124"):
-            self.assertIsNone(task_intents.prerequisite_statement(text), text)
-
-    def test_a_stated_prerequisite_that_closes_a_loop_is_refused(self):  # T-PRO-10 end to end, minus the model
-        with tempfile.TemporaryDirectory() as temp, patch.object(private_graph, "DB_PATH", Path(temp) / "graph.db"):
-            private_graph.parse_and_index_document({"facts": [{"code": "MI1124", "prerequisites": ["MI1114"]}]})
-            intent = self.extract("MI1124 là tiên quyết của MI1114")
-            answer = StudyProfileTaskMixin().index_document(intent, {"pending": {"id": "t"}}, None)
-        self.assertEqual(answer.task_status, "needs_information")
-        self.assertIn("vòng MI1114 → MI1124 → MI1114", answer.answer)
-
-    def test_valid_grades_are_left_to_the_model(self):
-        for text in ("Lưu IT1110 điểm B+", "Lưu IT1110 điểm F, 4 tín chỉ", "MI1114 cần điểm C trở lên"):
-            with self.assertRaises(task_intents.IntentUnderstandingUnavailable, msg=text):  # reached the model
-                self.extract(text)
-
 
 if __name__ == "__main__":
     unittest.main()
@@ -159,17 +117,10 @@ if __name__ == "__main__":
 class OwnResultsRoutingTests(unittest.TestCase):
     """T-PRO-01/03: questions about the student's own saved results went to student-qa before the model saw them."""
 
-    def extract(self, text, state=None):
-        config = SimpleNamespace(intent_api_key="key", intent_local_fast_path=False)
-        with patch.object(task_intents, "settings", config), \
-             patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model call")):
-            return task_intents.extract(text, state or {}, NOW)
-
     def test_own_results_read_the_profile(self):
         for text, query in (("Mình đã qua những môn nào?", ""), ("IT1110 mình được mấy điểm?", "IT1110"),
                             ("Xem bảng điểm của mình", ""), ("Điểm MI1114 của em là gì?", "MI1114")):
-            intent = self.extract(text)
-            self.assertEqual((intent.action, intent.query), ("graph_query", query), text)
+            self.assertEqual(task_intents.own_results_query(rule_text(text)), query, text)
             self.assertTrue(task_intents.is_task(text), text)
 
     def test_questions_about_the_rules_stay_with_student_qa(self):

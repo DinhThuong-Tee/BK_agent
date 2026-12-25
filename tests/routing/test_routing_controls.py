@@ -1,6 +1,5 @@
 """Tests for explicit control messages; no service or user data is used."""
 from datetime import datetime
-from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -16,6 +15,8 @@ from app.schemas import ChatRequest
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 from app.schemas import RetrievalMode
 from app.core.tasks.intent_schema import Intent
+from tests.agent.fake_writer import intent_is
+from app.core.chat import main_path
 
 
 @pytest.mark.parametrize(('message', 'action'), [
@@ -23,10 +24,7 @@ from app.core.tasks.intent_schema import Intent
     ('không', 'cancel'), ('thôi hủy', 'cancel'),
 ])
 def test_unambiguous_control_words(message, action):
-    config = SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)
-    now = datetime(2026, 11, 3, 10, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
-    with patch.object(task_intents, 'settings', config):
-        assert task_intents.extract(message, {}, now).action == action
+    assert main_path.control_intent(message, {'pending': {'id': 'task'}}).action == action
 
 
 def test_model_cannot_confirm_when_message_also_requests_edit(tmp_path):
@@ -35,7 +33,7 @@ def test_model_cannot_confirm_when_message_also_requests_edit(tmp_path):
                'intent': {'action': 'calendar_add'}}
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
          patch.object(chat_store, 'postgres_url', return_value=''), \
-         patch.object(task_intents, 'extract', return_value=Intent(action='confirm')):
+         intent_is(Intent(action='confirm')):
         chat_store.put_state(session, {'pending': pending, 'history': [], 'listed': []})
         agent = TaskAgent()
         with patch.object(agent, 'calendar', side_effect=AssertionError('must not execute')):
@@ -50,10 +48,7 @@ def test_model_cannot_confirm_when_message_also_requests_edit(tmp_path):
     ('DỪNG', 'cancel'), ('dung', 'clarify'),
 ])
 def test_stop_is_never_mistaken_for_affirmation(message, expected):
-    config = SimpleNamespace(intent_api_key=None, intent_local_fast_path=True)
-    now = datetime(2026, 11, 3, 10, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
-    with patch.object(task_intents, 'settings', config):
-        assert task_intents.extract(message, {'pending': {'id': 'task'}}, now).action == expected
+    assert main_path.control_intent(message, {'pending': {'id': 'task'}}).action == expected
 
 
 def test_mixed_acknowledgement_cannot_fall_through_to_advisory(tmp_path):
@@ -62,7 +57,7 @@ def test_mixed_acknowledgement_cannot_fall_through_to_advisory(tmp_path):
                'intent': {'action': 'calendar_add'}}
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
          patch.object(chat_store, 'postgres_url', return_value=''), \
-         patch.object(task_intents, 'extract', return_value=Intent(action='advisory', query='khác')):
+         intent_is(Intent(action='advisory', query='khác')):
         chat_store.put_state(session, {'pending': pending, 'history': [], 'listed': []})
         response = TaskAgent().handle(ChatRequest(question='ok nhưng đổi giờ', session_id=session, request_id=uuid4()))
         assert response is not None and response.task_status == 'needs_information'
@@ -76,7 +71,7 @@ def test_model_cannot_cancel_draft_without_explicit_cancel(tmp_path):
                'intent': {'action': 'calendar_add'}}
     with patch.object(chat_store, 'DB_PATH', tmp_path / 'chat.db'), \
          patch.object(chat_store, 'postgres_url', return_value=''), \
-         patch.object(task_intents, 'extract', return_value=Intent(action='cancel')):
+         intent_is(Intent(action='cancel')):
         chat_store.put_state(session, {'pending': pending, 'history': [], 'listed': []})
         response = TaskAgent().handle(ChatRequest(question='Không chắc giờ này có phù hợp không', session_id=session,
                                                   request_id=uuid4(), draft_id=pending['id']))

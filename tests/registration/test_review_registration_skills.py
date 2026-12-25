@@ -147,11 +147,3 @@ def test_a_timetable_file_that_gives_no_class_is_named(tmp_path):  # #42
     (tmp_path / "cu.xls").write_bytes(b"x")
     note = timetable.unreadable_note(folder=tmp_path)
     assert "tkb_20261.csv" in note and "Mã_lớp" in note and "cu.xls" in note
-
-
-def test_a_profile_code_the_student_never_wrote_is_dropped():  # #44
-    from app.core.tasks.intent_schema import AcademicFact
-    state = {"pending": {"id": "t"}, "dropped_fact_codes": ["IT9999"]}
-    intent = Intent(action="index_document", facts=[AcademicFact(code="IT3080", title="Mạng máy tính", credits=3)])
-    answer = StudyProfileTaskMixin().index_document(intent, state, "s")
-    assert "IT9999" in answer.answer and "IT3080 (Mạng máy tính)" in answer.answer

@@ -21,6 +21,7 @@ from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent
 from app.core.skills.api import ToolRetry
+from tests.agent.fake_writer import intent_is
 
 
 ANSWER = 'Đã đọc xong lịch.'
@@ -87,7 +88,7 @@ class AgentRuntimeTests(unittest.TestCase):
         chat_store.put_state(self.session, persisted)
         request = ChatRequest(question='chốt lịch', session_id=self.session, request_id=uuid4(),
                               draft_id=persisted['pending']['id'])
-        with patch.object(task_intents, 'extract', return_value=Intent(action='confirm')):
+        with intent_is(Intent(action='confirm')):
             result = self.agent.handle(request)
             again = self.agent.handle(request)
         self.assertEqual(result.task_status, 'done')

@@ -72,13 +72,9 @@ def test_each_reading_adds_its_own_passages_and_the_model_is_told_to_answer_all(
     assert len(answer.citations) == 4
 
 
-def test_student_wording_reaches_both_prompts():
+def test_student_wording_reaches_the_answer_prompt():
     # "muốn rút đơn thôi học" was answered as how to submit one, "3.2 là loại gì" as a language level.
-    from pathlib import Path
     from app.core.persona import student_wording
-    from app.core.tasks import intents as task_intents
     assert "rút lại đơn X đã nộp" in student_wording.STUDENT_WORDING
-    template = Path(task_intents.__file__).with_name("intent_prompt.txt").read_text(encoding="utf-8")
-    assert "{wording}" in template
     from app.skill_runtime.student_qa import service
     assert student_wording.STUDENT_WORDING in service.ANSWER_RULES

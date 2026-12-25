@@ -7,13 +7,12 @@ from fastapi.testclient import TestClient
 
 from app.core.chat import api as chat_api
 from app.core.chat import commands
-from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
 from app.core.tasks.intent_schema import Intent
 from app.main import app
 from tests.agent.fake_writer import deciding
+from tests.agent.fake_writer import intent_is, writing
 
-NO_MODEL = patch.object(task_intents, "semantic_extract", side_effect=AssertionError("a command never asks the model"))
 
 
 def ask(client, text, session=None):
@@ -25,7 +24,7 @@ def ask(client, text, session=None):
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, NO_MODEL:
+    with TestClient(app) as http:
         yield http
 
 
@@ -106,12 +105,9 @@ def test_an_answer_in_between_keeps_the_open_draft_on_the_page(client):
     draft = {"id": str(uuid4()), "awaiting_confirmation": True, "expires_at": (now_local() + timedelta(minutes=10)).isoformat(),
              "intent": Intent(action="calendar_add").model_dump(mode="json")}
     chat_store.put_state(session, {"pending": draft, "history": []})
-    with patch.object(task_intents, "extract", return_value=Intent(action="advisory", query="đơn bảo lưu")):
-        body = ask(client, "Soạn giúp mình đơn xin bảo lưu", session)  # a keyword route answers in between
+    with deciding(("finish", {"answer": "Đã xong."})), writing():
+        body = ask(client, "Soạn giúp mình đơn xin bảo lưu", session)  # another answer in between
     assert {"type": "pending_draft", "draft_id": draft["id"], "expires_at": draft["expires_at"]} in body["actions"]
-    with patch.object(task_intents, "extract", return_value=Intent(action="tasks_list")):
+    with intent_is(Intent(action="tasks_list")):
         listed = ask(client, "Các việc đang giữ là gì?", session)
     assert any(action.get("draft_id") == draft["id"] for action in listed["actions"])
-    failed = ask(client, "Đổi giờ bản nháp", session)  # the intent model is down (NO_MODEL): the draft stays shown
-    assert failed["task_status"] == "unavailable"
-    assert any(action.get("draft_id") == draft["id"] for action in failed["actions"])

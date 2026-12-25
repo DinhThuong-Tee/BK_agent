@@ -1,15 +1,13 @@
 """Numbered options and spans to avoid when the app picks classes (skill_specs 7.2 step 6, avoid_slots, A2).
 No browser, no QLĐT and no model: the timetable is built in memory and intents are given by hand."""
-from datetime import datetime
-from types import SimpleNamespace
 from unittest.mock import patch
-from zoneinfo import ZoneInfo
 
 import pytest
 
 from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
 from mcp_servers.services.academic_registration import class_table, timetable
+from tests.agent.fake_writer import intent_is
 
 HEADER = ["Kỳ", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Ghi_chú", "Thứ", "Thời_gian", "BĐ", "KT", "Kíp", "Tuần",
           "Phòng", "Cần_TN", "SLĐK", "SL_Max", "Loại_lớp"]
@@ -96,16 +94,6 @@ def test_option_choice(text, number):
     assert task_intents.option_choice(text) == number
 
 
-def test_a_choice_repeats_the_open_request_without_the_model():
-    now = datetime(2026, 11, 26, 10, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
-    pending = {"id": "t", "intent": Intent(action="class_register", registrations=[{"course_code": "AC1000"}]).model_dump(mode="json")}
-    config = SimpleNamespace(intent_api_key="key", intent_local_fast_path=False)
-    with patch.object(task_intents, "settings", config), \
-         patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model call")):
-        intent = task_intents.extract("Phương án 2", {"pending": pending, "draft_options": {"action": "class_register"}}, now)
-    assert intent.action == "class_register" and intent.registrations[0].course_code == "AC1000"
-
-
 def test_the_whole_exchange(tmp_path):
     """Options → "phương án 2" → a draft of that option; a number past the options asks again."""
     from uuid import uuid4
@@ -120,7 +108,7 @@ def test_the_whole_exchange(tmp_path):
     with patch.object(chat_store, "DB_PATH", tmp_path / "chat.db"), patch.object(chat_store, "postgres_url", return_value=""), \
          patch.object(private_graph, "DB_PATH", tmp_path / "graph.db"), \
          patch.object(timetable, "load", return_value=([], None)), \
-         patch.object(task_intents, "extract", return_value=request):
+         intent_is(request):
         ask = lambda text: agent.handle(ChatRequest(question=text, session_id=session, request_id=uuid4()))  # noqa: E731
         offered = ask("Đăng ký lớp cho AC1000\n" + sheet)
         assert offered.task_status == "needs_information" and "Phương án 2:" in offered.answer

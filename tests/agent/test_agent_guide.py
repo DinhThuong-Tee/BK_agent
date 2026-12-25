@@ -43,9 +43,8 @@ def test_another_skill_leaves_the_answer_prompt_alone(sent):
     assert agent_answer.GUIDE_TASK.strip() not in sent[0]['messages'][0]['content']
 
 
-def test_the_skill_is_listed_to_the_loop_but_not_to_the_intent_model():
+def test_the_skill_is_listed_to_the_loop():
     assert 'exam-planning' in {entry['id'] for entry in registry.agent_skill_entries()}
-    assert 'Kế hoạch ôn thi' not in registry.intent_skill_text()
 
 
 def test_a_whole_drafts_decision_fits_the_models_output():

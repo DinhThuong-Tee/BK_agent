@@ -14,7 +14,6 @@ from fastapi.testclient import TestClient
 from app.core.chat import api as chat_api
 from app.core.chat import commands
 from app.core.skills.api import Draft, ToolRetry
-from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
 from app.core.tasks.helpers import reply
 from app.core.tasks.intent_schema import Intent
@@ -58,8 +57,7 @@ def clock(monkeypatch):
 
 @pytest.fixture
 def http():
-    with TestClient(app) as client, \
-            patch.object(task_intents, "semantic_extract", side_effect=AssertionError("a confirmation never asks the model")):
+    with TestClient(app) as client:
         yield client
 
 

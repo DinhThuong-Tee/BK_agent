@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from app.core.skills.api import AgentTool, IntentLine, Route, Skill, Stage, ToolArguments
+from app.core.skills.api import AgentTool, Route, Skill, Stage, ToolArguments
 from app.skill_runtime.academic_progress.skill import SKILL as ACADEMIC_PROGRESS
 from app.skill_runtime.academic_registration.skill import SKILL as ACADEMIC_REGISTRATION
 from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
@@ -88,8 +88,7 @@ def _described(skills: tuple[Skill, ...]) -> tuple[Skill, ...]:
         if skill.model_invocable and not ("\nDùng khi:" in description and "\nKhông dùng khi:" in description):
             raise RegistryError(f"{folder.name}/SKILL.md: the description must say “Dùng khi:” and “Không dùng khi:”")
         described.append(replace(
-            skill, name=entry.get("title") or entry["name"], description=description,
-            intent_lines=tuple(IntentLine(item["order"], item["text"]) for item in entry.get("actions") or ())))
+            skill, name=entry.get("title") or entry["name"], description=description))
         ENTRIES[skill.id] = entry
     return tuple(described)
 
@@ -294,27 +293,6 @@ def intent_actions() -> tuple[str, ...]:
     return tuple(action.name for action in sorted((a for skill in SKILLS for a in skill.actions), key=lambda a: a.order))
 
 
-def intent_skill_text() -> str:
-    """The "Các skill" block of the intent prompt: each skill's description (SKILL.md) and examples (references/).
-
-    Command-only skills (``model_invocable=False``) are left out: the model cannot pick them."""
-    blocks = []
-    for skill in (skill for skill in SKILLS if skill.model_invocable):
-        entry = ENTRIES[skill.id]
-        lines = [f"## {skill.name}" + (f" (lệnh {entry['lenh']})" if entry.get("lenh") else ""), skill.description]
-        if _cases(entry, "vi_du_dung"):
-            lines.append("Ví dụ thuộc skill này: " + " | ".join(f"“{text}”" for text in _cases(entry, "vi_du_dung")))
-        if _cases(entry, "vi_du_khong_dung"):
-            lines.append("Ví dụ không thuộc: " + " | ".join(_cases(entry, "vi_du_khong_dung")))
-        blocks.append("\n".join(lines))
-    return "\n\n".join(blocks)
-
-
-def intent_action_text() -> str:
-    """The "Các action:" block of the intent prompt, from every skill's lines."""
-    return "\n".join(line.text for line in sorted((l for skill in SKILLS for l in skill.intent_lines), key=lambda l: l.order))
-
-
 def _check(condition: bool, message: str) -> None:
     if not condition:
         raise RegistryError(message)
@@ -329,7 +307,6 @@ def validate() -> None:
     owners: dict[str, str] = {}
     slots: dict[tuple[int, int], str] = {}
     action_orders: dict[int, str] = {}
-    line_orders: dict[int, str] = {}
     tool_names: dict[str, str] = {}
     for skill in SKILLS:
         for action in skill.actions:
@@ -363,13 +340,9 @@ def validate() -> None:
                    f"draft API tool {tool.name} of {skill.id}: a drafting tool without context, ToolArguments arguments")
             # Mail goes only through mail_send.py prepare -> «Xác nhận gửi» -> confirm (CLAUDE.md).
             _check(skill.id != "student-requests", f"draft API tool {tool.name}: no mail or request form over MCP")
-        for line in skill.intent_lines:
-            _check(line.order not in line_orders, f"intent line order {line.order} used twice")
-            line_orders[line.order] = skill.id
         if not skill.model_invocable:
             # Keyword routes are allowed: they are code, not the model (wayfinding: "chỉ đường đến D9 …").
-            _check(not skill.actions and not skill.intent_lines,
-                   f"{skill.id} is command only and cannot declare intent actions or prompt lines")
+            _check(not skill.actions, f"{skill.id} is command only and cannot declare intent actions")
         for needed in skill.requires:
             _check(needed in BY_ID, f"{skill.id} requires unknown skill {needed}")
         for route in skill.routes:

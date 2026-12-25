@@ -4,14 +4,8 @@ import json
 import threading
 import unittest
 from datetime import timedelta
-from unittest.mock import patch
 from uuid import uuid4
 
-from app import chat_store
-from app.core.tasks import intents as task_intents
-from app.core.tasks import calendar_rules
-from app.core.routing_text import fold
-from app.core.tasks.intent_schema import Intent
 from app.skill_runtime.personal_calendar import calendar_preview
 from app.skill_runtime.personal_calendar import calendar_store as tg
 from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
@@ -51,24 +45,12 @@ class CalendarReviewFixesTests(unittest.TestCase):
         result = self.ask({'action': 'calendar_delete', 'query': 'Họp'}, 'Xóa lịch họp')
         self.assertEqual(result.task_status, 'awaiting_confirmation')
         self.assertIn("xóa cả chuỗi", result.answer)
-        state = chat_store.get_state(str(self.session))
-        widened = task_intents.extract('Xóa cả chuỗi', state, self.now)
-        self.assertTrue(widened.delete_series)
-        self.assertEqual(widened.query, 'Họp')
-        result = self.ask(widened.model_dump(mode='json'), 'Xóa cả chuỗi')
+        result = self.ask({'action': 'calendar_delete', 'query': 'Họp', 'delete_series': True}, 'Xóa cả chuỗi')
         self.assertIn('cả chuỗi lặp hàng tuần T6', result.answer)
         result = self.ask({'action': 'confirm'}, 'Chốt')
         self.assertEqual(result.task_status, 'done')
         self.assertIn('Đã xóa cả chuỗi', result.answer)
         self.assertEqual(tg.all_events(), [])
-
-    def test_series_wording_is_detected_but_range_wording_is_not(self):
-        delete = Intent(action='calendar_delete', query='đá bóng')
-        self.assertTrue(calendar_rules.mark_series(delete.model_copy(), fold('xóa cả chuỗi lịch đá bóng')).delete_series)
-        self.assertTrue(calendar_rules.mark_series(delete.model_copy(), fold('xóa toàn bộ lịch lặp đá bóng')).delete_series)
-        self.assertFalse(calendar_rules.mark_series(delete.model_copy(), fold('xóa tất cả các buổi đá bóng tuần này')).delete_series)
-        listing = Intent(action='calendar_list')
-        self.assertFalse(calendar_rules.mark_series(listing, fold('xem cả chuỗi')).delete_series)
 
     # C: the preview shows only what shares a day with the new event.
     def test_preview_hides_saved_events_on_other_days(self):
@@ -116,14 +98,6 @@ class CalendarReviewFixesTests(unittest.TestCase):
         self.assertEqual(result.task_status, 'done', result.answer)
         dates = [item['start']['dateTime'][:16] for item in tg.read_calendar(self.now - timedelta(days=1), self.now + timedelta(days=8))]
         self.assertEqual(dates, ['2026-10-30T16:00'])
-
-    def test_numbered_edit_is_not_merged_with_last_created_event(self):
-        state = {'listed': [{'local_id': 'x', 'calendar_provider': 'local'}],
-                 'last_calendar_intent': {'action': 'calendar_add', 'events': [{'title': 'Khác', 'day': '2026-10-25', 'start': '09:00'}]},
-                 'last_calendar_event_id': str(uuid4())}
-        intent = task_intents.complete_context(Intent(action='calendar_update', target_index=1, events=[{'start': '14:00'}]), state)
-        self.assertIsNone(intent.target_event_id)
-        self.assertIsNone(intent.events[0].title)
 
     def test_numbered_edit_rejects_profile_item(self):
         private_graph.index_event({'id': str(uuid4()), 'title': 'Giải tích 1', 'day': '2026-10-24', 'start': '07:00:00',
@@ -187,29 +161,6 @@ class EditPreviewAndScopeTests(unittest.TestCase):
     def test_a_weekly_series_says_how_many_occurrences_it_has(self):
         note = calendar_preview.series_counts([self.weekly(), self.event])
         self.assertEqual(note, '\nChuỗi “Họp với thầy”: 10 buổi, đến 31/12/2026.')
-
-
-class HalfHourShorthandTests(unittest.TestCase):
-    """'nhắc tôi 10r nghe nhạc' (10:16): '10r' is 10:30, not 10:00 already past."""
-
-    def test_shorthand_becomes_ruoi(self):
-        self.assertEqual(calendar_rules.expand_half_hours('nhắc tôi 10r nghe nhạc'), 'nhắc tôi 10 rưỡi nghe nhạc')
-        self.assertEqual(calendar_rules.expand_half_hours('tối nay 7hr đá bóng'), 'tối nay 7 rưỡi đá bóng')
-
-    def test_other_r_is_left_alone(self):
-        for text in ('xong r', 'học 2 r', 'phòng 10r2', 'lúc 10:30', 'CPA 1,5r', '24r'):
-            self.assertEqual(calendar_rules.expand_half_hours(text), text)
-
-    def test_the_model_reads_the_expanded_text(self):
-        seen = []
-        def semantic(text, *args, **kwargs):
-            seen.append(text)
-            return Intent(action='clarify', clarification='?')
-        from types import SimpleNamespace
-        with patch.object(task_intents, 'semantic_extract', side_effect=semantic), \
-                patch.object(task_intents, 'settings', SimpleNamespace(intent_local_fast_path=False, intent_api_key='x')):
-            task_intents.extract('nhắc tôi 10r nghe nhạc', {}, None)
-        self.assertEqual(seen, ['nhắc tôi 10 rưỡi nghe nhạc'])
 
 
 class OnlyThisOccurrenceButtonTests(unittest.TestCase):

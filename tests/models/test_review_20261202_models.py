@@ -225,8 +225,6 @@ import httpx
 import openai
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
-from app.core.clock import now_local
 
 
 def quota_error():
@@ -304,14 +302,6 @@ def test_an_empty_reply_raises_at_create(on, monkeypatch):
     monkeypatch.setattr(routed_client, "_client", lambda item, key: Endpoint(""))
     with pytest.raises(model_router.ModelFailed, match="rỗng"):
         routed_client.RoutedClient("answer").create(messages=[])
-
-
-def test_a_failing_intent_model_is_not_replaced_by_keyword_rules(on, monkeypatch):
-    model_router.add_model("llm", "Ollama", "qwen2.5:7b", "http://127.0.0.1:11434/v1")
-    monkeypatch.setattr(routed_client, "_client", lambda item, key: Failing(quota_error()))
-    monkeypatch.setattr(task_intents, "local_extract", lambda *args, **kwargs: pytest.fail("no rule-based fallback"))
-    with pytest.raises(model_router.ModelFailed, match="429"):
-        task_intents.extract("Thêm lịch học nhóm Giải tích tối thứ 5 tuần này lúc 19h", {}, now_local())
 
 
 def test_a_failing_ocr_model_answers_503_with_its_name(on, monkeypatch):

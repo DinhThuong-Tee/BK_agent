@@ -11,16 +11,15 @@ from uuid import uuid4
 import pytest
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
-from skills import registry
 from app.skill_runtime.academic_registration import task_registration
 from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import course_checks
 from tests.registration.test_class_registration import HEADER, SHEET, xlsx
+from tests.agent.fake_writer import intent_is
 
 
 @pytest.fixture
@@ -35,7 +34,7 @@ def agent(tmp_path, monkeypatch):
     def ask(intent):
         # Codes the student did not write are dropped (chat_tasks), so the message names them.
         text = "Đăng ký lớp " + " ".join(item["class_code"] for item in intent["registrations"])
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+        with intent_is(Intent.model_validate(intent)):
             return TaskAgent().handle(ChatRequest(question=text, session_id=session, request_id=uuid4()))
     ask.session = session
     return ask
@@ -87,11 +86,6 @@ def test_academic_check_flags_the_credit_limit_apart_from_other_failures():
                                            "events": [], "semester": "20261", "credit_limit": 3, "used_credits": 0})
     report = course_checks.academic_check([{"course_code": "IT1110"}], "20261")
     assert report["credit_limit_exceeded"] is True
-
-
-def test_the_intent_rule_sends_class_picking_for_course_codes_to_class_register():
-    rule = registry.intent_action_text()
-    assert "đăng ký lớp cho IT1110" in rule and "khi đó là class_register" in rule
 
 
 WORK = {"id": "work", "title": "Đi làm thêm", "day": "2026-09-07", "start": "07:00:00", "end": "10:00:00", "reminder_minutes": 15,

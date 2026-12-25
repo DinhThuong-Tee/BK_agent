@@ -92,14 +92,6 @@ def test_intent_accepts_only_declared_actions():
         Intent(action="send_money")
 
 
-def test_prompt_action_block_is_assembled_from_every_skill():
-    text = registry.intent_action_text()
-    for skill in registry.SKILLS:
-        for line in skill.intent_lines:
-            assert line.text in text
-    assert text.splitlines()[0].startswith("advisory:")
-
-
 def test_every_skill_is_described_in_its_skill_md(tmp_path, monkeypatch):
     for skill in registry.SKILLS:
         assert registry.read_entry(registry.folder_of(skill.id))["id"] == skill.id
@@ -123,19 +115,6 @@ def test_every_skill_is_described_in_its_skill_md(tmp_path, monkeypatch):
     (folder / "SKILL.md").write_text(f"---\nid: {first.id}\nname: x\ndescription: x\n---\n", encoding="utf-8")
     with pytest.raises(registry.RegistryError, match="Dùng khi"):
         registry._described((first,))
-
-
-def test_the_intent_prompt_lists_every_skill_and_says_unmatched_means_a_question():
-    from app.core.tasks import intents as task_intents
-    prompt = (Path(task_intents.__file__).with_name("intent_prompt.txt")).read_text(encoding="utf-8")
-    assert "{skills}" in prompt and "không thuộc skill nào thì đó là câu hỏi: action=advisory" in prompt
-    text = registry.intent_skill_text()
-    listed = [skill for skill in registry.SKILLS if skill.model_invocable]
-    assert all(f"## {skill.name}" in text for skill in listed)
-    assert text.count("Dùng khi:") == text.count("Không dùng khi:") == len(listed)
-    # Command-only skills (/tkb, /tiendo) stay out of the prompt until a paid eval adds them.
-    assert not any(f"## {skill.name}" in text for skill in registry.SKILLS if not skill.model_invocable)
-    assert "“Nhắc tôi 2h đi ngủ”" in text  # examples reach the model
 
 
 def test_every_pointer_to_another_skill_names_a_real_skill():

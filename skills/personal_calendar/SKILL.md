@@ -16,11 +16,6 @@ description: |
   - hỏi mốc chung của Trường (lịch thi, hạn đăng ký, hạn nộp học phí, lịch năm học) → Hỏi đáp sinh viên
   - kết nối hoặc ngắt Google Calendar (chat mở thẻ quản lý kết nối) → Kết nối dịch vụ
   - đăng ký lớp trên cổng trường (dù có nhắc “lịch học”) → Đăng ký học HUST
-actions:
-- order: 20
-  text: 'calendar_add: tạo lịch và nhắc. calendar_update: sửa lịch đã lưu. calendar_list: đọc các lịch đã hẹn. calendar_delete: xóa lịch. Hỏi mốc chung của Trường (lịch thi, hạn đăng ký, lịch năm học) là advisory, không phải calendar_list.'
-- order: 21
-  text: Với calendar_list hoặc calendar_delete, query chỉ chứa tên hay từ khóa của sự kiện mà người dùng muốn tìm. Nếu đọc toàn bộ lịch theo ngày hoặc tuần mà không nêu tên sự kiện, để query rỗng; “lịch cá nhân”, “của tôi” và khoảng thời gian không phải tên sự kiện.
 ---
 
 # Lịch cá nhân

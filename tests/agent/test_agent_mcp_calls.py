@@ -17,7 +17,6 @@ from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.chat import api as chat_api
 from app.core.mcp import catalog, client as mcp_client, remote
-from app.core.tasks import intents as task_intents
 from app.core.tasks.helpers import reply
 from app.main import app
 from tests.agent.test_agent_main_path import Decisions
@@ -70,7 +69,6 @@ def client():
 @pytest.fixture
 def flag(monkeypatch):
     monkeypatch.setattr(agent_tools, "settings", dataclasses.replace(agent_tools.settings, agent_main_path=True))
-    monkeypatch.setattr(task_intents, "extract", lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("no intent model")))
     monkeypatch.setattr(agent_answer, "write", lambda goal, results, answered_above=None, attachment="", **_:
                         reply("\n".join(results), "done", links=[]))
 

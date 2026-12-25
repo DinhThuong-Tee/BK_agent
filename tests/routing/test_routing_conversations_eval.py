@@ -28,6 +28,8 @@ from app.core.agent import runtime as agent_runtime
 from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
 from app.skill_runtime.student_qa.runtime_service import service
 from tests.student_qa.test_retrieval_api import searched
+from tests.agent.fake_writer import intent_is
+from app.core.routing_text import fold
 
 NOW = datetime(2026, 11, 3, 10, 0, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
 
@@ -40,7 +42,6 @@ def dialogue(tmp_path, monkeypatch):
     monkeypatch.setattr(calendar_store, 'DB_PATH', tmp_path / 'calendar.db')
     monkeypatch.setattr(private_graph, 'schedule', lambda: [])
     monkeypatch.setattr(private_graph, 'detect_schedule_conflict', lambda *args: [])
-    monkeypatch.setattr(task_intents, 'settings', SimpleNamespace(intent_api_key=None, intent_local_fast_path=True))
     clock = [NOW]
     monkeypatch.setattr('app.core.tasks.task_agent.now_local', lambda: clock[0])
     writes = []
@@ -59,10 +60,14 @@ def dialogue(tmp_path, monkeypatch):
         was_seen = request_key in seen
         seen.add(request_key)
         before = len(writes)
+        if intent is None and (word := task_intents.explicit_control(text)):
+            intent = Intent(action=word)  # a typed "chốt" / "hủy", as main_path.control_intent hands it on
+        elif intent is None and fold(text) in task_intents.RESUME_WORDS:
+            intent = Intent(action='resume')  # as main_path.turn_intent
         with ExitStack() as stack:
             execute = stack.enter_context(patch.object(agent[0], 'execute', wraps=agent[0].execute))
             if intent is not None:
-                stack.enter_context(patch.object(task_intents, 'extract', return_value=intent))
+                stack.enter_context(intent_is(intent))
             response = agent[0].handle(request)
         if execute.called:
             actual_branch = execute.call_args.args[0].action
@@ -253,7 +258,7 @@ def test_incomplete_draft_expires_before_followup(dialogue):
     pending = chat_store.get_state(str(dialogue.session))['pending']
     assert pending['expires_at']
     dialogue.clock[0] += timedelta(minutes=16)
-    result = dialogue.ask('14h', expected_branch='expired')
+    result = dialogue.ask('chốt', expected_branch='expired')
     assert 'hết hạn' in result.answer.lower()
     assert dialogue.writes == []
     assert chat_store.get_state(str(dialogue.session))['pending'] is None
@@ -275,27 +280,6 @@ def test_hesitation_misread_as_cancel_keeps_the_draft(dialogue, text):
     # Only a typed cancel word ("hủy", "thôi", "dừng"…) or the cancel button may drop a draft.
     result = dialogue.ask(text, draft_id=draft_id, intent=Intent(action='cancel'), expected_branch='clarify')
     assert 'hủy bản nháp hay tiếp tục' in result.answer
-    assert chat_store.get_state(str(dialogue.session))['pending']['id'] == draft_id
-
-
-@pytest.mark.parametrize('text, clarification, branch', [
-    # The model offers the rule as one reading: the rule is answered (rerun of the 79 poor answers, 2026-11-22).
-    ('em không thi được hôm đó', 'Bạn muốn hỏi quy định về hoãn thi, hay soạn đơn xin hoãn thi?', 'advisory'),
-    ('gia đình có việc phải nghỉ', 'Bạn muốn hỏi thủ tục xin nghỉ, hay muốn mình soạn đơn?', 'advisory'),
-    # Only an example names a rule, the message names no topic, or it carries a class code: still asked back.
-    ('vậy có được không', 'Bạn đang hỏi về việc gì (ví dụ: quy định học vụ, đăng ký)?', 'clarify'),
-    ('vậy có được không', 'Bạn hỏi việc gì? Ví dụ quy định học vụ hay đăng ký lớp.', 'clarify'),
-    ('đổi lớp 742001 được không', 'Bạn muốn hỏi quy định đổi lớp hay muốn mình hủy lớp 742001?', 'clarify'),
-    ('đăng ký giúp mình lớp với', 'Bạn muốn đăng ký lớp nào? Cho mình mã lớp.', 'clarify'),
-])
-def test_asked_back_with_the_rule_as_a_reading_answers_the_rule(dialogue, text, clarification, branch):
-    dialogue.ask(text, intent=Intent(action='clarify', clarification=clarification), expected_branch=branch)
-
-
-def test_asked_back_rule_reading_keeps_a_pending_draft(dialogue):
-    draft_id = dialogue.create()
-    dialogue.ask('em không thi được hôm đó', draft_id=draft_id, expected_branch='clarify',
-                 intent=Intent(action='clarify', clarification='Bạn muốn hỏi quy định về hoãn thi hay sửa bản nháp?'))
     assert chat_store.get_state(str(dialogue.session))['pending']['id'] == draft_id
 
 
@@ -328,38 +312,6 @@ def test_project_chat_in_other_session_keeps_personal_draft(dialogue, title):
     assert chat_store.get_state(str(dialogue.session))['pending']['id'] == draft_id
     assert dialogue.ask('ok', draft_id=draft_id, expected_branch='confirm', expect_write=True).task_status == 'done'
     assert len(dialogue.writes) == 1
-
-
-@pytest.mark.parametrize('title', TITLES)
-def test_missing_hour_followup_preserves_known_fields(dialogue, title):
-    missing = Intent(action='calendar_add', continuation=False, events=[{'title': title, 'day': '2026-11-04'}])
-    first = dialogue.ask('Tạo lịch ngày mai', intent=missing, expected_branch='calendar_add')
-    assert first.task_status == 'needs_information'
-    state = chat_store.get_state(str(dialogue.session))
-    partial = Intent(action='calendar_add', continuation=True, events=[{'start': '14:00'}])
-    completed = task_intents.complete_context(partial, state)
-    second = dialogue.ask('14h', intent=completed, expected_branch='calendar_add')
-    assert second.task_status == 'awaiting_confirmation'
-    pending = chat_store.get_state(str(dialogue.session))['pending']
-    assert pending['intent']['events'][0]['title'] == title
-    assert pending['intent']['events'][0]['day'] == '2026-11-04'
-    assert dialogue.ask('ok', draft_id=pending['id'], expected_branch='confirm', expect_write=True).task_status == 'done'
-    assert len(dialogue.writes) == 1
-
-
-@pytest.mark.parametrize('title', TITLES)
-def test_missing_hour_then_advisory_keeps_draft(dialogue, title):
-    missing = Intent(action='calendar_add', continuation=False, events=[{'title': title, 'day': '2026-11-04'}])
-    assert dialogue.ask('Tạo lịch ngày mai', intent=missing, expected_branch='calendar_add').task_status == 'needs_information'
-    old_id = chat_store.get_state(str(dialogue.session))['pending']['id']
-    response = dialogue.ask_api('Điều kiện tốt nghiệp là gì?', expected_branch='advisory')
-    assert 'bản nháp' in response.answer.lower()
-    state = chat_store.get_state(str(dialogue.session))
-    assert state['pending']['id'] == old_id
-    completed = task_intents.complete_context(Intent(action='calendar_add', continuation=True, events=[{'start': '14:00'}]), state)
-    assert dialogue.ask('14h', intent=completed, expected_branch='calendar_add').task_status == 'awaiting_confirmation'
-    assert chat_store.get_state(str(dialogue.session))['pending']['intent']['events'][0]['title'] == title
-    assert dialogue.writes == []
 
 
 @pytest.mark.parametrize('title', TITLES)

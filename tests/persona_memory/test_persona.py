@@ -12,7 +12,6 @@ from app.core.agent import prompt_builder
 from app.core.agent import system_prompt
 from app.core.chat import api as chat_api
 from app.core.persona import identity as persona
-from app.core.tasks import intents as task_intents
 from app.core.clock import LOCAL_TZ
 from app.core.models import router as model_router
 from app.core.progress import reporting_to
@@ -142,7 +141,7 @@ def test_the_greeting_keeps_the_name_from_persona_yaml():
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as http:
         yield http
 
 

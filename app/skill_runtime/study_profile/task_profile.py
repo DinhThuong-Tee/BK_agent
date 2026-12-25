@@ -137,15 +137,10 @@ class StudyProfileTaskMixin:
         if missing:
             return reply("Cần bổ sung dữ liệu TKB:\n" + "\n".join(missing), "needs_information")
         if not events and not intent.facts and intent.credit_limit is None and intent.used_credits is None:
-            dropped = state.pop("dropped_fact_codes", None)
-            return reply(("Mã " + ", ".join(dropped) + " không có trong tin nhắn hay tệp của bạn nên mình không ghi. " if dropped else "")
-                         + "Hãy gửi TKB, dữ liệu tín chỉ, tiên quyết hoặc kết quả đã đạt môn. Mình không tự coi môn đã đăng ký là môn đã đạt.", "needs_information")
+            return reply("Hãy gửi TKB, dữ liệu tín chỉ, tiên quyết hoặc kết quả đã đạt môn. Mình không tự coi môn đã đăng ký là môn đã đạt.", "needs_information")
         if not task.get("confirmed"):
             task["awaiting_confirmation"] = True
             details = schedule_table(events) if events else ""  # shared helper: no hidden calendar dependency (#46)
-            dropped = state.pop("dropped_fact_codes", None)
-            if dropped:
-                details += "\nBỏ qua mã không có trong tin nhắn hay tệp của bạn: " + ", ".join(dropped) + "."
             raw_facts = [fact.model_dump() for fact in intent.facts]
             review = private_graph.review_facts(raw_facts) if raw_facts else {"new": [], "duplicates": [], "changes": [], "cycle": None}
             if review["cycle"]:

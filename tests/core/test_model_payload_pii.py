@@ -22,7 +22,6 @@ REVIEWED = {
     "app/core/memory/review.py": "redact_user_data on the review source",
     "app/core/memory/dreaming.py": "redact_user_data on the sweep source (memory entries, summaries, the student's messages)",
     "app/core/memory/skill_review.py": "redact_user_data on the review source (recent turns, lessons)",
-    "app/core/tasks/intents.py": "redact_user_data on the intent context (message, history, OCR text)",
     "app/core/models/llm.py": "client factory, no payload of its own",
     "app/core/models/client.py": "RoutedClient forwards a payload built by a caller above",
     "app/core/tracing.py": "wraps a client, no payload of its own",

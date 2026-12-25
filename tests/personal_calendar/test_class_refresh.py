@@ -4,7 +4,6 @@ Lệnh «/tkb sửa theo file» đã bỏ (chủ dự án, 2026-12-11): bản nh
 vòng agent; test đưa bản nháp của tool qua TaskAgent (``draft_refresh``); bước xác nhận vẫn qua POST /v1/chat."""
 import csv
 from datetime import datetime
-from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -13,7 +12,6 @@ from fastapi.testclient import TestClient
 
 from app.core.chat import api as chat_api
 from app.core.chat import commands
-from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
 from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import Intent
@@ -93,7 +91,7 @@ def test_a_room_change_is_drafted_and_saved_only_after_the_button(setup):
     put_in_calendar("700001", "700002")
     write(row("700001", "D9-105"), row("700002", "TC-208"))
     session = str(uuid4())
-    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as http:
         draft = draft_refresh(session)
         assert draft["task_status"] == "awaiting_confirmation", draft["answer"]
         assert "• Học IT1110 LT lớp 700001: phòng TC-208 → D9-105" in draft["answer"]
@@ -124,7 +122,7 @@ def test_a_reminder_changed_after_the_draft_is_left_alone(setup):
     put_in_calendar("700001")
     write(row("700001", "D9-105"))
     session = str(uuid4())
-    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as http:
         draft = draft_refresh(session)
         card = next(action for action in draft["actions"] if action["type"] == "confirm_draft")
         saved = calendar_store.all_events()[0]

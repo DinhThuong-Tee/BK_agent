@@ -7,7 +7,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.chat import api as chat_api
-from app.core.tasks import intents as task_intents
 from app.main import app
 from app.skill_runtime.custom_skills import skills
 from app.skill_runtime.study_projects import project_advisor
@@ -17,7 +16,7 @@ from tests.chat.test_chat_commands import reply_with_sources
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as http:
         yield http
 
 

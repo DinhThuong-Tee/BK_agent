@@ -12,12 +12,13 @@ from pydantic import TypeAdapter, ValidationError
 
 from app import chat_store
 from app.agent import confirmations
-from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatAction, ChatRequest, ChatResponseOut
 from app.skill_runtime.connections import google_calendar
 from mcp_servers.services.study_profile import private_graph
+from tests.agent.fake_writer import intent_is
+from tests.agent.fake_writer import deciding
 
 NOW = datetime.fromisoformat("2026-10-22T10:00:00+07:00")
 REMOTE = {"id": "remote-1", "title": "Viết báo cáo", "start": {"dateTime": "2026-10-23T14:00:00+07:00"},
@@ -47,9 +48,8 @@ class ButtonConfirmationTests(unittest.TestCase):
 
     def say(self, text, intent=None, **fields):
         request = ChatRequest(question=text, session_id=self.session, request_id=uuid4(), **fields)
-        model = patch.object(task_intents, "extract", return_value=Intent.model_validate(intent or {"action": "clarify"}))
-        with model as extract:
-            return self.agent.handle(request), extract
+        with intent_is(Intent.model_validate(intent or {"action": "clarify"})), deciding() as model:
+            return self.agent.handle(request), model
 
     def draft(self):
         result, _ = self.say("Xóa lịch báo cáo", {"action": "calendar_delete", "query": "báo cáo"})
@@ -68,10 +68,10 @@ class ButtonConfirmationTests(unittest.TestCase):
         action = self.draft()
         deleted = [{"id": "remote-1", "title": "Viết báo cáo", "status": "deleted"}]
         with patch.object(google_calendar, "remove_calendar_events", return_value=deleted) as remove:
-            result, extract = self.say("Xác nhận", control="confirm", draft_id=action["draft_id"],
+            result, model = self.say("Xác nhận", control="confirm", draft_id=action["draft_id"],
                                        draft_hash=action["draft_hash"])
         self.assertEqual(result.task_status, "done")
-        extract.assert_not_called()
+        model.assert_not_called()
         self.assertEqual([event["id"] for event in remove.call_args.args[0]], ["remote-1"])
 
     def test_a_hash_from_another_draft_is_refused_and_the_draft_kept(self):
@@ -86,8 +86,8 @@ class ButtonConfirmationTests(unittest.TestCase):
     def test_cancel_button(self):
         action = self.draft()
         with patch.object(google_calendar, "remove_calendar_events") as remove:
-            result, extract = self.say("Hủy", control="cancel", draft_id=action["draft_id"])
-        extract.assert_not_called()
+            result, model = self.say("Hủy", control="cancel", draft_id=action["draft_id"])
+        model.assert_not_called()
         remove.assert_not_called()
         self.assertIn("Đã hủy", result.answer)
         self.assertIsNone(chat_store.get_state(str(self.session))["pending"])

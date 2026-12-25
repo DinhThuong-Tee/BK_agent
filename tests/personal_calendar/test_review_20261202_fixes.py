@@ -9,7 +9,6 @@ from uuid import uuid4
 import pytest
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.helpers import reply
 from app.core.tasks.intent_schema import Intent
@@ -22,6 +21,7 @@ from app.skill_runtime.personal_calendar import calendar_store as tg
 from app.skill_runtime.personal_calendar.task_calendar import CalendarTaskMixin
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.timetable_lookup import lookup
+from tests.agent.fake_writer import intent_is
 
 
 class Agent(CalendarTaskMixin):
@@ -130,7 +130,7 @@ def chat(tmp_path):
         def ask(intent, text):
             pending = chat_store.get_state(str(session)).get("pending")
             draft_id = pending["id"] if intent.get("action") in {"confirm", "cancel"} and pending else None
-            with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+            with intent_is(Intent.model_validate(intent)):
                 return agent.handle(ChatRequest(question=text, session_id=session, request_id=uuid4(), draft_id=draft_id))
         ask.session = session
         ask.portal = portal

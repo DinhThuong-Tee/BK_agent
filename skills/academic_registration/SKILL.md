@@ -14,9 +14,6 @@ description: |
   - đưa lịch học vào lịch nhắc cá nhân (“nhắc mình đi học thứ 2”) → Lịch cá nhân
   - soạn đơn rút/hủy học phần gửi phòng ban → Soạn đơn và email
   - lưu môn đã học, điểm, tiên quyết của mình → Hồ sơ học tập cá nhân
-actions:
-- order: 30
-  text: 'course_register: nhờ đăng ký hoặc hủy học phần theo mã học phần (trang Đăng ký học phần của ctt-sis); registration_operation=register/cancel. class_register: đăng ký hoặc hủy lớp; registration_operation=register/cancel. Chỉ dùng khi người dùng nhờ app đăng ký/hủy cho chính họ, kể cả khi không nói chữ “đăng ký” mà nêu mã: “cho em một suất học phần PH1110”, “giữ giúp mình lớp 742001”, “lấy giúp một chỗ lớp 742001” là đăng ký, không hỏi lại. Mã lớp (chỉ số, như 742001) → class_register. Mã học phần (chữ + số, như PH1110) → course_register, trừ khi người dùng nhờ chọn, xếp hay đăng ký lớp cho học phần đó (“đăng ký lớp cho IT1110”, “chọn giúp lớp IT1110, MI1114 không trùng lịch”, “xếp lớp MI1124 đừng học sáng thứ 7”): khi đó là class_register, registrations chỉ có course_code. Nhắc lịch đi học của một lớp vẫn là calendar_add; câu hỏi về quy định đăng ký (“sinh viên đăng ký vượt mức thì sao”) là advisory.'
 ---
 
 # Đăng ký học HUST

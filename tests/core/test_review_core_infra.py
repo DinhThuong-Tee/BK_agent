@@ -5,23 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.core.tasks import intents as task_intents
-from app.core.tasks import calendar_rules
 from app.core.tasks import intent_schema
+from app.core.chat import main_path
 
 NOW = datetime(2026, 11, 19, 9, 0, tzinfo=timezone(timedelta(hours=7)))
-
-
-@pytest.mark.parametrize("text", ["tạo lịch họp ngày 24/12 14h", "tạo lịch họp nhóm mai 14h", "tạo lịch thi 24/12/26 8h sáng"])
-def test_unread_date_forms_go_to_the_model_not_the_title(text):
-    """F138: "24/12" or "mai" used to stay in the title with day=None, and the app asked for the day again."""
-    assert calendar_rules.simple_calendar(text, NOW) is None
-    assert calendar_rules.partial_calendar(text, NOW) is None
-
-
-def test_read_date_forms_still_parse_locally():
-    intent = calendar_rules.simple_calendar("tạo lịch họp nhóm ngày mai 14h", NOW)
-    assert intent.events[0].title == "họp nhóm" and intent.events[0].day == NOW.date() + timedelta(days=1)
 
 
 @pytest.mark.parametrize("grade", ["A+", "B+", "C+", "D+"])
@@ -36,14 +23,14 @@ def test_plus_grades_are_valid(grade):
 def test_a_short_answer_to_the_agent_question_continues_the_agent(text):
     """F022: "ok" after the agent asked became confirm, which answered "no table waiting to confirm"."""
     state = {"pending": None, "agent_run": {"id": "a", "goal": "tìm giờ trống", "status": "needs_information"}}
-    intent = task_intents.extract(text, state, NOW)
+    intent = main_path.turn_intent(text, state)
     assert intent.action == "agent_run" and intent.continuation is True and intent.query == text
 
 
 def test_confirm_still_confirms_a_waiting_draft():
     state = {"pending": {"id": "p", "intent": {"action": "calendar_add"}, "awaiting_confirmation": True},
              "agent_run": {"status": "needs_information"}}
-    assert task_intents.extract("ok", state, NOW).action == "confirm"
+    assert main_path.turn_intent("ok", state).action == "confirm"
 
 
 def test_postgres_transcript_drops_nul(monkeypatch):

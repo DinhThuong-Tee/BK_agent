@@ -13,9 +13,6 @@ description: |
   - hỏi cách tính điểm, quy định tiên quyết, thang điểm theo quy chế → Hỏi đáp sinh viên
   - đăng ký lớp → Đăng ký học HUST
   - đưa thời khóa biểu vào lịch nhắc → Lịch cá nhân
-actions:
-- order: 60
-  text: 'index_document: ghi bảng điểm/tiên quyết/tín chỉ/TKB của chính người dùng vào đồ thị. graph_query: đọc dữ liệu đồ thị của họ. Hỏi cách tính điểm hay quy định tiên quyết là advisory.'
 ---
 
 # Hồ sơ học tập cá nhân

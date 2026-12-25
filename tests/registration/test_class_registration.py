@@ -14,13 +14,13 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
 from app.core.tasks.intent_schema import Intent
 from app.schemas import ChatRequest
 from app.skill_runtime.academic_registration import qldt_portal, task_registration
 from mcp_servers.services.academic_registration import class_table, timetable
 from mcp_servers.services.study_profile import private_graph
+from tests.agent.fake_writer import intent_is
 
 MOCK = Path(__file__).resolve().parents[1] / "fixtures" / "qldt_mock.html"
 HEADER = ["Kỳ", "Trường_Viện_Khoa", "Mã_lớp", "Mã_lớp_kèm", "Mã_HP", "Tên_HP", "Tên_HP_Tiếng_Anh", "Khối_lượng", "Ghi_chú",
@@ -168,7 +168,7 @@ class PortalChatTests(unittest.TestCase):
     def ask(self, intent, text):
         pending = chat_store.get_state(str(self.session)).get("pending")
         draft_id = pending["id"] if intent.get("action") == "confirm" and pending else None
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+        with intent_is(Intent.model_validate(intent)):
             return self.agent.handle(ChatRequest(question=text, session_id=self.session, request_id=uuid4(), draft_id=draft_id))
 
     def tick_recaptcha(self):
@@ -261,7 +261,7 @@ class ChatWithoutPortalTests(unittest.TestCase):
         self.temp.cleanup()
 
     def ask(self, intent, text):
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+        with intent_is(Intent.model_validate(intent)):
             return self.agent.handle(ChatRequest(question=text, session_id=self.session, request_id=uuid4()))
 
     def test_course_codes_without_timetable_ask_for_it(self):

@@ -2,7 +2,7 @@
 
 ``skills/registry.py`` collects the declarations; nothing else needs editing to add a skill. A skill is
 plain data plus references to its own code:
-- ``id`` and ``handler``; the words (``name``, ``description`` and ``intent_lines``) are not written
+- ``id`` and ``handler``; the words (``name`` and ``description``) are not written
   here but in the front matter of the skill's ``SKILL.md``, which the registry reads into these fields;
 - ``routes``: keyword matchers that claim a chat message before the intent model (see ``Stage``);
 - ``actions``: the intent model's ``action`` values it owns (their prompt lines are in SKILL.md);
@@ -170,13 +170,6 @@ class TaskAction:
 
 
 @dataclass(frozen=True, slots=True)
-class IntentLine:
-    """One line of the intent prompt's "Các action:" block; ``order`` places it among all skills' lines."""
-    order: int
-    text: str
-
-
-@dataclass(frozen=True, slots=True)
 class Skill:
     id: str
     handler: str                      # catalogue label of the code path ("task-agent", "retrieval", …)
@@ -186,7 +179,6 @@ class Skill:
     version: str = "1.0.0"
     routes: tuple[Route, ...] = ()
     actions: tuple[TaskAction, ...] = ()
-    intent_lines: tuple[IntentLine, ...] = ()
     agent_mixin: type | None = None   # TaskAgent methods and hooks this skill adds (see app/core/tasks/task_agent.py)
     agent_tools: tuple[AgentTool, ...] = ()
     # The skill's reusable read code as an HTTP API: each one is served at POST /v1/tools/<id>/<name> (its arguments are

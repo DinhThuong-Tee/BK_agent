@@ -19,6 +19,8 @@ from app.core.chat.routes import router
 from app.core.tasks.task_agent import TaskAgent, prepare_events
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent
+from tests.agent.fake_writer import intent_is
+from tests.agent.fake_writer import deciding
 
 
 class ConversationTaskTests(unittest.TestCase):
@@ -56,7 +58,7 @@ class ConversationTaskTests(unittest.TestCase):
             self.last_draft_id = pending['id']
         draft_id = getattr(self, 'last_draft_id', None) if intent.get('action') == 'confirm' else None
         request = ChatRequest(question=text, session_id=self.session, request_id=request_id or uuid4(), attachment_id=attachment_id, draft_id=draft_id)
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+        with intent_is(Intent.model_validate(intent)):
             return self.agent.handle(request)
 
     def successful_publish(self, events):
@@ -67,8 +69,6 @@ class ConversationTaskTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertTrue(task_intents.is_task(text))
                 self.assertEqual(calendar_rules.calendar_command(text), 'calendar_add')
-                result = self.ask({'action': 'advisory'}, text)
-                self.assertIsNone(result)  # Routing respects the semantic decision rather than forcing by keywords.
                 result = self.ask({'action': 'calendar_add'}, text)
                 self.assertEqual(result.task_status, 'needs_information')
 
@@ -110,13 +110,6 @@ class ConversationTaskTests(unittest.TestCase):
             result = self.ask({'action': 'calendar_update', 'calendar_provider': 'google', 'query': 'Họp'}, 'Sửa lịch Google')
         self.assertEqual(result.task_status, 'needs_information')
         remove.assert_not_called()
-
-    def test_natural_request_without_routing_keywords_reaches_understanding(self):
-        text = 'Sáng mai tám rưỡi mình có buổi chạy bộ, nhớ báo sớm mười phút nhé'
-        with patch.object(task_intents, 'extract', return_value=Intent(action='calendar_add', calendar_provider='local', events=[{'title': 'Chạy bộ', 'day': '2026-10-23', 'start': '08:30', 'reminder_minutes': 10}])) as extract:
-            result = self.agent.handle(ChatRequest(question=text, session_id=self.session, request_id=uuid4()))
-        extract.assert_called_once()
-        self.assertEqual(result.task_status, 'awaiting_confirmation')
 
     def test_semantic_new_task_does_not_reuse_previous_draft_id(self):
         self.ask({'action': 'calendar_add', 'events': [self.event]})
@@ -321,7 +314,7 @@ class ConversationTaskTests(unittest.TestCase):
             self.ask({"action": "calendar_delete", "query": "báo cáo"}, "Xóa lịch báo cáo")
             draft_id = chat_store.get_state(str(self.session))["pending"]["id"]
             request = ChatRequest(question="hủy", session_id=self.session, request_id=uuid4(), draft_id=draft_id)
-            with patch.object(task_intents, "extract", return_value=Intent(action="cancel")):
+            with intent_is(Intent(action="cancel")):
                 result = self.agent.handle(request)
         self.assertIn("Đã hủy", result.answer)
         remove.assert_not_called()
@@ -394,7 +387,7 @@ class ConversationTaskTests(unittest.TestCase):
         course_checks.academic_check.assert_called_with([{"course_code": "IT1110"}], "20261")  # P4: was always None
 
     def test_password_message_never_reaches_model_or_store(self):
-        with patch.object(task_intents, "extract") as model:
+        with deciding() as model:
             result = self.agent.handle(ChatRequest(question="mật khẩu: never-store-this", session_id=self.session, request_id=uuid4()))
         model.assert_not_called()
         self.assertNotIn("never-store-this", result.answer)
@@ -409,9 +402,10 @@ class ConversationTaskTests(unittest.TestCase):
         owned = uuid4()
         chat_store.put_attachment(str(self.session), str(owned), "IT1110 123456")
         self.ask({"action": "clarify"}, "Đây là ảnh", attachment_id=owned)
-        with patch.object(task_intents, "extract", return_value=Intent(action="clarify")) as model:
-            self.agent.handle(ChatRequest(question="Đăng ký học phần", session_id=self.session, request_id=uuid4()))
-        self.assertEqual(model.call_args.args[3], "IT1110 123456")
+        with patch.object(self.agent, "_run_hooks", wraps=self.agent._run_hooks) as hooks:
+            self.ask({"action": "clarify"}, "Đăng ký học phần")
+        read = next(call for call in hooks.call_args_list if call.args[0] == "before_intent")
+        self.assertEqual(read.args[4], "IT1110 123456")  # the remembered file of this chat
 
     def test_expired_remembered_file_is_forgotten_not_blocking(self):
         owned = uuid4()
@@ -423,18 +417,12 @@ class ConversationTaskTests(unittest.TestCase):
         self.assertNotIn("hết hạn", result.answer)
         self.assertNotIn("attachment_id", chat_store.get_state(str(self.session)))
 
-    def test_advisory_turn_releases_the_remembered_file(self):
-        owned = uuid4()
-        chat_store.put_attachment(str(self.session), str(owned), "Bảng điểm")
-        self.assertIsNone(self.ask({"action": "advisory"}, "Tệp này nói gì về học bổng?", attachment_id=owned))
-        self.assertNotIn("attachment_id", chat_store.get_state(str(self.session)))  # the keyword gate can skip the model again
-
     def test_auth_credentials_are_not_accepted_by_chat(self):
         state = chat_store.get_state(str(self.session))
         state["pending"] = {"intent": {"action": "course_register"}}
         chat_store.put_state(str(self.session), state)
         app = FastAPI(); app.include_router(router)
-        with TestClient(app) as client, patch.object(task_intents, "extract") as model:
+        with TestClient(app) as client, deciding() as model:
             response = client.post("/v1/chat/hust/auth", json={"session_id": str(self.session), "portal": "course_register", "username": "student", "password": "secret-for-test"})
         self.assertEqual(response.status_code, 404)
         self.assertNotIn("secret-for-test", response.text)
@@ -454,7 +442,7 @@ class ConversationTaskTests(unittest.TestCase):
     def typed(self, intent, text):
         """A typed message with no draft_id."""
         request = ChatRequest(question=text, session_id=self.session, request_id=uuid4())
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)):
+        with intent_is(Intent.model_validate(intent)):
             return self.agent.handle(request)
 
     def test_clarify_without_words_asks_about_the_topic_or_neutrally(self):  # review 2026-12-02 f

@@ -2,8 +2,6 @@
 import io
 import json
 import zipfile
-from datetime import datetime, timezone
-from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -11,8 +9,6 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from app.core.tasks import intents as task_intents
-from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.skill_runtime.custom_skills.skill_package import SkillManifest
 
@@ -47,24 +43,8 @@ def test_ok_in_a_project_without_a_draft_goes_to_the_advisor():  # #18
     from app.schemas import ChatResponse, RetrievalMode, RetrievalStatus
     answer = ChatResponse(answer="Tiếp nhé.", citations=[], generated_by="project-advisor",
                           retrieval=RetrievalStatus(linear=False, graph=False, selected_mode=RetrievalMode.LINEAR, selection_reason=""))
-    with TestClient(app) as client, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")), \
-            patch.object(chat_api.project_advisor, "answer", return_value=answer) as advisor:
+    with TestClient(app) as client, patch.object(chat_api.project_advisor, "answer", return_value=answer) as advisor:
         project = client.post("/v1/projects", json={"name": "Đồ án"}).json()
         body = {"question": "ok", "session_id": str(uuid4()), "request_id": str(uuid4()), "project_id": project["id"]}
         result = client.post("/v1/chat", json=body).json()
     assert advisor.called and result["answer"] == "Tiếp nhé."
-
-
-def test_a_json_the_schema_rejects_is_retried_with_what_was_wrong(monkeypatch):  # #66
-    calls = []
-
-    def create(**kwargs):
-        calls.append(kwargs["messages"])
-        content = '{"action": "no_such_action"}' if len(calls) == 1 else '{"action": "advisory"}'
-        return SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=content))])
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    monkeypatch.setattr(task_intents.llm, "make_client", lambda *args, **kwargs: client)
-    intent = task_intents.semantic_extract("Học phí bao nhiêu?", {}, datetime.now(timezone.utc))
-    assert isinstance(intent, Intent) and intent.action == "advisory"
-    assert len(calls) == 2 and len(calls[1]) == 4
-    assert calls[1][2]["content"] == '{"action": "no_such_action"}' and "không hợp lệ" in calls[1][3]["content"]

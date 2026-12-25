@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, PrivateAttr, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.core.codes import semester_code
 from app.core.skills import bridge as skill_bridge
@@ -108,10 +108,6 @@ class RegistrationItem(BaseModel):
 
 
 class Intent(DefaultedModel):
-    _ambiguous_time: tuple[int, ...] | None = PrivateAttr(default=None)
-    # "Nhắc tôi 2h …": a time with no day means its next occurrence (other drafts still ask for the day).
-    _next_occurrence: bool = PrivateAttr(default=False)
-
     @model_validator(mode='before')
     @classmethod
     def local_defaults(cls, value):

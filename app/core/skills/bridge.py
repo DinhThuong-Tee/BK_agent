@@ -20,14 +20,6 @@ def intent_actions() -> tuple[str, ...]:
     return registry().intent_actions()
 
 
-def intent_action_text() -> str:
-    return registry().intent_action_text()
-
-
-def intent_skill_text() -> str:
-    return registry().intent_skill_text()
-
-
 def skill_summaries() -> tuple[tuple[str, str, str | None], ...]:
     """(name, description, command) of every built-in skill, for the persona prompt (app.core.persona.identity)."""
     return registry().skill_summaries()

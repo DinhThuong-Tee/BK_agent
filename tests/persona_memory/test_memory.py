@@ -5,7 +5,6 @@ from __future__ import annotations
 import dataclasses
 import json
 from types import SimpleNamespace
-from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
@@ -280,7 +279,7 @@ def test_the_agent_remembers_within_and_across_conversations(main_path, monkeypa
     sent = []
     monkeypatch.setattr(task_intents, "OpenAI", _model(["Chào Thượng!", "Bạn là Đỗ Văn Thượng.", "Chào Thượng!"], sent))
     session = str(uuid4())
-    with TestClient(app) as client, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as client:
         decisions[:] = [agent_runtime.Decision(tool="memory", arguments={"target": "user", "operations": [
                             {"action": "add", "content": "Họ tên: Đỗ Văn Thượng"}]}),
                         agent_runtime.Decision(tool="finish")]
@@ -345,7 +344,7 @@ def test_a_patch_sent_twice_answers_and_the_next_turn_sees_the_new_name(main_pat
     sent = []
     monkeypatch.setattr(task_intents, "OpenAI", _model(["Chào Thượng!", "Chào Thượng!", "Bạn là Đinh Đức Thượng."], sent))
     session = str(uuid4())
-    with TestClient(app) as client, patch.object(task_intents, "semantic_extract", side_effect=AssertionError("no model")):
+    with TestClient(app) as client:
         decisions[:] = [agent_runtime.Decision(tool="finish")]
         client.post("/v1/chat", json={"question": "mình muốn hỏi vài việc", "session_id": session, "request_id": str(uuid4())})
         assert "Đinh Văn Thượng" in sent[0]["messages"][0]["content"]  # the snapshot of the first turn

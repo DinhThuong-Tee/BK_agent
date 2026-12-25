@@ -1,27 +1,16 @@
-"""Golden copies of the intent system prompt and of the HTTP route set (docs/improvement_plan.md, Phase 0).
+"""Golden copies of the list of task actions and of the HTTP route set (docs/improvement_plan.md, Phase 0).
 
-The skill-layer rewrite assembles the intent prompt's action list from each skill's ``prompt_line`` and lets each
-skill own its router. Neither change may alter what the model sees or which endpoints exist, unless that is the
-point of the commit.
-
-To regenerate after a deliberate change, run this file with ``UPDATE_GOLDEN=1``:
-- inspect ``git diff tests/golden``;
-- say why the prompt or routes changed in the commit message;
-- a prompt change can only be judged with a paid eval, so it needs the owner's approval.
+To regenerate after a deliberate change, run this file with ``UPDATE_GOLDEN=1``, inspect ``git diff tests/golden`` and
+say why it changed in the commit message.
 """
 from __future__ import annotations
 
 import json
 import os
-from datetime import datetime
 from pathlib import Path
-from types import SimpleNamespace
 
-from app.core.tasks import intents as task_intents
-from app.core.clock import LOCAL_TZ
 
 GOLDEN = Path(__file__).resolve().parents[1] / 'golden'
-NOW = datetime(2026, 11, 17, 9, 30, tzinfo=LOCAL_TZ)
 
 
 def check(name: str, actual: str) -> None:
@@ -31,29 +20,6 @@ def check(name: str, actual: str) -> None:
         path.write_text(actual, encoding='utf-8', newline='\n')
     assert path.exists(), f'{path} is missing; run with UPDATE_GOLDEN=1 once'
     assert actual == path.read_text(encoding='utf-8'), f'{name} changed; see the module docstring'
-
-
-def rendered_intent_prompt(monkeypatch) -> str:
-    sent = []
-
-    class FakeCompletions:
-        def create(self, **kwargs):
-            sent.append(kwargs['messages'])
-            message = SimpleNamespace(content='{"action": "advisory"}')
-            return SimpleNamespace(choices=[SimpleNamespace(finish_reason='stop', message=message)])
-
-    class FakeOpenAI:
-        def __init__(self, **kwargs):
-            self.chat = SimpleNamespace(completions=FakeCompletions())
-
-    monkeypatch.setattr(task_intents, 'OpenAI', FakeOpenAI)
-    task_intents.semantic_extract('Học phí bao nhiêu', {'pending': None, 'history': [], 'listed': []}, NOW)
-    assert len(sent) == 1
-    return sent[0][0]['content']
-
-
-def test_intent_system_prompt_is_unchanged(monkeypatch):
-    check('intent_system_prompt.txt', rendered_intent_prompt(monkeypatch))
 
 
 def test_intent_action_list_is_unchanged():

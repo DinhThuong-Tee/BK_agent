@@ -21,7 +21,6 @@ from app.core.agent import questions
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.chat import api as chat_api
-from app.core.tasks import intents as task_intents
 from app.core.tasks.helpers import reply
 from app.main import app
 from app.schemas import AskQuestion, AskUserAnswer
@@ -61,7 +60,6 @@ def started():
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(task_intents, 'extract', lambda *a, **k: (_ for _ in ()).throw(AssertionError('no intent model')))
     monkeypatch.setattr(agent_tools, 'settings', dataclasses.replace(agent_tools.settings, agent_main_path=True))
     # The answer at finish says what the run knew: its last ask_user result (no answer model in the tests).
     monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, earlier=None, previous=None: reply(

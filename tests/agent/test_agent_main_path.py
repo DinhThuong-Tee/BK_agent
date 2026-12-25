@@ -41,8 +41,7 @@ class Decisions:
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, \
-         patch.object(task_intents, "extract", side_effect=AssertionError("the main path never asks the intent model")):
+    with TestClient(app) as http:
         yield http
 
 

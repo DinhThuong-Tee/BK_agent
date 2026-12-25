@@ -11,7 +11,6 @@ import pytest
 
 from app import chat_store
 from app.core import school_calendar
-from app.core.tasks import intents as task_intents
 from app.core.tasks import task_agent
 from app.core.tasks.helpers import prepare_events
 from app.core.tasks.intent_schema import Intent
@@ -22,6 +21,7 @@ from app.skill_runtime.connections import google_calendar
 from app.skill_runtime.personal_calendar import calendar_preview, task_calendar
 from app.skill_runtime.personal_calendar import calendar_store as tg
 from mcp_servers.services.study_profile import schedule_times
+from tests.agent.fake_writer import intent_is
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 NOW = datetime(2026, 10, 1, 9, 0, tzinfo=TZ)          # week 5 of 2026-2027
@@ -124,7 +124,7 @@ def chat():
     def ask(intent, text):
         pending = chat_store.get_state(str(session)).get("pending")
         draft_id = pending["id"] if intent.get("action") in {"confirm", "cancel"} and pending else None
-        with patch.object(task_intents, "extract", return_value=Intent.model_validate(intent)), \
+        with intent_is(Intent.model_validate(intent)), \
                 patch.object(task_calendar, "now_local", return_value=NOW), \
                 patch.object(task_agent, "now_local", return_value=NOW):
             return agent.handle(ChatRequest(question=text, session_id=session, request_id=uuid4(), draft_id=draft_id))

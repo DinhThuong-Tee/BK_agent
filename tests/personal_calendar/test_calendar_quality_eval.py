@@ -11,13 +11,13 @@ import pytest
 from fastapi import HTTPException
 
 from app import chat_store
-from app.core.tasks import intents as task_intents
 from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 from app.core.tasks.task_agent import TaskAgent
 from app.schemas import ChatRequest
 from app.core.tasks.intent_schema import Intent
+from tests.agent.fake_writer import intent_is
 
 
 NOW = datetime(2026, 10, 26, 9, 0, tzinfo=ZoneInfo('Asia/Ho_Chi_Minh'))
@@ -37,7 +37,7 @@ def calendar():
 
         def ask(intent, message='Lịch cá nhân'):
             pending = chat_store.get_state(str(session)).get('pending')
-            with patch.object(task_intents, 'extract', return_value=Intent.model_validate(intent)):
+            with intent_is(Intent.model_validate(intent)):
                 return agent.handle(ChatRequest(question=message, session_id=session, request_id=uuid4(),
                                                 draft_id=pending['id'] if pending and intent.get('action') in {'confirm', 'cancel'} else None))
 

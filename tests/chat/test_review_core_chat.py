@@ -1,8 +1,6 @@
 """Fixes from the 2026-11-18 review (reports/system_review_2026-11-18.md) in the chat core: the intent-model gate,
 the TaskAgent's draft deadline, uncertain tasks, receipts, session locks and the credential refusal."""
-import logging
 from datetime import datetime, timedelta
-from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -22,26 +20,9 @@ from app.core.tasks.intent_schema import Intent
 from app.main import app
 from app.schemas import ChatRequest
 from app.skill_runtime.custom_skills import skills as custom_skills
+from tests.agent.fake_writer import intent_is
 
 PLAIN = "Điều kiện xét tốt nghiệp là gì?"
-
-
-def gate(state, question=PLAIN):
-    request = SimpleNamespace(question=question, control=None, draft_id=None, attachment_id=None)
-    return task_gate.answers_without_model(request, state)
-
-
-# --- F109 / F040: the gate -----------------------------------------------------------------------------------------
-@pytest.mark.parametrize("state", [{"agent_run": {"status": "completed"}}, {"agent_run": {"status": "cancelled"}},
-                                   {"task_archive": [{"id": "t1"}]}, {"listed": [{"title": "Họp"}]}])
-def test_finished_work_left_in_the_chat_no_longer_turns_the_gate_off(state):
-    assert gate(state) is True
-
-
-def test_a_question_about_held_work_or_a_listed_item_still_goes_to_the_model():
-    assert gate({"task_archive": [{"id": "t1"}]}, "Các công việc đang giữ là gì?") is False
-    assert gate({"listed": [{"title": "Họp"}]}, "Mục số 2 là lúc mấy giờ?") is False
-    assert gate({}, "Mục số 2 là lúc mấy giờ?") is task_gate.plain_question("Mục số 2 là lúc mấy giờ?")
 
 
 # --- F006: credentials are refused before every route ----------------------------------------------------------------
@@ -76,7 +57,7 @@ def past():
 
 
 def run(session, intent, question="Xem các công việc đang giữ", **fields):
-    with patch.object(task_intents, "extract", return_value=intent):
+    with intent_is(intent):
         return agent.handle(ChatRequest(question=question, session_id=session, request_id=uuid4(), **fields))
 
 
@@ -125,21 +106,11 @@ def test_a_bookkeeping_error_still_leaves_an_answer_under_the_receipt():
     session, request_id = str(uuid4()), uuid4()
     chat_store.put_state(session, {"pending": None, "history": [], "uncertain_task": {"id": "u1"}})
     request = ChatRequest(question="Xem các công việc đang giữ", session_id=session, request_id=request_id)
-    with patch.object(task_intents, "extract", return_value=Intent(action="tasks_list")), \
+    with intent_is(Intent(action="tasks_list")), \
          patch.object(skill_bridge, "action_owner", side_effect=RuntimeError("boom")):
         first = agent.handle(request)
     assert first.task_status == "interrupted"
     assert agent.handle(request).answer == first.answer  # not "đang được xử lý" forever
-
-
-def test_an_intent_model_error_is_logged(caplog):
-    session = str(uuid4())
-    chat_store.put_state(session, {"pending": None, "history": [], "uncertain_task": {"id": "u1"}})
-    with caplog.at_level(logging.ERROR, logger="app.core.tasks.task_agent"), \
-         patch.object(task_intents, "extract", side_effect=RuntimeError("boom")):
-        result = agent.handle(ChatRequest(question="tiếp tục", session_id=session, request_id=uuid4()))
-    assert result.task_status == "unavailable"
-    assert "intent extraction failed" in caplog.text
 
 
 # --- F039: the engine works without the calendar mixin --------------------------------------------------------------
@@ -176,45 +147,8 @@ def test_regulation_questions_about_students_skip_the_intent_model(question):
     assert task_gate.plain_question(question)
 
 
-def test_an_intent_outage_still_answers_a_question_from_the_regulations():
-    session = str(uuid4())
-    chat_store.put_state(session, {"pending": None, "history": [], "listed": [{"title": "Họp"}]})
-    question = "Mục số 2 trong quy chế đào tạo nói gì về học phí?"  # reaches the model: a listed item is named
-    with patch.object(task_intents, "extract", side_effect=task_intents.IntentUnderstandingUnavailable("down")):
-        result = agent.handle(ChatRequest(question=question, session_id=session, request_id=uuid4()))
-    assert result is None  # the chat answers it from the regulations
-    with patch.object(task_intents, "extract", side_effect=task_intents.IntentUnderstandingUnavailable("down")):
-        task = agent.handle(ChatRequest(question="Nhắc tôi 2h chiều mai họp nhóm", session_id=session, request_id=uuid4()))
-    assert task.task_status == "unavailable" and "công việc đang chờ" not in task.answer  # nothing was waiting
-
-
 def test_reading_the_personal_calendar_is_a_task_not_a_regulations_question():
     # "Hiện tại lịch cá nhân đang có gì" was answered from the regulations (2026-11-20).
     for text in ("hiện tại lịch cá nhân đang có gì", "lịch riêng tuần này có gì"):
         assert task_intents.is_task(text) and not task_gate.plain_question(text)
     assert task_gate.plain_question("Lịch thi cuối kỳ khi nào?")
-
-
-def test_an_intent_outage_answers_a_statement_too():
-    # "em rớt môn rồi" asks nothing of the app: without the intent model it still gets the regulations answer.
-    session = str(uuid4())
-    chat_store.put_state(session, {"pending": None, "history": [], "listed": [{"title": "Họp"}]})
-    with patch.object(task_intents, "extract", side_effect=task_intents.IntentUnderstandingUnavailable("down")):
-        assert agent.handle(ChatRequest(question="em rớt môn rồi", session_id=session, request_id=uuid4())) is None
-
-
-def test_an_intent_outage_still_reads_the_personal_calendar():
-    # api.xah.io refused the key (401) on 2026-11-22 and "hiện tại lịch cá nhân có gì" got "try again": a read
-    # changes nothing, so it is parsed locally when the model fails. Writes still wait for the model.
-    from datetime import datetime
-    now = datetime(2026, 11, 22, 10)
-    with patch.object(task_intents, "semantic_extract", side_effect=RuntimeError("401")):
-        assert task_intents.extract("hiện tại lịch cá nhân có gì", {}, now).action == "calendar_list"
-        today = task_intents.extract("hôm nay tôi có lịch gì", {}, now)
-        assert (today.action, today.from_day, today.to_day) == ("calendar_list", now.date(), now.date())
-        for write in ("thêm lịch họp nhóm vào chiều thứ sáu", "xóa lịch cá nhân hôm nay"):
-            try:
-                task_intents.extract(write, {}, now)
-            except task_intents.IntentUnderstandingUnavailable:
-                continue
-            raise AssertionError(write)

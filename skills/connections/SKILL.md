@@ -10,9 +10,6 @@ description: |
   - đọc, tạo, xóa lịch trên Google Calendar → Lịch cá nhân
   - hỏi cách kết nối wifi, mạng, email trường, tài khoản Office 365, cổng QLĐT → Hỏi đáp sinh viên
   - gửi mật khẩu hoặc token trong chat: không bao giờ nhận; đăng nhập qua cửa sổ xác thực riêng
-actions:
-- order: 50
-  text: 'google_connect: kết nối Google cho app. Hỏi cách kết nối wifi/mạng/tài khoản của Trường là advisory.'
 ---
 
 # Kết nối dịch vụ

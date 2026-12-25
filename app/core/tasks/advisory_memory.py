@@ -60,14 +60,6 @@ class AdvisoryMemoryMixin:
             chat_store.put_receipt(session, str(request.request_id), fingerprint, saved)
             chat_store.record_exchange(session, str(request.request_id), request.question, saved, hidden=request.resume)
 
-    def advisory_question(self, request):
-        if request.session_id:
-            state = chat_store.get_state(str(request.session_id))
-            item = state.get('advisory_request') or {}
-            if item.get('request_id') == str(request.request_id) and item.get('question'):
-                return item['question']
-        return request.question
-
     def advisory_sources(self, request):
         """The sources the last regulations answer cited (``advisory_sources``), as Citation dicts."""
         if not request.session_id:

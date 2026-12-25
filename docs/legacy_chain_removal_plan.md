@@ -1,6 +1,6 @@
 # Kế hoạch gỡ chuỗi cũ (goal 4, bước 5g còn lại)
 
-Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R3 và R7; còn R4–R6, R8. Phạm vi R4/R5 đổi so với bản
+Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong R0–R5 và R7; còn R6, R8. Phạm vi R4/R5 đổi so với bản
 dưới vì `chat/route_hint.py` (thêm ngày 2026-12-25) dùng route từ khóa và `gate.plain_question` trên đường chính,
 xem «Thay đổi phạm vi» trước R4.
 
@@ -142,6 +142,16 @@ R4. **Gỡ thân chuỗi cũ của `chat()`, route từ khóa và bộ chọn us
 R5. **Gỡ mô hình ý định.** Phần gỡ của `intents.py`, `gate.py`, `calendar_rules.py`, `intent_prompt.txt`, `IntentLine`,
 golden `intent_system_prompt.txt` (và `intent_actions.json` nếu không còn kiểm gì), nhánh `extract` trong
 `TaskAgent._handle`. Test: `Intent` vẫn từ chối action lạ; nút Xác nhận/Hủy và MCP draft chạy như cũ.
+
+**R5 đã làm (2026-12-25):** gỡ mô hình ý định và các luật đọc lịch bằng code của nó (`intents.py`, `gate.py`,
+`calendar_rules.py`, prompt và golden, `IntentLine`, `actions:` trong SKILL.md, nhánh `extract` và đoạn lọc mã học phần
+của `TaskAgent._handle`). Đường chính (mặc định từ 2026-12-08) đã không dùng các việc sau, nên test của chúng được xóa
+mà không có ca thay:
+1. Gửi tệp không kèm chữ: không còn câu hỏi soạn sẵn, vòng agent tự xử lý.
+2. «Thứ 3 hằng tuần»: code không còn sửa thứ do mô hình chọn.
+3. Giờ không rõ sáng hay tối: code không còn chặn để hỏi, mô hình của vòng agent quyết định.
+4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận).
+5. Lượt lỗi model không gắn lại `pending_draft` vào câu trả lời (xem lại nếu trang mất bản nháp đang chờ).
 
 R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, giới hạn cũ, mọi nhánh `main_path()`,
 `main_path_only`, `model_invocable`, `settings.agent_main_path`, `.env.example`. Golden `agent_system_prompt.txt`

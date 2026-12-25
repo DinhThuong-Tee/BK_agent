@@ -9,7 +9,6 @@ from fastapi.testclient import TestClient
 
 from app.core.chat import api as chat_api
 from app.core.chat import commands
-from app.core.tasks import intents as task_intents
 from app.main import app
 from mcp_servers.services.wayfinding import addresses, directions, next_class, places, render
 from mcp_servers.services.wayfinding import graph as graph_mod
@@ -151,8 +150,7 @@ def test_chiduong_is_no_longer_a_command():
 
 @pytest.fixture
 def client():
-    with TestClient(app) as http, \
-         patch.object(task_intents, "semantic_extract", side_effect=AssertionError("the keyword route never asks the model")):
+    with TestClient(app) as http:
         yield http
 
 

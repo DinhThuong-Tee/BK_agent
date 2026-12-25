@@ -15,7 +15,7 @@ SKILL = Skill(
         TaskAction('calendar_update', 40, method='calendar'),
         TaskAction('calendar_list', 50, method='calendar_list', opens_task=False),
         TaskAction('calendar_delete', 60, method='calendar'),
-        # Only from the agent's draft_google_copy (no IntentLine: the intent model never chooses it).
+        # Only from the agent's draft_google_copy (no other way drafts it).
         TaskAction('calendar_mirror', 65, method='calendar_mirror'),
     ),
     agent_mixin=CalendarTaskMixin,

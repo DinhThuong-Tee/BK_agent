@@ -14,8 +14,7 @@ const PROMPTS = [
 ];
 const PROMPT_PREFIX = /^(Tạo lịch cá nhân:|Soạn đơn\/email:|Đăng ký học phần theo mã học phần:|Đăng ký lịch học theo mã lớp:)\s*/i;
 
-// Sent for a file without words. The server matches this exact text and asks what to do with the file
-// (app/core/tasks/task_agent.py, ATTACHMENT_ONLY_QUESTIONS); tests/chat/test_attachment_only_question.py keeps the two in step.
+// The question sent with a file that has no words of its own.
 export const ATTACHMENT_ONLY_QUESTION = "Mình gửi tệp này.";
 const PROJECT_ATTACHMENT_QUESTION = "Hãy tóm tắt tài liệu vừa tải và nêu các ý chính.";
 

@@ -1,8 +1,6 @@
 """Handoffs between skills (skill_specs 5 and 7.0 step 10): what one skill just gave is used by the next request,
 so the student does not repeat it. No model: intents are given by hand and the intent model's client is mocked."""
-import json
 from datetime import datetime
-from unittest.mock import patch
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -60,21 +58,6 @@ def test_a_named_template_wins_over_the_earlier_topic():
 ])
 def test_dates_written_in_an_answer(text, days):
     assert [item["day"] for item in task_intents.mentioned_dates(text)] == days
-
-
-def test_dates_of_a_regulations_answer_reach_the_intent_model():
-    session = uuid4()
-    agent = TaskAgent()
-    agent.remember_advisory(asked("Hạn nộp học phí kỳ này là khi nào?", session),
-                            reply("Hạn nộp học phí học kỳ 20261 là 15/12/2026 (Thông báo học phí)."),
-                            topic="Hạn nộp học phí kỳ này là khi nào?")
-    state = chat_api.chat_store.get_state(str(session))
-    assert state["advisory_dates"] == [{"day": "2026-12-15", "text": "Hạn nộp học phí học kỳ 20261 là 15/12/2026 (Thông báo học phí)."}]
-    with patch.object(task_intents, "OpenAI") as client:
-        client.return_value.chat.completions.create.return_value.choices[0].message.content = '{"action":"advisory"}'
-        task_intents.semantic_extract("Nhắc mình trước hạn 2 ngày", state, NOW)
-        context = json.loads(client.return_value.chat.completions.create.call_args.kwargs["messages"][1]["content"])
-    assert context["recent_dates"][0]["day"] == "2026-12-15"
 
 
 def test_dates_stay_through_a_form_card_and_go_with_a_new_question():
