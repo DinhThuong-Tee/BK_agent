@@ -129,7 +129,7 @@ route từ khóa trong `/v1/chat`, bộ chọn user skill và cờ tắt đượ
 của app từ 2026-12-08) không làm, nên các ca đó không có ca thay:
 1. Thẻ mẫu đơn sau một câu hỏi quy chế không còn ghi «Căn cứ từ câu trả lời trước» và không mang trích dẫn đó. **Đã sửa 2026-12-25.**
 2. Câu hỏi nối tiếp lấy câu quy chế của lượt liền trước, không neo vào câu gốc của chuỗi câu nối tiếp. **Đã sửa 2026-12-25.**
-3. Một lượt chỉ chạy một user skill; bộ chọn cũ có thể gộp hai.
+3. Một lượt chỉ chạy một user skill; bộ chọn cũ có thể gộp hai. **Đã sửa 2026-12-25** (`more_skill_ids`).
 
 **Thay đổi phạm vi (2026-12-25):** giữ `chat/dispatcher.py`, `Route`/`Stage`/`Skill.routes`, các hàm `match*` và
 `tasks/gate.plain_question`: `chat/route_hint.py` dùng chúng để gợi ý skill cho model (không gọi model). R4 chỉ gỡ
@@ -147,10 +147,10 @@ golden `intent_system_prompt.txt` (và `intent_actions.json` nếu không còn k
 `calendar_rules.py`, prompt và golden, `IntentLine`, `actions:` trong SKILL.md, nhánh `extract` và đoạn lọc mã học phần
 của `TaskAgent._handle`). Đường chính (mặc định từ 2026-12-08) đã không dùng các việc sau, nên test của chúng được xóa
 mà không có ca thay:
-1. Gửi tệp không kèm chữ: không còn câu hỏi soạn sẵn, vòng agent tự xử lý.
-2. «Thứ 3 hằng tuần»: code không còn sửa thứ do mô hình chọn.
-3. Giờ không rõ sáng hay tối: code không còn chặn để hỏi, mô hình của vòng agent quyết định.
-4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận).
+1. Gửi tệp không kèm chữ: không còn câu hỏi soạn sẵn, vòng agent tự xử lý. **Đã sửa 2026-12-25** (`main_path`).
+2. «Thứ 3 hằng tuần»: code không còn sửa thứ do mô hình chọn. **Đã sửa 2026-12-25** (`student_words.py`).
+3. Giờ không rõ sáng hay tối: code không còn chặn để hỏi, mô hình của vòng agent quyết định. **Đã sửa 2026-12-25**, chỉ hỏi khi lời sinh viên có đúng một mốc giờ.
+4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận). Kiểm lại 2026-12-25: không tool nào của vòng agent ghi dữ kiện hồ sơ từ lời gõ hay tệp (chỉ `draft_save_marks`, mã do code đọc từ ctt-sis), nên không có gì để lọc; việc lưu hồ sơ từ lời gõ hay tệp hiện không có trong chat.
 5. Lượt lỗi model không gắn lại `pending_draft` vào câu trả lời (xem lại nếu trang mất bản nháp đang chờ). **Đã sửa 2026-12-25.**
 
 R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, giới hạn cũ, mọi nhánh `main_path()`,

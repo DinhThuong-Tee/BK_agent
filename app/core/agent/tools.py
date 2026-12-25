@@ -36,7 +36,7 @@ from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
-from app.core.skills.api import ToolContext
+from app.core.skills.api import STUDENT_WORDS, ToolContext
 
 logger = logging.getLogger(__name__)
 
@@ -194,11 +194,15 @@ def argument_error(exc) -> str:
 
 def _call(name, args, run, now):
     tool = skill_tool(name)
-    if tool.uses_context:
-        goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
-        return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal,
-                                          previous_answer=run.get('previous_answer') or {}))
-    return tool.run(args)
+    goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
+    words = STUDENT_WORDS.set(goal)
+    try:
+        if tool.uses_context:
+            return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal,
+                                              previous_answer=run.get('previous_answer') or {}))
+        return tool.run(args)
+    finally:
+        STUDENT_WORDS.reset(words)
 
 
 def prefetch(text: str) -> None:

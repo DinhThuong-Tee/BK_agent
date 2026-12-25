@@ -16,10 +16,10 @@ from uuid import uuid4
 from pydantic import Field, model_validator
 
 from app.core.clock import LOCAL_TZ
-from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
+from app.core.skills.api import STUDENT_WORDS, AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import agent_data, calendar_store
+from app.skill_runtime.personal_calendar import agent_data, calendar_store, student_words
 from mcp_servers.services.study_profile import schedule_times
 
 MAX_SLOTS = 24
@@ -297,7 +297,14 @@ class CalendarChange(ToolArguments):
 
 
 def draft_calendar_change(args: CalendarChange) -> Draft:
-    """The request as an intent for the TaskAgent: it finds the events, checks them and shows «Cho phép một lần»."""
+    """The request as an intent for the TaskAgent: it finds the events, checks them and shows «Cho phép một lần».
+    In the chat the draft is first checked against the student's words (student_words.py); an MCP draft has none."""
+    if args.operation != 'delete':
+        words = STUDENT_WORDS.get()
+        student_words.follow_weekdays(args.events, words)
+        hour = student_words.unclear_hour(args.events, words)
+        if hour is not None:
+            raise ToolStop(student_words.ASK_PERIOD.format(hour=hour))
     intent = Intent(action=f'calendar_{args.operation}', continuation=False, **args.model_dump(exclude={'operation'}))
     return Draft(intent, {'operation': args.operation, 'events': len(args.events)})
 

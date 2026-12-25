@@ -49,23 +49,28 @@ LIST_USER_SKILLS = AgentTool(
 
 class UserSkill(ToolArguments):
     skill_id: str = Field(min_length=1, max_length=80)
+    more_skill_ids: list[str] = Field(default_factory=list, max_length=2)
+
+    def chosen(self) -> list[str]:
+        return list(dict.fromkeys([self.skill_id, *self.more_skill_ids]))
 
     @model_validator(mode='after')
     def enabled(self):
         known = [item['id'] for item in enabled_skill_metadata()]
-        if self.skill_id not in known:
+        if any(skill_id not in known for skill_id in self.chosen()):
             raise ValueError('skill_id phải là id của một skill mở rộng đang bật (list_user_skills): ' + ', '.join(known))
         return self
 
 
 def use_user_skill(args: UserSkill, context: ToolContext) -> Draft:
-    response = execute_skills([args.skill_id], context.goal, 'agent', 'vòng agent chọn theo mô tả skill')
+    response = execute_skills(args.chosen(), context.goal, 'agent', 'vòng agent chọn theo mô tả skill')
     return Draft(None, {'skill_id': args.skill_id, 'status': response.task_status}, response=response)
 
 
 USE_USER_SKILL = AgentTool(
     name='use_user_skill',
-    description=('Chạy một skill mở rộng đang bật (id từ list_user_skills) với nguyên lời sinh viên. Script của gói chỉ '
+    description=('Chạy một skill mở rộng đang bật (id từ list_user_skills) với nguyên lời sinh viên. Sinh viên nhờ nhiều '
+                 'việc độc lập thuộc nhiều skill thì thêm id vào more_skill_ids (tối đa 2), trả lời chung một lần. Script của gói chỉ '
                  'chạy sau khi sinh viên bấm «Cho phép một lần». Kết thúc lượt bằng câu trả lời của skill đó. Không dùng '
                  'cho quy chế, quy định hay thủ tục của Trường.'),
     arguments=UserSkill, run=use_user_skill, uses_context=True, drafts=True,

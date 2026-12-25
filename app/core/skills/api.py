@@ -11,6 +11,7 @@ plain data plus references to its own code:
 """
 from __future__ import annotations
 
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from enum import IntEnum
 from types import MappingProxyType
@@ -23,6 +24,11 @@ from pydantic import BaseModel, ConfigDict
 class ToolArguments(BaseModel):
     """The arguments of an agent tool: the model's JSON, checked before the tool runs; unknown keys are refused."""
     model_config = ConfigDict(extra='forbid')
+
+
+# The student's own words of the run while one of its tools runs ('' for an MCP call): for a draft tool that checks what
+# the model chose against them and is also an MCP write tool, so it takes no ToolContext (draft_calendar_change).
+STUDENT_WORDS: ContextVar[str] = ContextVar('student_words', default='')
 
 
 @dataclass(frozen=True, slots=True)

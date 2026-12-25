@@ -33,6 +33,10 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.task_agent import FORCED_INTENT
 
+# The text the web client sends for a file without words (web/src/chat/Composer.tsx, ATTACHMENT_ONLY_QUESTION).
+ATTACHMENT_ONLY_QUESTION = "Mình gửi tệp này."
+ATTACHMENT_ONLY_CLARIFICATION = ("Bạn muốn mình làm gì với tệp này: tóm tắt nội dung, thêm lịch vào lịch nhắc "
+                                 "hay chọn lớp để đăng ký?")
 PENDING_REMINDER = "\n\nBạn vẫn còn một bản nháp đang chờ; hãy quay lại xem trước khi xác nhận."
 
 
@@ -90,7 +94,12 @@ def turn_intent(question: str, state: dict, call_answer=None, question_answer=No
 
 def answer(request, state: dict, agent):
     """The turn's answer from the agent loop, through ``agent.handle`` (chat_api.agent, so its patches apply)."""
-    token = FORCED_INTENT.set(turn_intent(request.question, state, request.mcp_call, request.ask_user))
+    intent = turn_intent(request.question, state, request.mcp_call, request.ask_user)
+    if (request.attachment_id and request.question.strip() == ATTACHMENT_ONLY_QUESTION and not state.get('pending')
+            and intent.action == 'agent_run' and not intent.continuation):
+        # A file sent without words: ask what to do instead of guessing a task (skill_specs 7.8 A1). No model call.
+        intent = Intent(action='clarify', clarification=ATTACHMENT_ONLY_CLARIFICATION)
+    token = FORCED_INTENT.set(intent)
     answered = agent_calls.ANSWER.set(request.mcp_call.model_dump(mode='json') if request.mcp_call else None)
     replied = agent_questions.ANSWER.set(request.ask_user.model_dump(mode='json') if request.ask_user else None)
     try:
