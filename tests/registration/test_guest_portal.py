@@ -1,7 +1,8 @@
 """Cổng trường đọc cho người dùng của agent ngoài app (chủ dự án, 2026-12-25; mcp_servers/DECISIONS.md D33): cửa sổ và hồ sơ
-Chrome mới cho mỗi lời gọi, hỏi «Đồng ý» trước, không đụng phiên đăng nhập, điểm đã lưu hay lần đọc gần nhất của sinh viên.
+Chrome mới cho mỗi lời gọi, mở thẳng trang đăng nhập của Trường, không đụng phiên đăng nhập, điểm đã lưu hay lần đọc gần
+nhất của sinh viên.
 
-Không mở Chrome thật: ``Window`` thay trang Playwright; bản đọc của từng trang lấy từ test của chính trang đó."""
+Không mở Chrome thật: ``operate`` thay việc đọc trang; bản đọc của từng trang lấy từ test của chính trang đó."""
 from __future__ import annotations
 
 import threading
@@ -18,63 +19,60 @@ from tests.personal_calendar.test_portal_timetable import READ as TIMETABLE
 from tests.registration.test_portal_marks import READ as MARKS
 
 
-class Window:
-    """The page of the guest's window: ``answer`` is the button pressed on the asking page ("yes", "no"), or an error."""
-
-    def __init__(self, answer="yes"):
-        self.answer, self.shown = answer, ""
-
-    def set_content(self, html):
-        self.shown = html
-
-    def bring_to_front(self):
-        pass
-
-    def wait_for_function(self, script, **options):
-        if isinstance(self.answer, Exception):
-            raise self.answer
-
-    def evaluate(self, script):
-        return self.answer
-
-
 @pytest.fixture
 def guest(tmp_path, monkeypatch):
-    """Guest windows in a temporary folder; returns set_up(answer, result) -> {"windows", "profiles", "waits"} so far."""
+    """Guest windows in a temporary folder; returns set_up(result, closed) -> {"profiles", "waits"} so far."""
     monkeypatch.setattr(guest_portal, "GUEST_DIR", tmp_path / "guest-browser")
-    seen = {"windows": [], "profiles": [], "waits": []}
+    seen = {"profiles": [], "waits": []}
 
-    def set_up(answer="yes", result=None, operation="aggregate_result"):
-        def window(self):
+    def set_up(result=None, closed=False, operation="aggregate_result"):
+        def operate(self, wait, should_stop):
             assert self.profile.is_dir() and self.profile.parent == tmp_path / "guest-browser"
             (self.profile / "Cookies").write_text("phiên của khách", encoding="utf-8")
             seen["profiles"].append(self.profile)
-            seen["windows"].append(Window(answer))
-            return seen["windows"][-1]
-
-        def operate(self, wait, should_stop):
             seen["waits"].append(wait)
+            self.context_closed = closed
             if isinstance(result, Exception):
                 raise result
             return result
 
-        monkeypatch.setattr(guest_portal.GuestPortal, "_window", window)
         monkeypatch.setattr(guest_portal.GuestPortal, "_" + operation, operate)
         return seen
     return set_up
 
 
-def test_the_window_asks_first_then_reads_and_leaves_nothing(guest) -> None:
-    seen = guest(result={"status": "finished", "body": "[]"})
+def test_a_read_waits_for_the_sign_in_and_leaves_nothing(guest) -> None:
+    seen = guest({"status": "finished", "body": "[]"})
     assert guest_portal.read("aggregate_result") == {"status": "finished", "body": "[]"}
-    page = seen["windows"][0].shown
-    assert "không phải BK-Agent" in page and "bảng điểm tổng hợp" in page and "Từ chối" in page and "%s" not in page
-    assert 0 < seen["waits"][0] <= guest_portal.WAIT < qldt_portal.RUN_TIMEOUT
+    assert seen["waits"] == [guest_portal.WAIT] and guest_portal.WAIT < qldt_portal.RUN_TIMEOUT
     assert not seen["profiles"][0].exists()
 
 
+def test_the_window_opens_on_the_portal_itself(monkeypatch, tmp_path) -> None:
+    """No page of BK-Agent's before the sign-in (owner, 2026-12-25: the portal is a public site)."""
+    class Page:
+        url, went = "about:blank", []
+
+        def goto(self, address, **options):
+            self.went.append(address)
+
+    page = Page()
+    monkeypatch.setattr(guest_portal.GuestPortal, "_window", lambda self: page)
+    assert guest_portal.GuestPortal(profile=tmp_path)._browser_page() is page
+    assert page.went == [qldt_portal.START_URL]
+
+
+@pytest.mark.parametrize("operation", ["register", "cancel", "sis_courses", "drop_browser", ""])
+def test_a_guest_can_only_read(guest, tmp_path, operation) -> None:
+    guest()
+    with pytest.raises(ValueError):
+        guest_portal.read(operation)
+    assert not (tmp_path / "guest-browser").exists()
+    assert guest_portal.READS <= qldt_portal.READ_ONLY
+
+
 def test_each_read_has_a_new_empty_profile_never_the_students(guest) -> None:
-    seen = guest(result={"status": "finished", "body": "[]"})
+    seen = guest({"status": "finished", "body": "[]"})
     guest_portal.read("aggregate_result")
     guest_portal.read("aggregate_result")
     first, second = seen["profiles"]
@@ -82,27 +80,27 @@ def test_each_read_has_a_new_empty_profile_never_the_students(guest) -> None:
     assert qldt_portal.PROFILE not in first.parents and qldt_portal.portal.profile == qldt_portal.PROFILE
 
 
-@pytest.mark.parametrize("answer, status", [
-    ("no", "declined"), (RuntimeError("Target page, context or browser has been closed"), "declined"),
-    (TimeoutError("Timeout 130000ms exceeded."), "unanswered")])
-def test_without_a_yes_no_portal_is_opened(guest, answer, status) -> None:
-    seen = guest(answer=answer, result={"status": "finished", "body": "[]"})
-    assert guest_portal.read("aggregate_result") == {"status": status}
-    assert seen["waits"] == [] and not seen["profiles"][0].exists()
+@pytest.mark.parametrize("failure, closed", [
+    (RuntimeError("Page.wait_for_timeout: Target page, context or browser has been closed"), False),
+    (RuntimeError("net::ERR_ABORTED"), True)])
+def test_closing_the_window_is_a_refusal(guest, failure, closed) -> None:
+    seen = guest(failure, closed)
+    assert guest_portal.read("aggregate_result") == {"status": "declined"}
+    assert not seen["profiles"][0].exists()
 
 
 @pytest.mark.parametrize("result, status", [
     (qldt_portal.PortalMismatch("trang lạ"), "mismatch"), (RuntimeError("net::ERR"), "unavailable"),
     ({"status": "authentication_required"}, "authentication_required"), ({"status": "stopped"}, "declined")])
 def test_a_read_that_fails_says_why_and_leaves_nothing(guest, result, status) -> None:
-    seen = guest(result=result)
+    seen = guest(result)
     answer = guest_portal.answer("aggregate_result", lambda result: "bảng")
     assert answer == {"found": False, "status": status, "text": guest_portal.NOTES.get(status, guest_portal.UNREADABLE)}
     assert not seen["profiles"][0].exists()
 
 
 def test_the_profile_of_a_run_the_app_did_not_finish_is_removed(guest, tmp_path) -> None:
-    guest(result={"status": "finished", "body": "[]"})
+    guest({"status": "finished", "body": "[]"})
     left = tmp_path / "guest-browser" / "guest-cu"
     left.mkdir(parents=True)
     (left / "Cookies").write_text("x", encoding="utf-8")

@@ -244,8 +244,8 @@ def test_the_agent_read_waits_less_than_the_turn():
 
 
 class Tab:
-    def __init__(self, url=qldt_portal.TIMETABLE_URL):
-        self.url, self.closed, self.visited = url, False, []
+    def __init__(self, url=qldt_portal.TIMETABLE_URL, rows=ROWS):
+        self.url, self.closed, self.visited, self.rows, self.shown = url, False, [], rows, []
 
     def set_default_timeout(self, ms):
         pass
@@ -254,13 +254,17 @@ class Tab:
         self.visited.append(url)
 
     def wait_for_selector(self, selector, **kwargs):
-        pass
+        """The page first shows the "empty" box; its rows are there once a row is waited for (``rows`` None: never)."""
+        if selector == qldt_portal.TIMETABLE_ROW:
+            if self.rows is None:
+                raise TimeoutError("Timeout 10000ms exceeded.")
+            self.shown = self.rows
 
     def wait_for_timeout(self, ms):
         pass
 
     def evaluate(self, script):
-        return {"headers": HEADERS, "rows": ROWS, "paged": False}
+        return {"headers": HEADERS, "rows": self.shown, "paged": False}
 
     def close(self):
         self.closed = True
@@ -281,6 +285,14 @@ def test_the_portal_reads_the_timetable_in_a_tab_of_its_own():
         got = browser._my_timetable()
     assert got == {"status": "finished", "headers": HEADERS, "rows": ROWS, "paged": False}
     assert tab.visited == [qldt_portal.TIMETABLE_URL] and tab.closed
+
+
+def test_a_timetable_without_a_row_is_empty_only_after_the_wait():
+    browser, tab = qldt_portal.QldtPortal(), Tab(rows=None)
+    with patch.object(browser, "_browser_page", return_value=MainPage(tab)), \
+            patch.object(browser, "_signed_in", return_value=True):
+        assert browser._my_timetable() == {"status": "finished", "headers": HEADERS, "rows": [], "paged": False}
+    assert tab.closed
 
 
 def test_the_portal_timetable_needs_a_sign_in():

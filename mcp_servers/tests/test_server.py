@@ -2,9 +2,12 @@
 local-only guard. A tool with a bad manifest is left out and the server still serves the others."""
 from __future__ import annotations
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
+from mcp_servers import server
 from mcp_servers.core import protocol
 from mcp_servers.core.registry import load
 from mcp_servers.server import create_app
@@ -64,6 +67,52 @@ def test_protocol_errors(http) -> None:
 def test_notification_and_no_stream(http) -> None:
     assert http.post("/mcp", json={"jsonrpc": "2.0", "method": "notifications/initialized"}).status_code == 202
     assert http.get("/mcp").status_code == 405 and http.delete("/mcp").status_code == 405
+
+
+SLOW = """
+import time
+
+def run(arguments, context):
+    time.sleep(0.5)
+    if arguments.get("text") == "lỗi":
+        raise RuntimeError("hỏng")
+    return {"echo": arguments.get("text", ""), "dry_run": False}
+"""
+BOTH = {"accept": "application/json, text/event-stream"}  # what an MCP client sends
+
+
+@pytest.fixture
+def slow(config, add_tool, monkeypatch):
+    monkeypatch.setattr(server, "STREAM_AFTER_S", 0.1)
+    monkeypatch.setattr(server, "KEEP_ALIVE_S", 0.1)
+    add_tool("slow", code=SLOW)
+    with TestClient(create_app(config, load(config, env={}))) as client:
+        yield client
+
+
+def slow_call(http, text, **options):
+    return http.post("/mcp", json={"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+                                   "params": {"name": "slow", "arguments": {"text": text}}}, **options)
+
+
+@pytest.mark.parametrize("text, failed", [("chữ có dấu\nhai dòng", False), ("lỗi", True)])
+def test_a_slow_call_opens_a_stream_and_ends_with_the_result(slow, text, failed) -> None:
+    """Claude Code gives up after 60 s without a byte; the stream opens at once and says it is alive."""
+    answer = slow_call(slow, text, headers=BOTH)
+    assert answer.status_code == 200 and answer.headers["content-type"].startswith("text/event-stream")
+    *waiting, last = answer.text.strip().split("\n\n")
+    assert len(waiting) >= 2 and set(waiting) == {": running"}
+    event, data = last.split("\n")
+    reply = json.loads(data.removeprefix("data: "))
+    assert event == "event: message" and reply["id"] == 7 and reply["result"]["isError"] is failed
+    if not failed:
+        assert reply["result"]["structuredContent"]["echo"] == text
+
+
+def test_plain_json_for_a_quick_call_and_for_a_client_without_streams(slow, http) -> None:
+    quick = http.post("/mcp", headers=BOTH, json={"jsonrpc": "2.0", "id": 1, "method": "ping"})
+    assert quick.headers["content-type"].startswith("application/json")
+    assert slow_call(slow, "x").json()["result"]["structuredContent"]["echo"] == "x"  # the app's own client: Accept */*
 
 
 def test_only_local_callers(http) -> None:

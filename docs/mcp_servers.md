@@ -342,17 +342,29 @@ gọi được thì làm trên dữ liệu nào. Trang MCP hiện nhãn của t�
 **Điểm và thời khóa biểu trên cổng trường** (`get_gpa`, `get_marks`, `get_program`, `read_portal_timetable`):
 
 1. Agent ngoài gọi tool, không gửi tài khoản hay mật khẩu.
-2. BK-Agent (app phải đang chạy) mở cửa sổ Chrome với hồ sơ trống. Trang đầu nói một ứng dụng khác xin đọc gì, có nút
-   «Đồng ý, tới trang đăng nhập» và «Từ chối».
-3. Người dùng của agent đó tự đăng nhập. Có 130 giây cho cả hai việc.
+2. BK-Agent (app phải đang chạy) mở cửa sổ Chrome với hồ sơ trống, thẳng vào trang đăng nhập của Trường. BK-Agent không
+   hỏi gì trước đó (chủ dự án, 2026-12-25: trang của Trường là trang công khai).
+3. Người dùng của agent đó tự đăng nhập, có 130 giây.
 4. BK-Agent đọc trang bằng đúng code của tool, trả bảng cho agent ngoài, đóng cửa sổ và xóa hồ sơ Chrome.
 
 Phiên đăng nhập của chủ (`data/hust-browser/`) không được mở, số liệu đọc được không vào hồ sơ học tập, không vào log.
-Từ chối, đóng cửa sổ hay hết giờ thì `found: false` kèm lý do.
+Đóng cửa sổ hay hết giờ thì `found: false` kèm lý do.
 
-Đã thử (2026-12-25): Chrome thật tới cổng thật, hồ sơ mới bị đưa tới trang đăng nhập và được xóa sau mỗi lần; server
-8001 thật gọi như agent ngoài thì thấy 21/37 tool và mọi tool của chủ bị chặn. **Chưa thử** đăng nhập thật một tài khoản
-trong cửa sổ khách.
+Claude Code bỏ cuộc khi một lời gọi HTTP không có byte nào về trong 60 giây (đo 2026-12-25, phiên bản 2.1.337), ngắn hơn
+thời gian đăng nhập. Vì vậy lời gọi quá 10 giây được trả bằng `text/event-stream`: server mở luồng ngay, gửi dòng giữ kết
+nối mỗi 10 giây rồi gửi kết quả (`mcp_servers/server.py` `_answered`). Client không nhận `text/event-stream` thì vẫn nhận
+JSON như cũ và phải tự đặt thời gian chờ dài (Claude Code: `MCP_TOOL_TIMEOUT=300000`).
+
+Đã thử (2026-12-25):
+
+- Server 8001 thật gọi như agent ngoài: thấy 21/37 tool, tool của chủ bị chặn.
+- Claude Code (để mặc định, chỉ được dùng một tool) nhờ `read_portal_timetable`: cửa sổ mở ở trang của Trường, chủ dự án
+  tự đăng nhập, Claude Code nhận kết quả sau khoảng một phút, hồ sơ Chrome bị xóa. Tài khoản đó đang không có lớp nào trên trang
+  Thời khoá biểu, nên **chưa thấy bảng có lớp** đi qua đường này.
+- Lần thử lộ ra một lỗi của đoạn đọc trang (dùng chung với app): bảng của QLĐT hiện ô «trống» trước khi các dòng tải xong, nên
+  mạng chậm thì bị đọc thành 0 lớp. Nay chỉ kết luận trống sau khi chờ 10 giây mà không có dòng nào
+  (`qldt_portal.TIMETABLE_EMPTY_MS`).
+- Chưa thử đăng nhập thật với `get_gpa`, `get_marks`, `get_program`.
 
 Giới hạn (`mcp_servers/RISKS.md` R19–R21): chỉ chặn đường MCP, chương trình khác trên cùng máy vẫn đọc được tệp trong
 `data/` và gọi được API ở cổng 8000; cửa sổ mở trên máy chạy BK-Agent; mỗi lần đọc phải đăng nhập lại.

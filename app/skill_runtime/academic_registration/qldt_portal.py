@@ -35,7 +35,11 @@ PROFILE = ROOT / "data" / "hust-browser"
 AGGREGATE_RESULT_URL = "https://student.hust.edu.vn/api/v1/academic-result/aggregate-result"
 # The student's own timetable (menu "Học tập" → "Thời khoá biểu"), an Ant Design table; URL from the owner, 2026-12-09.
 TIMETABLE_URL = "https://qldt.hust.edu.vn/students/learn/timetable"
-TIMETABLE_READY = "tr.ant-table-row, .ant-table-placeholder, .ant-empty"
+TIMETABLE_ROW = "tr.ant-table-row"
+TIMETABLE_READY = TIMETABLE_ROW + ", .ant-table-placeholder, .ant-empty"
+# The table shows its "empty" box while the rows are still on their way (rows 2 s late were read as none, 2026-12-25), so
+# "no class" is believed only after this long without a row.
+TIMETABLE_EMPTY_MS = 10000
 # The table's leaf column titles (a grid over rowSpan/colSpan) and each row's cells as lines. Rows and titles inside
 # the copies Ant Design draws for fixed columns are left out, so a class is read once.
 TIMETABLE_SCRIPT = """() => {
@@ -375,6 +379,10 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
                 tab.wait_for_selector(TIMETABLE_READY, state="attached", timeout=20000)
             except Exception:
                 raise PortalMismatch("Không thấy bảng “Thời khoá biểu” trên QLĐT; app dừng lại, không đọc gì.") from None
+            try:
+                tab.wait_for_selector(TIMETABLE_ROW, state="attached", timeout=TIMETABLE_EMPTY_MS)
+            except Exception:
+                pass  # still no row: the student has no class there
             tab.wait_for_timeout(500)  # the rows of a table that is still filling in
             got = tab.evaluate(TIMETABLE_SCRIPT) or {}
         finally:

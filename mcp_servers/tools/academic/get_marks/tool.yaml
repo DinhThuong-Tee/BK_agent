@@ -30,11 +30,11 @@ outside:
   description: >
     Đọc điểm từng môn trên ctt-sis của Đại học Bách khoa Hà Nội cho người dùng của bạn: điểm quá trình, điểm thi, điểm
     chữ, cả các lần học lại. Dùng khi họ hỏi điểm các môn. Kết quả là bảng Markdown trong text.
-    Mỗi lần gọi, BK-Agent mở một cửa sổ Chrome mới trên máy này: người dùng của bạn bấm «Đồng ý» rồi tự đăng nhập tài khoản
-    trường của họ (tổng cộng tới 130 giây). Số liệu trả về là của tài khoản vừa đăng nhập, không phải của người dùng
+    Mỗi lần gọi, BK-Agent mở một cửa sổ Chrome mới trên máy này: người dùng của bạn tự đăng nhập tài khoản trường của họ
+    ở trang của Trường (tới 130 giây). Số liệu trả về là của tài khoản vừa đăng nhập, không phải của người dùng
     BK-Agent. Báo họ trước khi gọi và đặt thời gian chờ của bạn từ 5 phút; không bao giờ hỏi mật khẩu. BK-Agent không giữ
     phiên hay số liệu nào, nên gọi lại là đăng nhập lại: đọc một lần rồi dùng lại kết quả. found=false thì text nói lý do
-    (từ chối, chưa đăng nhập, đang bận); không đoán số. Chỉ đọc. Cần app BK-Agent đang chạy.
+    (đóng cửa sổ, chưa đăng nhập, đang bận); không đoán số. Chỉ đọc. Cần app BK-Agent đang chạy.
   inputSchema:
     type: object
     properties: {}

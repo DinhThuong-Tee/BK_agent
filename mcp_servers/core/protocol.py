@@ -1,4 +1,4 @@
-"""MCP's JSON-RPC for the server ``mcp_servers`` (spec 2025-06-18, Streamable HTTP with plain JSON answers; also
+"""MCP's JSON-RPC for the server ``mcp_servers`` (spec 2025-06-18; how an answer travels is server.py's; also
 accepts 2025-03-26 and 2024-11-05). Written here, not with the ``mcp`` package (owner, 2026-12-16: keep the app's own
 protocol code, no new dependency).
 

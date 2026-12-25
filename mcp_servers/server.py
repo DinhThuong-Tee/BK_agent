@@ -5,9 +5,9 @@
 
 serves at http://127.0.0.1:8001:
 
-- ``POST /mcp/<server>``: MCP over Streamable HTTP, plain JSON answers (``core/protocol``), for the tools of one
-  topic sub-server (``servers.yaml``; owner, 2026-12-18); ``POST /mcp``: every tool. GET/DELETE answer 405 (no SSE
-  stream, no session);
+- ``POST /mcp/<server>``: MCP over Streamable HTTP (``core/protocol``), for the tools of one topic sub-server
+  (``servers.yaml``; owner, 2026-12-18); ``POST /mcp``: every tool. The answer is plain JSON, or an event stream when it
+  takes longer than ``STREAM_AFTER_S`` (``_answered``). GET/DELETE answer 405 (no stream of the server's own, no session);
 - ``POST /tools/<tool>``: each tool's own route (``endpoint`` in tool.yaml), the same executor as MCP;
 - /healthz, /readyz, /metrics, /jobs/{id} (``api/``).
 
@@ -21,14 +21,16 @@ is fixed: when 8001 is taken the server says so on stderr and exits 1; it never 
 """
 from __future__ import annotations
 
+import asyncio
 import hmac
+import json
 import socket
 import sys
 from contextlib import asynccontextmanager
-from typing import Awaitable, Callable
+from typing import AsyncIterator, Awaitable, Callable
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from mcp_servers.api import health, jobs, metrics
@@ -41,6 +43,8 @@ from mcp_servers.core.registry import Registry, RegistryError, Tool, load
 from mcp_servers.core.upstream import AppClient
 
 ENVELOPE_BYTES = 4096  # the JSON-RPC envelope around a tool's arguments
+STREAM_AFTER_S = 10.0  # a call that takes longer is answered as an event stream…
+KEEP_ALIVE_S = 10.0  # …with a comment line this often until the result is there
 
 log = mcp_logging.get("server")
 
@@ -56,6 +60,26 @@ def trusted(request: Request, config: Config) -> bool:
     """The call carries the key the app passed this process (MCP_APP_KEY): the app's own agent loop."""
     sent = request.headers.get(APP_KEY_HEADER, "")
     return bool(config.app_key and sent) and hmac.compare_digest(sent.encode(), config.app_key.encode())
+
+
+async def _answered(request: Request, reply: Awaitable[dict | None]) -> Response:
+    """The JSON-RPC reply; for a client that accepts it, a slow one comes as an event stream that opens before the
+    result is there. Claude Code gives up on a POST that has sent nothing for 60 s («The operation timed out», seen
+    2026-12-25), and a portal read waits up to 130 s for its user to sign in; with the stream open it waits."""
+    work = asyncio.ensure_future(reply)
+    if "text/event-stream" in request.headers.get("accept", ""):
+        await asyncio.wait({work}, timeout=STREAM_AFTER_S)
+        if not work.done():
+            return StreamingResponse(_events(work), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
+    value = await work
+    return Response(status_code=202) if value is None else JSONResponse(value)
+
+
+async def _events(work: asyncio.Future) -> AsyncIterator[str]:
+    while not work.done():
+        yield ": running\n\n"
+        await asyncio.wait({work}, timeout=KEEP_ALIVE_S)
+    yield f"event: message\ndata: {json.dumps(work.result(), ensure_ascii=False)}\n\n"
 
 
 def _tool_route(tool: Tool) -> Callable[[Request], Awaitable[Response]]:
@@ -118,10 +142,8 @@ def create_app(config: Config | None = None, registry: Registry | None = None,
             message = protocol.parse(body)
         except (ValueError, UnicodeDecodeError):
             return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "JSON không hợp lệ"))
-        reply = await run_in_threadpool(protocol.handle, message, executor, trusted(request, config), server)
-        if reply is None:
-            return Response(status_code=202)
-        return JSONResponse(reply)
+        return await _answered(request, run_in_threadpool(protocol.handle, message, executor, trusted(request, config),
+                                                          server))
 
     @app.post("/mcp")
     async def mcp(request: Request) -> Response:
