@@ -305,6 +305,8 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
             state['agent_run_history'] = [*state.get('agent_run_history', []),
                 {key: old.get(key) for key in ('id', 'goal', 'status')}][-8:]
         state['agent_run'] = work
+    # The last regulations answer of this chat, for a tool that goes on from it (ToolContext.previous_answer).
+    work['previous_answer'] = {'topic': state.get('advisory_topic'), 'sources': state.get('advisory_sources', [])}
     started = clock.monotonic()
     persist = lambda: chat_store.put_state(session, state)
     persist()

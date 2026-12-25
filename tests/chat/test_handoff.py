@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
+from app.core.agent import run_end
+from app.core.agent import runtime as agent_runtime
 from app.core.chat import api as chat_api
 from app.core.tasks import intents as task_intents
 from app.core.tasks.task_agent import TaskAgent
@@ -46,6 +48,43 @@ def test_a_named_template_wins_over_the_earlier_topic():
     assert found.data["template_id"] == "grade_review"
     found = form_routing.match(Turn(question="Soạn đơn giúp mình", advisory_topic="Điểm danh có tính vào điểm không?"))
     assert found.data["template_id"] == ""  # the topic names no procedure: the card lists the templates
+
+
+def run_form(state, arguments):
+    """One agent run that only opens a form card, on a chat in ``state``."""
+    agent_runtime.decide, real = (lambda context, timeout: agent_runtime.Decision(tool="open_request_form",
+                                                                                  arguments=arguments)), agent_runtime.decide
+    try:
+        return agent_runtime.run(TaskAgent(), Intent(action="agent_run"), state, str(uuid4()), NOW,
+                                 "Soạn đơn giúp mình", "")
+    finally:
+        agent_runtime.decide = real
+
+
+def test_the_form_card_cites_the_regulations_answer_before_it(monkeypatch):
+    topic = "Muốn bảo lưu thì cần giấy tờ gì?"
+    state = {"pending": None, "history": []}
+    monkeypatch.setattr(run_end.agent_answer, "answering_tool", lambda trace: ("search_regulations", {}))
+    monkeypatch.setattr(run_end.agent_answer, "compose",
+                        lambda *args, **kwargs: reply("Cần đơn.").model_copy(update={"citations": [cited("Điều 17", "Quy chế đào tạo")]}))
+    run_end.answer({"goal": topic, "trace": []}, state, "", NOW, lambda: None)
+    assert state["advisory_topic"] == topic and len(state["advisory_sources"]) == 1
+
+    result = run_form(state, {})
+    assert form_template(result) == "leave"
+    assert "Theo câu hỏi vừa rồi" in result.answer and "Căn cứ từ câu trả lời trước: Điều 17" in result.answer
+    assert [citation.article for citation in result.citations] == ["Điều 17"]
+
+    other = run_form(state, {"template_id": "grade_review"})  # another procedure: that rule is not its ground
+    assert "Căn cứ" not in other.answer and not other.citations
+
+
+def test_a_failed_model_keeps_the_waiting_draft_on_the_page():
+    session = uuid4()
+    chat_api.chat_store.put_state(str(session), {"pending": {"id": "d1", "expires_at": "2026-11-27T09:15:00+07:00"}})
+    result = chat_api.model_failed(asked("Quy chế nói gì?", session), "Model A gặp lỗi.")
+    assert {"type": "pending_draft", "draft_id": "d1"}.items() <= result.model_dump(mode="json")["actions"][0].items()
+    assert "bản nháp đang chờ" in result.answer
 
 
 # student-qa / document-reader → personal-calendar (T-X-02, T-X-08)

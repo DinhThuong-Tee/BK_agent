@@ -39,10 +39,16 @@ class RequestForm(ToolArguments):
         return self
 
 
-def open_request_form(args: RequestForm) -> Draft:
-    template = args.template_id or student_requests.template_in(args.topic) or ''
-    response = routing.respond(Turn(question=args.topic), Match('student-requests', f'form:{template}',
-                                                                {'template_id': template}))
+def open_request_form(args: RequestForm, context: ToolContext) -> Draft:
+    previous = context.previous_answer
+    topic = previous.get('topic') or ''
+    asked_about = student_requests.template_in(topic) if topic else None
+    # "Soạn đơn luôn" after a regulations question: that question names the procedure (T-X-01).
+    template = args.template_id or student_requests.template_in(args.topic) or asked_about or ''
+    data = {'template_id': template}
+    if template and template == asked_about:  # the card names the rule that answer cited
+        data.update(topic=topic, sources=tuple(previous.get('sources') or ()))
+    response = routing.respond(Turn(question=args.topic), Match('student-requests', f'form:{template}', data))
     return Draft(None, {'template_id': template or None}, response=response)
 
 
@@ -58,7 +64,7 @@ OPEN_REQUEST_FORM = AgentTool(
                  'sinh viên). KHÔNG điền hộ, KHÔNG gửi: email chỉ đi khi sinh viên bấm «Xác nhận gửi». Chỉ dùng khi sinh '
                  'viên muốn làm, soạn hay nộp đơn; hỏi cách làm, cách điền, điều kiện hay thủ tục thì tra quy chế '
                  '(search_regulations).'),
-    arguments=RequestForm, run=open_request_form, drafts=True, title=title,
+    arguments=RequestForm, run=open_request_form, uses_context=True, drafts=True, title=title,
 )
 
 

@@ -28,6 +28,17 @@ def advisory_sources(citations, limit=3):
     return sources
 
 
+def keep_advisory(state, topic, citations):
+    """What an agent run's regulations answer leaves for a form card asked next (``advisory_topic``,
+    ``advisory_sources``), in ``state``, which the caller saves."""
+    state['advisory_topic'] = topic[:1000]
+    sources = advisory_sources(citations)
+    if sources:
+        state['advisory_sources'] = sources
+    else:
+        state.pop('advisory_sources', None)
+
+
 class AdvisoryMemoryMixin:
     def remember_advisory(self, request, response, topic=None):
         """Record the exchange; ``topic`` is the regulations topic a later follow-up continues."""

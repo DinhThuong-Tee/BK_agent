@@ -196,7 +196,8 @@ def _call(name, args, run, now):
     tool = skill_tool(name)
     if tool.uses_context:
         goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
-        return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal))
+        return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal,
+                                          previous_answer=run.get('previous_answer') or {}))
     return tool.run(args)
 
 

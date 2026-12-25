@@ -127,7 +127,7 @@ thư mục test một commit nhỏ nếu cần (R3a, R3b…). Code chưa đổi,
 (model giả chọn tool; test lịch và hồ sơ học tập đặt ý định qua `main_path.turn_intent`); ca chỉ kiểm vòng lịch cũ,
 route từ khóa trong `/v1/chat`, bộ chọn user skill và cờ tắt được xóa. Ba việc chuỗi cũ làm mà đường chính (mặc định
 của app từ 2026-12-08) không làm, nên các ca đó không có ca thay:
-1. Thẻ mẫu đơn sau một câu hỏi quy chế không còn ghi «Căn cứ từ câu trả lời trước» và không mang trích dẫn đó.
+1. Thẻ mẫu đơn sau một câu hỏi quy chế không còn ghi «Căn cứ từ câu trả lời trước» và không mang trích dẫn đó. **Đã sửa 2026-12-25.**
 2. Câu hỏi nối tiếp lấy câu quy chế của lượt liền trước, không neo vào câu gốc của chuỗi câu nối tiếp. **Đã sửa 2026-12-25.**
 3. Một lượt chỉ chạy một user skill; bộ chọn cũ có thể gộp hai.
 
@@ -151,7 +151,7 @@ mà không có ca thay:
 2. «Thứ 3 hằng tuần»: code không còn sửa thứ do mô hình chọn.
 3. Giờ không rõ sáng hay tối: code không còn chặn để hỏi, mô hình của vòng agent quyết định.
 4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận).
-5. Lượt lỗi model không gắn lại `pending_draft` vào câu trả lời (xem lại nếu trang mất bản nháp đang chờ).
+5. Lượt lỗi model không gắn lại `pending_draft` vào câu trả lời (xem lại nếu trang mất bản nháp đang chờ). **Đã sửa 2026-12-25.**
 
 R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, giới hạn cũ, mọi nhánh `main_path()`,
 `main_path_only`, `model_invocable`, `settings.agent_main_path`, `.env.example`. Golden `agent_system_prompt.txt`

@@ -30,10 +30,12 @@ class ToolContext:
     """What a tool with ``uses_context`` gets besides its arguments: the turn's time; ``scratch``, the run's own
     dict that is kept between its steps (across "tiếp tục", and on the main path into the next message's run): the
     slots ``find_free_slots`` found are there for ``draft_calendar``, and a tool keeps only its own keys in it; ``goal``, the student's own words for the run (its
-    goal and the latest follow-up), for a tool that hands them on unchanged (``use_user_skill``)."""
+    goal and the latest follow-up), for a tool that hands them on unchanged (``use_user_skill``); ``previous_answer``,
+    the ``topic`` and cited ``sources`` of the chat's last regulations answer (``open_request_form``)."""
     now: datetime
     scratch: dict
     goal: str = ''
+    previous_answer: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
 
 
 class ToolRetry(Exception):
@@ -77,8 +79,8 @@ class AgentTool:
       none), data for the answer only. None: the agent model writes it from ``render`` of the results.
     - ``answer_many(goal, calls, attachment, previous)``: used instead of ``answer`` when set. ``calls`` holds the
       arguments of every call of this tool in the run, in order (a question of several parts, one search each);
-      ``previous``, the conversation's last question this tool was read for ('' when none), for a question that goes on
-      from it. None: ``answer`` gets the last call only.
+      ``previous``, the conversation's last question this tool was read for ('' when none; the first question of a chain
+      of follow-ups), for a question that goes on from it. None: ``answer`` gets the last call only.
     - ``verbatim``: on the main path, ``render`` of this read is shown to the student as it is (a table read from a
       portal: every row, every number) and the agent model writes only what the goal asks beyond it. A model that
       copied the ctt-sis marks dropped a column and stopped mid-row at its token limit (2026-12-15). Carried to the

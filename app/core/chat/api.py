@@ -257,6 +257,12 @@ def model_failed(request: ChatRequest, message: str) -> ChatResponse:
         message += RESUME_AFTER_MODEL_FAILED
     result = reply(message, "unavailable")
     result.generated_by = "model-error"
+    pending = chat_store.get_state(str(request.session_id)).get("pending") if request.session_id else None
+    if pending:
+        # The page keeps the draft it shows from the last answer (ChatPage.tsx draftOf): without this the draft's
+        # card went dead and a typed "hủy"/"chốt" missed it (T-X-04).
+        result.answer += main_path.PENDING_REMINDER
+        result.actions.append({"type": "pending_draft", "draft_id": pending["id"], "expires_at": pending.get("expires_at")})
     if request.session_id and request.request_id:
         # The step that was running when the model failed shows as stopped, not done (owner, 2026-12-02).
         saved = turn_progress.with_steps(result.model_dump(mode="json"), final="stopped")

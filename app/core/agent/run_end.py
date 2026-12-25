@@ -6,7 +6,9 @@ from app.core import progress
 from app.core.agent import answer as agent_answer
 from app.core.agent import read_cache
 from app.core.agent import tools as agent_tools
+from app.core.chat import follow_up
 from app.core.routing_text import has_strong_question
+from app.core.tasks.advisory_memory import keep_advisory
 from app.core.tasks.helpers import reply
 
 UNANSWERED = 'Mình chưa soạn được phần trả lời câu hỏi của bạn; hãy hỏi lại riêng câu đó.'
@@ -26,6 +28,9 @@ def answer(work, state, image_text, now, persist, step=None):
         return reply('Chưa soạn được câu trả lời từ kết quả vừa đọc. Chưa lưu lịch hay gửi đăng ký; nhắn tiếp tục '
                      'để thử lại.', 'unavailable')
     work['status'] = 'completed'
+    if agent_answer.answering_tool(work['trace']) is not None:  # a regulations answer: a form asked next cites it
+        asked = str(work.get('goal') or '')
+        keep_advisory(state, follow_up.previous_for(asked, state.get('advisory_topic')) or asked, result.citations)
     persist()
     return result
 
