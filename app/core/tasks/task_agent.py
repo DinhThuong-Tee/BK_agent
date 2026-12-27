@@ -226,6 +226,7 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 return reply(UNCERTAIN_TASK, 'interrupted')
             return reply("Yêu cầu này đang được xử lý hoặc đã bị gián đoạn. Hãy kiểm tra tiến trình trước khi thử lại.", "waiting")
         image_text = ""
+        # The chat keeps the file for its next messages, also after an answer, until another file or its one-hour expiry.
         attachment = str(request.attachment_id) if request.attachment_id else state.get("attachment_id")
         if attachment:
             image_text = chat_store.attachment_text(session, attachment)
@@ -364,8 +365,6 @@ class TaskAgentCore(AdvisoryMemoryMixin):
             run = state.get('agent_run') or {}
             if result.task_status == 'done' and run.get('status') == 'drafted' and active_pending_id and run.get('pending_id') == active_pending_id:
                 run['status'] = 'completed'
-            if result.task_status == "done":
-                state.pop("attachment_id", None)
             if result.task_status == 'done' and confirmed_draft:
                 remember_done(confirmed_draft)
             closed = confirmations.closed_draft(opened, state, intent.action, result.task_status, now_local())

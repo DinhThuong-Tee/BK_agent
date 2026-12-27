@@ -130,6 +130,8 @@ class StudyProfileTaskMixin:
             return reply(f"Mình chưa xác định được học kỳ “{intent.semester}”. {SEMESTER_HINT}", "needs_information")
         if (intent.credit_limit is not None or intent.used_credits is not None) and not intent.semester:
             return reply("Số tín chỉ/giới hạn này áp dụng cho học kỳ nào? Cần mã học kỳ trước khi ghi vào đồ thị.", "needs_information")
+        portal = getattr(intent, "query", "") == PORTAL_MARKS
+        from_file = bool(state.get("attachment_id")) and not portal  # a file the chat still holds did not give these marks
         events, missing = prepare_events(intent, task["id"], now_local()) if intent.events else ([], [])
         if intent.semester:
             for event in events:
@@ -148,12 +150,11 @@ class StudyProfileTaskMixin:
                 task["awaiting_confirmation"] = False
                 return reply(f"Chưa ghi: quan hệ tiên quyết này tạo thành vòng {review['cycle']}. "
                              "Hãy kiểm tra lại môn nào học trước rồi gửi lại.", "needs_information")
-            portal = getattr(intent, "query", "") == PORTAL_MARKS
             if intent.facts:
                 details += "\n" + "\n".join((portal_preview if portal else fact_preview)(review, intent.facts))
             if intent.semester:
                 details += f"\n• Học kỳ {intent.semester}: đang đăng ký {intent.used_credits if intent.used_credits is not None else '?'} tín chỉ; giới hạn {intent.credit_limit if intent.credit_limit is not None else '?'} tín chỉ."
-            source = ("đọc từ ảnh/tệp, hãy kiểm tra từng dòng" if state.get("attachment_id")
+            source = ("đọc từ ảnh/tệp, hãy kiểm tra từng dòng" if from_file
                       else "điểm đọc từ ctt-sis, mỗi môn lấy lần điểm cao nhất" if portal else "nguồn bạn cung cấp")
             if review["changes"]:
                 # The conflict shows now, not after 'chốt' (skill_specs 7.5 A1); a plain 'chốt' then asks again.
@@ -167,7 +168,7 @@ class StudyProfileTaskMixin:
             private_graph.parse_and_index_document({"facts": [fact.model_dump() for fact in intent.facts], "events": events,
                 "semester": intent.semester, "credit_limit": intent.credit_limit, "used_credits": intent.used_credits},
                 replace_conflicts=bool(task.get('graph_conflict')),
-                origin='file-or-image' if state.get('attachment_id') else 'chat')
+                origin='file-or-image' if from_file else 'chat')
         except private_graph.RequestConflict as exc:
             # Replacing stored facts would hit the same error: ask for a corrected request, no 'chốt thay thế' (review F099).
             task['confirmed'] = False

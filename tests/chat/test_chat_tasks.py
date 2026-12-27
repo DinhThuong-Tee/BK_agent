@@ -407,6 +407,14 @@ class ConversationTaskTests(unittest.TestCase):
         read = next(call for call in hooks.call_args_list if call.args[0] == "before_intent")
         self.assertEqual(read.args[4], "IT1110 123456")  # the remembered file of this chat
 
+    def test_the_file_stays_after_an_answered_turn_until_another_replaces_it(self):
+        first, second = uuid4(), uuid4()
+        chat_store.put_attachment(str(self.session), str(first), "đề cương môn A")
+        chat_store.put_attachment(str(self.session), str(second), "đề cương môn B")
+        for sent, held in ((first, first), (None, first), (second, second), (None, second)):
+            self.assertEqual(self.ask({"action": "tasks_list"}, "Các việc đang giữ là gì?", attachment_id=sent).task_status, "done")
+            self.assertEqual(chat_store.get_state(str(self.session))["attachment_id"], str(held))
+
     def test_expired_remembered_file_is_forgotten_not_blocking(self):
         owned = uuid4()
         chat_store.put_attachment(str(self.session), str(owned), "IT1110 123456")

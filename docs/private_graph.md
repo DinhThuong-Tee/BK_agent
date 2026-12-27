@@ -14,7 +14,7 @@ Tiền tố nút: `course`, `code`, `credits`, `prerequisite`, `prereqgroup`, `s
 
 `app.core.codes.normalize_code` là nơi duy nhất chuẩn hóa mã: viết hoa và bỏ khoảng trắng/gạch nối. Vì vậy `mi-1110`, `MI 1110` và `MI1110` cùng khóa `course:MI1110`. `class` và `enrollment` luôn gồm học kỳ trong ID. Quy ước này giả định gạch nối chỉ là cách trình bày mã; cần đổi quy ước nếu cổng trường dùng gạch nối để phân biệt hai mã thật.
 
-Mỗi nút có `source`. Dữ liệu JSON ghi `__recorded_at` (UTC), `__effective_status`, `__field_sources` và `__field_origins`. Ảnh/tệp được gắn origin `file-or-image` và source vẫn là `user-confirmed` sau khi người dùng chốt. Chỉ kết quả thực sự từ adapter cổng trường mới mang source `portal-confirmed`. Lịch sử lưu bản cũ khi thay thế; dữ liệu legacy không có thời điểm gốc được ghi `null`, không tự dựng thời điểm giả.
+Mỗi nút có `source`. Dữ liệu JSON ghi `__recorded_at` (UTC), `__effective_status`, `__field_sources` và `__field_origins`. Ảnh/tệp được gắn origin `file-or-image` và source vẫn là `user-confirmed` sau khi người dùng chốt; điểm đọc từ ctt-sis không mang origin này dù cuộc trò chuyện còn giữ một tệp. Chỉ kết quả thực sự từ adapter cổng trường mới mang source `portal-confirmed`. Lịch sử lưu bản cũ khi thay thế; dữ liệu legacy không có thời điểm gốc được ghi `null`, không tự dựng thời điểm giả.
 
 Khi dữ kiện mới khác dữ kiện cũ, luồng chat hỏi người dùng chọn giữ hay **chốt thay thế**. Thay thế lưu phiên bản cũ vào `node_history`. `remove_course` và `remove_class` yêu cầu `confirm_multiple=True` khi thao tác sẽ xóa nhiều nút; class khác học kỳ được giữ nguyên.
 

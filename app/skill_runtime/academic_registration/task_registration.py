@@ -24,6 +24,7 @@ from mcp_servers.services.academic_registration import class_table, timetable, t
 from app.skill_runtime.academic_registration.qldt_portal import portal
 from app.skill_runtime.academic_registration.task_courses import CourseRegistrationMixin
 from app.skill_runtime.personal_calendar import calendar_store
+from app.skill_runtime.study_profile.task_profile import PORTAL_MARKS
 from mcp_servers.services.study_profile import course_checks, private_graph, schedule_times
 
 logger = logging.getLogger(__name__)
@@ -234,7 +235,8 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
                 intent.events = built
             return
         if intent.action == "index_document":
-            timetable_into_profile(intent, question, image_text)
+            if intent.query != PORTAL_MARKS:  # marks read on ctt-sis: a class table the chat still holds is not part of them
+                timetable_into_profile(intent, question, image_text)
             return
         if intent.action not in {"course_register", "class_register"}:
             return

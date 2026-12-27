@@ -10,6 +10,7 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
+from app import chat_store
 from app.core.chat import api as chat_api
 from app.core.chat import commands
 from app.core.tasks import task_agent
@@ -20,6 +21,7 @@ from app.schemas import ChatRequest
 from app.skill_runtime.academic_progress import agent_tools, portal_marks, portal_summary
 from app.skill_runtime.academic_registration import qldt_portal, sis_pages
 from mcp_servers.services.study_profile import private_graph
+from tests.registration.test_class_table import TABLE
 
 
 def row(semester, code, name, credits, letter, qt=7.5, exam=6.0, class_id="123456"):
@@ -157,6 +159,18 @@ def test_the_marks_are_saved_only_after_the_confirmation(http):
     assert saved["grade"] == "B" and Decimal(saved["credits"]) == 3 and saved["title"] == "Giải tích I"
     assert private_graph.node("course:IT1110")["data"]["grade"] == "B+"
     assert private_graph.node("course:IT3080") is None and private_graph.node("course:PE1014") is None
+
+
+def test_a_class_table_the_chat_still_holds_is_not_part_of_the_saved_marks():
+    """The chat keeps an attached file after an answer: the marks draft names ctt-sis, and takes no class from the file."""
+    session, attachment = str(uuid4()), str(uuid4())
+    chat_store.put_attachment(session, attachment, TABLE)
+    chat_store.put_state(session, {"attachment_id": attachment})
+    with patch.object(qldt_portal.portal, "run", return_value=READ):
+        marks()
+        preview = save_marks(session)["answer"]
+    assert "điểm đọc từ ctt-sis" in preview and "ảnh/tệp" not in preview and "Thêm mới (2 môn)" in preview
+    assert chat_store.get_state(session)["pending"]["intent"]["events"] == []
 
 
 def test_saving_without_a_readable_page_writes_nothing():
