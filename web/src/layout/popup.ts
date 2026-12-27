@@ -133,16 +133,20 @@ function raise(stack: HTMLElement) {
   } catch { /* no popover support: stays a fixed box */ }
 }
 
-/** A short notice at the top right; it goes away by itself or with its × button. */
-export function showToast(message: string, kind: ToastKind = "info"): void {
+/** A short notice at the top right; it goes away by itself or with its × button. ``action`` adds one button
+ *  («Hoàn tác»), and time to reach it. */
+export function showToast(message: string, kind: ToastKind = "info", action?: { label: string; run: () => void }): void {
+  const stays = action ? Math.max(TOAST_MS[kind], 9000) : TOAST_MS[kind];
   const stack = toastStack();
   const toast = element("div", `bk-toast is-${kind}`);
-  toast.style.setProperty("--toast-ms", `${TOAST_MS[kind]}ms`);  // the countdown bar runs as long as the toast stays
+  toast.style.setProperty("--toast-ms", `${stays}ms`);  // the countdown bar runs as long as the toast stays
   if (kind === "error") toast.setAttribute("role", "alert");
   const close = element("button", "bk-toast-close", "×");
   close.type = "button";
   close.setAttribute("aria-label", "Đóng thông báo");
-  toast.append(element("span", "bk-toast-text", message), close);
+  const button = action && element("button", "bk-toast-action", action.label);
+  if (button) button.type = "button";
+  toast.append(element("span", "bk-toast-text", message), ...(button ? [button] : []), close);
   stack.append(toast);
   raise(stack);
   let leaving = false;
@@ -158,8 +162,9 @@ export function showToast(message: string, kind: ToastKind = "info"): void {
       }
     });
   };
-  const timer = window.setTimeout(remove, TOAST_MS[kind]);
+  const timer = window.setTimeout(remove, stays);
   close.addEventListener("click", remove);
+  button?.addEventListener("click", () => { remove(); action?.run(); });
 }
 
 /** Tests: drop any box or notice left over from the previous test. */

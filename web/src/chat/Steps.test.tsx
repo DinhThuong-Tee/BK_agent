@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { SavedSteps, stepLabel, stepTime } from "./Steps";
 
 describe("stepLabel", () => {
@@ -36,6 +36,20 @@ describe("failed steps, times and the trace link (2026-12-18)", () => {
     expect(screen.getByText("Google chưa kết nối")).toBeTruthy();
     expect(screen.getAllByText(/2,3 giây/).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "Mở trace ↗" }).getAttribute("href")).toBe("http://localhost:3000/project/p1/traces/t1");
+  });
+
+  it("opens at once in this visit, with the page that puts it right, or asking again when none is known", () => {
+    const onAgain = vi.fn();
+    const failed = (detail: string) => [{ id: 1, kind: "tool_call" as const, title: "Đọc lịch Google", state: "failed" as const, detail }];
+    const { container, rerender } = render(<SavedSteps live onAgain={onAgain} steps={failed("Google Calendar chưa kết nối")} />);
+    expect(container.querySelector("details")!.open).toBe(true);
+    expect(screen.getByRole("link", { name: "Mở trang Kết nối" }).getAttribute("href")).toBe("/connections");
+    fireEvent.click(screen.getByRole("button", { name: "Hỏi lại câu này" }));
+    expect(onAgain).toHaveBeenCalled();
+    rerender(<SavedSteps steps={failed("Không đọc được dữ liệu này")} />);  // from the history
+    expect(container.querySelector("details")!.open).toBe(false);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("hides the detail of a step that did not fail, and gives no trace link without one", () => {

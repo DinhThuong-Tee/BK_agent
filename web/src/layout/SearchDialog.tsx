@@ -1,11 +1,11 @@
 // Conversation search (Ctrl+K): lists /v1/chat/sessions (a project's own in its chat); picking one opens it in the
 // chat page. The results are a plain list of buttons (Tab / arrow keys), not an ARIA listbox. The list comes a page
-// (50) at a time; "Xem thêm" loads the next. Each row can be deleted after askConfirm (layout/popup.ts).
+// (50) at a time; "Xem thêm" loads the next, and typing loads them all. Each row can be deleted after askConfirm (layout/popup.ts).
 // Above the conversations, the commands that match (layout/commands.tsx, 2026-12-18): with an empty box the first few,
 // with ">" first only commands. Enter runs the first row; arrow keys move through commands and conversations alike.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { DELETE_CHAT, deleteQuestion, deleteSession, listSessionPage, mergeSessions, type Session } from "../api/chat";
-import { matchCommand, type Command } from "./commands";
+import { fold, matchCommand, type Command } from "./commands";
 import { Icons } from "./icons";
 import { Skeleton } from "./EmptyState";
 import { askConfirm } from "./popup";
@@ -85,10 +85,14 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
 
   const found = useMemo(() => {
     if (onlyCommands) return [];
-    const needle = query.trim().toLocaleLowerCase("vi");
-    // Only the pages loaded so far are searched; "Xem thêm" brings older ones in.
-    return (sessions ?? []).filter(item => item.title.toLocaleLowerCase("vi").includes(needle));
+    const words = fold(query.trim()).split(/\s+/);  // without accents, as the commands: "dieu kien" finds «Điều kiện…»
+    return (sessions ?? []).filter(item => { const title = fold(item.title); return words.every(word => title.includes(word)); });
   }, [query, sessions, onlyCommands]);
+
+  // The search covers every conversation, not only the pages loaded so far: while something is typed, the older pages come
+  // in one after the other (a page that fails stops it, and «Xem thêm…» tries again).
+  const searching = open && !onlyCommands && query.trim() !== "" && nextOffset !== null && !error;
+  useEffect(() => { if (searching && !loadingMore) loadMore(); }, [searching, loadingMore, nextOffset]);  // loadMore reads this render's offset
 
   // Arrow keys move between the conversations themselves; the delete buttons are reached with Tab.
   const rows = () => [...(results.current?.querySelectorAll<HTMLButtonElement>("button.search-command, button.search-result-open") ?? [])];
@@ -127,7 +131,7 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
   const status = onlyCommands ? (shownCommands.length ? null : "Không có lệnh phù hợp")
     : error && sessions === null ? null
     : sessions === null ? LOADING
-    : found.length === 0 ? (sessions.length ? "Không có cuộc trò chuyện phù hợp" : "Chưa có cuộc trò chuyện nào") : null;
+    : found.length === 0 && !searching ? (sessions.length ? "Không có cuộc trò chuyện phù hợp" : "Chưa có cuộc trò chuyện nào") : null;
 
   return (
     <dialog ref={dialog} className="search-dialog" aria-label="Tìm cuộc trò chuyện" onClose={onClose}
@@ -174,7 +178,8 @@ export function SearchDialog({ open, projectId = null, onClose, onOpen, onDelete
         )}
         {!onlyCommands && sessions !== null && nextOffset !== null && (
           <button type="button" className="search-more" disabled={loadingMore} onClick={loadMore}>
-             {loadingMore ? <span className="shimmer">Đang tải…</span> : "Xem thêm cuộc trò chuyện cũ hơn"}
+             {searching ? <span className="shimmer">Đang tìm trong các cuộc trò chuyện cũ hơn…</span>
+               : loadingMore ? <span className="shimmer">Đang tải…</span> : "Xem thêm cuộc trò chuyện cũ hơn"}
           </button>
         )}
       </div>

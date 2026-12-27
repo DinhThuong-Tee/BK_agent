@@ -16,7 +16,7 @@
 .chat-request-link:hover { color: var(--accent-hover); }
 span.chat-request-link { color: inherit; text-decoration: none; } /* không phải https: hiện chữ, không bấm được */
 
-/* Giữ màu nền/chữ của .chat-action (styles.css); chỉ nhấn mạnh bằng chữ đậm và biểu tượng tải. */
+/* Giữ màu nền/chữ của .chat-action (bk-ui.css); chỉ nhấn mạnh bằng chữ đậm và biểu tượng tải. */
 .chat-request-card .chat-request-official { font-weight: 600; }
 .chat-request-card .chat-request-official::before { content: "⬇ "; }
 
@@ -35,7 +35,7 @@ span.chat-request-link { color: inherit; text-decoration: none; } /* không ph�
 .chat-request-confirm { display: grid; gap: 8px; }
 .chat-request-card .chat-request-send-button { font-weight: 600; }
 .chat-request-send p.chat-request-receipt { color: var(--ink); font-weight: 600; }
-.chat-request-card .chat-request-unlink { justify-self: start; min-height: 0; padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; }
+.chat-request-card .chat-request-unlink { justify-self: start; min-height: 0; padding: 4px 0; font-size: 12px; }  /* màu và gạch chân: bk-ui.css */
 
 /* The free email card (MessageDraftCard): every field takes the whole row. */
 .chat-message-fields .chat-request-field { grid-column: 1 / -1; }

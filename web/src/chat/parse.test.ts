@@ -40,6 +40,14 @@ describe("parseInline", () => {
     ]);
   });
 
+  it("reads *italic* and _italic_, but not a product, a code name or a lone star", () => {
+    expect(parseInline("Hạn *trước 15/01* và _cả tuần_.")).toEqual([
+      { kind: "text", text: "Hạn " }, { kind: "em", text: "trước 15/01" }, { kind: "text", text: " và " },
+      { kind: "em", text: "cả tuần" }, { kind: "text", text: "." }]);
+    for (const plain of ["2*3*4", "ma_hoc_phan", "điểm * hệ số * 2", "_ _"]) expect(parseInline(plain)).toEqual([{ kind: "text", text: plain }]);
+    expect(parseInline("**đậm**")).toEqual([{ kind: "strong", text: "đậm" }]);
+  });
+
   it("never treats markup as HTML", () => {
     expect(parseInline("<img src=x onerror=alert(1)>")).toEqual([{ kind: "text", text: "<img src=x onerror=alert(1)>" }]);
   });
@@ -49,7 +57,10 @@ describe("parseMarkdown", () => {
   it("reads tables, headings, rules and code fences", () => {
     const blocks = parseMarkdown("## Lịch\n| Thứ | Giờ |\n| --- | --- |\n| 2 | 7:00 |\n---\n```\nx < y\n```");
     expect(blocks.map(block => block.kind)).toEqual(["heading", "table", "rule", "code"]);
-    expect(blocks[0]).toMatchObject({ level: 4 });
+    expect(blocks[0]).toMatchObject({ level: 2 });
+    const levels = (text: string) => parseMarkdown(text).flatMap(block => (block.kind === "heading" ? [block.level] : []));
+    expect(levels("### Một\n#### Hai\n### Ba")).toEqual([2, 3, 2]);  // from h2, no level skipped
+    expect(levels("# Một\n### Hai")).toEqual([2, 3]);
     expect(blocks[1]).toMatchObject({ rows: [[[{ kind: "text", text: "2" }], [{ kind: "text", text: "7:00" }]]] });
     expect(blocks[3]).toEqual({ kind: "code", text: "x < y" });
   });

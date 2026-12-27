@@ -1,10 +1,11 @@
 // A hint, never a gate: when no model can answer yet. Nothing is installed by itself (chủ dự án, 2026-12-09): a fresh
 // install asks the student to add a model with a key or to download Ollama in Cài đặt model («Tải về Ollama», which is
-// ``OllamaSetup``). When Ollama is the default but not ready, the hint shows its button and progress too. Everything
-// that needs no model (the / commands, finding regulation passages, reminders) works meanwhile.
+// ``OllamaSetup``). When Ollama is the default but not ready, the hint shows its button and progress too. What
+// needs no model (the saved schedule, reminders) works meanwhile; /hoi does not, its answer is written by a model.
 // GET /v1/models/status; progress GET /v1/models/ollama/setup (docs/model_settings.md).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, json } from "../api/client";
+import { Icons } from "../layout/icons";
 
 export type Ollama = { state: "ready" | "no_model" | "not_running" | "missing"; models: string[]; suggested_model?: string };
 export type Readiness = { router: boolean; ready: boolean; default_is_ollama: boolean; ollama: Ollama | null };
@@ -83,31 +84,31 @@ export function OllamaSetup({ ollama, onDone, pollMs = POLL_MS }: { ollama: Olla
 
 const CLOSE = <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>;
 
-export function ModelHint() {
+/** ``onStatus``: the page's «Tình trạng hệ thống» shows the same status, also after the hint was hidden. */
+export function ModelHint({ onStatus }: { onStatus?: (status: Readiness) => void }) {
   const [ready, setReady] = useState<Readiness | null>(null);
   const [closed, setClosed] = useState(false);
   const load = useCallback(() => {
-    api<Readiness>("/v1/models/status").then(setReady).catch(() => { /* no hint */ });
-  }, []);
+    api<Readiness>("/v1/models/status").then(status => { setReady(status); onStatus?.(status); }).catch(() => { /* no hint */ });
+  }, [onStatus]);
   useEffect(() => { load(); }, [load]);
   if (!ready || ready.ready || !ready.router || closed || hidden()) return null;
   const close = () => { hide(); setClosed(true); };
   return (
     <aside className="model-hint" aria-label="Model AI">
       <header className="model-hint-head">
+        {Icons.warning}
         <div>
           <strong>{ready.default_is_ollama ? "Ollama chưa sẵn sàng" : "Chưa có model AI để trả lời"}</strong>
           <p>{ready.default_is_ollama
-            ? "Model mặc định là Ollama nhưng nó chưa chạy hoặc chưa có model. Bấm nút bên dưới, hoặc dùng model khác. Lệnh / và nhắc lịch vẫn dùng được."
-            : "Vào Cài đặt model để thêm key API của một model, hoặc tải Ollama về máy (khoảng 6,5 GB, không cần key, dữ liệu không rời máy). Lệnh / và nhắc lịch vẫn dùng được."}</p>
+            ? "Model mặc định là Ollama nhưng nó chưa chạy hoặc chưa có model. Bấm nút bên dưới, hoặc dùng model khác. Trong lúc đó chưa hỏi hay nhờ việc được; lịch đã lưu và nhắc lịch vẫn chạy."
+            : "Vào Cài đặt model để thêm key API của một model, hoặc tải Ollama về máy (khoảng 6,5 GB, không cần key, dữ liệu không rời máy). Trong lúc đó chưa hỏi hay nhờ việc được; lịch đã lưu và nhắc lịch vẫn chạy."}</p>
         </div>
         <button type="button" className="model-hint-close" aria-label="Ẩn gợi ý" title="Ẩn gợi ý" onClick={close}>{CLOSE}</button>
       </header>
-      <div className="model-hint-options">
-        {ready.default_is_ollama && <section className="model-option"><OllamaSetup ollama={ready.ollama} onDone={load} /></section>}
-        <section className="model-option">
-          <a className="mbtn" href="/settings/models">{ready.default_is_ollama ? "Dùng model khác" : "Mở Cài đặt model"}</a>
-        </section>
+      <div className="model-hint-actions">
+        {ready.default_is_ollama && <OllamaSetup ollama={ready.ollama} onDone={load} />}
+        <a className={`mbtn${ready.default_is_ollama ? "" : " primary"}`} href="/settings/models">{ready.default_is_ollama ? "Dùng model khác" : "Mở Cài đặt model"}</a>
       </div>
     </aside>
   );

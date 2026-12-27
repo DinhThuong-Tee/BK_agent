@@ -56,7 +56,7 @@ export const MessageDraftCard = memo(function MessageDraftCard({ action, ctx }: 
           <textarea name="body" required maxLength={8000} rows={10} value={message.body} onChange={edit("body")} />
         </label>
         <p className="chat-request-notice">Bạn sửa tùy ý. BK-Agent chỉ gửi khi bạn bấm «Xác nhận gửi», tới đúng một người nhận, không đính kèm tệp.</p>
-        <button type="submit" className="chat-action">Xem trước email</button>
+        <button type="submit" className="chat-action primary">Xem trước email</button>
       </form>
       {reviewed && (
         <div className="chat-request-preview">

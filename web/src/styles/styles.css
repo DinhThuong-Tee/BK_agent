@@ -41,7 +41,8 @@ button, textarea, select { font:inherit; }
 #attach-file { margin-top:4px; border-top:1px solid var(--line); border-radius:0 0 11px 11px; }
 .attachment-preview { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; padding:8px 10px; margin:0 0 10px; border:1px solid var(--c-bd-dde4ed); border-radius:14px; background:var(--c-bg-ffffff); }
 .attachment-preview img { width:52px; height:52px; object-fit:cover; border-radius:8px; }
-#attachment-icon { padding:5px; font-size:30px; color:var(--blue); }
+#attachment-icon { display:grid; padding:8px; color:var(--accent); }
+#attachment-icon svg { width:26px; height:26px; }
 .attachment-preview>div { min-width:0; }
 .attachment-preview strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:360px; font-size:13px; }
 #attachment-detail { display:block; color:var(--muted); font-size:11px; }
@@ -50,7 +51,7 @@ button, textarea, select { font:inherit; }
 
 @media(max-width:720px) { .topbar { flex-wrap:wrap; gap:10px; } }
 @media(max-width:480px) { .composer-box { padding:12px; border-radius:22px; }.composer-hint { font-size:10px; }.attachment-preview strong { max-width:160px; }.composer-menu small { font-size:10px; } }
-.bubble .chat-action,.chat-auth button { position:static; width:auto; height:auto; padding:9px 12px; margin-top:10px; border:0; border-radius:7px; color:var(--c-fg-ffffff); background:var(--blue); cursor:pointer; font:inherit; }.chat-auth { display:grid; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--c-bd-ccd7e2); }.chat-auth label { display:grid; gap:4px; font-size:13px; }.chat-auth input { padding:9px; border:1px solid var(--c-bd-ccd7e2); border-radius:6px; font:inherit; min-width:0; }.chat-auth small { color:var(--muted); }.bubble>a { display:block; margin-top:10px; }
+.bubble .chat-action { position:static; width:auto; height:auto; padding:9px 12px; margin-top:10px; cursor:pointer; font:inherit; }.chat-auth { display:grid; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--c-bd-ccd7e2); }.chat-auth label { display:grid; gap:4px; font-size:13px; }.chat-auth input { padding:9px; border:1px solid var(--c-bd-ccd7e2); border-radius:6px; font:inherit; min-width:0; }.chat-auth small { color:var(--muted); }.bubble>a { display:block; margin-top:10px; }
 @media (max-width:720px) { .shell { display:block; }.sidebar { display:none; }.topbar { padding:18px; }.topbar h1 { font-size:17px; }.messages { padding:24px 18px; }.composer { padding:14px 18px; } }
 
 /* Study projects use the same calm workspace as chat and connections. */
@@ -196,14 +197,16 @@ body { background:var(--c-bg-ffffff); }
 :root {
   --bg:#f4f6fa; --side:#ffffff; --card:#ffffff; --ink:#0f172a; --ink-2:#334155; --muted:#5b6678; --faint:#5f6b7e;
   --line:#e2e7ef; --line-strong:#cdd5e1; --focus-line:#9fb3d9; --hover:#eef2f8; --active:#e6edfc;
-  --accent:#1d4ed8; --accent-hover:#1e40af; --on-accent:#ffffff; --ok:#15803d;
+  --accent:#1d4ed8; --accent-hover:#1e40af; --on-accent:#ffffff; --ok:#127538;
   --bubble:#eef2fb; --code-bg:#f1f4f9; --scrim:#0f172a40; --scrim-strong:#0f172ab8;
   --menu-shadow:0 10px 32px #0f172a24,0 1px 3px #0f172a14; --composer-shadow:0 1px 2px #0f172a0a,0 4px 18px #0f172a0f;
   /* Giao diện BK (styles/bk-ui.css): nền nhấn nhạt, khung câu trả lời, thẻ tối, thẻ lưu ý. */
   --accent-soft:#e8efff; --frame-line:#1e293b; --hero:#0f172a; --on-hero:#f8fafc; --hero-muted:#a5b1c6; --hero-track:#2a3650;
   --warn-bg:#fff7e8; --warn-line:#f3d7a1; --warn-ink:#8a4b0b; --ok-bg:#e3f6e8; --chip-bg:#f1f4f9; --card-shadow:0 1px 2px #0f172a0b;
-  /* Shimmer of running lines: base text, then the light band blue → violet → cyan that sweeps across it. */
-  --shimmer-base:#334155; --shimmer-1:#2563eb; --shimmer-2:#9333ea; --shimmer-3:#0891b2;
+  /* Shimmer of running lines: base text, then one band of --accent that sweeps across it. */
+  --shimmer-base:#334155;
+  /* Code blocks (chat/CodeBlock.tsx): at least 4.5:1 on the card. */
+  --code-keyword:#9333ea; --code-number:#0e7490;
   --serif:"Palatino Linotype",Palatino,"Iowan Old Style","Book Antiqua","Times New Roman",serif;
   --sans:Inter,"Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --display:Inter,"Segoe UI Variable Display","Segoe UI",ui-sans-serif,system-ui,sans-serif;
@@ -266,8 +269,8 @@ body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
 .message-body > * { margin:0; }
 .message-body > * + * { margin-top:.8em; }
 .message-body p { white-space:pre-wrap; }
-.message-body h3,.message-body h4,.message-body h5 { margin-top:1.3em; font-weight:650; line-height:1.35; }
-.message-body h3 { font-size:1.15em; } .message-body h4 { font-size:1.06em; } .message-body h5 { font-size:1em; }
+.message-body :is(h2,h3,h4,h5) { margin-top:1.3em; font-weight:650; line-height:1.35; }
+.message-body h2 { font-size:1.15em; } .message-body h3 { font-size:1.06em; } .message-body :is(h4,h5) { font-size:1em; }
 .message-body > :first-child { margin-top:0; }
 .message-body ul,.message-body ol { padding-left:1.6em; }
 .message-body li { margin:.3em 0; padding-left:.2em; }
@@ -293,7 +296,7 @@ body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
 .citation strong { color:var(--ink); font-weight:600; }
 .citation strong::before { content:''; }
 .citation span { display:-webkit-box; overflow:hidden; color:var(--muted); -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-.typing .bubble { color:var(--muted); font-style:normal; }
+.typing .bubble { font-style:normal; }
 .typing .chat-thinking::after { content:""; display:inline-block; width:8px; height:8px; margin-left:8px; border-radius:50%; background:var(--accent); vertical-align:middle; animation:bk-pulse 1.1s ease-in-out infinite; }
 .typing .message-body { display:inline; }
 .typing .message-body p { display:inline; }
@@ -405,8 +408,8 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
 /* A filled ● at 11px, centred on the 13px text (owner, 2026-12-16). */
 .turn-step.running .turn-step-mark { font-size:11px; line-height:0; }
 .turn-step.stopped .turn-step-mark, .turn-step.waiting .turn-step-mark { color:var(--ink); }
-.turn-steps { margin:6px 0; font-size:13px; color:var(--muted); }
-.turn-steps summary { cursor:pointer; width:max-content; }
+.turn-steps { margin:0 0 10px; font-size:13px; color:var(--muted); }
+.turn-steps summary { cursor:pointer; width:fit-content; max-width:100%; padding-block:4px; }
 .turn-steps .turn-steps-list { margin-top:6px; }
 .turn-step-text { display:grid; gap:1px; min-width:0; }
 /* The one line a running turn shows (Message.tsx). */
@@ -418,14 +421,13 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
   width:fit-content; max-width:100%;
   /* One tile is twice the line wide and repeats, so the band of colour never stops: it leaves on the right as the
      next one comes in on the left. */
-  background:linear-gradient(90deg, var(--shimmer-base) 0 25%, var(--shimmer-1) 38%, var(--shimmer-2) 50%,
-    var(--shimmer-3) 62%, var(--shimmer-base) 75% 100%) 0 0 / 200% 100% repeat-x;
+  background:linear-gradient(90deg, var(--shimmer-base) 0 32%, var(--accent) 50%, var(--shimmer-base) 68% 100%) 0 0 / 200% 100% repeat-x;
   -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
   animation:bk-shimmer 2s linear infinite;
 }
 @keyframes bk-shimmer { from { background-position:200% 0; } to { background-position:0 0; } }
 /* No prefers-reduced-motion exception: with Windows "Animation effects" off, WebView2 reports reduce and the line
-   would sit still, and the owner wants every running line to move. The band is soft and moves sideways only. */
+   would sit still. The app's own switch stops it (bk-extras.css, «Hiệu ứng chuyển động»). */
 .chat-stopping { margin:6px 0 0; }
 .chat-confirm-hash { margin:4px 0; font-size:12px; color:var(--muted); }
 .chat-confirm-hash code { font-size:12px; }
@@ -495,19 +497,19 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
 .model-check input { margin-top:3px; accent-color:var(--accent); }
 .model-check small { display:block; margin-top:2px; color:var(--muted); font-size:12px; }
 .model-message { margin:8px 0 0 57px; }
-.model-details a, .model-option a:not(.mbtn) { color:var(--accent); }
+.model-details a { color:var(--accent); }
 
-.model-hint { margin:0 0 20px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); }
+/* Nothing can be asked without a model, so this hint has the warning colours and the page's primary button. */
+.model-hint { margin:0 0 20px; padding:16px; border:1px solid var(--warn-line); border-radius:14px; background:var(--warn-bg); color:var(--ink); }
 .model-hint-head { display:flex; align-items:flex-start; gap:12px; }
 .model-hint-head div { flex:1; }
 .model-hint-head strong { font-size:14px; font-weight:650; }
-.model-hint-head p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+.model-hint-head p { margin:4px 0 0; color:var(--ink-2); font-size:13px; }
 .model-hint-close { display:grid; place-items:center; flex:none; width:28px; height:28px; margin:-4px -4px 0 0; padding:0; border:0; border-radius:7px; color:var(--muted); background:transparent; cursor:pointer; }
 .model-hint-close:hover { color:var(--ink); background:var(--hover); }
-.model-hint-options { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:14px; }
-.model-option { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
-.model-option h3 { margin:0; font:600 13px/1.4 var(--sans); }
-.model-option p { flex:1; margin:0 0 4px; color:var(--muted); font-size:12.5px; line-height:1.5; }
+.model-hint-actions { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; margin:14px 0 0 32px; }
+.model-hint-actions .ollama-setup { width:auto; }
+.model-hint-actions .ollama-progress { width:min(320px, 100%); }
 
 .ollama-setup { display:grid; gap:6px; width:100%; }
 .ollama-setup .mbtn { justify-self:start; }
@@ -527,7 +529,7 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
   .model-item-actions, .model-details, .model-message { margin-left:0; }
   .model-inline input { min-width:0; width:100%; }
   .model-inline label { width:100%; }
-  .model-hint-options { grid-template-columns:1fr; }
+  .model-hint-actions { margin-left:0; }
 }
 .model-add { margin-top:14px; }
 .model-add-form { margin:14px 0 0; }

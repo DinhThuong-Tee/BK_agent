@@ -3,7 +3,7 @@
 
 /** True for a line that says work is still running: "Đang tải…", "Đang gửi…". */
 export function isBusyText(text: string | null | undefined): boolean {
-  // Ends with "…": "Đang bật" (a model's switch) and "Đang kết nối · 12 đoạn" (health) are states, not running work.
+  // Ends with "…": "Đang bật" (a model's switch) and "Đang chờ" are states, not running work.
   return !!text && /^Đang\s.*…$/su.test(text.trim());
 }
 

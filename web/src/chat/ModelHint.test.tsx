@@ -61,7 +61,18 @@ describe("ModelHint", () => {
     server(readiness({ default_is_ollama: false }));
     render(<ModelHint />);
     expect(await screen.findByText("Chưa có model AI để trả lời")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Mở Cài đặt model" }).getAttribute("href")).toBe("/settings/models");
+    const open = screen.getByRole("link", { name: "Mở Cài đặt model" });
+    expect(open.getAttribute("href")).toBe("/settings/models");
+    expect(open.className).toContain("primary");
+  });
+
+  it("tells the page the status also when the hint was hidden", async () => {
+    localStorage.setItem("bk-model-hint-hidden", "1");
+    server(readiness({ default_is_ollama: false }));
+    const onStatus = vi.fn();
+    const { container } = render(<ModelHint onStatus={onStatus} />);
+    await waitFor(() => expect(onStatus).toHaveBeenCalledWith(expect.objectContaining({ ready: false })));
+    expect(container.textContent).toBe("");
   });
 
   it("names the button for each Ollama state", () => {

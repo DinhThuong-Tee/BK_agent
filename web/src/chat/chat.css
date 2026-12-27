@@ -2,13 +2,26 @@
    Colors come from the shared tokens (styles/theme-tokens.css), so dark mode follows. */
 .chat-confirm { margin-top:12px; padding:12px 14px; border:1px solid var(--line-strong); border-radius:10px; background:var(--card); }
 .chat-confirm.danger { border-color:var(--c-fg-b64b3a); }
+.chat-confirm .chat-confirm-effect { margin:0 0 10px; color:var(--ink); font-size:14px; }
+.bubble .chat-quick-past { margin:10px 0 0; color:var(--muted); font-size:13px; }
 .chat-confirm-time { margin:0; color:var(--muted); font-size:13px; }
 .chat-confirm-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .chat-confirm-actions .chat-action { min-height:44px; }
-.bubble .chat-action.danger { background:var(--c-fg-b64b3a); }
-.bubble .chat-action:not(.chat-confirm-yes):is(.chat-confirm-actions *) { color:var(--ink); background:var(--hover); }
 .bubble .chat-action:disabled { opacity:.55; cursor:not-allowed; }
 .chat-confirm-note { margin:10px 0 0; color:var(--muted); font-size:12px; }
+/* A draft that no longer waits: one line with what became of it, its changes folded behind the count. */
+.chat-confirm-closed { color:var(--ink-2); font-size:13px; }
+.chat-confirm-closed svg { flex:none; width:16px; height:16px; }
+.chat-confirm-closed.is-done > svg, .chat-confirm-closed.is-done > summary > svg { color:var(--ok); }
+.chat-confirm-closed.is-open { color:var(--warn-ink); }
+p.chat-confirm-closed, .chat-confirm-closed summary { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.chat-confirm-closed summary { width:fit-content; max-width:100%; list-style:none; cursor:pointer; }
+.chat-confirm-closed summary::-webkit-details-marker { display:none; }
+.chat-confirm-count { display:inline-flex; align-items:center; gap:2px; color:var(--accent); font-weight:600; white-space:nowrap; }
+.chat-confirm-closed summary:hover .chat-confirm-count { text-decoration:underline; }
+.chat-confirm-closed summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.chat-confirm-closed[open] .chat-confirm-count svg { transform:rotate(180deg); }
+.chat-confirm-closed .draft-changes { margin:8px 0 0; color:var(--ink); }
 .chat-card-replay { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:10px 0 0; color:var(--muted); font-size:13px; }
 .chat-card-replay .chat-action { margin:0; }
 /* A failed turn: a soft card with room around the text. A turn the student stopped (Dừng) is no failure: a muted
@@ -16,7 +29,8 @@
 .message-error .bubble { padding:12px 16px; border:1px solid var(--c-bd-e5c78c); border-radius:12px; background:var(--c-bg-fff8e8); }
 .message-stopped .bubble { padding:0; border:0; border-radius:0; background:transparent; }
 .message-stopped .message-body p { color:var(--muted); font-size:15px; }
-.message-error .bubble .chat-action { display:inline-flex; align-items:center; margin-top:10px; padding:5px 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--card); font-size:14px; }
+.message-error-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.message-error .bubble .chat-action { display:inline-flex; align-items:center; margin:0; padding:5px 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--card); font-size:14px; }
 .message-error .bubble .chat-action:hover:not(:disabled) { background:var(--hover); }
 .message.typing .chat-writing { margin:8px 0 0; }
 /* "Tổng quan dự án" in a project chat, on every screen size (the old .mobile-connections link never showed: W9). */
@@ -33,9 +47,8 @@
 .project-form input, .project-form textarea, .project-create-form input { border-color:var(--field-line); }
 .composer-box:focus-within { border-color:var(--accent); }
 @media (pointer: coarse) {
-  .message-tool, .composer-plus, .composer-icon, #send, .bubble .chat-action, .sidebar-toggle { min-width:44px; min-height:44px; }
+  .message-tool, .composer-plus, .composer-icon, #send, .bubble .chat-action, .chat-to-end, .sidebar-toggle { min-width:44px; min-height:44px; }
 }
-.bubble .chat-action { color:var(--on-accent); }   /* was fixed white: 3.12:1 on the dark accent */
 .chat-request-field input:focus-visible, .chat-request-field textarea:focus-visible, .chat-request-provider:focus-visible,
 .project-form input:focus-visible, .project-form textarea:focus-visible, .project-create-form input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .link-host { color:var(--muted); font-size:.85em; overflow-wrap:anywhere; }
@@ -44,30 +57,37 @@
 /* Long conversations (ChatPage WINDOW): the button that brings back older turns, and turns out of view that skip
    layout and paint until scrolled to. The two newest turns (the one being written) and any turn with a dropdown
    (.bk-select, whose list would be clipped by the paint containment) are always rendered. */
+/* «Xuống cuối» (follow.ts): over the end of the list, in the list's own grid row, so nothing moves when it appears. */
+.chat-panel { position:relative; }
+.chat-to-end { position:absolute; grid-area:2 / 1 / 3 / 2; bottom:12px; left:50%; z-index:4; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px 0 10px; border:1px solid var(--line-strong); border-radius:999px; color:var(--ink); background:var(--card); box-shadow:var(--composer-shadow); font:600 13px/1 var(--sans); cursor:pointer; translate:-50% 0; }
+.chat-to-end:hover { background:var(--hover); }
+.chat-to-end:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.chat-to-end svg { width:16px; height:16px; }
 .messages > .chat-earlier { display:block; margin:0 auto 22px; }
 .messages > .message:not(:nth-last-child(-n+2)):not(:has(.bk-select)) {
   content-visibility:auto; contain-intrinsic-size:auto 180px; overflow-clip-margin:8px;
 }
 /* The agent's question card (cards/AskUserCard.tsx): waiting, then read only with the answer it got. */
-.chat-ask { margin-top:12px; padding:12px 14px; border:1px solid var(--accent); border-radius:12px; background:var(--card); }
-.chat-ask.is-closed { border-color:var(--line-strong); }
-.chat-ask-waiting { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--accent); font-size:13px; font-weight:600; }
+/* No frame of its own: the answer's bubble is the card, with the accent border while it waits. */
+.chat-ask { margin-top:0; }
+.assistant .bubble:has(> .chat-ask:not(.is-closed)) { border-color:var(--accent); }
+.chat-ask .chat-ask-waiting { display:flex; align-items:center; gap:8px; margin:0 0 12px; color:var(--accent); font-size:13px; font-weight:600; }
 .chat-ask-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); animation:chat-ask-pulse 1.4s ease-in-out infinite; }
 @keyframes chat-ask-pulse { 50% { opacity:.3; } }
 .chat-ask-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
 .chat-ask-header { display:inline-block; margin-bottom:4px; padding:1px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:600; }
-.chat-ask-question { margin:0 0 8px; color:var(--ink); font-weight:600; }
+.chat-ask .chat-ask-question { margin:0 0 8px; color:var(--ink); font-weight:600; }
 .chat-ask-question small { color:var(--muted); font-weight:400; }
 .chat-ask-answer { margin:0; color:var(--ink-2); }
 /* Every choice question is one vertical list: a row per choice, a round mark (one answer) or a square (several). */
 .chat-ask-options { display:grid; gap:6px; margin-bottom:8px; }
-.chat-ask-row { border:1px solid var(--line-strong); border-radius:10px; background:var(--card); }
+.chat-ask-row { border:1px solid var(--field-line); border-radius:10px; background:var(--card); }
 .chat-ask-row:hover:not(:has(.chat-ask-option:disabled)) { background:var(--hover); }
 .chat-ask-row.is-chosen { border-color:var(--accent); background:var(--accent-soft); }
 .chat-ask-option { display:flex; align-items:flex-start; gap:10px; width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:10px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
 .chat-ask-option:focus-visible { outline:2px solid var(--focus-line); outline-offset:1px; }
 .chat-ask-option:disabled { opacity:.6; cursor:default; }
-.chat-ask-mark { flex:none; width:16px; height:16px; margin-top:2px; border:2px solid var(--line-strong); background:var(--card); box-sizing:border-box; }
+.chat-ask-mark { flex:none; width:16px; height:16px; margin-top:2px; border:2px solid var(--field-line); background:var(--card); box-sizing:border-box; }
 .chat-ask-mark.is-radio { border-radius:50%; }
 .chat-ask-mark.is-check { border-radius:4px; }
 .is-chosen .chat-ask-mark { border-color:var(--accent); }
@@ -77,8 +97,10 @@
 .chat-ask-text { display:grid; gap:2px; }
 .chat-ask-text small { color:var(--muted); font-size:12.5px; }
 .chat-ask-row .chat-ask-other { margin:0 12px 10px 38px; width:calc(100% - 50px); max-width:none; }
+.chat-ask-row.is-send .chat-ask-other { margin-left:12px; width:calc(100% - 24px); }
 .chat-ask-recommended { margin-left:6px; padding:0 6px; border-radius:999px; background:var(--ok-bg); color:var(--ok); font-size:11.5px; font-style:normal; font-weight:600; }
-.chat-ask-input { display:block; width:100%; max-width:420px; box-sizing:border-box; min-height:40px; margin-bottom:8px; padding:8px 10px; border:1px solid var(--line-strong); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; }
+.chat-ask-input { display:block; width:100%; max-width:420px; box-sizing:border-box; min-height:40px; margin-bottom:8px; padding:8px 10px; border:1px solid var(--field-line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; }
+.chat-ask-input::placeholder, .chat-confirm-reject textarea::placeholder { color:var(--faint); opacity:1; }
 .chat-ask-input:focus { outline:2px solid var(--focus-line); outline-offset:0; }
 .chat-ask-error { margin:4px 0 8px; color:var(--warn-ink); font-size:13px; }
 @media (max-width: 600px) { .chat-ask-input { max-width:none; } }

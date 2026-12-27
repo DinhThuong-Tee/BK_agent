@@ -53,7 +53,7 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
       {ctx.live && phase === "open" && expired && <p className="chat-confirm-note">Yêu cầu đã hết hạn. Hãy hỏi lại skill.</p>}
       {open && (
         <div className="chat-confirm-actions">
-          <button type="button" className="chat-action chat-confirm-yes" disabled={ctx.busy} onClick={allow}>Cho phép một lần</button>
+          <button type="button" className="chat-action primary chat-confirm-yes" disabled={ctx.busy} onClick={allow}>Cho phép một lần</button>
           <button type="button" className="chat-action" disabled={ctx.busy} aria-expanded={rejecting}
                   onClick={() => setRejecting(value => !value)}>Từ chối và góp ý</button>
         </div>

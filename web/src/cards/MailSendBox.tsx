@@ -44,9 +44,9 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
         <p>{configured.length
           ? "Chưa kết nối tài khoản email. Sau khi đồng ý trên trang của Google, bạn sẽ quay lại trang chat; BK-Agent chỉ xin quyền gửi thư, không đọc hộp thư."
           : "Chưa thiết lập Gmail trên máy này."}</p>
-        {!configured.length && <a className="chat-action" href="/connections">Thiết lập trong Trình kết nối</a>}
+        {!configured.length && <a className="chat-action primary" href="/connections">Thiết lập trong Trình kết nối</a>}
         {configured.map(item => (
-          <button key={item.id} type="button" className="chat-action"
+          <button key={item.id} type="button" className={`chat-action${configured.length === 1 ? " primary" : ""}`}
                   onClick={() => mailConnect(item.id).then(result => startOAuth(result)).catch(fail)}>
             Kết nối {item.label}
           </button>
@@ -111,7 +111,7 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
           <span>Đính kèm ảnh đơn đã ký và ảnh thẻ sinh viên (tối đa {maxFiles} tệp JPG/PNG/PDF, tổng {(maxBytes / 1e6).toLocaleString("vi-VN")} MB)</span>
           <input ref={files} type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" />
         </label>}
-        <button type="button" className="chat-action" disabled={working !== null} onClick={prepare}>Chuẩn bị gửi</button>
+        <button type="button" className={`chat-action${plan ? "" : " primary"}`} disabled={working !== null} onClick={prepare}>Chuẩn bị gửi</button>
         {plan && (
           <div className="chat-request-confirm">
             <MailSummary from={`${plan.from} · ${plan.provider}`} to={plan.to} subject={plan.subject} body={plan.body}
@@ -120,7 +120,7 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
             <p className="chat-request-notice">
               {plan.summary}. Bản xác nhận dùng một lần, hết hạn sau {Math.round(plan.expires_in / 60)} phút.{plan.warning ? ` ${plan.warning}` : ""}
             </p>
-            <button type="button" className="chat-action chat-request-send-button" disabled={working !== null}
+            <button type="button" className="chat-action primary chat-request-send-button" disabled={working !== null}
                     onClick={() => send(plan)}>Xác nhận gửi tới {plan.to}</button>
             <button type="button" className="chat-action" disabled={working !== null}
                     onClick={() => { setPlan(null); onStatus("Đã hủy; thư chưa được gửi."); }}>Hủy</button>

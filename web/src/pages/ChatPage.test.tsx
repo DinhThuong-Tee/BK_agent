@@ -99,6 +99,74 @@ describe("ChatPage", () => {
     expect(gets).not.toContain("/v1/student-requests");
   });
 
+  it("keeps what became of each draft: from the history, and from the answer that closes the open one", async () => {
+    const at = "2026-12-01T15:58:00+00:00";
+    const history = { ...HISTORY, messages: HISTORY.messages.map((entry, index) => index === 3
+      ? { ...entry, payload: { ...entry.payload, closed_draft: { draft_id: "d0", status: "replaced", at } } } : entry) };
+    server(() => new Response(JSON.stringify({ ...answer("Đã lưu lịch."), task_status: "done", closed_draft: { draft_id: "d1", status: "done", at } })), history);
+    render(<ChatPage />);
+    expect(await screen.findByText("Đã thay bằng bản nháp khác, chưa ghi gì")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Cho phép một lần" }));
+    expect(await screen.findByText("Đã cho phép lúc 22:58 ngày 01/12")).toBeTruthy();
+    expect(screen.queryByText(/đã được xử lý, thay thế hoặc hết hạn/)).toBeNull();
+  });
+
+  it("moves in the title menu with the arrow keys, and leaves the focus where the student went while it answered", async () => {
+    let done = () => {};
+    const gate = new Promise<void>(resolve => { done = resolve; });
+    server(() => new Response(JSON.stringify(answer("Đã trả lời"))));
+    const send = globalThis.fetch;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (init?.method === "POST" && String(input) === "/v1/chat/stream") await gate;
+      return send(input, init);
+    });
+    render(<ChatPage />);
+    await screen.findByText("Bản nháp mới");
+    typeAndSend("Điều kiện tốt nghiệp?");
+    const title = screen.getByRole("button", { name: "Cuộc trò chuyện mới", expanded: false });
+    title.focus();
+    fireEvent.keyDown(title, { key: "ArrowDown" });
+    const copy = await screen.findByRole("menuitem", { name: "Sao chép cuộc trò chuyện" });
+    await waitFor(() => expect(document.activeElement).toBe(copy));
+    fireEvent.keyDown(copy, { key: "ArrowDown" });
+    expect(document.activeElement?.textContent).toBe("Cuộc trò chuyện mới");
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(document.activeElement).toBe(title);
+    expect(screen.getByRole("button", { name: "Dừng (Esc)" })).toBeTruthy();  // that Esc did not stop the turn
+    done();
+    await answered("Đã trả lời");
+    await screen.findByRole("button", { name: "Gửi tin nhắn" });
+    expect(document.activeElement).toBe(title);
+  });
+
+  it("does not say an answer waits for a decision once its draft is closed", async () => {
+    const waiting = { ...answer("Bảng lịch", [confirm("d1")]), task_status: "awaiting_confirmation" };
+    const history = { pending: { draft_id: "d1", expires_at: null }, messages: [{ role: "user", text: "Thêm lịch" }, { role: "assistant", text: "Bảng lịch", payload: waiting }] };
+    server(() => new Response(JSON.stringify({ ...answer("Đã hủy."), closed_draft: { draft_id: "d1", status: "cancelled", at: "2026-12-01T15:58:00+00:00" } })), history);
+    render(<ChatPage />);
+    expect(await screen.findByText("Chờ bạn duyệt")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Hủy bản nháp" }));
+    expect(await screen.findByText("Đã hủy lúc 22:58 ngày 01/12")).toBeTruthy();
+    expect(screen.queryByText("Chờ bạn duyệt")).toBeNull();
+  });
+
+  it("does not call an answer finished when one of its steps failed", async () => {
+    const payload = { ...answer("Lịch tuần này"), task_status: "done",
+                      steps: [{ id: 1, kind: "tool_call", title: "Đọc lịch Google", state: "failed", detail: "Google chưa kết nối" }] };
+    server(() => new Response("{}"), { pending: null, messages: [{ role: "user", text: "Đọc lịch" }, { role: "assistant", text: "Lịch tuần này", payload }] });
+    const { container } = render(<ChatPage />);
+    expect(await screen.findByText("Đã trả lời, có bước không thành công")).toBeTruthy();
+    expect(container.querySelector(".meta-check")).toBeNull();
+  });
+
+  it("goes past the sidebar to the card that waits", async () => {
+    server(() => new Response("{}"));
+    render(<ChatPage />);
+    await screen.findByRole("button", { name: "Cho phép một lần" });
+    fireEvent.click(screen.getByRole("button", { name: "Tới thẻ đang chờ bạn" }));
+    expect(document.activeElement?.className).toContain("chat-confirm");
+  });
+
   it("confirms with the button and sends the current draft only", async () => {
     const { posts } = server(body => new Response(JSON.stringify(
       body.control ? answer("Đã lưu lịch.") : answer("Câu trả lời"))));
@@ -143,6 +211,7 @@ describe("ChatPage", () => {
     typeAndSend("chốt");
     expect(await screen.findByText(/Ứng dụng gặp lỗi khi xử lý/)).toBeTruthy();
     expect(screen.getByText("chốt")).toBeTruthy();  // the question stays on screen
+    expect(screen.getByRole("button", { name: "Sao chép chi tiết lỗi" })).toBeTruthy();
     expect(posts[0]).toMatchObject({ question: "chốt", draft_id: "d1" });
     fail = false;
     fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
@@ -372,6 +441,37 @@ describe("ChatPage conversation list (F126)", () => {
     }
   });
 
+  it("puts a missing model first: its hint, a quiet Google line and a row in the status card", async () => {
+    const calls = listServer({ "/v1/chat/sessions": { sessions: [], has_more: false, next_offset: null },
+      "/v1/google/status?check=true": { configured: true, connected: false, expired: false },
+      "/v1/models/status": { router: true, ready: false, default_is_ollama: false, ollama: null } });
+    localStorage.setItem("bk-model-hint-hidden", "1");  // the row stays after the hint was hidden
+    const { container } = render(<ChatPage />);
+    await waitFor(() => expect(calls).toContain("GET /v1/models/status"));
+    const row = (await screen.findByText("Model trả lời")).closest("li")!;
+    expect(row.className).toBe("bad");
+    expect(within(row).getByRole("link", { name: "chưa có" }).getAttribute("href")).toBe("/settings/models");
+    const google = await screen.findByRole("link", { name: "Kết nối Google Calendar" });
+    expect(google.closest(".home-note")).toBeTruthy();
+    expect(container.querySelector(".home-notice")).toBeNull();
+  });
+
+  it("shows «Xuống cuối» to a student who scrolled up, and takes them back", async () => {
+    server(() => new Response("{}"));
+    const { container } = render(<ChatPage />);
+    await screen.findByText("Bản nháp mới");
+    const list = container.querySelector<HTMLElement>(".messages")!;
+    Object.defineProperties(list, { clientHeight: { value: 500 }, scrollHeight: { value: 2000 } });
+    list.scrollTop = 1500;
+    fireEvent.scroll(list);
+    expect(screen.queryByRole("button", { name: "Xuống cuối" })).toBeNull();
+    list.scrollTop = 600;
+    fireEvent.scroll(list);
+    fireEvent.click(screen.getByRole("button", { name: "Xuống cuối" }));
+    expect(list.scrollTop).toBe(1500);
+    expect(screen.queryByRole("button", { name: "Xuống cuối" })).toBeNull();
+  });
+
   it("deletes the open conversation after a confirm, starts a new one and refreshes the list", async () => {
     const calls = listServer({ "/v1/chat/sessions": { sessions: [{ id: SESSION, title: "Học phí" }, { id: OTHER, title: "Lịch thi" }],
                                                        has_more: false, next_offset: null } });
@@ -393,8 +493,19 @@ describe("ChatPage conversation list (F126)", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Xóa cuộc trò chuyện?" })).toBeNull());
     expect(calls.some(call => call.startsWith("DELETE"))).toBe(false);
     expect(localStorage.getItem("chat-session-id")).toBe(SESSION);
-    // both the avatar menu's list and the home page's «Gần đây» still show it
-    expect(screen.getAllByRole("button", { name: "Lịch thi" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Lịch thi" })).toHaveLength(1);  // the sidebar's list, also on the home page
+  });
+
+  it("keeps the unsent text with its conversation; text typed before any message goes to the next new one", async () => {
+    listServer({ "/v1/chat/sessions": { sessions: [{ id: OTHER, title: "Lịch thi" }], has_more: false, next_offset: null } });
+    render(<ChatPage />);
+    const box = () => screen.getByLabelText("Câu hỏi") as HTMLTextAreaElement;
+    expect((await screen.findByText(/Xin chào/)).tagName).toBe("H1");
+    fireEvent.change(box(), { target: { value: "câu hỏi viết dở" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Lịch thi" }));
+    await waitFor(() => expect(box().value).toBe(""));
+    fireEvent.click(screen.getByRole("button", { name: "Cuộc trò chuyện mới" }));
+    await waitFor(() => expect(box().value).toBe("câu hỏi viết dở"));
   });
 
   it("loads older conversations with Xem thêm", async () => {
@@ -530,6 +641,8 @@ describe("a failed model", () => {
     const link = screen.getAllByRole("link", { name: "Cài đặt model" }).find(item => item.closest("article.message"));
     expect(link?.getAttribute("href")).toBe("/settings/models");
     expect(link!.closest("article.message")!.className).toContain("message-error");
+    expect(screen.getByRole("link", { name: "Đổi model" }).getAttribute("href")).toBe("/settings/models");
+    expect(screen.getByRole("button", { name: "Thử lại" })).toBeTruthy();
     expect(document.querySelector(".turn-step.stopped")).toBeTruthy();  // stopped, not done
     expect(document.querySelector(".turn-step.done")).toBeNull();
   });

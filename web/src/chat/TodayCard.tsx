@@ -4,6 +4,7 @@
 // nothing says so with what to do, a part that fails says so with «Thử lại», and the others still show.
 import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
+import { weekdayOf } from "../cards/WeekPreview";
 import { EmptyState, LoadingState } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
 
@@ -16,7 +17,6 @@ type Part<T> = { value?: T; error?: string };
 const ZONE = "Asia/Ho_Chi_Minh";
 const UPCOMING = 3;
 const longDay = new Intl.DateTimeFormat("vi-VN", { timeZone: ZONE, weekday: "long", day: "2-digit", month: "2-digit" });
-const shortDay = new Intl.DateTimeFormat("vi-VN", { timeZone: ZONE, weekday: "short", day: "2-digit", month: "2-digit" });
 
 /** "2026-12-18": today in Hà Nội, whatever the computer's own zone. */
 export function todayIso(now = new Date()): string {
@@ -83,7 +83,7 @@ export function TodayCard({ onInsert, busy }: { onInsert: (text: string) => void
             : upcoming.length ? (
               <ul className="today-list">
                 {upcoming.map((item, index) => (
-                  <li key={index}><b>{shortDay.format(new Date(item.next_start))} {hour(item.next_start)}</b><span>{item.title}</span></li>
+                  <li key={index}><b>{weekdayOf(item.next_start)} {hour(item.next_start)}</b><span>{item.title}</span></li>
                 ))}
               </ul>
             ) : <EmptyState>Không có nhắc lịch nào trong 30 ngày tới.</EmptyState>}

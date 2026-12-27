@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { ActionOf, ActionType, AnsweredQuestion, AskUserAnswer, McpCallAnswer, WaitingQuestion } from "../api/chat";
+import type { ActionOf, ActionType, AnsweredQuestion, AskUserAnswer, ClosedDraft, McpCallAnswer, WaitingQuestion } from "../api/chat";
 
 /** What a card may do in the chat around it. */
 export type CardContext = {
@@ -7,6 +7,8 @@ export type CardContext = {
   live: boolean;
   /** The one draft that can still be confirmed in this conversation (null: none). */
   liveDraftId: string | null;
+  /** What became of the other drafts, by draft id: their cards keep it (none for conversations saved before it was recorded). */
+  closedDrafts?: Record<string, ClosedDraft>;
   /** The conversation the card is in (a sent email is noted in its history). */
   sessionId?: string;
   /** A question is being answered; buttons that send another one wait. */

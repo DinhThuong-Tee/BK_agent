@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mailtoHref } from "../api/studentRequests";
-import { ConfirmCard } from "./ConfirmCard";
+import type { ClosedDraft } from "../api/chat";
+import { closedLine, ConfirmCard } from "./ConfirmCard";
 import { ActionCard, CARDS } from "./registry";
 import type { CardContext } from "./types";
 
@@ -59,10 +60,10 @@ describe("QuickReplies", () => {
     expect((screen.getByRole("button", { name: "Xem lịch tuần này" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it("is closed when replayed from history", () => {
-    const context = ctx({ live: false });
-    render(<ActionCard action={action} ctx={context} />);
-    expect((screen.getByRole("button", { name: "Vẫn tạo" }) as HTMLButtonElement).disabled).toBe(true);
+  it("only says what was offered when replayed from history", () => {
+    render(<ActionCard action={action} ctx={ctx({ live: false })} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText(/^Đã gợi ý: .*Vẫn tạo/)).toBeTruthy();
   });
 });
 
@@ -74,7 +75,7 @@ describe("ConfirmCard", () => {
     const context = ctx();
     render(<ConfirmCard action={action} ctx={context} />);
     expect(screen.getByText(/còn 10 phút/)).toBeTruthy();
-    expect(screen.getByText("aaaaaaaaaaaa")).toBeTruthy();  // the draft's hash, shortened
+    expect(screen.getByText(/Chỉ đúng nội dung ở trên/).title).toContain("aaaaaaaaaaaa");  // the draft's hash, shortened
     expect(screen.queryByRole("button", { name: /Luôn cho phép/ })).toBeNull();  // decision Q3
     fireEvent.click(screen.getByRole("button", { name: "Xác nhận xóa (một lần)" }));
     expect(context.control).toHaveBeenCalledWith("confirm", action, "Xác nhận xóa (một lần)");
@@ -85,24 +86,23 @@ describe("ConfirmCard", () => {
     expect(screen.getByRole("button", { name: "Cho phép một lần" })).toBeTruthy();
   });
 
-  it("rejects with feedback (a message about the draft) or just cancels", () => {
+  it("takes a correction (a message about the draft), and cancels with one press", () => {
     const context = ctx();
     render(<ConfirmCard action={action} ctx={context} />);
-    fireEvent.click(screen.getByRole("button", { name: "Từ chối và góp ý" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sửa…" }));
     const send = screen.getByRole("button", { name: "Gửi góp ý" }) as HTMLButtonElement;
     expect(send.disabled).toBe(true);
     fireEvent.change(screen.getByLabelText("Góp ý cho bản nháp"), { target: { value: "đổi sang 15h" } });
     fireEvent.click(send);
     expect(context.ask).toHaveBeenCalledWith("đổi sang 15h");
     expect(context.control).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Từ chối và góp ý" }));
-    fireEvent.click(screen.getByRole("button", { name: "Chỉ hủy bản nháp" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hủy bản nháp" }));
     expect(context.control).toHaveBeenCalledWith("cancel", action, "Hủy");
   });
 
   it("locks the buttons only while the turn runs, so a failed press can be repeated (F074)", () => {
     const { rerender } = render(<ConfirmCard action={action} ctx={ctx({ busy: true })} />);
-    expect((screen.getByRole("button", { name: "Từ chối và góp ý" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "Sửa…" }) as HTMLButtonElement).disabled).toBe(true);
     rerender(<ConfirmCard action={action} ctx={ctx({ busy: false })} />);  // the turn failed; the draft is still current
     expect((screen.getByRole("button", { name: "Xác nhận xóa (một lần)" }) as HTMLButtonElement).disabled).toBe(false);
   });
@@ -111,6 +111,52 @@ describe("ConfirmCard", () => {
     render(<ConfirmCard action={action} ctx={ctx({ liveDraftId: "d2" })} />);
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.getByText(/đã được xử lý, thay thế hoặc hết hạn/)).toBeTruthy();
+  });
+
+  it("keeps what became of a closed draft, with its changes folded and nothing fetched", () => {
+    const fetch = vi.spyOn(globalThis, "fetch");
+    const at = new Date();
+    at.setHours(at.getHours(), 5, 0, 0);
+    const time = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+    const changes = [{ op: "add" as const, title: "Ôn Giải tích", start: "2026-12-28T19:00:00", end: "2026-12-28T21:00:00", weekly: false },
+                     { op: "add" as const, title: "Ôn Vật lý", start: "2026-12-29T19:00:00", end: "2026-12-29T21:00:00", weekly: false }];
+    const { container } = render(<ConfirmCard action={{ ...action, changes }} ctx={ctx({
+      live: false, liveDraftId: null, closedDrafts: { d1: { draft_id: "d1", status: "done", at: at.toISOString() } } })} />);
+    expect(screen.getByText(`Đã cho phép lúc ${time}`)).toBeTruthy();
+    expect(screen.getByText("2 thay đổi")).toBeTruthy();
+    expect(container.querySelector("details")!.open).toBe(false);
+    expect(screen.getByText("Ôn Vật lý")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("says each result in its own words, and that nothing was written only when nothing was allowed", () => {
+    const line = (status: ClosedDraft["status"]) => closedLine({ draft_id: "d1", status, at: "2026-12-01T15:58:00+00:00" });
+    expect(line("done")).toBe("Đã cho phép lúc 22:58 ngày 01/12");  // Vietnam time, with the day when it is not today
+    expect(line("unfinished")).toMatch(/^Đã cho phép lúc 22:58.*chưa làm xong/);
+    expect(line("unknown")).toMatch(/^Đã cho phép lúc 22:58.*chưa rõ kết quả/);
+    expect(line("cancelled")).toBe("Đã hủy lúc 22:58 ngày 01/12");
+    expect(line("expired")).toBe("Đã hết hạn, chưa ghi gì");
+    expect(line("replaced")).toBe("Đã thay bằng bản nháp khác, chưa ghi gì");
+    for (const status of ["done", "unfinished", "unknown", "cancelled"] as const) expect(line(status)).not.toMatch(/chưa ghi gì/);
+  });
+
+  it("gives buttons again to a draft that was put aside and is open once more", () => {
+    render(<ConfirmCard action={action} ctx={ctx({ closedDrafts: { d1: { draft_id: "d1", status: "replaced", at: "2026-12-01T15:58:00+00:00" } } })} />);
+    expect(screen.getByRole("button", { name: "Xác nhận xóa (một lần)" })).toBeTruthy();
+  });
+
+  it("says first what is written and where, when the server gives it", () => {
+    const { container, rerender } = render(<ConfirmCard action={{ ...action, effect: "Xóa 2 lịch khỏi lịch trên máy và Google Calendar" }} ctx={ctx()} />);
+    expect(container.querySelector(".chat-confirm > :first-child")!.textContent).toBe("Xóa 2 lịch khỏi lịch trên máy và Google Calendar, chỉ lần này");
+    rerender(<ConfirmCard action={action} ctx={ctx()} />);  // an answer saved before the field
+    expect(container.querySelector(".chat-confirm-effect")).toBeNull();
+  });
+
+  it("has one primary button, the one that allows", () => {
+    const { container } = render(<ConfirmCard action={action} ctx={ctx()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Sửa…" }));
+    expect([...container.querySelectorAll(".chat-action.primary")].map(button => button.textContent)).toEqual(["Xác nhận xóa (một lần)"]);
   });
 
   it("locks the buttons when the draft has expired", () => {

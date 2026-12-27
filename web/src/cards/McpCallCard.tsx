@@ -45,7 +45,7 @@ export const McpCallCard = memo(function McpCallCard({ action, ctx }: CardProps<
       {ctx.live && !answered && expired && <p className="chat-confirm-note">Yêu cầu đã hết hạn. Hãy hỏi lại.</p>}
       {open && (
         <div className="chat-confirm-actions">
-          <button type="button" className="chat-action chat-confirm-yes" disabled={ctx.busy}
+          <button type="button" className="chat-action primary chat-confirm-yes" disabled={ctx.busy}
                   onClick={() => answer(true, allowLabel)}>{allowLabel}</button>
           <button type="button" className="chat-action" disabled={ctx.busy} aria-expanded={rejecting}
                   onClick={() => setRejecting(value => !value)}>Từ chối và góp ý</button>

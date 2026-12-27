@@ -6,7 +6,7 @@ describe("shimmer", () => {
     expect(isBusyText("Đang tải…")).toBe(true);
     expect(isBusyText("Đang tải ảnh.png lên…")).toBe(true);
     expect(isBusyText("Đang bật")).toBe(false);
-    expect(isBusyText("Đang kết nối · 12 đoạn tài liệu")).toBe(false);
+    expect(isBusyText("Đang chờ")).toBe(false);
     expect(isBusyText("Đã lưu.")).toBe(false);
     expect(isBusyText("")).toBe(false);
     expect(isBusyText(undefined)).toBe(false);

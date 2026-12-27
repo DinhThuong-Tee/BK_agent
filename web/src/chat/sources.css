@@ -8,10 +8,13 @@
 
 .sources button.source-open { padding:0; border:0; background:none; font:inherit; font-weight:600; color:var(--ink); text-align:left; cursor:pointer; }
 .sources button.source-open:hover { text-decoration:underline; }
-.source-original { margin-left:6px; color:var(--muted); text-decoration:none; }
-.source-original:hover { color:var(--accent); }
+.source-original { display:inline-grid; place-items:center; min-width:28px; min-height:28px; margin-left:2px; border-radius:7px; color:var(--muted); text-decoration:none; }
+.source-original:hover { color:var(--accent); background:var(--hover); }
 .sources .source-sections { display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:3px; white-space:normal; }
-.source-section { max-width:100%; overflow:hidden; padding:1px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:transparent; font:inherit; font-size:12px; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+.source-section { max-width:100%; min-height:28px; overflow:hidden; padding:3px 11px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:transparent; font:inherit; font-size:12.5px; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+/* Điều khoản được dẫn, hiện sẵn dưới dòng «Nguồn» khi danh sách còn gập (Sources.tsx). */
+.sources-cited { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.sources-cited .source-more { border-style:dashed; }
 .source-section:hover { border-color:var(--line-strong, var(--line)); color:var(--ink); background:var(--hover); }
 .sources button:focus-visible, .source-original:focus-visible, .source-panel :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 

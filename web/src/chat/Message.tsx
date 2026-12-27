@@ -17,14 +17,15 @@ export type Turn =
   // pressed: the message of a card's button ("Cho phép một lần"), not typed.
   | { id: string; role: "user"; text: string; fresh?: boolean; pressed?: boolean }
   | { id: string; role: "assistant"; text: string; payload?: ChatAnswer; live: boolean }
-  | { id: string; role: "error"; text: string; retry?: ChatBody; stopped?: boolean }  // stopped: the student's Dừng, not a failure
+  // stopped: the student's Dừng, not a failure. report: what «Sao chép chi tiết lỗi» copies (chat/failure.ts).
+  | { id: string; role: "error"; text: string; retry?: ChatBody; stopped?: boolean; report?: string }
   | { id: string; role: "typing"; text: string; draft?: string; steps?: TurnStep[]; stopping?: boolean; fresh?: boolean };
 
 export const STATUSES: Record<string, string> = {
   done: "Đã hoàn tất", partial: "Đã xử lý một phần", needs_information: "Chờ bạn bổ sung", authentication_required: "Chờ xác thực",
   setup_required: "Cần thiết lập kết nối", configuration_required: "Chưa cấu hình thao tác cổng trường",
   unavailable: "Chưa thực hiện được", interrupted: "Cần kiểm tra lại tiến trình", waiting: "Đang chờ",
-  awaiting_confirmation: "Chờ bạn chốt bảng lịch", stopped: "Đã dừng",
+  awaiting_confirmation: "Chờ bạn duyệt", stopped: "Đã dừng",
 };
 
 const ICONS = {
@@ -54,6 +55,11 @@ function MessageTools({ text, meta, done, onAgain }: { text: string; meta: strin
       <span className="meta">{done && <span className="meta-check">{ICONS.done}</span>}{meta}</span>
     </div>
   );
+}
+
+function CopyReport({ report }: { report: string }) {
+  const [label, , copy] = useCopy(report, "Sao chép chi tiết lỗi");
+  return <button type="button" className="chat-action" onClick={copy}>{label}</button>;
 }
 
 function Frame({ role, className = "", beside, children }: {
@@ -103,8 +109,11 @@ export const Message = memo(function Message({ turn, ctx, onRetry, onEdit, onAga
       return (
         <Frame role="assistant" className={turn.stopped ? "message-error message-stopped" : "message-error"}>
           <div className="message-body" role={turn.stopped ? "status" : "alert"}><p>{turn.text}</p></div>
-          {turn.retry && (
-            <button type="button" className="chat-action" disabled={ctx.busy} onClick={() => onRetry(turn.retry!, turn.id)}>Thử lại</button>
+          {(turn.retry || turn.report) && (
+            <div className="message-error-actions">
+              {turn.retry && <button type="button" className="chat-action" disabled={ctx.busy} onClick={() => onRetry(turn.retry!, turn.id)}>Thử lại</button>}
+              {turn.report && <CopyReport report={turn.report} />}
+            </div>
           )}
         </Frame>
       );
@@ -122,22 +131,36 @@ function Answer({ turn, ctx, onAgain }: {
 }) {
   const payload = turn.payload;
   const links = useMemo(() => linkPolicy(payload), [payload]);
+  // An answer that asked for a decision says «Chờ bạn duyệt» only while its draft waits; the card then tells the result.
+  const draft = payload?.actions?.find(action => action.type === "confirm_draft");
+  const settled = payload?.task_status === "awaiting_confirmation" && draft?.type === "confirm_draft" && draft.draft_id !== ctx.liveDraftId;
   const cardCtx = useMemo(() => ({ ...ctx, live: turn.live }), [ctx, turn.live]);
+  const modelFailed = payload?.generated_by === "model-error";
+  // An answer written without something one of its steps could not read is not «Đã hoàn tất».
+  const short = payload?.task_status === "done" && (payload.steps ?? []).some(step => step.kind === "tool_call" && step.state === "failed");
+  const status = !payload?.task_status || settled ? "" : short ? "Đã trả lời, có bước không thành công"
+    : STATUSES[payload.task_status] ?? "Đang xử lý tác vụ";
   // A failed model (model_router.ModelFailed) is told like the other errors, so it does not read as an answer.
   return (
     // is-live: an answer of this visit, so its cards and ✓ animate in; one opened from the history does not move.
-    <Frame role="assistant" className={`${payload?.generated_by === "model-error" ? "message-error" : ""}${turn.live ? " is-live" : ""}`}>
+    <Frame role="assistant" className={`${modelFailed ? "message-error" : ""}${turn.live ? " is-live" : ""}`}>
+      {/* The steps stay where they ran, above the answer: they do not jump when it is done. */}
+      {payload?.steps?.length ? <SavedSteps steps={payload.steps} traceUrl={payload.trace_url} live={turn.live} onAgain={modelFailed ? undefined : onAgain} /> : null}
       {/* A question card shows the questions itself: their words stay in the answer for the copy and the history. */}
       {!payload?.actions?.some(action => action.type === "ask_user") &&
         <div className="message-body"><Markdown text={turn.text} links={links} /></div>}
       {payload && <>
-        {payload.steps?.length ? <SavedSteps steps={payload.steps} traceUrl={payload.trace_url} /> : null}
         <Sources citations={payload.citations ?? NO_CITATIONS} />
-        {payload.retrieval?.graph && <p className="meta">Nội dung GraphRAG chưa có nguồn kiểm chứng riêng.</p>}
+        {payload.retrieval?.graph && <p className="meta">Phần này do máy tổng hợp từ nhiều văn bản, chưa có điều khoản cụ thể để đối chiếu.</p>}
+        {modelFailed && (
+          <div className="message-error-actions">
+            {onAgain && <button type="button" className="chat-action" onClick={onAgain}>Thử lại</button>}
+            <a className="chat-action" href="/settings/models">Đổi model</a>
+          </div>
+        )}
         {(payload.actions ?? []).map((action, index) => <ActionCard key={index} action={action} ctx={cardCtx} />)}
         {/* The answering source (payload.answered_by) is not shown under the answer (owner, 2026-11-30). */}
-        <MessageTools text={turn.text} onAgain={onAgain} done={payload.task_status === "done"}
-                      meta={payload.task_status ? STATUSES[payload.task_status] ?? "Đang xử lý tác vụ" : ""} />
+        <MessageTools text={turn.text} onAgain={modelFailed ? undefined : onAgain} done={payload.task_status === "done" && !short} meta={status} />
       </>}
     </Frame>
   );

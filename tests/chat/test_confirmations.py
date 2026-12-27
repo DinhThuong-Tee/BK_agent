@@ -108,6 +108,85 @@ class ButtonConfirmationTests(unittest.TestCase):
         remove.assert_not_called()
         self.assertIn("hết hạn", result.answer)
 
+    # The card keeps what became of its draft (web/src/cards/ConfirmCard.tsx), also in the reopened conversation.
+    def closed(self, result):
+        saved = chat_store.transcript(str(self.session))[-1]["payload"]["closed_draft"]
+        shown = result.closed_draft.model_dump() if result.closed_draft else None
+        self.assertEqual(saved, shown)
+        return shown
+
+    def test_an_allowed_draft_is_recorded_with_the_time_it_was_allowed(self):
+        action = self.draft()
+        deleted = [{"id": "remote-1", "title": "Viết báo cáo", "status": "deleted"}]
+        with patch.object(google_calendar, "remove_calendar_events", return_value=deleted):
+            result, _ = self.say("Cho phép một lần", control="confirm", draft_id=action["draft_id"], draft_hash=action["draft_hash"])
+        self.assertEqual(self.closed(result), {"draft_id": action["draft_id"], "status": "done", "at": NOW.isoformat()})
+
+    def test_a_write_that_breaks_off_is_recorded_as_unknown_not_done(self):
+        action = self.draft()
+        with patch.object(google_calendar, "remove_calendar_events", side_effect=RuntimeError("mất mạng")):
+            result, _ = self.say("Cho phép một lần", control="confirm", draft_id=action["draft_id"], draft_hash=action["draft_hash"])
+        self.assertEqual(result.task_status, "interrupted")
+        self.assertEqual(self.closed(result)["status"], "unknown")
+
+    def test_cancelled_expired_and_replaced_drafts_are_recorded_and_a_waiting_one_is_not(self):
+        action = self.draft()
+        kept, _ = self.say("Xác nhận", control="confirm", draft_id=action["draft_id"], draft_hash="0" * 64)
+        self.assertIsNone(self.closed(kept))  # refused: the draft still waits
+        cancelled, _ = self.say("Hủy", control="cancel", draft_id=action["draft_id"])
+        self.assertEqual(self.closed(cancelled), {"draft_id": action["draft_id"], "status": "cancelled", "at": NOW.isoformat()})
+
+        old = self.draft()
+        replaced, _ = self.say("Xóa lịch báo cáo", {"action": "calendar_delete", "query": "báo cáo"})
+        self.assertEqual(self.closed(replaced), {"draft_id": old["draft_id"], "status": "replaced", "at": NOW.isoformat()})
+
+        waiting = next(item for item in replaced.actions if item["type"] == "confirm_draft")
+        with patch("app.core.tasks.task_agent.now_local", return_value=NOW + timedelta(minutes=16)):
+            expired, _ = self.say("Hủy", control="cancel", draft_id=waiting["draft_id"])
+        self.assertEqual(self.closed(expired)["status"], "expired")
+
+
+def test_what_a_turn_did_to_the_open_draft():
+    def outcome(task, change, action, task_status):
+        state = {"pending": {"id": "d1", "expires_at": (NOW + timedelta(minutes=5)).isoformat(), **task}}
+        opened = confirmations.open_draft(state, NOW)
+        change(state)
+        closed = confirmations.closed_draft(opened, state, action, task_status, NOW)
+        return closed and (closed["status"], closed["at"])
+
+    waiting, allowed = {"awaiting_confirmation": True}, {"confirmed": True, "confirmed_at": "2026-10-22T09:50:00+07:00"}
+    now = NOW.isoformat()
+
+    def allow(state):
+        state["pending"].update(confirmed=True, confirmed_at=now)
+
+    def finish(state):
+        allow(state)
+        state["pending"] = None
+
+    def follow(state):
+        allow(state)
+        state["pending"] = {"id": "d2", "awaiting_confirmation": True}
+
+    def replace(state):
+        state["pending"] = {"id": "d2", "awaiting_confirmation": True}
+
+    def drop(state):
+        state["pending"] = None
+
+    assert outcome({}, drop, "agent_run", "done") is None                        # no card was shown for it
+    assert outcome(waiting, lambda state: None, "agent_run", "done") is None      # still waiting
+    assert outcome(waiting, finish, "confirm", "done") == ("done", now)
+    assert outcome(waiting, finish, "confirm", "needs_information") == ("unfinished", now)
+    assert outcome(waiting, finish, "confirm", "interrupted") == ("unknown", now)  # the portal stopped answering
+    assert outcome(waiting, allow, "confirm", "authentication_required") == ("unfinished", now)
+    assert outcome(waiting, follow, "confirm", "awaiting_confirmation") == ("done", now)  # classes cancelled, then their calendar
+    assert outcome(waiting, replace, "agent_run", "awaiting_confirmation") == ("replaced", now)
+    assert outcome(waiting, drop, "confirm", "needs_information") == ("expired", now)
+    # Allowed in an earlier turn and waiting for a sign-in: going on keeps that time; other work leaves its record.
+    assert outcome(allowed, drop, "resume", "done") == ("done", allowed["confirmed_at"])
+    assert outcome(allowed, replace, "agent_run", "awaiting_confirmation") is None
+
 
 def test_replacing_a_saved_fact_needs_the_typed_phrase_or_the_bound_button():
     pending = {"id": "d1", "intent": {"action": "index_document"}, "graph_conflict": True}
@@ -155,7 +234,7 @@ def test_a_draft_names_the_card_buttons_not_typed_words():
     deleting = confirmations.confirm_action({"id": "d1", "intent": {"action": "calendar_delete"}}, NOW)
     text = "Sẽ xóa 2 mục.\nNhắn 'chốt' để xác nhận xóa, hoặc 'hủy' để giữ lịch."
     assert confirmations.button_wording(text, deleting) == (
-        "Sẽ xóa 2 mục.\nBấm «Xác nhận xóa (một lần)» bên dưới để xác nhận xóa, hoặc «Từ chối và góp ý» để giữ lịch.")
+        "Sẽ xóa 2 mục.\nBấm «Xác nhận xóa (một lần)» bên dưới để xác nhận xóa, hoặc «Hủy bản nháp» để giữ lịch.")
     saving = confirmations.confirm_action({"id": "d2", "intent": {"action": "calendar_add"}}, NOW)
     assert confirmations.button_wording("Bảng.\nNhắn 'chốt lịch' để lưu, hoặc gửi chỉnh sửa.", saving) == (
         "Bảng.\nBấm «Cho phép một lần» bên dưới để lưu, hoặc gửi chỉnh sửa.")
@@ -164,6 +243,36 @@ def test_a_draft_names_the_card_buttons_not_typed_words():
     replacing = confirmations.confirm_action({"id": "d3", "intent": {"action": "index_document"}, "graph_conflict": [1]}, NOW)
     assert confirmations.button_wording("Thay thế (cần nhắn 'chốt thay thế'):\n• MI1110", replacing) == (
         "Thay thế (bấm «Chốt thay thế (một lần)» bên dưới):\n• MI1110")
+
+
+def test_a_series_says_its_end_and_count_as_the_preview_does():
+    from app.skill_runtime.personal_calendar import calendar_preview
+    event = {"id": "e1", "title": "Họp", "day": "2026-10-30", "start": "10:30:00", "end": "11:00:00",
+             "recurrence": ["RRULE:FREQ=WEEKLY;BYDAY=TU,FR;UNTIL=20261231T165959Z"],
+             "excluded_starts": ["2026-11-06T10:30:00+07:00"]}
+    change = confirmations.draft_changes({"id": "d1", "intent": {"action": "calendar_add"}, "prepared": [event]})[0]
+    assert change["until"] == "2026-12-31"
+    assert f": {change['count']} buổi, đến 31/12/2026." in calendar_preview.series_counts([event])
+
+
+def test_the_card_says_what_is_written_and_where():
+    def effect(action, **pending):
+        extra = pending.pop("intent", {})
+        return confirmations.effect({"id": "d", "intent": {"action": action, **extra}, **pending})
+    local, copied = {"id": "a", "title": "A"}, {"id": "b", "title": "B", "google_copy": True}
+    assert effect("calendar_add", prepared=[local]) == "Ghi 1 lịch vào lịch trên máy"
+    assert effect("calendar_add", prepared=[local, copied]) == "Ghi 2 lịch vào lịch trên máy và Google Calendar"
+    assert effect("calendar_add", intent={"calendar_provider": "google"}, prepared=[local]) == "Ghi 1 lịch vào Google Calendar"
+    assert effect("calendar_update", prepared=[copied]) == "Sửa lịch này trong lịch trên máy và Google Calendar"
+    assert effect("calendar_delete", delete_targets=[local]) == "Xóa 1 lịch khỏi lịch trên máy"
+    assert effect("calendar_delete", delete_targets=[local], google_targets=[copied], touches_google=True) == (
+        "Xóa 2 lịch khỏi lịch trên máy và Google Calendar")
+    assert effect("calendar_delete", intent={"calendar_provider": "google"}, delete_targets=[REMOTE]) == "Xóa 1 lịch khỏi Google Calendar"
+    assert effect("calendar_update", class_refresh=[{"before": {}, "after": copied}]) == (
+        "Sửa 1 lịch nhắc của lớp trong lịch trên máy và Google Calendar")
+    assert effect("class_register", selection=[1]) == "Gửi yêu cầu đăng ký lớp trên cổng QLĐT của trường"
+    assert effect("course_register", intent={"registration_operation": "cancel"}) == "Gửi yêu cầu hủy học phần trên ctt-sis của trường"
+    assert effect("advisory") is None  # unknown: the card says nothing rather than guess
 
 
 def test_a_calendar_draft_lists_its_changes_for_the_card():
@@ -178,4 +287,10 @@ def test_a_calendar_draft_lists_its_changes_for_the_card():
     assert confirmations.draft_changes(deleting) == [{"op": "delete", "title": "Viết báo cáo",
                                                       "start": "2026-10-23T14:00:00+07:00", "end": None, "weekly": False}]
     assert confirmations.draft_changes({"id": "d3", "intent": {"action": "class_register"}}) == []
+    # One time of a series goes: the card must not say «hằng tuần»; the whole series, it says when it ends.
+    weekly = {**REMOTE, "recurrence": ["RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261231T165959Z"]}
+    once = confirmations.draft_changes({"id": "d4", "intent": {"action": "calendar_delete"}, "delete_targets": [weekly]})[0]
+    assert once["weekly"] is False and "until" not in once
+    series = confirmations.draft_changes({"id": "d5", "intent": {"action": "calendar_delete", "delete_series": True}, "delete_targets": [weekly]})[0]
+    assert (series["weekly"], series["until"], "count" in series) == (True, "2026-12-31", False)
     assert TypeAdapter(ChatAction).validate_python(action).changes[0].weekly is True  # the published schema takes it

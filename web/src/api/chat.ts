@@ -1,6 +1,6 @@
 // The chat endpoints and their types. Answer and action types come from the server's OpenAPI schema
 // (npm run gen:api), so a new action type on the server fails the type check until it has a card.
-import { api, ApiError, json, messageFor, NETWORK } from "./client";
+import { api, ApiError, apiError, json, NETWORK } from "./client";
 import type { components } from "./schema";
 
 type Schemas = components["schemas"];
@@ -13,6 +13,8 @@ export type Citation = Schemas["Citation"];
 export type TurnStep = Schemas["TurnStep"];
 /** One calendar event a draft adds, changes or deletes (app/agent/confirmations.draft_changes). */
 export type DraftChange = Schemas["DraftChange"];
+/** What became of a draft, told by the answer that closed it (app/agent/confirmations.closed_draft). */
+export type ClosedDraft = Schemas["ClosedDraft"];
 
 export type ChatBody = {
   question: string;
@@ -108,7 +110,7 @@ export async function streamChat(body: ChatBody, { onStatus, onText, onStep }: S
   if (!response.ok || !response.body) {  // refused before streaming started (invalid body, foreign origin, …)
     let detail: unknown;
     try { detail = (JSON.parse(await response.text()) as { detail?: unknown }).detail; } catch { detail = undefined; }
-    throw new ApiError(messageFor(response.status, detail), response.status);
+    throw apiError(response.status, detail);
   }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -130,7 +132,7 @@ export async function streamChat(body: ChatBody, { onStatus, onText, onStep }: S
           onText?.(text);
         }
         else if (event === "final") return payload as ChatAnswer;
-        else if (event === "error") throw new ApiError(messageFor(payload.status ?? 500, payload.detail), payload.status ?? 500);
+        else if (event === "error") throw apiError(payload.status ?? 500, payload.detail);
       }
     }
   } catch (error) {

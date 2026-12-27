@@ -19,6 +19,16 @@ describe("SearchDialog", () => {
     expect(screen.queryByRole("listbox")).toBeNull();  // a plain list of buttons (F080)
   });
 
+  it("finds a title typed without accents, in any word order", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(
+      '{"sessions": [{"id": "s1", "title": "Điều kiện xét tốt nghiệp"}, {"id": "s2", "title": "Học phí"}]}'));
+    render(<SearchDialog open onClose={vi.fn()} onOpen={vi.fn()} />);
+    await screen.findByRole("button", { name: "Học phí" });
+    fireEvent.change(screen.getByLabelText("Tìm cuộc trò chuyện", { selector: "input" }), { target: { value: "tot nghiep dieu kien" } });
+    expect(screen.getByRole("button", { name: "Điều kiện xét tốt nghiệp" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Học phí" })).toBeNull();
+  });
+
   it("lists only the project's conversations in a project chat (F031)", async () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response('{"sessions": []}'));
     render(<SearchDialog open projectId="p1" onClose={vi.fn()} onOpen={vi.fn()} />);
@@ -60,6 +70,20 @@ describe("SearchDialog delete and paging (F126)", () => {
     expect(await screen.findByText(/Chưa xóa được cuộc trò chuyện: Cuộc trò chuyện đang xử lý/)).toBeTruthy();
     expect(onDeleted).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Học phí" })).toBeTruthy();
+  });
+
+  it("searches the older pages too once something is typed", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async input => {
+      const offset = Number(new URLSearchParams(String(input).split("?")[1]).get("offset") ?? 0);
+      return new Response(JSON.stringify({ sessions: [{ id: `s${offset}`, title: offset === 100 ? "Học bổng năm ngoái" : `Câu ${offset}` }],
+                                           has_more: offset < 100, next_offset: offset < 100 ? offset + 50 : null }));
+    });
+    render(<SearchDialog open onClose={vi.fn()} onOpen={vi.fn()} />);
+    await screen.findByRole("button", { name: "Câu 0" });
+    fireEvent.change(screen.getByLabelText("Tìm cuộc trò chuyện", { selector: "input" }), { target: { value: "hoc bong" } });
+    expect(screen.queryByText("Không có cuộc trò chuyện phù hợp")).toBeNull();  // still looking
+    expect(await screen.findByRole("button", { name: "Học bổng năm ngoái" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Xem thêm/ })).toBeNull();
   });
 
   it("loads the next page with Xem thêm", async () => {

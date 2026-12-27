@@ -377,6 +377,10 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                         event['google_etag'] = existing_target['google_etag']  # an edit made on Google is seen
             if not task.get('prepared'):
                 task['prepared'] = events
+                if updating:  # the time it had, for the confirm card (confirmations.draft_changes); not part of the hash
+                    task['before'] = {key: existing_target.get(key) for key in ('day', 'end_day', 'start', 'end')}
+                    if one:
+                        task['before'].update(day=one[:10], end_day=None)
             events = task['prepared']
             self.google_since_draft(task, events)
             check = private_graph.check_schedule_conflicts(events)
@@ -504,6 +508,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
             # The same name on Google that is not a copy of these: deleted in the same 'chốt'.
             extra, unread = ([], '') if intent.target_index else self.google_only_matches(begin, finish, intent.query, matches, series)
             task['google_targets'] = extra
+            task['touches_google'] = bool(google_note or extra)  # what the confirm card says (confirmations.effect)
             google_note += ('\nVà xóa trên Google Calendar (lịch chỉ có trên Google):\n{google}'
                             '\nXóa trên Google không hoàn tác được từ ứng dụng.' if extra else '') + unread
             # Titles from Google are not the student's: never clickable (links=[], #23).

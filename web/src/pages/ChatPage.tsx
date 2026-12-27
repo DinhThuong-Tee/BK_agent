@@ -8,23 +8,26 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import {
   DELETE_CHAT, deleteQuestion, deleteSession, health, labelSession, listSessionPage, loadHistory, mergeSessions, mergeStep, STOPPED, stopChat,
   uploadAttachment,
-  type AnsweredQuestion, type ChatAnswer, type ChatBody, type Compaction, type HistoryEntry, type Session, type TurnStep, type WaitingQuestion,
+  type AnsweredQuestion, type ChatAnswer, type ChatBody, type ClosedDraft, type Compaction, type HistoryEntry, type Session, type TurnStep, type WaitingQuestion,
 } from "../api/chat";
 import { getProject, type Project } from "../api/projects";
 import type { CardContext } from "../cards/types";
 import { CompactionDivider } from "../chat/CompactionDivider";
 import { questionToRepeat } from "../chat/again";
-import { Composer, type ComposerHandle } from "../chat/Composer";
+import { Composer, TASKS, type ComposerHandle } from "../chat/Composer";
 import { ConversationList } from "../chat/ConversationList";
+import { failureOf } from "../chat/failure";
+import { useFollow } from "../chat/follow";
 import { Message, type Turn } from "../chat/Message";
-import { ModelHint } from "../chat/ModelHint";
+import { ModelHint, type Readiness } from "../chat/ModelHint";
 import { AUTO, ModelPicker, type ModelChoices } from "../chat/ModelPicker";
 import { api } from "../api/client";
 import { runChat } from "../chat/runs";
-import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestion } from "../chat/session";
+import { chooseSession, currentSession, newId, pendingRequest, takeLaunchQuestion, unsentText } from "../chat/session";
+import { stepLabel } from "../chat/Steps";
 import { TodayCard } from "../chat/TodayCard";
-import { EmptyState } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
+import { onMenuKey, useMenu } from "../layout/menu";
 import { Shell } from "../layout/Shell";
 import { SurfaceSwitch } from "../layout/SurfaceSwitch";
 import { NAME_KEY, store } from "../layout/storage";
@@ -32,25 +35,14 @@ import { askConfirm, askText, showToast } from "../layout/popup";
 import { busyClass } from "../layout/shimmer";
 
 const THINKING = "Đang suy nghĩ…";
-const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lịch cá nhân của tôi tuần này", "Soạn đơn xin phúc tra điểm"];
-// The home page's «Việc nhanh»: each puts the start of a request in the box (same prefixes as the composer's "+" menu).
-const QUICK_TASKS = [
-  { prompt: "Soạn đơn/email: ", title: "Soạn đơn / email", hint: "Chọn mẫu, điền thông tin và xem bản nháp trước khi gửi" },
-  { prompt: "Tạo lịch cá nhân: ", title: "Tạo lịch cá nhân", hint: "Lưu trên máy, nhắc hẹn qua Google Calendar" },
-  { prompt: "Đăng ký học phần theo mã học phần: ", title: "Đăng ký học phần", hint: "Cung cấp mã học phần và học kỳ" },
-];
-const HOME_RECENT = 4;
+// Under the home page's box, one row: questions to try, then work to ask for (the first of the composer's "+" menu).
+const SUGGESTIONS = ["Điều kiện xét tốt nghiệp là gì?", "Đọc lịch cá nhân của tôi tuần này"];
+const HOME_TASKS = TASKS.slice(0, 3);
+const count = new Intl.NumberFormat("vi-VN");
 /** Turns of a loaded history rendered at first; MORE more each time the student scrolls near the top. */
 export const WINDOW = 60;
 export const MORE = 40;
 const REVEAL_AT = 200;  // px from the top of the list
-const NOTICE_ICON = (
-  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M10 3.2 17.5 16H2.5Z" /><path d="M10 8.3v3.6M10 14h.01" />
-  </svg>
-);
-/** Opens the shell's conversation search, as Ctrl+K does (layout/Shell.tsx listens on the document). */
-const openSearch = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, cancelable: true }));
 const BOT_TOKEN = /\b[0-9]{5,20}:[A-Za-z0-9_-]{20,100}\b/;
 const PASSWORD = /(?:mật khẩu|mat khau|password|passwd)\s*[:=]/i;
 const MAIL_RESULT: Record<string, string> = {
@@ -72,6 +64,12 @@ export function draftOf(answer: ChatAnswer | undefined): string | null {
 export function questionOf(answer: ChatAnswer | undefined): WaitingQuestion | null {
   const action = (answer?.actions ?? []).find(item => item.type === "ask_user");
   return action && action.type === "ask_user" ? { question_id: action.question_id, expires_at: action.expires_at, expired: false } : null;
+}
+
+/** What became of each draft of a loaded conversation, by draft id: the last answer that says so counts (a draft allowed
+ *  before a sign-in is finished by a later turn). */
+export function closedOf(entries: HistoryEntry[]): Record<string, ClosedDraft> {
+  return Object.fromEntries(entries.flatMap(entry => entry.payload?.closed_draft ? [[entry.payload.closed_draft.draft_id, entry.payload.closed_draft]] : []));
 }
 
 function historyTurns(entries: HistoryEntry[]): Turn[] {
@@ -99,10 +97,11 @@ export function ChatPage() {
   // The oldest turns of a long history are not rendered until the student scrolls up to them (WINDOW, then MORE at a
   // time). Turns already shown stay mounted, so a card's state (a mail being edited) is never lost.
   const [hidden, setHidden] = useState(0);
-  /** The «Đã tóm tắt ngữ cảnh» divider: before turn number ``turn`` of the loaded history. */
+  /** The «BK-Agent đã tóm tắt … tin cũ» divider: before turn number ``turn`` of the loaded history. */
   const [compaction, setCompaction] = useState<(Compaction & { turn: number }) | null>(null);
   const revealFrom = useRef<number | null>(null);  // distance from the bottom to keep while earlier turns appear
   const [liveDraftId, setLiveDraftId] = useState<string | null>(null);
+  const [closedDrafts, setClosedDrafts] = useState<Record<string, ClosedDraft>>({});  // what the closed cards say
   // The agent's question card that still waits (cards/AskUserCard.tsx) and how the last ones closed (GET …/messages).
   const [liveQuestion, setLiveQuestion] = useState<WaitingQuestion | null>(null);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<string, AnsweredQuestion>>({});
@@ -112,10 +111,12 @@ export function ChatPage() {
   const [sessionsNext, setSessionsNext] = useState<number | null>(null);  // offset of the next page, null: none
   const [loadingMore, setLoadingMore] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
-  const [healthText, setHealthText] = useState<{ text: string; error?: boolean; documents?: number }>({ text: "Đang kiểm tra hệ thống…" });
+  const [healthText, setHealthText] = useState<{ text: string; hint?: string; error?: boolean; documents?: number }>({ text: "Đang kiểm tra hệ thống…" });
   // Google Calendar on the home card: shown once connected, and still shown when its session expired; never connected → hidden.
   const [google, setGoogle] = useState<{ connected: boolean; expired?: boolean } | null>(null);
-  const [titleMenu, setTitleMenu] = useState(false);
+  const [modelStatus, setModelStatus] = useState<Readiness | null>(null);  // read by the home page's ModelHint
+  const titleMenu = useMenu();
+  const closeTitleMenu = titleMenu.close;
   const [copyLabel, setCopyLabel] = useState("Sao chép cuộc trò chuyện");
   const [announcement, setAnnouncement] = useState("");
   const busyRef = useRef(false);
@@ -124,9 +125,13 @@ export function ChatPage() {
   const sessionRef = useRef(sessionId);
   const draftRef = useRef(liveDraftId);
   const questionRef = useRef(liveQuestion);
+  const emptyRef = useRef(false);  // no message in this conversation yet
   const counter = useRef(0);
   const messages = useRef<HTMLDivElement>(null);
+  const { away, track, toBottom, toTurn, settle, follow } = useFollow(messages);
   const backTo = useRef(lastPlace?.sessionId === sessionId ? lastPlace.fromBottom : 0);
+  const returned = useRef(lastPlace?.sessionId === sessionId);  // back from another page, to where they were reading
+  const opening = useRef(true);  // the next turns to show are a conversation just opened, not one come back to
   const composer = useRef<ComposerHandle>(null);
   const started = useRef(false);
   const touched = useRef(false);  // something was shown in this conversation before its history arrived
@@ -140,13 +145,15 @@ export function ChatPage() {
   sessionRef.current = sessionId;
   draftRef.current = liveDraftId;
   questionRef.current = liveQuestion;
+  emptyRef.current = historyReady && !turns.length;
 
   const nextId = () => `t${++counter.current}`;
   const push = (...added: Turn[]) => { touched.current = true; setTurns(current => [...current, ...added]); };
   const notice = useCallback((text: string) => {
     touched.current = true;
+    follow();
     setTurns(current => [...current, { id: `t${++counter.current}`, role: "assistant", text, live: true }]);
-  }, []);
+  }, [follow]);
 
   // The first page (50, newest activity first); older ones come with "Xem thêm".
   const refreshSessions = useCallback(() => listSessionPage(projectId)
@@ -192,17 +199,21 @@ export function ChatPage() {
     }
     busyRef.current = true;
     setBusy(true);
-    setTitleMenu(false);
+    closeTitleMenu();
     const session = sessionRef.current;
     const typing = nextId();
+    if (!replay || !returned.current) follow();  // a stream picked up again on returning to the page leaves the student where they were reading
     if ((!replay || echo) && !resume) push({ id: nextId(), role: "user", text: question + (file ? `\n[Tệp: ${file.name}]` : ""), fresh: true, pressed: Boolean(control) });
     // "Đang suy nghĩ…" until the first step arrives; each step then shows as it starts, named by the server from what
     // this turn does ("Tra cứu quy chế sinh viên: “…”"), not a fixed sentence (owner, 2026-11-30).
     push({ id: typing, role: "typing", text: file ? "Đang đọc nội dung ảnh/tệp…" : THINKING, fresh: true });
     const setTyping = (text: string) => setTurns(current => current.map(turn => (turn.id === typing ? { ...turn, text } : turn)));
     const setDraft = (draft: string) => setTurns(current => current.map(turn => (turn.id === typing ? { ...turn, draft } : turn)));
-    const onStep = (step: TurnStep) => setTurns(current => current.map(turn =>
-      (turn.id === typing && turn.role === "typing" ? { ...turn, steps: mergeStep(turn.steps ?? [], step) } : turn)));
+    const onStep = (step: TurnStep) => {
+      setTurns(current => current.map(turn =>
+        (turn.id === typing && turn.role === "typing" ? { ...turn, steps: mergeStep(turn.steps ?? [], step) } : turn)));
+      if (step.state === "running" && sessionRef.current === session) setAnnouncement(`Bước ${step.id}: ${stepLabel(step)}`);
+    };
     const draft = draftRef.current;
     const body: ChatBody = replay ?? {
       question, session_id: session, request_id: newId(),
@@ -249,6 +260,8 @@ export function ChatPage() {
       setTurns(current => current.filter(turn => turn.id !== typing)
         .concat({ id: nextId(), role: "assistant", text: answer.answer, payload: answer, live: true }));
       setLiveDraftId(draftOf(answer));
+      const closed = answer.closed_draft;
+      if (closed) setClosedDrafts(current => ({ ...current, [closed.draft_id]: closed }));
       const asked = questionOf(answer);
       if (asked) setLiveQuestion(asked);
       else if (questionRef.current || body.ask_user) refreshQuestions(session);
@@ -258,12 +271,14 @@ export function ChatPage() {
       pendingRequest.clear(projectId, body.request_id);
       const sent = uploaded || !file;  // an upload that failed keeps the file in the box instead of a retry
       const stopped = (error as Error).message === STOPPED || controller.signal.aborted;
+      const failure = failureOf(error as Error, body.request_id);
       const message = stopped && !sent ? "Đã dừng tải tệp lên; tệp và câu hỏi vẫn nằm trong ô soạn tin."
         : stopped
         ? "Đã dừng chờ. BK-Agent có thể vẫn đang xử lý; nếu xong, câu trả lời có trong cuộc trò chuyện này khi bạn mở lại."
-        : `${(error as Error).message}${sent ? " Bấm “Thử lại” (yêu cầu không bị làm hai lần) hoặc nhắn “tiếp tục” để kiểm tra." : ""}`;
+        : sent ? failure.text : (error as Error).message;
       setTurns(current => current.filter(turn => turn.id !== typing).concat({
-        id: nextId(), role: "error", retry: sent && !stopped && !body.ask_user ? body : undefined, text: message, stopped,
+        id: nextId(), role: "error", retry: sent && !stopped && failure.retry && !body.ask_user ? body : undefined, text: message, stopped,
+        report: sent && !stopped ? failure.report : undefined,
       }));
       if (body.ask_user) refreshQuestions(session);  // a refused answer: the card opens again if it still waits
     } finally {
@@ -271,10 +286,12 @@ export function ChatPage() {
       stopCurrent.current = null;
       busyRef.current = false;
       setBusy(false);
-      composer.current?.focus();
+      // Back to the box, unless the student went on elsewhere meanwhile (a pressed button that is gone leaves the body).
+      const at = document.activeElement;
+      if (!at || at === document.body || at.closest(".composer")) composer.current?.focus();
     }
     return uploaded;
-  }, [notice, projectId, refreshSessions, refreshQuestions]);
+  }, [closeTitleMenu, follow, notice, projectId, refreshSessions, refreshQuestions]);
 
   // Load the conversation; on the first load also act on what brought the student here (OAuth return, a request
   // interrupted by a reload, the question typed on the project page).
@@ -292,7 +309,10 @@ export function ChatPage() {
     setHidden(0);
     setHistoryReady(false);
     touched.current = false;
+    opening.current = !returned.current;
+    follow();
     setLiveDraftId(null);
+    setClosedDrafts({});
     setLiveQuestion(null);
     setAnsweredQuestions({});
     setCompaction(null);
@@ -305,6 +325,7 @@ export function ChatPage() {
       // History that arrives after the student already sent something goes before it, never over it.
       const earlier = historyTurns(data.messages);
       setTurns(shown => [...earlier, ...shown]);
+      setClosedDrafts(shown => ({ ...closedOf(data.messages), ...shown }));
       const folded = data.compaction?.folded ?? 0;
       setCompaction(data.compaction && folded > 0 && folded < data.messages.length
         ? { ...data.compaction, turn: historyTurns(data.messages.slice(0, folded)).length } : null);
@@ -339,12 +360,14 @@ export function ChatPage() {
       else if (launch) ask(launch);
     });
     return () => { current = false; };
-  }, [sessionId, projectId, ask, notice]);
+  }, [sessionId, projectId, ask, notice, follow]);
 
   useEffect(() => {
     refreshSessions();
-    health().then(data => setHealthText({ text: `Đang kết nối · ${data.documents} đoạn tài liệu`, documents: data.documents }))
-      .catch(() => setHealthText({ text: "Không kết nối được ứng dụng local", error: true }));
+    health().then(data => setHealthText(data.documents
+      ? { text: `Sẵn sàng · ${count.format(data.documents)} đoạn quy chế`, documents: data.documents }
+      : { text: "Chưa có dữ liệu quy chế", error: true, documents: 0 }))
+      .catch(() => setHealthText({ text: "Mất kết nối", hint: "Không kết nối được tới BK-Agent trên máy", error: true }));
     // check=true as on the connections page: an old session is refreshed now, so a dead one shows as expired.
     api<{ connected: boolean; expired?: boolean }>("/v1/google/status?check=true").then(setGoogle).catch(() => setGoogle(null));
     if (projectId) {
@@ -354,11 +377,15 @@ export function ChatPage() {
   }, [projectId, refreshSessions, notice]);
 
   useEffect(() => {
-    const node = messages.current;
-    if (!node) return;
-    node.scrollTop = node.scrollHeight - node.clientHeight - backTo.current;
-    if (turns.length) backTo.current = 0;
-  }, [turns]);
+    if (!messages.current) return;
+    // A conversation just opened starts at its last question, not at the end of a long answer or past a card's first line.
+    const asked = opening.current && !touched.current ? [...messages.current.querySelectorAll<HTMLElement>(".message.user")].pop() : undefined;
+    const fromBottom = backTo.current ? toBottom(backTo.current) : asked ? toTurn(asked) : settle();
+    if (!turns.length) return;
+    backTo.current = 0;
+    opening.current = false;
+    lastPlace = { sessionId, fromBottom };
+  }, [turns, sessionId, settle, toBottom, toTurn]);
   const showEarlier = useCallback(() => {
     const node = messages.current;
     if (revealFrom.current !== null) return;
@@ -371,28 +398,29 @@ export function ChatPage() {
     revealFrom.current = null;
   }, [hidden]);
   const onScroll = () => {
-    const node = messages.current;
-    if (node && turns.length) lastPlace = { sessionId, fromBottom: node.scrollHeight - node.clientHeight - node.scrollTop };
+    const fromBottom = track();
+    if (messages.current && turns.length) lastPlace = { sessionId, fromBottom };
     if (hidden && (messages.current?.scrollTop ?? 0) < REVEAL_AT) showEarlier();
   };
-  useEffect(() => {
-    if (!titleMenu) return;
-    const close = (event: Event) => {
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !(event.target as Element).closest?.(".chat-title-wrap")) setTitleMenu(false);
-    };
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", close);
-    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
-  }, [titleMenu]);
 
   const switchTo = useCallback((id: string | null) => {
-    if (busyRef.current || id === sessionRef.current) return;
-    setSessionId(chooseSession(projectId, id));
+    if (id === sessionRef.current) return;
+    if (busyRef.current) {
+      showToast("BK-Agent đang trả lời ở cuộc trò chuyện này. Đợi xong hoặc dừng lại rồi chuyển.", "info",
+                { label: "Dừng", run: () => stopCurrent.current?.() });
+      return;
+    }
+    returned.current = false;
+    if (emptyRef.current) unsentText.park(projectId, sessionRef.current);
+    const next = chooseSession(projectId, id);
+    if (id === null) unsentText.unpark(projectId, next);
+    setSessionId(next);
   }, [projectId]);
 
   // After a delete (here or in the search dialog): the open conversation that was deleted gives way to a new one.
   const afterDelete = useCallback((id: string) => {
     setSessions(current => current?.filter(item => item.id !== id) ?? current);
+    unsentText.save(projectId, id, "");
     if (id === sessionRef.current) setSessionId(chooseSession(projectId, null));
     refreshSessions();
   }, [projectId, refreshSessions]);
@@ -425,12 +453,12 @@ export function ChatPage() {
   };
 
   const ctx: Omit<CardContext, "live"> = useMemo(() => ({
-    liveDraftId, busy, sessionId, liveQuestion, answeredQuestions,
+    liveDraftId, closedDrafts, busy, sessionId, liveQuestion, answeredQuestions,
     control: (control, draft, label) => ask(label, { control: { control, draft_id: draft.draft_id, draft_hash: draft.draft_hash ?? undefined } }),
     answerCall: (answer, label) => ask(label, { control: { mcp_call: answer } }),
     answerQuestion: (answer, label) => ask(label, { control: { ask_user: answer } }),
     ask: question => { ask(question); },
-  }), [ask, busy, liveDraftId, sessionId, liveQuestion, answeredQuestions]);
+  }), [ask, busy, liveDraftId, closedDrafts, sessionId, liveQuestion, answeredQuestions]);
 
   const stop = useCallback(() => stopCurrent.current?.(), []);
   const insertText = useCallback((text: string) => composer.current?.insert(text), []);
@@ -454,7 +482,7 @@ export function ChatPage() {
     const text = turns.filter(turn => turn.role === "user" || turn.role === "assistant")
       .map(turn => `${turn.role === "user" ? "Bạn" : "BK-Agent"}: ${turn.text}`).join("\n\n");
     try { await navigator.clipboard.writeText(text); setCopyLabel("Đã sao chép"); } catch { setCopyLabel("Trình duyệt chặn sao chép"); }
-    window.setTimeout(() => { setCopyLabel("Sao chép cuộc trò chuyện"); setTitleMenu(false); }, 1200);
+    window.setTimeout(() => { setCopyLabel("Sao chép cuộc trò chuyện"); closeTitleMenu(); }, 1200);
   };
 
   const saved = sessions?.find(item => item.id === sessionId);
@@ -466,75 +494,69 @@ export function ChatPage() {
   // The given name is the last word of a Vietnamese name ("Nguyễn Văn An" → "An"), set in Cá nhân hóa.
   const givenName = store.get(NAME_KEY, "").trim().split(/\s+/).pop() ?? "";
   const googleMissing = google !== null && !google.connected;  // only Google Calendar reminds
+  // router false: the developer's .env models, which this status does not describe (docs/model_settings.md).
+  const modelMissing = Boolean(modelStatus?.router && !modelStatus.ready);
 
   const homeBelow = home && !projectId && (
     <div className="home-below">
-      <div className="suggestions" role="group" aria-label="Câu hỏi gợi ý">
-        {SUGGESTIONS.map(text => <button key={text} type="button" disabled={busy} onClick={() => composer.current?.insert(text)}>{text}</button>)}
+      <div className="suggestions" role="group" aria-label="Gợi ý">
+        {SUGGESTIONS.map(text => <button key={text} type="button" disabled={busy} onClick={() => insertText(text)}>{text}</button>)}
+        {HOME_TASKS.map(item => (
+          <button key={item.title} type="button" className="suggestion-task" title={item.hint} disabled={busy} onClick={() => insertText(item.prompt)}>{item.icon}{item.title}</button>
+        ))}
       </div>
-      {healthText.error ? (
+      {healthText.error && healthText.documents === undefined ? (
         <div className="home-notice" role="status">
-          {NOTICE_ICON}
+          {Icons.warning}
           <p><strong>BK-Agent để ý thấy:</strong> chưa kết nối được ứng dụng local, nên chưa tra cứu được tài liệu. Hãy mở lại app rồi tải lại trang.</p>
-          <button type="button" className="mbtn dark" onClick={() => window.location.reload()}>Tải lại trang</button>
+          <button type="button" className="mbtn primary" onClick={() => window.location.reload()}>Tải lại trang</button>
         </div>
-      ) : googleMissing && (
+      ) : googleMissing && (modelMissing ? (
+        // Without a model nothing can be asked: that hint comes first, and this waits as a plain line.
+        <p className="home-note">Google Calendar chưa kết nối nên lịch cá nhân chưa có nhắc hẹn. <a href="/connections">Kết nối Google Calendar</a></p>
+      ) : (
         <div className="home-notice" role="status">
-          {NOTICE_ICON}
+          {Icons.warning}
           <p><strong>BK-Agent để ý thấy:</strong> Google Calendar chưa kết nối, nên lịch cá nhân sẽ không có thông báo nhắc hẹn.</p>
-          <a className="mbtn dark" href="/connections">Kết nối Google Calendar</a>
+          <a className="mbtn primary" href="/connections">Kết nối Google Calendar</a>
         </div>
-      )}
+      ))}
       {/* «Hôm nay»: the school week, today's events and the next reminders (chat/TodayCard.tsx); not while the app is unreachable. */}
-      {!healthText.error && <TodayCard onInsert={insertText} busy={busy} />}
-      <div className="home-cards">
-        <section className="home-card" aria-label="Việc nhanh">
-          <h2>Việc nhanh</h2>
-          {QUICK_TASKS.map(item => (
-            <button key={item.title} type="button" className="home-task" disabled={busy} onClick={() => composer.current?.insert(item.prompt)}>
-              <strong>{item.title}</strong><span>{item.hint}</span>
-            </button>
-          ))}
-        </section>
-        <section className="home-card" aria-label="Cuộc trò chuyện gần đây">
-          <h2>Gần đây</h2>
-          {sessions?.length ? (
-            <ul className="home-recent">
-              {sessions.slice(0, HOME_RECENT).map(item => (
-                <li key={item.id}>
-                  <button type="button" title={item.title} disabled={busy} onClick={() => switchTo(item.id)}>
-                    {item.pinned ? Icons.pin : Icons.chat}<span>{item.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : sessionsError
-            ? <EmptyState tone="error" actions={[{ label: "Thử lại", onClick: () => void refreshSessions() }]}>{sessionsError}</EmptyState>
-            : <EmptyState actions={[{ label: "Hỏi một câu", onClick: () => composer.current?.focus() }]}>Chưa có cuộc trò chuyện nào.</EmptyState>}
-          <button type="button" className="home-card-link" onClick={openSearch} aria-keyshortcuts="Control+K">
-            <span>Tìm mọi cuộc trò chuyện</span><kbd>Ctrl K</kbd></button>
-        </section>
-        <section className="home-card dark" aria-label="Tình trạng hệ thống">
-          <h2>Tình trạng hệ thống</h2>
-          <div className="home-stats">
-            <div><strong>{healthText.documents ?? "–"}</strong><span>đoạn tài liệu</span></div>
-            <div><strong>{sessions ? `${sessions.length}${sessionsNext !== null ? "+" : ""}` : "–"}</strong><span>cuộc trò chuyện</span></div>
-          </div>
-          <ul className="home-status">
-            <li className={healthText.error ? "bad" : healthText.documents ? "good" : ""}>
-              <span>Tài liệu quy chế</span><b>{healthText.error ? "mất kết nối" : healthText.documents ? "sẵn sàng" : "đang kiểm tra…"}</b>
+      {!(healthText.error && healthText.documents === undefined) && <TodayCard onInsert={insertText} busy={busy} />}
+      <section className="home-card home-system" aria-label="Tình trạng hệ thống">
+        <h2>Tình trạng hệ thống</h2>
+        <ul className="home-status">
+          <li className={healthText.error ? "bad" : healthText.documents ? "good" : ""}>
+            <span>Tài liệu quy chế</span><b>{healthText.documents ? "sẵn sàng" : healthText.documents === 0 ? "chưa có dữ liệu" : healthText.error ? "mất kết nối" : "đang kiểm tra…"}</b>
+          </li>
+          {modelStatus?.router && (
+            <li className={modelStatus.ready ? "good" : "bad"}>
+              <span>Model trả lời</span>
+              <b>{modelStatus.ready ? "sẵn sàng" : <a href="/settings/models">{modelStatus.default_is_ollama ? "Ollama chưa sẵn sàng" : "chưa có"}</a>}</b>
             </li>
-            {(google?.connected || google?.expired) && (
-              <li className={google.connected ? "good" : "bad"}>
-                <span>Google Calendar</span><b>{google.connected ? "đã kết nối" : "hết phiên đăng nhập"}</b>
-              </li>
-            )}
-          </ul>
-          <a className="home-card-link" href="/connections"><span>Quản lý kết nối</span><span aria-hidden="true">→</span></a>
-        </section>
-      </div>
+          )}
+          {(google?.connected || google?.expired) && (
+            <li className={google.connected ? "good" : "bad"}>
+              <span>Google Calendar</span><b>{google.connected ? "đã kết nối" : "hết phiên đăng nhập"}</b>
+            </li>
+          )}
+        </ul>
+        <a className="home-card-link" href="/connections"><span>Quản lý kết nối</span><span aria-hidden="true">→</span></a>
+      </section>
     </div>
   );
+
+  /** From the top of the page past the sidebar: to the card that waits, or the newest message, or the empty box. */
+  const skip = {
+    label: liveDraftId || liveQuestion ? "Tới thẻ đang chờ bạn" : turns.length ? "Tới tin nhắn mới nhất" : "Tới ô soạn tin",
+    run: () => {
+      const last = [...(messages.current?.querySelectorAll<HTMLElement>(".message") ?? [])].pop();
+      const target = turns.length ? last?.querySelector<HTMLElement>(".chat-confirm, .chat-ask:not(.is-closed)") ?? last : null;
+      if (!target) { composer.current?.focus(); return; }
+      target.tabIndex = -1;
+      target.focus();
+    },
+  };
 
   const sidebar = <>
     <ConversationList sessions={sessions} error={sessionsError} activeId={sessionId} busy={busy}
@@ -547,39 +569,41 @@ export function ChatPage() {
 
   return (
     <Shell active={projectId ? "/projects" : "/"} projectId={projectId} sidebarExtra={sidebar}
-           status={<span className={busyClass(`app-menu-health${healthText.error ? " error" : ""}`, healthText.text)}>{healthText.text}</span>}
+           status={<span className={`app-menu-health${healthText.error ? " error" : ""}`} title={healthText.hint}>
+             <span className={busyClass("app-menu-health-text", healthText.text)}>{healthText.text}</span></span>}
+           skip={skip}
            onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete} onInsert={insertText}
            surface={headerHidden && <SurfaceSwitch sessionId={sessionId} busy={busy} />}>
       <section className={`chat-panel${projectId ? " in-project" : ""}${home ? " is-home" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
         <header className="topbar">
-          <div className="chat-title-wrap">
+          <div className="chat-title-wrap" ref={titleMenu.wrap}>
             <h1 className="chat-title">
-              <button type="button" aria-haspopup="menu" aria-expanded={titleMenu} aria-controls="chat-title-menu"
-                      onClick={() => setTitleMenu(value => !value)}>
+              <button ref={titleMenu.trigger} type="button" aria-haspopup="menu" aria-expanded={titleMenu.open} aria-controls="chat-title-menu"
+                      onClick={titleMenu.onTriggerClick} onKeyDown={titleMenu.onTriggerKey}>
                 <span>{title}</span>
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
               </button>
             </h1>
-            <div id="chat-title-menu" className="title-menu" role="menu" aria-label="Tùy chọn cuộc trò chuyện" hidden={!titleMenu}>
+            <div id="chat-title-menu" ref={titleMenu.menu} className="title-menu" role="menu" aria-label="Tùy chọn cuộc trò chuyện" hidden={!titleMenu.open} onKeyDown={onMenuKey}>
               <button type="button" role="menuitem" onClick={copyTranscript}><span>{copyLabel}</span></button>
               {saved && <>
-                <button type="button" role="menuitem" onClick={() => { setTitleMenu(false); void renameSession(saved); }}><span>Đổi tên</span></button>
-                <button type="button" role="menuitem" onClick={() => { setTitleMenu(false); void pinSession(saved); }}><span>{saved.pinned ? "Bỏ ghim" : "Ghim lên đầu"}</span></button>
+                <button type="button" role="menuitem" onClick={() => { closeTitleMenu(); void renameSession(saved); }}><span>Đổi tên</span></button>
+                <button type="button" role="menuitem" onClick={() => { closeTitleMenu(); void pinSession(saved); }}><span>{saved.pinned ? "Bỏ ghim" : "Ghim lên đầu"}</span></button>
               </>}
-              <button type="button" role="menuitem" onClick={() => { setTitleMenu(false); switchTo(null); }}><span>Cuộc trò chuyện mới</span></button>
+              <button type="button" role="menuitem" onClick={() => { closeTitleMenu(); switchTo(null); }}><span>Cuộc trò chuyện mới</span></button>
             </div>
           </div>
           {projectId && <a className="topbar-link" href={`/projects/${encodeURIComponent(projectId)}`}>Tổng quan dự án</a>}
           {!headerHidden && <SurfaceSwitch sessionId={sessionId} busy={busy} />}
         </header>
         <div ref={messages} className="messages" onScroll={onScroll}>
-          {!turns.length && !projectId && <ModelHint />}
+          {!turns.length && !projectId && <ModelHint onStatus={setModelStatus} />}
           {home && (
             <article className={`message assistant welcome${projectId ? " in-project" : ""}`}>
               <div className="avatar">BK</div>
               <div className="bubble">
                 {projectId ? <p className="home-greeting">Cùng học trong dự án này nhé. Bạn muốn bắt đầu từ đâu?</p> : <>
-                  <p className="home-greeting">{givenName ? `Xin chào ${givenName}, hôm nay cần gì?` : "Xin chào! Hôm nay cần gì?"}</p>
+                  <h1 className="home-greeting">{givenName ? `Xin chào ${givenName}, hôm nay cần gì?` : "Xin chào! Hôm nay cần gì?"}</h1>
                   <p className="home-lead">Hỏi về quy chế, hoặc nhờ làm một việc: tạo lịch, soạn đơn/email, gửi tài liệu… không cần hỏi chính xác.</p>
                 </>}
               </div>
@@ -598,12 +622,15 @@ export function ChatPage() {
             </Fragment>
           ))}
         </div>
+        {away && !home && (
+          <button type="button" className="chat-to-end" onClick={() => { toBottom(); composer.current?.focus(); }}>{Icons.down}Xuống cuối</button>
+        )}
         {/* Only the newest answer is read aloud by screen readers, not the whole history again (plan item W8). */}
         <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
-        <Composer ref={composer} projectId={projectId} busy={busy} onNotice={notice} onStop={stop}
+        <Composer key={sessionId} ref={composer} projectId={projectId} sessionId={sessionId} busy={busy} onNotice={notice} onStop={stop}
                   placeholder={projectId ? "Hỏi về môn học hoặc tải tài liệu để thêm vào dự án…"
                     : liveQuestion && !liveQuestion.expired ? "Trả lời câu hỏi ở trên, hoặc nhắn điều bạn muốn…"
-                    : asked ? "Trả lời BK-Agent…" : "Bạn cần giúp gì hôm nay?"}
+                    : asked ? "Trả lời BK-Agent…" : "Ví dụ: CPA bao nhiêu thì bị cảnh báo học tập?"}
                   onSend={(question, file) => ask(question, { file })}
                   modelPicker={pickerShown ? <ModelPicker choices={modelChoices} value={model} onChange={setModel} disabled={busy} /> : undefined} />
         {homeBelow}

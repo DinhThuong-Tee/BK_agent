@@ -1,10 +1,11 @@
 // The shared page frame (owner 2026-12-16: a sidebar pinned on the left, replacing the avatar popup and the header of
 // 2026-12-15). Top to bottom: the logo, new conversation, search (Ctrl+K), the pages (chat, projects and «Cài đặt»,
 // whose pages are tabs: SettingsTabs.tsx), the page's own extra content (the chat page's conversation list), the theme choice, and at the
-// bottom the student's avatar, name and status (a link to Cá nhân hóa). Under 860px the sidebar is an icon rail.
+// bottom the student's avatar, name and status (a link to Cá nhân hóa). Under 860px the sidebar is an icon rail, whose
+// list button opens that extra content as a drawer beside it.
 // Ctrl+K lists commands beside the conversations (layout/commands.tsx); the skills for its "Dùng skill …" commands are
 // read from GET /v1/skills when it first opens on the chat page (``onInsert``).
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { api } from "../api/client";
 import { buildCommands, type SkillEntry } from "./commands";
 import { Icons } from "./icons";
@@ -29,13 +30,21 @@ const PAGES = [...NAV.slice(0, 2), ...SETTINGS];
 const isSettings = (path: NavPath) => SETTINGS.some(item => item.href === path);
 const THEME_ICON: Record<Theme, ReactNode> = { auto: Icons.auto, light: Icons.sun, dark: Icons.moon };
 
+/** Focus what follows the sidebar. */
+function skipMenu() {
+  const page = document.querySelector<HTMLElement>(".shell-main > *");  // .shell-main has no box of its own to focus
+  if (!page) return;
+  page.tabIndex = -1;
+  page.focus();
+}
+
 /** "SV", or the first letters of the last two words of the name set in Cá nhân hóa ("Đỗ Hoàng" → "ĐH"). */
 export function initials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean).slice(-2);
   return words.length ? words.map(word => Array.from(word)[0].toUpperCase()).join("") : "SV";
 }
 
-export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, onInsert, projectId = null, surface, children }: {
+export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, onInsert, projectId = null, surface, skip, children }: {
   active: NavPath; className?: string; status?: ReactNode; children: ReactNode;
   /** In a project's chat, the search lists that project's conversations only (others belong to another chat). */
   projectId?: string | null;
@@ -51,11 +60,35 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   /** «Mở trên web» / «Mở trong app» at the top right (SurfaceSwitch.tsx): by default the plain button; the chat page
    *  gives its own (with the open conversation), or false when the button sits in its header instead. */
   surface?: ReactNode | false;
+  /** The link Tab reaches first, over the sidebar (seen only while focused): by default it goes to the page itself. */
+  skip?: { label: string; run: () => void };
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [skills, setSkills] = useState<SkillEntry[] | null>(null);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const userName = store.get(NAME_KEY, "").trim();
+  const [drawer, setDrawer] = useState(false);  // the rail's list (under 860px; wider, the list is always there)
+  const drawerButton = useRef<HTMLButtonElement>(null);
+  const extra = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!drawer) return;
+    (extra.current?.querySelector<HTMLElement>('[aria-current="true"]') ?? extra.current?.querySelector<HTMLElement>("button"))?.focus();
+    const outside = (event: MouseEvent) => {  // the questions its rows ask (đổi tên, xóa) are dialogs over the page
+      const target = event.target as Element;
+      if (!extra.current?.contains(target) && !drawerButton.current?.contains(target) && target.isConnected && !target.closest("dialog, .bk-toasts")) setDrawer(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      event.preventDefault();  // handled: it does not also stop the running turn
+      setDrawer(false);
+      drawerButton.current?.focus();
+    };
+    document.addEventListener("click", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("click", outside); document.removeEventListener("keydown", escape); };
+  }, [drawer]);
+  const onExtraClick = (event: ReactMouseEvent) => { if ((event.target as Element).closest(".conversation-item")) setDrawer(false); };
 
   useEffect(() => applyTheme(theme, false), [theme]);
   useEffect(() => {
@@ -98,7 +131,8 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
 
   return (
     <>
-      <main className={["shell", className].filter(Boolean).join(" ")}>
+      <button type="button" className="skip-link" onClick={skip?.run ?? skipMenu}>{skip?.label ?? "Bỏ qua menu"}</button>
+      <div className={["shell", className].filter(Boolean).join(" ")}>
         <aside id="app-menu" className="app-menu" aria-label="Menu ứng dụng">
           <a className="app-brand" href="/" title="BK-Agent · Trò chuyện"><Logo /><span>BK<b>Agent</b></span></a>
           <div className="app-menu-actions">
@@ -109,6 +143,10 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
             </button>
             <button type="button" className="app-side-btn" title="Tìm cuộc trò chuyện (Ctrl+K)" aria-label="Tìm cuộc trò chuyện (Ctrl+K)"
                     onClick={() => setSearchOpen(true)}>{Icons.search}<span>Tìm kiếm</span><kbd>Ctrl K</kbd></button>
+            {sidebarExtra && (
+              <button ref={drawerButton} type="button" className={`app-side-btn app-drawer-btn${drawer ? " is-open" : ""}`} title="Các cuộc trò chuyện" aria-label="Các cuộc trò chuyện"
+                      aria-expanded={drawer} aria-controls="app-menu-extra" onClick={() => setDrawer(value => !value)}>{Icons.panel}</button>
+            )}
           </div>
           <nav className="app-nav" aria-label="Điều hướng chính">
             {NAV.map(item => {
@@ -124,7 +162,7 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
               </a>;
             })}
           </nav>
-          {sidebarExtra && <div className="app-menu-extra">{sidebarExtra}</div>}
+          {sidebarExtra && <div id="app-menu-extra" ref={extra} className={`app-menu-extra${drawer ? " is-open" : ""}`} onClick={onExtraClick}>{sidebarExtra}</div>}
           <div className="app-menu-theme" role="group" aria-label="Giao diện">
             <span className="app-menu-label">Giao diện</span>
             <div className="theme-options">
@@ -144,10 +182,10 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
             </span>
           </a>
         </aside>
-        {children}
+        <main className="shell-main">{children}</main>
         {/* After the page (absolute, top right): the page stays right after the menu, Tab reaches it last. */}
         {surface !== false && <div className="surface-corner">{surface ?? <SurfaceSwitch />}</div>}
-      </main>
+      </div>
       <SearchDialog open={searchOpen} projectId={projectId} commands={commands} onClose={() => setSearchOpen(false)}
                     onOpen={id => { setSearchOpen(false); (onOpenChat ?? openChat)(id); }} onDeleted={onDeletedChat} />
     </>

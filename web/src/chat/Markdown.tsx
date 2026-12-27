@@ -64,6 +64,7 @@ function Inlines({ content }: { content: Inline[] }) {
   return <>{content.map((part, index) => {
     switch (part.kind) {
       case "strong": return <strong key={index}>{part.text}</strong>;
+      case "em": return <em key={index}>{part.text}</em>;
       case "code": return <code key={index}>{part.text}</code>;
       case "link": return <LinkView key={index} part={part} />;
       default: return part.text;

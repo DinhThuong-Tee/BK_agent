@@ -135,6 +135,8 @@ class EditPreviewAndScopeTests(unittest.TestCase):
         self.assertIn('• Giờ: 10:30–11:00 → 14:00–14:30', result.answer)
         self.assertNotIn('• Tên', result.answer)
         self.assertNotIn('Phạm vi', result.answer)
+        card = next(action for action in result.actions if action['type'] == 'confirm_draft')
+        self.assertEqual([(change['was_start'][11:16], change['start'][11:16]) for change in card['changes']], [('10:30', '14:00')])
 
     def test_series_edit_says_it_changes_every_occurrence(self):
         tg.save_events([self.weekly()])
@@ -151,6 +153,9 @@ class EditPreviewAndScopeTests(unittest.TestCase):
         self.assertEqual(preview.task_status, 'awaiting_confirmation', preview.answer)
         self.assertIn('Phạm vi: chỉ buổi 30/10/2026', preview.answer)
         self.assertIn('• Giờ: 10:30–11:00 → 16:00–16:30', preview.answer)
+        card = next(action for action in preview.actions if action['type'] == 'confirm_draft')  # that time only, not its series
+        self.assertEqual([(change['was_start'][:16], change['start'][:16], change['weekly']) for change in card['changes']],
+                         [('2026-10-30T10:30', '2026-10-30T16:00', False)])
         result = self.ask({'action': 'confirm'}, 'Chốt lịch')
         self.assertEqual(result.task_status, 'done', result.answer)
         self.assertIn('Đã sửa riêng buổi 30/10/2026', result.answer)

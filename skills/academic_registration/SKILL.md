@@ -47,7 +47,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 1. Vòng agent trích action và dữ kiện; Python kiểm từng trường.
 2. Skill soạn bản nháp và hiện bản xem trước; chưa ghi gì ra ngoài.
-3. Sinh viên chọn «Cho phép một lần» hoặc «Từ chối và góp ý»; không có "luôn cho phép".
+3. Sinh viên chọn «Cho phép một lần», «Sửa…» hoặc «Hủy bản nháp»; không có "luôn cho phép".
 4. Kiểm lại dữ liệu ngay trước khi làm (lịch trùng, lớp còn chỗ, phiên đăng nhập…), rồi thực hiện.
 5. Trả receipt; gửi lại cùng `request_id` không làm lại lần hai.
 6. Đăng ký/hủy lớp chạy trên cổng QLĐT bằng Playwright trong cửa sổ của app; lớp bị hủy còn lịch thì soạn tiếp bản nháp gỡ lịch.

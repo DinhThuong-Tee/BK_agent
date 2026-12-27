@@ -52,6 +52,16 @@ describe("showToast", () => {
   });
 });
 
+describe("a toast with an action", () => {
+  it("runs it once and goes away", () => {
+    const run = vi.fn();
+    showToast("Đã thay chữ.", "info", { label: "Hoàn tác", run });
+    fireEvent.click(screen.getByRole("button", { name: "Hoàn tác" }));
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(document.querySelector(".bk-toasts")).toBeNull();
+  });
+});
+
 describe("afterExit", () => {
   afterEach(() => vi.restoreAllMocks());
 

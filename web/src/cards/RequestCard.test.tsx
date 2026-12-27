@@ -66,6 +66,8 @@ describe("RequestCard", () => {
     prepareFails = false;
     fireEvent.click(prepare);
     const send = await screen.findByRole("button", { name: "Xác nhận gửi tới dt@hust.edu.vn" });
+    const primary = () => [...document.querySelectorAll("form:not([hidden]) .chat-action.primary, .chat-request-preview .chat-action.primary")];
+    expect(primary()).toEqual([send]);  // «Chuẩn bị gửi», «Hủy», «Ngắt kết nối» step back once the plan is there
     expect(calls.some(call => call.key.endsWith("/mail/confirm"))).toBe(false);
     fireEvent.click(send);
     expect(await screen.findByText(/Đã gửi lúc 10:00 18\/11\/2026/)).toBeTruthy();

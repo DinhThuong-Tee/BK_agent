@@ -238,7 +238,7 @@ Thứ tự này có chủ ý: **kiểm tra an toàn đứng trước mọi thứ
 
 1. Model chọn công cụ lập nháp lịch.
 2. Công cụ trả về một `Draft`, vòng agent **dừng tại đây**.
-3. TaskAgent lưu bản nháp ở trạng thái chờ, hiện thẻ có nút **Cho phép một lần** và **Từ chối và góp ý**.
+3. TaskAgent lưu bản nháp ở trạng thái chờ, hiện thẻ có nút **Cho phép một lần**, **Sửa…** và **Hủy bản nháp**.
 4. Thẻ mang `draft_id`, `draft_hash` (dấu vân tay của nội dung) và hạn hết hiệu lực.
 5. Khi bấm, server kiểm: đúng bản nháp không, nội dung có đổi không, còn hạn không
    ([app/agent/confirmations.py](../app/agent/confirmations.py), hàm `refusal`).

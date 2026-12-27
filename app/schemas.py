@@ -163,6 +163,15 @@ class RetrievalStatus(BaseModel):
     selection_reason: str
 
 
+class ClosedDraft(BaseModel):
+    """What became of the draft this turn closed (app/agent/confirmations.closed_draft): its card in the chat keeps
+    the result (allowed at 22:58, cancelled, expired, replaced) instead of a sentence that fits any of them."""
+    draft_id: str
+    # done / unfinished / unknown: the student allowed it, at ``at``. The others were never allowed: nothing was written.
+    status: Literal["done", "unfinished", "unknown", "cancelled", "expired", "replaced"]
+    at: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     citations: list[Citation]
@@ -175,6 +184,7 @@ class ChatResponse(BaseModel):
     # was composed by the app itself (task replies, form lists from the verified procedures table), so its links
     # stay clickable. A path inside the app ("/connections") is clickable either way.
     links: list[str] | None = None
+    closed_draft: ClosedDraft | None = None
 
 
 # --- Actions a chat answer can carry (the UI renders one card or button per action) -------------------------------
@@ -230,6 +240,8 @@ class ConfirmDraftAction(BaseModel):
     danger: bool = False
     # What the draft changes, for the card's summary (app/agent/confirmations.draft_changes): calendar events only.
     changes: list[DraftChange] = Field(default_factory=list)
+    # What allowing it writes and where ("Ghi 2 lịch vào lịch trên máy và Google Calendar"), confirmations.effect.
+    effect: str | None = None
 
 
 class DraftChange(BaseModel):
@@ -239,6 +251,10 @@ class DraftChange(BaseModel):
     start: str | None = None
     end: str | None = None
     weekly: bool = False  # a series repeated every week (only its first time is listed)
+    until: str | None = None  # a series: its last possible day (local ISO day)
+    count: int | None = None  # a series: how many times it takes place, days left out not counted
+    was_start: str | None = None  # an edit: when the event was before, given only when its time changes
+    was_end: str | None = None
 
 
 class PendingDraftAction(BaseModel):

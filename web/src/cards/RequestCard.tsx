@@ -101,7 +101,7 @@ function TemplateForm({ item, onStatus, sessionId }: { item: Template; onStatus:
       {item.notice && <p className="chat-request-notice">{item.notice}</p>}
       <Sources item={item} />
       {!guide && (
-        <button type="submit" className="chat-action" disabled={working || Boolean(item.recipient_missing)}>
+        <button type="submit" className="chat-action primary" disabled={working || Boolean(item.recipient_missing)}>
           {item.kind === "email" ? "Xem trước email" : item.kind === "form" ? "Xem trước bản dự phòng" : "Xem trước đơn"}
         </button>
       )}

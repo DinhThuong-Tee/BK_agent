@@ -36,7 +36,7 @@ function Projects({ say }: { say: (text: string) => void }) {
     <form className="chat-request-fields" onSubmit={create}>
       <label className="chat-request-field"><span>Tên dự án</span>
         <input required maxLength={120} value={name} onChange={event => setName(event.target.value)} /></label>
-      <button type="submit" className="chat-action">Tạo dự án</button>
+      <button type="submit" className="chat-action primary">Tạo dự án</button>
     </form>
     {projects?.length === 0 && <p>Chưa có dự án nào.</p>}
     {projects?.map(project => (

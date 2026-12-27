@@ -8,7 +8,9 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 
 /* ---- Khung trang: thanh bên trái + nội dung ---- */
 .shell { display:grid; grid-template-columns:264px minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
-.shell > :not(.app-menu) { grid-column:2; min-width:0; }
+/* <main> chỉ để đánh dấu vùng nội dung: không có khung riêng, trang bên trong là ô của lưới. */
+.shell-main { display:contents; }
+.shell > :not(.app-menu, .shell-main),.shell-main > * { grid-column:2; min-width:0; }
 .app-brand { display:inline-flex; align-items:center; gap:10px; min-width:0; padding:4px 8px 6px; color:var(--ink); font:800 17px/1 var(--display); letter-spacing:-.4px; text-decoration:none; white-space:nowrap; }
 .app-brand b { margin-left:4px; color:var(--accent); font-weight:800; }
 .app-logo { flex:none; display:block; }
@@ -19,8 +21,14 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 /* ---- Thanh bên ghim bên trái ---- */
 .app-menu { position:sticky; top:0; grid-column:1; grid-row:1 / -1; align-self:start; z-index:30; display:flex; flex-direction:column; gap:10px; height:100dvh; min-width:0; overflow:hidden; padding:14px 12px 12px; border-right:1px solid var(--line); color:var(--ink); background:var(--card); }
 .app-menu :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+/* Dòng bị cắt mép (tên cuộc trò chuyện): viền focus nằm bên trong. */
+.app-menu .conversation-item:focus-visible { outline-offset:-2px; }
+/* Liên kết bỏ qua menu: chỗ dừng Tab đầu tiên, chỉ hiện khi có focus. */
+.skip-link { position:fixed; top:10px; left:10px; z-index:1100; padding:10px 16px; border:0; border-radius:10px; color:var(--on-accent); background:var(--accent); font:600 14px/1.4 var(--sans); cursor:pointer; }
+.skip-link:not(:focus) { width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+.skip-link:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .app-menu-actions { display:grid; gap:4px; }
-.app-side-btn { display:flex; align-items:center; gap:12px; min-width:0; height:38px; padding:0 10px; border:0; border-radius:10px; color:var(--ink-2); background:transparent; font:500 13.5px/1 var(--sans); white-space:nowrap; cursor:pointer; }
+.app-side-btn { display:flex; align-items:center; gap:12px; min-width:0; height:38px; padding:0 10px; border:0; border-radius:10px; color:var(--ink-2); background:transparent; font:500 13.5px/1.4 var(--sans); white-space:nowrap; cursor:pointer; }
 .app-side-btn svg { flex:0 0 18px; color:var(--muted); }
 .app-side-btn span { flex:1; overflow:hidden; text-align:left; text-overflow:ellipsis; }
 .app-side-btn:hover { color:var(--ink); background:var(--hover); }
@@ -63,13 +71,14 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .app-menu-status { display:block; margin-top:2px; overflow:hidden; color:var(--muted); font-size:12px; line-height:1.4; text-overflow:ellipsis; white-space:nowrap; }
 
 /* Trạng thái dưới tên: chấm xanh khi ổn, cam khi lỗi (ChatPage truyền .app-menu-health). */
-.app-menu-health { display:inline-flex; align-items:center; gap:6px; }
+.app-menu-health { display:flex; align-items:center; gap:6px; min-width:0; }
+.app-menu-health-text { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .app-menu-health::before { content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--ok); }
 .app-menu-health.error::before { background:var(--warn-ink); }
-/* Ở trang chủ trống, «Gần đây» đã nằm trên trang: thanh bên không lặp lại danh sách. */
-.shell:has(.chat-panel.is-home:not(.in-project)) .app-menu-extra { display:none; }
+.app-drawer-btn { display:none; }
 
-/* Dưới 860px: thanh bên thu thành dải biểu tượng (chữ hiện ở title khi rê chuột). */
+/* Dưới 860px: thanh bên thu thành dải biểu tượng (chữ hiện ở title khi rê chuột); nút danh sách mở các cuộc trò chuyện
+   thành ngăn kéo cạnh dải. */
 @media (max-width:860px) {
   .shell { grid-template-columns:64px minmax(0,1fr); }
   .app-menu { align-items:center; padding:12px 8px; }
@@ -79,6 +88,12 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
   .app-nav { justify-items:center; }
   .app-menu-theme { flex-direction:column; border-top:1px solid var(--line); }
   .app-menu .theme-options { flex-direction:column; }
+  .app-menu .theme-options button { justify-content:center; width:34px; height:30px; padding:0; }
+  .app-menu .theme-options button span { display:none; }
+  .app-drawer-btn { display:flex; }
+  .app-drawer-btn.is-open { color:var(--accent); background:var(--accent-soft); }
+  .app-drawer-btn.is-open svg { color:var(--accent); }
+  .app-menu-extra.is-open { position:fixed; top:0; left:64px; display:flex; width:min(300px,calc(100vw / var(--vz) - 80px)); height:calc(100dvh / var(--vz)); padding:14px 12px; border-top:0; border-right:1px solid var(--line); background:var(--card); box-shadow:var(--menu-shadow); }
   .app-menu-account { padding:4px; }
 }
 
@@ -93,35 +108,63 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .topbar-link:hover { background:var(--hover); }
 
 /* ---- Cuộc trò chuyện: câu hỏi là bong bóng bên phải, câu trả lời nằm trong khung ---- */
-.messages { padding:28px max(24px,calc((100% - 820px) / 2)) 40px; }
+/* Một lề cho danh sách, ô soạn và phần dưới của trang chủ: ba cột luôn thẳng mép. */
+.chat-panel { --chat-gutter:max(24px,calc((100% - 820px) / 2)); }
+.messages { padding:28px calc(var(--chat-gutter) - 12px) 40px var(--chat-gutter); scrollbar-gutter:stable; }
+/* Độ rộng thanh cuộn phải biết trước để trừ vào lề, nếu không câu trả lời hẹp hơn ô soạn đúng bằng thanh cuộn. */
+.messages::-webkit-scrollbar { width:12px; }
+.messages::-webkit-scrollbar-thumb { border:3px solid transparent; border-radius:999px; background:var(--line-strong) content-box; }
+.messages::-webkit-scrollbar-thumb:hover { background-color:var(--faint); }
 .message { margin:0 0 26px; }
 .message.user { display:flex; justify-content:flex-end; margin-bottom:16px; }
-.user .bubble { max-width:min(78%,620px); padding:10px 16px; border-radius:18px 18px 6px 18px; color:var(--ink); background:var(--bubble); }
+.user .bubble { max-width:min(78%,620px); padding:10px 16px; border-radius:18px 18px 6px 18px; color:var(--ink); border:1px solid color-mix(in srgb, var(--accent) 22%, transparent); background:var(--accent-soft); }
 .user .message-body p { margin:0; font:400 15.5px/1.6 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
 .assistant:not(.welcome) .bubble { padding:18px 22px 12px; border:1px solid var(--line); border-radius:16px; background:var(--card); font-size:15.5px; line-height:1.65; box-shadow:var(--card-shadow); }
 .typing .bubble, .assistant.message-error .bubble { border-width:1px; border-color:var(--line-strong); box-shadow:none; }
 .assistant.message-error .bubble { border-color:var(--warn-line); background:var(--warn-bg); }
 .assistant.message-stopped .bubble { border-color:var(--line); background:var(--card); }
-.typing .bubble { padding:14px 18px; }
+.typing .bubble { padding:18px 22px 14px; }
+/* Dòng chữ dài tối đa 680px cho dễ đọc; bảng, khối mã và thẻ vẫn dùng cả khung. */
+.assistant:not(.welcome) .message-body > :is(p,ul,ol,h2,h3,h4,h5) { max-width:680px; }
 .message-actions { margin-top:12px; padding-top:8px; border-top:1px solid var(--line); }
-.message-body h3,.message-body h4,.message-body h5 { font-family:var(--display); font-weight:750; letter-spacing:-.2px; }
+.message-body :is(h2,h3,h4,h5) { font-family:var(--display); font-weight:750; letter-spacing:-.2px; }
 .message-body a,.source-title { text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); }
 .message-body strong { color:var(--ink); }
 .sources > summary { padding:5px 12px; border-color:var(--line-strong); background:var(--chip-bg); color:var(--ink-2); font-weight:500; }
+.sources-unchecked { color:var(--warn-ink); }
 .sources[open] > summary { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
 .sources ol { padding:12px 12px 4px 30px; margin-top:10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
 .citation { border-radius:12px; }
 .chat-skill-badge { border-color:var(--line); color:var(--accent); background:var(--accent-soft); font-weight:600; }
-.bubble .chat-action,.chat-auth button { border-radius:9px; background:var(--accent); color:var(--on-accent); font-weight:600; }
-.bubble .chat-action:hover { background:var(--accent-hover); }
+/* Nút trong câu trả lời: mặc định là nút phụ; mỗi thẻ chỉ một nút chính (.primary), là việc thẻ đó chờ sinh viên làm.
+   .danger là nút chính của thao tác xóa / hủy. «Ngắt kết nối» là một liên kết, không phải nút. */
+.bubble .chat-action { border:1px solid var(--line-strong); border-radius:9px; color:var(--ink); background:var(--card); font-weight:600; text-decoration:none; }
+.bubble .chat-action:hover:not(:disabled) { background:var(--hover); }
+.bubble .chat-action[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.bubble .chat-action.primary { border-color:var(--accent); color:var(--on-accent); background:var(--accent); }
+.bubble .chat-action.primary:hover:not(:disabled) { border-color:var(--accent-hover); background:var(--accent-hover); }
+.bubble .chat-action.primary.danger { border-color:var(--c-fg-b64b3a); background:var(--c-fg-b64b3a); }
+.bubble .chat-action.primary.danger:hover:not(:disabled) { background:color-mix(in srgb, var(--c-fg-b64b3a) 88%, var(--ink)); }
+.bubble .chat-action.chat-request-unlink { border:0; color:var(--muted); background:none; font-weight:400; text-decoration:underline; }
+.bubble .chat-action.chat-request-unlink:hover:not(:disabled) { color:var(--ink); background:none; }
 .chat-request-card,.chat-manager-row { border-color:var(--line); border-radius:14px; background:var(--bg); }
 .turn-steps summary { color:var(--muted); font:500 12.5px/1.4 var(--sans); }
+/* Mọi thứ bấm được trong một tin nhắn có cùng một viền focus. */
+.bubble :is(button,summary,a):focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+.bubble .chat-action:focus-visible { border-radius:9px; }
 
 /* ---- Ô soạn tin ---- */
-.composer { padding:0 max(16px,calc((100% - 820px) / 2)) 12px; }
+.composer { padding:0 var(--chat-gutter) 12px; }
 .composer-box { padding:10px 10px 10px 18px; border:1px solid var(--line-strong); border-radius:16px; background:var(--card); box-shadow:var(--composer-shadow); }
 .composer-box:focus-within,.composer-box.drag-over { border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
 #send { width:38px; height:38px; flex-basis:38px; border-radius:11px; }
+/* Gõ «/»: một dòng gợi ý lệnh, bấm hoặc Tab để điền. */
+.composer-command { display:flex; align-items:center; gap:10px; width:100%; margin-top:8px; padding:8px 10px; border:0; border-radius:9px; color:var(--ink-2); background:var(--hover); font:400 13px/1.4 var(--sans); text-align:left; cursor:pointer; }
+.composer-command code { color:var(--accent); font:600 13px/1.4 var(--mono); }
+.composer-command span { flex:1; min-width:0; }
+.composer-command kbd { flex:none; padding:2px 6px; border:1px solid var(--line-strong); border-radius:6px; color:var(--muted); background:var(--card); font:600 11px/1.3 var(--sans); }
+.composer-command:hover { color:var(--ink); background:var(--accent-soft); }
+.composer-command:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .composer-model .bk-select-button { font-size:12.5px; }
 /* Trong cuộc trò chuyện ô soạn tin giữ cùng màu với trang chủ (nền thẻ, viền mảnh), chỉ thêm bóng nhẹ để nổi khỏi nền. */
 .chat-panel:not(.is-home) .composer-box { box-shadow:var(--composer-shadow); }
@@ -131,7 +174,7 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .chat-panel.is-home { display:flex; flex-direction:column; overflow-y:auto; }
 .chat-panel.is-home .topbar { flex:none; }
 .chat-panel.is-home:not(.in-project) .topbar { display:none; }
-.chat-panel.is-home .messages { flex:none; overflow:visible; padding-top:clamp(28px,8vh,88px); padding-bottom:18px; }
+.chat-panel.is-home .messages { flex:none; overflow:visible; padding-right:var(--chat-gutter); padding-top:clamp(28px,8vh,88px); padding-bottom:18px; }
 .chat-panel.is-home .composer-note { visibility:hidden; }
 .chat-panel.is-home .composer { flex:none; }
 .chat-panel.is-home .composer textarea { min-height:28px; font-size:15.5px; }
@@ -141,51 +184,37 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .welcome { display:block; margin:0; text-align:left; }
 .welcome .bubble { padding:0; border:0; background:transparent; }
 .home-greeting { margin:0; color:var(--ink); font:800 clamp(28px,4.2vw,40px)/1.15 var(--display); letter-spacing:-1.2px; }
-.home-lead { margin:10px 0 0; color:var(--muted); font-size:15px; }
+.welcome .home-lead { margin:12px 0 0; color:var(--muted); font-size:15px; }
 .welcome.in-project .home-greeting { font-size:clamp(24px,3.2vw,32px); }
 
-.home-below { flex:none; display:grid; gap:22px; padding:0 max(16px,calc((100% - 820px) / 2)) 40px; }
+.home-below { flex:none; display:grid; gap:22px; padding:0 var(--chat-gutter) 40px; }
 .suggestions { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
 .suggestions button { padding:7px 13px; border:1px solid var(--line); border-radius:999px; color:var(--ink-2); background:var(--card); font-size:13px; cursor:pointer; }
+.suggestions .suggestion-task { display:inline-flex; align-items:center; gap:7px; padding-left:10px; color:var(--ink); font-weight:600; }
+.suggestion-task svg { flex:none; width:16px; height:16px; color:var(--accent); }
 .suggestions button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
 .suggestions button:disabled { opacity:.5; cursor:default; }
 
 .home-notice { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid var(--warn-line); border-radius:14px; color:var(--ink); background:var(--warn-bg); font-size:13.5px; line-height:1.5; }
-.home-notice svg { flex:none; color:var(--warn-ink); }
+.home-notice svg,.model-hint-head > svg { flex:none; width:20px; height:20px; color:var(--warn-ink); }
 .home-notice p { flex:1; margin:0; }
 .home-notice strong { font-weight:700; }
 .home-notice .mbtn { flex:none; }
-.home-notice .mbtn.dark { border-color:var(--hero); color:var(--on-hero); background:var(--hero); }
-.home-notice .mbtn.dark:hover:not(:disabled) { background:var(--hero-track); }
+.home-note { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+.home-note a,.home-status a { color:var(--accent); }
 
-.home-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .home-card { display:flex; flex-direction:column; gap:10px; min-width:0; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:var(--card-shadow); }
 .home-card h2 { margin:0 0 2px; color:var(--muted); font:700 12px/1.4 var(--sans); letter-spacing:.04em; text-transform:uppercase; }
-.home-task { display:grid; gap:3px; width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--card); font:inherit; text-align:left; cursor:pointer; }
-.home-task:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); }
-.home-task:disabled { opacity:.5; cursor:default; }
-.home-task strong { font-size:13.5px; font-weight:650; }
-.home-task span { color:var(--muted); font-size:12.5px; }
-.home-recent { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; min-width:0; margin:0; padding:0; list-style:none; }
-.home-recent li { min-width:0; }
-.home-recent button { display:flex; align-items:center; gap:10px; width:100%; padding:7px 4px; border:0; border-radius:8px; color:var(--ink); background:transparent; font:inherit; font-size:13.5px; text-align:left; cursor:pointer; }
-.home-recent button:hover:not(:disabled) { background:var(--hover); }
-.home-recent button span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.home-recent button svg { flex:0 0 16px; width:16px; height:16px; color:var(--muted); }
-.home-empty { margin:0; color:var(--muted); font-size:13px; }
-/* Nút ở chân thẻ: chữ màu nhấn, không gạch chân, nền nhạt khi rê chuột; phím tắt là một ô phím. */
-.home-card-link { display:flex; align-items:center; justify-content:space-between; gap:8px; width:calc(100% + 12px); margin:auto -6px -4px; padding:8px 10px; border:0; border-radius:10px; color:var(--accent); background:none; font:600 13px/1.3 var(--sans); text-align:left; text-decoration:none; cursor:pointer; transition:background .12s; }
+/* Nút trong thẻ: chữ màu nhấn, không gạch chân, nền nhạt khi rê chuột. */
+.home-card-link { display:flex; align-items:center; gap:8px; padding:8px 10px; border:0; border-radius:10px; color:var(--accent); background:none; font:600 13px/1.3 var(--sans); text-align:left; text-decoration:none; cursor:pointer; transition:background .12s; }
 .home-card-link:hover { background:var(--accent-soft); }
-.home-card-link kbd { padding:2px 6px; border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:6px; color:var(--muted); background:var(--card); font:600 11px/1.3 var(--sans); }
-/* «Tình trạng hệ thống» (.home-card.dark) giờ cùng màu với hai thẻ bên cạnh; con số lớn mang màu nhấn. */
-.home-card.dark .home-stats strong { color:var(--accent); }
-.home-stats { display:flex; gap:22px; }
-.home-stats div { display:grid; gap:3px; }
-.home-stats strong { font:800 30px/1 var(--display); letter-spacing:-1px; }
-.home-stats span { color:var(--muted); font-size:12px; }
-/* Mỗi dòng: tên dịch vụ bên trái, trạng thái bên phải với chấm màu (xanh: ổn, cam: cần kết nối, xám: chưa rõ). */
-.home-status { display:grid; gap:0; margin:4px 0 0; padding:0; list-style:none; }
-.home-status li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; }
+/* «Tình trạng hệ thống»: một dải ngang, mỗi mục là tên dịch vụ và trạng thái với chấm màu (xanh: ổn, cam: cần kết nối,
+   xám: chưa rõ). Không có con số lớn: chúng không giúp quyết định gì. */
+.home-system { flex-direction:row; flex-wrap:wrap; align-items:center; gap:12px 22px; padding:16px 8px 16px 16px; }
+.home-system h2 { flex:1; margin:0; }
+.home-system .home-card-link { margin:-6px 0; }
+.home-status { order:1; display:flex; flex-basis:100%; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; }
+.home-status li { display:flex; align-items:center; gap:8px; font-size:13px; }
 .home-status span { color:var(--muted); }
 .home-status b { display:inline-flex; align-items:center; gap:7px; font-weight:600; white-space:nowrap; }
 .home-status b::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line-strong); }
@@ -300,16 +329,15 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .project-item strong { color:var(--ink); font-size:15px; }
 .project-item span { font-size:13px; }
 
-@media (max-width:960px) { .home-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-card.dark { grid-column:1 / -1; } }
 @media (max-width:860px) {
-  .messages { padding:18px 16px 24px; }
-  .home-below { padding:0 10px 28px; }
+  .chat-panel { --chat-gutter:16px; }
+  .messages { padding-block:18px 24px; }
+  .home-below { padding-bottom:28px; }
   .connections-content,.project-content:not(.project-content--edit) { padding:28px 18px 48px; }
   .connections-topbar { padding:18px 18px 0; }
   .connections-heading h1 { font-size:28px; }
 }
 @media (max-width:600px) {
-  .home-cards { grid-template-columns:minmax(0,1fr); }
   .home-notice { flex-wrap:wrap; }
   .assistant:not(.welcome) .bubble { padding:16px 14px 10px; }
 }
@@ -326,6 +354,9 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .bk-toast.is-success { border-left-color:var(--ok); }
 .bk-toast.is-error { border-color:var(--warn-line); border-left-color:var(--warn-ink); background:var(--warn-bg); color:var(--warn-ink); }
 .bk-toast-text { flex:1; min-width:0; overflow-wrap:anywhere; }
+.bk-toast-action { flex:none; min-height:28px; margin:-3px 0; padding:0 10px; border:1px solid var(--line-strong); border-radius:7px; color:var(--accent); background:var(--card); font:600 13px/1.4 var(--sans); cursor:pointer; }
+.bk-toast-action:hover { background:var(--hover); }
+.bk-toast-action:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .bk-toast-close { flex:none; width:24px; height:24px; padding:0; border:0; border-radius:6px; color:inherit; opacity:.7; background:transparent; font-size:18px; line-height:1; cursor:pointer; }
 .bk-toast-close:hover { opacity:1; background:var(--hover); }
 .bk-toast-close:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }

@@ -28,10 +28,26 @@ export function mondayOf(day: string): Date {
   return value;
 }
 
+/** "T2 28/12" of an ISO day (the home page's «Hôm nay» writes its days this way too). */
+export function weekdayOf(value?: string | null): string {
+  if (!dayOf(value)) return "";
+  const [year, month, date] = value!.slice(0, 10).split("-").map(Number);
+  return `${WEEKDAYS[(new Date(year, month - 1, date).getDay() + 6) % 7]} ${dayOf(value)}`;
+}
+function hoursOf(start?: string | null, end?: string | null): string {
+  return hourOf(start) && hourOf(end) ? `${hourOf(start)}–${hourOf(end)}` : hourOf(start);
+}
+
+/** "T2 28/12 · 08:00–09:00 → 09:00–10:00 · hằng tuần đến 18/01 · 4 buổi": the old time only when an edit changes it. */
 export function changeWhen(change: DraftChange): string {
-  const start = hourOf(change.start);
-  const end = hourOf(change.end);
-  return [dayOf(change.start), start && (end ? `${start}–${end}` : start), change.weekly ? "hằng tuần" : ""].filter(Boolean).join(" · ");
+  const day = weekdayOf(change.start);
+  const hours = hoursOf(change.start, change.end);
+  const wasDay = weekdayOf(change.was_start);
+  const wasHours = hoursOf(change.was_start, change.was_end);
+  const when = !change.was_start ? [day, hours]
+    : wasDay === day ? [day, `${wasHours} → ${hours}`] : [`${wasDay} ${wasHours}`.trim() + ` → ${day} ${hours}`.trimEnd()];
+  return [...when, change.weekly ? `hằng tuần${change.until ? ` đến ${dayOf(change.until)}` : ""}` : "",
+          change.weekly && change.count ? `${change.count} buổi` : ""].filter(Boolean).join(" · ");
 }
 
 export function ChangeList({ changes }: { changes: DraftChange[] }) {
@@ -48,6 +64,9 @@ export function ChangeList({ changes }: { changes: DraftChange[] }) {
     </ul>
   );
 }
+
+/** The list's + ~ − again in the week, so a change is not told by colour alone. */
+const Mark = ({ op }: { op: DraftChange["op"] }) => <span className="week-preview-mark" aria-hidden="true">{OPS[op].mark} </span>;
 
 export function WeekPreview({ changes }: { changes: DraftChange[] }) {
   const first = changes.find(change => change.start)?.start ?? null;
@@ -91,19 +110,19 @@ export function WeekPreview({ changes }: { changes: DraftChange[] }) {
             .filter(event => !updated.has(event.title) || !changes.some(change => change.title === event.title && change.start?.slice(0, 10) === day));
           const added = changes.filter(change => change.op !== "delete" && change.start?.slice(0, 10) === day);
           return (
-            <div key={day} className="week-preview-day">
+            <div key={day} className={`week-preview-day${existing.length || added.length ? "" : " is-empty"}`}>
               <span className="week-preview-label">{label} <small>{dayOf(day)}</small></span>
               {existing.map((event, index) => {
                 const gone = deleted.has(`${event.title}|${event.start.slice(0, 16)}`);
                 return (
                   <span key={`s${index}`} className={`week-preview-event${gone ? " delete" : ""}`} title={event.title}>
-                    <b>{hourOf(event.start)}</b> {event.title}{gone && <span className="sr-only"> (sẽ xóa)</span>}
+                    <b>{gone && <Mark op="delete" />}{hourOf(event.start)}</b> {event.title}{gone && <span className="sr-only"> (sẽ xóa)</span>}
                   </span>
                 );
               })}
               {added.map((change, index) => (
                 <span key={`c${index}`} className={`week-preview-event ${change.op}`} title={change.title}>
-                  <b>{hourOf(change.start)}</b> {change.title}<span className="sr-only"> ({change.op === "add" ? "mới" : "sau khi sửa"})</span>
+                  <b><Mark op={change.op} />{hourOf(change.start)}</b> {change.title}<span className="sr-only"> ({change.op === "add" ? "mới" : "sau khi sửa"})</span>
                 </span>
               ))}
             </div>

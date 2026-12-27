@@ -2,7 +2,8 @@
 // a Vietnamese message (the old pages showed "Failed to fetch", a JSON SyntaxError or the backend's English text).
 
 export class ApiError extends Error {
-  constructor(message: string, readonly status: number) {
+  /** ``detail``: the server's own words when they were replaced by ours, for «Sao chép chi tiết lỗi». */
+  constructor(message: string, readonly status: number, readonly detail?: string) {
     super(message);
   }
 }
@@ -16,13 +17,19 @@ const BY_STATUS: Record<number, string> = {
   422: "Thông tin gửi đi chưa hợp lệ. Hãy kiểm tra lại các trường.",
   429: "Bạn thao tác quá nhanh. Hãy chờ một lát rồi thử lại.",
 };
-const SERVER = "Ứng dụng gặp lỗi khi xử lý. Hãy thử lại; nếu lỗi lặp lại, xem log của máy chủ.";
+const SERVER = "Ứng dụng gặp lỗi khi xử lý. Hãy thử lại; nếu vẫn lỗi, đóng rồi mở lại BK-Agent.";
 // Backend details written in English are replaced; Vietnamese ones are shown as they are.
 const ENGLISH = /^[\x20-\x7E]+$/;
 
 export function messageFor(status: number, detail: unknown): string {
   if (typeof detail === "string" && detail.trim() && !ENGLISH.test(detail)) return detail;
   return BY_STATUS[status] ?? (status >= 500 ? SERVER : "Yêu cầu chưa thực hiện được. Hãy thử lại.");
+}
+
+/** An ApiError for a failed answer: the sentence to show, and the server's own words when that sentence hides them. */
+export function apiError(status: number, detail: unknown): ApiError {
+  const message = messageFor(status, detail);
+  return new ApiError(message, status, typeof detail === "string" && detail.trim() && detail !== message ? detail.trim() : undefined);
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -47,7 +54,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   if (!response.ok) {
     const detail = body && typeof body === "object" && "detail" in body ? (body as { detail: unknown }).detail : undefined;
-    throw new ApiError(messageFor(response.status, detail), response.status);
+    throw apiError(response.status, detail);
   }
   return body as T;
 }

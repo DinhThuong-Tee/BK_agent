@@ -17,7 +17,7 @@ export const DENSITIES: { value: Density; label: string; hint: string }[] = [
 
 // Motion (2026-12-18, owner): the page's own animations (messages, dialogs, cards, Nguồn, steps, toasts; bk-extras.css)
 // follow this switch, not Windows' "Animation effects" (WebView2 reports that as prefers-reduced-motion). Off sets
-// data-motion="off"; the «Đang …» shimmer still moves, as the owner decided on 2026-12-16.
+// data-motion="off"; the «Đang …» shimmer stops with it too.
 export type Motion = "on" | "off";
 export const MOTION_KEY = "bk-motion";
 export const MOTIONS: { value: Motion; label: string; hint: string }[] = [

@@ -1,8 +1,9 @@
 // Sources under an answer: one line per document with its readable title, the articles and sections used below it;
 // collapsed by default so the answer stays in view. A title or a section opens the source panel (SourcePanel.tsx)
 // at that passage, highlighted; the ↗ beside the title opens the original, scrolled to the passage when the server
-// found it there (Citation.anchor_url). Port of the old chat.js sourceList.
-import { memo, useCallback, useMemo, useState } from "react";
+// found it there (Citation.anchor_url). Port of the old chat.js sourceList. While the list is folded, the first articles
+// used from the school's documents show under it (CITED), so what the answer rests on is seen without opening anything.
+import { memo, useCallback, useMemo, useRef, useState } from "react";
 import type { Citation } from "../api/chat";
 import { safeUrl } from "./parse";
 import { SourcePanel } from "./SourcePanel";
@@ -38,16 +39,38 @@ export function groupSources(citations: Citation[]): SourceGroup[] {
   return [...groups.values()].sort((a, b) => Number(unverified(a.item)) - Number(unverified(b.item)));  // official first
 }
 
+/** What the folded line says: the school's own documents, and apart from them the ones nobody checked against an original. */
+export function sourcesLine(groups: SourceGroup[]): { checked: string; unchecked: string } {
+  const notes = groups.filter(group => unverified(group.item)).length;
+  const official = groups.filter(group => group.item.verified && !unverified(group.item)).length;
+  const others = groups.length - notes - official;  // a project's own files: neither
+  return { checked: [official && `${official} văn bản của Trường`, others && `${others} tài liệu`].filter(Boolean).join(" · "),
+           unchecked: notes ? `${notes} tài liệu chưa đối chiếu` : "" };
+}
+
+const CITED = 4;
+
 // Memoised (web goal 10): re-renders only when its props change.
 export const Sources = memo(function Sources({ citations }: { citations: Citation[] }) {
   const [open, setOpen] = useState<Citation | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const groups = useMemo(() => groupSources(citations), [citations]);
+  const list = useRef<HTMLDetailsElement>(null);
+  const [listed, setListed] = useState(false);
   if (!groups.length) return null;
+  const cited = groups.filter(group => !unverified(group.item))
+    .flatMap(({ item, sections }) => sections.map(section => ({ ...section, title: item.title || fallbackTitle(item.source) })));
+  const onToggle = () => {
+    const node = list.current;
+    if (!node) return;
+    setListed(node.open);
+    if (node.open) node.scrollIntoView?.({ block: "nearest" });  // at the end of the chat it unfolds under the message box
+  };
+  const { checked, unchecked } = sourcesLine(groups);
   return (
     <>
-      <details className="sources">
-        <summary>Nguồn · {groups.length} tài liệu</summary>
+      <details className="sources" ref={list} onToggle={onToggle}>
+        <summary><span>Nguồn{checked && ` · ${checked}`}{unchecked && <> · <span className="sources-unchecked">{unchecked}</span></>}</span></summary>
         <ol>
           {groups.map(({ item, sections }, index) => {
             const url = safeUrl(item.url);
@@ -75,6 +98,18 @@ export const Sources = memo(function Sources({ citations }: { citations: Citatio
           })}
         </ol>
       </details>
+      {!listed && cited.length > 0 && (
+        <div className="sources sources-cited" role="group" aria-label="Điều khoản được dẫn">
+          {cited.slice(0, CITED).map((section, at) => (
+            <button type="button" key={at} className="source-section" title={`${section.label} · ${section.title}`}
+                    onClick={() => setOpen(section.item)}>{section.label}</button>
+          ))}
+          {cited.length > CITED && (
+            <button type="button" className="source-section source-more" onClick={() => { if (list.current) list.current.open = true; }}>
+              Thêm {cited.length - CITED} điều khoản</button>
+          )}
+        </div>
+      )}
       {open && <SourcePanel citation={open} onClose={close} />}
     </>
   );

@@ -1,8 +1,9 @@
 // The agent stopped to ask the student (app/core/agent/questions.py, docs/ask_user.md): 1–4 questions, each a choice
 // (single or multiple), text, a number or yes/no. Every choice question (yes/no too) is the same list: one row per
 // choice with a round mark (one answer) or a square one (several), and a last row «Khác…» for the student's own
-// words; text and number are a box. The whole card can be skipped («Bỏ qua»). Gửi sends a chat turn with ask_user {question_id, answers}; the run goes on
-// with that answer. One question of one choice (or yes/no) sends on the press itself.
+// words; a row without a mark is a button that sends at once (below); text and number are a box. The whole card can be skipped («Bỏ qua»). Gửi sends a chat turn with ask_user {question_id, answers}; the run goes on
+// with that answer. One question of one choice (or yes/no) sends on the press itself: its rows
+// are plain buttons, without the round mark that means «chosen, not sent yet».
 //
 // Only the card the conversation still waits on (ctx.liveQuestion, from the answer or GET …/messages) takes an
 // answer, so a reloaded page shows it waiting; any other card is read only, with the answer it got
@@ -24,17 +25,21 @@ function choices(question: AskQuestion): Choice[] | null {
   return (question.options ?? []).map(option => ({ ...option, value: option.label }));
 }
 
-/** One row of the list every choice question uses: a round mark (one answer) or a square one (several), the label,
- *  «Nên chọn», the description; ``children`` go under it (the «Khác…» box). */
-function Row({ multi, chosen, disabled, focus, label, recommended, description, onPress, children }: {
-  multi: boolean; chosen: boolean; disabled: boolean; focus?: (node: HTMLElement | null) => void; label: string;
+/** How a row answers: ``send`` sends on the press (no mark), ``radio`` chooses one, ``checkbox`` several. */
+type Kind = "send" | "radio" | "checkbox";
+
+/** One row of the list every choice question uses: its mark, the label, «Nên chọn», the description; ``children`` go
+ *  under it (the «Khác…» box). ``tab``: false for the rows of a radio group that the arrow keys reach instead of Tab. */
+function Row({ kind, own = false, tab = true, chosen, disabled, focus, label, recommended, description, onPress, children }: {
+  kind: Kind; own?: boolean; tab?: boolean; chosen: boolean; disabled: boolean; focus?: (node: HTMLElement | null) => void; label: string;
   recommended?: boolean; description?: string | null; onPress: () => void; children?: ReactNode;
 }) {
   return (
-    <div className={`chat-ask-row${chosen ? " is-chosen" : ""}`}>
-      <button type="button" role={multi ? "checkbox" : "radio"} aria-checked={chosen} disabled={disabled} ref={focus}
+    <div className={`chat-ask-row${chosen ? " is-chosen" : ""}${kind === "send" ? " is-send" : ""}`}>
+      <button type="button" {...(kind === "send" ? (own ? { "aria-expanded": chosen } : {}) : { role: kind, "aria-checked": chosen })}
+              tabIndex={tab ? undefined : -1} data-own={own || undefined} disabled={disabled} ref={focus}
               className="chat-ask-option" onClick={onPress}>
-        <span className={`chat-ask-mark ${multi ? "is-check" : "is-radio"}`} aria-hidden="true" />
+        {kind !== "send" && <span className={`chat-ask-mark ${kind === "checkbox" ? "is-check" : "is-radio"}`} aria-hidden="true" />}
         <span className="chat-ask-text">
           <span><strong>{label}</strong>{recommended && <em className="chat-ask-recommended">Nên chọn</em>}</span>
           {description && <small>{description}</small>}
@@ -44,6 +49,20 @@ function Row({ multi, chosen, disabled, focus, label, recommended, description, 
     </div>
   );
 }
+
+/** The arrow keys in a radio group: to the next row, which is then chosen. «Khác…» is only reached (Space opens it): its
+ *  box would take the focus out of the group. */
+function onRadioKey(event: KeyboardEvent<HTMLElement>) {
+  const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
+  const rows = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="radio"]:not(:disabled)')];
+  const at = rows.indexOf(event.target as HTMLElement);  // -1 in the «Khác…» box, where the arrows move its caret
+  if (!step || at < 0) return;
+  event.preventDefault();
+  const next = rows[(at + step + rows.length) % rows.length];
+  next.focus();
+  if (!next.dataset.own && next.getAttribute("aria-checked") !== "true") next.click();
+}
+
 const sendsOnPress = (questions: AskQuestion[]) =>
   questions.length === 1 && (questions[0].type === "single_choice" || questions[0].type === "confirm");
 
@@ -132,7 +151,7 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
       submit({ [question.id]: { ...EMPTY, value } });
       return;
     }
-    update(question.id, { value: draft(question.id).value === value ? null : value });
+    update(question.id, { value: draft(question.id).value === value ? null : value, otherOpen: false });
   };
   const enter = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && !event.nativeEvent.isComposing) {
@@ -172,18 +191,21 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
           const current = draft(question.id);
           const refFirst = index === 0 ? (node: HTMLElement | null) => { first.current = node; } : undefined;
           const titleId = `${action.question_id}-${question.id}`;
+          const kind: Kind = question.type === "multi_choice" ? "checkbox" : sendsOnPress(questions) ? "send" : "radio";
+          const none = current.value === null && !current.otherOpen;  // nothing chosen: Tab reaches the first row
           return (
             <li key={question.id} aria-labelledby={titleId}>
               {question.header && <span className="chat-ask-header">{question.header}</span>}
               <p className="chat-ask-question" id={titleId}>{question.question}{!question.required && <small> (không bắt buộc)</small>}</p>
               {choices(question) && (
-                <div className="chat-ask-options" role={question.type === "multi_choice" ? "group" : "radiogroup"} aria-labelledby={titleId}>
+                <div className="chat-ask-options" role={kind === "radio" ? "radiogroup" : "group"} aria-labelledby={titleId}
+                     onKeyDown={kind === "radio" ? onRadioKey : undefined}>
                   {choices(question)!.map((option, optionIndex) => {
                     const chosen = question.type === "multi_choice"
                       ? Array.isArray(current.value) && current.value.includes(option.label)
                       : current.value === option.value;
                     return (
-                      <Row key={option.label} multi={question.type === "multi_choice"} chosen={chosen} disabled={ctx.busy}
+                      <Row key={option.label} kind={kind} tab={kind !== "radio" || chosen || (none && optionIndex === 0)} chosen={chosen} disabled={ctx.busy}
                            focus={optionIndex === 0 ? refFirst : undefined} label={option.label}
                            recommended={option.recommended} description={option.description}
                            onPress={() => {
@@ -194,7 +216,7 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
                     );
                   })}
                   {/* «Khác…»: the student's own words, a row of the same list; its box opens in place. */}
-                  <Row multi={question.type === "multi_choice"} chosen={current.otherOpen} disabled={ctx.busy} label="Khác…"
+                  <Row kind={kind} own tab={kind !== "radio" || current.otherOpen} chosen={current.otherOpen} disabled={ctx.busy} label="Khác…"
                        onPress={() => update(question.id, question.type === "multi_choice" ? { otherOpen: !current.otherOpen }
                                                           : { otherOpen: true, value: null })}>
                     {current.otherOpen && (
@@ -219,7 +241,7 @@ export const AskUserCard = memo(function AskUserCard({ action, ctx }: CardProps<
       {error && <p className="chat-ask-error" role="alert">{error}</p>}
       <div className="chat-confirm-actions">
         {(!sendsOnPress(questions) || draft(questions[0].id).otherOpen) && (
-          <button type="button" className="chat-action chat-confirm-yes" disabled={ctx.busy} onClick={() => submit()}>Gửi</button>
+          <button type="button" className="chat-action primary chat-confirm-yes" disabled={ctx.busy} onClick={() => submit()}>Gửi</button>
         )}
         <button type="button" className="chat-action" disabled={ctx.busy} onClick={() => send({}, true)}>Bỏ qua</button>
       </div>

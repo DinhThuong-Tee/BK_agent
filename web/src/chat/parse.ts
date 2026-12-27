@@ -1,18 +1,19 @@
 // The small markdown subset of assistant answers, parsed into data that Markdown.tsx renders as React elements.
 // Port of renderText/appendInline in the old app/web/chat.js: model output never becomes HTML. Supported:
 // paragraphs, headings, bullet/numbered lists (one nested level), code fences, rules, pipe tables, **bold**,
-// `code`, [label](https://…), [label](/app-page) and bare https://… addresses (shown short, the full address on
+// *italic* / _italic_ (whole words only: "2*3*4" and "ma_hoc_phan" stay as written), `code`, [label](https://…), [label](/app-page) and bare https://… addresses (shown short, the full address on
 // hover). Which addresses are clickable is decided in Markdown.tsx (link policy, review F026).
 
 export type Inline =
   | { kind: "text"; text: string }
   | { kind: "strong"; text: string }
+  | { kind: "em"; text: string }
   | { kind: "code"; text: string }
   | { kind: "link"; href: string; label: string };
 export type ListItem = { content: Inline[]; children?: { ordered: boolean; items: Inline[][] } };
 export type Block =
   | { kind: "paragraph"; content: Inline[] }
-  | { kind: "heading"; level: 3 | 4 | 5; content: Inline[] }
+  | { kind: "heading"; level: 2 | 3 | 4 | 5; content: Inline[] }
   | { kind: "code"; text: string; lang?: string }
   | { kind: "rule" }
   | { kind: "table"; header: Inline[][]; rows: Inline[][][] }
@@ -44,7 +45,7 @@ export function shortUrl(href: string): string {
 // which browsers read as another site).
 // A bare address ends before typographic quotes and brackets too (“http://…” in the corpus): kept inside, they
 // would become part of the host name (punycode, a dead link).
-const INLINE = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/(?![/\\])[^\s)\\]*)\)|(https?:\/\/[^\s<>"'“”‘’«»]*[^\s<>"'“”‘’«».,;:!?\]…])/g;
+const INLINE = /\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+|\/(?![/\\])[^\s)\\]*)\)|(https?:\/\/[^\s<>"'“”‘’«»]*[^\s<>"'“”‘’«».,;:!?\]…])|(?<![\p{L}\p{N}*])\*(?![\s*])([^*\n]*[^\s*])\*(?![\p{L}\p{N}*])|(?<![\p{L}\p{N}_])_(?![\s_])([^_\n]*[^\s_])_(?![\p{L}\p{N}_])/gu;
 
 /** A page of this app ("/connections", "/planner?tab=x"); API addresses (/v1/…) are not pages to open. */
 export function appPath(href: string): boolean {
@@ -77,6 +78,7 @@ export function parseInline(text: string): Inline[] {
     let length = match[0].length;
     if (match[1] !== undefined) out.push({ kind: "strong", text: match[1] });
     else if (match[2] !== undefined) out.push({ kind: "code", text: match[2] });
+    else if (match[6] !== undefined || match[7] !== undefined) out.push({ kind: "em", text: match[6] ?? match[7] });
     else if (match[5] !== undefined) {
       const href = bareUrl(match[5]);
       length = href.length;
@@ -119,7 +121,7 @@ export function parseMarkdown(text: string): Block[] {
       blocks.push({ kind: "table", header, rows });
     } else if (/^#{1,4}\s+\S/.test(line)) {
       flush();
-      const level = Math.min(line.match(/^#+/)![0].length + 2, 5) as 3 | 4 | 5;
+      const level = (line.match(/^#+/)![0].length + 1) as 2 | 3 | 4 | 5;
       blocks.push({ kind: "heading", level, content: parseInline(line.replace(/^#+\s+/, "").replace(/\s+#+\s*$/, "")) });
     } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) {
       flush();
@@ -151,5 +153,10 @@ export function parseMarkdown(text: string): Block[] {
     } else prose.push(line);
   }
   flush();
+  // The page's title is the h1, so an answer's biggest heading is an h2 and none is skipped below it, whatever the model
+  // starts with ("### …" alone, or "#" then "###").
+  const headings = blocks.filter((block): block is Extract<Block, { kind: "heading" }> => block.kind === "heading");
+  const used = [...new Set(headings.map(block => block.level))].sort();
+  for (const block of headings) block.level = (used.indexOf(block.level) + 2) as 2 | 3 | 4 | 5;
   return blocks;
 }

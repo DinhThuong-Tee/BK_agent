@@ -30,16 +30,17 @@ describe("AskUserCard", () => {
     expect(screen.getByRole("status").textContent).toContain("đang chờ bạn trả lời");
     expect(screen.getByText("Nên chọn")).toBeTruthy();
     expect(screen.getByText("18:00–22:00")).toBeTruthy();
-    fireEvent.click(screen.getByRole("radio", { name: /Tối thứ 6/ }));
+    expect(screen.queryByRole("radio")).toBeNull();  // no round mark: the press sends
+    fireEvent.click(screen.getByRole("button", { name: /Tối thứ 6/ }));
     expect(context.answerQuestion).toHaveBeenCalledWith({ question_id: "q1", answers: { when: { value: "Tối thứ 6" } } }, "Tối thứ 6");
-    expect(screen.queryByRole("radio", { name: /Sáng thứ 7/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Sáng thứ 7/ })).toBeNull();
     expect(screen.getByText("Tối thứ 6")).toBeTruthy();  // the answer, read only
   });
 
   it("answers yes/no on the press", () => {
     const context = ctx();
     render(<ActionCard action={card([SAVE])} ctx={context} />);
-    fireEvent.click(screen.getByRole("radio", { name: "Không" }));
+    fireEvent.click(screen.getByRole("button", { name: "Không" }));
     expect(context.answerQuestion).toHaveBeenCalledWith({ question_id: "q1", answers: { save: { value: false } } }, "Không");
   });
 
@@ -61,6 +62,24 @@ describe("AskUserCard", () => {
     }, "Buổi học: Sáng thứ 7\nÔn môn nào?: Vật lý, Tin học\nTên buổi học?: Ôn cuối kỳ\nMỗi buổi mấy giờ?: 2\nLập nháp luôn?: Đồng ý");
   });
 
+  it("moves and chooses in a radio group with the arrow keys, one Tab stop for the group", () => {
+    render(<ActionCard action={card([WHEN, TITLE])} ctx={ctx()} />);
+    const [evening, morning, own] = screen.getAllByRole("radio");
+    expect([evening, morning, own].map(row => row.tabIndex)).toEqual([0, -1, -1]);
+    evening.focus();
+    fireEvent.keyDown(evening, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(morning);
+    expect(morning.getAttribute("aria-checked")).toBe("true");
+    expect([evening, morning, own].map(row => row.tabIndex)).toEqual([-1, 0, -1]);
+    fireEvent.keyDown(morning, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(own);  // «Khác…» is reached, not opened: its box would take the focus
+    expect(screen.queryByLabelText(/Câu trả lời khác/)).toBeNull();
+    fireEvent.click(own);
+    expect(screen.getAllByRole("radio").map(row => row.getAttribute("aria-checked"))).toEqual(["false", "false", "true"]);
+    fireEvent.click(evening);
+    expect(screen.getAllByRole("radio").map(row => row.getAttribute("aria-checked"))).toEqual(["true", "false", "false"]);
+  });
+
   it("refuses a number out of bounds and a missing answer before sending", () => {
     const context = ctx();
     render(<ActionCard action={card([HOURS, TITLE])} ctx={context} />);
@@ -77,7 +96,7 @@ describe("AskUserCard", () => {
   it("takes the student's own words in «Khác…», with Enter", () => {
     const context = ctx();
     render(<ActionCard action={card([WHEN])} ctx={context} />);
-    fireEvent.click(screen.getByRole("radio", { name: "Khác…" }));
+    fireEvent.click(screen.getByRole("button", { name: "Khác…" }));
     const other = screen.getByLabelText(/Câu trả lời khác/);
     fireEvent.change(other, { target: { value: "Chiều Chủ nhật" } });
     fireEvent.keyDown(other, { key: "Enter" });
@@ -97,8 +116,8 @@ describe("AskUserCard", () => {
     const context = ctx();
     render(<ActionCard action={card([WHEN])} ctx={context} />);
     expect(screen.queryByRole("button", { name: "Gửi" })).toBeNull();  // one choice sends on the press
-    fireEvent.click(screen.getByRole("radio", { name: "Khác…" }));
-    expect(screen.getByRole("radio", { name: "Khác…" }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Khác…" }));
+    expect(screen.getByRole("button", { name: "Khác…" }).getAttribute("aria-expanded")).toBe("true");
     fireEvent.change(screen.getByLabelText(/Câu trả lời khác/), { target: { value: "Tối Chủ nhật" } });
     fireEvent.click(screen.getByRole("button", { name: "Gửi" }));
     expect(context.answerQuestion).toHaveBeenCalledWith({ question_id: "q1", answers: { when: { other: "Tối Chủ nhật" } } }, "Tối Chủ nhật");
@@ -115,7 +134,7 @@ describe("AskUserCard", () => {
   it("is still answerable when reloaded while it waits", () => {
     const context = ctx({ live: false });  // replayed from history, but GET …/messages says it waits
     render(<ActionCard action={card([WHEN])} ctx={context} />);
-    fireEvent.click(screen.getByRole("radio", { name: /Sáng thứ 7/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Sáng thứ 7/ }));
     expect(context.answerQuestion).toHaveBeenCalledOnce();
   });
 
@@ -142,6 +161,6 @@ describe("AskUserCard", () => {
 
   it("waits while another turn runs", () => {
     render(<ActionCard action={card([WHEN])} ctx={ctx({ busy: true })} />);
-    expect(screen.getByRole("radio", { name: /Tối thứ 6/ }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: /Tối thứ 6/ }).hasAttribute("disabled")).toBe(true);
   });
 });

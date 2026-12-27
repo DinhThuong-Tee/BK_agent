@@ -51,11 +51,22 @@ export const pendingRequest = {
   },
 };
 
-/** The text typed but not sent, kept in this tab while the student opens another page. */
+/** The text typed but not sent, kept in this tab per conversation while the student opens another page or conversation.
+ *  Text typed before a conversation's first message belongs to no saved conversation: ``park`` keeps it for the next new
+ *  one (``unpark``), as it could not be found again under its own id. */
+const unsentKey = (projectId: string | null, sessionId?: string) => keyFor(projectId, sessionId ? `chat-unsent-${sessionId}` : "chat-unsent");
+const keep = (key: string, text: string) => (text ? session.set(key, text) : session.remove(key));
+const move = (from: string, to: string) => {
+  const text = session.get(from);
+  if (!text) return;
+  session.set(to, text);
+  session.remove(from);
+};
 export const unsentText = {
-  load: (projectId: string | null) => session.get(keyFor(projectId, "chat-unsent")) ?? "",
-  save: (projectId: string | null, text: string) =>
-    (text ? session.set(keyFor(projectId, "chat-unsent"), text) : session.remove(keyFor(projectId, "chat-unsent"))),
+  load: (projectId: string | null, sessionId: string) => session.get(unsentKey(projectId, sessionId)) ?? "",
+  save: (projectId: string | null, sessionId: string, text: string) => keep(unsentKey(projectId, sessionId), text),
+  park: (projectId: string | null, sessionId: string) => move(unsentKey(projectId, sessionId), unsentKey(projectId)),
+  unpark: (projectId: string | null, sessionId: string) => move(unsentKey(projectId), unsentKey(projectId, sessionId)),
 };
 
 /** The question typed on the project overview page, asked once when its chat opens. */

@@ -79,7 +79,7 @@ def task_step(intent) -> tuple[str, str | None]:
     return title, size
 from app.core.routing_text import fold
 from app.core.clock import LOCAL_TZ
-from app.schemas import ChatRequest, ChatResponse, RetrievalMode, RetrievalStatus
+from app.schemas import ChatRequest, ChatResponse, ClosedDraft, RetrievalMode, RetrievalStatus
 from app.core.tasks.intent_schema import Intent
 from app.core.tasks.helpers import ChatLesson, event_description, prepare_events, reply
 from app.core import clock
@@ -209,6 +209,7 @@ class TaskAgentCore(AdvisoryMemoryMixin):
 
     def _handle(self, request, session):
         state = chat_store.get_state(session)
+        opened = confirmations.open_draft(state, now_local())  # the card waiting now; its result goes with the answer
         pending = state.get('pending') or {}
         if pending.get('confirmed') and pending.get('execution_state') in {None, 'running'}:
             mark_task_outcome_unknown(state)
@@ -367,6 +368,8 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 state.pop("attachment_id", None)
             if result.task_status == 'done' and confirmed_draft:
                 remember_done(confirmed_draft)
+            closed = confirmations.closed_draft(opened, state, intent.action, result.task_status, now_local())
+            result.closed_draft = ClosedDraft(**closed) if closed else None
             chat_store.put_state(session, state)
             saved = progress.with_steps(result.model_dump(mode="json"))  # the steps shown again with the history
             chat_store.put_receipt(session, request_id, fingerprint, saved)

@@ -2190,6 +2190,7 @@ export interface components {
             task_status?: string | null;
             /** Links */
             links?: string[] | null;
+            closed_draft?: components["schemas"]["ClosedDraft"] | null;
             /** Steps */
             steps?: components["schemas"]["TurnStep"][] | null;
             /** Answered By */
@@ -2238,6 +2239,22 @@ export interface components {
             };
         };
         /**
+         * ClosedDraft
+         * @description What became of the draft this turn closed (app/agent/confirmations.closed_draft): its card in the chat keeps
+         *     the result (allowed at 22:58, cancelled, expired, replaced) instead of a sentence that fits any of them.
+         */
+        ClosedDraft: {
+            /** Draft Id */
+            draft_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "unfinished" | "unknown" | "cancelled" | "expired" | "replaced";
+            /** At */
+            at: string;
+        };
+        /**
          * ConfirmDraftAction
          * @description Xác nhận / Hủy for a draft. Send control + draft_id + draft_hash back to confirm exactly this draft.
          */
@@ -2265,6 +2282,8 @@ export interface components {
             danger: boolean;
             /** Changes */
             changes?: components["schemas"]["DraftChange"][];
+            /** Effect */
+            effect?: string | null;
         };
         /** ConfirmRequest */
         ConfirmRequest: {
@@ -2431,6 +2450,14 @@ export interface components {
              * @default false
              */
             weekly: boolean;
+            /** Until */
+            until?: string | null;
+            /** Count */
+            count?: number | null;
+            /** Was Start */
+            was_start?: string | null;
+            /** Was End */
+            was_end?: string | null;
         };
         /** DraftRequest */
         DraftRequest: {

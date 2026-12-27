@@ -38,21 +38,22 @@ function ConnectGoogle({ action, ctx }: CardProps<"connect_google">) {
     }
   };
   return <>
-    <button type="button" className="chat-action" disabled={busy} onClick={connect}>{action.label || "Đăng nhập Google để tiếp tục"}</button>
+    <button type="button" className="chat-action primary" disabled={busy} onClick={connect}>{action.label || "Đăng nhập Google để tiếp tục"}</button>
     {error && <p className="chat-request-status" role="status">{error}</p>}
     {moveTo && <a className="chat-action" href={moveTo}>Mở cuộc trò chuyện này tại 127.0.0.1</a>}
   </>;
 }
 /** The replies an answer asks for ("nhắn “vẫn tạo”"), as buttons: a press sends that text as the next message.
- *  Usable once, and only on an answer that arrived in this visit (a replayed one may no longer apply). */
+ *  Usable once, and only on an answer that arrived in this visit: a replayed one may no longer apply, so it only says
+ *  what was offered. */
 function QuickReplies({ action, ctx }: CardProps<"quick_replies">) {
   const [sent, setSent] = useState<string | null>(null);
-  const closed = !ctx.live || sent !== null;
+  if (!ctx.live) return <p className="chat-quick-past">Đã gợi ý: {action.options.map(option => option.label).join(" · ")}</p>;
   return (
     <div className="chat-quick-replies" role="group" aria-label="Trả lời nhanh">
       {action.options.map(option => (
         <button key={option.message} type="button" className="chat-action"
-          disabled={closed || ctx.busy} aria-pressed={sent === option.message}
+          disabled={sent !== null || ctx.busy} aria-pressed={sent === option.message}
           onClick={() => { setSent(option.message); ctx.ask(option.message); }}>
           {option.label}
         </button>
@@ -64,10 +65,10 @@ function QuickReplies({ action, ctx }: CardProps<"quick_replies">) {
  *  saves through its own Save dialog (desktop.ts). Only the app's own /v1/ routes, as the server schema allows. */
 function FileDownload({ action }: CardProps<"file_download">) {
   if (!action.url.startsWith("/v1/")) return null;
-  return <a className="chat-action" href={action.url} download={action.filename}>{action.label}</a>;
+  return <a className="chat-action primary" href={action.url} download={action.filename}>{action.label}</a>;
 }
 function SetupGoogle({ action }: CardProps<"setup_google">) {
-  return <a className="chat-action" href={action.url || "/connections/google"} target="_blank" rel="noopener">{action.label}</a>;
+  return <a className="chat-action primary" href={action.url || "/connections/google"} target="_blank" rel="noopener">{action.label}</a>;
 }
 
 export const CARDS: { [T in ActionType]: CardSpec<T> } = {
