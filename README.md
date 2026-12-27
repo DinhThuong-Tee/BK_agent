@@ -236,7 +236,7 @@ Bộ 400 tin nhắn do mô hình ngôn ngữ soạn, không phải của sinh vi
 - Truy hồi trên câu hỏi mơ hồ còn khó (hit@6 khoảng 0,79–0,83).
 - Bộ câu hỏi đánh giá còn nhỏ, một phần đã dùng khi cải tiến hệ thống, và **chưa có đánh giá với người dùng thật**.
 - Điểm chấm tay chỉ do một người, là tác giả, thực hiện.
-- Chưa có bằng chứng agent chính xác hơn chuỗi định tuyến cũ ở bước chọn kỹ năng; lợi ích nằm ở khả năng ghép nhiều công cụ.
+- Agent chọn kỹ năng đúng nhiều hơn chuỗi định tuyến cũ trên bộ 400 tin nhắn, nhưng các tin nhắn này do mô hình ngôn ngữ soạn; chưa kiểm chứng trên tin nhắn của sinh viên thật.
 - Chỉ chạy trên Windows, cho một người dùng. Chức năng đọc cổng đào tạo có thể hỏng khi cổng đổi giao diện.
 
 ## Hướng phát triển

@@ -9,6 +9,7 @@ dung không tin cậy không được thành chỉ dẫn). Tắt hẳn bằng `G
 | Tin nhắn của sinh viên | `request` (`chat_api.guarded_request`) | xin cách làm vũ khí, ma túy, mã độc, chất độc, chiếm tài khoản | từ chối trước mọi route và mọi lần gọi model |
 | Tin nhắn có dấu hiệu tự hại | `request` | «không muốn sống nữa»… | trả lời hỗ trợ (115, người thân, tư vấn của Trường), không phải lời từ chối |
 | Kết quả tool đọc | `untrusted` (`agent/tools.execute_read`) | dòng ra lệnh cho model (mẫu của `memory/threats.py`) | thay dòng đó bằng dòng đánh dấu; ký tự ẩn chỉ bị bỏ |
+| Tệp đính kèm, trích đoạn tài liệu dự án | `untrusted` (`TaskAgent._handle`, `chat_api.chat`, `project_advisor.answer`) | như kết quả tool đọc | như trên; tệp đã lưu không đổi |
 | Câu trả lời | `answer` (`chat_api.screened`, `chat_store.record_exchange`) | khóa API, token, khóa riêng; lặp lại system prompt; hướng dẫn gây hại theo bước | che, hoặc thay cả câu trả lời |
 | Chữ đang stream | `partial` | như câu trả lời | như trên, không ghi sự kiện |
 
@@ -19,5 +20,5 @@ dung không tin cậy không được thành chỉ dẫn). Tắt hẳn bằng `G
 - Mỗi lần chặn ghi loại, không bao giờ ghi nội dung; 50 lần gần nhất ở trong RAM, hiện ở Cá nhân hóa → Bộ nhớ.
 
 **Giới hạn:** đây là luật theo mẫu, không hiểu nghĩa; cách nói vòng vẫn lọt và còn dựa vào «Giới hạn và an toàn» của prompt
-cùng bộ lọc của nhà cung cấp model. Tệp đính kèm, tài liệu dự án và user skill đưa thẳng vào prompt, không qua tool đọc,
-chưa được quét chèn lệnh. Việc ghi ra ngoài vẫn an toàn vì luôn cần sinh viên duyệt.
+cùng bộ lọc của nhà cung cấp model. User skill đưa thẳng vào prompt, chưa được quét chèn lệnh. Việc ghi ra ngoài vẫn an toàn
+vì luôn cần sinh viên duyệt; trong lượt có tệp đính kèm, điều agent muốn ghi nhớ cũng chờ duyệt.
