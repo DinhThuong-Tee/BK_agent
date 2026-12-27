@@ -379,7 +379,8 @@ def chat(request: ChatRequest, http_request: Request) -> ChatResponse:
             attachment = chat_store.attachment_text(session_id, str(request.attachment_id))
             if not attachment:
                 raise HTTPException(404, "Không tìm thấy tệp đính kèm trong cuộc trò chuyện.")
-            question += f"\n\nNội dung tệp đính kèm:\n{attachment[:DOCUMENT_TEXT_LIMIT]}"
+            attachment = guardrails.untrusted(attachment[:DOCUMENT_TEXT_LIMIT], source="attachment")
+            question += f"\n\nNội dung tệp đính kèm:\n{attachment}"
         # Resolve the advisor through this module at call time so existing patches still work.
         report("Đọc tài liệu dự án: " + quoted(request.question))
         checkpoint()

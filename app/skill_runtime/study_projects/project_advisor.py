@@ -1,7 +1,7 @@
 """Grounded, project-scoped teaching responses. No external-action tools run here."""
 from __future__ import annotations
 
-from app.core import progress
+from app.core import guardrails, progress
 from app.core.agent import answer as agent_answer
 from app.core.models import llm
 from app.core.agent import system_prompt
@@ -73,7 +73,8 @@ def _streamed_answer(client, request: dict) -> str:
 
 def answer(project_id: str, question: str, session_id: str | None = None) -> ChatResponse:
     project = project_store.require_project(project_id)
-    chunks = project_documents.relevant_chunks(project_id, question)
+    # A line of a document that gives the model orders is replaced before the model or a citation has it.
+    chunks = guardrails.untrusted(project_documents.relevant_chunks(project_id, question), source="project_document")
     lines = [
         f"Tên dự án: {project['name']}", f"Môn học/lĩnh vực: {project['subject']}",
         f"Trình độ: {project['level']}", f"Mục tiêu: {project['student_goal']}",

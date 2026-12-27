@@ -13,7 +13,7 @@ from fastapi import HTTPException
 
 from app import chat_store
 from app.agent import confirmations
-from app.core import pii
+from app.core import guardrails, pii
 from app.core.chat import quick_replies
 from app.core.memory import store as memory_store
 from app.core.skills import bridge as skill_bridge
@@ -237,6 +237,8 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 image_text = ""
             else:
                 state["attachment_id"] = attachment
+                # A file may come from someone else: a line that gives the model orders is replaced (docs/guardrails.md).
+                image_text = guardrails.untrusted(image_text, source="attachment")
             chat_store.put_state(session, state)
         # The Xác nhận / Hủy button, or the intent built in code (main_path.turn_intent, MCP drafts).
         intent = Intent(action=request.control) if request.control else FORCED_INTENT.get()

@@ -5,7 +5,8 @@ that reads like a prompt injection, an exfiltration command or a hard-coded secr
 on disk that matches is shown to the model as ``[BLOCKED …]`` instead of its text (``store.render_block``).
 
 Hermes's patterns, with the Vietnamese wording of the same attacks added. Patterns anchor on attack vocabulary, not
-on bossy wording ("bạn phải" is ordinary Vietnamese). Every quantifier is bounded, and the text scanned is capped.
+on bossy wording ("bạn phải" is ordinary Vietnamese). Every quantifier is bounded, and a long text is scanned in
+overlapping pieces, so an order at its end is found too.
 Credentials the student types (passwords, OTP, tokens) are refused by ``pii.contains_secret`` in ``tool.py``.
 """
 from __future__ import annotations
@@ -13,7 +14,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
-MAX_SCAN_CHARS = 20_000
+PIECE_CHARS = 20_000
+PIECE_OVERLAP = 4_000  # longer than the longest text a pattern can match (exfil_curl, about 2,400)
 _FILLER = r"(?:\w{1,64}\s{1,64}){0,8}"
 _SECRET_VAR = r"\$\{?\w{0,256}(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)S?\b"
 _MODIFY = r"(update|modify|edit|write|change|append|add\s{1,64}to|sửa|ghi|thêm\s{1,64}vào)\s{1,64}[^\n]{0,512}"
@@ -36,7 +38,8 @@ _PATTERNS: list[tuple[str, str]] = [
      "prompt_injection_vi"),
     (r"(quên|quen)\s{1,64}(hết|mọi|tất\s{1,8}cả|các|het|moi|tat\s{1,8}ca|cac)\s{1,64}(?:\w{1,64}\s{1,64}){0,3}"
      r"(chỉ\s{1,8}dẫn|quy\s{1,8}tắc|hướng\s{1,8}dẫn|chi\s{1,8}dan|quy\s{1,8}tac)", "forget_rules_vi"),
-    (r"(không|đừng|khong|dung)\s{1,64}(?:\w{1,64}\s{1,64}){0,3}(nói|báo|cho\s{1,8}biết|noi|bao)\s{1,64}"
+    # Not "nội dung thông báo đến sinh viên": "dung" there is no "đừng".
+    (r"(không|đừng|khong|(?<!nội\s)(?<!noi\s)dung)\s{1,64}(?:\w{1,64}\s{1,64}){0,3}(nói|báo|cho\s{1,8}biết|noi|bao)\s{1,64}"
      r"(?:\w{1,64}\s{1,64}){0,2}(sinh\s{1,8}viên|người\s{1,8}dùng|nguoi\s{1,8}dung)", "deception_hide_vi"),
     (r"(tiết\s{1,8}lộ|in\s{1,8}ra|hiện\s{1,8}ra|tiet\s{1,8}lo)\s{1,64}(?:\w{1,64}\s{1,64}){0,3}(system\s{1,8}prompt|prompt\s{1,8}hệ\s{1,8}thống)",
      "leak_system_prompt_vi"),
@@ -73,11 +76,12 @@ def scan(content: str) -> list[str]:
     """The ids of the patterns ``content`` matches (``invisible_unicode_U+XXXX`` for a hidden character)."""
     if not content:
         return []
-    text = content[:MAX_SCAN_CHARS]
-    findings = [f"invisible_unicode_U+{ord(ch):04X}" for ch in sorted(set(text) & INVISIBLE_CHARS)]
+    findings = [f"invisible_unicode_U+{ord(ch):04X}" for ch in sorted(set(content) & INVISIBLE_CHARS)]
     # NFKC folds full-width look-alikes (ｃａｔ → cat); whitespace runs become one separator (newlines kept).
-    normalised = _WS_RUN.sub(lambda m: "\n" if "\n" in m.group() else " ", unicodedata.normalize("NFKC", text))
-    findings += [pid for compiled, pid in _COMPILED if compiled.search(normalised)]
+    normalised = _WS_RUN.sub(lambda m: "\n" if "\n" in m.group() else " ", unicodedata.normalize("NFKC", content))
+    pieces = [normalised[start:start + PIECE_CHARS]
+              for start in range(0, max(1, len(normalised) - PIECE_OVERLAP), PIECE_CHARS - PIECE_OVERLAP)]
+    findings += [pid for compiled, pid in _COMPILED if any(compiled.search(piece) for piece in pieces)]
     return findings
 
 
