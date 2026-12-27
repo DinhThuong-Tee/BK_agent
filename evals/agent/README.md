@@ -29,12 +29,20 @@ Ca trùng chữ chỉ giữ một lần. Từ nay tập là tệp được theo 
 Không sửa nhãn cho khớp kết quả đo. Khi một ca sai, sửa định tuyến hoặc prompt, không sửa nhãn.
 Ngoại lệ duy nhất: chủ dự án đổi hành vi mong muốn. Khi đó sửa nhãn và ghi lý do, ngày vào `why` (2026-12-08: 15 câu hỏi trạng thái kết nối chuyển từ `connections` sang `personal-calendar`, vì tool `reminder_channels` trả lời thẳng thay vì mở thẻ Kết nối).
 
-Bộ bổ sung ngày 2026-12-25 (chủ dự án yêu cầu; `skill_choice.jsonl` giữ nguyên vì là bộ của số liệu trong báo cáo):
+Bộ bổ sung ngày 2026-12-25 (chủ dự án yêu cầu; `skill_choice.jsonl` giữ nguyên vì là bộ của số liệu trong báo cáo khi đó, nay là `skill_choice_400.jsonl`):
 
 - `skill_choice_v2.jsonl` (341 ca): bộ cũ bỏ mọi ca về kết nối Telegram, dù agent từng đúng hay sai (10 ca; app không còn
   Telegram), và đổi ngày cố định thành ngày tương đối (5 ca, ghi ở `why`). Không nhãn nào đổi.
 - `skill_choice_tools.jsonl` (40 ca): câu cho các tool bộ cũ chưa đo (GPA, mã lớp, xếp lớp, ôn thi…), do Claude soạn và
   gắn nhãn trước khi đo. Không phải câu của sinh viên thật.
+
+Bộ mới ngày 2026-12-27 (chủ dự án yêu cầu), để so chuỗi định tuyến cũ với agent trên câu cả hai chưa gặp:
+
+- `skill_choice_400.jsonl` (400 ca): do Claude soạn và gắn nhãn trước khi đo theo mục «Dùng khi» / «Không dùng khi» của `SKILL.md`,
+  không phải câu của sinh viên thật. Không trùng câu nào trong `evals/` và `cau_hoi_mau.md`; tỉ lệ nhãn gần bộ cũ. Không có câu
+  Telegram, câu hỏi trạng thái kết nối, câu xem điểm trên cổng hay tra lịch học, vì chuỗi cũ không có đường cho các việc đó hoặc
+  app đã đổi cách xử lý. Không sửa ca hay nhãn sau khi đã thấy kết quả. SHA-256: `492c2f3622c9057b3b69d89aacebab92ce666f59181a0e00734b8e2b783d292c`.
+- Chuỗi cũ chỉ còn ở commit `b1fe549a`; đo cả hai đường bằng `scripts/eval_agent_main_path.py` của commit đó.
 
 Đo: `scripts/eval_agent_main_path.py --with-model --part choice --cases evals/agent/<tệp>`.
 

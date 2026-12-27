@@ -221,12 +221,11 @@ Kết quả chính trong báo cáo đồ án (Chương 4):
 | Trả lời đúng đủ, 89 câu có đáp án | 75,3% với truy hồi cơ bản |
 | Từ chối đúng, 9 câu không có đáp án | 9/9 |
 | Thời gian trả lời với truy hồi cơ bản, P50 / P95 | 6,0 / 13,6 giây |
-| Chọn đúng kỹ năng, 349 tin nhắn | 89,4% (chuỗi định tuyến cũ: 89,7%) |
-| Tác vụ nhiều bước, 24 nhiệm vụ × 3 lần | 69/72 lần đạt |
+| Chọn đúng kỹ năng, 400 tin nhắn mới | 98,0% (chuỗi định tuyến cũ: 82,8%; p < 0,001) |
+| Tác vụ nhiều bước, 24 nhiệm vụ × 3 lần | 71/72 lần đạt |
 | Ghi dữ liệu khi chưa được duyệt | 0 trong 72 lần chạy |
 
-Bộ tác vụ nhiều bước cũng đã dùng để sửa lỗi. Các số trên đo với giới hạn 100.000 token mỗi lượt; mã hiện tại dùng mặc
-định 180.000 và đã chỉnh prompt sau đó, nên chạy lại có thể cho số khác. Cách đo: [evals/agent/README.md](evals/agent/README.md).
+Bộ 400 tin nhắn do mô hình ngôn ngữ soạn, không phải của sinh viên thật; bộ tác vụ nhiều bước cũng đã dùng để sửa lỗi. Vì vậy hai kết quả này có thể lạc quan. Cách đo: [evals/agent/README.md](evals/agent/README.md).
 
 > **Chú ý chi phí.** Các lệnh sau gọi API trả phí: `graphrag index`, `scripts/index_entities.py` (trừ `--dry-run`),
 > `scripts/repair_index.py --execute`, `scripts/embed_existing_index.py --execute`, và mọi `scripts/eval_*` có
@@ -237,7 +236,7 @@ Bộ tác vụ nhiều bước cũng đã dùng để sửa lỗi. Các số tr�
 - Truy hồi trên câu hỏi mơ hồ còn khó (hit@6 khoảng 0,79–0,83).
 - Bộ câu hỏi đánh giá còn nhỏ, một phần đã dùng khi cải tiến hệ thống, và **chưa có đánh giá với người dùng thật**.
 - Điểm chấm tay chỉ do một người, là tác giả, thực hiện.
-- Agent chưa chính xác hơn chuỗi định tuyến cũ ở bước chọn kỹ năng; lợi ích nằm ở khả năng ghép nhiều công cụ.
+- Chưa có bằng chứng agent chính xác hơn chuỗi định tuyến cũ ở bước chọn kỹ năng; lợi ích nằm ở khả năng ghép nhiều công cụ.
 - Chỉ chạy trên Windows, cho một người dùng. Chức năng đọc cổng đào tạo có thể hỏng khi cổng đổi giao diện.
 
 ## Hướng phát triển
