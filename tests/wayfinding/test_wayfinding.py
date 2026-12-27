@@ -341,6 +341,19 @@ def test_a_plain_sentence_gets_the_route_from_the_agent_tool(client):
     assert [a["type"] for a in body["actions"]] == ["route_map", "builtin_skill"]
 
 
+@pytest.mark.parametrize("text, answers", [
+    ("tôi ở bể bơi bách khoa", True), ("toi o be boi", True), ("Mình đang đứng ở tòa D3 đây", True), ("từ C7", True),
+    ("trước cổng Parabol", True), ("số 12 Tạ Quang Bửu", True), ("21.003468,105.847212", True),
+    ("tôi ở quán cafe đầu ngõ", True),  # not on the map: the tool says so, the destination is kept
+    ("mấy giờ thư viện mở cửa", False), ("mượn sách thư viện", False), ("B1 tiếng Anh", False),  # only holds a name
+    ("cảnh báo học tập mức 2", False), ("em ở K67 muốn hỏi học phí", False), ("cho mình xem điểm kỳ này", False),
+    ("từ cổng Parabol đến D9", False), ("Chỉ đường đến D9 từ 21.003468,105.847212", False),  # whole requests
+])
+def test_only_a_message_that_says_where_answers_the_card(text, answers):
+    from app.skill_runtime.wayfinding import routing
+    assert routing.says_where(text) is answers
+
+
 def test_where_is_question_is_not_claimed():
     from app.core.skills.api import Turn
     from app.skill_runtime.wayfinding import routing

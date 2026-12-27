@@ -98,6 +98,10 @@ class AgentTool:
       sees them, in a background thread while the model makes its first decision, to start the read this tool would
       make for those words (the regulations passages: goal 3b of docs/optimization_goals.md). It must not call a paid
       model or write anything, and ``run`` must give the same result whether or not it ran.
+    - ``takes_answer(text)``, with ``drafts``: the tool's card may ask the student for what it still needs (where they
+      stand, for the way somewhere). Its response then has ``task_status`` ``needs_information``, the run stays open, and
+      the next message goes on with it only when this says that ``text`` answers the card (no model call); any other
+      message is a new request. None: the run ends at the card, whatever its status (an email the student edits).
     ``run`` may raise ``ToolRetry`` or ``ToolStop``; any other error stops the run as unavailable.
     """
     name: str
@@ -112,6 +116,7 @@ class AgentTool:
     verbatim: bool = False
     reusable: bool = False
     prefetch: Callable[[str], None] | None = None
+    takes_answer: Callable[[str], bool] | None = None
     uses_context: bool = False
     drafts: bool = False
 

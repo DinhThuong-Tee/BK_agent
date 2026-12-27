@@ -594,7 +594,13 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             if made.intent is None:  # a card the skill shows itself (the form card): nothing waits in the TaskAgent
                 result = run_end.with_answer(work, image_text, made.response)
                 agent_rest.card_opened(work, decision.tool)
-                work['status'] = 'completed'
+                # The card asks for what the tool still needs (where the student stands): the answer goes on with this
+                # run, which knows the rest (main_path.turn_intent); before, "tôi ở bể bơi" lost the destination.
+                asks = agent_tools.asks_student(decision.tool, made.response)
+                work['asks'] = decision.tool if asks else None
+                work['status'] = 'needs_information' if asks else 'completed'
+                if asks:
+                    made.record['instruction'] = agent_questions.ASKED_BY_TOOL
             elif made.intent.action == 'resume':
                 # show_waiting_draft: the waiting draft's card again, as "tiếp tục" typed; it is not replaced, and the
                 # student confirms or cancels it there (no run confirms or cancels a draft).

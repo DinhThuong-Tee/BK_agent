@@ -123,6 +123,21 @@ def skill_tool(name: str):
     return tools.get(name) or tools.get(mcp_tools.presented(name))
 
 
+def asks_student(name: str, response) -> bool:
+    """Whether the card a drafting tool shows asks the student for what the tool still needs (AgentTool.takes_answer)."""
+    return (getattr(skill_tool(name), 'takes_answer', None) is not None
+            and response.task_status == 'needs_information')
+
+
+def answers_card(text: str, run: dict) -> bool:
+    """Whether ``text`` answers what the run's card asked (``run['asks']``: the tool that showed it). A run stopped while
+    it went on with an answer (``interrupted``) takes the same answer sent again."""
+    if not run.get('asks') or run.get('status') not in {'needs_information', 'interrupted'}:
+        return False
+    takes_answer = getattr(skill_tool(run['asks']), 'takes_answer', None)
+    return takes_answer is not None and takes_answer(text)
+
+
 def owner(name: str) -> str | None:
     """The skill id of a tool the catalogue shows (the eval's tool → skill), or None for the engine's own."""
     parts = mcp_tools.split(name)

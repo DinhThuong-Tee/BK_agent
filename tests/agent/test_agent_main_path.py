@@ -255,6 +255,46 @@ def test_directions_run_the_command_code(client, flag, monkeypatch):
     assert result["answer"] == directions.answer("D9 từ cổng Parabol")[0]
 
 
+def asked_where(client, session, monkeypatch):
+    """«Chỉ đường đến thư viện» without a starting point: the card asks where the student stands; returns the run."""
+    monkeypatch.setattr(agent_runtime, "decide", Decisions(("show_directions", {"destination": "thư viện Tạ Quang Bửu"})))
+    asked = ask(client, "chỉ đường đến thư viện tạ quang bửu bách khoa", session)
+    assert asked["task_status"] == "needs_information" and "Bạn đang đứng ở đâu?" in asked["answer"]
+    return chat_store.get_state(session)["agent_run"]
+
+
+def test_saying_where_you_stand_answers_the_directions_card(client, flag, monkeypatch):
+    """The owner's chat of 2026-12-25: «tôi ở bể bơi bách khoa» started a new run, which asked for the destination again."""
+    from mcp_servers.services.wayfinding import directions
+    session = str(uuid4())
+    run = asked_where(client, session, monkeypatch)
+    decide = Decisions(("show_directions", {"destination": "thư viện Tạ Quang Bửu", "origin": "bể bơi bách khoa"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "tôi ở bể bơi bách khoa", session)
+    context = decide.contexts[0]
+    assert context["goal"] == "chỉ đường đến thư viện tạ quang bửu bách khoa"
+    assert context["followup"] == "tôi ở bể bơi bách khoa"
+    known = context["observations"][-1]["result"]
+    assert known["destination"] == "thư viện Tạ Quang Bửu" and "gọi lại tool này" in known["instruction"]
+    assert result["answer"] == directions.answer("thư viện Tạ Quang Bửu từ bể bơi bách khoa")[0]
+    after = chat_store.get_state(session)["agent_run"]
+    assert after["id"] == run["id"] and after["status"] == "completed"
+
+
+def test_another_request_leaves_the_directions_card(client, flag, monkeypatch):
+    """The card's question is not answered: the new message is a run of its own, with nothing of the way in its goal."""
+    session = str(uuid4())
+    run = asked_where(client, session, monkeypatch)
+    regulations(monkeypatch)
+    decide = Decisions(("search_regulations", {"query": "học lại"}), ("finish", {}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    result = ask(client, "Quy định học lại thế nào?", session)
+    assert result["answer"] == "Học lại theo Điều 10."
+    context = decide.contexts[0]
+    assert context["goal"] == "Quy định học lại thế nào?" and not context["followup"] and not context["observations"]
+    assert chat_store.get_state(session)["agent_run"]["id"] != run["id"]
+
+
 def test_a_calendar_request_with_its_own_time_is_drafted_for_confirmation(client, flag, monkeypatch):
     session = str(uuid4())
     event = {"title": "Họp nhóm đồ án", "day": "2099-12-09", "start": "14:00", "end": "15:00"}

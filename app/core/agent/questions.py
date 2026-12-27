@@ -76,6 +76,10 @@ BY_MESSAGE = ('Sinh viên không bấm thẻ mà gửi tin nhắn này. Nếu n�
               'yêu cầu khác thì bỏ câu hỏi và làm theo tin nhắn, nói rõ hướng đã chọn.')
 TIMED_OUT = ('Câu hỏi đã hết hạn trước khi sinh viên trả lời. Nếu tin nhắn mới trả lời câu hỏi thì dùng nó; nếu không, '
              'tự chọn mặc định hợp lý và nói rõ đã chọn gì.')
+# With the observation of a tool whose own card asked (AgentTool.takes_answer), for the turn that answers it.
+ASKED_BY_TOOL = ('Thẻ của tool này đã hỏi sinh viên điều còn thiếu. followup là câu trả lời: gọi lại tool này, giữ các giá trị '
+                 'đã biết ở đây và điền phần còn thiếu theo followup; không hỏi lại điều đã biết. Nếu followup nhờ thêm việc '
+                 'khác thì làm cả việc đó.')
 NO_ANSWER = 'không trả lời'
 
 

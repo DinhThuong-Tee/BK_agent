@@ -9,7 +9,9 @@ The turn goes through ``TaskAgent.handle`` with the intent built here in code (`
 is claimed once, the attachment is read, the history is kept and a draft is stamped exactly as before, and no intent model is called:
 - "tiếp tục" resumes the held work; "chốt" / "hủy" typed while a draft waits confirm or cancel it (the buttons send
   ``control`` and never get here as words);
-- while the run asked the student something (``needs_information``), the message answers it: the run goes on;
+- while the run asked the student something (``needs_information``), the message answers it: the run goes on; when a
+  tool's own card asked (where the student stands, for the way somewhere), only a message that answers it does
+  (``AgentTool.takes_answer``), anything else is a new request;
 - while the run's own draft waits, the message continues that run ("thêm 1 buổi nữa"); the draft stays unless the
   run drafts a new one;
 - "làm nốt phần còn lại" after a run that ended at a card continues that run (agent/rest.py);
@@ -83,7 +85,9 @@ def turn_intent(question: str, state: dict, call_answer=None, question_answer=No
     control = control_intent(question, state)
     if not pending and state.get('uncertain_task') and control is not None and control.action == 'cancel':
         return control  # "hủy" ends the wait even while a run asks something (TaskAgent.execute, review F020)
-    if not pending and run.get('status') == 'needs_information':
+    if agent_tools.answers_card(question, run):  # "tôi ở bể bơi" after "chỉ đường đến thư viện": the run knows where to
+        return Intent(action='agent_run', continuation=True, query=question)
+    if not pending and run.get('status') == 'needs_information' and not run.get('asks'):
         return Intent(action='agent_run', continuation=True, query=question)  # answers the run's own question
     if control is not None:
         return control

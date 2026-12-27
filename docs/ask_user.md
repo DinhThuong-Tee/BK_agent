@@ -97,6 +97,7 @@ hỏi: trạng thái nằm trong state của phiên, nên khởi động lại s
 |---|---|
 | Bấm «Bỏ qua» | kết quả `{"skipped": true, "instruction": SKIPPED}`; agent tự chọn mặc định và nói rõ |
 | Gõ tin nhắn thay vì bấm thẻ | mọi tin nhắn gõ khi thẻ đang chờ (kể cả "tiếp tục", chào hỏi) tới run đó: `{"answered_by_message": …}`; model coi là câu trả lời hoặc yêu cầu mới thay câu hỏi và nói rõ hướng đã chọn |
+| Thẻ của một tool tự hỏi (chỉ đường thiếu điểm đi) | không phải thẻ `ask_user`: run giữ `needs_information` và `asks` = tên tool; tin nhắn trả lời đúng câu đó (`AgentTool.takes_answer`, ví dụ «tôi ở bể bơi») làm tiếp run cũ, tin nhắn khác là yêu cầu mới |
 | Quá hạn (`ASK_USER_TIMEOUT_MINUTES`, mặc định 60) | thẻ bị từ chối (410) và hiện «đã hết hạn»; tin nhắn gõ sau đó cho kết quả `{"timed_out": true, "message": …}` |
 | Gửi trùng | cùng `request_id`: trả lại câu trả lời đầu (receipt); `request_id` khác: 409, agent không chạy lại |
 | Sai `question_id` / sai phiên / thẻ của run cũ | 404 hoặc 409, không ghi gì, thẻ đang chờ giữ nguyên |
