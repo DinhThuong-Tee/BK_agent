@@ -203,8 +203,8 @@ body { background:var(--c-bg-ffffff); }
   /* Giao diện BK (styles/bk-ui.css): nền nhấn nhạt, khung câu trả lời, thẻ tối, thẻ lưu ý. */
   --accent-soft:#e8efff; --frame-line:#1e293b; --hero:#0f172a; --on-hero:#f8fafc; --hero-muted:#a5b1c6; --hero-track:#2a3650;
   --warn-bg:#fff7e8; --warn-line:#f3d7a1; --warn-ink:#8a4b0b; --ok-bg:#e3f6e8; --chip-bg:#f1f4f9; --card-shadow:0 1px 2px #0f172a0b;
-  /* Shimmer of running lines: base text, then one band of --accent that sweeps across it. */
-  --shimmer-base:#334155;
+  /* Shimmer of running lines: base text, then the light band blue → violet → cyan that sweeps across it. */
+  --shimmer-base:#334155; --shimmer-1:#2563eb; --shimmer-2:#9333ea; --shimmer-3:#0891b2;
   /* Code blocks (chat/CodeBlock.tsx): at least 4.5:1 on the card. */
   --code-keyword:#9333ea; --code-number:#0e7490;
   --serif:"Palatino Linotype",Palatino,"Iowan Old Style","Book Antiqua","Times New Roman",serif;
@@ -421,7 +421,8 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
   width:fit-content; max-width:100%;
   /* One tile is twice the line wide and repeats, so the band of colour never stops: it leaves on the right as the
      next one comes in on the left. */
-  background:linear-gradient(90deg, var(--shimmer-base) 0 32%, var(--accent) 50%, var(--shimmer-base) 68% 100%) 0 0 / 200% 100% repeat-x;
+  background:linear-gradient(90deg, var(--shimmer-base) 0 25%, var(--shimmer-1) 38%, var(--shimmer-2) 50%,
+    var(--shimmer-3) 62%, var(--shimmer-base) 75% 100%) 0 0 / 200% 100% repeat-x;
   -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
   animation:bk-shimmer 2s linear infinite;
 }
