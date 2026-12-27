@@ -86,12 +86,16 @@ def _review_rows(rows: list) -> dict:
     today = now_local().strftime("%d/%m/%Y")
     source = (f"HÔM NAY: {today}\n\nBỘ NHỚ HIỆN TẠI:\n{json.dumps(current, ensure_ascii=False)}\n\n"
               f"HỘI THOẠI GẦN ĐÂY:\n{turns}")
+    waiting = [item["operation"]["content"] for item in store.pending()
+               if item.get("target") in ("user", notes) and item["operation"].get("action") == "add"]
+    if waiting:  # additions of a turn with a file: not in the memory yet, and not to be proposed again
+        source = f"ĐANG CHỜ SINH VIÊN DUYỆT (không đề xuất lại):\n{json.dumps(waiting, ensure_ascii=False)}\n\n{source}"
     proposed = _ask(source)
     applied = {}
     for key, target in (("user", "user"), ("memory", notes)):
         operations = [op for op in proposed.get(key) or [] if isinstance(op, dict)][:10]
         if operations:
-            applied[key] = store.apply(target, operations, background=True)
+            applied[key] = store.apply(target, operations, background=True, hold=store.turn_has_file.get())
     return applied
 
 
@@ -112,10 +116,12 @@ def _ask(source: str) -> dict:
     return found if isinstance(found, dict) else {}
 
 
-def run(session: str, model_choice: dict | None = None, project: str | None = None) -> None:
+def run(session: str, model_choice: dict | None = None, project: str | None = None, has_file: bool = False) -> None:
     """Compaction, then the review: each on its own, a failure logged and dropped. ``project``: the chat's project,
-    whose own notes the review writes."""
+    whose own notes the review writes; ``has_file``: the turn read an attached file, so all the review wants to write
+    waits for the student."""
     token = model_router.session_choice.set(model_choice)
+    file_token = store.turn_has_file.set(has_file)
     project_token = store.turn_project.set(project)
     try:
         names = store.own_names()
@@ -133,6 +139,7 @@ def run(session: str, model_choice: dict | None = None, project: str | None = No
     finally:
         pii.own_names.reset(names_token)
         store.turn_project.reset(project_token)
+        store.turn_has_file.reset(file_token)
         model_router.session_choice.reset(token)
 
 
@@ -145,11 +152,11 @@ def after_turn(session: str | None) -> None:
             return
         _running.add(session)
     choice = model_router.session_choice.get()
-    project = store.turn_project.get()
+    project, has_file = store.turn_project.get(), store.turn_has_file.get()
 
     def work():
         try:
-            run(session, choice, project)
+            run(session, choice, project, has_file)
         finally:
             with _running_lock:
                 _running.discard(session)

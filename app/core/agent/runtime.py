@@ -316,7 +316,8 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     _answered_call(work, now, persist)
     _answered_question(state, work, now, persist, user_text)
     try:
-        return _loop(agent, work, state, session, now, image_text, started, persist, seen, tool_trace)
+        result = _loop(agent, work, state, session, now, image_text, started, persist, seen, tool_trace)
+        return run_end.with_held_memory(work, result, persist)
     finally:
         tool_trace[0].end()
 

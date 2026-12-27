@@ -14,6 +14,8 @@
   change at once on the «Bộ nhớ» page.
 - A background review (``review.py``) may add, but its patches and removals wait in ``pending.json`` for the student
   to approve on the «Bộ nhớ» page (Hermes's unattended-delete gate).
+- In a turn that reads an attached file, everything a model wants to write waits there, additions too (owner,
+  2026-12-25; ``turn_has_file``): the file may come from someone else, and the scan knows patterns, not meaning.
 """
 from __future__ import annotations
 
@@ -93,6 +95,9 @@ def header(target: str) -> str:
 
 # The project of this turn's chat (chat_api.begin_memory; the background review sets it again), None outside one.
 turn_project: ContextVar[str | None] = ContextVar("memory_turn_project", default=None)
+
+# This turn's models read an attached file (chat_api.begin_memory; the background review sets it again).
+turn_has_file: ContextVar[bool] = ContextVar("memory_turn_has_file", default=False)
 
 
 def notes_target() -> str:
@@ -297,11 +302,16 @@ def _checks(operations: list[dict]) -> str | None:
     return None
 
 
-def apply(target: str, operations: list[dict], *, background: bool = False) -> dict:
+HELD_NOTE = ("CHƯA lưu: lượt này có tệp đính kèm nên mọi thay đổi bộ nhớ chờ sinh viên duyệt trong trang Bộ nhớ; app tự báo "
+             "cho sinh viên. Không lặp lại thao tác này.")
+
+
+def apply(target: str, operations: list[dict], *, background: bool = False, hold: bool = False) -> dict:
     """Apply ``operations`` (``[{action: add|patch|remove, content?, old_text?}]``) to one store, all or nothing.
 
     ``background``: a review that runs unattended. Its adds apply; its patches and removals are staged in
-    ``pending.json`` for the student (Hermes's delete gate), and the result says so."""
+    ``pending.json`` for the student (Hermes's delete gate), and the result says so. ``hold``: a model's write in a
+    turn that reads a file (``turn_has_file``): every operation is staged, once it is known to be valid."""
     if not valid_target(target):
         return _error("target phải là 'user', 'memory' hoặc 'project:<id>'.")
     if not enabled():
@@ -318,6 +328,13 @@ def apply(target: str, operations: list[dict], *, background: bool = False) -> d
             current = _read(target)
         except Unreadable:
             return _error(f"Không đọc được {file_name(target)} (đang bị khóa hoặc hỏng); chưa ghi gì để khỏi mất bộ nhớ.")
+        if hold:
+            trial = list(current)
+            for number, op in enumerate(operations, 1):
+                if error := _step(trial, op, f"Thao tác {number} ({op.get('action')})")[0]:
+                    return _error(error + " Chưa đề xuất thao tác nào (cả lô hoặc không gì cả).", usage=usage(target, current))
+            direct, staged = [], [op for op in operations if op.get("action") != "add"
+                                  or str(op.get("content") or "").strip() not in current]
         working, changed = list(current), {}
         for number, op in enumerate(direct, 1):
             error, previous = _step(working, op, f"Thao tác {number} ({op.get('action')})", op.get("matched_entry"))
@@ -345,7 +362,9 @@ def apply(target: str, operations: list[dict], *, background: bool = False) -> d
         result["previous_entries"] = changed
     if pending_ids:
         result["staged"] = pending_ids
-        result["note"] = "Đã lưu phần thêm; phần sửa/xóa chờ sinh viên duyệt trong trang Bộ nhớ."
+        result["note"] = HELD_NOTE if hold else "Đã lưu phần thêm; phần sửa/xóa chờ sinh viên duyệt trong trang Bộ nhớ."
+        if hold:
+            result["held"] = True
     return result
 
 
@@ -374,26 +393,39 @@ def pending() -> list[dict]:
 
 
 def _stage(target: str, op: dict, working: list[str]) -> str:
-    """Keep a background patch/remove for approval, pinned to the full entry it selects now."""
-    index, _ = _find(working, str(op.get("old_text") or ""))
+    """Keep an operation for approval; a patch/remove is pinned to the full entry it selects now. The same one
+    proposed again (the review of the next message) is not kept twice."""
+    index = None if op.get("action") == "add" else _find(working, str(op.get("old_text") or ""))[0]
     item = {"id": uuid.uuid4().hex[:12], "target": target, "created_at": time.time(),
             "operation": {key: op.get(key) for key in ("action", "content", "old_text") if op.get(key) is not None},
             "matched_entry": working[index] if index is not None else None}
-    _write_text(_path("pending.json"), json.dumps([*pending(), item][-50:], ensure_ascii=False, indent=2))
+    waiting = pending()
+    for kept in waiting:
+        if all(kept.get(key) == item[key] for key in ("target", "operation", "matched_entry")):
+            return kept["id"]
+    _write_text(_path("pending.json"), json.dumps([*waiting, item][-50:], ensure_ascii=False, indent=2))
     return item["id"]
 
 
 def resolve_pending(item_id: str, approve: bool) -> dict:
-    """Approve (apply to the exact entry reviewed) or discard one staged proposal."""
+    """Approve (apply to the exact entry reviewed) or discard one staged proposal. An addition that does not fit (the
+    memory is full) stays: the student frees room and approves it again."""
     with _locked():
         items = pending()
         item = next((entry for entry in items if entry.get("id") == item_id), None)
         if item is None:
             return _error("Không tìm thấy đề xuất này.")
+        adds = item["operation"].get("action") == "add"
+        if approve and adds:
+            result = apply(item["target"], [item["operation"]])
+            if not result.get("success"):
+                return result
         _write_text(_path("pending.json"), json.dumps([entry for entry in items if entry is not item],
                                                       ensure_ascii=False, indent=2))
         if not approve:
             return {"success": True, "discarded": item_id}
+        if adds:
+            return result
         if item.get("matched_entry") is None:
             return _error("Mục được đề xuất sửa/xóa không còn trong bộ nhớ; đề xuất đã bỏ.")
         return apply(item["target"], [{**item["operation"], "matched_entry": item["matched_entry"]}])

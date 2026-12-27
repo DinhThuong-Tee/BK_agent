@@ -158,7 +158,8 @@ def one_turn(func, request: ChatRequest, http_request: Request):
             # The conversation's model (the chat's picker or /model) applies to every model call of this turn.
             choice_token = model_router.session_choice.set(
                 conversation_model(str(request.session_id), request.model) if model_router.active() else None)
-            memory_tokens = begin_memory(str(request.session_id), turn_project(request), request.question)
+            memory_tokens = begin_memory(str(request.session_id), turn_project(request), request.question,
+                                         request.attachment_id)
             try:
                 # A missed reminder or a failing channel is told once, under whatever this turn answered.
                 result = screened(agent.add_turn_notices(request, func(request, http_request)))
@@ -225,13 +226,26 @@ def turn_project(request: ChatRequest) -> str | None:
     return str(found) if found else None
 
 
-def begin_memory(session: str, project: str | None = None, question: str | None = None) -> list:
+def reads_file(session: str, attachment=None) -> bool:
+    """Whether this turn's models read a file: the one sent with the message, or the one the chat still holds
+    (``TaskAgent._handle``). When that cannot be told, yes: the memory then waits for the student."""
+    try:
+        held = attachment or chat_store.get_state(session).get("attachment_id")
+        return bool(held and chat_store.attachment_text(session, str(held)))
+    except Exception:  # noqa: BLE001
+        logger.exception("could not tell whether the turn reads a file")
+        return True
+
+
+def begin_memory(session: str, project: str | None = None, question: str | None = None, attachment=None) -> list:
     """The turn's conversation for the models (``memory_context.turn_session``) and its frozen snapshot of the
     agent's memory (``memory_store.prompt_snapshot``, docs/memory.md), and the student's own names, which the text
     sent to a model keeps (``pii.own_names``). In a project chat the snapshot holds that project's notes and the
-    turn's notes go to it (``memory_store.turn_project``). The memory never breaks a turn."""
+    turn's notes go to it (``memory_store.turn_project``). In a turn that reads a file (``attachment``, reads_file) what
+    the models want to remember waits for the student (``memory_store.turn_has_file``). The memory never breaks a turn."""
     tokens = [(memory_context.turn_session, memory_context.turn_session.set(session)),
               (memory_store.turn_project, memory_store.turn_project.set(project)),
+              (memory_store.turn_has_file, memory_store.turn_has_file.set(reads_file(session, attachment))),
               (memory_recall.turn_query, memory_recall.turn_query.set(question))]  # the per-message note lookup
     try:
         taken = memory_store.conversation_snapshot(session, project)

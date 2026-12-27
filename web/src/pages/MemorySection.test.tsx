@@ -41,6 +41,19 @@ describe("MemorySection", () => {
     await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/pending/p1", method: "POST", body: { approve: false } }));
   });
 
+  it("shows an addition that waits (a turn with a file) by its text, and approves it", async () => {
+    const calls: { url: string; body?: unknown }[] = [];
+    const state = { ...STATE, pending: [{ id: "p2", target: "user", operation: { action: "add", content: "Học K68" }, matched_entry: null }] };
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      calls.push({ url: String(input), body: init?.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify(state));
+    });
+    render(<MemorySection />);
+    expect(await screen.findByText("Thêm: «Học K68»")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Áp dụng" }));
+    await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/pending/p2", body: { approve: true } }));
+  });
+
   it("lists a project's own notes and saves them to that project", async () => {
     const calls: { url: string; method: string; body?: unknown }[] = [];
     const state = { ...STATE, pending: [], projects: [{ id: "p-1", name: "giải tích 1", entries: ["[Học tập] 04/12/2026: đã hỏi triết học"],

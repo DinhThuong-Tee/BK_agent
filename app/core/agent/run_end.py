@@ -12,6 +12,18 @@ from app.core.tasks.advisory_memory import fresh_advisory, keep_advisory
 from app.core.tasks.helpers import reply
 
 UNANSWERED = 'Mình chưa soạn được phần trả lời câu hỏi của bạn; hãy hỏi lại riêng câu đó.'
+HELD_MEMORY = ('\n\n_(Lượt này có tệp đính kèm nên điều cần ghi nhớ chưa được lưu; bạn duyệt ở Cá nhân hóa → Bộ nhớ.)_')
+
+
+def with_held_memory(work, result, persist):
+    """The run's answer, saying once that what it wanted to remember waits for the student (memory/store.py
+    ``turn_has_file``). A write that is saved stays unsaid (owner, 2026-12-03); this one needs the student."""
+    if work.get('held_told') or work['status'] not in {'completed', 'drafted', 'paused_limit'} or not any(
+            item.get('tool') == 'memory' and (item.get('result') or {}).get('held') for item in work['trace']):
+        return result
+    work['held_told'] = True
+    persist()
+    return result.model_copy(update={'answer': result.answer + HELD_MEMORY})
 
 
 def answer(work, state, image_text, now, persist, step=None):

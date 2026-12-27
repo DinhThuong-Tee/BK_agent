@@ -153,10 +153,12 @@ export function MemorySection() {
       {state.pending.length > 0 && (
         <div className="memory-pending">
           <h3>Chờ bạn duyệt</h3>
+          <p className="model-small">Lượt chat có tệp đính kèm thì mọi điều muốn ghi đều chờ ở đây, vì tệp có thể do người khác viết.</p>
           <ul>
             {state.pending.map(item => (
               <li key={item.id}>
-                <span>{item.operation.action === "remove" ? "Xóa" : "Sửa"}: «{item.matched_entry ?? item.operation.old_text}»
+                <span>{item.operation.action === "add" ? <>Thêm: «{item.operation.content}»</>
+                  : <>{item.operation.action === "remove" ? "Xóa" : "Sửa"}: «{item.matched_entry ?? item.operation.old_text}»</>}
                   {item.operation.action === "patch" && <> → «{item.operation.content}»</>}</span>
                 <button type="button" className="mbtn primary" onClick={() => void send(`/v1/memory/pending/${item.id}`, "POST", { approve: true }, "Đã áp dụng.")}>Áp dụng</button>
                 <button type="button" className="mbtn" onClick={() => void send(`/v1/memory/pending/${item.id}`, "POST", { approve: false }, "Đã bỏ đề xuất.")}>Bỏ</button>

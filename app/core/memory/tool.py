@@ -2,7 +2,8 @@
 ``tools/session_search_tool.py``, MIT; docs/memory.md).
 
 ``memory`` writes the student's own computer only (``data/memories/``): nothing leaves the machine, so it needs no
-approval card (the owner's rule covers calendar, classes, mail and Google writes), and it is no step in the chat
+approval card (the owner's rule covers calendar, classes, mail and Google writes; in a turn that reads an attached file
+it waits on the «Bộ nhớ» page instead, ``store.turn_has_file``), and it is no step in the chat
 either (owner, 2026-12-03; ``agent/runtime.py``): the student sees and undoes it on the «Bộ nhớ» page. The titles
 below only name the tool's span in the trace. ``session_search`` reads the saved conversations (SQLite FTS5
 over ``chat_messages``) and calls no model: it returns real messages.
@@ -64,7 +65,8 @@ class SessionSearchArguments(Arguments):
 
 
 def run_memory(args: MemoryArguments) -> dict:
-    return store.apply(args.target, [op.model_dump(exclude_none=True) for op in args.operations])
+    return store.apply(args.target, [op.model_dump(exclude_none=True) for op in args.operations],
+                       hold=store.turn_has_file.get())
 
 
 def _hit(found: dict) -> dict:
@@ -110,6 +112,8 @@ def memory_title(arguments: dict) -> str:
 
 
 def memory_found(result: dict) -> str:
+    if result.get("held"):
+        return "Chờ sinh viên duyệt"
     if result.get("success"):
         return "Đã lưu · " + str(result.get("usage", ""))
     return "Chưa lưu: " + str(result.get("error", ""))[:120]
