@@ -1,8 +1,8 @@
-// Skills page. The built-in skills are the folders of skills/ on the server, one row each and nothing merged or
-// hidden here (a merge happens in the backend's folders, never only on this page); a click opens the folder view
-// (SkillFolder.tsx: every file of the folder, scripts/ included, and «Tải về» as a ZIP). Below them: the extension
-// skills of user_skills/ (view or download their folder; enable, disable, delete) and ZIP uploads that wait for the
-// student's review before they are published.
+// Skills page. First the extension skills of user_skills/ (view or download their folder; enable, disable, delete) and
+// ZIP uploads that wait for the student's review before they are published. Below them the built-in
+// skills: the folders of skills/ on the server, one row each and nothing merged or hidden here (a merge happens in the
+// backend's folders, never only on this page); a click opens the folder view (SkillFolder.tsx: every file of the folder,
+// scripts/ included, and «Tải về» as a ZIP).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, json } from "../api/client";
 import { Icons } from "../layout/icons";
@@ -119,25 +119,6 @@ export function SkillsPage() {
             <input ref={file} type="file" accept=".zip,.skill,.md,application/zip,text/markdown" hidden aria-label="Chọn tệp ZIP hoặc SKILL.md"
                    onChange={event => upload(event.target.files?.[0])} />
           </div>
-          {skills !== null && shown.builtins.length > 0 && <>
-            <h2 className="skill-section-title">Skill tích hợp</h2>
-            <p className="skill-section-note">Mỗi skill là một thư mục trong <code>skills/</code> của app; bấm để xem mọi tệp, kể cả mã trong <code>scripts/</code>, hoặc tải cả thư mục về.</p>
-            <div className="connection-list skill-builtin-list">
-              {shown.builtins.map(skill => (
-                <article key={skill.id} className="connection-row skill-row skill-row-open" role="button" tabIndex={0}
-                         aria-label={`Xem thư mục skill ${skill.name}`} onClick={() => setOpenSkill({ id: skill.id, source: "builtin" })}
-                         onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setOpenSkill({ id: skill.id, source: "builtin" }); } }}>
-                  <div className="connection-icon skill" aria-hidden="true"><SkillIcon folder={skill.folder} /></div>
-                  <div className="connection-details">
-                    <h2>{skill.name}</h2>
-                    <p>{skill.description}{skill.command ? ` · ${skill.command}` : ""}</p>
-                    {skill.folder && <p className="skill-folder-tag">skills/{skill.folder}/</p>}
-                  </div>
-                  <span className="skill-open-hint" aria-hidden="true">Xem<span className="skill-open-chevron">›</span></span>
-                </article>
-              ))}
-            </div>
-          </>}
           {skills !== null && (shown.skills.length > 0 || shown.pending.length > 0) && <>
             <h2 className="skill-section-title">Skill mở rộng</h2>
             <p className="skill-section-note">Mỗi skill là một thư mục trong <code>user_skills/</code>; «Xem» mở toàn bộ tệp, kể cả mã; «Tải về» lưu thư mục thành tệp ZIP.</p>
@@ -189,6 +170,25 @@ export function SkillsPage() {
                   ))}
                 </>}
           </div>
+          {skills !== null && shown.builtins.length > 0 && <>
+            <h2 className="skill-section-title">Skill tích hợp</h2>
+            <p className="skill-section-note">Mỗi skill là một thư mục trong <code>skills/</code> của app; bấm để xem mọi tệp, kể cả mã trong <code>scripts/</code>, hoặc tải cả thư mục về.</p>
+            <div className="connection-list skill-builtin-list">
+              {shown.builtins.map(skill => (
+                <article key={skill.id} className="connection-row skill-row skill-row-open" role="button" tabIndex={0}
+                         aria-label={`Xem thư mục skill ${skill.name}`} onClick={() => setOpenSkill({ id: skill.id, source: "builtin" })}
+                         onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setOpenSkill({ id: skill.id, source: "builtin" }); } }}>
+                  <div className="connection-icon skill" aria-hidden="true"><SkillIcon folder={skill.folder} /></div>
+                  <div className="connection-details">
+                    <h2>{skill.name}</h2>
+                    <p>{skill.description}{skill.command ? ` · ${skill.command}` : ""}</p>
+                    {skill.folder && <p className="skill-folder-tag">skills/{skill.folder}/</p>}
+                  </div>
+                  <span className="skill-open-hint" aria-hidden="true">Xem<span className="skill-open-chevron">›</span></span>
+                </article>
+              ))}
+            </div>
+          </>}
           </>}
           <p className={busyClass("connection-message", message)} role="status">{message}</p>
           <dialog ref={dialog} className="bk-dialog skill-review-dialog" aria-labelledby="skill-review-title" onClose={() => setReview(null)}>

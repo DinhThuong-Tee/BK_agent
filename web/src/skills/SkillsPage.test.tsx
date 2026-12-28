@@ -29,10 +29,13 @@ function server(routes: Record<string, () => unknown>) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("SkillsPage", () => {
-  it("lists every built-in skill folder, then the uploaded and pending skills, and filters them", async () => {
+  it("lists the uploaded and pending skills, then every built-in skill folder, and filters them", async () => {
     server({ "GET /v1/skills": () => LIST });
     render(<SkillsPage />);
     expect(await screen.findByText("Hỏi đáp sinh viên")).toBeTruthy();
+    expect([...document.querySelectorAll(".skill-section-title")].map(title => title.textContent)).toEqual(["Skill mở rộng", "Skill tích hợp"]);
+    expect([...document.querySelectorAll(".skill-row h2")].map(name => name.textContent))
+      .toEqual(["Kế hoạch ôn thi", "Ghi chú · v1.0.0", "Hỏi đáp sinh viên", "Lịch cá nhân"]);
     expect(screen.getByText("Lịch cá nhân")).toBeTruthy();
     expect(screen.getByText("skills/personal_calendar/")).toBeTruthy();
     expect(screen.getByText("Tra cứu · /hoi")).toBeTruthy();   // /hoi is the only command left
