@@ -919,6 +919,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/skills/script-runs/{plan_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Written File
+         * @description The bytes of a file a run wrote, for the page's Save dialog. The nonce is the card's.
+         */
+        post: operations["written_file_v1_skills_script_runs__plan_id__file_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/skills/script-runs/{plan_id}/stop": {
         parameters: {
             query?: never;
@@ -3216,6 +3236,15 @@ export interface components {
             /** Session Id */
             session_id?: string | null;
         };
+        /** SaveRequest */
+        SaveRequest: {
+            /** Nonce */
+            nonce: string;
+            /** Session Id */
+            session_id?: string | null;
+            /** Index */
+            index: number;
+        };
         /**
          * ScriptRunAction
          * @description An uploaded skill asks to run one of its scripts (app/skill_runtime/custom_skills/script_runs.py). Nothing has run:
@@ -5434,6 +5463,41 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    written_file_v1_skills_script_runs__plan_id__file_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

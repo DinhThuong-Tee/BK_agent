@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import chat_store
+from app.core import user_files
 from app.core.agent import questions as agent_questions
 from app.core.clock import now_local
 from app.db.repositories import project_store
@@ -86,6 +87,7 @@ def delete_conversation(session_id: UUID, request: Request, project_id: UUID | N
         if not acquired:
             raise HTTPException(409, "Cuộc trò chuyện đang xử lý một yêu cầu. Hãy xóa sau khi có câu trả lời.")
         removed = chat_store.delete_conversation(session)
+        user_files.forget(session)
         if project:
             project_store.forget_session(session)
     if not removed and not project:

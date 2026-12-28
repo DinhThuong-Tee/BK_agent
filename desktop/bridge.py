@@ -1,8 +1,9 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only four things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
+Only five things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
 address the shell serves there), save a text file the page offers for download (the form draft
-.txt, the class timetable .ics), and save a skill's folder as a .zip (the Skills page's «Tải về»). Every argument
+.txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), and save a file a
+skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»). Every argument
 comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
 path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
 """
@@ -125,9 +126,53 @@ class DesktopApi:
         return str(path)
 
 
+    def save_file(self, name: str, data: str) -> dict:
+        """Ask where to save, then write ``data`` (base64) as it is: a file a skill's script wrote, checked again by
+        ``user_files.problem``. {"path", "error"}; both empty when cancelled. The place is always the student's choice, the
+        suffix is not."""
+        from app.core import user_files
+
+        refused = {"path": "", "error": "Không lưu được tệp này."}
+        if not isinstance(name, str) or not isinstance(data, str) or len(data) > user_files.MAX_FILE * 4 // 3 + 4 or self._ask_save_path is None:
+            return refused
+        try:
+            raw = base64.b64decode(data, validate=True)
+        except (binascii.Error, ValueError):
+            return refused
+        why, kind = user_files.problem(name, raw), user_files.suffix(name)
+        if why:
+            return {"path": "", "error": f"Không lưu được tệp này: {why}."}
+        path = self._ask_save_path(safe_filename(name, "ket-qua" + kind, (kind,)))
+        if not path:
+            return {"path": "", "error": ""}
+        if Path(path).suffix.lower() != kind:
+            return {"path": "", "error": f"Chưa lưu: tên tệp phải có đuôi {kind}."}
+        try:
+            Path(path).write_bytes(raw)
+        except OSError:
+            log.warning("Desktop: could not write the chosen file", exc_info=True)
+            return {"path": "", "error": "Chưa lưu được: tệp đang mở trong chương trình khác hoặc thư mục không cho ghi."}
+        _mark_from_outside(path)
+        return {"path": str(path), "error": ""}
+
+
+def _mark_from_outside(path: str) -> None:
+    """Windows' own mark of a downloaded file: a stranger's script made it, so Excel opens it in Protected View."""
+    try:
+        with open(f"{path}:Zone.Identifier", "w", encoding="ascii") as mark:
+            mark.write("[ZoneTransfer]\nZoneId=3\n")
+    except OSError:
+        pass  # a drive without such marks (FAT, some network shares)
+
+
+FILE_KINDS = {".xlsx": "Tệp Excel (*.xlsx)", ".pdf": "Tệp PDF (*.pdf)", ".csv": "Tệp CSV (*.csv)"}
+
+
 def _file_types(name: str) -> tuple[str, ...]:
     """The Save dialog's filter: the suggested file's own kind first."""
     lower = name.lower()
+    if Path(lower).suffix in FILE_KINDS:
+        return (FILE_KINDS[Path(lower).suffix],)
     kind = ("Tệp nén (*.zip)" if lower.endswith(".zip") else "Tệp lịch (*.ics)" if lower.endswith(".ics")
             else "Tệp văn bản (*.txt)")
     return (kind, "Tất cả tệp (*.*)")

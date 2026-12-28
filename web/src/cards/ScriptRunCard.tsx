@@ -2,24 +2,67 @@
 // yet: the card shows the skill, the script, its code hash and the exact input, then «Cho phép một lần» posts the
 // plan's nonce to /v1/skills/script-runs/{id}/run. There is no "always allow" (decision Q3). «Từ chối và góp ý» drops
 // the plan, and feedback is sent as the next message. The script runs in the WebAssembly sandbox: no network, no
-// files of this computer. A card replayed from history has no buttons (the plan lived in the server's memory).
+// files of this computer except the attached one the card names as «bản gốc», for that run only. A .xlsx, .pdf, .csv or .txt
+// the script wrote has «Lưu về máy», which asks where each time. A card replayed from history has no buttons (the plan lived in the server's memory).
 import { memo, useState } from "react";
-import { api, json } from "../api/client";
+import { api, apiBytes, json } from "../api/client";
+import { saveFile } from "../desktop";
 import { Markdown } from "../chat/Markdown";
 import type { CardProps } from "./types";
 
 // The input of a command-line script (script_runs.CLI_SCHEMA): the card shows its command, then each file.
-type CommandInput = { stdin?: string; files?: { name: string; characters: number; origin: string | null; cut: boolean; content: string }[] };
+type CommandInput = { stdin?: string; files?: { name: string; characters: number; origin: string | null; cut: boolean; content: string; size?: number }[] };
 type RunResult = { status: string; status_text: string; exit_code: number | null; seconds: number; answer: string;
-  files?: { name: string; size: number; content: string | null; cut: boolean }[]; next?: CardProps<"script_run">["action"] | null };
+  files?: WrittenFile[]; next?: CardProps<"script_run">["action"] | null };
+
+// ``save``: the file's number for POST …/file, null when it may not be saved (``save_problem`` says why).
+type WrittenFile = { name: string; size: number; content: string | null; cut: boolean; save?: number | null; save_problem?: string | null };
+
+const size = (bytes: number) => bytes < 1024 ? `${bytes} byte` : bytes < 1024 * 1024 ? `${Math.round(bytes / 1024).toLocaleString("vi-VN")} KB`
+  : `${(bytes / 1024 / 1024).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} MB`;
+
+function Written({ file, load }: { file: WrittenFile; load: (index: number) => Promise<Uint8Array> }) {
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState("");
+  const index = file.save ?? null;
+  const save = async () => {
+    setSaving(true);
+    setNote("");
+    try {
+      const place = await saveFile(file.name, () => load(index!));
+      if (place) setNote(`Đã lưu: ${place}`);
+    } catch (cause) {
+      setNote((cause as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+  return <>
+    <details>
+      <summary>Script đã ghi <code>{file.name}</code> · {size(file.size)}</summary>
+      {file.content === null
+        ? <p className="chat-confirm-note">Không phải tệp chữ nên không xem được ở đây.</p>
+        : <pre className="chat-script-input">{file.content}{file.cut && "\n…"}</pre>}
+      {file.save_problem && <p className="chat-confirm-note">Không lưu được về máy: {file.save_problem}.</p>}
+    </details>
+    {index !== null && (
+      <div className="chat-confirm-actions">
+        <button type="button" className="chat-action" disabled={saving} aria-label={`Lưu về máy: ${file.name}`} onClick={save}>Lưu về máy</button>
+      </div>
+    )}
+    {note && <p className="chat-confirm-note" role="status">{note}</p>}
+  </>;
+}
 
 function CommandLine({ command, input }: { command: string; input: CommandInput }) {
   return <>
     <pre className="chat-script-input" aria-label="Lệnh sẽ chạy">{command}</pre>
     {(input.files ?? []).map(file => (
       <details key={file.name}>
-        <summary>Tệp <code>{file.name}</code> · {file.origin ?? "do model viết ra"} · {file.characters.toLocaleString("vi-VN")} ký tự</summary>
-        <pre className="chat-script-input">{file.content}{file.content.length < file.characters && "\n…"}</pre>
+        <summary>Tệp <code>{file.name}</code> · {file.origin ?? "do model viết ra"} · {file.size !== undefined
+          ? size(file.size) : `${file.characters.toLocaleString("vi-VN")} ký tự`}</summary>
+        {file.size !== undefined && <p className="chat-confirm-note">Script đọc được toàn bộ tệp này, chỉ trong lần chạy bạn cho phép.</p>}
+        {file.characters > 0 && <pre className="chat-script-input">{file.content}{file.content.length < file.characters && "\n…"}</pre>}
       </details>
     ))}
     {(input.files ?? []).some(file => file.cut) && (
@@ -105,10 +148,8 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
       {result && <>
         <p className="chat-confirm-note" role="status">Script {result.status_text} sau {result.seconds} giây.</p>
         {(result.files ?? []).map(file => (
-          <details key={file.name}>
-            <summary>Script đã ghi <code>{file.name}</code> · {file.size.toLocaleString("vi-VN")} byte</summary>
-            <pre className="chat-script-input">{file.content ?? "Không phải tệp chữ nên không xem được ở đây."}{file.cut && "\n…"}</pre>
-          </details>
+          <Written key={file.name} file={file} load={index => apiBytes(`${base}/file`,
+            json({ nonce: action.nonce, session_id: ctx.sessionId ?? null, index }))} />
         ))}
         {result.next ? <ScriptRunCard action={result.next} ctx={ctx} /> : <Markdown text={result.answer} />}
       </>}

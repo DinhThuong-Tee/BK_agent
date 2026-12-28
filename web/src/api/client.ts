@@ -32,6 +32,21 @@ export function apiError(status: number, detail: unknown): ApiError {
   return new ApiError(message, status, typeof detail === "string" && detail.trim() && detail !== message ? detail.trim() : undefined);
 }
 
+/** The same call for an answer that is a file, not JSON (``json`` gives a string body: its type is set here). */
+export async function apiBytes(path: string, init: RequestInit = {}): Promise<Uint8Array> {
+  let response: Response;
+  try {
+    response = await fetch(path, { ...init, headers: { "Content-Type": "application/json" } });
+  } catch {
+    throw new ApiError(NETWORK, 0);
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => undefined) as { detail?: unknown } | undefined;
+    throw apiError(response.status, body?.detail);
+  }
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body !== undefined && typeof init.body === "string" && !headers.has("Content-Type")) {

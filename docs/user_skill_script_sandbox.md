@@ -36,7 +36,7 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
   và tệp ngoài `/work` bị chặn vì WASI không cấp cho Python (không socket, không tạo tiến trình, chỉ hai thư mục được mở).
   `test_a_script_that_hides_its_imports_still_reaches_nothing` chạy các script qua mặt được bước đọc `import` để giữ điều này.
 - Tệp ghi ở lần trước có sẵn cho lần sau, nhưng không bao giờ là mã (`scripts/`, `.py`…): script không được đổi mã mà sinh viên đã duyệt.
-- Thẻ hiện nội dung chữ của tệp script đã ghi; chưa có nút lưu tệp về máy.
+- Thẻ hiện nội dung chữ của tệp script đã ghi; lưu về máy thì xem «Tệp gốc vào script và «Lưu về máy»».
 - **Kết quả MCP server ngoài app tới được skill** (`agent/tools.outside_results` → `ToolContext.outside`): mọi kết quả của server ngoài app trong cùng
   câu hỏi, mỗi cái đã qua thẻ duyệt của nó, vào prompt của skill với mã `mcp-1`, `mcp-2`… (tổng 10.000 ký tự, qua `guardrails.untrusted`). Script
   dòng lệnh nhận nguyên văn bằng `{"from": "mcp-1"}` (tối đa `DOCUMENT_TEXT_LIMIT` ký tự). Thẻ script ghi tool, máy chủ và nội dung đã đưa.
@@ -68,8 +68,23 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
 - openpyxl 3.1.5 (cần `et_xmlfile` 2.0.0) và pypdf 7.4.2 (không cần gói nào trên bản Python này) ghim trong `libraries.py` như hai thư viện trước, chỉ có
   khi dùng bản có `zlib`. pypdf không mở được PDF đặt mật khẩu mã hóa AES; không có `lxml` nên `python-docx`, `python-pptx` vẫn không chạy.
 - Mọi giới hạn giữ nguyên: không mạng, 256 MB, 30 giây. Tệp nhỏ giải nén ra 1 GB bị dừng ở giới hạn bộ nhớ.
-- **Tệp Excel và PDF chưa vào hay ra khỏi sandbox trọn đường.** Script chỉ nhận chữ: tệp đính kèm của chat tới nơi đã là chữ app đọc ra, không phải tệp gốc.
-  Tệp script ghi (tối đa 8 MB) dùng được ở lần chạy sau của cùng câu hỏi; tệp không phải chữ thì thẻ chỉ ghi tên và số byte, chưa có nút lưu.
+
+**Tệp gốc vào script và «Lưu về máy» (chủ dự án yêu cầu, 2026-12-28).** Luật chung cho cả hai chiều ở `app/core/user_files.py` (`problem`): chỉ
+`.xlsx`, `.pdf`, `.csv`, `.txt`; mỗi tệp tối đa 8 MB; nội dung phải đúng loại (Excel phải là sổ tính không có macro, PDF phải có đầu `%PDF-`, CSV và TXT là
+chữ UTF-8).
+- **Chiều vào.** Khi sinh viên đính kèm tệp thuộc bốn loại này (ngoài dự án), app giữ thêm tệp gốc **trong bộ nhớ**, không ghi bản sao ra ổ đĩa, tối đa một
+  giờ; tắt app hay xóa cuộc trò chuyện là mất. Model chỉ biết loại và dung lượng, không biết tên. Nó xin bằng `{"name": "….xlsx", "from": "original"}`;
+  thẻ ghi tên thật và dung lượng, và tệp chỉ vào sandbox khi bấm «Cho phép một lần», chỉ cho lần chạy đó. Lần chạy sau còn cần thì phải xin lại, có tên trên
+  thẻ mới (`_carried` không mang tệp gốc theo). Tệp script tự ghi ra, kể cả bản script chép từ tệp gốc, vẫn đi tiếp sang lần sau và có tên trên thẻ.
+- Model thật ghi `"from": "attachment"` cho cả tệp `.xlsx`, nên app hiểu theo đuôi tên: đúng đuôi của tệp đính kèm thì là tệp gốc. Phần chữ app đọc ra
+  không bao giờ được đặt dưới tên `.xlsx` hay `.pdf`.
+- **Chiều ra.** Tệp script ghi ra thuộc bốn loại trên có nút «Lưu về máy» (`POST …/{plan_id}/file` với nonce của thẻ). Cửa sổ app mở hộp thoại Lưu của Windows
+  (`bridge.save_file`); Chrome và Edge mở hộp thoại của trình duyệt. Trình duyệt không có hộp thoại này (Firefox) thì không lưu và nói rõ, vì tệp sẽ rơi vào
+  thư mục không ai chọn. Không đổi được đuôi tệp trong hộp thoại. App không tự lưu tệp nào.
+- Tệp lưu từ cửa sổ app mang dấu «tải từ mạng» của Windows (`Zone.Identifier`), vì do script của người lạ tạo: Excel mở ở Protected View, bấm «Enable
+  Editing» để sửa.
+- Tệp khác loại, sai nội dung hay quá cỡ thì thẻ ghi lý do thay cho nút. Thẻ xem lại từ lịch sử không còn nút lưu.
+- Chỉ script dòng lệnh nhận được tệp gốc; script kiểu `input.json` thì không. Tệp trong dự án không được giữ bản gốc.
 
 ## 1. Mục tiêu và phạm vi
 

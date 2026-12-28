@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { desktopApi, installDesktopLinks, routeLink, startOAuth } from "./desktop";
+import { desktopApi, installDesktopLinks, routeLink, saveFile, startOAuth } from "./desktop";
 
 const ORIGIN = "http://127.0.0.1:8000";
 
@@ -73,6 +73,29 @@ describe("desktop bridge", () => {
     document.getElementById("z")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     await vi.waitFor(() => expect(bridge.save_zip).toHaveBeenCalledWith("wayfinding-0.2.0.zip", "UEsDBA=="));
     expect(bridge.save_text).not.toHaveBeenCalled();
+  });
+});
+
+describe("saveFile", () => {
+  const load = () => Promise.resolve(new Uint8Array([1]));
+  afterEach(() => { delete window.showSaveFilePicker; });
+
+  it("writes where the browser's dialog says, and nothing when it is closed", async () => {
+    const write = vi.fn(), close = vi.fn();
+    window.showSaveFilePicker = vi.fn().mockResolvedValueOnce({ name: "b.pdf", createWritable: async () => ({ write, close }) })
+      .mockRejectedValueOnce(new DOMException("x", "AbortError"));
+    expect(await saveFile("out/a.pdf", load)).toBe("b.pdf");
+    expect(vi.mocked(window.showSaveFilePicker).mock.calls[0][0]).toMatchObject({ suggestedName: "a.pdf", types: [{ accept: { "application/pdf": [".pdf"] } }] });
+    expect(write).toHaveBeenCalledOnce();
+    expect(await saveFile("a.pdf", load)).toBe("");
+    expect(write).toHaveBeenCalledOnce();
+  });
+
+  it("refuses another suffix and a browser that cannot ask", async () => {
+    window.showSaveFilePicker = vi.fn().mockResolvedValue({ name: "a.bat", createWritable: vi.fn() });
+    await expect(saveFile("a.txt", load)).rejects.toThrow("đuôi .txt");
+    delete window.showSaveFilePicker;
+    await expect(saveFile("a.txt", load)).rejects.toThrow("không cho chọn chỗ lưu");
   });
 });
 

@@ -20,10 +20,16 @@ export type DesktopApi = {
   open_web?(path: string): Promise<boolean>;
   /** A .zip file as base64 (the Skills page's «Tải về»); "" when cancelled or refused. */
   save_zip?(name: string, data: string): Promise<string>;
+  /** A file a skill's script wrote (.xlsx, .pdf, .csv, .txt) as base64; both empty when cancelled. */
+  save_file?(name: string, data: string): Promise<{ path: string; error: string }>;
 };
 
 declare global {
-  interface Window { pywebview?: { api?: Partial<DesktopApi> } }
+  interface Window {
+    pywebview?: { api?: Partial<DesktopApi> };
+    /** Chrome and Edge; not Firefox or Safari. */
+    showSaveFilePicker?(options: object): Promise<{ name: string; createWritable(): Promise<{ write(data: BufferSource): Promise<void>; close(): Promise<void> }> }>;
+  }
 }
 
 export function desktopApi(): DesktopApi | null {
@@ -67,6 +73,41 @@ async function saveLink(bridge: DesktopApi, anchor: HTMLAnchorElement): Promise<
 /** The bridge answers the saved path, or "" when the student closed the Save dialog. */
 function saved(path: string): void {
   if (path) showToast(`Đã lưu tệp: ${path}`, "success");
+}
+
+const FILE_TYPES: Record<string, string> = {
+  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pdf": "application/pdf", ".csv": "text/csv", ".txt": "text/plain" };
+
+/**
+ * «Lưu về máy» on a script card: the student picks the place each time (owner, 2026-12-28), in the app's own dialog or the
+ * browser's. A browser without one saves nothing: it would drop the file in a folder nobody chose. Returns where it was
+ * saved, or "" when the dialog was closed. ``load`` fetches the bytes.
+ */
+export async function saveFile(name: string, load: () => Promise<Uint8Array>): Promise<string> {
+  const plain = name.split("/").pop() || name;
+  const bridge = desktopApi();
+  if (bridge) {
+    if (!bridge.save_file) throw new Error("Cửa sổ app đang chạy bản cũ. Hãy đóng rồi mở lại BK-Agent.");
+    const result = await bridge.save_file(plain, base64(await load()));
+    if (result.error) throw new Error(result.error);
+    return result.path;
+  }
+  if (!window.showSaveFilePicker) throw new Error("Trình duyệt này không cho chọn chỗ lưu. Hãy dùng cửa sổ BK-Agent, Chrome hoặc Edge.");
+  const suffix = plain.slice(plain.lastIndexOf(".")).toLowerCase();
+  let target;
+  try {  // before the bytes: a browser opens the dialog only right after the click
+    target = await window.showSaveFilePicker({ suggestedName: plain, excludeAcceptAllOption: true,
+      types: [{ accept: { [FILE_TYPES[suffix] ?? "text/plain"]: [suffix] } }] });
+  } catch (cause) {
+    if ((cause as Error).name === "AbortError") return "";
+    throw cause;
+  }
+  if (!target.name.toLowerCase().endsWith(suffix)) throw new Error(`Chưa lưu: tên tệp phải có đuôi ${suffix}.`);
+  const bytes = await load();
+  const writer = await target.createWritable();
+  await writer.write(bytes);
+  await writer.close();
+  return target.name;
 }
 
 /** Installed once at start-up; a capturing listener so it runs before React's handlers and the default action. */

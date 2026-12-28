@@ -13,6 +13,7 @@ from fastapi import HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
 from app import chat_store
+from app.core import user_files
 from app.core.settings import DOCUMENT_TEXT_LIMIT
 from app.db.repositories import project_store
 from mcp_servers.services.academic_registration import timetable
@@ -108,6 +109,8 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
     # Stored as plain text in the chat database (SQLite or PostgreSQL), like the chat history (F065,
     # docs/postgresql_chat.md); it expires after an hour.
     await run_in_threadpool(chat_store.put_attachment, str(session_id), attachment, text)
+    if not project_id and user_files.suffix(name) in user_files.TYPES:  # for a script the student allows on its card
+        user_files.keep(str(session_id), attachment, await run_in_threadpool(user_files.checked, filename, bytes(data)))
     return {"attachment_id": attachment, "text": text if not saved_document else text[:1000],
             "saved_to_project": bool(saved_document), "document_id": saved_document["id"] if saved_document else None,
             "timetable": kept, "truncated": truncated, "limit": DOCUMENT_TEXT_LIMIT}

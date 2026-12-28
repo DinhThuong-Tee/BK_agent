@@ -64,6 +64,37 @@ describe("ScriptRunCard", () => {
     expect(JSON.parse(String((fetch.mock.calls[1][1] as RequestInit).body)).nonce).toBe("n2");
   });
 
+  it("names the attached file itself, its size and that only this run reads it", () => {
+    const input = { args: ["in.xlsx"], stdin: "", files: [
+      { name: "in.xlsx", size: 45_120, characters: 0, origin: "bản gốc tệp «diem.xlsx» bạn đính kèm", cut: false, content: "" }] };
+    render(<ActionCard action={{ ...action, input, command: "python scripts/a.py in.xlsx" }} ctx={ctx()} />);
+    expect(screen.getByText(/bản gốc tệp «diem.xlsx»/).textContent).toContain("44 KB");
+    expect(screen.getByText(/chỉ trong lần chạy bạn cho phép/)).toBeTruthy();
+  });
+
+  it("saves a written file only on «Lưu về máy», through the window's dialog", async () => {
+    const files = [{ name: "out/ket-qua.xlsx", size: 3, content: null, cut: false, save: 0, save_problem: null },
+      { name: "a.html", size: 3, content: "<p>", cut: false, save: null, save_problem: "chỉ nhận tệp .xlsx, .pdf, .csv và .txt" }];
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(JSON.stringify(
+      { status: "ok", status_text: "chạy xong", exit_code: 0, seconds: 0.4, answer: "Xong", files })))
+      .mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3])));
+    const save_file = vi.fn().mockResolvedValue({ path: "D:/chon/ket-qua.xlsx", error: "" });
+    window.pywebview = { api: { open_external: vi.fn(), save_text: vi.fn(), save_file } };
+    try {
+      render(<ActionCard action={action} ctx={ctx()} />);
+      fireEvent.click(screen.getByRole("button", { name: "Cho phép một lần" }));
+      const save = await screen.findByRole("button", { name: "Lưu về máy: out/ket-qua.xlsx" });
+      expect(screen.getAllByText("Lưu về máy")).toHaveLength(1);
+      expect(screen.getByText(/Không lưu được về máy: chỉ nhận/)).toBeTruthy();
+      expect(save_file).not.toHaveBeenCalled();
+      fireEvent.click(save);
+      await waitFor(() => expect(screen.getByText("Đã lưu: D:/chon/ket-qua.xlsx")).toBeTruthy());
+      expect(save_file).toHaveBeenCalledWith("ket-qua.xlsx", "AQID");
+      expect(fetch.mock.calls[1][0]).toBe("/v1/skills/script-runs/p1/file");
+      expect(JSON.parse(String(fetch.mock.calls[1][1]!.body))).toEqual({ nonce: "n1", session_id: "s1", index: 0 });
+    } finally { delete window.pywebview; }
+  });
+
   it("declines and sends the feedback as the next message", async () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response('{"declined": true}'));
     const context = ctx();

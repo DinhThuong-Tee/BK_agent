@@ -101,7 +101,7 @@ class UserSkill(ToolArguments):
 
 def use_user_skill(args: UserSkill, context: ToolContext) -> Draft:
     response = execute_skills(args.chosen(), context.goal, 'agent', 'vòng agent chọn theo mô tả skill',
-                              attachment=context.attachment, outside=context.outside)
+                              attachment=context.attachment, outside=context.outside, original=context.original)
     return Draft(None, {'skill_id': args.skill_id, 'status': response.task_status}, response=response)
 
 

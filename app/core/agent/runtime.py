@@ -13,7 +13,7 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError, field_validator
 
 from app import chat_store
-from app.core import progress, tracing
+from app.core import progress, tracing, user_files
 from app.core.agent import calls as agent_calls
 from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
@@ -31,7 +31,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.advisory_memory import fresh_advisory
 from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core.pii import redact_user_data
-from app.core.skills.api import ATTACHMENT, ToolRetry, ToolStop
+from app.core.skills.api import ATTACHMENT, ORIGINAL, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import Intent
 
 # Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
@@ -238,6 +238,7 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
     continues it (task_agent's resume)."""
     before = copy.deepcopy(state)
     attached = ATTACHMENT.set(image_text or '')
+    original = ORIGINAL.set(user_files.get(session, state.get('attachment_id') or '') if image_text else None)
     try:
         with tracing.observe('agent-run', as_type='agent', input=tracing.content({'goal': user_text or intent.query}),
                              metadata={'action': intent.action, 'max_steps': limits()[0]}) as run_trace:
@@ -273,6 +274,7 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
         raise
     finally:
         ATTACHMENT.reset(attached)
+        ORIGINAL.reset(original)
 
 
 def _run(agent, intent, state, session, now, user_text='', image_text=''):

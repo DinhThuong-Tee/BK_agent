@@ -55,7 +55,8 @@ của thư mục skill, tệp `.skill`, hoặc riêng tệp `SKILL.md`. BK-Agent
   12.000 ký tự tất cả; tài liệu bị cắt thì model được báo là đã cắt.
 - **Script Python** trong `scripts/`: script nào chỉ cần thư viện chuẩn và các thư viện được duyệt (PyYAML, beautifulsoup4, openpyxl, pypdf) thì được giữ và chạy trong sandbox, tối đa 10 script. Khi cần, model
   soạn đúng lệnh (ví dụ `python scripts/total.py data.csv --column score`), chat hiện thẻ, và chỉ «Cho phép một lần» mới chạy. Tệp bạn đính
-  kèm trong chat đưa thẳng vào script được. Script cần thư viện khác, mạng hay chương trình khác, và script không phải Python, thì không chạy
+  kèm trong chat đưa thẳng vào script được; với `.xlsx`, `.pdf`, `.csv`, `.txt` tối đa 8 MB thì script nhận đúng tệp gốc, có tên trên thẻ và chỉ cho
+  lần chạy bạn cho phép. Tệp script ghi ra thuộc bốn loại đó có nút «Lưu về máy», bạn tự chọn chỗ lưu. Script cần thư viện khác, mạng hay chương trình khác, và script không phải Python, thì không chạy
   được: trang duyệt ghi từng cái và lý do. Việc nhiều bước chạy được tối đa 5 lần cho một câu hỏi, mỗi lần một thẻ.
 - **Bị bỏ:** ảnh, phông chữ, tệp cài đặt của chương trình (`package.json`…) và mọi tệp khác. Trang duyệt ghi tên các tệp này.
 - **Dữ liệu trên mạng:** skill không tự lấy được. Hỏi gộp trong một câu, ví dụ «lấy tỷ giá USD hôm nay rồi dùng skill X tính…»: agent gọi MCP server

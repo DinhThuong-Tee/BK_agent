@@ -367,9 +367,9 @@ def get_enabled_skill(skill_id: str, question: str = ""):
 
 
 def execute_skills(skill_ids: list[str], user_request: str, method: str, reason: str, attachment: str = "",
-                   outside: tuple = ()):
+                   outside: tuple = (), original=None):
     """Level 2 and 3: load only chosen skills and their matching references. ``attachment``: the text the app read from
-    the file attached to the chat; a script can be given all of it (script_runs.py). ``outside``: the answers of MCP servers
+    the file attached to the chat; a script can be given all of it (script_runs.py); ``original``: that file itself (``UserFile``), only for a script. ``outside``: the answers of MCP servers
     outside the app in this question (``OutsideResult``), for the model and its scripts alike."""
     from app.core.tasks.task_agent import reply
     from app.core.settings import settings
@@ -408,14 +408,14 @@ def execute_skills(skill_ids: list[str], user_request: str, method: str, reason:
         client, llm.advisory_models(settings), config=settings, temperature=0.3, max_tokens=settings.advisory_max_tokens,
         messages=[
             {"role": "system", "content": system_prompt.build_system_prompt(
-                USER_SKILL_TASK + (script_runs.rules(scripted, outside) if scripted else ""))},
+                USER_SKILL_TASK + (script_runs.rules(scripted, outside, original) if scripted else ""))},
             {"role": "user", "content": redact_user_text(
                 f"{sections}\n\n{fetched}YÊU CẦU CỦA TÔI:\n{user_request[:10000]}{attached}")},
         ],
     )
     wanted = script_runs.requested_run(answer) if answer and scripted else None
     if wanted is not None:
-        plan, refused = script_runs.plan_from_answer(wanted, scripted, user_request, attachment, outside)
+        plan, refused = script_runs.plan_from_answer(wanted, scripted, user_request, attachment, outside, original=original)
         if plan is None:
             log_skill_event(method, skill_ids, reason, loaded, "refused", "script_request")
             return reply(refused + " Chưa có script nào chạy.", "needs_information", links=[])

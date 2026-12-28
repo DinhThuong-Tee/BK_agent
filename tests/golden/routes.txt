@@ -102,6 +102,7 @@ POST /v1/projects/{project_id}/delete
 POST /v1/projects/{project_id}/documents
 POST /v1/skills
 POST /v1/skills/script-runs/{plan_id}/decline
+POST /v1/skills/script-runs/{plan_id}/file
 POST /v1/skills/script-runs/{plan_id}/run
 POST /v1/skills/script-runs/{plan_id}/stop
 POST /v1/skills/{skill_id}/versions/{version}/publish

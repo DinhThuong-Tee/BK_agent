@@ -83,6 +83,9 @@ def cleanup(now: float | None = None, log_dir: Path | None = None, data_dir: Pat
     done = {"query_log_rotated": rotate_if_large(log_dir / "query.log"), "attachments": 0,
             "staging": remove_stale_staging(now, data_dir)}
     try:
+        from app.core import user_files  # lười như dưới
+
+        user_files.purge()
         from app import chat_store  # lười: run_local nhập module này lúc khởi động desktop
 
         done["attachments"] = chat_store.purge_attachments(now)

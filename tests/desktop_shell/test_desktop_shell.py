@@ -228,7 +228,7 @@ def test_save_zip_writes_only_a_zip_under_a_zip_name(tmp_path):
 
 def test_bridge_exposes_only_the_page_methods():
     public = {name for name in dir(bridge.DesktopApi(ask_save_path=lambda n: None)) if not name.startswith("_")}
-    assert public == {"open_external", "open_web", "save_text", "save_zip"}
+    assert public == {"open_external", "open_web", "save_file", "save_text", "save_zip"}
 
 
 # --- single instance, port, server ---------------------------------------------------------------------------------

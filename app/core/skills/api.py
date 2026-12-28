@@ -26,10 +26,20 @@ class ToolArguments(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
 
+@dataclass(frozen=True, slots=True)
+class UserFile:
+    """A file as it is, not the text read from it (app/core/user_files.py). ``problem``: why its bytes are not here."""
+    name: str
+    size: int
+    data: bytes = b''
+    problem: str | None = None
+
+
 # The student's own words of the run while one of its tools runs ('' for an MCP call): for a draft tool that checks what
 # the model chose against them and is also an MCP write tool, so it takes no ToolContext (draft_calendar_change).
 STUDENT_WORDS: ContextVar[str] = ContextVar('student_words', default='')
 ATTACHMENT: ContextVar[str] = ContextVar('attachment', default='')  # set by agent/runtime.run, for ToolContext.attachment
+ORIGINAL: ContextVar[UserFile | None] = ContextVar('original', default=None)  # likewise, for ToolContext.original
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,13 +59,15 @@ class ToolContext:
     slots ``find_free_slots`` found are there for ``draft_calendar``, and a tool keeps only its own keys in it; ``goal``, the student's own words for the run (its
     goal and the latest follow-up), for a tool that hands them on unchanged (``use_user_skill``); ``previous_answer``,
     the ``topic`` and cited ``sources`` of the chat's last regulations answer (``open_request_form``); ``attachment``,
-    the text of the file the chat holds ('' without one; ``use_user_skill``); ``outside``, what the run got from MCP
+    the text of the file the chat holds ('' without one; ``use_user_skill``); ``original``, that file itself, only for a
+    script the student allows on its card (never read or shown to a model by the tool); ``outside``, what the run got from MCP
     servers outside the app (agent/tools.outside_results), never a result with the student's own data."""
     now: datetime
     scratch: dict
     goal: str = ''
     previous_answer: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
     attachment: str = ''
+    original: UserFile | None = None
     outside: tuple[OutsideResult, ...] = ()
 
 

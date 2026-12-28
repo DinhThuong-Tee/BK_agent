@@ -36,7 +36,7 @@ from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
-from app.core.skills.api import ATTACHMENT, STUDENT_WORDS, OutsideResult, ToolContext
+from app.core.skills.api import ATTACHMENT, ORIGINAL, STUDENT_WORDS, OutsideResult, ToolContext
 
 logger = logging.getLogger(__name__)
 
@@ -236,7 +236,7 @@ def _call(name, args, run, now):
         if tool.uses_context:
             return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal,
                                               previous_answer=run.get('previous_answer') or {}, attachment=ATTACHMENT.get(),
-                                              outside=outside_results(run)))
+                                              original=ORIGINAL.get(), outside=outside_results(run)))
         return tool.run(args)
     finally:
         STUDENT_WORDS.reset(words)
