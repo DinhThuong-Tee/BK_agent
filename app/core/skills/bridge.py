@@ -82,6 +82,11 @@ def agent_tools():
     return registry().agent_tools()
 
 
+def user_skill_lines() -> tuple[tuple[str, ...], int]:
+    """The student's enabled extension skills, screened, for the agent's system prompt: (lines, how many more)."""
+    return registry().user_skill_lines()
+
+
 def agent_tool_folders() -> dict[str, str]:
     """{agent tool name: its skill's folder}, the MCP server that may hold the tool's twin (docs/mcp_plan.md M4)."""
     return registry().agent_tool_folders()

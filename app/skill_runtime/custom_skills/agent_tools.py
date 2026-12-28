@@ -1,4 +1,5 @@
-"""The agent loop's tools for the user's ZIP skills:
+"""The agent loop's tools for the user's ZIP skills. The model knows the enabled ones from the system prompt
+(``prompt_lines``, owner 2026-12-28) and only ever sees those whose name and description pass ``screening.refusal``:
 - ``list_user_skills``: the enabled ones (id, name, description only), read from the catalogue, never a package's
   SKILL.md or scripts. The descriptions were written by whoever made the package: data for the model, not instructions;
 - ``use_user_skill``: run one with the student's own words, through ``execute_skills``: its
@@ -12,9 +13,39 @@ from pydantic import Field, model_validator
 
 from app.core.chat.dispatcher import manager_reply
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext
-from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills
+from app.skill_runtime.custom_skills import screening
+from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills, is_bundled
 
 DESCRIPTION_CHARS = 300
+PROMPT_SKILLS = 20  # listed in the system prompt; the rest only by list_user_skills
+
+
+def _sorted_out() -> tuple[list[dict], dict[str, str]]:
+    """The enabled skills the agent may see, and {id: reason} of those it may not (screening.py)."""
+    offered, blocked = [], {}
+    for item in enabled_skill_metadata():
+        reason = screening.refusal(item)
+        if reason:
+            blocked[item['id']] = reason
+        else:
+            offered.append(item)
+    return offered, blocked
+
+
+def _words(item: dict, limit: int) -> tuple[str, str]:
+    return screening.shown(str(item.get('name') or item['id']), 80), screening.shown(str(item.get('description') or ''), limit)
+
+
+def prompt_lines() -> tuple[tuple[str, ...], int]:
+    """One line per offered skill for the system prompt (app/core/agent/system_prompt.py), and how many are left out.
+    The mark of a skill shipped with the app stands right after the id, where a package's own words cannot put it."""
+    offered, _ = _sorted_out()
+    lines = []
+    for item in offered[:PROMPT_SKILLS]:
+        name, description = _words(item, screening.SHOWN_CHARS)
+        mark = ' (đi kèm app)' if is_bundled(item['id']) else ''
+        lines.append(f"- {item['id']}{mark} · {name}: {description}")
+    return tuple(lines), max(0, len(offered) - PROMPT_SKILLS)
 
 
 class NoArguments(ToolArguments):
@@ -22,15 +53,18 @@ class NoArguments(ToolArguments):
 
 
 def run(args: NoArguments) -> dict:
-    return {'skills': [{'id': item['id'], 'name': item['name'], 'description': str(item['description'])[:DESCRIPTION_CHARS]}
-                       for item in enabled_skill_metadata()]}
+    offered, blocked = _sorted_out()
+    skills = [dict(zip(('id', 'name', 'description'), (item['id'], *_words(item, DESCRIPTION_CHARS)))) for item in offered]
+    return {'skills': skills, **({'blocked': len(blocked)} if blocked else {})}
 
 
 def render(result: dict) -> str:
-    skills = result.get('skills') or []
+    skills, blocked = result.get('skills') or [], result.get('blocked') or 0
+    note = f'{blocked} skill đang bật nhưng bị chặn vì mô tả đáng ngờ; lý do ở trang Skills.' if blocked else ''
     if not skills:
-        return 'Chưa có skill mở rộng nào đang bật. Bạn thêm hoặc bật skill ở trang Skills.'
-    return 'Skill mở rộng đang bật:\n' + '\n'.join(f"• {item['name']} (`{item['id']}`)" for item in skills)
+        return note or 'Chưa có skill mở rộng nào đang bật. Bạn thêm hoặc bật skill ở trang Skills.'
+    return 'Skill mở rộng đang bật:\n' + '\n'.join(
+        [f"• {item['name']} (`{item['id']}`)" for item in skills] + ([note] if note else []))
 
 
 LIST_USER_SKILLS = AgentTool(
@@ -56,9 +90,14 @@ class UserSkill(ToolArguments):
 
     @model_validator(mode='after')
     def enabled(self):
-        known = [item['id'] for item in enabled_skill_metadata()]
+        offered, blocked = _sorted_out()
+        for skill_id in self.chosen():
+            if skill_id in blocked:
+                raise ValueError(f'skill {skill_id} bị chặn vì mô tả đáng ngờ ({blocked[skill_id]}); không chạy được, sinh '
+                                 'viên xem ở trang Skills')
+        known = [item['id'] for item in offered]
         if any(skill_id not in known for skill_id in self.chosen()):
-            raise ValueError('skill_id phải là id của một skill mở rộng đang bật (list_user_skills): ' + ', '.join(known))
+            raise ValueError('skill_id phải là id của một skill mở rộng đang bật: ' + ', '.join(known))
         return self
 
 
@@ -70,7 +109,7 @@ def use_user_skill(args: UserSkill, context: ToolContext) -> Draft:
 
 USE_USER_SKILL = AgentTool(
     name='use_user_skill',
-    description=('Chạy một skill mở rộng đang bật (id từ list_user_skills) với nguyên lời sinh viên. Sinh viên nhờ nhiều '
+    description=('Chạy một skill mở rộng đang bật (id ở mục «Skill mở rộng») với nguyên lời sinh viên. Sinh viên nhờ nhiều '
                  'việc độc lập thuộc nhiều skill thì thêm id vào more_skill_ids (tối đa 2), trả lời chung một lần. Script của gói chỉ '
                  'chạy sau khi sinh viên bấm «Cho phép một lần». Skill không tự lấy được dữ liệu ngoài: cần (tỷ giá, thời tiết…) thì '
                  'gọi tool của MCP server ngoài app trước, skill nhận được kết quả đó. Kết thúc lượt bằng câu trả lời của skill đó. Không dùng '

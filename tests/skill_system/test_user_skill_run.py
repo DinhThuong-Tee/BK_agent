@@ -36,6 +36,9 @@ class UserSkillRunTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
+        asked = patch("app.skill_runtime.custom_skills.model_check.ask", return_value="ok")  # unittest loads no conftest
+        asked.start()
+        self.addCleanup(asked.stop)
         for target, value in [("app.skill_runtime.custom_skills.skills.DB_PATH", Path(self.temp.name) / "skills.sqlite3"),
                               ("app.skill_runtime.custom_skills.skills.SKILL_ROOT", Path(self.temp.name) / "skill")]:
             override = patch(target, value)

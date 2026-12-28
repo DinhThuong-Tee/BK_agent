@@ -1100,7 +1100,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Publish Skill Version */
+        /**
+         * Publish Skill Version
+         * @description Approve a waiting version and turn it on, only when its words pass the rules and the model.
+         */
         post: operations["publish_skill_version_v1_skills__skill_id__versions__version__publish_post"];
         delete?: never;
         options?: never;

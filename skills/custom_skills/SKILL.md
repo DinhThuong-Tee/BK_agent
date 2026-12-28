@@ -48,7 +48,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 - Route từ khóa (thứ tự 20), chỉ gợi ý skill cho model
 - Route từ khóa (thứ tự 40), chỉ gợi ý skill cho model
 - Tool của vòng agent (docs/agent_main_path_plan.md):
-  - `mcp__system__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật; không bật, tắt hay chạy skill;
+  - `mcp__system__list_user_skills`: id, tên, mô tả của skill mở rộng đang bật (skill có mô tả đáng ngờ không được liệt kê); không bật, tắt hay chạy skill;
   - `use_user_skill`: chạy một skill đang bật (nhiều việc độc lập thì thêm tối đa 2 id ở `more_skill_ids`) với nguyên lời sinh viên qua `execute_skills` (như bộ chọn cũ); script
     của gói chỉ chạy sau «Cho phép một lần». Lượt kết thúc bằng câu trả lời hoặc card của skill đó;
   - `open_skills`: mở thẻ Skills như route từ khóa (tải gói ZIP, bật, tắt, xóa); sinh viên tự bấm trên thẻ.

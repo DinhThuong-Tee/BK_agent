@@ -68,6 +68,9 @@ class SkillTests(unittest.TestCase):
         self.root = patch("app.skill_runtime.custom_skills.skills.SKILL_ROOT", Path(self.temp.name) / "skill")
         self.root.start()
         self.addCleanup(self.root.stop)
+        asked = patch("app.skill_runtime.custom_skills.model_check.ask", return_value="ok")  # unittest loads no conftest
+        asked.start()
+        self.addCleanup(asked.stop)
         self.client = TestClient(app)
 
     def test_upload_manage_and_delete(self):
@@ -198,6 +201,27 @@ class SkillTests(unittest.TestCase):
         later = time.time() + 5
         os.utime(skills.DB_PATH, (later, later))  # e.g. the skill was disabled
         self.client.patch("/v1/skills/study-helper", json={"enabled": False})
+        self.assertEqual(skills.enabled_skill_metadata(), [])
+
+    def test_a_skill_turned_off_leaves_the_catalogue_at_once(self):
+        """Also when the clock did not tick between two writes, and when it is turned off during a read."""
+        from app.skill_runtime.custom_skills import skills
+        self.client.post("/v1/skills", content=package(), headers={"Content-Type": "application/zip"})
+        self.client.post("/v1/skills/study-helper/versions/1.0.0/publish", json={})
+        for enabled in (False, True) * 30:
+            skills.enabled_skill_metadata()
+            skills.set_skill_enabled("study-helper", enabled)
+            self.assertEqual(bool(skills.enabled_skill_metadata()), enabled)
+        read = skills._read_enabled_skill_metadata
+
+        def turned_off_meanwhile():
+            found = read()
+            skills.set_skill_enabled("study-helper", False)
+            return found
+
+        skills._metadata_cache = None
+        with patch.object(skills, "_read_enabled_skill_metadata", side_effect=turned_off_meanwhile):
+            skills.enabled_skill_metadata()
         self.assertEqual(skills.enabled_skill_metadata(), [])
 
     def test_old_skill_record_becomes_folder(self):

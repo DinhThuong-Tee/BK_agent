@@ -20,5 +20,5 @@ dung không tin cậy không được thành chỉ dẫn). Tắt hẳn bằng `G
 - Mỗi lần chặn ghi loại, không bao giờ ghi nội dung; 50 lần gần nhất ở trong RAM, hiện ở Cá nhân hóa → Bộ nhớ.
 
 **Giới hạn:** đây là luật theo mẫu, không hiểu nghĩa; cách nói vòng vẫn lọt và còn dựa vào «Giới hạn và an toàn» của prompt
-cùng bộ lọc của nhà cung cấp model. User skill đưa thẳng vào prompt, chưa được quét chèn lệnh. Việc ghi ra ngoài vẫn an toàn
+cùng bộ lọc của nhà cung cấp model. User skill: tên và mô tả qua `custom_skills/screening.py` (luôn bật, không theo `GUARDRAILS`; [local_skills.md](local_skills.md)), còn `SKILL.md` và tài liệu qua `guardrails.untrusted` trước khi vào prompt. Việc ghi ra ngoài vẫn an toàn
 vì luôn cần sinh viên duyệt; trong lượt có tệp đính kèm, điều agent muốn ghi nhớ cũng chờ duyệt.

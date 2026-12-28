@@ -134,6 +134,10 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     skill_root = base / "user_skills"
     skill_root.mkdir()
     monkeypatch.setattr(skills, "SKILL_ROOT", skill_root)
+    # Approving a skill asks the model about its words: it says yes here. tests/skill_system/test_skill_model_check.py
+    # tests the question and the refusals.
+    from app.skill_runtime.custom_skills import model_check
+    monkeypatch.setattr(model_check, "ask", lambda *words: model_check.OK)
     # The script sandbox's runtime: never fetched in tests (tests/skill_system/test_skill_scripts.py uses the installed one).
     from app.skill_runtime.custom_skills import sandbox
     monkeypatch.setattr(sandbox, "RUNTIME_ROOT", data / "python-wasi")

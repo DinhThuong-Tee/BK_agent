@@ -12,7 +12,8 @@ long start and what changes most comes last:
   how to work, limits and safety, answer style). The same for every call until SOUL.md, persona.yaml or a skill changes.
 - ``context``: the caller's ``system_message`` under «Nhiệm vụ của lượt này» (for the agent: the decision protocol and
   the tool catalogue).
-- ``volatile``: the skills index (agent only; skills can be installed at run time), «Về sinh viên» (the «Cá nhân hóa»
+- ``volatile``: the skills index (agent only), «Skill mở rộng» (the enabled user skills that passed the
+  screening, the ones shipped with the app marked; agent only, installed at run time), «Về sinh viên» (the «Cá nhân hóa»
   settings), «Trí nhớ» (the conversation's frozen snapshot of USER.md / MEMORY.md), the date line, and last the days
   table (agent only; Hermes's runtime environment block).
 
@@ -27,6 +28,7 @@ is built on every call (a memory write in the run shows from the next step). Out
 from __future__ import annotations
 
 import json
+import logging
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime
@@ -39,7 +41,9 @@ from app.core.memory import recall as memory_recall
 from app.core.memory import skill_lessons
 from app.core.memory import store as memory_store
 from app.core.persona import personalization
+from app.core.skills import bridge as skill_bridge
 
+logger = logging.getLogger(__name__)
 
 _turn_parts: ContextVar[dict | None] = ContextVar('system_prompt_turn_parts', default=None)
 
@@ -89,6 +93,22 @@ def _skills_prompt(valid_tool_names) -> str:
     return f"{_pb.SKILLS_INDEX_HEADING}\n{_pb.build_skills_system_prompt(rename)}"
 
 
+def _user_skills_prompt(valid_tool_names) -> str:
+    """The student's own extension skills, right after the built-in ones; nothing when none is usable. A stranger wrote
+    these words: each was screened (custom_skills/screening.py). A failure here never costs the student the turn."""
+    if "use_user_skill" not in (valid_tool_names or ()):
+        return ""
+    try:
+        lines, more = skill_bridge.user_skill_lines()
+        if not lines:
+            return ""
+        rest = _pb.USER_SKILLS_MORE.format(count=more, tool=mcp_tools.presented("list_user_skills")) if more else ""
+        return "\n".join(filter(None, (_pb.USER_SKILLS_HEADING, _pb.USER_SKILLS_NOTE, *lines, rest)))
+    except Exception:  # noqa: BLE001
+        logger.exception("user skills left out of the system prompt")
+        return ""
+
+
 def _environment_part(valid_tool_names, now: datetime) -> str:
     """The days to the end of next week, only for the agent loop (it has tools); last, like Hermes's environment."""
     if not valid_tool_names:
@@ -123,7 +143,8 @@ def build_system_prompt_parts(system_message: str | None = None, now: datetime |
     now = now or datetime.now(LOCAL_TZ)
     stable = _kept('stable', _stable_tier)
     context_parts = [_system_message_part(system_message)]
-    volatile_parts = [_skills_prompt(valid_tool_names), *_memory_parts(), _timestamp_line(now),
+    volatile_parts = [_skills_prompt(valid_tool_names),
+                      _kept('user_skills', lambda: _user_skills_prompt(valid_tool_names)), *_memory_parts(), _timestamp_line(now),
                       _environment_part(valid_tool_names, now)]
     return {"stable": stable, "context": _join_tier(context_parts),
             "volatile": _join_tier(volatile_parts)}

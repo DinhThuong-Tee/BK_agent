@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict
 
-from app.skill_runtime.custom_skills import skill_import, skills as skill_state
+from app.skill_runtime.custom_skills import model_check, screening, skill_import, skills as skill_state
 from app.skill_runtime.custom_skills.skill_package import content_hash
 from app.core.http_guard import require_local_json, require_loopback_origin
 
@@ -33,16 +33,19 @@ def list_skills(request: Request):
     installed = []
     for row in rows:
         bundled = skill_state.is_bundled(row["id"])
-        installed.append({**dict(row), "enabled": bool(row["enabled"]), "builtin": bundled})
+        installed.append({**dict(row), "enabled": bool(row["enabled"]), "builtin": bundled,
+                          "blocked": screening.refusal(dict(row))})  # why the agent never sees it
     # System skills shipped in user_skills/ come before the student's own uploads.
     installed.sort(key=lambda item: not item["builtin"])
     pending = []
-    for row in pending_rows:
-        manifest = skill_state.read_manifest(skill_state.SKILL_ROOT / row["id"] / "versions" / row["version"])
-        if manifest:
-            pending.append({"id": manifest.id, "version": manifest.version, "name": manifest.name,
-                            "description": manifest.description, "publisher": manifest.publisher,
-                            "content_hash": row["content_hash"], "status": "pending_review"})
+    with skill_state.connection() as conn:  # the model's kept verdicts
+        for row in pending_rows:
+            manifest = skill_state.read_manifest(skill_state.SKILL_ROOT / row["id"] / "versions" / row["version"])
+            if manifest:
+                pending.append({"id": manifest.id, "version": manifest.version, "name": manifest.name,
+                                "description": manifest.description, "publisher": manifest.publisher,
+                                "content_hash": row["content_hash"], "status": "pending_review",
+                                "blocked": model_check.refusal(conn, manifest.model_dump())})
     return {"skills": installed, "builtins": skill_state.builtin_catalog(), "pending_versions": pending}
 
 
@@ -116,6 +119,8 @@ def review_skill_version(skill_id: str, version: str, request: Request):
     manifest = skill_state.read_manifest(folder)
     if not manifest:
         raise HTTPException(422, "Manifest của phiên bản không còn hợp lệ.")
+    with skill_state.connection() as conn:
+        blocked = model_check.refusal(conn, manifest.model_dump())
     main = next((folder / name for name in ("SKILL.md", "skill.md", "instructions.md") if (folder / name).is_file()), None)
     instructions = main.read_text(encoding="utf-8-sig")[:16000] if main else ""
     files = sorted(path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file())
@@ -139,7 +144,8 @@ def review_skill_version(skill_id: str, version: str, request: Request):
         source = data.decode("utf-8", errors="replace")
         scripts.append({"path": path, "content": source, "warnings": script_runs.warnings_for(source)})
     return {"manifest": manifest.model_dump(mode="json"), "instructions": instructions, "references": references,
-            "scripts": scripts, "files": files, "content_hash": row["content_hash"], "status": "pending_review"}
+            "scripts": scripts, "files": files, "content_hash": row["content_hash"], "status": "pending_review",
+            "blocked": blocked}
 
 
 @router.post("", status_code=201)
@@ -199,26 +205,58 @@ async def upload_skill(request: Request):
             "enabled": False, "review_status": "pending_review", "skipped": [*manifest.skipped, *manifest.unrunnable]}
 
 
+def _waiting_manifest(conn, skill_id: str, version: str):
+    """The manifest of a version that waits for approval, its files unchanged since the upload."""
+    version_row = conn.execute("""SELECT storage_path FROM skill_versions
+        WHERE id=? AND version=? AND status='pending_review'""", (skill_id, version)).fetchone()
+    if not version_row:
+        raise HTTPException(404, "Không tìm thấy phiên bản đang chờ duyệt.")
+    folder = (skill_state.SKILL_ROOT / version_row["storage_path"]).resolve()
+    if not folder.is_relative_to(skill_state.SKILL_ROOT.resolve()):
+        raise HTTPException(404, "Đường dẫn phiên bản không hợp lệ.")
+    if skill_state._folder_hash(folder) != conn.execute("SELECT content_hash FROM skill_versions WHERE id=? AND version=?",
+                                           (skill_id, version)).fetchone()["content_hash"]:
+        raise HTTPException(409, "Nội dung gói đã thay đổi sau khi tải lên; hãy xóa và tải lại để duyệt.")
+    manifest = skill_state.read_manifest(folder)
+    if not manifest or manifest.id != skill_id or manifest.version != version:
+        raise HTTPException(422, "Manifest không khớp với ID/phiên bản đang duyệt.")
+    return manifest
+
+
+def _checked_words(skill_id: str, version: str) -> tuple[str, str, str]:
+    """The words of this version (id, name, description) once the rules and the model let them through; an HTTP error
+    otherwise. The model is asked with no database connection open, and once per words (model_check.py)."""
+    with skill_state.connection() as conn:
+        skill_state.sync_folders(conn)
+        manifest = _waiting_manifest(conn, skill_id, version)
+        words = (manifest.id, manifest.name, manifest.description)
+        ask = not screening.refusal(manifest.model_dump()) and model_check.kept(conn, *words) is None
+    if ask:
+        try:
+            verdict = model_check.ask(*words)
+        except model_check.CheckFailed as failed:
+            raise HTTPException(503, f"{failed} Skill vẫn đang chờ duyệt.") from None
+        with skill_state.connection() as conn:
+            model_check.keep(conn, *words, verdict)
+    with skill_state.connection() as conn:
+        reason = model_check.refusal(conn, manifest.model_dump())
+    if reason:
+        raise HTTPException(422, f"Không duyệt được: tên hoặc mô tả {reason}.")
+    return words
+
+
 @router.post("/{skill_id}/versions/{version}/publish")
 def publish_skill_version(skill_id: str, version: str, request: Request):
+    """Approve a waiting version and turn it on, only when its words pass the rules and the model."""
     require_local_json(request)
     if not skill_state.SKILL_ID.fullmatch(skill_id) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise HTTPException(404, "Không tìm thấy phiên bản skill.")
+    words = _checked_words(skill_id, version)
     with skill_state.connection() as conn:
         skill_state.sync_folders(conn)
-        version_row = conn.execute("""SELECT storage_path FROM skill_versions
-            WHERE id=? AND version=? AND status='pending_review'""", (skill_id, version)).fetchone()
-        if not version_row:
-            raise HTTPException(404, "Không tìm thấy phiên bản đang chờ duyệt.")
-        folder = (skill_state.SKILL_ROOT / version_row["storage_path"]).resolve()
-        if not folder.is_relative_to(skill_state.SKILL_ROOT.resolve()):
-            raise HTTPException(404, "Đường dẫn phiên bản không hợp lệ.")
-        if skill_state._folder_hash(folder) != conn.execute("SELECT content_hash FROM skill_versions WHERE id=? AND version=?",
-                                               (skill_id, version)).fetchone()["content_hash"]:
-            raise HTTPException(409, "Nội dung gói đã thay đổi sau khi tải lên; hãy xóa và tải lại để duyệt.")
-        manifest = skill_state.read_manifest(folder)
-        if not manifest or manifest.id != skill_id or manifest.version != version:
-            raise HTTPException(422, "Manifest không khớp với ID/phiên bản đang duyệt.")
+        manifest = _waiting_manifest(conn, skill_id, version)
+        if (manifest.id, manifest.name, manifest.description) != words:
+            raise HTTPException(409, "Bản chờ duyệt vừa được thay bằng bản khác; hãy mở xem lại rồi duyệt.")
         active = conn.execute("SELECT version, enabled FROM skills WHERE id=?", (skill_id,)).fetchone()
         if active and skill_state._version_tuple(version) <= skill_state._version_tuple(active["version"]):
             raise HTTPException(409, "Không thể publish phiên bản cũ hơn hoặc bằng phiên bản đang hoạt động.")

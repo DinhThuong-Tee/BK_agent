@@ -14,14 +14,15 @@ import { SkillIcon } from "./SkillIcon";
 import { askConfirm } from "../layout/popup";
 import { busyClass } from "../layout/shimmer";
 
-export type SkillRow = { id: string; name: string; description: string; version?: string; enabled: boolean; builtin?: boolean };
+export type SkillRow = { id: string; name: string; description: string; version?: string; enabled: boolean; builtin?: boolean; blocked?: string | null };
 export type BuiltinSkill = SkillRow & { command?: string | null; folder?: string };
-type PendingVersion = { id: string; name: string; description: string; version: string };
+type PendingVersion = { id: string; name: string; description: string; version: string; blocked?: string | null };
 type SkillList = { skills: SkillRow[]; builtins?: BuiltinSkill[]; pending_versions?: PendingVersion[] };
 type Review = { manifest: { name: string; version: string; description: string; publisher: string; standard?: boolean; skipped?: string[]; unrunnable?: string[]; scripts?: { name: string; entry: string; description: string }[] };
                 content_hash: string; files: string[]; instructions: string;
                 references?: { path: string; when: string[]; content: string | null }[];
-                scripts?: { path: string; content: string; warnings: string[] }[] };
+                scripts?: { path: string; content: string; warnings: string[] }[];
+                blocked?: string | null };
 
 const MAX_UPLOAD = 2 * 1024 * 1024;
 const ALWAYS = "*";  // a reference that goes with the skill whatever the question says (skill_package.py)
@@ -37,6 +38,7 @@ export function SkillsPage() {
   const [term, setTerm] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<string | null>(null);   // the id of the row or action in progress
+  const [reviewNote, setReviewNote] = useState("");         // the approval's progress or refusal, in the dialog
   const [review, setReview] = useState<{ version: PendingVersion; data: Review } | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -85,7 +87,30 @@ export function SkillsPage() {
     });
   };
 
+  // «Duyệt và bật»: the server asks the model about the name and description first, so it can take a while and it can
+  // say no. The answer is said in the dialog: the page's own message line is behind it.
+  const approve = async ({ id, version, name }: PendingVersion) => {
+    const shownHere = (current: { version: PendingVersion } | null) => current?.version.id === id && current.version.version === version;
+    const path = `/v1/skills/${encode(id)}/versions/${encode(version)}`;
+    setBusy("review");
+    setReviewNote("Đang kiểm tra tên và mô tả bằng model…");
+    try {
+      await api(`${path}/publish`, json({}));
+      setReviewNote("");
+      setMessage(`Đã duyệt và bật ${name} v${version}.`);
+      setReview(current => shownHere(current) ? null : current);
+    } catch (error) {
+      setReviewNote((error as Error).message);
+      const data = await api<Review>(path).catch(() => null);  // a refusal is kept: the dialog now says it is blocked
+      if (data) setReview(current => current && shownHere(current) ? { ...current, data } : current);
+    } finally {
+      setBusy(null);
+      await load().catch(() => undefined);
+    }
+  };
+
   const openReview = async (version: PendingVersion) => {
+    setReviewNote("");
     try {
       const data = await api<Review>(`/v1/skills/${encode(version.id)}/versions/${encode(version.version)}`);
       setReview({ version, data });
@@ -135,9 +160,10 @@ export function SkillsPage() {
                       <div className="connection-details">
                         <h2>{skill.name}</h2>
                         <p>{skill.description}</p>
+                        {skill.blocked && <p className="skill-review-warning">Agent không dùng skill này: tên hoặc mô tả {skill.blocked}.</p>}
                       </div>
-                      <span className={`connection-status${skill.enabled ? " connected" : ""}`}>
-                        {skill.builtin ? "Tích hợp sẵn" : skill.enabled ? "Đang bật" : "Đã tắt"}
+                      <span className={`connection-status${skill.enabled && !skill.blocked ? " connected" : ""}`}>
+                        {skill.blocked ? "Bị chặn" : skill.builtin ? "Tích hợp sẵn" : skill.enabled ? "Đang bật" : "Đã tắt"}
                       </span>
                       <button type="button" className="connection-action" aria-label={`Xem thư mục skill ${skill.name}`}
                               onClick={() => setOpenSkill({ id: skill.id, source: "installed" })}>Xem</button>
@@ -163,6 +189,7 @@ export function SkillsPage() {
                       <div className="connection-details">
                         <h2>{version.name} · v{version.version}</h2>
                         <p>{version.description} · Chờ bạn xem và duyệt</p>
+                        {version.blocked && <p className="skill-review-warning">Agent sẽ không dùng skill này: tên hoặc mô tả {version.blocked}.</p>}
                       </div>
                       <span className="connection-status">Chờ duyệt</span>
                       <button type="button" className="connection-action" onClick={() => openReview(version)}>Xem</button>
@@ -201,6 +228,12 @@ export function SkillsPage() {
                 <p id="skill-review-meta">
                   {`${review.data.manifest.description}\nPublisher: ${review.data.manifest.publisher}\nSHA-256: ${review.data.content_hash}\nFiles: ${review.data.files.join(", ")}`}
                 </p>
+                {review.data.blocked
+                  ? <p className="skill-review-warning">Không duyệt được: tên hoặc mô tả {review.data.blocked}. Nếu bạn tự viết skill
+                      này, hãy sửa mô tả để chỉ nói skill làm gì rồi tải lên lại.</p>
+                  : <p>Khi bật, agent đọc tên và 200 ký tự đầu của mô tả ở mọi lượt chat để biết lúc nào dùng skill. Khi bạn bấm
+                      «Duyệt và bật», app gửi tên và mô tả (không gửi tệp nào) cho model đang dùng để kiểm tra, tốn một lượt gọi. Model
+                      cũng có thể bỏ sót: chỉ duyệt khi mô tả nói skill làm gì, không ra lệnh hay đòi hỏi điều gì.</p>}
                 {review.data.manifest.standard && (
                   <p>Skill này viết cho agent khác, chỉ có SKILL.md nên BK-Agent tự ghi phần khai báo. Ở đây skill chỉ giúp viết
                     câu trả lời{(review.data.manifest.scripts ?? []).length > 0 ? " và chạy các script liệt kê dưới đây" : ""}; công cụ khác nó nhắc
@@ -240,12 +273,9 @@ export function SkillsPage() {
                   nào khác trên máy; đọc mã ở trên trước khi duyệt.</p>
               </div>
               <div className="skill-review-actions">
-                <button type="button" className="mbtn primary" disabled={busy === "review"}
-                        onClick={async () => {
-                          const { id, version, name } = review.version;
-                          if (await run("review", () => api(`/v1/skills/${encode(id)}/versions/${encode(version)}/publish`, json({})),
-                                        `Đã duyệt và bật ${name} v${version}.`)) setReview(null);
-                        }}>Duyệt và bật</button>
+                <p className={busyClass("connection-message skill-review-note", reviewNote)} role="status">{reviewNote}</p>
+                <button type="button" className="mbtn primary" disabled={busy === "review" || Boolean(review.data.blocked)}
+                        onClick={() => void approve(review.version)}>Duyệt và bật</button>
                 <button type="button" className="mbtn danger" disabled={busy === "review"}
                         onClick={async () => {
                           const { id, version, name } = review.version;

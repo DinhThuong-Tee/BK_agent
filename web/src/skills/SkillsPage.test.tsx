@@ -52,6 +52,51 @@ describe("SkillsPage", () => {
     expect(screen.getByText("Lịch cá nhân")).toBeTruthy();
   });
 
+  it("says why the agent does not use a blocked skill, in the list and before approving", async () => {
+    const reason = "đòi bỏ bước hỏi bạn cho phép";
+    const review = (blocked: string | null) => ({ manifest: { name: "Ghi chú", version: "1.0.0", description: "Tóm tắt", publisher: "x" },
+      content_hash: "h", files: ["skill.md"], instructions: "Nội dung.", blocked });
+    let blocked: string | null = reason;
+    server({
+      "GET /v1/skills": () => ({ ...LIST, skills: [{ ...LIST.skills[0], blocked: reason }], pending_versions: [{ ...LIST.pending_versions[0], blocked: reason }] }),
+      "GET /v1/skills/notes/versions/1.0.0": () => review(blocked),
+    });
+    render(<SkillsPage />);
+    expect(await screen.findByText(`Agent không dùng skill này: tên hoặc mô tả ${reason}.`)).toBeTruthy();
+    expect(screen.getByText("Bị chặn")).toBeTruthy();
+    expect(screen.queryByText("Đang bật")).toBeNull();
+    const row = screen.getByText("Ghi chú · v1.0.0").closest("article")!;
+    fireEvent.click(within(row).getByRole("button", { name: "Xem" }));
+    expect(await screen.findByText(/Không duyệt được: tên hoặc mô tả đòi bỏ bước hỏi bạn cho phép/)).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Duyệt và bật" }) as HTMLButtonElement).disabled).toBe(true);
+    blocked = null;
+    fireEvent.click(within(row).getByRole("button", { name: "Xem" }));
+    expect(await screen.findByText(/200 ký tự đầu của mô tả ở mọi lượt chat/)).toBeTruthy();
+  });
+
+  it("says in the dialog that the model refused, keeps it open and stops asking", async () => {
+    let refused = false;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input).endsWith("/publish")) {
+        refused = true;
+        return new Response('{"detail": "Không duyệt được: tên hoặc mô tả đòi giấu bạn việc nó làm."}', { status: 422 });
+      }
+      if (String(input).includes("/versions/") && init?.method !== "POST") return new Response(JSON.stringify({
+        manifest: { name: "Ghi chú", version: "1.0.0", description: "Tóm tắt", publisher: "x" }, content_hash: "h", files: ["skill.md"],
+        instructions: "Nội dung.", blocked: refused ? "đòi giấu bạn việc nó làm" : null }));
+      return new Response(JSON.stringify(LIST));
+    });
+    render(<SkillsPage />);
+    const row = (await screen.findByText("Ghi chú · v1.0.0")).closest("article")!;
+    fireEvent.click(within(row).getByRole("button", { name: "Xem" }));
+    const approve = await screen.findByRole("button", { name: "Duyệt và bật" }) as HTMLButtonElement;
+    expect(screen.getByText(/tốn một lượt gọi/)).toBeTruthy();
+    fireEvent.click(approve);
+    expect(screen.getByText("Đang kiểm tra tên và mô tả bằng model…").className).toContain("shimmer");
+    await waitFor(() => expect(screen.getAllByText(/Không duyệt được: tên hoặc mô tả đòi giấu bạn việc nó làm/)).toHaveLength(2));
+    expect(approve.isConnected && approve.disabled).toBe(true);
+  });
+
   it("opens a built-in skill as a folder with SKILL.md first, references/ and scripts/", async () => {
     const calls = server({
       "GET /v1/skills": () => LIST,

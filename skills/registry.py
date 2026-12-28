@@ -25,6 +25,7 @@ from app.core.skills.api import AgentTool, Route, Skill, Stage, ToolArguments
 from app.skill_runtime.academic_progress.skill import SKILL as ACADEMIC_PROGRESS
 from app.skill_runtime.academic_registration.skill import SKILL as ACADEMIC_REGISTRATION
 from app.skill_runtime.connections.skill import SKILL as CONNECTIONS
+from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
 from app.skill_runtime.custom_skills.skill import SKILL as CUSTOM_SKILLS
 from app.skill_runtime.document_reader.skill import SKILL as DOCUMENT_READER
 from app.skill_runtime.exam_planning.skill import SKILL as EXAM_PLANNING
@@ -267,6 +268,11 @@ def agent_mixins() -> tuple[type, ...]:
 def agent_tools() -> tuple[AgentTool, ...]:
     """Every skill's agent tools, in catalogue order; a name two skills declare is refused at import."""
     return tuple(tool for skill in SKILLS for tool in skill.agent_tools)
+
+
+def user_skill_lines() -> tuple[tuple[str, ...], int]:
+    """The student's enabled extension skills for the agent's system prompt: (lines, how many are not listed)."""
+    return user_skill_tools.prompt_lines()
 
 
 def agent_tool_folders() -> dict[str, str]:
