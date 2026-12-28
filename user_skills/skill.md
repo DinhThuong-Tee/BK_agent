@@ -63,7 +63,7 @@ scripts:
 ```
 
 Script đọc dữ liệu ở `/work/input.json` và in kết quả ra stdout (nên là JSON). Nó chạy trong Python WebAssembly:
-chỉ có thư viện chuẩn, không có mạng, không đọc được tệp nào ngoài thư mục của nó, không ghi được tệp, không thấy
+chỉ có thư viện chuẩn cùng PyYAML và beautifulsoup4 (app tự tải bản đã ghim khi cần), không có mạng, không đọc được tệp nào ngoài thư mục của nó, không ghi được tệp, không thấy
 biến môi trường của app; tối đa 256 MB RAM, 64 KB đầu ra. Mỗi lần chạy, chat hiện thẻ với tên script, mã hash và đúng
 dữ liệu đưa vào; chỉ «Cho phép một lần» mới chạy. Đổi script là phiên bản mới, phải duyệt lại (trang Skills hiện toàn
 văn mã và cảnh báo nếu mã có vẻ đọc biến môi trường, dùng mạng, chạy chương trình khác…).

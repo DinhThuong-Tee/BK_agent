@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.skill_runtime.custom_skills import sandbox, skills
+from app.skill_runtime.custom_skills import libraries, sandbox, skills
 from app.skill_runtime.custom_skills.skill_package import input_errors, schema_problem
 from tests.agent.fake_writer import deciding
 
@@ -206,6 +206,16 @@ def test_a_missing_runtime_is_said_and_nothing_runs(client):
          patch.object(sandbox, "ensure_runtime", side_effect=sandbox.RuntimeMissing("Chưa tải được Python WebAssembly.")):
         response = client.post(f"/v1/skills/script-runs/{card['plan_id']}/run", json={"nonce": card["nonce"]})
     assert response.status_code == 503 and "WebAssembly" in response.json()["detail"]
+    run.assert_not_called()
+
+
+def test_a_library_that_cannot_be_fetched_is_said_and_nothing_runs(client):
+    install(client, package(files={"scripts/cong.py": "import yaml\n" + SUM}))
+    card = plan_card_again()
+    with patch.object(sandbox, "run") as run, patch.object(sandbox, "ensure_runtime"), \
+         patch.object(libraries, "_download", side_effect=sandbox.RuntimeMissing("Chưa tải được thư viện PyYAML cho script.")):
+        response = client.post(f"/v1/skills/script-runs/{card['plan_id']}/run", json={"nonce": card["nonce"]})
+    assert response.status_code == 503 and "PyYAML" in response.json()["detail"]
     run.assert_not_called()
 
 

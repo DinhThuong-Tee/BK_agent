@@ -10,6 +10,14 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
 - `/work` chỉ đọc (không chỉ `/lib`), nên script không ghi được gì ra đĩa; stdout/stderr giữ trong bộ nhớ.
 - Kế hoạch chạy giữ trong bộ nhớ của server: khởi động lại app thì thẻ cũ không chạy được nữa.
 
+**Thư viện được duyệt (chủ dự án, 2026-12-28): PyYAML và beautifulsoup4** (kèm `soupsieve`, `typing_extensions` mà beautifulsoup4 cần).
+- `libraries.py` ghim phiên bản, địa chỉ tệp trên PyPI và SHA-256 của từng gói. Tải một lần, ở lần đầu có script cần tới được cho phép chạy; kiểm
+  hash rồi mới mở, chỉ giữ tệp `.py` của gói, vào `data/python-wasi/site-<mã của bộ ghim>/` (khoảng 1 MB). Sai hash hoặc không tải được thì
+  không chạy và báo rõ. Không có `pip`; script không tự cài được gì.
+- Chỉ script có `import` một trong các gói này mới thấy chúng, ở `/site`, chỉ đọc và đứng cuối `sys.path`: không che module chuẩn hay module của
+  skill. Mạng, tiến trình con và các giới hạn khác không đổi.
+- Thêm thư viện khác thì chủ dự án duyệt từng cái; chỉ gói Python thuần mới nạp được. Test: `tests/skill_system/test_script_libraries.py`.
+
 ## 1. Mục tiêu và phạm vi
 
 Chủ dự án đã chọn "cho skill người dùng chạy script": một skill ZIP tải lên (`user_skills/`, trang `/skills`) được

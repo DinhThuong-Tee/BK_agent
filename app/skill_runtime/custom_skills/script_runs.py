@@ -27,7 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.core import tracing
 from app.core.clock import LOCAL_TZ
 from app.core.http_guard import require_local_json
-from app.skill_runtime.custom_skills import sandbox
+from app.skill_runtime.custom_skills import libraries, sandbox
 from app.skill_runtime.custom_skills.skill_package import MAX_INPUT, input_errors
 
 PLAN_TTL = 600
@@ -262,6 +262,7 @@ def run_plan(plan_id: str, payload: RunRequest) -> dict:
     skill, files = _current(plan)
     try:
         sandbox.ensure_runtime()
+        site = libraries.ensure(files)
     except sandbox.RuntimeMissing as error:
         raise HTTPException(503, str(error)) from None
     with _guard:
@@ -269,7 +270,7 @@ def run_plan(plan_id: str, payload: RunRequest) -> dict:
     try:
         with tracing.observe("user-script", as_type="tool", input=tracing.content(plan.payload),
                              metadata={"skill": plan.skill_id, "script": plan.script, "hash": plan.scripts_hash[:12]}) as trace:
-            result = sandbox.run(files, plan.entry, plan.payload, plan.timeout, stop=plan.stop)
+            result = sandbox.run(files, plan.entry, plan.payload, plan.timeout, stop=plan.stop, site=site)
             trace.update(output=tracing.content(result.stdout[:2000]),
                          metadata={"status": result.status, "seconds": result.seconds, "exit_code": result.exit_code})
     finally:

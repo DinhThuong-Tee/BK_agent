@@ -7,7 +7,7 @@ in a host call (``time.sleep(3600)``, a WASI poll) would otherwise ignore the ti
 2026-12-08). The parent writes and removes the work folder; this process only reads it through WASI.
 
 Job: {"runtime": folder with python.wasm and lib/, "work": folder mounted at /work, "entry": "scripts/x.py",
-"timeout": seconds, "memory": bytes, "max_output": bytes, "poll": seconds}.
+"timeout": seconds, "site": folder of the approved libraries mounted at /site or null, "memory": bytes, "max_output": bytes, "poll": seconds}.
 Result: {"reason": "timeout"|"output_limit"|null, "code": int|null, "trap": bool, "stdout": str, "stderr": str,
 "out_over": bool, "seconds": float}.
 """
@@ -20,6 +20,12 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+
+
+# A script that reads input.json, when it uses an approved library.
+WITH_SITE = "import runpy, sys\nsys.argv = sys.argv[1:]\nrunpy.run_path(sys.argv[0], run_name='__main__')\n"
+# Last on the path: a library never hides a module of the standard library or of the skill.
+SITE = "import sys; sys.path.append('/site')\n"
 
 
 class Capture:
@@ -79,9 +85,12 @@ def main() -> int:
     module = load_module(wasmtime, engine, runtime)
     out, err = Capture(int(job["max_output"])), Capture(int(job["max_output"]))
     wasi = wasmtime.WasiConfig()
-    wasi.argv = ["python", "-I", "-S", "-B", f"/work/{job['entry']}"]
+    site = job.get("site")
+    wasi.argv = ["python", "-I", "-S", "-B", *(["-c", SITE + WITH_SITE] if site else []), f"/work/{job['entry']}"]
     wasi.env = [("PYTHONHOME", "/lib"), ("PYTHONDONTWRITEBYTECODE", "1"), ("PYTHONIOENCODING", "utf-8")]
     wasi.preopen_dir(str(runtime / "lib"), "/lib", False)
+    if site:
+        wasi.preopen_dir(site, "/site", False)
     wasi.preopen_dir(str(work), "/work", False)
     wasi.stdout_custom = out.write
     wasi.stderr_custom = err.write

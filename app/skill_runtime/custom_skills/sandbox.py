@@ -9,7 +9,7 @@ One script runs at a time in the whole app.
 
 The runtime (``python.wasm`` and its ``lib/``) is the CPython WASI build of brettcannon/cpython-wasi-build (Brett Cannon
 maintains WASI support in CPython), fetched once from a fixed URL into ``data/python-wasi/`` and checked against a
-pinned SHA-256 before it is unpacked; nothing else is downloaded.
+pinned SHA-256 before it is unpacked. The few approved libraries are pinned the same way (``libraries.py``).
 """
 from __future__ import annotations
 
@@ -134,8 +134,9 @@ def _child_env() -> dict[str, str]:
 
 
 def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAULT_TIMEOUT,
-        stop: threading.Event | None = None) -> RunResult:
+        stop: threading.Event | None = None, site: Path | None = None) -> RunResult:
     """Run ``entry`` (a name in ``files``, e.g. ``scripts/tinh.py``) with ``/work/input.json`` = ``payload``.
+    ``site`` (``libraries.ensure``) is shown read-only at ``/site``, last on ``sys.path``.
 
     The script runs in a child process (``sandbox_worker.py``): wasmtime's epoch stops wasm code at ``timeout``,
     and this process kills the child at ``timeout + GRACE`` or as soon as ``stop`` is set, so a script blocked in
@@ -153,6 +154,7 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
                 target.write_bytes(content)
             (work / "input.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             job = json.dumps({"runtime": str(runtime_dir()), "work": str(work), "entry": entry, "timeout": timeout,
+                              "site": str(site) if site else None,
                               "memory": MEMORY, "max_output": MAX_OUTPUT, "poll": POLL})
             child = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(WORKER)], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=_child_env(),
