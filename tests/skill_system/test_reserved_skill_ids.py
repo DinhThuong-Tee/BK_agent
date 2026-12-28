@@ -28,7 +28,7 @@ def package(skill_id: str) -> bytes:
 
 
 @pytest.mark.parametrize("skill_id", ["regulations-qa", "student-forms", "study-projects", "schedule-reminder",
-                                      "study-profile", "student-qa", "personal-calendar"])
+                                      "study-profile", "student-qa", "personal-calendar", "study-plan"])
 def test_trusted_id_upload_is_rejected(skill_id, tmp_path):
     with patch.object(skills, "SKILL_ROOT", tmp_path / "skills"), \
          patch.object(skills, "DB_PATH", tmp_path / "skills.db"):

@@ -6,7 +6,7 @@ CHAT_DATABASE_URL at the real PostgreSQL chat store makes tests write there, or 
 
 Every test also gets its own SQLite files for the chat store, the private graph, the local calendar
 and the skill registry, and its own student-mail duplicate-guard file. The user-skill folder is an empty
-temporary folder too, so the real `user_skills/study-plan` is never listed and the user-skill selector
+temporary folder too, so the owner's installed skills are never listed and the user-skill selector
 returns before calling the intent model: no test pays for a model call by accident. Token, client and
 recipient files of Google Calendar and student mail point into the test's own folder,
 so a test can neither read nor delete the owner's real sessions.

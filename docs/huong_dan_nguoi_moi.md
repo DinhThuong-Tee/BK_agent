@@ -308,8 +308,8 @@ Hợp đồng ở [app/core/skills/api.py](../app/core/skills/api.py):
 `skills/registry.py` gom mọi skill và **từ chối khởi động** nếu khai báo sai (trùng ID, trùng tên công cụ, thiếu
 `SKILL.md`). Phát hiện lỗi lúc khởi động rẻ hơn nhiều so với lúc người dùng đang dùng.
 
-Có 14 skill: hỏi đáp quy chế, lịch cá nhân, tra thời khóa biểu, đăng ký học, tiến độ học tập, hồ sơ học tập, đơn và
-mail, chỉ đường, dự án học tập, đọc tài liệu, kế hoạch ôn thi, tác vụ nhiều bước, kết nối dịch vụ, skill mở rộng.
+Có 15 skill: hỏi đáp quy chế, lịch cá nhân, tra thời khóa biểu, đăng ký học, tiến độ học tập, hồ sơ học tập, đơn và
+mail, chỉ đường, dự án học tập, đọc tài liệu, kế hoạch ôn thi, kế hoạch học tập, tác vụ nhiều bước, kết nối dịch vụ, skill mở rộng.
 
 **Đọc hướng dẫn khi cần** (progressive disclosure): prompt chỉ chứa tên và một câu tóm tắt của mỗi skill. Khi model
 cần chi tiết, nó gọi `skill_view` để mở `SKILL.md`. Nhờ vậy prompt ngắn, rẻ, và model đỡ rối.

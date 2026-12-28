@@ -12,4 +12,5 @@ Skill này chỉ có các bước (`agent_guide=True`); danh sách dưới đây
 ## Không thuộc skill này
 
 - Đặt lịch ôn Giải tích 19h tối mai → Lịch cá nhân
+- Lập kế hoạch tự học Python trong 4 tuần → Lập kế hoạch học tập
 - Lịch thi cuối kỳ học kỳ này khi nào? → Hỏi đáp sinh viên

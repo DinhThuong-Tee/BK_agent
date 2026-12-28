@@ -68,7 +68,7 @@ def builtin_file(skill_id: str, path: str) -> dict[str, str]:
 
 
 def installed_folder(skill_id: str) -> dict[str, object]:
-    """The folder view of an installed extension skill (bundled like study-plan, or an upload the student published):
+    """The folder view of an installed extension skill (bundled in user_skills/, or an upload the student published):
     its heading and every file of the version in use, code included (only uploaded skills show code: owner,
     2026-12-04). KeyError when there is no such skill. A version waiting for review is seen in its review dialog."""
     from skills import registry
@@ -189,7 +189,7 @@ def connection():
 
 
 def is_bundled(skill_id: str) -> bool:
-    """A package shipped with the app: its manifest sits at the top of `user_skills/<id>/` (like study-plan).
+    """A package shipped with the app: its manifest sits at the top of `user_skills/<id>/` (none today; study-plan is in skills/).
 
     Uploads live under `<id>/versions/<v>/` instead. A shipped package is a system skill: always on, shown as
     "Tích hợp sẵn", and neither switched off, deleted nor replaced by an upload."""
@@ -206,6 +206,11 @@ def sync_folders(conn):
     """Discover checked-in skill folders; they are system skills, so they are always on."""
     if not SKILL_ROOT.is_dir():
         return
+    for row in conn.execute("SELECT id FROM skills").fetchall():
+        # A package that became a built-in skill (study-plan, 2026-12-28) left its row: without its folder it is no skill.
+        if is_builtin(row[0]) and not (SKILL_ROOT / row[0]).exists():
+            conn.execute("DELETE FROM skills WHERE id=?", (row[0],))
+            conn.execute("DELETE FROM skill_versions WHERE id=?", (row[0],))
     for folder in SKILL_ROOT.iterdir():
         if not folder.is_dir() or folder.is_symlink():
             continue

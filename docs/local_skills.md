@@ -3,10 +3,10 @@
 Thư viện skills nằm tại [`user_skills/`](../user_skills/). File
 [`user_skills/skill.md`](../user_skills/skill.md) mô tả cấu trúc và cách dùng chung.
 Mỗi thư mục con là một skill. Có thể thêm bằng cách sửa trực tiếp thư mục hoặc
-tải ZIP ở trang `/skills`. Skill mẫu: [`study-plan/`](../user_skills/study-plan/).
+tải ZIP ở trang `/skills`. Ví dụ dưới đây dùng một gói tên `tom-tat-bai-giang`.
 
 Các chức năng do ứng dụng cung cấp được đăng ký riêng dưới dạng **built-in skills**
-trong [`skills/registry.py`](../skills/registry.py) (mã ở `app/skill_runtime/<skill>/`, nối bằng `skill.py`; mô tả ở `skills/<skill>/SKILL.md`): hỏi đáp, lịch, đăng ký HUST,
+trong [`skills/registry.py`](../skills/registry.py) (mã ở `app/skill_runtime/<skill>/`, nối bằng `skill.py`; mô tả ở `skills/<skill>/SKILL.md`): hỏi đáp, lịch, kế hoạch ôn thi và kế hoạch học tập, đăng ký HUST,
 soạn đơn/email, hồ sơ học tập, dự án, kết nối, workflow và đọc tệp. Chúng được tự
 định tuyến từ nội dung chat và dùng handler đáng tin cậy của ứng dụng; trang Skills
 chỉ liệt kê, không cho bật/tắt. Skill ZIP của người dùng vẫn chỉ có capability tư
@@ -43,13 +43,13 @@ tài liệu đi đường riêng. Các phép kiểm tra hồ sơ học tập (ti
 ```text
 user_skills/
 ├── skill.md
-└── study-plan/
+└── tom-tat-bai-giang/
     ├── skill.yaml
     ├── skill.md
-    ├── requirements/plan-rules.md
-    ├── context/hust-study.md
-    ├── examples/two-week-plan.md
-    └── tools/study_blocks.py
+    ├── requirements/quy-tac.md
+    ├── context/thuat-ngu.md
+    ├── examples/bai-mau.md
+    └── tools/dem_chu.py
 ```
 
 ## `skill.md` làm gì?
@@ -60,33 +60,32 @@ hoặc `instructions.md` thay cho `skill.md` để giữ tương thích. File `s
 chứa metadata và quy tắc nạp file phụ; ví dụ:
 
 ```yaml
-id: study-plan
+id: tom-tat-bai-giang
 version: 1.0.0
-name: Lập kế hoạch học tập
-description: Lập kế hoạch theo mục tiêu và thời gian rảnh.
+name: Tóm tắt bài giảng
+description: Tóm tắt bài giảng thành ý chính và câu hỏi tự kiểm tra.
 activation:
-  - Lập kế hoạch học hoặc ôn thi theo thời hạn.
+  - Tóm tắt một bài giảng hay một chương.
 capabilities: [advisory]
 tools: []
 data_scopes: []
 references:
-  - path: examples/two-week-plan.md
-    when: [2 tuần, ôn thi]
-  - path: requirements/plan-rules.md
-    when: [kế hoạch, lịch học]
+  - path: examples/bai-mau.md
+    when: [ví dụ, mẫu]
+  - path: requirements/quy-tac.md
+    when: [tóm tắt, ý chính]
 ```
 
-Người dùng có thể hỏi tự nhiên, chẳng hạn “Lập kế hoạch ôn thi Giải tích trong
-2 tuần”. Bộ định tuyến chỉ đọc metadata (`id`, `name`, `description`, `activation`)
+Người dùng có thể hỏi tự nhiên, chẳng hạn “Tóm tắt bài giảng chương 2
+giúp mình”. Bộ định tuyến chỉ đọc metadata (`id`, `name`, `description`, `activation`)
 của các skill đang bật, dùng model hiểu ngữ nghĩa để chọn tối đa ba skill nếu
 phù hợp rõ ràng. Nếu không rõ hoặc model định tuyến không sẵn sàng, ứng dụng
 tiếp tục luồng chatbot/GraphRAG. Các tác vụ cần xác nhận vẫn đi qua Agent hiện
 có trước khi định tuyến skill.
 
-Trên đường chính, sinh viên nhờ bằng lời (ví dụ “dùng skill study-plan lập kế
-hoạch ôn thi 2 tuần”) hoặc chỉ nói việc cần làm. System prompt của vòng agent có sẵn mục
-«Skill mở rộng» (id, tên, 200 ký tự đầu của mô tả, tối đa 20 skill; skill có sẵn như `study-plan`
-được ghi «(đi kèm app)» ngay sau id), tự tạo
+Trên đường chính, sinh viên nhờ bằng lời (ví dụ “dùng skill tom-tat-bai-giang
+tóm tắt chương 2”) hoặc chỉ nói việc cần làm. System prompt của vòng agent có sẵn mục
+«Skill mở rộng» (id, tên, 200 ký tự đầu của mô tả, tối đa 20 skill), tự tạo
 lại ở mỗi lượt từ các skill đang bật, nên agent gọi thẳng `use_user_skill` với skill hợp mô tả;
 `list_user_skills` chỉ để trả lời app đang có skill nào. Skill có sẵn làm được thì được chọn
 trước, trừ khi sinh viên gọi tên skill mở rộng. Không có lệnh

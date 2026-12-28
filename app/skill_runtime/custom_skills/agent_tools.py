@@ -14,7 +14,7 @@ from pydantic import Field, model_validator
 from app.core.chat.dispatcher import manager_reply
 from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext
 from app.skill_runtime.custom_skills import screening
-from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills, is_bundled
+from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills
 
 DESCRIPTION_CHARS = 300
 PROMPT_SKILLS = 20  # listed in the system prompt; the rest only by list_user_skills
@@ -37,14 +37,12 @@ def _words(item: dict, limit: int) -> tuple[str, str]:
 
 
 def prompt_lines() -> tuple[tuple[str, ...], int]:
-    """One line per offered skill for the system prompt (app/core/agent/system_prompt.py), and how many are left out.
-    The mark of a skill shipped with the app stands right after the id, where a package's own words cannot put it."""
+    """One line per offered skill for the system prompt (app/core/agent/system_prompt.py), and how many are left out."""
     offered, _ = _sorted_out()
     lines = []
     for item in offered[:PROMPT_SKILLS]:
         name, description = _words(item, screening.SHOWN_CHARS)
-        mark = ' (đi kèm app)' if is_bundled(item['id']) else ''
-        lines.append(f"- {item['id']}{mark} · {name}: {description}")
+        lines.append(f"- {item['id']} · {name}: {description}")
     return tuple(lines), max(0, len(offered) - PROMPT_SKILLS)
 
 

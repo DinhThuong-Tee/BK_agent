@@ -55,7 +55,7 @@ class FreeSlots(DateRange):
     window_end: time = time(22)
     weekdays: list[int] = Field(default_factory=list, max_length=7)
     strategy: Literal['earliest', 'spread'] = Field(default='earliest', description=(
-        'earliest: khung sớm trước, cho một hay vài buổi hẹn; spread: kế hoạch ôn thi, các khung không chồng nhau, rải đều '
+        'earliest: khung sớm trước, cho một hay vài buổi hẹn; spread: kế hoạch ôn thi hay kế hoạch học, các khung không chồng nhau, rải đều '
         'trong ngày và trên cả khoảng, kèm usable_minutes'))
     max_minutes_per_day: int | None = Field(default=None, ge=1, le=1440, description='chỉ với spread: số phút tối đa mỗi ngày')
 
@@ -320,7 +320,7 @@ READ_SCHEDULE = AgentTool(
 )
 FIND_FREE_SLOTS = AgentTool(
     name='find_free_slots',
-    description=('Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống. Kế hoạch ôn thi: strategy=spread '
+    description=('Tính giờ trống từ dữ liệu thật, trả slot_id. Không tự đoán giờ trống. Kế hoạch ôn thi, kế hoạch học: strategy=spread '
                  'kèm max_minutes_per_day.'),
     arguments=FreeSlots, run=find_free_slots, uses_context=True,
     title=lambda arguments: _range_title('Tìm giờ trống', arguments),

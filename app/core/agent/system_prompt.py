@@ -13,7 +13,7 @@ long start and what changes most comes last:
 - ``context``: the caller's ``system_message`` under «Nhiệm vụ của lượt này» (for the agent: the decision protocol and
   the tool catalogue).
 - ``volatile``: the skills index (agent only), «Skill mở rộng» (the enabled user skills that passed the
-  screening, the ones shipped with the app marked; agent only, installed at run time), «Về sinh viên» (the «Cá nhân hóa»
+  screening; agent only, installed at run time), «Về sinh viên» (the «Cá nhân hóa»
   settings), «Trí nhớ» (the conversation's frozen snapshot of USER.md / MEMORY.md), the date line, and last the days
   table (agent only; Hermes's runtime environment block).
 

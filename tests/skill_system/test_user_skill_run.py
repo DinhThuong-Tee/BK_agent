@@ -49,7 +49,7 @@ class UserSkillRunTests(unittest.TestCase):
             override.start()
             self.addCleanup(override.stop)
         self.client = TestClient(app)
-        self.upload("study-plan", "Lập kế hoạch học", "Lập kế hoạch học và ôn thi.", "Hướng dẫn riêng cho study-plan")
+        self.upload("ke-hoach-hoc", "Lập kế hoạch học", "Lập kế hoạch học và ôn thi.", "Hướng dẫn riêng cho ke-hoach-hoc")
         self.model_messages = []
 
         def create(**kwargs):
@@ -71,21 +71,21 @@ class UserSkillRunTests(unittest.TestCase):
         self.assertEqual(published.status_code, 200)
 
     def test_the_picked_skill_loads_instructions_and_conditional_reference(self):
-        with deciding(("use_user_skill", {"skill_id": "study-plan"})), \
+        with deciding(("use_user_skill", {"skill_id": "ke-hoach-hoc"})), \
              patch("app.skill_runtime.custom_skills.skills.log_skill_event") as logged:
             response = self.client.post("/v1/chat", json={"question": "Giúp tôi ôn thi 2 tuần",
                                                           "session_id": str(uuid4()), "request_id": str(uuid4())})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["answer"], "Đã lập kế hoạch học.")
         prompt = self.model_messages[-1][-1]["content"]
-        self.assertIn("Hướng dẫn riêng cho study-plan", prompt)
+        self.assertIn("Hướng dẫn riêng cho ke-hoach-hoc", prompt)
         self.assertIn("Ví dụ nạp có điều kiện", prompt)
         self.assertNotIn("must never run", prompt)
         self.assertEqual(logged.call_args.args[0], "agent")
-        self.assertIn("study-plan/examples/sample.md", logged.call_args.args[3])
+        self.assertIn("ke-hoach-hoc/examples/sample.md", logged.call_args.args[3])
         self.assertEqual(logged.call_args.args[4], "success")
 
     def test_a_disabled_skill_cannot_be_picked(self):
-        self.client.patch("/v1/skills/study-plan", json={"enabled": False})
+        self.client.patch("/v1/skills/ke-hoach-hoc", json={"enabled": False})
         with self.assertRaises(ValidationError):
-            user_skill_tools.UserSkill(skill_id="study-plan")
+            user_skill_tools.UserSkill(skill_id="ke-hoach-hoc")

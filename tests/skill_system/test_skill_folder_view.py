@@ -114,7 +114,7 @@ def test_folder_view_reads_only_names_its_listing_has(client, path):
 
 
 def test_folder_view_refuses_unknown_skills_and_other_sites(client):
-    assert client.get("/v1/skills/builtin/study-plan/files").status_code == 404
+    assert client.get("/v1/skills/builtin/tom-tat/files").status_code == 404
     assert client.get("/v1/skills/builtin/nope/files/SKILL.md").status_code == 404
     refused = client.get("/v1/skills/builtin/student-qa/files", headers={"Origin": "https://evil.example"})
     assert refused.status_code == 403

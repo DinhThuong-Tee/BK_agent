@@ -195,7 +195,7 @@ Thiết lập riêng: [Google Calendar](docs/google_calendar.md) · [Gửi email
 bk_agent.py, desktop/   Cửa sổ và khay hệ thống
 app/core/               Chat, vòng agent, bản nháp và xác nhận, mô hình, trí nhớ
 app/skill_runtime/      Mã của từng skill
-skills/                 Mô tả 14 skill (SKILL.md)
+skills/                 Mô tả 15 skill (SKILL.md)
 mcp_servers/            Server MCP: 37 công cụ, 7 nhóm
 web/                    Giao diện React + Vite
 input/                  Kho văn bản quy chế đã cắt đoạn (sinh tự động, không sửa tay)

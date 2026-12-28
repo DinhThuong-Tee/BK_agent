@@ -283,6 +283,54 @@
         "list_skills"
       ]
     },
+    "study-plan": {
+      "folder": "study_plan",
+      "name": "Lập kế hoạch học tập",
+      "tools": [
+        "draft_calendar_change",
+        "find_free_slots",
+        "read_graph",
+        "read_schedule"
+      ],
+      "steps": [
+        {
+          "tool": "mcp__calendar__read_schedule",
+          "params": [
+            "from_day",
+            "to_day",
+            "scope"
+          ]
+        },
+        {
+          "tool": "mcp__profile__read_graph",
+          "params": [
+            "query"
+          ]
+        },
+        {
+          "tool": "mcp__calendar__find_free_slots",
+          "params": [
+            "from_day",
+            "to_day",
+            "duration_minutes",
+            "window_start",
+            "window_end",
+            "weekdays",
+            "scope",
+            "strategy",
+            "max_minutes_per_day"
+          ]
+        },
+        {
+          "tool": "mcp__calendar__draft_calendar_change",
+          "params": [
+            "operation",
+            "events"
+          ]
+        }
+      ],
+      "shared_used": []
+    },
     "study-profile": {
       "folder": "study_profile",
       "name": "Hồ sơ học tập cá nhân",
@@ -488,7 +536,8 @@
       "title": "Thêm / sửa / xóa lịch (chờ duyệt)",
       "skills": [
         "personal-calendar",
-        "exam-planning"
+        "exam-planning",
+        "study-plan"
       ],
       "runs": "app",
       "approval": "draft",
@@ -539,7 +588,8 @@
       "title": "Tìm giờ trống",
       "skills": [
         "personal-calendar",
-        "exam-planning"
+        "exam-planning",
+        "study-plan"
       ],
       "runs": "app",
       "approval": "none",
@@ -566,7 +616,8 @@
       "title": "Đọc lịch đã lưu",
       "skills": [
         "personal-calendar",
-        "exam-planning"
+        "exam-planning",
+        "study-plan"
       ],
       "runs": "app",
       "approval": "none",
@@ -784,7 +835,8 @@
       "title": "Đọc hồ sơ học tập",
       "skills": [
         "study-profile",
-        "exam-planning"
+        "exam-planning",
+        "study-plan"
       ],
       "runs": "local",
       "approval": "none",

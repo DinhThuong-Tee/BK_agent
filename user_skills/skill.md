@@ -1,19 +1,19 @@
 # Skill mở rộng của BK-Agent
 
-Các chức năng hệ thống như hỏi đáp, lịch, đăng ký HUST, soạn đơn/email, hồ sơ
+Các chức năng hệ thống như hỏi đáp, lịch, kế hoạch học tập, đăng ký HUST, soạn đơn/email, hồ sơ
 học tập, dự án, kết nối và đọc tệp là **skill tích hợp**: mỗi skill một thư mục
 trong `skills/` ở gốc repo (`SKILL.md`, `references/`, `scripts/`). Chat tự định
 tuyến chúng và hiển thị skill đã dùng. Không tải đè hay giả lập ID của skill tích
 hợp bằng một skill ZIP.
 
-Thư mục này (`user_skills/`) chứa skill mở rộng: mỗi thư mục con là một skill,
-đi kèm app (như `study-plan`) hoặc tải từ trang `/skills`. Trên trang Skills, nút
+Thư mục này (`user_skills/`) chứa skill mở rộng: mỗi thư mục con là một skill
+tải từ trang `/skills`. Trên trang Skills, nút
 «Xem» của một skill mở rộng hiện cây tệp của nó, kể cả mã. Cấu trúc chuẩn:
 
 ```text
 user_skills/
 ├── skill.md                 # Hướng dẫn chung của thư viện
-├── study-plan/              # Một skill mẫu
+├── tom-tat-bai-giang/       # Một skill (ví dụ)
 │   ├── skill.yaml           # ID, tên, mô tả, điều kiện nạp tài liệu phụ
 │   ├── skill.md             # Khi nào dùng, các bước xử lý, file nào cần đọc
 │   ├── requirements/        # Quy tắc và ràng buộc chuyên môn
@@ -26,11 +26,11 @@ user_skills/
 
 ## Cách dùng
 
-1. Hỏi tự nhiên, ví dụ “Lập kế hoạch ôn thi Giải tích trong 2 tuần”. Agent
+1. Hỏi tự nhiên, ví dụ “Tóm tắt bài giảng chương 2 giúp mình”. Agent
    chọn skill qua ngữ nghĩa từ `id`, `name`, `description`, `activation` của
    những skill đang bật. Nếu không khớp rõ, chat/GraphRAG xử lý như trước.
-2. Hoặc nêu tên skill trong câu, ví dụ “dùng skill study-plan lập kế hoạch ôn thi
-   2 tuần”. Chỉ skill đã duyệt và đang bật mới được dùng; gói vừa tải lên cần
+2. Hoặc nêu tên skill trong câu, ví dụ “dùng skill tom-tat-bai-giang tóm tắt
+   chương 2”. Chỉ skill đã duyệt và đang bật mới được dùng; gói vừa tải lên cần
    xem/duyệt trước.
 3. Chỉ sau khi skill được chọn, BK-Agent mới đọc `skill.md` của skill mở rộng đó.
 4. Những file trong `examples/`, `requirements/`, `context/` chỉ được nạp khi

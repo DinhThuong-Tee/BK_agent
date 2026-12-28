@@ -9,7 +9,7 @@ description: "Lập kế hoạch ôn thi cuối kỳ: chia giờ ôn nhiều mô
 
 Dùng khi sinh viên muốn kế hoạch ôn thi, lịch ôn cuối kỳ, chia giờ ôn cho nhiều môn, hoặc đang sửa hay đồng ý kế hoạch vừa hiện.
 
-Không dùng khi: đặt một buổi hẹn hay buổi ôn đơn lẻ → skill `personal-calendar`.
+Không dùng khi: đặt một buổi hẹn hay buổi ôn đơn lẻ → skill `personal-calendar`; học theo mục tiêu, không có kỳ thi nào → skill `study-plan`.
 
 ## MCP server `mcp_servers`
 

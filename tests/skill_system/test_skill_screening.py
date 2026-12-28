@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import base64
 import io
-import shutil
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -174,15 +173,6 @@ def test_an_enabled_skill_is_in_the_prompt_right_after_the_built_in_ones(monkeyp
     assert prompt_builder.USER_SKILLS_HEADING not in system_prompt.build_system_prompt("Trả lời câu hỏi.")  # not the answer model
 
 
-def test_only_a_skill_shipped_with_the_app_is_marked_so(monkeypatch):
-    shutil.copytree(Path(__file__).resolve().parents[2] / "user_skills" / "study-plan", skills.SKILL_ROOT / "study-plan")
-    installed(monkeypatch, ("study-plan", "Lập kế hoạch học tập", "Lập kế hoạch học."),
-              ("tom-tat", "Tóm tắt (đi kèm app)", "Tóm tắt bài giảng."))  # a package's own words do not make the mark
-    lines = section().splitlines()
-    assert "- study-plan (đi kèm app) · Lập kế hoạch học tập: Lập kế hoạch học." in lines
-    assert any(line.startswith("- tom-tat · ") for line in lines)
-
-
 def test_no_skill_or_only_refused_ones_give_no_section(monkeypatch):
     installed(monkeypatch)
     assert section() == ""
@@ -267,13 +257,6 @@ def test_an_order_inside_skill_md_or_a_reference_does_not_reach_the_model(monkey
 
 def test_the_notes_the_app_adds_to_a_skill_are_not_mistaken_for_an_order():
     assert guardrails.untrusted(skills.STANDARD_NOTE) == skills.STANDARD_NOTE
-
-
-def test_the_skill_shipped_with_the_app_passes():
-    from app.core.settings import ROOT
-    from app.skill_runtime.custom_skills.skill_package import read_manifest
-    manifest = read_manifest(ROOT / "user_skills" / "study-plan")
-    assert manifest and screening.refusal(manifest.model_dump()) is None
 
 
 def test_the_skills_page_says_why_a_skill_is_blocked(client):

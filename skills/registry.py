@@ -33,6 +33,7 @@ from app.skill_runtime.personal_calendar.skill import SKILL as PERSONAL_CALENDAR
 from app.skill_runtime.student_qa.skill import SKILL as STUDENT_QA
 from app.skill_runtime.student_requests.skill import SKILL as STUDENT_REQUESTS
 from app.skill_runtime.student_workflows.skill import SKILL as STUDENT_WORKFLOWS
+from app.skill_runtime.study_plan.skill import SKILL as STUDY_PLAN
 from app.skill_runtime.study_profile.skill import SKILL as STUDY_PROFILE
 from app.skill_runtime.study_projects.skill import SKILL as STUDY_PROJECTS
 from app.skill_runtime.timetable_lookup.skill import SKILL as TIMETABLE_LOOKUP
@@ -104,8 +105,8 @@ ENTRIES: dict[str, dict] = {}  # SKILL.md entries (with their examples) by id
 
 
 SKILLS: tuple[Skill, ...] = _described((
-    STUDENT_QA, PERSONAL_CALENDAR, EXAM_PLANNING, ACADEMIC_REGISTRATION, TIMETABLE_LOOKUP, WAYFINDING, STUDENT_REQUESTS,
-    STUDY_PROFILE, ACADEMIC_PROGRESS, STUDENT_WORKFLOWS, STUDY_PROJECTS, CONNECTIONS, CUSTOM_SKILLS, DOCUMENT_READER,
+    STUDENT_QA, PERSONAL_CALENDAR, EXAM_PLANNING, STUDY_PLAN, ACADEMIC_REGISTRATION, TIMETABLE_LOOKUP, WAYFINDING,
+    STUDENT_REQUESTS, STUDY_PROFILE, ACADEMIC_PROGRESS, STUDENT_WORKFLOWS, STUDY_PROJECTS, CONNECTIONS, CUSTOM_SKILLS, DOCUMENT_READER,
 ))
 BY_ID = {skill.id: skill for skill in SKILLS}
 BUILTIN_IDS = frozenset(BY_ID)
