@@ -1,0 +1,33 @@
+id: thu-excel-pdf
+version: 1.0.0
+name: thu-excel-pdf
+description: Cộng điểm trong mọi trang tính của tệp Excel rồi trả về tệp Excel mới,
+  và tách một số trang của tệp PDF thành tệp PDF mới. Dùng khi sinh viên đưa tệp .xlsx
+  hoặc .pdf và nhờ cộng tổng hay tách trang.
+publisher: không khai báo
+capabilities:
+- advisory
+- script
+standard: true
+scripts:
+- name: cong-tong
+  entry: scripts/cong_tong.py
+  description: Cộng cột số thứ hai của mọi trang tính, ghi tệp Excel mới.
+  cli: true
+  usage: 'file (bắt buộc): tệp .xlsx
+
+    --output GIÁ_TRỊ (bắt buộc): tệp .xlsx kết quả'
+  timeout_seconds: 30
+- name: tach-trang
+  entry: scripts/tach_trang.py
+  description: Tách các trang của tệp PDF, ghi tệp PDF mới.
+  cli: true
+  usage: 'file (bắt buộc): tệp .pdf
+
+    --pages GIÁ_TRỊ (bắt buộc): số trang, cách nhau bằng dấu phẩy, tính từ 1
+
+    --output GIÁ_TRỊ (bắt buộc): tệp .pdf kết quả'
+  timeout_seconds: 30
+references: []
+skipped: []
+unrunnable: []
