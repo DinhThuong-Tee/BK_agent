@@ -1,7 +1,10 @@
-"""PyYAML and beautifulsoup4 for a skill's script: pinned, checked, read-only (libraries.py; owner, 2026-12-28)."""
+"""The approved libraries and the Python with zlib for a skill's script: pinned, checked, read-only (libraries.py,
+scripts/build_sandbox_python.py; owner, 2026-12-28)."""
+import base64
 import io
 import tarfile
 import zipfile
+import zlib
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -109,3 +112,116 @@ def test_a_script_with_libraries_gains_nothing_else(installed, source):
 def test_a_module_of_the_skill_wins_over_the_library(installed):
     result = run("import sys\nsys.path.insert(0, '/work/scripts')\nimport yaml\nprint(yaml.NAME)", **{"scripts/yaml.py": b"NAME = 'cua skill'"})
     assert result.stdout.strip() == "cua skill", result
+
+
+# The Python with zlib ----------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def with_zlib(installed):
+    if not sandbox.has_zlib():
+        pytest.skip("scripts/build_sandbox_python.py was not run on this computer")
+
+
+def original(monkeypatch):
+    monkeypatch.setattr(sandbox, "settings", replace(sandbox.settings, skill_sandbox_zlib=False))
+
+
+def compressed_pdf(text):
+    content = zlib.compress(f"BT /F1 12 Tf 10 100 Td ({text}) Tj ET".encode())
+    objects = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+               b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+               b"<</Length %d/Filter/FlateDecode>>stream\n%s\nendstream" % (len(content), content),
+               b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    pdf, offsets = b"%PDF-1.4\n", []
+    for number, item in enumerate(objects, 1):
+        offsets.append(len(pdf))
+        pdf += b"%d 0 obj%sendobj\n" % (number, item)
+    table = b"".join(b"%010d 00000 n \n" % offset for offset in offsets)
+    return pdf + b"xref\n0 6\n0000000000 65535 f \n" + table + b"trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(pdf)
+
+
+def test_the_file_in_use_is_the_pinned_build(with_zlib):
+    assert sha256((sandbox.runtime_dir() / sandbox.ZLIB_WASM).read_bytes()).hexdigest() == sandbox.ZLIB_WASM_SHA256
+
+
+def test_a_script_compresses_and_reads_back_what_this_computer_reads(with_zlib):
+    result = run("""import base64, gzip, io, zipfile, zlib
+data = "Bách khoa ".encode() * 5000
+assert gzip.decompress(gzip.compress(data)) == data and zlib.crc32(data) == __import__("binascii").crc32(data)
+out = io.BytesIO()
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr("a.txt", data)
+print(base64.b64encode(out.getvalue()).decode())
+""")
+    assert result.status == "ok", result
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(result.stdout))) as archive:
+        assert archive.read("a.txt").decode() == "Bách khoa " * 5000
+
+
+def workbook():
+    main, office = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    packages = "http://schemas.openxmlformats.org/package/2006"
+    sheet = "application/vnd.openxmlformats-officedocument.spreadsheetml"
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("[Content_Types].xml", f'<Types xmlns="{packages}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                         f'<Override PartName="/xl/workbook.xml" ContentType="{sheet}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="{sheet}.worksheet+xml"/></Types>')
+        archive.writestr("_rels/.rels", f'<Relationships xmlns="{packages}/relationships"><Relationship Id="rId1" Type="{office}/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+        archive.writestr("xl/workbook.xml", f'<workbook xmlns="{main}" xmlns:r="{office}"><sheets><sheet name="A" sheetId="1" r:id="rId1"/></sheets></workbook>')
+        archive.writestr("xl/_rels/workbook.xml.rels", f'<Relationships xmlns="{packages}/relationships"><Relationship Id="rId1" Type="{office}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')
+        archive.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{main}"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Điểm</t></is></c><c r="B1"><v>8.5</v></c></row></sheetData></worksheet>')
+    return out.getvalue()
+
+
+def test_openpyxl_reads_a_workbook(with_zlib):
+    """Saving one needs a temporary folder, and this sandbox gives a script none."""
+    data = base64.b64encode(workbook()).decode()
+    result = run(f"""import base64, io, openpyxl
+print([cell.value for cell in openpyxl.load_workbook(io.BytesIO(base64.b64decode({data!r}))).active[1]])
+""")
+    assert (result.status, result.stdout.strip()) == ("ok", "['Điểm', 8.5]"), result
+
+
+def test_pypdf_reads_a_compressed_pdf(with_zlib):
+    pdf = base64.b64encode(compressed_pdf("Xin chao")).decode()
+    result = run(f"import base64, io, pypdf\nprint(pypdf.PdfReader(io.BytesIO(base64.b64decode({pdf!r}))).pages[0].extract_text())")
+    assert (result.status, result.stdout.strip()) == ("ok", "Xin chao"), result
+
+
+def test_a_small_file_that_unpacks_to_a_gigabyte_stops_at_the_memory_limit(with_zlib):
+    result = run("""import zlib
+pack = zlib.compressobj()
+data = b"".join(pack.compress(bytes(1 << 20)) for _ in range(1024)) + pack.flush()
+print(len(zlib.decompress(data)))
+""")
+    assert result.status == "memory" and result.stdout == "", result
+
+
+def test_the_original_python_comes_back_with_the_libraries_it_had(installed, monkeypatch):
+    original(monkeypatch)
+    assert not sandbox.has_zlib() and libraries.modules() == {"yaml", "bs4", "soupsieve", "typing_extensions"}
+    assert run("import json\nprint('ok')").stdout.strip() == "ok"
+    refused = run("import zlib")
+    assert refused.status == "error" and "zlib" in refused.stderr
+    assert libraries.ensure({"scripts/a.py": b"import openpyxl"}) is None
+
+
+def test_a_computer_without_the_build_uses_the_original():
+    (sandbox.runtime_dir() / "lib").mkdir(parents=True)
+    (sandbox.runtime_dir() / "python.wasm").write_bytes(b"")
+    before = libraries.folder()
+    assert sandbox.runtime_ready() and not sandbox.has_zlib()
+    (sandbox.runtime_dir() / sandbox.ZLIB_WASM).write_bytes(b"")
+    assert sandbox.has_zlib() and {"openpyxl", "et_xmlfile", "pypdf"} <= libraries.modules() and libraries.folder() != before
+
+
+def test_the_build_script_pins_what_it_downloads_and_installs_only_the_pinned_result(tmp_path):
+    from scripts import build_sandbox_python as builder
+    assert builder.PYTHON == sandbox.VERSION
+    assert all(url.startswith("https://") and len(pinned) == 64 for url, pinned in builder.DOWNLOADS.values())
+    (tmp_path / next(iter(builder.DOWNLOADS))).write_bytes(b"other")
+    with pytest.raises(SystemExit, match="không khớp"):
+        builder.download(tmp_path)
+    (tmp_path / "x.wasm").write_bytes(b"other")
+    with pytest.raises(SystemExit, match="không đưa vào app"):
+        builder.install(tmp_path / "x.wasm")

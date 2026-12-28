@@ -18,6 +18,20 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
   skill. Mạng, tiến trình con và các giới hạn khác không đổi.
 - Thêm thư viện khác thì chủ dự án duyệt từng cái; chỉ gói Python thuần mới nạp được. Test: `tests/skill_system/test_script_libraries.py`.
 
+**Python có `zlib`, openpyxl và pypdf (chủ dự án duyệt, 2026-12-28).**
+- Bản dựng sẵn của CPython WASI không có `zlib` (3.15.2, 3.15.3 và 3.16.0a3 đều vậy), và `python.wasm` không nạp được module biên dịch lúc chạy. Vì
+  thế `scripts/build_sandbox_python.py` liên kết lại đúng bản 3.15.2: các tệp đối tượng của bản phát hành, cộng `zlibmodule.c` của CPython và zlib 1.4,
+  biên dịch bằng wasi-sdk 33. Không cần Docker; tải khoảng 720 MB một lần, dựng khoảng 20 giây.
+- Bốn gói tải về và tệp kết quả đều ghim SHA-256 (`sandbox.ZLIB_WASM_SHA256`). Dựng ở thư mục khác vẫn ra đúng tệp đó; khác hash thì không đưa vào app.
+  Tệp dựng ra không nằm trong git: máy khác thì chạy lại script.
+- Tệp mới là `data/python-wasi/3.15.2/python-zlib.wasm`, nằm cạnh bản gốc `python.wasm`. **Quay lại bản gốc:** đặt `SKILL_SANDBOX_ZLIB=false` trong `.env`
+  rồi mở lại app (hoặc xóa `python-zlib.wasm`). Bản gốc chỉ có PyYAML và beautifulsoup4.
+- openpyxl 3.1.5 (cần `et_xmlfile` 2.0.0) và pypdf 7.4.2 (không cần gói nào trên bản Python này) ghim trong `libraries.py` như hai thư viện trước, chỉ có
+  khi dùng bản có `zlib`. pypdf không mở được PDF đặt mật khẩu mã hóa AES; không có `lxml` nên `python-docx`, `python-pptx` vẫn không chạy.
+- Mọi giới hạn giữ nguyên: không mạng, 256 MB, 30 giây. Tệp nhỏ giải nén ra 1 GB bị dừng ở giới hạn bộ nhớ.
+- **Tệp Excel và PDF chưa vào hay ra khỏi sandbox trọn đường.** Script chỉ nhận chữ: tệp đính kèm của chat tới nơi đã là chữ app đọc ra, không phải tệp gốc.
+  Script chỉ in ra stdout, không ghi được tệp, nên openpyxl đọc được `.xlsx` nhưng chưa lưu được (nó cần thư mục tạm).
+
 ## 1. Mục tiêu và phạm vi
 
 Chủ dự án đã chọn "cho skill người dùng chạy script": một skill ZIP tải lên (`user_skills/`, trang `/skills`) được

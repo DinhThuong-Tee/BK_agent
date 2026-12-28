@@ -26,13 +26,17 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-from app.core.settings import ROOT
+from app.core.settings import ROOT, settings
 
 VERSION = "3.15.2"
 ARCHIVE = f"python-{VERSION}-wasi_sdk-33.zip"
 URL = f"https://github.com/brettcannon/cpython-wasi-build/releases/download/v{VERSION}/{ARCHIVE}"
 SHA256 = "b8a63559c56760bbdc310dedb74fd69d10bcbafae26b705bea0ad353ad256888"
 RUNTIME_ROOT = ROOT / "data" / "python-wasi"  # tests point it elsewhere
+# The same Python with zlib in it, built on this computer by scripts/build_sandbox_python.py and kept next to the original
+# (owner, 2026-12-28). Without the file, or with SKILL_SANDBOX_ZLIB=false, the original runs.
+ZLIB_WASM = "python-zlib.wasm"
+ZLIB_WASM_SHA256 = "90998a61b2da41251e7d8707926a090f2c38b2ce3d1de69b3220d1c74f647ad1"
 
 MEMORY = 256 * 1024 * 1024
 MAX_OUTPUT = 64 * 1024
@@ -66,6 +70,10 @@ def runtime_dir() -> Path:
 def runtime_ready() -> bool:
     folder = runtime_dir()
     return (folder / "python.wasm").is_file() and (folder / "lib").is_dir()
+
+
+def has_zlib() -> bool:
+    return settings.skill_sandbox_zlib and (runtime_dir() / ZLIB_WASM).is_file()
 
 
 def _unpack(archive: Path) -> None:
@@ -153,7 +161,8 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content)
             (work / "input.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-            job = json.dumps({"runtime": str(runtime_dir()), "work": str(work), "entry": entry, "timeout": timeout,
+            job = json.dumps({"runtime": str(runtime_dir()), "module": ZLIB_WASM if has_zlib() else "python.wasm",
+                              "work": str(work), "entry": entry, "timeout": timeout,
                               "site": str(site) if site else None,
                               "memory": MEMORY, "max_output": MAX_OUTPUT, "poll": POLL})
             child = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(WORKER)], stdin=subprocess.PIPE,

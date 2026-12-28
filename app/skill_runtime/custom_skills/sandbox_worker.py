@@ -6,7 +6,7 @@ It runs in its own process so the parent can kill it: epoch interruption only st
 in a host call (``time.sleep(3600)``, a WASI poll) would otherwise ignore the timeout and Stop (skills review
 2026-12-08). The parent writes and removes the work folder; this process only reads it through WASI.
 
-Job: {"runtime": folder with python.wasm and lib/, "work": folder mounted at /work, "entry": "scripts/x.py",
+Job: {"runtime": folder with lib/ and the .wasm file named by "module", "work": folder mounted at /work, "entry": "scripts/x.py",
 "timeout": seconds, "site": folder of the approved libraries mounted at /site or null, "memory": bytes, "max_output": bytes, "poll": seconds}.
 Result: {"reason": "timeout"|"output_limit"|null, "code": int|null, "trap": bool, "stdout": str, "stderr": str,
 "out_over": bool, "seconds": float}.
@@ -47,8 +47,8 @@ class Capture:
         return self.data.decode("utf-8", errors="replace")
 
 
-def load_module(wasmtime, engine, runtime: Path):
-    """python.wasm compiled once and kept as a serialized module next to it (compiling takes about 1.5 s a run).
+def load_module(wasmtime, engine, source: Path):
+    """The .wasm file compiled once and kept as a serialized module next to it (compiling takes about 1.5 s a run).
 
     The cache is written by this app only, and keyed by the wasmtime version: a module serialized by another
     version is refused by wasmtime and compiled again."""
@@ -56,16 +56,16 @@ def load_module(wasmtime, engine, runtime: Path):
         from importlib.metadata import version as installed
         version = installed("wasmtime")
     except Exception:  # metadata missing: no cache rather than a cache another version may have written
-        return wasmtime.Module.from_file(engine, str(runtime / "python.wasm"))
-    cached = runtime / f"python-wasmtime-{version}.cwasm"
+        return wasmtime.Module.from_file(engine, str(source))
+    cached = source.with_name(f"{source.stem}-wasmtime-{version}.cwasm")
     if cached.is_file():
         try:
             return wasmtime.Module.deserialize_file(engine, str(cached))
         except wasmtime.WasmtimeError:
             pass
-    module = wasmtime.Module.from_file(engine, str(runtime / "python.wasm"))
+    module = wasmtime.Module.from_file(engine, str(source))
     try:
-        handle, temp = tempfile.mkstemp(prefix="python-", suffix=".cwasm.tmp", dir=runtime)
+        handle, temp = tempfile.mkstemp(prefix="python-", suffix=".cwasm.tmp", dir=source.parent)
         with os.fdopen(handle, "wb") as out:
             out.write(module.serialize())
         os.replace(temp, cached)
@@ -82,7 +82,7 @@ def main() -> int:
     config = wasmtime.Config()
     config.epoch_interruption = True
     engine = wasmtime.Engine(config)
-    module = load_module(wasmtime, engine, runtime)
+    module = load_module(wasmtime, engine, runtime / job["module"])
     out, err = Capture(int(job["max_output"])), Capture(int(job["max_output"]))
     wasi = wasmtime.WasiConfig()
     site = job.get("site")

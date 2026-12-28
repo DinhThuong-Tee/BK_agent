@@ -61,6 +61,8 @@ class AppSettings:
     dream_idle_minutes: int = max(1, min(24 * 60, int(os.getenv("DREAM_IDLE_MINUTES", "30"))))
     # Rule checks on what goes into and comes out of a turn (app/core/guardrails.py, docs/guardrails.md).
     guardrails: bool = os.getenv("GUARDRAILS", "true").lower() == "true"
+    # The script sandbox runs the Python with zlib when it was built (scripts/build_sandbox_python.py); false: the original one.
+    skill_sandbox_zlib: bool = os.getenv("SKILL_SANDBOX_ZLIB", "true").lower() == "true"
     # Route images in data/wayfinding/out (app/skill_runtime/wayfinding/image_cleanup.py): an image not opened for N
     # days is deleted, and the oldest go while the folder is over M MB; one a message of the last 24 hours uses stays.
     wayfinding_image_max_days: int = max(1, min(3650, int(os.getenv("WAYFINDING_IMAGE_MAX_DAYS", "30"))))

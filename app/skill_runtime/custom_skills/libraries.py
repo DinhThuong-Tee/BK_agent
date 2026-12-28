@@ -1,4 +1,4 @@
-"""The libraries a skill's script may use besides the standard library: PyYAML and beautifulsoup4 (owner, 2026-12-28).
+"""The libraries a skill's script may use besides the standard library: PyYAML, beautifulsoup4, openpyxl and pypdf (owner, 2026-12-28).
 
 Each file is pinned by version, URL and SHA-256. It is fetched from PyPI once, the first time a script that imports it is
 allowed to run, checked before it is read, and only the ``.py`` files of its package are kept, in one folder under
@@ -30,6 +30,7 @@ class Library:
     url: str
     sha256: str
     inside: str = ""  # the folder of the archive that holds the module
+    zlib: bool = False  # offered only with the Python that has zlib (sandbox.has_zlib)
 
 
 PINNED = (
@@ -46,19 +47,39 @@ PINNED = (
     Library("typing_extensions", "4.16.0", "typing_extensions",
             "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
             "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"),
+    Library("openpyxl", "3.1.5", "openpyxl",
+            "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+            "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2", zlib=True),
+    # What openpyxl requires.
+    Library("et_xmlfile", "2.0.0", "et_xmlfile",
+            "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+            "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa", zlib=True),
+    # Requires nothing on this Python (typing_extensions only before 3.11); without its extras it reads no encrypted file.
+    Library("pypdf", "7.4.2", "pypdf",
+            "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl",
+            "50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7", zlib=True),
 )
-MODULES = frozenset(library.module for library in PINNED)
 _lock = threading.Lock()  # one fetch at a time
+
+
+def pinned() -> tuple[Library, ...]:
+    """Those the Python in use can run: going back to the original also goes back to the libraries it had."""
+    return tuple(library for library in PINNED if sandbox.has_zlib() or not library.zlib)
+
+
+def modules() -> frozenset[str]:
+    return frozenset(library.module for library in pinned())
 
 
 def folder() -> Path:
     """Named after the pins, so changing one makes a new folder instead of reusing the old files."""
-    pins = hashlib.sha256("".join(library.sha256 for library in PINNED).encode()).hexdigest()
+    pins = hashlib.sha256("".join(library.sha256 for library in pinned()).encode()).hexdigest()
     return sandbox.RUNTIME_ROOT / f"site-{pins[:12]}"
 
 
 def wanted(files: dict[str, bytes]) -> bool:
     """Whether a Python file of the run imports one of the libraries anywhere, also in a function or with a fallback."""
+    offered = modules()
     for name, content in files.items():
         if not name.endswith(".py"):
             continue
@@ -71,7 +92,7 @@ def wanted(files: dict[str, bytes]) -> bool:
         for node in ast.walk(tree):
             names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else \
                 [node.module or ""] if isinstance(node, ast.ImportFrom) and not node.level else []
-            if any(name.split(".")[0] in MODULES for name in names):
+            if any(name.split(".")[0] in offered for name in names):
                 return True
     return False
 
@@ -120,7 +141,7 @@ def ensure(files: dict[str, bytes]) -> Path | None:
         sandbox.RUNTIME_ROOT.mkdir(parents=True, exist_ok=True)
         staging = Path(tempfile.mkdtemp(prefix="site-", dir=sandbox.RUNTIME_ROOT))
         try:
-            for library in PINNED:
+            for library in pinned():
                 for name, content in _sources(library, _download(library)).items():
                     path = staging.joinpath(*PurePosixPath(name).parts)
                     path.parent.mkdir(parents=True, exist_ok=True)
