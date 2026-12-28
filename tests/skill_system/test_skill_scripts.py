@@ -294,6 +294,26 @@ def test_the_app_environment_is_not_visible(runtime, monkeypatch):
 
 
 @needs_runtime
+def test_the_worker_starts_when_wmi_does_not_answer():
+    """platform.machine() falls back to PROCESSOR_ARCHITECTURE then; the worker's environment used to lack it."""
+    import subprocess
+    import sys
+    code = ("import platform\ndef busy(*_, **__): raise OSError('WMI busy')\n"
+            "if hasattr(platform, '_wmi_query'): platform._wmi_query = busy\nimport wasmtime\nprint('ok')")
+    done = subprocess.run([sys.executable, "-I", "-c", code], env=sandbox._child_env(), capture_output=True, text=True)
+    assert done.stdout.strip() == "ok", done.stderr
+
+
+def test_a_worker_that_dies_is_said(runtime, monkeypatch, tmp_path):
+    broken = tmp_path / "worker.py"
+    broken.write_text("raise SystemExit(1)", encoding="utf-8")
+    monkeypatch.setattr(sandbox, "WORKER", broken)
+    monkeypatch.setattr(sandbox, "runtime_ready", lambda: True)
+    result = go("print(1)")
+    assert result.status == "error" and "không khởi động được" in result.stderr
+
+
+@needs_runtime
 def test_limits_stop_a_script(runtime):
     assert go("while True: pass", timeout=1).status == "timeout"
     assert go("x = bytearray(10**9)").status == "memory"

@@ -137,7 +137,9 @@ def _fetch_runtime(archive: Path | None) -> Path:
 def _child_env() -> dict[str, str]:
     """What the worker process needs to start on this OS, and nothing of the app's secrets (.env is never read
     there either: the worker imports no app module). The script inside sees only the three WASI variables."""
-    keep = ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH", "HOME", "LANG")
+    # PROCESSOR_ARCHITECTURE: wasmtime asks platform.machine(), which reads it when Windows' WMI is busy; without it the
+    # worker died as it started ("unsupported architecture", 2026-12-28).
+    keep = ("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "PATH", "HOME", "LANG", "PROCESSOR_ARCHITECTURE", "PROCESSOR_ARCHITEW6432")
     return {name: os.environ[name] for name in keep if name in os.environ}
 
 
@@ -190,7 +192,7 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
             try:
                 result = json.loads(output.strip().splitlines()[-1])
             except (IndexError, ValueError):
-                return RunResult("error", child.returncode, "", "", seconds)
+                return RunResult("error", child.returncode, "", "Sandbox không khởi động được nên script chưa chạy; hãy thử lại.", seconds)
             code, err = result["code"], result["stderr"]
             if result["reason"]:
                 status = result["reason"]
