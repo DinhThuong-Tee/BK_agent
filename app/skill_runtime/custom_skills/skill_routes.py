@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict
 
-from app.skill_runtime.custom_skills import skills as skill_state
+from app.skill_runtime.custom_skills import skill_import, skills as skill_state
 from app.skill_runtime.custom_skills.skill_package import content_hash
 from app.core.http_guard import require_local_json, require_loopback_origin
 
@@ -127,7 +127,7 @@ def review_skill_version(skill_id: str, version: str, request: Request):
         content = None
         if skill_state.safe_path(reference.path) and target.is_relative_to(folder) and target.is_file():
             try:
-                content = target.read_text(encoding="utf-8-sig")[:5000]
+                content = target.read_text(encoding="utf-8-sig")[:skill_state.MAX_DOCUMENT]
             except (OSError, UnicodeError):
                 content = None
         references.append({"path": reference.path, "when": reference.when, "content": content})
@@ -145,23 +145,33 @@ def review_skill_version(skill_id: str, version: str, request: Request):
 @router.post("", status_code=201)
 async def upload_skill(request: Request):
     require_loopback_origin(request)
-    if request.headers.get("content-type", "").split(";", 1)[0].lower() != "application/zip":
-        raise HTTPException(415, "Hãy tải ZIP chứa skill.yaml và SKILL.md.")
+    kind = request.headers.get("content-type", "").split(";", 1)[0].lower()
+    if kind not in {"application/zip", "text/markdown"}:
+        raise HTTPException(415, "Hãy chọn tệp ZIP của skill hoặc tệp SKILL.md.")
     data = bytearray()
     async for chunk in request.stream():
         data.extend(chunk)
         if len(data) > skill_state.MAX_ARCHIVE:
-            raise HTTPException(413, "Tệp ZIP tối đa 2 MB.")
-    manifest, files = skill_state.parse_skill(bytes(data))
+            raise HTTPException(413, "Tệp skill tối đa 2 MB.")
+    manifest, files = skill_state.parse_skill(bytes(data), markdown=kind == "text/markdown")
     if manifest.id in skill_state.reserved_skill_ids() or skill_state.is_bundled(manifest.id):
         raise HTTPException(422, "ID này được BK-Agent dành riêng cho skill tích hợp.")
     skill_state.SKILL_ROOT.mkdir(parents=True, exist_ok=True)
     with skill_state.connection() as conn:
         skill_state.sync_folders(conn)
         current = conn.execute("SELECT version FROM skills WHERE id=?", (manifest.id,)).fetchone()
-        prior_versions = conn.execute("SELECT version FROM skill_versions WHERE id=?", (manifest.id,)).fetchall()
+        prior_versions = conn.execute("SELECT version, content_hash FROM skill_versions WHERE id=?", (manifest.id,)).fetchall()
         known = ([current["version"]] if current else []) + [row["version"] for row in prior_versions]
-        if known and skill_state._version_tuple(manifest.version) <= max(map(skill_state._version_tuple, known)):
+        latest = max(known, key=skill_state._version_tuple, default=None)
+        if manifest.standard and latest and any(
+                row["content_hash"] == content_hash(skill_import.with_version(files, row["version"])) for row in prior_versions):
+            raise HTTPException(409, "Skill này đã được thêm rồi, nội dung không đổi.")
+        if manifest.standard and latest and skill_state._version_tuple(manifest.version) <= skill_state._version_tuple(latest):
+            # A shared skill seldom has a version of its own to raise: the changed one becomes the next version here.
+            major, minor, patch = skill_state._version_tuple(latest)
+            files = skill_import.with_version(files, f"{major}.{minor}.{patch + 1}")
+            manifest = manifest.model_copy(update={"version": f"{major}.{minor}.{patch + 1}"})
+        if latest and skill_state._version_tuple(manifest.version) <= skill_state._version_tuple(latest):
             raise HTTPException(409, "Phiên bản phải mới hơn phiên bản đã cài hoặc đang chờ duyệt.")
         storage_path = f"{manifest.id}/versions/{manifest.version}"
         target = skill_state.SKILL_ROOT / storage_path
@@ -186,7 +196,7 @@ async def upload_skill(request: Request):
             if staging.exists():
                 shutil.rmtree(staging)
     return {"id": manifest.id, "version": manifest.version, "name": manifest.name,
-            "enabled": False, "review_status": "pending_review"}
+            "enabled": False, "review_status": "pending_review", "skipped": [*manifest.skipped, *manifest.unrunnable]}
 
 
 @router.post("/{skill_id}/versions/{version}/publish")

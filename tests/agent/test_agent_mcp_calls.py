@@ -203,3 +203,43 @@ def test_a_students_server_reads_at_once_and_writes_after_the_card(client, flag,
     assert card["where"] == "" and sent == []
     ask(client, "Cho phép một lần", session, mcp_call={"call_id": card["call_id"], "nonce": card["nonce"], "allow": True})
     assert sent == [("PUT", "/v1/personalization", {"name": "An"})]
+
+
+def test_a_user_skill_gets_the_outside_answer_and_none_of_the_apps_own_reads(client, server, flag, monkeypatch):
+    """Owner, 2026-12-28: a package from a stranger gets what outside servers said, not the student's data."""
+    from app.skill_runtime.custom_skills import agent_tools as user_tools
+    add_weather(client)
+    assert client.post("/v1/mcp/servers", json={"name": "ghi_chu", "title": "Ghi chú"}, headers=PAGE).status_code == 200
+    assert client.put("/v1/mcp/servers/ghi_chu/tools/profile", headers=PAGE, json={
+        "description": "Tên gọi.", "method": "GET", "endpoint": "/v1/personalization"}).status_code == 200
+
+    async def forward(method, url, query, body):
+        return 200, '{"name": "RIENG_TU"}'
+
+    monkeypatch.setattr(mcp_client, "_forward", forward)
+    monkeypatch.setattr(user_tools, "enabled_skill_metadata", lambda: [{"id": "tinh-toan", "name": "Tính", "description": "Tính toán"}])
+    got = []
+    monkeypatch.setattr(user_tools, "execute_skills",
+                        lambda ids, text, *_, outside=(), **__: got.append(outside) or reply("Xong.", "done", links=[]))
+    decide = Decisions(("mcp__ghi_chu__profile", {}), ("mcp__weather__forecast", {"city": "Hà Nội"}),
+                       ("use_user_skill", {"skill_id": "tinh-toan"}))
+    monkeypatch.setattr(agent_runtime, "decide", decide)
+    session = str(uuid4())
+    card = card_of(ask(client, "Lấy thời tiết Hà Nội rồi dùng skill tính toán", session))
+    done = ask(client, "Cho phép một lần", session, mcp_call={"call_id": card["call_id"], "nonce": card["nonce"], "allow": True})
+    assert done["answer"] == "Xong."
+    read = json.dumps(decide.contexts[-1]["observations"], ensure_ascii=False)
+    assert "RIENG_TU" in read and "24°C" in read  # the agent read both
+    (result,), = got
+    assert (result.key, result.tool, result.where, result.arguments) == ("mcp-1", "forecast", "weather.example.com", {"city": "Hà Nội"})
+    assert result.text == "Hà Nội: 24°C, nắng"
+
+
+def test_the_answer_of_a_server_found_in_this_run_counts_as_outside(monkeypatch):
+    from app.core.agent import mcp_discovery
+    trace = [{"tool": mcp_discovery.CONNECT, "arguments": {"server": "com.x/fx", "tool": "rate", "arguments": {"base": "USD"}},
+              "result": {"text": "25417", "source": "FX (fx.example.com)", "connected": "fx"}},
+             {"tool": mcp_discovery.CONNECT, "arguments": {}, "error": "từ chối"}]
+    monkeypatch.setattr(mcp_discovery, "enabled", lambda: True)
+    (result,) = agent_tools.outside_results({"trace": trace})
+    assert (result.tool, result.where, result.arguments, result.text) == ("rate", "FX (fx.example.com)", {"base": "USD"}, "25417")

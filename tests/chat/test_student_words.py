@@ -68,7 +68,7 @@ def test_two_user_skills_run_in_one_call(monkeypatch):
     monkeypatch.setattr(user_tools, "enabled_skill_metadata", lambda: [{"id": "a"}, {"id": "b"}])
     ran = []
     monkeypatch.setattr(user_tools, "execute_skills",
-                        lambda ids, *rest: ran.append(ids) or chat_api.reply("xong"))
+                        lambda ids, *rest, **_: ran.append(ids) or chat_api.reply("xong"))
     user_tools.use_user_skill(user_tools.UserSkill(skill_id="a", more_skill_ids=["b", "a"]),
                               ToolContext(now=None, scratch={}, goal="làm cả hai"))
     assert ran == [["a", "b"]]

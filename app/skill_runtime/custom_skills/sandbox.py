@@ -1,8 +1,9 @@
 """Run one script of an uploaded skill in CPython compiled to WebAssembly (WASI), under wasmtime.
 
-docs/user_skill_script_sandbox.md, chosen by the owner on 2026-12-03. The script sees two directories, both read-only:
-``/lib`` (the standard library of the pinned runtime) and ``/work`` (a fresh copy of the skill's ``scripts/`` and
-``input.json``). WASI gives it no other file, no socket, no subprocess and none of the app's environment variables.
+docs/user_skill_script_sandbox.md, chosen by the owner on 2026-12-03. The script sees two directories: ``/lib``
+(the standard library of the pinned runtime, read-only) and ``/work``, the run's own temporary folder, where it may write up to
+``MAX_WRITTEN`` (owner, 2026-12-28) and which is removed after the run; what it wrote is returned as bytes (a fresh copy of the skill's ``scripts/`` and
+``input.json``, or for a command-line script the skill's files and those the student gave). WASI gives it no other file, no socket, no subprocess and none of the app's environment variables.
 Its stdout and stderr are kept in memory and cut at ``MAX_OUTPUT``; memory is capped by the store, time by epoch
 interruption inside a child process (``sandbox_worker.py``) that this module kills at the hard limit or on Stop.
 One script runs at a time in the whole app.
@@ -23,7 +24,7 @@ import tempfile
 import threading
 import time
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 from app.core.settings import ROOT, settings
@@ -40,10 +41,14 @@ ZLIB_WASM_SHA256 = "90998a61b2da41251e7d8707926a090f2c38b2ce3d1de69b3220d1c74f64
 
 MEMORY = 256 * 1024 * 1024
 MAX_OUTPUT = 64 * 1024
+MAX_WRITTEN = 8 * 1024 * 1024  # bytes a run may add to its folder
+MAX_WRITTEN_FILES = 200
 DEFAULT_TIMEOUT = 10
 MAX_TIMEOUT = 30
 POLL = 0.05
 GRACE = 10  # seconds past the timeout before the child is killed: start-up and the first compile of python.wasm
+TEMPORARY = ".tmp"  # the script's TMPDIR
+STDIN = ".stdin"  # a command-line script's standard input, a file of its work folder
 WORKER = Path(__file__).resolve().with_name("sandbox_worker.py")
 
 _lock = threading.Lock()  # one script at a time, to bound the memory the sandboxes take
@@ -56,11 +61,12 @@ class RuntimeMissing(RuntimeError):
 
 @dataclass(frozen=True)
 class RunResult:
-    status: str        # ok | error | timeout | output_limit | memory | stopped
+    status: str        # ok | error | timeout | output_limit | disk_limit | memory | stopped
     exit_code: int | None
     stdout: str
     stderr: str
     seconds: float
+    files: dict[str, bytes] = field(default_factory=dict)  # what the script wrote or changed, by its path in /work
 
 
 def runtime_dir() -> Path:
@@ -143,10 +149,42 @@ def _child_env() -> dict[str, str]:
     return {name: os.environ[name] for name in keep if name in os.environ}
 
 
+def _raw(path: Path) -> str:
+    """The path as Windows takes it literally: a script can name a file "b.", which the usual form cannot delete."""
+    return ("\\\\?\\" if os.name == "nt" else "") + str(path.resolve())
+
+
+def _written(work: Path, before: dict[str, bytes]) -> dict[str, bytes] | None:
+    """The files a finished run added or changed, or None when they pass the quota (a fast script can end between two
+    looks of the worker). Links are never followed."""
+    found, size = {}, 0
+    root = _raw(work)
+    for folder, folders, names in os.walk(root, followlinks=False):
+        folders[:] = [name for name in folders if not os.path.islink(os.path.join(folder, name))
+                      and name != "__pycache__" and not (folder == root and name == TEMPORARY)]
+        for name in names:
+            path = os.path.join(folder, name)
+            key = path[len(root) + 1:].replace("\\", "/")  # relpath would turn "b." into "b"
+            if os.path.islink(path) or key in {STDIN, "input.json"}:
+                continue
+            length = os.path.getsize(path)
+            if key in before and length == len(before[key]):
+                with open(path, "rb") as source:
+                    if source.read() == before[key]:
+                        continue
+            size += length
+            if size > MAX_WRITTEN or len(found) >= MAX_WRITTEN_FILES:
+                return None
+            with open(path, "rb") as source:
+                found[key] = source.read()
+    return found
+
+
 def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAULT_TIMEOUT,
-        stop: threading.Event | None = None, site: Path | None = None) -> RunResult:
-    """Run ``entry`` (a name in ``files``, e.g. ``scripts/tinh.py``) with ``/work/input.json`` = ``payload``.
-    ``site`` (``libraries.ensure``) is shown read-only at ``/site``, last on ``sys.path``.
+        stop: threading.Event | None = None, args: list[str] | None = None, stdin: str = "", site: Path | None = None) -> RunResult:
+    """Run ``entry`` (a name in ``files``, e.g. ``scripts/tinh.py``) with ``/work/input.json`` = ``payload``; with
+    ``args`` (a list, even empty) it runs as ``python entry *args`` in ``/work`` instead, reading ``stdin``. ``site`` (``libraries.ensure``) is shown
+    read-only at ``/site``, last on ``sys.path``.
 
     The script runs in a child process (``sandbox_worker.py``): wasmtime's epoch stops wasm code at ``timeout``,
     and this process kills the child at ``timeout + GRACE`` or as soon as ``stop`` is set, so a script blocked in
@@ -156,17 +194,22 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
     timeout = max(1, min(int(timeout), MAX_TIMEOUT))
     with _lock:
         work = Path(tempfile.mkdtemp(prefix="skill-script-"))
+        (work / TEMPORARY).mkdir()
         started = time.monotonic()
         try:
             for name, content in files.items():
                 target = work.joinpath(*PurePosixPath(name).parts)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content)
-            (work / "input.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            if args is None:
+                (work / "input.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            else:
+                (work / STDIN).write_text(stdin, encoding="utf-8", newline="")
             job = json.dumps({"runtime": str(runtime_dir()), "module": ZLIB_WASM if has_zlib() else "python.wasm",
                               "work": str(work), "entry": entry, "timeout": timeout,
-                              "site": str(site) if site else None,
-                              "memory": MEMORY, "max_output": MAX_OUTPUT, "poll": POLL})
+                              "args": args, "stdin": STDIN, "site": str(site) if site else None,
+                              "memory": MEMORY, "max_output": MAX_OUTPUT, "poll": POLL,
+                              "max_written": MAX_WRITTEN, "max_files": MAX_WRITTEN_FILES})
             child = subprocess.Popen([sys.executable, "-I", "-X", "utf8", str(WORKER)], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=_child_env(),
                                      cwd=str(work), text=True, encoding="utf-8",
@@ -204,6 +247,9 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
                 status = "memory" if "MemoryError" in err[-2000:] else "error"
             else:
                 status = "ok"
-            return RunResult(status, code, result["stdout"], err, result["seconds"])
+            written = {} if status == "disk_limit" else _written(work, files)
+            if written is None:
+                status, written = "disk_limit", {}
+            return RunResult(status, code, result["stdout"], err, result["seconds"], written)
         finally:
-            shutil.rmtree(work, ignore_errors=True)
+            shutil.rmtree(_raw(work), ignore_errors=True)

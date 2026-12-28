@@ -53,7 +53,7 @@ trả lời về quy chế đều dẫn nguồn để người dùng kiểm tra,
 - **Học tập:** tra thời khóa biểu, xem GPA, CPA và điểm từng môn, xếp lớp không trùng giờ, đăng ký hoặc hủy lớp.
 - **Đơn từ và email:** chọn mẫu đơn, xem trước, gửi qua Gmail của bạn sau khi xác nhận (mặc định tắt).
 - **Tài liệu:** đọc ảnh và tệp đính kèm, hỏi đáp trên tài liệu của từng dự án học tập.
-- **Mở rộng:** cài thêm skill dạng ZIP, hoặc cho agent khác (như Claude Code) dùng 37 công cụ MCP của app.
+- **Mở rộng:** cài thêm skill (ZIP hoặc `SKILL.md`, kể cả skill chia sẻ trên mạng), hoặc cho agent khác (như Claude Code) dùng 37 công cụ MCP của app.
 
 ## Cách hoạt động
 

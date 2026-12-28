@@ -12,10 +12,11 @@ from unittest.mock import patch
 
 import pytest
 
-from app.skill_runtime.custom_skills import libraries, sandbox
+from app.skill_runtime.custom_skills import libraries, sandbox, script_scan
 
 INSTALLED = Path(__file__).resolve().parents[2] / "data" / "python-wasi"
 USES = {"scripts/a.py": b"import yaml"}
+MAIN = "\nif __name__ == '__main__':\n    pass\n"
 
 
 @pytest.fixture
@@ -26,9 +27,16 @@ def installed(monkeypatch):
         pytest.skip("the pinned runtime and libraries are not installed on this computer")
 
 
-def run(source, **files):
+def run(source, args=(), **files):
     code = {"scripts/a.py": source.encode(), **files}
-    return sandbox.run(code, "scripts/a.py", {"x": 1}, 20, site=libraries.ensure(code))
+    return sandbox.run(code, "scripts/a.py", {"x": 1}, 20, args=None if args is None else list(args), site=libraries.ensure(code))
+
+
+def test_the_scan_lets_only_the_approved_libraries_through():
+    def problem(line):
+        return script_scan.scan({"scripts/a.py": line + MAIN})[0].problem
+    assert problem("import yaml, bs4.element\nfrom soupsieve import select") is None
+    assert problem("import yaml, requests, numpy") == "cần thư viện ngoài: numpy, requests"
 
 
 @pytest.mark.parametrize("source, expected", [
@@ -92,8 +100,9 @@ print(BeautifulSoup("<p class=x>Điểm <b>A</b></p>", "html.parser").select_one
 """
 
 
-def test_the_libraries_work_in_a_script(installed):
-    result = run(USE_BOTH)
+@pytest.mark.parametrize("args", [(), None])  # a command line, and a script that reads input.json
+def test_the_libraries_work_in_both_kinds_of_script(installed, args):
+    result = run(USE_BOTH, args)
     assert result.status == "ok" and result.stdout.splitlines() == ["{'a': [1, 2]} tên: Bách khoa", "Điểm A"], result
 
 
@@ -110,7 +119,7 @@ def test_a_script_with_libraries_gains_nothing_else(installed, source):
 
 
 def test_a_module_of_the_skill_wins_over_the_library(installed):
-    result = run("import sys\nsys.path.insert(0, '/work/scripts')\nimport yaml\nprint(yaml.NAME)", **{"scripts/yaml.py": b"NAME = 'cua skill'"})
+    result = run("import yaml\nprint(yaml.NAME)", **{"scripts/yaml.py": b"NAME = 'cua skill'"})
     assert result.stdout.strip() == "cua skill", result
 
 
@@ -158,26 +167,12 @@ print(base64.b64encode(out.getvalue()).decode())
         assert archive.read("a.txt").decode() == "Bách khoa " * 5000
 
 
-def workbook():
-    main, office = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-    packages = "http://schemas.openxmlformats.org/package/2006"
-    sheet = "application/vnd.openxmlformats-officedocument.spreadsheetml"
-    out = io.BytesIO()
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("[Content_Types].xml", f'<Types xmlns="{packages}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-                         f'<Override PartName="/xl/workbook.xml" ContentType="{sheet}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="{sheet}.worksheet+xml"/></Types>')
-        archive.writestr("_rels/.rels", f'<Relationships xmlns="{packages}/relationships"><Relationship Id="rId1" Type="{office}/officeDocument" Target="xl/workbook.xml"/></Relationships>')
-        archive.writestr("xl/workbook.xml", f'<workbook xmlns="{main}" xmlns:r="{office}"><sheets><sheet name="A" sheetId="1" r:id="rId1"/></sheets></workbook>')
-        archive.writestr("xl/_rels/workbook.xml.rels", f'<Relationships xmlns="{packages}/relationships"><Relationship Id="rId1" Type="{office}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')
-        archive.writestr("xl/worksheets/sheet1.xml", f'<worksheet xmlns="{main}"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Điểm</t></is></c><c r="B1"><v>8.5</v></c></row></sheetData></worksheet>')
-    return out.getvalue()
-
-
-def test_openpyxl_reads_a_workbook(with_zlib):
-    """Saving one needs a temporary folder, and this sandbox gives a script none."""
-    data = base64.b64encode(workbook()).decode()
-    result = run(f"""import base64, io, openpyxl
-print([cell.value for cell in openpyxl.load_workbook(io.BytesIO(base64.b64decode({data!r}))).active[1]])
+def test_openpyxl_writes_and_reads_a_workbook(with_zlib):
+    result = run("""import io, openpyxl
+book, out = openpyxl.Workbook(), io.BytesIO()
+book.active.append(["Điểm", 8.5])
+book.save(out)
+print([cell.value for cell in openpyxl.load_workbook(out).active[1]])
 """)
     assert (result.status, result.stdout.strip()) == ("ok", "['Điểm', 8.5]"), result
 

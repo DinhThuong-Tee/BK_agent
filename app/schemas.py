@@ -348,6 +348,13 @@ class RouteOriginPickerAction(BaseModel):
     target_lon: float
 
 
+class OutsideData(BaseModel):
+    """What a tool of an MCP server outside the app answered in this question, shown on the card of a script that may use it."""
+    tool: str
+    where: str
+    text: str
+
+
 class ScriptRunAction(BaseModel):
     """An uploaded skill asks to run one of its scripts (app/skill_runtime/custom_skills/script_runs.py). Nothing has run:
     «Cho phép một lần» posts the nonce to /v1/skills/script-runs/{plan_id}/run, «Từ chối» to …/decline."""
@@ -359,6 +366,11 @@ class ScriptRunAction(BaseModel):
     script: str
     description: str
     input: dict
+    command: str | None = None  # a command-line script's exact command; ``input`` then has args, files and stdin
+    step: int = 1  # of the question's runs, each with its own card
+    max_steps: int = 1
+    outside: list[OutsideData] = []
+    carried: list[str] = []  # the files of the earlier runs that this one finds in its folder
     scripts_hash: str
     timeout_seconds: int
     expires_at: str

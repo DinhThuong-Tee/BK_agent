@@ -8,7 +8,26 @@ import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
 import type { CardProps } from "./types";
 
-type RunResult = { status: string; status_text: string; exit_code: number | null; seconds: number; answer: string };
+// The input of a command-line script (script_runs.CLI_SCHEMA): the card shows its command, then each file.
+type CommandInput = { stdin?: string; files?: { name: string; characters: number; origin: string | null; cut: boolean; content: string }[] };
+type RunResult = { status: string; status_text: string; exit_code: number | null; seconds: number; answer: string;
+  files?: { name: string; size: number; content: string | null; cut: boolean }[]; next?: CardProps<"script_run">["action"] | null };
+
+function CommandLine({ command, input }: { command: string; input: CommandInput }) {
+  return <>
+    <pre className="chat-script-input" aria-label="Lệnh sẽ chạy">{command}</pre>
+    {(input.files ?? []).map(file => (
+      <details key={file.name}>
+        <summary>Tệp <code>{file.name}</code> · {file.origin ?? "do model viết ra"} · {file.characters.toLocaleString("vi-VN")} ký tự</summary>
+        <pre className="chat-script-input">{file.content}{file.content.length < file.characters && "\n…"}</pre>
+      </details>
+    ))}
+    {(input.files ?? []).some(file => file.cut) && (
+      <p className="chat-confirm-note">Tệp quá dài: script chỉ nhận phần đầu, nên kết quả có thể thiếu.</p>
+    )}
+    {input.stdin && <details><summary>Dữ liệu nhập thêm (stdin)</summary><pre className="chat-script-input">{input.stdin}</pre></details>}
+  </>;
+}
 
 // Memoised (web goal 10): re-renders only when its props change.
 export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardProps<"script_run">) {
@@ -42,13 +61,23 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
 
   return (
     <section className="chat-confirm chat-script-run" aria-label="Duyệt chạy script">
-      <p><strong>{action.skill_name}</strong> · script <code>{action.script}</code></p>
+      <p><strong>{action.skill_name}</strong> · script <code>{action.script}</code>
+        {(action.step ?? 1) > 1 && ` · lần ${action.step}/${action.max_steps}`}</p>
       <p className="chat-confirm-time">{action.description}</p>
       <p className="chat-confirm-hash" title={action.scripts_hash}>
         Mã script <code>{action.scripts_hash.slice(0, 12)}</code> · tối đa {action.timeout_seconds} giây · không có mạng,
-        không đọc được tệp nào khác trên máy.
+        không đọc được tệp nào khác trên máy; chỉ ghi vào thư mục tạm, xóa sau khi chạy.
       </p>
-      <pre className="chat-script-input" aria-label="Dữ liệu đưa vào script">{JSON.stringify(action.input, null, 2)}</pre>
+      {action.command
+        ? <CommandLine command={action.command} input={action.input as CommandInput} />
+        : <pre className="chat-script-input" aria-label="Dữ liệu đưa vào script">{JSON.stringify(action.input, null, 2)}</pre>}
+      {(action.outside ?? []).map((item, index) => (
+        <details key={index}>
+          <summary>Skill đã nhận kết quả tool <code>{item.tool}</code> của {item.where}; số trong lệnh có thể lấy từ đây</summary>
+          <pre className="chat-script-input">{item.text}</pre>
+        </details>
+      ))}
+      {(action.carried ?? []).length > 0 && <p className="chat-confirm-note">Dùng tiếp tệp của lần chạy trước: {action.carried!.join(", ")}.</p>}
       {!ctx.live && phase === "open" && <p className="chat-confirm-note">Yêu cầu chạy script này đã đóng.</p>}
       {ctx.live && phase === "open" && expired && <p className="chat-confirm-note">Yêu cầu đã hết hạn. Hãy hỏi lại skill.</p>}
       {open && (
@@ -75,7 +104,13 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
       {error && <p className="chat-request-status" role="status">{error}</p>}
       {result && <>
         <p className="chat-confirm-note" role="status">Script {result.status_text} sau {result.seconds} giây.</p>
-        <Markdown text={result.answer} />
+        {(result.files ?? []).map(file => (
+          <details key={file.name}>
+            <summary>Script đã ghi <code>{file.name}</code> · {file.size.toLocaleString("vi-VN")} byte</summary>
+            <pre className="chat-script-input">{file.content ?? "Không phải tệp chữ nên không xem được ở đây."}{file.cut && "\n…"}</pre>
+          </details>
+        ))}
+        {result.next ? <ScriptRunCard action={result.next} ctx={ctx} /> : <Markdown text={result.answer} />}
       </>}
     </section>
   );

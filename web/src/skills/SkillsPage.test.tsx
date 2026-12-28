@@ -158,13 +158,49 @@ describe("SkillsPage", () => {
     expect(calls.some(call => call.url.endsWith("/publish"))).toBe(true);
   });
 
-  it("refuses a ZIP over 2 MB before uploading", async () => {
+  it("sends a SKILL.md as Markdown and says when files were left out", async () => {
+    const calls = server({ "GET /v1/skills": () => LIST,
+      "POST /v1/skills": () => ({ name: "pdf", version: "1.0.0", skipped: ["scripts/fill.py"] }) });
+    render(<SkillsPage />);
+    await screen.findByText("Lịch cá nhân");
+    const input = screen.getByLabelText("Chọn tệp ZIP hoặc SKILL.md");
+    const sent = () => calls.filter(call => call.init?.method === "POST")
+      .map(call => new Headers(call.init!.headers).get("Content-Type"));
+    fireEvent.change(input, { target: { files: [new File(["---"], "SKILL.md")] } });
+    expect(await screen.findByText(/Đã tải pdf v1\.0\.0.*Có tệp BK-Agent không dùng được/)).toBeTruthy();
+    expect(sent()).toEqual(["text/markdown"]);
+    fireEvent.change(input, { target: { files: [new File(["PK"], "pdf.skill")] } });
+    await waitFor(() => expect(sent()).toEqual(["text/markdown", "application/zip"]));
+  });
+
+  it("shows what a shared skill brings into the prompt and what was left out", async () => {
+    server({
+      "GET /v1/skills": () => LIST,
+      "GET /v1/skills/notes/versions/1.0.0": () => ({
+        manifest: { name: "notes", version: "1.0.0", description: "Notes", publisher: "x", standard: true, skipped: ["scripts/a.py", "logo.png"],
+                    scripts: [{ name: "total", entry: "scripts/total.py", description: "Cộng một cột" }], unrunnable: ["scripts/plot.py: cần thư viện ngoài: pandas"] },
+        content_hash: "abc", files: ["SKILL.md"], instructions: "Hướng dẫn",
+        references: [{ path: "references/a.md", when: ["a", "*"], content: "Nội dung A" },
+                     { path: "references/b.md", when: ["b"], content: "Nội dung B" }] }),
+    });
+    render(<SkillsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xem" }));
+    expect(await screen.findByText(/Tệp không dùng được nên đã bỏ: scripts\/a\.py, logo\.png\./)).toBeTruthy();
+    expect(screen.getByText(/viết cho agent khác/).textContent).toContain("chạy các script liệt kê dưới đây");
+    expect(screen.getByText(/Cộng một cột/).textContent).toContain("scripts/total.py");
+    expect(screen.getByText(/cần thư viện ngoài: pandas/)).toBeTruthy();
+    expect(screen.getByText(/luôn đi cùng skill/).textContent).toContain("references/a.md");
+    expect(screen.getByText(/đi cùng khi câu hỏi có: b/).textContent).toContain("references/b.md");
+    expect(screen.getByText("Nội dung A")).toBeTruthy();
+  });
+
+  it("refuses a file over 2 MB before uploading", async () => {
     const calls = server({ "GET /v1/skills": () => LIST });
     render(<SkillsPage />);
     await screen.findByText("Lịch cá nhân");
     const big = new File([new Uint8Array(2 * 1024 * 1024 + 1)], "big.zip", { type: "application/zip" });
-    fireEvent.change(screen.getByLabelText("Chọn gói ZIP"), { target: { files: [big] } });
-    expect(await screen.findByText("Tệp ZIP tối đa 2 MB.")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Chọn tệp ZIP hoặc SKILL.md"), { target: { files: [big] } });
+    expect(await screen.findByText("Tệp skill tối đa 2 MB.")).toBeTruthy();
     expect(calls.some(call => call.init?.method === "POST")).toBe(false);
   });
 

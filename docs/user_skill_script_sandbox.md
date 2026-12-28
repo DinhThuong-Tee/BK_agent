@@ -7,8 +7,41 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
   định, kiểm SHA-256 đã ghim rồi mới giải nén vào `data/python-wasi/`. Sai hash thì không chạy gì.
 - Lần chạy không nằm trong một lượt chat mà do nút trên card gọi `POST /v1/skills/script-runs/{id}/run`; card có nút
   Dừng riêng (`…/stop`) thay cho nút Dừng của chat.
-- `/work` chỉ đọc (không chỉ `/lib`), nên script không ghi được gì ra đĩa; stdout/stderr giữ trong bộ nhớ.
+- `/work` ban đầu chỉ đọc; từ 2026-12-28 ghi được trong thư mục tạm của lần chạy (phần bổ sung dưới đây); stdout/stderr giữ trong bộ nhớ.
 - Kế hoạch chạy giữ trong bộ nhớ của server: khởi động lại app thì thẻ cũ không chạy được nữa.
+
+**Bổ sung 2026-12-28 (chủ dự án yêu cầu): script dòng lệnh của skill chỉ có `SKILL.md`.** Script có `cli: true` nhận `args`, `files`, `stdin`
+(`script_runs.CLI_SCHEMA`) thay cho `input.json`, chạy ở `/work` như `python scripts/x.py …` với `HOME=/work`:
+- `/work` là bản sao cả gói (trừ `skill.yaml`) cộng các tệp của lần chạy. Hash trong kế hoạch tính trên mọi tệp của gói, không chỉ `scripts/`.
+- Tệp của lần chạy là chữ model viết ra, hoặc `{"from": "attachment"}`: app chép nguyên văn tệp đính kèm của chat (tối đa
+  `DOCUMENT_TEXT_LIMIT` ký tự; bị cắt thì thẻ và câu trả lời nói rõ). Tên tệp không có thư mục và không được trùng tệp của gói.
+- Thẻ hiện đúng lệnh, từng tệp và stdin. Luật duyệt không đổi: mỗi lần một thẻ, dùng một lần, không có "luôn cho phép".
+- Model của skill thấy tối đa 10.000 ký tự đầu của tệp đính kèm, kể cả khi skill không có script.
+- Đo trên các skill công khai đã tải (`anthropics/skills`, `obra/superpowers`, `alirezarezvani/claude-skills`): 666 script được nhận, 664 khởi động được với
+  `--help` trong sandbox; 1 không có `--help`, 1 đòi bố cục kho mã của tác giả. Chưa đo kết quả của từng script với dữ liệu thật.
+
+**Bổ sung lần hai 2026-12-28 (bảng giới hạn chủ dự án đưa):**
+
+| Giới hạn | Quyết định |
+|---|---|
+| Không có mạng | Giữ. Cần dữ liệu bên ngoài thì agent gọi MCP tool trước; kết quả được chuyển sang skill (mục dưới). |
+| Ghi tệp | Cho ghi trong `/work`, thư mục tạm riêng của mỗi lần chạy, xóa sau khi chạy. Tối đa 8 MB và 200 tệp; quá thì dừng (`disk_limit`). `/lib` vẫn chỉ đọc. |
+| Thư viện | Thư viện chuẩn, cộng PyYAML 6.0.5, beautifulsoup4 4.15.0, openpyxl 3.1.5 và pypdf 7.4.2 (hai mục cuối phần này). Thêm cái khác thì chủ dự án duyệt từng cái và ghim phiên bản. |
+| Số lần chạy | Tối đa 5 lần cho một câu hỏi (`script_runs.MAX_RUNS`). Mỗi lần là một kế hoạch, một thẻ và một lần «Cho phép một lần»; mỗi lần có giới hạn 30 s, 256 MB riêng. Bấm Dừng thì hết chuỗi. |
+| Số script một skill | Giữ 10. |
+
+- **Giữ sandbox WebAssembly (chủ dự án, 2026-12-28)** sau khi cân nhắc container Linux: không cần Docker trên máy. Đổi lại, thư viện có phần viết bằng C
+  (`lxml`, `numpy`, `pandas`…) không nạp được.
+- **Lớp chặn là sandbox, không phải việc đọc `import`.** `script_scan.py` chỉ báo trước script nào chạy được; script giấu được `import` của nó. Mạng, tiến trình con
+  và tệp ngoài `/work` bị chặn vì WASI không cấp cho Python (không socket, không tạo tiến trình, chỉ hai thư mục được mở).
+  `test_a_script_that_hides_its_imports_still_reaches_nothing` chạy các script qua mặt được bước đọc `import` để giữ điều này.
+- Tệp ghi ở lần trước có sẵn cho lần sau, nhưng không bao giờ là mã (`scripts/`, `.py`…): script không được đổi mã mà sinh viên đã duyệt.
+- Thẻ hiện nội dung chữ của tệp script đã ghi; chưa có nút lưu tệp về máy.
+- **Kết quả MCP server ngoài app tới được skill** (`agent/tools.outside_results` → `ToolContext.outside`): mọi kết quả của server ngoài app trong cùng
+  câu hỏi, mỗi cái đã qua thẻ duyệt của nó, vào prompt của skill với mã `mcp-1`, `mcp-2`… (tổng 10.000 ký tự, qua `guardrails.untrusted`). Script
+  dòng lệnh nhận nguyên văn bằng `{"from": "mcp-1"}` (tối đa `DOCUMENT_TEXT_LIMIT` ký tự). Thẻ script ghi tool, máy chủ và nội dung đã đưa.
+  **Không chuyển:** kết quả tool đọc của app và của server do sinh viên tự tạo (lịch, điểm, hồ sơ), và kết quả của câu hỏi trước.
+- Kết quả script và tệp nó ghi đi qua `guardrails.untrusted` trước khi tới model.
 
 **Thư viện được duyệt (chủ dự án, 2026-12-28): PyYAML và beautifulsoup4** (kèm `soupsieve`, `typing_extensions` mà beautifulsoup4 cần).
 - `libraries.py` ghim phiên bản, địa chỉ tệp trên PyPI và SHA-256 của từng gói. Tải một lần, ở lần đầu có script cần tới được cho phép chạy; kiểm
@@ -16,7 +49,13 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
   không chạy và báo rõ. Không có `pip`; script không tự cài được gì.
 - Chỉ script có `import` một trong các gói này mới thấy chúng, ở `/site`, chỉ đọc và đứng cuối `sys.path`: không che module chuẩn hay module của
   skill. Mạng, tiến trình con và các giới hạn khác không đổi.
-- Thêm thư viện khác thì chủ dự án duyệt từng cái; chỉ gói Python thuần mới nạp được. Test: `tests/skill_system/test_script_libraries.py`.
+- Script vừa cần thư viện khác nữa (`requests`, `pandas`…) vẫn bị ghi «cần thư viện ngoài». Skill đã tải lên trước đó thì tải lại để script được nhận.
+- Đã chạy thật trong sandbox 12 tệp dùng hai thư viện, lấy từ hai bộ skill công khai, mỗi tệp một hoặc hai đầu vào, có và không có thư viện. Cả 9 tệp
+  dùng PyYAML chạy được: `quick_validate`, `check_frontmatter` trước đó không khởi động được; `openapi_to_mcp`, `api_scaffolder`,
+  `vision_model_trainer`, `pipeline_orchestrator` trước đó hỏng khi gặp YAML; `config.py` của skillopt trước đó lặng lẽ bỏ qua tệp cấu hình;
+  `skill_validator`, `quality_scorer` có đường dự phòng nên kết quả trên mẫu thử như cũ. `html_text.py` dùng được beautifulsoup4, kết quả trên mẫu
+  thử giống đường dự phòng. `epub.py` còn cần `ebooklib` nên vẫn đi đường dự phòng (chạy được với EPUB không nén, hỏng với EPUB nén khi chưa có `zlib`); `local_bs4_example.py`
+  không làm được việc chính vì cần thêm `pandas`, `requests` và mạng.
 
 **Python có `zlib`, openpyxl và pypdf (chủ dự án duyệt, 2026-12-28).**
 - Bản dựng sẵn của CPython WASI không có `zlib` (3.15.2, 3.15.3 và 3.16.0a3 đều vậy), và `python.wasm` không nạp được module biên dịch lúc chạy. Vì
@@ -30,7 +69,7 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
   khi dùng bản có `zlib`. pypdf không mở được PDF đặt mật khẩu mã hóa AES; không có `lxml` nên `python-docx`, `python-pptx` vẫn không chạy.
 - Mọi giới hạn giữ nguyên: không mạng, 256 MB, 30 giây. Tệp nhỏ giải nén ra 1 GB bị dừng ở giới hạn bộ nhớ.
 - **Tệp Excel và PDF chưa vào hay ra khỏi sandbox trọn đường.** Script chỉ nhận chữ: tệp đính kèm của chat tới nơi đã là chữ app đọc ra, không phải tệp gốc.
-  Script chỉ in ra stdout, không ghi được tệp, nên openpyxl đọc được `.xlsx` nhưng chưa lưu được (nó cần thư mục tạm).
+  Tệp script ghi (tối đa 8 MB) dùng được ở lần chạy sau của cùng câu hỏi; tệp không phải chữ thì thẻ chỉ ghi tên và số byte, chưa có nút lưu.
 
 ## 1. Mục tiêu và phạm vi
 

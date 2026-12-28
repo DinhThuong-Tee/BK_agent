@@ -184,6 +184,9 @@ thực.
   (không chờ lần nữa trên trang MCP; không bao giờ là endpoint `/v1/drafts/…`).
 - Tool của server ngoài không bao giờ tự chạy, nên không thể gửi dữ liệu ra ngoài khi sinh viên chưa thấy đối số.
 
+Kết quả của tool ngoài app cũng được chuyển sang skill mở rộng mà agent dùng trong cùng câu hỏi, và script của skill đó
+(`docs/user_skill_script_sandbox.md`). Kết quả tool đọc của app và của server sinh viên tự tạo thì không.
+
 ## Agent tự tìm MCP server (chủ dự án yêu cầu, 2026-12-25; mặc định tắt)
 
 Bật bằng `MCP_DISCOVERY=true` trong `.env` rồi mở lại app. Khi tắt, hai tool dưới đây không có trong danh mục và prompt

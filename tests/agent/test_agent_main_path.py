@@ -202,7 +202,7 @@ def test_a_user_skill_runs_through_execute_skills(client, flag, monkeypatch):
                         lambda: [{"id": "study-plan", "name": "Lập kế hoạch", "description": "Lập kế hoạch học"}])
     ran = []
     monkeypatch.setattr(user_skill_tools, "execute_skills",
-                        lambda ids, text, method, reason: ran.append((ids, text)) or reply("Kế hoạch 4 tuần.", "done", links=[]))
+                        lambda ids, text, method, reason, **_: ran.append((ids, text)) or reply("Kế hoạch 4 tuần.", "done", links=[]))
     monkeypatch.setattr(agent_runtime, "decide", Decisions(("list_user_skills", {}), ("use_user_skill", {"skill_id": "study-plan"})))
     result = ask(client, "Lập kế hoạch ôn thi 4 tuần", str(uuid4()))
     assert result["answer"] == "Kế hoạch 4 tuần." and ran == [(["study-plan"], "Lập kế hoạch ôn thi 4 tuần")]

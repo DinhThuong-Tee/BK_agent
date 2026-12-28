@@ -31,7 +31,7 @@ from app.core.tasks import intents as task_intents
 from app.core.tasks.advisory_memory import fresh_advisory
 from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core.pii import redact_user_data
-from app.core.skills.api import ToolRetry, ToolStop
+from app.core.skills.api import ATTACHMENT, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import Intent
 
 # Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
@@ -237,6 +237,7 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
     """The loop. A Dừng or a failed model puts the chat state back as before the turn (no half-made draft), except the run: once a step has finished it is kept as ``interrupted`` with its reads, and "tiếp tục"
     continues it (task_agent's resume)."""
     before = copy.deepcopy(state)
+    attached = ATTACHMENT.set(image_text or '')
     try:
         with tracing.observe('agent-run', as_type='agent', input=tracing.content({'goal': user_text or intent.query}),
                              metadata={'action': intent.action, 'max_steps': limits()[0]}) as run_trace:
@@ -270,6 +271,8 @@ def run(agent, intent, state, session, now, user_text='', image_text=''):
             progress.keep_for_resume()
         chat_store.put_state(session, state)
         raise
+    finally:
+        ATTACHMENT.reset(attached)
 
 
 def _run(agent, intent, state, session, now, user_text='', image_text=''):

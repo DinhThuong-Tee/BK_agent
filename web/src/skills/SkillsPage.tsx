@@ -18,11 +18,13 @@ export type SkillRow = { id: string; name: string; description: string; version?
 export type BuiltinSkill = SkillRow & { command?: string | null; folder?: string };
 type PendingVersion = { id: string; name: string; description: string; version: string };
 type SkillList = { skills: SkillRow[]; builtins?: BuiltinSkill[]; pending_versions?: PendingVersion[] };
-type Review = { manifest: { name: string; version: string; description: string; publisher: string };
+type Review = { manifest: { name: string; version: string; description: string; publisher: string; standard?: boolean; skipped?: string[]; unrunnable?: string[]; scripts?: { name: string; entry: string; description: string }[] };
                 content_hash: string; files: string[]; instructions: string;
+                references?: { path: string; when: string[]; content: string | null }[];
                 scripts?: { path: string; content: string; warnings: string[] }[] };
 
-const MAX_ZIP = 2 * 1024 * 1024;
+const MAX_UPLOAD = 2 * 1024 * 1024;
+const ALWAYS = "*";  // a reference that goes with the skill whatever the question says (skill_package.py)
 const encode = encodeURIComponent;
 const matches = (term: string, item: { id: string; name: string; description: string }) =>
   `${item.id} ${item.name} ${item.description}`.toLocaleLowerCase("vi").includes(term);
@@ -72,12 +74,14 @@ export function SkillsPage() {
   const upload = async (selected: File | undefined) => {
     if (file.current) file.current.value = "";
     if (!selected) return;
-    if (selected.size > MAX_ZIP) { setMessage("Tệp ZIP tối đa 2 MB."); return; }
+    if (selected.size > MAX_UPLOAD) { setMessage("Tệp skill tối đa 2 MB."); return; }
     setMessage("Đang kiểm tra và thêm skill…");
     await run("upload", async () => {
-      const result = await api<{ name: string; version: string }>("/v1/skills",
-        { method: "POST", headers: { "Content-Type": "application/zip" }, body: selected });
-      setMessage(`Đã tải ${result.name} v${result.version}; skill đang chờ bạn xem và duyệt.`);
+      const type = /\.md$/i.test(selected.name) ? "text/markdown" : "application/zip";
+      const result = await api<{ name: string; version: string; skipped?: string[] }>("/v1/skills",
+        { method: "POST", headers: { "Content-Type": type }, body: selected });
+      setMessage(`Đã tải ${result.name} v${result.version}; skill đang chờ bạn xem và duyệt.`
+        + (result.skipped?.length ? " Có tệp BK-Agent không dùng được, bấm «Xem» để biết tệp nào." : ""));
     });
   };
 
@@ -112,7 +116,7 @@ export function SkillsPage() {
                      onChange={event => setTerm(event.target.value)} />
             </label>
             <button className="skill-upload" type="button" disabled={busy === "upload"} onClick={() => file.current?.click()}>{Icons.upload}<span>Thêm skill</span></button>
-            <input ref={file} type="file" accept=".zip,application/zip" hidden aria-label="Chọn gói ZIP"
+            <input ref={file} type="file" accept=".zip,.skill,.md,application/zip,text/markdown" hidden aria-label="Chọn tệp ZIP hoặc SKILL.md"
                    onChange={event => upload(event.target.files?.[0])} />
           </div>
           {skills !== null && shown.builtins.length > 0 && <>
@@ -142,7 +146,7 @@ export function SkillsPage() {
             {skills === null ? <Skeleton text="Đang tải skills…" rows={4} />
               : !shown.skills.length && !shown.pending.length
                 ? (shown.builtins.length ? null
-                  : <p className="empty-state">{term ? "Không tìm thấy skill phù hợp." : "Chưa có skill nào. Bấm “Thêm skill” để tải gói ZIP lên."}</p>)
+                  : <p className="empty-state">{term ? "Không tìm thấy skill phù hợp." : "Chưa có skill nào. Bấm “Thêm skill” để chọn tệp ZIP hoặc SKILL.md."}</p>)
                 : <>
                   {shown.skills.map(skill => (
                     <article key={skill.id} className="connection-row skill-row">
@@ -197,7 +201,31 @@ export function SkillsPage() {
                 <p id="skill-review-meta">
                   {`${review.data.manifest.description}\nPublisher: ${review.data.manifest.publisher}\nSHA-256: ${review.data.content_hash}\nFiles: ${review.data.files.join(", ")}`}
                 </p>
+                {review.data.manifest.standard && (
+                  <p>Skill này viết cho agent khác, chỉ có SKILL.md nên BK-Agent tự ghi phần khai báo. Ở đây skill chỉ giúp viết
+                    câu trả lời{(review.data.manifest.scripts ?? []).length > 0 ? " và chạy các script liệt kê dưới đây" : ""}; công cụ khác nó nhắc
+                    tới không chạy.</p>
+                )}
+                {(review.data.manifest.scripts ?? []).length > 0 && <>
+                  <p>Script chạy được trong sandbox, mỗi lần đều hỏi bạn:</p>
+                  <ul>{review.data.manifest.scripts!.map(script => (
+                    <li key={script.name}><code>{script.entry}</code>: {script.description}</li>))}</ul>
+                </>}
+                {(review.data.manifest.unrunnable ?? []).length > 0 && <>
+                  <p className="skill-review-warning">Script không chạy được ở đây nên đã bỏ:</p>
+                  <ul className="skill-review-warning">{review.data.manifest.unrunnable!.map(line => <li key={line}>{line}</li>)}</ul>
+                </>}
+                {(review.data.manifest.skipped ?? []).length > 0 && (
+                  <p className="skill-review-warning">Tệp không dùng được nên đã bỏ: {review.data.manifest.skipped!.join(", ")}.</p>
+                )}
                 <pre id="skill-review-instructions">{review.data.instructions}</pre>
+                {(review.data.references ?? []).map(reference => (
+                  <details key={reference.path}>
+                    <summary>Tài liệu <code>{reference.path}</code> · {reference.when.includes(ALWAYS) ? "luôn đi cùng skill"
+                      : `đi cùng khi câu hỏi có: ${reference.when.join(", ")}`}</summary>
+                    <pre className="skill-review-script">{reference.content ?? "Không đọc được tệp này."}</pre>
+                  </details>
+                ))}
                 {(review.data.scripts ?? []).map(script => (
                   <div key={script.path}>
                     <h3>Script <code>{script.path}</code></h3>

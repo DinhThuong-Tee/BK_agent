@@ -15,9 +15,16 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 MAX_ARCHIVE = 2 * 1024 * 1024
 MAX_UNCOMPRESSED = 256 * 1024
 MAX_FILES = 40
+MAX_REFERENCES = 30
+MAX_INSTRUCTIONS = 16000  # characters of SKILL.md
 SKILL_ID = re.compile(r"^[a-z][a-z0-9-]{2,49}$")
 MAIN_FILES = {"SKILL.md", "skill.md", "instructions.md"}
 REFERENCE_DIRS = {"examples", "requirements", "context", "tools", "scripts"}
+# A document may sit in any folder of a skill (references/, themes/, …): it is only ever read as text.
+DATA_SUFFIXES = {".html", ".json", ".csv"}  # templates and data
+DOCUMENT_SUFFIXES = {".md", ".txt"} | DATA_SUFFIXES
+# The trigger of a reference that goes with the skill whatever the question says (skill_import.py writes it).
+ALWAYS = "*"
 SCRIPT_NAME = re.compile(r"^[a-z][a-z0-9-]{0,39}$")
 MAX_SCRIPTS = 10
 # The input_schema keywords a skill may use (a small subset of JSON Schema, checked by input_errors): no "$ref" to
@@ -117,6 +124,10 @@ class SkillScript(BaseModel):
     description: str = Field(min_length=1, max_length=300)
     input_schema: dict = Field(default_factory=lambda: {"type": "object"})
     timeout_seconds: int = Field(default=10, ge=1, le=30)
+    # A command-line script (``python scripts/x.py data.csv --format json``), as shared skills have: called with
+    # arguments, files and stdin (script_runs.CLI_SCHEMA) instead of /work/input.json. ``usage`` tells the model its options.
+    cli: bool = False
+    usage: str = Field(default="", max_length=2000)
 
     @model_validator(mode="after")
     def validate_script(self):
@@ -124,6 +135,8 @@ class SkillScript(BaseModel):
             raise ValueError("Tên script chỉ gồm chữ thường, số và dấu gạch ngang.")
         if not (self.entry.startswith("scripts/") and self.entry.endswith(".py") and safe_path(self.entry)):
             raise ValueError("entry của script phải là tệp .py trong scripts/.")
+        if self.cli and self.input_schema != {"type": "object"}:
+            raise ValueError(f"Script {self.name} có cli: true thì không khai báo input_schema.")
         try:
             problem = schema_problem(self.input_schema)
         except (TypeError, AttributeError, RecursionError):  # a shape schema_problem did not foresee: refused, not 500
@@ -145,8 +158,13 @@ class SkillManifest(BaseModel):
     requires_confirmation: bool = False
     publisher: str = Field(default="local", max_length=100)
     activation: list[str] = Field(default_factory=list, max_length=20)
-    references: list[SkillReference] = Field(default_factory=list, max_length=30)
+    references: list[SkillReference] = Field(default_factory=list, max_length=MAX_REFERENCES)
     scripts: list[SkillScript] = Field(default_factory=list, max_length=MAX_SCRIPTS)
+    # Written by the app for a shared skill without skill.yaml (skill_import.py): made for another agent, and the files
+    # of its folder that were left out.
+    standard: bool = False
+    skipped: list[str] = Field(default_factory=list, max_length=60)
+    unrunnable: list[str] = Field(default_factory=list, max_length=60)  # its scripts the sandbox cannot run, and why
 
     @model_validator(mode="after")
     def validate_skill(self):
@@ -182,7 +200,8 @@ def safe_path(name: str) -> bool:
         return False
     if name == "skill.yaml" or name in MAIN_FILES:
         return True
-    return len(path.parts) >= 2 and path.parts[0] in REFERENCE_DIRS and path.suffix.lower() in TEXT_SUFFIXES
+    return (path.suffix.lower() in DOCUMENT_SUFFIXES or
+            len(path.parts) >= 2 and path.parts[0] in REFERENCE_DIRS and path.suffix.lower() in TEXT_SUFFIXES)
 
 
 def _reserved_ids() -> frozenset[str]:
@@ -191,26 +210,37 @@ def _reserved_ids() -> frozenset[str]:
     return reserved_skill_ids()
 
 
-def parse_skill(data: bytes) -> tuple[SkillManifest, dict[str, bytes]]:
+def _declared_files(archive: zipfile.ZipFile, members: dict[str, zipfile.ZipInfo]) -> dict[str, bytes]:
+    """The files of a package made for the app (it has a skill.yaml): any file outside the rules refuses it."""
+    if len(members) > MAX_FILES:
+        raise ValueError("Gói skill có quá nhiều tệp hoặc đang rỗng.")
+    if len({name.casefold() for name in members}) != len(members):
+        raise ValueError("Gói có hai tệp chỉ khác nhau chữ hoa/thường; trên Windows chúng ghi đè lên nhau.")
+    if len(members.keys() & MAIN_FILES) != 1:
+        raise ValueError("Gói cần skill.yaml và đúng một tệp SKILL.md hoặc skill.md.")
+    if not all(safe_path(name) for name in members):
+        raise ValueError("Có tên tệp hoặc thư mục không được hỗ trợ trong gói skill.")
+    if any(member.flag_bits & 1 or (member.external_attr >> 16) & 0o170000 == 0o120000 or
+           member.file_size > MAX_UNCOMPRESSED for member in members.values()):
+        raise ValueError("Gói skill có tệp mã hóa, liên kết hoặc quá lớn.")
+    if sum(member.file_size for member in members.values()) > MAX_UNCOMPRESSED:
+        raise ValueError("Nội dung skill vượt quá 256 KB.")
+    return {name: archive.read(member) for name, member in members.items()}
+
+
+def parse_skill(data: bytes, markdown: bool = False) -> tuple[SkillManifest, dict[str, bytes]]:
+    """The manifest and files of an upload: a ZIP with a skill.yaml, a shared skill's ZIP without one, or (``markdown``)
+    a SKILL.md on its own. The last two get a skill.yaml here (skill_import.py)."""
+    from app.skill_runtime.custom_skills import skill_import  # lazy: it uses this module's rules
+
     try:
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            members = [member for member in archive.infolist() if not member.is_dir()]
-            if len(members) > MAX_FILES or not members:
-                raise ValueError("Gói skill có quá nhiều tệp hoặc đang rỗng.")
-            names = {member.filename for member in members}
-            if len({name.casefold() for name in names}) != len(names):
-                raise ValueError("Gói có hai tệp chỉ khác nhau chữ hoa/thường; trên Windows chúng ghi đè lên nhau.")
-            main = names & MAIN_FILES
-            if len(names) != len(members) or "skill.yaml" not in names or len(main) != 1:
-                raise ValueError("Gói cần skill.yaml và đúng một tệp SKILL.md hoặc skill.md.")
-            if not all(safe_path(name) for name in names):
-                raise ValueError("Có tên tệp hoặc thư mục không được hỗ trợ trong gói skill.")
-            if any(member.flag_bits & 1 or (member.external_attr >> 16) & 0o170000 == 0o120000 or
-                   member.file_size > MAX_UNCOMPRESSED for member in members):
-                raise ValueError("Gói skill có tệp mã hóa, liên kết hoặc quá lớn.")
-            if sum(member.file_size for member in members) > MAX_UNCOMPRESSED:
-                raise ValueError("Nội dung skill vượt quá 256 KB.")
-            files = {member.filename: archive.read(member) for member in members}
+        if markdown:
+            files = skill_import.markdown_files(data)
+        else:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                members = skill_import.skill_members(archive.infolist())
+                files = (_declared_files if "skill.yaml" in members else skill_import.standard_files)(archive, members)
+        main = files.keys() & MAIN_FILES
         for name, content in files.items():
             text = content.decode("utf-8-sig")
             if "\x00" in text:
@@ -222,8 +252,9 @@ def parse_skill(data: bytes) -> tuple[SkillManifest, dict[str, bytes]]:
         if manifest.id in _reserved_ids():
             raise ValueError("ID này được BK-Agent dành riêng cho skill tích hợp.")
         instructions = files[next(iter(main))].decode("utf-8-sig").strip()
-        if not instructions or len(instructions) > 16000:
-            raise ValueError("Tệp hướng dẫn không được rỗng hoặc vượt 16.000 ký tự.")
+        if not instructions or len(instructions) > MAX_INSTRUCTIONS:
+            raise ValueError("Tệp hướng dẫn không được rỗng hoặc vượt 16.000 ký tự"
+                             + (f" (tệp này dài {len(instructions):,} ký tự).".replace(",", ".") if instructions else "."))
         for reference in manifest.references:
             if reference.path not in files or not safe_path(reference.path):
                 raise ValueError(f"Thiếu tệp tham chiếu {reference.path}.")
@@ -237,7 +268,9 @@ def parse_skill(data: bytes) -> tuple[SkillManifest, dict[str, bytes]]:
         if any(name.startswith("scripts/") for name in files) and not manifest.scripts:
             raise ValueError("Gói có thư mục scripts/ nhưng skill.yaml không khai báo script nào.")
         return manifest, files
-    except (zipfile.BadZipFile, UnicodeError, yaml.YAMLError, ValueError, KeyError, ValidationError) as exc:
+    except zipfile.BadZipFile:
+        raise HTTPException(422, "Tệp này không phải ZIP hoặc đã hỏng.") from None
+    except (UnicodeError, yaml.YAMLError, ValueError, KeyError, ValidationError) as exc:
         raise HTTPException(422, str(exc)[:500]) from None
     except (TypeError, AttributeError):  # a manifest value of an unexpected shape: the normal refusal, not a 500
         raise HTTPException(422, "skill.yaml có giá trị sai kiểu.") from None

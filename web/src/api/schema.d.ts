@@ -2814,6 +2814,18 @@ export interface components {
             /** Timeout Seconds */
             timeout_seconds?: number | null;
         };
+        /**
+         * OutsideData
+         * @description What a tool of an MCP server outside the app answered in this question, shown on the card of a script that may use it.
+         */
+        OutsideData: {
+            /** Tool */
+            tool: string;
+            /** Where */
+            where: string;
+            /** Text */
+            text: string;
+        };
         /** Param */
         Param: {
             /** Name */
@@ -3228,6 +3240,28 @@ export interface components {
             input: {
                 [key: string]: unknown;
             };
+            /** Command */
+            command?: string | null;
+            /**
+             * Step
+             * @default 1
+             */
+            step: number;
+            /**
+             * Max Steps
+             * @default 1
+             */
+            max_steps: number;
+            /**
+             * Outside
+             * @default []
+             */
+            outside: components["schemas"]["OutsideData"][];
+            /**
+             * Carried
+             * @default []
+             */
+            carried: string[];
             /** Scripts Hash */
             scripts_hash: string;
             /** Timeout Seconds */

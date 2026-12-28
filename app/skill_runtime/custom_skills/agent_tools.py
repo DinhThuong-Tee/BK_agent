@@ -63,7 +63,8 @@ class UserSkill(ToolArguments):
 
 
 def use_user_skill(args: UserSkill, context: ToolContext) -> Draft:
-    response = execute_skills(args.chosen(), context.goal, 'agent', 'vòng agent chọn theo mô tả skill')
+    response = execute_skills(args.chosen(), context.goal, 'agent', 'vòng agent chọn theo mô tả skill',
+                              attachment=context.attachment, outside=context.outside)
     return Draft(None, {'skill_id': args.skill_id, 'status': response.task_status}, response=response)
 
 
@@ -71,7 +72,8 @@ USE_USER_SKILL = AgentTool(
     name='use_user_skill',
     description=('Chạy một skill mở rộng đang bật (id từ list_user_skills) với nguyên lời sinh viên. Sinh viên nhờ nhiều '
                  'việc độc lập thuộc nhiều skill thì thêm id vào more_skill_ids (tối đa 2), trả lời chung một lần. Script của gói chỉ '
-                 'chạy sau khi sinh viên bấm «Cho phép một lần». Kết thúc lượt bằng câu trả lời của skill đó. Không dùng '
+                 'chạy sau khi sinh viên bấm «Cho phép một lần». Skill không tự lấy được dữ liệu ngoài: cần (tỷ giá, thời tiết…) thì '
+                 'gọi tool của MCP server ngoài app trước, skill nhận được kết quả đó. Kết thúc lượt bằng câu trả lời của skill đó. Không dùng '
                  'cho quy chế, quy định hay thủ tục của Trường.'),
     arguments=UserSkill, run=use_user_skill, uses_context=True, drafts=True,
     title=lambda arguments: 'Chạy skill mở rộng ' + str(arguments.get('skill_id') or '')[:80],

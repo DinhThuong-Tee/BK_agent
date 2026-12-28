@@ -94,11 +94,17 @@ câu hỏi hoặc tài liệu vào nhật ký).
 
 ## Upload và quản lý
 
-ZIP phải chứa `skill.yaml` và đúng một file hướng dẫn chính tại thư mục gốc.
-Có thể thêm file văn bản trong `examples/`, `requirements/`, `context/` và
-file `.py` trong `tools/`. ZIP tối đa 2 MB, tối đa 40 file và tối đa 256 KB
-sau giải nén. Đường dẫn tuyệt đối, `..`, symlink, tệp mã hoá hoặc tệp ngoài
-các thư mục cho phép bị từ chối.
+Trang Skills nhận ba dạng; cả ba đều phải duyệt trước khi dùng:
+
+| Dạng | Xử lý |
+|---|---|
+| ZIP có `skill.yaml` | Theo đúng khai báo. Cần đúng một file hướng dẫn chính cạnh `skill.yaml`; có thể thêm tệp `.md`/`.txt`/`.html`/`.json`/`.csv`, file dữ liệu trong `examples/`, `requirements/`, `context/`, mã trong `tools/`, `scripts/`. Tối đa 40 file và 256 KB sau giải nén. Symlink, tệp mã hoá hoặc tệp ngoài quy tắc làm cả gói bị từ chối. |
+| ZIP hoặc `.skill` chỉ có `SKILL.md` (dạng Agent Skills trên mạng) | `skill_import.py` ghi `skill.yaml` từ `name`, `description` ở đầu `SKILL.md` (`standard: true`), giữ tài liệu `.md`/`.txt`/`.html`/`.json`/`.csv` (đọc như chữ, xếp sau tài liệu viết bằng lời), bỏ các tệp khác và ghi tên vào `skipped`. Script Python chạy được trong sandbox thì khai báo `cli: true` (`script_scan.py` đọc mã, không chạy: thư viện cần, tham số argparse); script không chạy được ghi ở `unrunnable` kèm lý do. |
+| Một tệp `SKILL.md` | Như trên, không có tài liệu kèm. |
+
+Thư mục bọc ngoài trong ZIP được bỏ (GitHub và nút «Tải về» của app đều tạo ra nó). Tệp tối đa 2 MB; `SKILL.md` tối đa
+16.000 ký tự. Đường dẫn tuyệt đối hoặc `..` làm cả gói bị từ chối. Trong `references[].when`, `"*"` nghĩa là tài liệu luôn đi
+cùng skill; app ghi dấu này cho tài liệu mà `SKILL.md` nhắc tới. Chi tiết cho người dùng: `user_skills/skill.md`.
 
 Gói mới bắt đầu ở trạng thái `pending_review`; nó chưa được router chọn và
 vòng agent chưa thể gọi nó. Người dùng xem nội dung hướng dẫn, publisher/hash và
@@ -107,9 +113,10 @@ Mỗi `skill_id` có phiên bản SemVer tăng dần; bản cũ được lưu �
 `user_skills/<id>/versions/<version>/` và giữ để rollback. Bản chờ có thể bị từ chối
 và xóa trước khi publish.
 
-Mã trong `tools/` **không được tự thực thi** khi upload hoặc khi chat. Nó là
-nguồn tham khảo; chưa có executor/sandbox cho script ZIP. Skill ZIP hiện chỉ có
-capability advisory, không có data scopes/tools, không thể gửi email, sửa lịch
+Mã trong `tools/` **không được tự thực thi** khi upload hoặc khi chat. Script trong
+`scripts/` chỉ chạy khi `skill.yaml` khai báo và sinh viên cho phép từng lần
+([user_skill_script_sandbox.md](user_skill_script_sandbox.md)). Skill ZIP không có
+data scopes/tools, không thể gửi email, sửa lịch
 hoặc gọi handler built-in. Built-in skills riêng vẫn dùng code đã đăng ký trong
 ứng dụng. Hướng dẫn được đưa vào prompt như dữ liệu không tin cậy, không có quyền
 ghi đè system policy.
@@ -119,7 +126,7 @@ Trang `/skills` cho phép bật/tắt và xoá skill. Dữ liệu skill được
 skill cũ ở `data/skills.sqlite3` được sao chép vào vị trí mới khi chạy lần đầu,
 không xoá bản cũ.
 
-API: `GET /v1/skills`, `POST /v1/skills` (`application/zip`),
+API: `GET /v1/skills`, `POST /v1/skills` (`application/zip` hoặc `text/markdown`),
 `PATCH /v1/skills/{id}` với `{"enabled": false}` và `DELETE /v1/skills/{id}`.
 
 ## Ba vị trí hiện tại và cách thêm skill
@@ -132,8 +139,8 @@ API: `GET /v1/skills`, `POST /v1/skills` (`application/zip`),
 `user_skills/` là gói của người dùng (chỉ tư vấn, không chạy mã). `skill/` được đổi tên thành `user_skills/`
 ngày 16/11/2026; đường dẫn ảo `/skills/student-qa/SKILL.md` mà agent DeepAgents đọc giữ nguyên.
 
-Để thêm skill tư vấn của người dùng, tạo ZIP theo mẫu `skill.yaml` ở trên,
-upload, đọc bản chờ và publish. Chỉ các tệp tham khảo khai báo mới được nạp
+Để thêm skill tư vấn của người dùng, chọn skill có sẵn `SKILL.md` hoặc tạo ZIP theo
+mẫu `skill.yaml` ở trên, upload, đọc bản chờ và publish. Chỉ các tệp tham khảo khai báo mới được nạp
 theo nhu cầu; mã trong ZIP không chạy. Không đặt ID trùng built-in hoặc ID được giữ chỗ
 trong `skills/registry.py`.
 

@@ -4,11 +4,12 @@ Started by ``sandbox.run`` as ``python -I -X utf8 sandbox_worker.py`` with a JSO
 line on stdout. It imports nothing of the app (no settings, no .env): only the standard library and wasmtime.
 It runs in its own process so the parent can kill it: epoch interruption only stops wasm code, and a script blocked
 in a host call (``time.sleep(3600)``, a WASI poll) would otherwise ignore the timeout and Stop (skills review
-2026-12-08). The parent writes and removes the work folder; this process only reads it through WASI.
+2026-12-08). The parent fills and removes the work folder; the script reaches it through WASI and may write in it, up to a quota.
 
 Job: {"runtime": folder with lib/ and the .wasm file named by "module", "work": folder mounted at /work, "entry": "scripts/x.py",
-"timeout": seconds, "site": folder of the approved libraries mounted at /site or null, "memory": bytes, "max_output": bytes, "poll": seconds}.
-Result: {"reason": "timeout"|"output_limit"|null, "code": int|null, "trap": bool, "stdout": str, "stderr": str,
+"timeout": seconds, "memory": bytes, "max_output": bytes, "poll": seconds, "args": list of strings or null,
+"stdin": name of a file in the work folder, "site": folder of the approved libraries mounted at /site or null, "max_written": bytes and "max_files": count the script may add}. With ``args`` the entry runs as a command line in /work.
+Result: {"reason": "timeout"|"output_limit"|"disk_limit"|null, "code": int|null, "trap": bool, "stdout": str, "stderr": str,
 "out_over": bool, "seconds": float}.
 """
 from __future__ import annotations
@@ -22,10 +23,40 @@ import time
 from pathlib import Path
 
 
+# A command-line script expects to be started in its folder, with its own folder first on sys.path (-I leaves it out).
+COMMAND_LINE = """import os, runpy, sys
+sys.argv = sys.argv[1:]
+os.chdir('/work')
+sys.path.insert(0, os.path.dirname(sys.argv[0]))
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
 # A script that reads input.json, when it uses an approved library.
 WITH_SITE = "import runpy, sys\nsys.argv = sys.argv[1:]\nrunpy.run_path(sys.argv[0], run_name='__main__')\n"
 # Last on the path: a library never hides a module of the standard library or of the skill.
 SITE = "import sys; sys.path.append('/site')\n"
+
+
+ENV = [("PYTHONHOME", "/lib"), ("PYTHONDONTWRITEBYTECODE", "1"), ("PYTHONIOENCODING", "utf-8"),
+       # Many scripts ask for the home or the temporary folder as they load: both are the run's own work folder.
+       ("HOME", "/work"), ("TMPDIR", "/work/.tmp")]
+
+
+def used(folder: str) -> tuple[int, int]:
+    """(bytes, entries) of a folder, links not followed; what vanishes meanwhile counts as nothing."""
+    size = count = 0
+    pending = [folder]
+    while pending:
+        try:
+            with os.scandir(pending.pop()) as entries:
+                for entry in entries:
+                    count += 1
+                    if entry.is_dir(follow_symlinks=False):
+                        pending.append(entry.path)
+                    else:
+                        size += os.stat(entry.path, follow_symlinks=False).st_size
+        except OSError:
+            continue
+    return size, count
 
 
 class Capture:
@@ -85,13 +116,18 @@ def main() -> int:
     module = load_module(wasmtime, engine, runtime / job["module"])
     out, err = Capture(int(job["max_output"])), Capture(int(job["max_output"]))
     wasi = wasmtime.WasiConfig()
+    entry = f"/work/{job['entry']}"
     site = job.get("site")
-    wasi.argv = ["python", "-I", "-S", "-B", *(["-c", SITE + WITH_SITE] if site else []), f"/work/{job['entry']}"]
-    wasi.env = [("PYTHONHOME", "/lib"), ("PYTHONDONTWRITEBYTECODE", "1"), ("PYTHONIOENCODING", "utf-8")]
+    if job.get("args") is None:
+        wasi.argv = ["python", "-I", "-S", "-B", *(["-c", SITE + WITH_SITE] if site else []), entry]
+    else:
+        wasi.argv = ["python", "-I", "-S", "-B", "-c", (SITE if site else "") + COMMAND_LINE, entry, *job["args"]]
+        wasi.stdin_file = str(work / job["stdin"])
+    wasi.env = ENV
     wasi.preopen_dir(str(runtime / "lib"), "/lib", False)
     if site:
         wasi.preopen_dir(site, "/site", False)
-    wasi.preopen_dir(str(work), "/work", False)
+    wasi.preopen_dir(str(work), "/work", True)
     wasi.stdout_custom = out.write
     wasi.stderr_custom = err.write
     store = wasmtime.Store(engine)
@@ -104,10 +140,17 @@ def main() -> int:
     finished = threading.Event()
     reason: list[str] = []
 
+    folder = ("\\\\?\\" if os.name == "nt" else "") + str(work)  # sees names Windows would change ("b.")
+    size, count = used(folder)
+
+    def too_much() -> bool:
+        now_size, now_count = used(folder)
+        return now_size - size > int(job["max_written"]) or now_count - count > int(job["max_files"])
+
     def watch():
         while not finished.wait(poll):
             why = ("timeout" if time.monotonic() - started >= timeout else
-                   "output_limit" if out.over or err.over else None)
+                   "output_limit" if out.over or err.over else "disk_limit" if too_much() else None)
             if why:
                 reason.append(why)
                 engine.increment_epoch()

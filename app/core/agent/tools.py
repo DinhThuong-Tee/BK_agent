@@ -36,7 +36,7 @@ from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
 from app.core.skills.api import ToolArguments as Arguments
-from app.core.skills.api import STUDENT_WORDS, ToolContext
+from app.core.skills.api import ATTACHMENT, STUDENT_WORDS, OutsideResult, ToolContext
 
 logger = logging.getLogger(__name__)
 
@@ -211,6 +211,23 @@ def argument_error(exc) -> str:
     return 'Đầu vào không hợp lệ; kiểm tra schema, ngày và thời lượng. Chi tiết: ' + '; '.join(details) + '.'
 
 
+def outside_results(run: dict) -> tuple[OutsideResult, ...]:
+    """The run's answers from MCP servers outside the app, each allowed by the student on its card (agent/calls.py), for a
+    user skill. Only those: the app's own tools and a server the student made read the calendar, marks or profile, and a
+    package from a stranger does not get them by itself (owner, 2026-12-28)."""
+    found = []
+    for item in run.get('trace') or ():
+        target, result = asks_first(item['tool']), item.get('result')
+        if not target or not target['where'] or not isinstance(result, dict) or not str(result.get('text') or '').strip():
+            continue
+        arguments, tool, where = item.get('arguments') or {}, target['tool'], target['where']
+        if item['tool'] == mcp_discovery.CONNECT:  # a server found this run: the tool it called, and the server's own name
+            tool, where = str(arguments.get('tool') or tool), str(result.get('source') or where)
+            arguments = arguments.get('arguments') or {}
+        found.append(OutsideResult(f'mcp-{len(found) + 1}', tool, where, arguments, str(result['text'])))
+    return tuple(found)
+
+
 def _call(name, args, run, now):
     tool = skill_tool(name)
     goal = '\n'.join(filter(None, [run.get('goal'), run.get('followup')]))
@@ -218,7 +235,8 @@ def _call(name, args, run, now):
     try:
         if tool.uses_context:
             return tool.run(args, ToolContext(now=now, scratch=run.setdefault('scratch', {}), goal=goal,
-                                              previous_answer=run.get('previous_answer') or {}))
+                                              previous_answer=run.get('previous_answer') or {}, attachment=ATTACHMENT.get(),
+                                              outside=outside_results(run)))
         return tool.run(args)
     finally:
         STUDENT_WORDS.reset(words)

@@ -278,7 +278,8 @@ def test_a_script_reads_its_input_and_prints(runtime):
     "import socket; socket.socket().connect(('127.0.0.1', 8000))",
     "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')",
     "import subprocess; subprocess.run(['cmd', '/c', 'dir'])",
-    "open('/work/new.txt', 'w').write('x')",
+    "open('/work/../new.txt', 'w').write('x')",
+    "import os; os.symlink('C:/Windows/win.ini', '/work/link'); print(open('/work/link').read())",
     "open('/lib/evil.py', 'w').write('x')",
 ])
 def test_a_hostile_script_reaches_nothing(runtime, source):
@@ -290,7 +291,8 @@ def test_a_hostile_script_reaches_nothing(runtime, source):
 def test_the_app_environment_is_not_visible(runtime, monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-secret")
     result = go("import os, json; print(json.dumps(dict(os.environ)))")
-    assert "sk-secret" not in result.stdout and set(json.loads(result.stdout)) <= {"PYTHONHOME", "PYTHONDONTWRITEBYTECODE", "PYTHONIOENCODING"}
+    assert "sk-secret" not in result.stdout and set(json.loads(result.stdout)) <= {"PYTHONHOME", "PYTHONDONTWRITEBYTECODE", "PYTHONIOENCODING",
+                                                                                    "HOME", "TMPDIR"}
 
 
 @needs_runtime
