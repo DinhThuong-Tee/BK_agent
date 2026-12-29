@@ -11,6 +11,7 @@ from uuid import uuid4
 from app import chat_store
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
+from app.core.memory import context as memory_context
 from app.core.tasks import intents as task_intents
 from app.core.tasks import memory as task_memory
 from app.skill_runtime.personal_calendar import agent_data as calendar_data
@@ -174,6 +175,25 @@ class AgentRuntimeTests(unittest.TestCase):
             self.assertIn(shown, result.answer)
         self.assertEqual([event['title'] for event in state['pending']['intent']['events']],
                          ['Giải tích – chương 1 (học mới)', 'Vật lý – chương 2 (ôn lại)'])
+
+    def test_a_plan_drafted_under_one_name_shows_its_rows_and_what_is_left_on_the_card(self):
+        # plan_rows.py: also when the card is shown again ("tiếp tục").
+        plan = ('## Kế hoạch học tập\n| Ngày | Giờ | Phần | Việc làm |\n|---|---|---|---|\n| T7 24/10 | 19:00–20:30 | Đạo hàm | quy tắc tính |\n'
+                '| CN 25/10 | 19:00–20:30 | Đạo hàm | hàm hợp |\n| T2 26/10 | 19:00–20:30 | Tích phân | đổi biến |')
+
+        def decide(context, timeout):
+            if not context['observations']:
+                return self.decision('find_free_slots', from_day='2026-10-24', to_day='2026-10-26', duration_minutes=90,
+                                     window_start='19:00', window_end='22:00', strategy='spread', max_minutes_per_day=90)
+            return self.decision('draft_calendar', slot_ids=['2026-10-24T19:00', '2026-10-25T19:00'], title='Tự học')
+        with patch.object(memory_context, 'latest_plan', return_value=plan):
+            result, state = self.run_agent(decide)
+        self.assertEqual(result.task_status, 'awaiting_confirmation')
+        self.assertTrue(result.answer.startswith('Kế hoạch có 3 buổi'))
+        for shown in ('Đạo hàm – quy tắc tính', 'Đạo hàm – hàm hợp', 'Còn 1 buổi (26/10)'):
+            self.assertIn(shown, result.answer)
+        again = self.agent.execute(Intent(action="resume"), state, self.session)
+        self.assertIn('Còn 1 buổi (26/10)', again.answer)
 
     def test_overlapping_sessions_are_refused(self):
         # Candidate slots step 30 minutes, so 08:00–10:00 and 08:30–10:30 overlap.

@@ -88,6 +88,22 @@ def conversation(session: str | None) -> dict:
     return {"summary": summary, "recent": list(reversed(recent))}
 
 
+def latest_plan() -> str:
+    """The exam or study plan this turn's conversation showed last, whole; '' without one among the messages the models
+    still read verbatim (``personal_calendar.plan_rows`` reads its table)."""
+    session = turn_session.get()
+    if not session:
+        return ""
+    try:
+        saved = chat_store.summary(session)
+        rows = chat_store.messages_since(session, saved[0] if saved else 0)
+    except Exception:  # noqa: BLE001 - as conversation(): a draft goes on without it
+        logger.exception("could not read the conversation")
+        return ""
+    return next((text for _, role, text in reversed(rows[-TAIL_MESSAGES:])
+                 if role == "assistant" and any(heading in (text or "") for heading in PLAN_HEADINGS)), "")
+
+
 def for_prompt() -> dict:
     """This turn's conversation as JSON data for a model: ``summary`` (with its note) and ``recent``; {} without."""
     found = conversation(turn_session.get())

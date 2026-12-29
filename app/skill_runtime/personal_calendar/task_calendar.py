@@ -22,7 +22,7 @@ from app.core.clock import LOCAL_TZ
 from app.core.timeutil import rrule_parts, rrule_until
 from app.core.tasks.helpers import (WEEKDAY_LABELS, event_description, hours_text, now_local, prepare_events,
                                    recurrence_text, reply, schedule_table)
-from app.skill_runtime.personal_calendar import calendar_preview
+from app.skill_runtime.personal_calendar import calendar_preview, plan_rows
 from app.skill_runtime.personal_calendar.calendar_turns import (ALLOW_CONFLICT_TURN, ONE_OCCURRENCE_TURN,
                                                              CalendarTurnsMixin)
 from app.skill_runtime.personal_calendar.class_events import ClassEventsMixin
@@ -69,6 +69,11 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
         task = state["pending"]
         if state.pop(ALLOW_CONFLICT_TURN, False):
             task['allow_conflicts'] = True
+        # What draft_calendar says of the plan it drafts (plan_rows.left_note): kept on the draft, so its card shown
+        # again says it too.
+        note = ((state.get('agent_run') or {}).get('scratch') or {}).pop(plan_rows.NOTE, None)
+        if note and intent.action == 'calendar_add':
+            task[plan_rows.NOTE] = note + '\n\n'
         provider = intent.calendar_provider or self.default_calendar_provider
         refresh = getattr(self, 'refresh_classes_from_file', None)
         if intent.action == 'calendar_update' and refresh and (task.get('class_refresh') is not None
@@ -103,7 +108,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 warnings = ('\nCảnh báo deadline cùng thời điểm: ' + ', '.join(item['other'] for item in check['warnings'])
                             if check['warnings'] else '') + schedule_times.unreadable_note(check) + overlap
                 return reply(
-                    "Bảng lịch tổng hợp học tập & cá nhân (giờ Việt Nam):\n" + self.preview_table(events) + calendar_preview.series_counts(events) + warnings + "\nNhắn 'chốt lịch' để kiểm tra lịch Google hiện tại và đồng bộ các mục mới, hoặc gửi chỉnh sửa.", "awaiting_confirmation", links=[])
+                    task.get(plan_rows.NOTE, '') + "Bảng lịch tổng hợp học tập & cá nhân (giờ Việt Nam):\n" + self.preview_table(events) + calendar_preview.series_counts(events) + warnings + "\nNhắn 'chốt lịch' để kiểm tra lịch Google hiện tại và đồng bộ các mục mới, hoặc gửi chỉnh sửa.", "awaiting_confirmation", links=[])
         if not google_calendar.TOKEN_FILE.is_file():
             return self.need_google()
         try:
@@ -401,7 +406,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 changes = ('\n' + calendar_preview.change_lines(existing_target, events[-1], one, listed='listed_change' in task)) if updating else ''
                 shown = events[1:] if one else events
                 return reply(
-                    'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy{channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[])
+                    task.get(plan_rows.NOTE, '') + 'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy{channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[])
             try:
                 if one:
                     for event in events:  # both are checked before either is written

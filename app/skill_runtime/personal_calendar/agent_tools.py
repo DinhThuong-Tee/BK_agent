@@ -14,10 +14,11 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from app.core.memory import context as memory_context
 from app.core.skills.api import STUDENT_WORDS, AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
 from app.skill_runtime.connections import google_calendar
-from app.skill_runtime.personal_calendar import agent_data, calendar_store, student_words
+from app.skill_runtime.personal_calendar import agent_data, calendar_store, plan_rows, student_words
 from mcp_servers.services.personal_calendar import free_time
 from mcp_servers.services.study_profile import schedule_times
 
@@ -29,7 +30,8 @@ GOOGLE_UNREADABLE = ('Không đọc được lịch Google (chưa kết nối ho
 SLOT_REFUSED = ('slot_id không có trong kết quả giờ trống hiện tại, đã qua, hoặc các khung chọn chồng nhau; chọn lại '
                 'từ kết quả mới nhất.')
 TOO_MANY_SESSIONS = ('Một bản nháp tối đa {limit} buổi, lời gọi này có {count} buổi; chưa lập bản nháp nào. Chia theo tuần '
-                     'thành {drafts} bản: lập bản đầu ngay bây giờ với các buổi sớm nhất và nói rõ còn mấy bản.')
+                     'thành {drafts} bản: lập bản đầu ngay bây giờ với đúng {first} buổi sớm nhất{until}; app tự ghi trên thẻ còn '
+                     'mấy buổi chưa lập.')
 SLOT_CHANGED = 'Chưa xác minh lại được khoảng trống hoặc lịch vừa thay đổi. Chưa lưu lịch; hãy tìm lại giờ trống.'
 
 
@@ -164,12 +166,24 @@ def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
     return {'slots': slots, **found, 'coverage': coverage(args.scope)}
 
 
+def _too_many(chosen: list[str], known: dict) -> str:
+    """The refusal of a draft over the limit, with the exact first part: whole weeks, so no week is cut in two."""
+    slots = sorted((known[slot_id] for slot_id in chosen if slot_id in known), key=lambda slot: (slot['day'], slot['start']))
+    parts = plan_rows.by_weeks(slots, MAX_SESSIONS) if len(slots) == len(chosen) else []
+    return TOO_MANY_SESSIONS.format(
+        limit=MAX_SESSIONS, count=len(chosen), drafts=len(parts) or -(-len(chosen) // MAX_SESSIONS),
+        first=parts[0] if parts else MAX_SESSIONS,
+        until=f" (hết tuần, tới slot_id {slots[parts[0] - 1]['slot_id']})" if parts else '')
+
+
 def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
     """The chosen slots as one calendar_add draft, after checking they came from the latest search, are still ahead,
-    do not overlap each other, and are still free in the same calendars."""
+    do not overlap each other, and are still free in the same calendars. Sessions of the plan the chat showed last take
+    their titles from its table when the model gave them one common name, and the card says what is left (plan_rows)."""
+    context.scratch.pop(plan_rows.NOTE, None)
     count = len(args.chosen())
     if count > MAX_SESSIONS:
-        raise ToolRetry(TOO_MANY_SESSIONS.format(limit=MAX_SESSIONS, count=count, drafts=-(-count // MAX_SESSIONS)))
+        raise ToolRetry(_too_many(args.chosen(), context.scratch.get('slots', {})))
     zone = context.now.tzinfo
     span = lambda item: (datetime.fromisoformat(item['day'] + 'T' + item['start']).replace(tzinfo=zone),
                          datetime.fromisoformat(item['day'] + 'T' + item['end']).replace(tzinfo=zone))
@@ -191,10 +205,20 @@ def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
                 raise ValueError('Khoảng trống vừa thay đổi; cần tìm lại trước khi lập bảng.')
     except Exception as exc:
         raise ToolStop(SLOT_CHANGED) from exc
+    words = {slot_id: args.words(slot_id) for slot_id in args.chosen()}
+    text = memory_context.latest_plan()
+    if text:
+        rows = plan_rows.read(text, context.now)
+        chosen = plan_rows.drafted(rows, slots)
+        one_name = len({title for title, _ in words.values()}) == 1
+        if len(chosen) > 1 and one_name and not plan_rows.OWN_NAME.search(context.goal):
+            words = {slot_id: (row.title or words[slot_id][0], words[slot_id][1]) for slot_id, row in chosen.items()}
+        if note := plan_rows.left_note(rows, chosen):
+            context.scratch[plan_rows.NOTE] = note
     intent = Intent(action='calendar_add', continuation=False, calendar_provider=args.calendar_provider,
                     events=[{'title': title, 'notes': description, 'day': slot['day'], 'start': slot['start'],
                              'end': slot['end'], 'room': args.room, 'reminder_minutes': args.reminder_minutes}
-                            for slot, (title, description) in zip(slots, map(args.words, args.chosen()))])
+                            for slot, (title, description) in zip(slots, words.values())])
     return Draft(intent, {'slots': slots})
 
 

@@ -64,13 +64,16 @@ Trong chat của app, bước 5 dùng `draft_calendar` (tool của vòng agent, 
 - `finish`; câu trả lời mở đầu đúng dòng `## Kế hoạch học tập`, rồi bảng `Ngày | Giờ | Phần | Việc làm | Tự kiểm tra`. Buổi dự phòng là một dòng trong bảng, ở đúng ngày giờ của nó, cột Phần ghi "Dự phòng", Việc làm ghi "bù buổi lỡ hoặc phần còn yếu". Khung theo tuần thì bảng `Tuần | Mục tiêu | Việc làm | Tự kiểm tra`.
 - Cột Ngày chép từ `day` của khoảng trống (2027-01-01 → `T6 01/01`), không tự tính. Trước khi viết, kiểm từng tuần: có đúng một dòng dự phòng, đứng sau các buổi học.
 - Dưới bảng: tổng giờ học (không tính buổi dự phòng), các giả định đã đặt (tách khỏi điều sinh viên đã nói). Cuối cùng hỏi sinh viên muốn sửa gì.
-- Sinh viên góp ý: chỉ sửa phần được yêu cầu, giữ nguyên các buổi khác, hiện lại đủ bảng.
+- Sinh viên góp ý: chỉ sửa phần được yêu cầu, giữ nguyên các buổi khác, hiện lại đủ bảng theo thứ tự ngày.
+- Dời buổi sang ngày hay giờ khác thì tìm lại một lần với đúng tham số của bước 2 và `weekdays` để trống, để thấy đủ mọi ngày trong tuần. Không tìm riêng một thứ: kết quả lọc theo thứ không nói gì về các thứ khác, và giờ đang có trong bảng vừa hiện vẫn là giờ trống.
+- Yêu cầu sửa chiếm chỗ của buổi dự phòng (dồn T6 sang T7, mà T7 đang là dự phòng): mỗi ngày giờ chỉ chứa MỘT buổi, nên buổi học lấy T7 còn buổi dự phòng của tuần đó sang khoảng trống khác sau các buổi học, thường là CN. Mỗi tuần thành: `T7 09/01 | … | Ôn tuần 2`, rồi `CN 10/01 | … | Dự phòng`. Nói rõ đã dời dự phòng và tuần không còn ngày nghỉ. Không còn khoảng nào: viết thẳng "các tuần này không còn buổi dự phòng", hỏi có muốn bớt một buổi học không.
+- Trước khi viết bảng đã sửa, kiểm từng tuần: không có hai dòng cùng ngày giờ, còn dòng "Dự phòng" hay không. Chỉ viết MỘT bảng, và lời giải thích phải khớp với bảng đó.
 - Không nêu tín chỉ, điều kiện học phần hay quy chế từ trí nhớ: sinh viên hỏi điều đó thì là việc của skill `student-qa`.
 
 ## Bước 5. Tạo nháp lịch và lưu
 
 - Chỉ khi sinh viên đồng ý và muốn đưa vào lịch. Gọi lại `mcp__calendar__find_free_slots` với ĐÚNG tham số của bước 2 (`slot_id` chỉ dùng được trong lượt vừa tìm), rồi `draft_calendar` với `sessions`: mỗi buổi `slot_id` (dạng `2027-01-05T19:00`), `title` = "[Phần] – [Việc làm]", `description` nếu cần. Buổi dự phòng chỉ đưa vào nháp khi sinh viên muốn giữ chỗ.
-- Một bản tối đa 14 buổi. Nhiều hơn thì chia theo tuần, mỗi lượt một bản; báo có bao nhiêu bản, đang ở bản mấy. Bản trước lưu xong, sinh viên nhắn tiếp thì lập bản sau.
+- Một bản tối đa 14 buổi. Nhiều hơn thì chia theo tuần trọn vẹn, mỗi lượt một bản; thẻ tự ghi còn mấy buổi chưa lập. Bản trước lưu xong, sinh viên nhắn tiếp thì lập bản sau.
 - Buổi ở giờ sinh viên tự nêu, không có trong kết quả tìm: `mcp__calendar__draft_calendar_change` (`operation=add`, mỗi mục trong `events` có `title`, `notes`, `day`, `start`, `end`). Client ngoài app dùng tool này cho mọi buổi.
 - Không tool nào tự lưu: lịch chỉ lưu khi sinh viên bấm «Cho phép một lần» trên thẻ. Không nói đã lưu khi chưa có biên nhận.
 

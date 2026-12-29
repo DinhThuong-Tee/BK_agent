@@ -65,7 +65,7 @@ Trong chat của app, bước 5 dùng `draft_calendar` (tool của vòng agent, 
 ## Bước 5. Tạo nháp lịch và lưu
 
 - Chỉ khi sinh viên đồng ý kế hoạch. Gọi lại `mcp__calendar__find_free_slots` với ĐÚNG tham số của bước 2 (`slot_id` chỉ dùng được trong lượt vừa tìm), rồi `draft_calendar` với `sessions`: mỗi buổi `slot_id` (dạng `2027-01-05T19:00`), `title` = "[Môn] – [Nội dung] ([Loại])", `description` nếu cần.
-- Một bản tối đa 14 buổi. Nhiều hơn thì chia theo tuần, mỗi lượt một bản; báo có bao nhiêu bản, đang ở bản mấy. Bản trước lưu xong, sinh viên nhắn tiếp thì lập bản sau.
+- Một bản tối đa 14 buổi. Nhiều hơn thì chia theo tuần trọn vẹn, mỗi lượt một bản; thẻ tự ghi còn mấy buổi chưa lập. Bản trước lưu xong, sinh viên nhắn tiếp thì lập bản sau.
 - Buổi ở giờ sinh viên tự nêu, không có trong kết quả tìm: `mcp__calendar__draft_calendar_change` (`operation=add`, mỗi mục trong `events` có `title`, `notes`, `day`, `start`, `end`). Client ngoài app dùng tool này cho mọi buổi.
 - Không tool nào tự lưu: lịch chỉ lưu khi sinh viên bấm «Cho phép một lần» trên thẻ. Không nói đã lưu khi chưa có biên nhận.
 
