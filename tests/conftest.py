@@ -186,6 +186,15 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
     monkeypatch.setattr(calendar_store, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    # No work folder, whatever the owner chose, and no file into the real Recycle Bin. A temp folder sits in AppData, which
+    # is closed: tests/files/test_folder.py checks the real list.
+    from app.core import file_changes, recycle_bin
+    from mcp_servers.services.work_folder import folder as work_folder
+    monkeypatch.setattr(work_folder, "SETTING", data / "work-folder.json")
+    monkeypatch.setattr(work_folder, "closed", lambda: [])
+    monkeypatch.setattr(work_folder, "profiles", lambda: [])
+    monkeypatch.setattr(file_changes, "KEPT", data / "file-changes")
+    monkeypatch.setattr(recycle_bin, "recycle", lambda path: False)  # then the file is just removed
     # Route images go to a temporary folder, and the app's start does not clean any folder: its thread could outlive
     # these patches. tests/wayfinding/test_image_cleanup.py runs the cleanup itself.
     from mcp_servers.services.wayfinding import render

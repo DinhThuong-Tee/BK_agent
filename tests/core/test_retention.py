@@ -87,7 +87,7 @@ def test_a_failed_purge_does_not_stop_the_rest(root, monkeypatch):
     monkeypatch.setattr(chat_store, "purge_attachments", boom)
     old = staging(data, "ollama", ".install-abc", 3)
     done = retention.cleanup(now=NOW, log_dir=logs, data_dir=data)
-    assert done == {"query_log_rotated": False, "attachments": 0, "staging": 1} and not old.exists()
+    assert done == {"query_log_rotated": False, "attachments": 0, "staging": 1, "file_changes": 0} and not old.exists()
 
 
 def test_only_old_interrupted_install_folders_are_removed(root):

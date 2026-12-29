@@ -27,6 +27,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
 from mcp_servers.server import create_app
+from mcp_servers.services.work_folder import folder as work_folder
 from app.skill_runtime.academic_registration import qldt_portal
 from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.timetable_lookup import portal_timetable
@@ -97,7 +98,14 @@ CASES = {
     "search_regulations": (lambda: {"query": "điều kiện tốt nghiệp"}, {"query": ""}, "INVALID_INPUT"),
     "get_source_document": (lambda: {"source": "SOURCE"}, {"source": "kb_khong_co.md"}, "NOT_FOUND"),
     "list_request_templates": (lambda: {}, {"x": 1}, "INVALID_INPUT"),
+    "list_files": (lambda: {}, {"folder": "../khac"}, "INVALID_INPUT"),
+    "search_files": (lambda: {"text": "chuỗi"}, {"text": ""}, "INVALID_INPUT"),
+    "read_file": (lambda: {"path": "ghi-chu.md"}, {"path": "khong-co.md"}, "INVALID_INPUT"),
+    "draft_file_changes": (lambda: {"summary": "Xóa", "changes": [{"path": "ghi-chu.md", "action": "delete"}]},
+                           {"summary": "Xóa", "changes": []}, "INVALID_INPUT"),
 }
+# Only the app's chat, with its card, writes to the work folder (app/core/agent/file_tools.py): refused here at any time.
+IN_CHAT_ONLY = {"draft_file_changes"}
 
 
 def test_the_tables_cover_every_tool() -> None:
@@ -114,6 +122,10 @@ def app_client(monkeypatch):
 
 
 def _server(tmp_path, transport: httpx.MockTransport) -> TestClient:
+    folder = tmp_path / "Giải tích"
+    folder.mkdir()
+    (folder / "ghi-chu.md").write_text("Chuỗi Taylor", encoding="utf-8")
+    work_folder.choose(folder)
     config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results",
                      switches_file=server_link.SWITCHES, app_key=server_link.KEY)
     return TestClient(create_app(config, REGISTRY, AppClient("http://127.0.0.1:8000", 30, transport=transport)))
@@ -185,7 +197,10 @@ def test_every_tool_works_once_and_fails_once_as_meant(server, app_client) -> No
             tool = REGISTRY.tools[name].manifest
             result = (call_approving(server, app_client, name, arguments) if tool.approval == "draft"
                       else call(server, name, arguments))
-            assert result["isError"] is False, (name, result["content"][0]["text"][:300])
+            if name in IN_CHAT_ONLY:
+                assert "error_code: PERMISSION_DENIED" in result["content"][0]["text"], name
+            else:
+                assert result["isError"] is False, (name, result["content"][0]["text"][:300])
             failed = call(server, name, _fill(_value(bad), names))
             assert failed["isError"] is True, (name, failed)
             assert f"error_code: {code}" in failed["content"][0]["text"], (name, failed["content"][0]["text"][:300])
@@ -203,7 +218,9 @@ def test_with_the_app_down_app_tools_say_upstream_error_and_local_ones_work(tmp_
             if name == "ocr_image":
                 continue  # local, and reading an image is already covered above
             result = call(client, name, arguments)
-            if manifest.runs == "app":
+            if name in IN_CHAT_ONLY:
+                assert "error_code: PERMISSION_DENIED" in result["content"][0]["text"], name
+            elif manifest.runs == "app":
                 assert result["isError"] is True, name
                 assert "error_code: UPSTREAM_ERROR" in result["content"][0]["text"], (name, result["content"][0]["text"])
             else:

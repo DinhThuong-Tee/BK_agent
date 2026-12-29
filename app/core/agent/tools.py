@@ -31,7 +31,7 @@ from app import chat_store
 from app.core import guardrails
 from app.core.memory import skill_lessons
 from app.core.memory import store as memory_store
-from app.core.agent import mcp_discovery, mcp_tools
+from app.core.agent import file_tools, mcp_discovery, mcp_tools
 from app.core.agent import questions as agent_questions
 from app.core.memory import tool as memory_tool
 from app.core.skills import bridge as skill_bridge
@@ -111,6 +111,7 @@ def skill_tools() -> dict:
         offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
     offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
     offered.update(mcp_discovery.tools())  # nothing unless MCP_DISCOVERY=true
+    offered.update(file_tools.tools())  # nothing until the student chose a work folder
     clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
     if clash:
         raise RuntimeError(f'skill agent tools reuse engine tool names: {sorted(clash)}')
@@ -150,15 +151,25 @@ def asks_first(name: str) -> dict | None:
     """A tool that runs only after the student's «Cho phép một lần» for the call (mcp_tools.py): where it goes."""
     if skill_tool(name) is None:
         return None
-    return mcp_discovery.ASKS if name == mcp_discovery.CONNECT else mcp_tools.asks_first(name)
+    own = {mcp_discovery.CONNECT: mcp_discovery.ASKS, file_tools.WRITE: file_tools.ASKS}.get(name)
+    return own or mcp_tools.asks_first(name)
 
 
 def check_call(name: str, arguments: dict, run: dict) -> dict:
     """What the card of a tool that asks first shows (calls.ask); ToolRetry for arguments the tool would refuse."""
     if name == mcp_discovery.CONNECT:  # the server it connects to is one the run found
         return mcp_discovery.target(arguments, run.get('scratch') or {})
+    if name == file_tools.WRITE:
+        return file_tools.target(arguments, run.setdefault('scratch', {}))
     mcp_tools.check(name, arguments)
     return mcp_tools.asks_first(name)
+
+
+def decision_limits(tokens: int, seconds: float) -> tuple[int, float]:
+    """The most tokens and seconds of one decision: more while it may carry the new text of files."""
+    if not file_tools.enabled():
+        return tokens, seconds
+    return max(tokens, file_tools.DECISION_TOKENS), max(seconds, file_tools.DECISION_SECONDS)
 
 
 def find(name: str) -> Tool | None:

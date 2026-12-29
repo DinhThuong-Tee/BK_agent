@@ -24,6 +24,7 @@ thêm) vẫn ở [mcp_servers.md](mcp_servers.md) cho tới khi đợt chuyển 
 | S14 | Endpoint riêng | Có: `POST /mcp/<server con>` chỉ liệt kê và chỉ gọi tool của server con đó (`initialize` trả tên và lời dẫn của server con); `POST /mcp` vẫn có mọi tool. Trang MCP chép lệnh `claude mcp add --transport http <server con> http://127.0.0.1:8001/mcp/<server con>` cho từng server con, nên tên trong Claude Code khớp `SKILL.md`. Sinh viên không được tạo server trùng tên server con |
 | S15 | Agent ngoài kết nối thì dùng dữ liệu của ai? (chủ dự án, 2026-12-25) | Của chính người dùng của agent đó: chỉ dùng code của tool. Tool chia ba nhóm bằng nhãn `data` (`shared`, `caller`, `owner`), thiếu nhãn là `owner`; nhóm `owner` bị chặn với mọi agent ngoài dù công tắc đang bật (`mcp_servers/DECISIONS.md` D32) |
 | S16 | Agent ngoài đọc điểm trên cổng trường? (chủ dự án, 2026-12-25) | Được, bằng cửa sổ Chrome mới do BK-Agent mở để người dùng của hệ thống kia tự đăng nhập; không dùng phiên hay dữ liệu của BK-Agent (D33) |
+| S17 | Tệp trên máy của sinh viên (`docs/packaging_plan.md` 8g, 2026-12-29) | Server con thứ 8 `files`: `list_files`, `search_files`, `read_file`, `draft_file_changes`, chỉ trong thư mục sinh viên đã chọn; nhãn `owner` nên agent ngoài không dùng được ([work_folder.md](work_folder.md), `mcp_servers/DECISIONS.md` D35) |
 | S10 | `ocr_image` nhận ảnh tới 5 MB (base64 khoảng 7 MB), quá trần tham số 256 KB của server | Tool khai báo `max_input_bytes` riêng trong `tool.yaml`, không vượt `max_tool_input_bytes` = 8.000.000; thân HTTP được nhận tới trần lớn nhất của các tool cộng 4096 byte phong bì, mỗi tool tự kiểm trần của mình (bước 4e) |
 
 Hai mặc định Claude đề xuất, chưa được trả lời riêng, áp dụng cho tới khi chủ dự án đổi: server sinh viên thêm trên
@@ -50,7 +51,7 @@ mcp_servers/
   server.py                 # python -X utf8 -m mcp_servers.server → 127.0.0.1:8001
   core/  config errors logging sandbox registry executor jobs upstream protocol
   api/   health (/healthz, /readyz) metrics (/metrics) jobs (/jobs/{id})
-  servers.yaml              # 7 server con (S11–S14): tiêu đề, mô tả; công tắc ở data/mcp-switches.json (D34)
+  servers.yaml              # 8 server con (S11–S14, S17): tiêu đề, mô tả; công tắc ở data/mcp-switches.json (D34)
   tools/_template/          # *.tmpl, scripts/new_tool.py chép ra
   tools/<server con>/<tool>/  # tool.yaml, handler.py, __init__.py, tests/
   services/<miền>/          # logic thuần chuyển từ skills/*/scripts (wayfinding, study_profile, timetable_lookup)

@@ -332,8 +332,8 @@ mặc định bật; test chạy với cờ tắt). Đọc sau cùng.
 
 MCP trả lời câu hỏi: "làm sao một agent bất kỳ (kể cả Claude Code) dùng được công cụ của mình?"
 
-- 37 công cụ, chia **7 server con** theo chủ đề: `academic`, `profile`, `timetable`, `calendar`, `campus`,
-  `documents`, `system`.
+- 41 công cụ, chia **8 server con** theo chủ đề: `academic`, `profile`, `timetable`, `calendar`, `campus`,
+  `documents`, `files` (thư mục làm việc, [work_folder.md](work_folder.md)), `system`.
 - Mỗi công cụ một thư mục: `tool.yaml` (khai báo: mô tả, schema đầu vào và đầu ra, thời hạn) và `handler.py` (code).
 - `mcp_servers/core/executor.py` chạy mọi lời gọi theo cùng một dây chuyền: kiểm đầu vào → kiểm công tắc quyền → giới
   hạn số lời gọi cùng lúc → chạy có thời hạn → kiểm đầu ra → trả mã lỗi chuẩn.

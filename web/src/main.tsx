@@ -21,6 +21,8 @@ import "./styles/bk-ui.css";
 import "./styles/bk-extras.css";
 // Danh sách nơi cung cấp model và màn hình lần đầu: dùng lại các lớp .model-* ở trên.
 import "./styles/setup.css";
+// Thư mục làm việc: thẻ thay đổi tệp trong chat và trang cài đặt.
+import "./styles/work-folder.css";
 
 installDesktopLinks();  // no-op outside the BK-Agent desktop window
 

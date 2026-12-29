@@ -1,10 +1,11 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only seven things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
+Only eight things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
 address the shell serves there), save a text file the page offers for download (the form draft
 .txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), save a file a
 skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), save a copy of the student's data
-(the page «Ứng dụng»), and the buttons of the window that says the app did not start (desktop/trouble.py). Every argument
+(the page «Ứng dụng»), choose the agent's work folder in Windows' own dialog (app/core/folder_picker.py; it takes no path from
+the page), and the buttons of the window that says the app did not start (desktop/trouble.py). Every argument
 comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
 path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
 """
@@ -104,6 +105,15 @@ class DesktopApi:
             log.exception("Desktop: could not open a link outside the window")
             return False
 
+    def pick_folder(self) -> dict:
+        """Ask for the work folder and keep it: {"path", "error"}; both empty when cancelled."""
+        from app.core import folder_picker
+
+        try:
+            return folder_picker.pick()
+        except folder_picker.Unavailable as failure:
+            return {"path": "", "error": str(failure)}
+
     def save_text(self, name: str, text: str) -> str:
         """Ask where to save, then write ``text`` as UTF-8. Returns the path, or "" when cancelled or refused."""
         if not isinstance(text, str) or len(text) > MAX_TEXT or self._ask_save_path is None:
@@ -196,6 +206,20 @@ def _file_types(name: str) -> tuple[str, ...]:
     kind = ("Tệp nén (*.zip)" if lower.endswith(".zip") else "Tệp lịch (*.ics)" if lower.endswith(".ics")
             else "Tệp văn bản (*.txt)")
     return (kind, "Tất cả tệp (*.*)")
+
+
+def folder_dialog(window, come_forward: Callable[[], None]) -> Callable[[], str | None]:
+    """The native folder dialog, as ``folder_picker`` expects it. The window comes to the front first: the student may
+    have asked from a browser tab."""
+    def ask() -> str | None:
+        import webview
+
+        come_forward()
+        chosen = window.create_file_dialog(webview.FileDialog.FOLDER)
+        if not chosen:
+            return None
+        return chosen if isinstance(chosen, str) else chosen[0]
+    return ask
 
 
 def save_dialog(window) -> Callable[[str], str | None]:

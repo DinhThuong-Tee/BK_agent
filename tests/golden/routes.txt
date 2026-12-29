@@ -23,6 +23,7 @@ GET /projects/{project_id}
 GET /redoc
 GET /requests
 GET /settings/app
+GET /settings/folder
 GET /settings/models
 GET /settings/personal
 GET /skills
@@ -67,6 +68,7 @@ GET /v1/student-requests/mail/status
 GET /v1/student-requests/mail/{provider_id}/callback
 GET /v1/updates
 GET /v1/wayfinding/image/{image}
+GET /v1/work-folder
 GET /welcome
 PATCH /v1/chat/sessions/{session_id}
 PATCH /v1/projects/{project_id}
@@ -156,6 +158,9 @@ POST /v1/tools/wayfinding/get_directions
 POST /v1/tools/wayfinding/next_class
 POST /v1/updates/check
 POST /v1/updates/install
+POST /v1/work-folder/changes/{change_id}/undo
+POST /v1/work-folder/choose
+POST /v1/work-folder/clear
 PUT /v1/mcp/server/switches/{server}
 PUT /v1/mcp/servers/{name}
 PUT /v1/mcp/servers/{name}/tools/{tool}

@@ -10,7 +10,7 @@ Việc dọn chạy nền, lúc app khởi động và sau đó mỗi giờ, tro
 bằng `background_jobs.add`):
 
 - `app/core/retention.py` (`run_due` → `cleanup`): xoay vòng `logs/query.log`, xóa chữ tệp đính kèm đã hết hạn và
-  xóa thư mục cài dở đã cũ;
+  xóa thư mục cài dở đã cũ, xóa bản cũ của tệp đã sửa trong thư mục làm việc khi quá hạn;
 - `app/skill_runtime/wayfinding/image_cleanup.py`: dọn ảnh dẫn đường.
 
 Mỗi bước dọn mà lỗi chỉ được ghi log rồi bỏ qua; nó không làm app dừng và không chặn các bước dọn khác.
@@ -26,7 +26,7 @@ sinh viên mới xóa được, trên giao diện của app hoặc khi chọn «
 - **Khóa và token:** `model-keys.bin`, `google-calendar-token.bin`, `student-mail-*-token.bin`,
   các tệp `*-client.json`, `client_secret_*.json`, và hồ sơ trình duyệt `webview/`, `hust-browser/`,
   `hust-browser-msedge/` (giữ cookie đăng nhập).
-- **Cài đặt:** `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`, `ports.json` (hai cổng
+- **Cài đặt:** `work-folder.json` (thư mục làm việc đang chọn), `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`, `ports.json` (hai cổng
   bản đóng gói đang dùng; bản chạy từ repo không có tệp này),
   và bộ nhớ `memories/USER.md` / `memories/MEMORY.md`.
 - **Lịch sử chat:** các tin nhắn, bản tóm tắt và chỉ mục tìm kiếm trong `chat.sqlite3`. Chúng chỉ mất khi sinh viên
@@ -49,6 +49,7 @@ vừa thêm.
 | Ảnh dẫn đường | `data/wayfinding/out/*.png` (`mcp_servers/services/wayfinding/render.py`) | 19 ảnh, 6,4 MB | Đã có | Xóa ảnh hơn 30 ngày không được mở (`WAYFINDING_IMAGE_MAX_DAYS`). Khi thư mục vượt 100 MB (`WAYFINDING_IMAGE_MAX_MB`), xóa ảnh cũ nhất trước. Giữ: ảnh mà câu trả lời trong 24 giờ qua còn trỏ tới, ảnh nền, ảnh mới vẽ trong 10 phút. Xóa tệp `.tmp` cũ hơn 1 giờ. |
 | Receipt yêu cầu chat | Bảng `receipts` trong `chat.sqlite3` | 171 dòng | Đã có | Xóa sau 30 ngày (`chat_store.prune_receipts`, tối đa mỗi giờ một lần). |
 | Thư mục cài dở | `data/ollama/.install-*`, `data/python-wasi/python-wasi-*` | Không có | Chỉ dọn khi lần cài kết thúc bình thường | **Mới:** xóa thư mục cũ hơn 24 giờ (`retention.remove_stale_staging`). Thư mục đó chỉ còn lại khi tiến trình bị ngắt giữa lúc cài. |
+| Bản cũ của tệp đã sửa trong thư mục làm việc | `data/file-changes/<id>/` (`app/core/file_changes.py`) | Chưa có | Chưa có tính năng này | Để hoàn tác ([work_folder.md](work_folder.md)). Giữ 30 ngày và tối đa 50 bộ mới nhất (`file_changes.cleanup`). Tệp trong thư mục của sinh viên không bao giờ bị dọn. |
 | Mail đã gửi (chống gửi lặp) | `data/student-mail-sent.json` (`mail_send.py`) | Chưa có | Đã có | Chỉ giữ dấu băm của mail gửi trong 24 giờ qua. |
 | Bộ nhớ: chờ duyệt | `data/memories/pending.json` | Vài trăm byte | Đã có | Tối đa 50 mục. |
 | Bộ nhớ: dreaming | `memories/DREAMS.md`, `memories/dreams/` | Vài chục KB | Đã có | Nhật ký giữ 30 đoạn; bản sao `MEMORY.md` giữ 7 bản (`memory/dreaming.py`). |

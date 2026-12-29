@@ -14,6 +14,7 @@ const GoogleSetupPage = lazy(() => import("./pages/GoogleSetupPage").then(m => (
 const ModelSettingsPage = lazy(() => import("./pages/ModelSettingsPage").then(m => ({ default: m.ModelSettingsPage })));
 const AppPage = lazy(() => import("./pages/AppPage").then(m => ({ default: m.AppPage })));
 const PersonalizationPage = lazy(() => import("./pages/PersonalizationPage").then(m => ({ default: m.PersonalizationPage })));
+const WorkFolderPage = lazy(() => import("./pages/WorkFolderPage").then(m => ({ default: m.WorkFolderPage })));
 const WelcomePage = lazy(() => import("./pages/WelcomePage").then(m => ({ default: m.WelcomePage })));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage").then(m => ({ default: m.ProjectsPage })));
 const ProjectHomePage = lazy(() => import("./pages/ProjectHomePage").then(m => ({ default: m.ProjectHomePage })));
@@ -55,6 +56,7 @@ function Pages() {
         <Route path="/settings/models" element={<ModelSettingsPage />} />
         <Route path="/settings/personal" element={<PersonalizationPage />} />
         <Route path="/settings/app" element={<AppPage />} />
+        <Route path="/settings/folder" element={<WorkFolderPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:projectId" element={<ProjectHomePage />} />
         <Route path="*" element={<NotFound />} />

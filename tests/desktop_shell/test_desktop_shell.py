@@ -230,7 +230,7 @@ def test_save_zip_writes_only_a_zip_under_a_zip_name(tmp_path):
 
 def test_bridge_exposes_only_the_page_methods():
     public = {name for name in dir(bridge.DesktopApi(ask_save_path=lambda n: None)) if not name.startswith("_")}
-    assert public == {"after_failure", "open_external", "open_web", "save_backup", "save_file", "save_text", "save_zip"}
+    assert public == {"after_failure", "open_external", "open_web", "pick_folder", "save_backup", "save_file", "save_text", "save_zip"}
 
 
 def test_the_copy_of_the_data_goes_where_the_student_chose(tmp_path, monkeypatch):

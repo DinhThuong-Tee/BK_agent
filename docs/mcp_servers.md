@@ -5,8 +5,11 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
+> **Cập nhật 2026-12-29 (D35):** thêm server con thứ 8 `files` (thư mục làm việc, [work_folder.md](work_folder.md)); agent ngoài
+> không dùng được.
+>
 > **Cập nhật 2026-12-29 (D34):** server sinh viên thêm nằm ở `user_mcp/<server>/` (trước là `mcp_servers/<server>/`), công
-> tắc «Cho agent ngoài gọi» của 7 server con lưu ở `data/mcp-switches.json` (trước là `servers.yaml`). App desktop tự chuyển
+> tắc «Cho agent ngoài gọi» của các server con lưu ở `data/mcp-switches.json` (trước là `servers.yaml`). App desktop tự chuyển
 > chỗ cũ sang chỗ mới lúc mở (`app/core/mcp/old_places.py`).
 >
 > **Cập nhật 2026-12-25 (`mcp_servers/DECISIONS.md` D32, D33):** agent ngoài chỉ dùng code của tool, không bao giờ nhận dữ

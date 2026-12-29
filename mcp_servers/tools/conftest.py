@@ -17,6 +17,11 @@ def _isolate_tool_data(tmp_path, monkeypatch):
     monkeypatch.setattr(calendar_store, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
     monkeypatch.setattr(timetable, "FOLDER", tmp_path / "tkb")  # the term's timetable files (data/tkb)
     timetable._cache.clear()
+    from mcp_servers.services.work_folder import folder
+
+    monkeypatch.setattr(folder, "SETTING", tmp_path / "work-folder.json")
+    monkeypatch.setattr(folder, "closed", lambda: [])  # a temp folder sits in AppData
+    monkeypatch.setattr(folder, "profiles", lambda: [])
 
 
 @pytest.fixture(autouse=True)

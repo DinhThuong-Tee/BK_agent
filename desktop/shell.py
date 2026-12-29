@@ -300,10 +300,10 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     except ImportError:
         message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
         return 1, ""
-    from app.core import desktop_events
+    from app.core import desktop_events, folder_picker
     from app.core.updates import opening
     from desktop import autostart, webview2
-    from desktop.bridge import DesktopApi, save_dialog
+    from desktop.bridge import DesktopApi, folder_dialog, save_dialog
     from desktop.single_instance import bring_forward
     from desktop.tray import Controller, build_icon
     from desktop.trouble import AfterFailure
@@ -344,6 +344,7 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     desktop_events.subscribe(controller.on_turn)
     desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
     desktop_events.set_opener(controller.reopen)
+    folder_picker.register(folder_dialog(window, controller.open))
 
     def failed() -> None:
         controller.failed = controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
@@ -367,6 +368,7 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
         desktop_events.unsubscribe(controller.on_turn)
         desktop_events.unsubscribe_pages(controller.show_page)
         desktop_events.set_opener(None)
+        folder_picker.register(None)
         backend.stop()
         server_link.stop()
         tray.stop()

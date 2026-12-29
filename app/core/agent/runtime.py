@@ -217,12 +217,13 @@ def decide(context, timeout, response_observer=None):
     prompt = system_prompt.build_decision_prompt()
     model = llm.intent_models(settings)[0]
     options = llm.thinking_options(model, settings)
+    max_tokens, _ = agent_tools.decision_limits(DECISION_TOKENS, 0)
     user = json.dumps(redact_user_data(context), ensure_ascii=False)
     messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': user}]
     tokens = 0
     for last_try in (False, True):  # a JSON the schema rejects is sent back once, with what was wrong in it
         with tracing.naming('agent-decide'):
-            response = client.chat.completions.create(model=model, temperature=0, max_tokens=DECISION_TOKENS,
+            response = client.chat.completions.create(model=model, temperature=0, max_tokens=max_tokens,
                 response_format={'type': 'json_object'}, messages=messages, **options)
         tokens += used_tokens(response, prompt, user)
         if response.choices[0].finish_reason == 'length':
@@ -334,7 +335,7 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
     _answered_question(state, work, now, persist, user_text)
     try:
         result = _loop(agent, work, state, session, now, image_text, started, persist, seen, tool_trace)
-        return run_end.with_held_memory(work, result, persist)
+        return run_end.with_written_files(work, run_end.with_held_memory(work, result, persist), persist)
     finally:
         tool_trace[0].end()
 
@@ -480,6 +481,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
     max_steps, max_seconds = limits()
     max_tokens = token_limit()
     least = MIN_DECISION_SECONDS
+    _, longest_wait = agent_tools.decision_limits(0, settings.intent_timeout_seconds)
 
     def stopped(used_up: str, nothing_read: str = ''):
         return run_end.at_limit(work, state, image_text, now, persist, used_up, nothing_read or (
@@ -512,7 +514,7 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
                    _main_context(work, state, image_text, turn, max_steps - step))
         try:
             decision = (Decision(tool='finish') if finish_now else
-                        progress.interruptible(lambda: decide(context, min(settings.intent_timeout_seconds, remaining))))
+                        progress.interruptible(lambda: decide(context, min(longest_wait, remaining))))
         except Exception as exc:
             work['status'] = 'interrupted'
             work['failure_type'] = type(exc).__name__

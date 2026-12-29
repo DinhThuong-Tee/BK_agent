@@ -44,6 +44,7 @@ def web_home() -> Response:
 @router.get("/connections", include_in_schema=False)
 @router.get("/connections/google", include_in_schema=False)
 @router.get("/projects", include_in_schema=False)
+@router.get("/settings/folder", include_in_schema=False)
 @router.get("/settings/models", include_in_schema=False)
 @router.get("/settings/personal", include_in_schema=False)
 @router.get("/settings/app", include_in_schema=False)

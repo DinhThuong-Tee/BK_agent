@@ -5,7 +5,7 @@ import type { Turn } from "./Message";
 
 const ATTACHMENT = /\n\[Tệp: [^\n]*\]$/;
 /** Cards whose buttons send a message of their own ("Cho phép một lần", an answer to a question). */
-const BUTTON_CARDS = new Set(["confirm_draft", "pending_draft", "mcp_call", "ask_user"]);
+const BUTTON_CARDS = new Set(["confirm_draft", "pending_draft", "mcp_call", "file_changes", "ask_user"]);
 const hasButtons = (payload?: ChatAnswer) => (payload?.actions ?? []).some(action => BUTTON_CARDS.has(action.type));
 
 /** The question as typed, without the "[Tệp: …]" line the page adds under it. */

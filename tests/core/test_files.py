@@ -58,6 +58,16 @@ def test_a_file_replaces_the_old_one_and_a_folder_never_does(tmp_path):
         files.put_in_place(tmp_path / "one", tmp_path / "two")
 
 
+def test_a_new_file_never_goes_over_one_that_appeared(tmp_path):
+    (tmp_path / "new").write_text("new")
+    (tmp_path / "there").write_text("student's")
+    with pytest.raises(FileExistsError):
+        files.put_in_place(tmp_path / "new", tmp_path / "there", new=True)
+    assert (tmp_path / "there").read_text() == "student's"
+    files.put_in_place(tmp_path / "new", tmp_path / "free", new=True)
+    assert (tmp_path / "free").read_text() == "new"
+
+
 def test_every_rename_of_the_app_waits():
     own = {"app/core/files.py", "app/skill_runtime/custom_skills/sandbox_worker.py"}  # the worker imports no app module
     found = [path.relative_to(ROOT).as_posix() for folder in ("app", "desktop", "mcp_servers") for path in (ROOT / folder).rglob("*.py")

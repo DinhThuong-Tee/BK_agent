@@ -111,7 +111,7 @@ class Data(BaseModel):
     copies: list[Copy]
 
 
-class Chosen(BaseModel):
+class ChosenCopy(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
 
@@ -180,7 +180,7 @@ async def upload_copy(request: Request) -> Copy:
 
 
 @router.post("/v1/data/restore", dependencies=[Depends(require_page_click)], status_code=202)
-def restore_data(chosen: Chosen) -> None:
+def restore_data(chosen: ChosenCopy) -> None:
     _nothing_runs()
     if chosen.name not in {copy.name for copy in (*backup.copies(), backup.UPLOADED)}:
         raise HTTPException(404, "Không còn bản sao lưu này.")

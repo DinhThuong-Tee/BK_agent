@@ -39,9 +39,13 @@ def unsubscribe(listener: Listener) -> None:
             _listeners.remove(listener)
 
 
+_ASKS = {"confirm_draft", "mcp_call", "file_changes"}
+
+
 def needs_approval(actions: Iterable[dict] | None) -> bool:
-    """A final answer that carries a draft the student must confirm (Xác nhận / Hủy)."""
-    return any(isinstance(action, dict) and action.get("type") == "confirm_draft" for action in actions or ())
+    """A final answer that carries a draft the student must confirm (Xác nhận / Hủy), or a call or changes to files that wait
+    for «Cho phép một lần» (ten minutes)."""
+    return any(isinstance(action, dict) and action.get("type") in _ASKS for action in actions or ())
 
 
 def turn_done(seconds: float, actions: Iterable[dict] | None = None) -> None:

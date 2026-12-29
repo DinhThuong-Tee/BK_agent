@@ -31,6 +31,8 @@ def ask(work: dict, tool: str, arguments: dict, target: dict, description: str, 
     call = {'id': str(uuid4()), 'nonce': secrets.token_hex(32), 'tool': tool, 'arguments': arguments,
             'expires_at': (now + TTL).isoformat()}
     work['call'] = call
+    if target.get('card'):  # a card of its own: the changed lines of the student's files (agent/file_tools.py)
+        return {**target['card'], 'call_id': call['id'], 'nonce': call['nonce'], 'expires_at': call['expires_at']}
     card = {'type': 'mcp_call', 'call_id': call['id'], 'nonce': call['nonce'], 'server': target['server'],
             'server_title': target['server_title'], 'tool': target['tool'],
             'description': target.get('description', description)[:1200],
@@ -39,6 +41,8 @@ def ask(work: dict, tool: str, arguments: dict, target: dict, description: str, 
 
 
 def text(target: dict) -> str:
+    if target.get('text'):
+        return target['text']
     if target.get('connects'):
         return (f"Mình chưa có tool nào làm được việc này, nhưng tìm thấy MCP server «{target['server_title']}» "
                 f"({target['where']}) trên MCP Registry. Đây là server của người lạ, app không kiểm chứng được. Chưa gửi gì: "

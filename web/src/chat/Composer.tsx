@@ -4,6 +4,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import { Icons } from "../layout/icons";
 import { onMenuKey, useMenu } from "../layout/menu";
 import { showToast } from "../layout/popup";
+import { folderName, pickWorkFolder, useWorkFolder } from "../setup/workFolder";
 import { unsentText } from "./session";
 
 /** Work to ask for: each puts the start of a request in the box. The "+" menu lists them all, the home page the first
@@ -62,6 +63,12 @@ export const Composer = forwardRef<ComposerHandle, {
   const input = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const inProject = Boolean(projectId);
+  const work = useWorkFolder();
+  const chooseFolder = () => {
+    tasks.close();
+    pickWorkFolder().then(chosen => { if (chosen) showToast("Đã chọn thư mục làm việc. Bạn nhờ BK-Agent đọc hay sửa tệp trong đó được rồi.", "success"); })
+      .catch((cause: Error) => showToast(cause.message, "error"));
+  };
 
   const typedNow = useRef(text);
   typedNow.current = text;
@@ -225,12 +232,23 @@ export const Composer = forwardRef<ComposerHandle, {
               <span aria-hidden="true">{Icons.upload}</span>
               <span>Thêm ảnh &amp; tệp<small>PDF, Word, PowerPoint tối đa 20 MB · {inProject ? "Excel, TXT, CSV, MD tối đa 20 MB · ảnh 8 MB" : "ảnh, Excel, TXT, CSV, MD tối đa 8 MB"}</small></span>
             </button>
+            {!inProject && work?.can_choose && (
+              <button type="button" role="menuitem" onClick={chooseFolder}>
+                <span aria-hidden="true">{Icons.folder}</span>
+                <span>{work.folder ? "Đổi thư mục làm việc" : "Chọn thư mục làm việc"}<small>BK-Agent đọc tệp trong đó; sửa tệp thì hỏi bạn từng lần</small></span>
+              </button>
+            )}
           </div>
         </div>
         <button type="button" className="composer-icon" aria-label="Đính kèm ảnh hoặc tệp" title="Đính kèm ảnh/tệp (hoặc kéo thả vào khung chat, dán bằng Ctrl+V)"
                 disabled={busy} onClick={() => picker.current?.click()}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15.5 9.5-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.2 1.2 0 0 1-1.7-1.7l5.4-5.4" /></svg>
         </button>
+        {!inProject && work?.folder && (
+          <a className={`composer-folder${work.problem ? " is-gone" : ""}`} href="/settings/folder" title={work.problem ?? `Thư mục làm việc: ${work.folder}`}>
+            {Icons.folder}<span>{folderName(work.folder)}</span>
+          </a>
+        )}
         <p className="composer-note">BK-Agent có thể nhầm. Hãy kiểm tra nguồn trích dẫn trước khi làm thủ tục.</p>
         {modelPicker ?? <span className="composer-hint" title="Hệ thống tự chọn cách tra cứu phù hợp">{inProject ? "Trợ lý học tập trong dự án" : "BK-Agent · Tự động"}</span>}
       </div>

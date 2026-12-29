@@ -154,6 +154,7 @@ def test_a_broken_listener_never_breaks_the_turn():
     finally:
         desktop_events.unsubscribe(broken)
     assert desktop_events.needs_approval([{"type": "pending_draft"}]) is False
+    assert all(desktop_events.needs_approval([{"type": kind}]) for kind in ("confirm_draft", "mcp_call", "file_changes"))
 
 
 # --- pause reminders -----------------------------------------------------------------------------------------------

@@ -238,6 +238,10 @@ class Skill:
     # kept reads of the earlier questions (tool, arguments, result). The answer is then written once more.
     answer_check: Callable[[str, str, list, list, Any], list[str]] | None = None
 
+    # The text of a Word, PDF, PowerPoint or Excel file, ``document_text(file name, bytes)``, for the agent's ``read_file``
+    # in the work folder (app/core/agent/file_tools.py). ToolRetry when it cannot be read. One skill declares it.
+    document_text: Callable[[str, bytes], str] | None = None
+
     @property
     def summary(self) -> str:
         """The description's first line: one sentence saying what the skill does (the rest says when to use it)."""

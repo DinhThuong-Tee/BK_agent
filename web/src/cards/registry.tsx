@@ -7,6 +7,7 @@ import { loopbackChat } from "../chat/session";
 import { startOAuth, type ConnectResult } from "../desktop";
 import { AskUserCard } from "./AskUserCard";
 import { ConfirmCard, PendingDraftNote } from "./ConfirmCard";
+import { FileChangesCard, FileChangesDoneCard } from "./FileChangesCard";
 import { ManagerCard } from "./ManagerCard";
 import { McpCallCard } from "./McpCallCard";
 import { MessageDraftCard } from "./MessageDraftCard";
@@ -89,6 +90,8 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
   file_download: { Card: FileDownload, replay: "interactive" },  // a link; the file is built when it is pressed
   mcp_call: { Card: McpCallCard, replay: "interactive" },  // replayed: shown without buttons (ctx.live false)
   ask_user: { Card: AskUserCard, replay: "interactive" },  // live while it is ctx.liveQuestion, even replayed
+  file_changes: { Card: FileChangesCard, replay: "interactive" },  // replayed: the changes without buttons
+  file_changes_done: { Card: FileChangesDoneCard, replay: "interactive" },
   timetable_options: { Card: TimetableOptionsCard, replay: "interactive" },  // everything is in the action
 };
 

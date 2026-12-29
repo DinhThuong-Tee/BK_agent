@@ -1,0 +1,37 @@
+name: search_files
+title: Tìm trong thư mục làm việc
+version: 1.0.0
+description: >
+  Tìm một chuỗi chữ trong tên tệp và nội dung các tệp chữ của thư mục làm việc; trả tên tệp, số dòng và dòng khớp. Không
+  tìm trong nội dung Word, PDF, PowerPoint, Excel. Không phải để tra quy chế hay thông tin của Trường.
+endpoint: { method: POST, path: /tools/search_files }
+handler: handler:run
+upstream: "logic: mcp_servers/services/work_folder/reading.search_files; đọc thư mục sinh viên đã chọn"
+inputSchema:
+  type: object
+  properties:
+    text: { type: string, minLength: 1, maxLength: 200, description: 'Chữ cần tìm, không phải biểu thức chính quy' }
+    folder: { type: string, maxLength: 1000, default: '', description: Chỉ tìm trong thư mục con này }
+  required: [text]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string }
+    names: { type: array, items: { type: string } }
+    lines:
+      type: array
+      items:
+        type: object
+        properties:
+          path: { type: string }
+          line: { type: integer }
+          text: { type: string }
+        required: [path, line, text]
+    note: { type: string }
+  required: [text, names, lines]
+annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+timeout_s: 30
+runs: local
+# Tệp của người dùng BK-Agent: chỉ agent của app gọi được (DECISIONS.md D32).
+data: owner

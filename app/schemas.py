@@ -410,6 +410,45 @@ class McpCallAction(BaseModel):
     connects: McpConnect | None = Field(None, description="Có khi lời gọi này kết nối một server mới do agent tìm thấy")
 
 
+class ChangedLine(BaseModel):
+    kind: Literal["same", "del", "add", "gap"]
+    text: str
+    old: int | None = Field(description="Số dòng trong tệp cũ")
+    new: int | None = Field(description="Số dòng trong tệp mới")
+
+
+class FileChangeCount(BaseModel):
+    path: str
+    action: Literal["edit", "create", "delete"]
+    added: int
+    removed: int
+
+
+class FileChange(FileChangeCount):
+    lines: list[ChangedLine] = Field(description="Mọi dòng thêm và bớt; rỗng khi xóa cả tệp")
+    size: str | None = Field(None, description="Cỡ của tệp sẽ bị xóa")
+
+
+class FileChangesAction(BaseModel):
+    """The agent asks to change files of the student's work folder (app/core/agent/file_tools.py). Nothing is written yet;
+    the card's button answers as an ``mcp_call`` card's does, with the same ``call_id`` and ``nonce``."""
+    type: Literal["file_changes"]
+    call_id: str
+    nonce: str
+    folder: str
+    summary: str
+    files: list[FileChange] = Field(min_length=1, max_length=10)
+    expires_at: str
+
+
+class FileChangesDoneAction(BaseModel):
+    """Files the agent changed after the student allowed it; «Hoàn tác» is POST /v1/work-folder/changes/{change_id}/undo."""
+    type: Literal["file_changes_done"]
+    change_id: str
+    folder: str
+    files: list[FileChangeCount]
+
+
 class AskUserAction(BaseModel):
     """The agent stopped to ask the student 1–4 questions (app/core/agent/questions.py). The card answers with a
     chat turn carrying ``ask_user`` {question_id, answers | skipped}; the run goes on with that answer as the result
@@ -424,7 +463,7 @@ ChatAction = Annotated[
     SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectGoogleAction
     | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
     | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction
-    | TimetableOptionsAction,
+    | TimetableOptionsAction | FileChangesAction | FileChangesDoneAction,
     Field(discriminator="type"),
 ]
 

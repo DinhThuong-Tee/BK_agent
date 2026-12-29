@@ -1,4 +1,4 @@
-"""The MCP page's view of the MCP server mcp_servers (app/core/mcp/server_page.py): its 37 tools from their tool.yaml,
+"""The MCP page's view of the MCP server mcp_servers (app/core/mcp/server_page.py): its 41 tools from their tool.yaml,
 grouped by their topic sub-server (mcp_servers/servers.yaml, folders tools/<server>/<tool>/; owner, 2026-12-18), its
 state from the server's own /readyz (the in-process server of tests/conftest.py), and the student's «Cho agent ngoài
 gọi» switch of each sub-server (data/mcp-switches.json, the test's own)."""
@@ -16,14 +16,14 @@ REPO = Path(__file__).resolve().parents[2] / "mcp_servers"
 FOLDERS = {path.parent.name: path.parent.parent.name for path in (REPO / "tools").glob("*/*/tool.yaml")
            if not path.parent.parent.name.startswith("_")}
 TOOLS = sorted(FOLDERS)
-SERVERS = ["academic", "profile", "timetable", "calendar", "campus", "documents", "system"]
+SERVERS = ["academic", "profile", "timetable", "calendar", "campus", "documents", "files", "system"]
 
 
 def test_the_page_lists_every_tool_of_the_server_by_sub_server():
     body = TestClient(app).get("/v1/mcp/server", headers=PAGE).json()
-    assert len(TOOLS) == 37 and [tool["name"] for tool in body["tools"]] == TOOLS
+    assert len(TOOLS) == 41 and [tool["name"] for tool in body["tools"]] == TOOLS
     assert body["name"] == "mcp_servers" and body["url"] == "http://127.0.0.1:8001/mcp"
-    assert body["status"]["running"] is True and body["status"]["served"] == 37 and body["status"]["rejected"] == []
+    assert body["status"]["running"] is True and body["status"]["served"] == 41 and body["status"]["rejected"] == []
     tools = {tool["name"]: tool for tool in body["tools"]}
     assert tools["get_gpa"]["full_name"] == "mcp__academic__get_gpa" and tools["get_gpa"]["served"] is True
     assert tools["get_gpa"]["read_only"] and tools["get_gpa"]["server"] == "academic"
@@ -47,7 +47,7 @@ def test_a_server_that_does_not_answer_is_shown_as_not_running(monkeypatch):
     monkeypatch.setattr(server_link, "readiness", lambda: None)
     body = TestClient(app).get("/v1/mcp/server", headers=PAGE).json()
     assert body["status"]["running"] is False and body["status"]["served"] == 0
-    assert len(body["tools"]) == 37 and all(tool["served"] is None for tool in body["tools"])
+    assert len(body["tools"]) == 41 and all(tool["served"] is None for tool in body["tools"])
 
 
 def test_readiness_is_none_when_the_server_is_down(monkeypatch):

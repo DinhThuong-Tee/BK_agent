@@ -2,10 +2,14 @@
   "server": "mcp_servers",
   "generated_by": "mcp_servers/scripts/build_skill_map.py",
   "shared": [
+    "draft_file_changes",
+    "list_files",
     "list_skills",
     "ping",
+    "read_file",
     "read_memory",
-    "school_week"
+    "school_week",
+    "search_files"
   ],
   "skills": {
     "academic-progress": {
@@ -811,6 +815,65 @@
       ],
       "required": [
         "query"
+      ]
+    },
+    "draft_file_changes": {
+      "full_name": "mcp__files__draft_file_changes",
+      "title": "Đề xuất sửa tệp",
+      "skills": [],
+      "runs": "local",
+      "approval": "draft",
+      "server": "files",
+      "params": [
+        "changes",
+        "summary"
+      ],
+      "required": [
+        "summary",
+        "changes"
+      ]
+    },
+    "list_files": {
+      "full_name": "mcp__files__list_files",
+      "title": "Xem thư mục làm việc",
+      "skills": [],
+      "runs": "local",
+      "approval": "none",
+      "server": "files",
+      "params": [
+        "deep",
+        "folder"
+      ],
+      "required": []
+    },
+    "read_file": {
+      "full_name": "mcp__files__read_file",
+      "title": "Đọc một tệp",
+      "skills": [],
+      "runs": "local",
+      "approval": "none",
+      "server": "files",
+      "params": [
+        "path",
+        "start_line"
+      ],
+      "required": [
+        "path"
+      ]
+    },
+    "search_files": {
+      "full_name": "mcp__files__search_files",
+      "title": "Tìm trong thư mục làm việc",
+      "skills": [],
+      "runs": "local",
+      "approval": "none",
+      "server": "files",
+      "params": [
+        "folder",
+        "text"
+      ],
+      "required": [
+        "text"
       ]
     },
     "check_registration": {

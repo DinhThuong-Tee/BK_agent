@@ -35,6 +35,7 @@ export const Icons = {
   web: icon(<><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3Z" /></>),
   app: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 7.5h15M5 5.5h.01M7 5.5h.01" /></>),
   motion: icon(<path d="M2.5 7h4M1.5 10h5M2.5 13h4M9.5 15.5l7-5.5-7-5.5Z" />),
+  folder: icon(<path d="M3 6a1.5 1.5 0 0 1 1.5-1.5h3.2l1.8 2h6A1.5 1.5 0 0 1 17 8v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5Z" />),
   file: icon(<><path d="M5.5 2.5h6l3.5 3.5v11.5h-9.5Z" /><path d="M11.5 2.5V6H15M8 10h4.5M8 13h4.5" /></>),
   timetable: icon(<><rect x="3" y="3.5" width="14" height="13" rx="2" /><path d="M3 8h14M7.8 8v8.5M12.4 8v8.5" /></>),
   pin: icon(<path d="M7.5 3.5h5l-.8 4.3 2.8 2.7v1.5h-9v-1.5l2.8-2.7ZM10 12v4.5" />),

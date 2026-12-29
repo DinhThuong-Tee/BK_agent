@@ -24,6 +24,8 @@ export type DesktopApi = {
   save_file?(name: string, data: string): Promise<{ path: string; error: string }>;
   /** A copy of the student's data (the page «Ứng dụng»), written by the app itself; both empty when cancelled. */
   save_backup?(): Promise<{ path: string; error: string }>;
+  /** Windows' folder dialog for the agent's work folder; both empty when cancelled. */
+  pick_folder?(): Promise<{ path: string; error: string }>;
 };
 
 declare global {

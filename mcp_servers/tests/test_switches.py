@@ -66,7 +66,7 @@ def test_every_sub_server_of_the_repo_has_tools_and_a_description() -> None:
     registry = load(replace(Config(), strict=True))
     known = switches.servers(Config().servers_file)
     assert set(registry.servers()) == set(known) == {"academic", "profile", "timetable", "calendar", "campus",
-                                                      "documents", "system"}
+                                                      "documents", "files", "system"}
     assert all(entry.get("title") and entry.get("description") for entry in known.values())
     assert [name for name, tool in registry.tools.items() if tool.manifest.always_callable] == ["ping"]
     assert registry.get("ping").server == "system"

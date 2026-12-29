@@ -1,0 +1,52 @@
+name: draft_file_changes
+title: Đề xuất sửa tệp
+version: 1.0.0
+description: >
+  Đề xuất tạo, sửa hoặc xóa tệp chữ trong thư mục làm việc. Lượt dừng ở thẻ hiện từng thay đổi; chỉ ghi khi sinh viên bấm
+  «Cho phép một lần», và hoàn tác được. Phải read_file trước khi sửa. edit: mỗi old chép nguyên văn từ tệp, chỉ có một chỗ
+  khớp; giữ phần thay ngắn. Không sửa được Word, PDF, Excel và đoạn có chữ «đã che». Mỗi lần tối đa 10 tệp và 8000 ký tự
+  mới; việc lớn hơn thì chia nhiều lần. Không chạy được lệnh hay chương trình.
+endpoint: { method: POST, path: /tools/draft_file_changes }
+handler: handler:run
+upstream: "app: app/core/agent/file_tools.py, app/core/file_changes.py; server này không ghi vào thư mục"
+inputSchema:
+  type: object
+  properties:
+    summary: { type: string, minLength: 1, maxLength: 200, description: Một câu cho sinh viên biết thay đổi gì }
+    changes:
+      type: array
+      minItems: 1
+      maxItems: 10
+      items:
+        type: object
+        properties:
+          path: { type: string, minLength: 1, maxLength: 1000 }
+          action: { type: string, enum: [edit, create, delete] }
+          edits:
+            type: array
+            minItems: 1
+            maxItems: 30
+            description: Chỉ với edit
+            items:
+              type: object
+              properties:
+                old: { type: string, minLength: 1, maxLength: 8000 }
+                new: { type: string, maxLength: 8000 }
+              required: [old, new]
+              additionalProperties: false
+          content: { type: string, maxLength: 8000, description: Chỉ với create }
+        required: [path, action]
+        additionalProperties: false
+  required: [summary, changes]
+  additionalProperties: false
+outputSchema:
+  type: object
+  properties:
+    text: { type: string }
+  required: [text]
+annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false }
+timeout_s: 30
+runs: local
+approval: draft
+# Tệp của người dùng BK-Agent: chỉ agent của app gọi được (DECISIONS.md D32).
+data: owner

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from app.core import progress
 from app.core.agent import answer as agent_answer
+from app.core.agent import file_tools
 from app.core.agent import read_cache
 from app.core.agent import tools as agent_tools
 from app.core.chat import follow_up
@@ -24,6 +25,18 @@ def with_held_memory(work, result, persist):
     work['held_told'] = True
     persist()
     return result.model_copy(update={'answer': result.answer + HELD_MEMORY})
+
+
+def with_written_files(work, result, persist):
+    """The run's answer with the card of each set of file changes it wrote, once («Hoàn tác»), also when the run then
+    failed or stopped at another card: what was written must be seen."""
+    new = [item for item in file_tools.written(work['trace']) if not item.get('told')]
+    if not new:
+        return result
+    for item in new:
+        item['told'] = True
+    persist()
+    return result.model_copy(update={'actions': [*(item['written'] for item in new), *result.actions]})
 
 
 def answer(work, state, image_text, now, persist, step=None):

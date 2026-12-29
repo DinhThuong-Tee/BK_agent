@@ -47,6 +47,12 @@ def answer_check(skill_id: str):
     return skill.answer_check if skill else None
 
 
+def document_text(name: str, data: bytes) -> str:
+    """The text of a document file, by the skill that reads them (``Skill.document_text``)."""
+    read = next(skill.document_text for skill in registry().SKILLS if skill.document_text)
+    return read(name, data)
+
+
 def skill_files(skill_id: str) -> tuple[str, ...]:
     return registry().skill_files(skill_id)
 

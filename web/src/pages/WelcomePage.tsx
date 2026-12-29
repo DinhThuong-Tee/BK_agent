@@ -9,6 +9,8 @@ import { startOAuth, type ConnectResult } from "../desktop";
 import { Logo } from "../layout/Logo";
 import { go } from "../layout/navigate";
 import { Choice, ProviderList } from "../setup/Providers";
+import { WorkFolderPicker } from "../setup/WorkFolderPicker";
+import { useWorkFolder } from "../setup/workFolder";
 import { SearchModelDownload, type SearchModel } from "../setup/SearchModel";
 
 type Machine = { level: "good" | "slow" | "no"; why: string };
@@ -70,6 +72,7 @@ export function WelcomePage() {
   const [search, setSearch] = useState<SearchModel | null>(null);
   const [google, setGoogle] = useState(false);
   const version = useAbout()?.version;
+  const folder = useWorkFolder()?.folder;
   const load = useCallback(() => {
     api<Readiness>("/v1/models/status").then(setModel).catch(() => undefined);
     api<{ ollama?: Ollama & { machine?: Machine } }>("/v1/models/settings").then(state => setOllama(state.ollama ?? null)).catch(() => undefined);
@@ -93,7 +96,7 @@ export function WelcomePage() {
         <header className="first-run-head">
           <Logo size={44} />
           <h1>Chào mừng bạn đến với BK-Agent</h1>
-          <p>Trợ lý học tập chạy trên máy của bạn: hỏi quy chế có dẫn nguồn, xem lịch học, lập kế hoạch ôn thi. Dưới đây là ba phần
+          <p>Trợ lý học tập chạy trên máy của bạn: hỏi quy chế có dẫn nguồn, xem lịch học, lập kế hoạch ôn thi. Dưới đây là các phần
             cần thiết lập. Phần nào cũng bỏ qua được và làm lại sau.</p>
           <p className="first-run-note">{version && `Bản ${version}. `}BK-Agent không phải sản phẩm chính thức của Đại học Bách khoa Hà Nội.</p>
         </header>
@@ -117,6 +120,11 @@ export function WelcomePage() {
         <Part id="welcome-google" title="Google Calendar" pill={google ? "Đã kết nối" : "Không bắt buộc"} done={google}
               text="Để Google nhắc lịch học, lịch thi trên điện thoại của bạn. App chỉ ghi lên Google sau khi bạn bấm xác nhận.">
           <GoogleCalendar onConnected={setGoogle} />
+        </Part>
+
+        <Part id="welcome-folder" title="Thư mục làm việc" pill={folder ? "Đã chọn" : "Không bắt buộc"} done={Boolean(folder)}
+              text="Để BK-Agent đọc và sửa tệp trong một thư mục của bạn, ví dụ của một môn học. App chỉ ghi sau khi bạn xem từng thay đổi và cho phép.">
+          <WorkFolderPicker />
         </Part>
       </div>
       <footer className="first-run-end">

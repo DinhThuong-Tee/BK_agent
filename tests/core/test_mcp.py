@@ -339,5 +339,5 @@ def test_sub_servers_start_switched_off():
     from mcp_servers.core import switches
 
     names = list(server_link.servers())
-    assert len(names) == 7 and not server_link.SWITCHES.exists()
+    assert len(names) == 8 and not server_link.SWITCHES.exists()
     assert not any(server_link.switch_on(name) or switches.is_on(server_link.SWITCHES, name) for name in names)
