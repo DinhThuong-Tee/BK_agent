@@ -9,9 +9,29 @@ Closing the window hides it to the tray; reminders keep running until the tray's
 
 Shortcuts: .\.venv\Scripts\python.exe -X utf8 -m desktop.shortcuts
 """
+import ctypes
 import sys
 
-from desktop.shell import main
+# Before anything else of the app, which may be what is broken: these need little more than the standard library.
+from app.core.updates import opening
+from desktop import single_instance
+
+
+def ask(text: str) -> bool:
+    """A Windows box with OK and Cancel: True for OK."""
+    return ctypes.windll.user32.MessageBoxW(None, text, "BK-Agent", 0x31) == 1
+
+
+def run() -> int:
+    if "--quit" not in sys.argv and not single_instance.is_open() and opening.begin(ask):
+        return 0  # the version before is being put back
+    from desktop.shell import main
+
+    code = main()
+    if not code:
+        opening.opened()
+    return code
+
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

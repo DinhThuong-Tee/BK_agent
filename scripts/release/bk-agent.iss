@@ -5,8 +5,9 @@
 ;
 ; The app never writes in its own folder, so a new version replaces all of it. It arrives beside the version that is here,
 ; which runs on; then the two change places in a moment (Swap). Cancelled, failed or cut short, an installation leaves the
-; version that was here. What belongs to the user is in %LOCALAPPDATA%\BK-Agent: an installation never touches it, and the
-; uninstaller asks before it deletes any of it.
+; version that was here. What belongs to the user is in the app's data folder (DataFolder): an installation only leaves a copy
+; of itself there, in updates, for the app to go back to this version (app/core/updates/opening.py), and the uninstaller asks
+; before it deletes anything but updates.
 ;
 ; Besides Inno Setup's own switches (/VERYSILENT, /DIR=...):
 ;   /OPEN=1       open the app at the end of a silent installation
@@ -92,7 +93,6 @@ Filename: "{app}\python\pythonw.exe"; Parameters: "-X utf8 ""{app}\bk_agent.py""
 
 [Code]
 const
-  Running = 'Local\BK-Agent.Desktop.App';  // held by the app while it is open (desktop/single_instance.py)
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
   WebView2 = '\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
   // Everything a version has at the top of its folder: scripts/release/scan.py TOP. A name stays here when a later version no
@@ -108,6 +108,42 @@ var
 function Asked(Switch: String): Boolean;
 begin
   Result := ExpandConstant('{param:' + Switch + '|0}') = '1';
+end;
+
+// --- the data of the app -----------------------------------------------------------------------------------------------
+
+function ChosenData: String;  // set for a trial, and by the app for its own programs (app/core/paths.py)
+begin
+  Result := Trim(GetEnv('BK_AGENT_HOME'));
+end;
+
+function DataFolder: String;
+begin
+  if ChosenData = '' then
+    Result := ExpandConstant('{localappdata}\BK-Agent')
+  else
+    Result := RemoveBackslashUnlessRoot(ExpandFileName(ChosenData));
+end;
+
+function Updates: String;
+begin
+  Result := AddBackslash(DataFolder) + 'updates';
+end;
+
+// Inno Setup's own lowercase functions leave Vietnamese letters as they are or lose them.
+function CharLowerBuff(Text: String; Length: Cardinal): Cardinal;
+external 'CharLowerBuffW@user32.dll stdcall';
+
+function Running: String;  // held by the app while it is open (desktop/single_instance.py)
+var
+  Path: String;
+begin
+  Result := 'Local\BK-Agent.Desktop.App';
+  if ChosenData <> '' then begin
+    Path := DataFolder + '';  // a copy: Windows changes it in place
+    CharLowerBuff(Path, Length(Path));
+    Result := 'Local\BK-Agent.Desktop.' + Copy(GetSHA256OfString(UTF8Encode(Path)), 1, 12);
+  end;
 end;
 
 // --- the folder --------------------------------------------------------------------------------------------------------
@@ -303,6 +339,24 @@ begin
     Result := 'Windows không cho ghi vào thư mục này:' + #13#10#13#10 + Folder + #13#10#13#10 + 'Hãy quay lại và chọn một thư mục khác.';
 end;
 
+// The app runs this copy when a later version does not open. Without it the app only has nothing to go back to, so an
+// installation is no failure when the disk is full.
+procedure KeepSetup;
+var
+  Kept: String;
+begin
+  Kept := Updates + '\BK-Agent-Setup-{#Version}.exe';
+  if PathSame(ExpandFileName(ExpandConstant('{srcexe}')), Kept) then
+    exit;
+  if ForceDirectories(Updates) and CopyFile(ExpandConstant('{srcexe}'), Kept + '.part', False) then begin
+    DeleteFile(Kept);
+    if RenameFile(Kept + '.part', Kept) then
+      exit;
+  end;
+  DeleteFile(Kept + '.part');
+  Log('This installer could not be kept as ' + Kept);
+end;
+
 procedure Swap;
 begin
   WizardForm.StatusLabel.Caption := 'Đang đổi sang bản mới…';
@@ -317,7 +371,9 @@ begin
       NotSwapped := 'Một chương trình khác đang mở tệp trong thư mục cài.';
     Settle;
   end;
-  if NotSwapped <> '' then
+  if NotSwapped = '' then
+    KeepSetup
+  else
     Log('The version that was here stays: ' + NotSwapped);
 end;
 
@@ -345,11 +401,6 @@ begin
 end;
 
 // --- uninstallation ----------------------------------------------------------------------------------------------------
-
-function DataFolder: String;
-begin
-  Result := ExpandConstant('{localappdata}\BK-Agent');
-end;
 
 function Megabytes(Path: String): Extended;
 var
@@ -381,6 +432,10 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Value: String;
 begin
+  if CurUninstallStep = usUninstall then begin
+    Erase(Updates);  // installers and the regulations on their way: of no use without the app
+    RemoveDir(DataFolder);  // only when it is empty: the app was never opened, there is nothing to ask about
+  end;
   if (CurUninstallStep = usUninstall) and DirExists(DataFolder) and not UninstallSilent then
     DeleteData := TaskDialogMsgBox('Giữ lại dữ liệu của bạn?',
       'Cuộc trò chuyện, lịch, ghi nhớ, key, skill đã cài và model đã tải nằm ở:' + #13#10 + DataFolder +

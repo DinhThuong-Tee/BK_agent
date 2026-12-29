@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from app.core import address, paths
 from app.core.http_guard import require_local_json, require_loopback_origin
+from app.core.updates import opening, service
 
 router = APIRouter(prefix="/v1/app", tags=["app"])
 WELCOMED = paths.HOME / "data" / "welcomed"
@@ -23,13 +24,16 @@ class About(BaseModel):
     packaged: bool
     version: str | None
     corpus: str | None
+    update: str | None  # a new version that waits to be installed
     address: str
     mcp_address: str
 
 
 @router.get("", dependencies=[Depends(require_loopback_origin)])
 def about() -> About:
-    return About(packaged=paths.PACKAGED, version=paths.APP_VERSION, corpus=paths.CORPUS_VERSION,
+    """Every page asks when it opens (web/src/api/about.ts), which also shows that this version works."""
+    opening.opened()
+    return About(packaged=paths.PACKAGED, version=paths.APP_VERSION, corpus=paths.CORPUS_VERSION, update=service.waiting_version(),
                  address=address.app_url(), mcp_address=address.mcp_url())
 
 

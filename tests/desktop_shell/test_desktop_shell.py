@@ -19,7 +19,7 @@ from fastapi.testclient import TestClient
 from app.core import address
 from app.core.oauth import handoff as oauth_handoff
 from app.skill_runtime.connections import google_calendar as google
-from desktop import bridge, shell, shortcuts
+from desktop import bridge, shell, shortcuts, single_instance
 from desktop.single_instance import SingleInstance
 
 windows_only = pytest.mark.skipif(sys.platform != "win32", reason="Windows API")
@@ -229,7 +229,22 @@ def test_save_zip_writes_only_a_zip_under_a_zip_name(tmp_path):
 
 def test_bridge_exposes_only_the_page_methods():
     public = {name for name in dir(bridge.DesktopApi(ask_save_path=lambda n: None)) if not name.startswith("_")}
-    assert public == {"open_external", "open_web", "save_file", "save_text", "save_zip"}
+    assert public == {"open_external", "open_web", "save_backup", "save_file", "save_text", "save_zip"}
+
+
+def test_the_copy_of_the_data_goes_where_the_student_chose(tmp_path, monkeypatch):
+    from app.core import backup, paths
+
+    asked, written = [], []
+    api = bridge.DesktopApi(ask_save_path=lambda name: asked.append(name) or str(tmp_path / "a.zip"))
+    monkeypatch.setattr(backup, "write", lambda target: written.append(target))
+    assert api.save_backup() == {"path": "", "error": ""} and not asked  # from the repo: the data folder is the repo
+    monkeypatch.setattr(paths, "PACKAGED", True)
+    assert api.save_backup() == {"path": str(tmp_path / "a.zip"), "error": ""} and written == [tmp_path / "a.zip"]
+    assert asked[0].startswith("BK-Agent-") and asked[0].endswith(".zip")
+    monkeypatch.setattr(backup, "write", Mock(side_effect=OSError("full")))
+    assert "ổ đĩa đầy" in api.save_backup()["error"]
+    assert bridge.DesktopApi(ask_save_path=lambda name: None).save_backup() == {"path": "", "error": ""}  # cancelled
 
 
 # --- single instance, port, server ---------------------------------------------------------------------------------
@@ -250,10 +265,20 @@ def test_second_instance_does_not_get_the_mutex():
         second.release()
 
 
+@windows_only
+def test_looking_for_a_running_app_takes_nothing():
+    name = f"Local\\BK-Agent.Test.{uuid.uuid4().hex}"
+    assert not single_instance.is_open(name)
+    app = SingleInstance(name)
+    try:
+        assert app.acquired and single_instance.is_open(name)
+    finally:
+        app.release()
+    assert not single_instance.is_open(name)
+
+
 def test_one_running_app_per_data_folder(monkeypatch, tmp_path):
     """The repo's app keeps the names it always had; scripts/release/bk-agent.iss waits for the packaged app's."""
-    from desktop import single_instance
-
     monkeypatch.delenv("BK_AGENT_HOME", raising=False)
     monkeypatch.setattr(single_instance.paths, "PACKAGED", False)
     assert single_instance.mark() == ""

@@ -3,8 +3,8 @@ or a draft waits for approval while the window is hidden or in the background (d
 
 Nothing on the server depends on a listener: in a browser, in tests and in scripts none is registered and ``turn_done``
 does nothing. Listeners get no message text, only the duration and whether approval is needed, so a notification on
-the lock screen never shows what the student asked. The second kind of event, at the end, is «Mở trong app»: a
-browser tab asks the window to show a page of this app (``show_page``).
+the lock screen never shows what the student asked. The second kind of event is «Mở trong app»: a
+browser tab asks the window to show a page of this app (``show_page``). The third closes the app and opens it again.
 """
 from __future__ import annotations
 
@@ -109,3 +109,22 @@ def show_page(path: str) -> bool:
         except Exception:  # noqa: BLE001 - the browser tab gets an error, the app keeps running
             logger.exception("desktop page listener failed")
     return shown
+
+
+# --- «Mở lại» on the page «Ứng dụng» (app/core/app_page.py) ----------------------------------------------------------
+# Only the desktop shell can close the app and open it again.
+_opener: Callable[[], None] | None = None
+
+
+def set_opener(opener: Callable[[], None] | None) -> None:
+    global _opener
+    _opener = opener
+
+
+def can_reopen() -> bool:
+    return _opener is not None
+
+
+def reopen() -> None:
+    if _opener:
+        _opener()

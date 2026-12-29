@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from app.core import paths
+from app.core.updates import setup_program
 from desktop import autostart, shell, single_instance, webview2
 from scripts.release import build, common, installer, scan
 
@@ -29,7 +30,7 @@ def test_a_new_version_replaces_everything_an_installation_puts_in_the_folder():
 def test_the_installer_knows_the_running_app(monkeypatch):
     monkeypatch.setattr(paths, "PACKAGED", True)
     monkeypatch.delenv(paths.HOME_VARIABLE, raising=False)
-    assert constant("Running") == r"Local\BK-Agent.Desktop" + single_instance.mark()
+    assert f"'Local\\BK-Agent.Desktop{single_instance.mark()}'" in SCRIPT  # with a folder of its own: try_installer.py
     assert re.findall(r'AppUserModelID: "(.*?)"', SCRIPT) == [shell.APP_ID] * 2
     assert shell.parse_args(["--quit"]).quit and 'bk_agent.py" --quit' in SCRIPT
 
@@ -38,7 +39,15 @@ def test_the_uninstaller_knows_what_the_app_left_on_the_computer(tmp_path):
     assert constant("RunKey") == autostart.RUN_KEY and SCRIPT.count(f"RunKey, '{autostart.VALUE_NAME}'") == 2
     (tmp_path / paths.RELEASE).write_text("{}", encoding="utf-8")
     home = paths.find_home(tmp_path, {"LOCALAPPDATA": "local"}).relative_to(Path("local"))
-    assert f"ExpandConstant('{{localappdata}}\\{home}')" in SCRIPT
+    assert f"ExpandConstant('{{localappdata}}\\{home}')" in SCRIPT and SCRIPT.count("{localappdata}") == 1  # DataFolder
+    assert f"GetEnv('{paths.HOME_VARIABLE}')" in SCRIPT
+
+
+def test_the_installer_leaves_itself_where_the_app_looks_for_the_version_before():
+    kept = setup_program.file_of("{#Version}")
+    assert f"Kept := Updates + '\\{kept.name}'" in SCRIPT
+    assert f"AddBackslash(DataFolder) + '{kept.parent.relative_to(paths.HOME)}'" in SCRIPT
+    assert f"Result := {setup_program.NOT_SWAPPED};" in SCRIPT
 
 
 def test_the_installer_looks_for_webview2_where_the_app_does():

@@ -173,7 +173,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** About */
+        /**
+         * About
+         * @description Every page asks when it opens (web/src/api/about.ts), which also shows that this version works.
+         */
         get: operations["about_v1_app_get"];
         put?: never;
         post?: never;
@@ -194,6 +197,166 @@ export interface paths {
         put?: never;
         /** Leave Welcome */
         post: operations["leave_welcome_v1_app_welcomed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Updates */
+        get: operations["get_updates_v1_updates_get"];
+        /** Set Auto Updates */
+        put: operations["set_auto_updates_v1_updates_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/updates/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check For Updates */
+        post: operations["check_for_updates_v1_updates_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/updates/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Install Update */
+        post: operations["install_update_v1_updates_install_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/app/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reopen App */
+        post: operations["reopen_app_v1_app_reopen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Data */
+        get: operations["get_data_v1_data_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Data
+         * @description For a browser tab, which saves it like any download; the window asks where to (desktop/bridge.py save_backup).
+         */
+        get: operations["export_data_v1_data_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload Copy
+         * @description A file the student exported before: looked into here, put back only by ``restore_data``.
+         */
+        post: operations["upload_copy_v1_data_upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Data */
+        post: operations["restore_data_v1_data_restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data/erase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Erase Data */
+        post: operations["erase_data_v1_data_erase_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2159,6 +2322,8 @@ export interface components {
             version: string | null;
             /** Corpus */
             corpus: string | null;
+            /** Update */
+            update: string | null;
             /** Address */
             address: string;
             /** Mcp Address */
@@ -2261,6 +2426,11 @@ export interface components {
             /** Data */
             data: string;
         };
+        /** Auto */
+        Auto: {
+            /** Auto */
+            auto: boolean;
+        };
         /**
          * CalendarChange
          * @description A calendar request with the times the student gave: the fields the intent model fills for the same request.
@@ -2355,6 +2525,11 @@ export interface components {
             answered_by?: string | null;
             /** Trace Url */
             trace_url?: string | null;
+        };
+        /** Chosen */
+        Chosen: {
+            /** Name */
+            name: string;
         };
         /** Citation */
         Citation: {
@@ -2490,6 +2665,24 @@ export interface components {
             /** Pinned */
             pinned?: boolean | null;
         };
+        /** Copy */
+        Copy: {
+            /** Name */
+            name: string;
+            /**
+             * Made At
+             * Format: date-time
+             */
+            made_at: string;
+            /** App */
+            app: string;
+            /** Why */
+            why: string;
+            /** Files */
+            files: number;
+            /** Mb */
+            mb: number;
+        };
         /** Courses */
         Courses: {
             /**
@@ -2527,6 +2720,19 @@ export interface components {
              * @default false
              */
             list_classes: boolean;
+        };
+        /** Data */
+        Data: {
+            /** Here */
+            here: boolean;
+            /** Folder */
+            folder: string;
+            /** Mb */
+            mb: {
+                [key: string]: number;
+            };
+            /** Copies */
+            copies: components["schemas"]["Copy"][];
         };
         /** DateRange */
         DateRange: {
@@ -3868,6 +4074,38 @@ export interface components {
             /** Ms */
             ms?: number | null;
         };
+        /** Updates */
+        Updates: {
+            /** Here */
+            here: boolean;
+            /** Auto */
+            auto: boolean;
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "idle" | "checking" | "downloading" | "waiting" | "installing";
+            /** Message */
+            message: string;
+            /** Trouble */
+            trouble: string;
+            /** Ready */
+            ready: boolean;
+            /** Version */
+            version: string | null;
+            /** Notes */
+            notes: string;
+            /** News */
+            news: string;
+            /** Done Mb */
+            done_mb: number;
+            /** Total Mb */
+            total_mb: number;
+            /** Next Corpus */
+            next_corpus: string | null;
+            /** Checked At */
+            checked_at: string | null;
+        };
         /** UserSkillBadge */
         UserSkillBadge: {
             /**
@@ -4206,6 +4444,230 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    get_updates_v1_updates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Updates"];
+                };
+            };
+        };
+    };
+    set_auto_updates_v1_updates_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Auto"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Updates"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_for_updates_v1_updates_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Updates"];
+                };
+            };
+        };
+    };
+    install_update_v1_updates_install_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Updates"];
+                };
+            };
+        };
+    };
+    reopen_app_v1_app_reopen_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_data_v1_data_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Data"];
+                };
+            };
+        };
+    };
+    export_data_v1_data_export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    upload_copy_v1_data_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Copy"];
+                };
+            };
+        };
+    };
+    restore_data_v1_data_restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Chosen"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    erase_data_v1_data_erase_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
         };
     };

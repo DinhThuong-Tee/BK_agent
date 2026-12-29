@@ -2,67 +2,30 @@
 the line, is away for a while, or answers with a Wi-Fi sign-in page. The two "files" are a few hundred kilobytes."""
 import hashlib
 import os
-import threading
 import time
 from collections import namedtuple
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core import download
 from app.main import app
 from app.skill_runtime.student_qa import runtime_service, search_model
 from app.skill_runtime.student_qa.regulations.embedding_model import LocalE5Embedding
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
+from tests.file_host import Host
 
 LOCAL = {"Origin": "http://127.0.0.1:8000"}
 CONTENT = {"tokenizer.json": os.urandom(40_000), "model.onnx": os.urandom(900_000)}
 
 
-class Host(ThreadingHTTPServer):
-    """``cuts``: bytes after which each next answer breaks off; ``instead``: (status, body) sent in place of the next answers."""
-    daemon_threads = True
-
-    def __init__(self):
-        super().__init__(("127.0.0.1", 0), Handler)
-        self.content, self.cuts, self.instead, self.asked = dict(CONTENT), [], [], []
-        self.gate = threading.Event()
-        self.gate.set()
-
-
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-    def do_GET(self):
-        name, start = self.path.rsplit("/", 1)[1], self.headers.get("Range")
-        self.server.asked.append((name, start))
-        self.server.gate.wait(10)
-        if self.server.instead:
-            status, body = self.server.instead.pop(0)
-            self.send_response(status)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        whole = self.server.content[name]
-        at = int(start.removeprefix("bytes=").rstrip("-")) if start else 0
-        self.send_response(206 if start else 200)
-        if start:
-            self.send_header("Content-Range", f"bytes {at}-{len(whole) - 1}/{len(whole)}")
-        self.send_header("Content-Length", str(len(whole) - at))
-        self.end_headers()
-        self.wfile.write(whole[at:at + self.server.cuts.pop(0)] if self.server.cuts else whole[at:])
-
-
 @pytest.fixture
 def host(tmp_path, monkeypatch):
-    server = Host()
-    threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
-    monkeypatch.setattr(search_model, "SOURCE", f"http://127.0.0.1:{server.server_port}/onnx")
+    server = Host(CONTENT)
+    monkeypatch.setattr(search_model, "SOURCE", server.url("onnx"))
     monkeypatch.setattr(search_model, "FILES", {name: (len(data), hashlib.sha256(data).hexdigest()) for name, data in CONTENT.items()})
-    monkeypatch.setattr(search_model, "WAITS", (0.05, 0.1))
+    monkeypatch.setattr(download, "WAITS", (0.05, 0.1))
     monkeypatch.setattr(search_model, "_folder", lambda: tmp_path / "onnx")
     monkeypatch.setattr(search_model, "_job", {"thread": None, "phase": None, "message": ""})
     server.reloads = []
@@ -71,8 +34,7 @@ def host(tmp_path, monkeypatch):
     yield server
     server.gate.set()
     search_model.pause()
-    server.shutdown()
-    server.server_close()
+    server.close()
 
 
 def wait_for(phase, seconds=10):
@@ -107,12 +69,11 @@ def test_a_cut_line_goes_on_from_where_it_stopped(host, tmp_path):
     assert [int(start.removeprefix("bytes=").rstrip("-")) for start in asked[1:]] == [300_000, 550_000]
 
 
-def test_without_a_network_it_says_so_and_goes_on_when_it_is_back(host, tmp_path, monkeypatch):
-    working = search_model.SOURCE
-    monkeypatch.setattr(search_model, "SOURCE", "http://127.0.0.1:9/onnx")  # nobody listens there
+def test_without_a_network_it_says_so_and_goes_on_when_it_is_back(host, tmp_path):
+    host.away = True
     search_model.start()
     assert "Có mạng lại là app tự tải tiếp" in wait_for("waiting").message
-    monkeypatch.setattr(search_model, "SOURCE", working)
+    host.away = False
     wait_for("ready")
     assert files(tmp_path) == CONTENT
 
@@ -135,12 +96,12 @@ def test_a_file_with_other_bytes_is_never_put_in_place(host, tmp_path):
 def test_a_file_gone_from_the_source_is_not_asked_for_again(host):
     host.instead = [(404, b"")]
     search_model.start()
-    assert "cập nhật BK-Agent" in wait_for("failed").message
+    assert "không còn tệp này" in wait_for("failed").message
     assert len(host.asked) == 1
 
 
 def test_a_full_disk_is_told_before_anything_is_fetched(host, monkeypatch):
-    monkeypatch.setattr(search_model.shutil, "disk_usage", lambda path: namedtuple("usage", "total used free")(10**9, 10**9, 50_000_000))
+    monkeypatch.setattr(download.shutil, "disk_usage", lambda path: namedtuple("usage", "total used free")(10**9, 10**9, 50_000_000))
     search_model.start()
     assert "Ổ đĩa chỉ còn 50 MB" in wait_for("failed").message
     assert host.asked == []
@@ -148,7 +109,7 @@ def test_a_full_disk_is_told_before_anything_is_fetched(host, monkeypatch):
 
 def test_paused_it_keeps_what_arrived_and_does_not_go_on_by_itself(host, tmp_path, monkeypatch):
     host.cuts = [40_000, 300_000]
-    monkeypatch.setattr(search_model, "WAITS", (30,))
+    monkeypatch.setattr(download, "WAITS", (30,))
     search_model.start()
     wait_for("waiting")
     assert search_model.pause().phase == "missing"

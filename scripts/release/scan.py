@@ -54,9 +54,9 @@ def _look_at(name: str, data: bytes, words: list[bytes]) -> list[str]:
     return found
 
 
-def look(program: Path, words: list[bytes]) -> tuple[list[str], list[str]]:
-    """(what is wrong, the list of files with their hash and size)."""
-    found = [f"không thuộc bản phát hành: {path.name}" for path in program.iterdir() if path.name not in TOP]
+def look(program: Path, words: list[bytes], top: set[str] = TOP) -> tuple[list[str], list[str]]:
+    """(what is wrong, the list of files with their hash and size). ``top``: all that may be at the top of the folder."""
+    found = [f"không thuộc bản phát hành: {path.name}" for path in program.iterdir() if path.name not in top]
     paths = sorted(program.rglob("*"))
     found += [f"{path.relative_to(program).as_posix()}: liên kết" for path in paths if path.is_symlink()]
 
@@ -69,9 +69,9 @@ def look(program: Path, words: list[bytes]) -> tuple[list[str], list[str]]:
     return found + [line for lines, _ in seen for line in lines], [line for _, line in seen]
 
 
-def check(program: Path) -> list[str]:
+def check(program: Path, top: set[str] = TOP) -> list[str]:
     """Stops the build on any finding; else the list of files."""
-    problems, files = look(program, forbidden_words())
+    problems, files = look(program, forbidden_words(), top)
     if problems:
         raise Stop("bản dựng có thứ không được phát hành:\n  " + "\n  ".join(problems[:40]))
     return files

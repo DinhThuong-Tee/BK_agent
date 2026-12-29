@@ -17,6 +17,8 @@ SOURCES = "data/corpus_sources"
 # The contacts of the training office, read by app/skill_runtime/student_requests/procedures.py: the one file of its folder.
 CONTACTS = "data/corpus_updates/hd-thu-tuc-ban-dao-tao-2026/hd-thu-tuc-ban-dao-tao-2026__17_don_vi_lien_he.md"
 PATHS = ("input", SOURCES, CONTACTS, "data/source_registry.json", "config/school_calendar.yaml")
+TOP = {"input", "data", "config", ".cache"}
+NEEDS_APP = "0"  # the first version of the app that can read this package: raise it in the commit that changes what is in it
 INDEX = ".cache/embeddings/regulations.npz"  # built from input/ on this computer (scripts/build_regulation_embeddings.py); not in git
 
 

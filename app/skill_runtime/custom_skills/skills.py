@@ -149,20 +149,21 @@ def log_skill_event(method: str, selected: list[str], reason: str, loaded: list[
         pass
 
 
-SKILLS_DDL = """CREATE TABLE IF NOT EXISTS skills (
+SKILL_MIGRATIONS = [  # how they run, and the rules for a new one: app/core/sqlite_db.py
+    (1, "skills", (
+        """CREATE TABLE IF NOT EXISTS skills (
             id TEXT PRIMARY KEY, version TEXT NOT NULL, name TEXT NOT NULL,
             description TEXT NOT NULL, instructions TEXT NOT NULL,
-            enabled INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        );
-        CREATE TABLE IF NOT EXISTS skill_versions (
+            enabled INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
+        """CREATE TABLE IF NOT EXISTS skill_versions (
             id TEXT NOT NULL, version TEXT NOT NULL, status TEXT NOT NULL,
             content_hash TEXT NOT NULL, storage_path TEXT NOT NULL,
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            reviewed_at TEXT, PRIMARY KEY(id, version)
-        );
-        CREATE TABLE IF NOT EXISTS skill_checks (
-            words TEXT PRIMARY KEY, verdict TEXT NOT NULL, checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        );"""
+            reviewed_at TEXT, PRIMARY KEY(id, version))""",
+        """CREATE TABLE IF NOT EXISTS skill_checks (
+            words TEXT PRIMARY KEY, verdict TEXT NOT NULL, checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
+    )),
+]
 
 
 @contextmanager
@@ -170,7 +171,7 @@ def connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     if DB_PATH == SKILL_ROOT / ".skills.sqlite3" and not DB_PATH.exists() and LEGACY_DB_PATH.is_file():
         shutil.copy2(LEGACY_DB_PATH, DB_PATH)
-    with open_db(DB_PATH, ddl=SKILLS_DDL, row_factory=sqlite3.Row) as conn:
+    with open_db(DB_PATH, migrations=SKILL_MIGRATIONS, row_factory=sqlite3.Row) as conn:
         # One-time, lossless migration from the former two-file skill records.
         for row in conn.execute("SELECT id, version, name, description, instructions FROM skills WHERE instructions != ''").fetchall():
             if not SKILL_ID.fullmatch(row["id"]):

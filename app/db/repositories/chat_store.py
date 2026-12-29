@@ -4,7 +4,6 @@ import json
 import logging
 import os
 import re
-import sqlite3
 import threading
 import time
 from contextlib import contextmanager
@@ -21,7 +20,6 @@ RECEIPT_TTL_SECONDS = 30 * 24 * 3600
 RECEIPT_PRUNE_EVERY_SECONDS = 3600
 _last_receipt_prune = 0.0
 _prune_lock = threading.Lock()
-_upgraded_paths: set[str] = set()
 
 
 def _legacy_store():
@@ -58,59 +56,61 @@ def postgres_url():
     return os.getenv("CHAT_DATABASE_URL", "").strip()
 
 
-CHAT_DDL = """
-        CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, state TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS receipts (session TEXT, request TEXT, fingerprint TEXT,
-            response TEXT, created_at REAL, PRIMARY KEY(session, request));
-        CREATE TABLE IF NOT EXISTS attachments (id TEXT PRIMARY KEY, session TEXT,
-            text TEXT, expires REAL);
-        CREATE TABLE IF NOT EXISTS hust_attempts (portal TEXT, semester TEXT, code TEXT,
-            status TEXT, PRIMARY KEY(portal, semester, code));
-        CREATE TABLE IF NOT EXISTS chat_messages (id INTEGER PRIMARY KEY AUTOINCREMENT,
+def _date_old_receipts(conn) -> None:
+    """Receipts from before ``created_at`` existed get the time of the upgrade, so they are kept for another 30 days (F126)."""
+    if "created_at" not in {row[1] for row in conn.execute("PRAGMA table_info(receipts)")}:
+        conn.execute("ALTER TABLE receipts ADD COLUMN created_at REAL")
+        conn.execute("UPDATE receipts SET created_at=?", (time.time(),))
+
+
+def _index_old_messages(conn) -> None:
+    """The session search index (docs/memory.md) of the messages written before it existed."""
+    if conn.execute("SELECT 1 FROM chat_search LIMIT 1").fetchone() is None:
+        rows = conn.execute("SELECT id, session, text FROM chat_messages").fetchall()
+        conn.executemany("INSERT INTO chat_search(body, session, message_id) VALUES (?, ?, ?)",
+                         [(fold(text), session, message_id) for message_id, session, text in rows])
+
+
+CHAT_MIGRATIONS = [  # of data/chat.sqlite3, which the study projects share (project_store.py)
+    (1, "chat_and_study_projects", (
+        "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, state TEXT NOT NULL)",
+        """CREATE TABLE IF NOT EXISTS receipts (session TEXT, request TEXT, fingerprint TEXT,
+            response TEXT, created_at REAL, PRIMARY KEY(session, request))""",
+        _date_old_receipts,
+        "CREATE INDEX IF NOT EXISTS receipts_created_idx ON receipts(created_at)",
+        "CREATE TABLE IF NOT EXISTS attachments (id TEXT PRIMARY KEY, session TEXT, text TEXT, expires REAL)",
+        """CREATE TABLE IF NOT EXISTS hust_attempts (portal TEXT, semester TEXT, code TEXT,
+            status TEXT, PRIMARY KEY(portal, semester, code))""",
+        """CREATE TABLE IF NOT EXISTS chat_messages (id INTEGER PRIMARY KEY AUTOINCREMENT,
             session TEXT NOT NULL, request TEXT NOT NULL, role TEXT NOT NULL,
-            text TEXT NOT NULL, payload TEXT, UNIQUE(session, request, role));
-        CREATE TABLE IF NOT EXISTS chat_summaries (session TEXT PRIMARY KEY, upto_id INTEGER NOT NULL,
-            summary TEXT NOT NULL, updated_at REAL);
-        CREATE TABLE IF NOT EXISTS chat_compactions (session TEXT PRIMARY KEY, stats TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS chat_labels (session TEXT PRIMARY KEY, title TEXT, pinned_at REAL);
-        CREATE VIRTUAL TABLE IF NOT EXISTS chat_search USING fts5(body, session UNINDEXED,
-            message_id UNINDEXED, tokenize='unicode61');
-        """
+            text TEXT NOT NULL, payload TEXT, UNIQUE(session, request, role))""",
+        """CREATE TABLE IF NOT EXISTS chat_summaries (session TEXT PRIMARY KEY, upto_id INTEGER NOT NULL,
+            summary TEXT NOT NULL, updated_at REAL)""",
+        "CREATE TABLE IF NOT EXISTS chat_compactions (session TEXT PRIMARY KEY, stats TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS chat_labels (session TEXT PRIMARY KEY, title TEXT, pinned_at REAL)",
+        """CREATE VIRTUAL TABLE IF NOT EXISTS chat_search USING fts5(body, session UNINDEXED,
+            message_id UNINDEXED, tokenize='unicode61')""",
+        _index_old_messages,
+        """CREATE TABLE IF NOT EXISTS study_projects (id TEXT PRIMARY KEY, name TEXT NOT NULL,
+            subject TEXT NOT NULL, level TEXT NOT NULL, student_goal TEXT NOT NULL, deadlines TEXT NOT NULL,
+            custom_instructions TEXT NOT NULL, student_notes TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
+        """CREATE TABLE IF NOT EXISTS study_documents (id TEXT PRIMARY KEY, project_id TEXT NOT NULL
+            REFERENCES study_projects(id) ON DELETE CASCADE, filename TEXT NOT NULL, content TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
+        """CREATE TABLE IF NOT EXISTS study_sessions (session_id TEXT PRIMARY KEY, project_id TEXT NOT NULL
+            REFERENCES study_projects(id) ON DELETE CASCADE)""",
+        "CREATE INDEX IF NOT EXISTS study_documents_project_idx ON study_documents(project_id)",
+        "CREATE INDEX IF NOT EXISTS study_sessions_project_idx ON study_sessions(project_id)",
+    )),
+]
 
 
 @contextmanager
 def connection():
     # DB_PATH is read through app.chat_store at call time, so tests can point it at a temporary file.
-    path = _legacy_store().DB_PATH
-    with open_db(path, ddl=CHAT_DDL) as conn:
-        _upgrade_sqlite(conn, path)
+    with open_db(_legacy_store().DB_PATH, migrations=CHAT_MIGRATIONS) as conn:
         yield conn
-
-
-def _upgrade_sqlite(conn, path) -> None:
-    """Add receipts.created_at to a chat.sqlite3 made before it existed, once per file per process (F126).
-
-    Existing receipts get the upgrade time as their claim time, so they are kept for another 30 days.
-    """
-    key = str(path)
-    if key in _upgraded_paths:
-        return
-    columns = {row[1] for row in conn.execute("PRAGMA table_info(receipts)")}
-    if "created_at" not in columns:
-        try:
-            conn.execute("ALTER TABLE receipts ADD COLUMN created_at REAL")
-        except sqlite3.OperationalError as exc:  # another process added it in the meantime
-            if "duplicate column" not in str(exc).lower():
-                raise
-        conn.execute("UPDATE receipts SET created_at=? WHERE created_at IS NULL", (time.time(),))
-    conn.execute("CREATE INDEX IF NOT EXISTS receipts_created_idx ON receipts(created_at)")
-    # The session search index (docs/memory.md) of the messages written before it existed: once per file.
-    if conn.execute("SELECT 1 FROM chat_search LIMIT 1").fetchone() is None:
-        rows = conn.execute("SELECT id, session, text FROM chat_messages").fetchall()
-        conn.executemany("INSERT INTO chat_search(body, session, message_id) VALUES (?, ?, ?)",
-                         [(fold(text), session, message_id) for message_id, session, text in rows])
-    conn.commit()
-    _upgraded_paths.add(key)
 
 
 def get_state(session):

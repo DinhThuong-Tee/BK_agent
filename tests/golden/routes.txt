@@ -22,6 +22,7 @@ GET /projects
 GET /projects/{project_id}
 GET /redoc
 GET /requests
+GET /settings/app
 GET /settings/models
 GET /settings/personal
 GET /skills
@@ -29,6 +30,8 @@ GET /v1/app
 GET /v1/calendar/classes.ics
 GET /v1/chat/sessions
 GET /v1/chat/sessions/{session_id}/messages
+GET /v1/data
+GET /v1/data/export
 GET /v1/desktop/oauth/{ticket}
 GET /v1/desktop/oauth/{ticket}/result
 GET /v1/desktop/status
@@ -60,6 +63,7 @@ GET /v1/sources/document
 GET /v1/student-requests
 GET /v1/student-requests/mail/status
 GET /v1/student-requests/mail/{provider_id}/callback
+GET /v1/updates
 GET /v1/wayfinding/image/{image}
 GET /welcome
 PATCH /v1/chat/sessions/{session_id}
@@ -67,11 +71,15 @@ PATCH /v1/projects/{project_id}
 PATCH /v1/skills/{skill_id}
 POST /mcp/{name}
 POST /retrieval
+POST /v1/app/reopen
 POST /v1/app/welcomed
 POST /v1/chat
 POST /v1/chat/attachments
 POST /v1/chat/stop
 POST /v1/chat/stream
+POST /v1/data/erase
+POST /v1/data/restore
+POST /v1/data/upload
 POST /v1/desktop/show
 POST /v1/drafts/academic-registration/draft_registration
 POST /v1/drafts/personal-calendar/draft_calendar_change
@@ -143,6 +151,8 @@ POST /v1/tools/timetable-lookup/read_timetable
 POST /v1/tools/wayfinding/find_place
 POST /v1/tools/wayfinding/get_directions
 POST /v1/tools/wayfinding/next_class
+POST /v1/updates/check
+POST /v1/updates/install
 PUT /v1/mcp/server/switches/{server}
 PUT /v1/mcp/servers/{name}
 PUT /v1/mcp/servers/{name}/tools/{tool}
@@ -151,3 +161,4 @@ PUT /v1/memory/settings
 PUT /v1/memory/skills/{skill}
 PUT /v1/memory/{target}
 PUT /v1/personalization
+PUT /v1/updates

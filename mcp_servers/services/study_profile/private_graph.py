@@ -58,20 +58,23 @@ def canonical_node_id(node_id):
     return node_id
 
 
-GRAPH_DDL = """CREATE TABLE IF NOT EXISTS nodes (
-          id TEXT PRIMARY KEY, kind TEXT, label TEXT, data TEXT, source TEXT);
-        CREATE TABLE IF NOT EXISTS edges (
+GRAPH_MIGRATIONS = [  # how they run, and the rules for a new one: app/core/sqlite_db.py
+    (1, "nodes_edges_history", (
+        "CREATE TABLE IF NOT EXISTS nodes (id TEXT PRIMARY KEY, kind TEXT, label TEXT, data TEXT, source TEXT)",
+        """CREATE TABLE IF NOT EXISTS edges (
           src TEXT REFERENCES nodes(id) ON DELETE CASCADE,
           relation TEXT, dst TEXT REFERENCES nodes(id) ON DELETE CASCADE,
           source TEXT, recorded_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-          effective_status TEXT NOT NULL DEFAULT 'active', PRIMARY KEY(src, relation, dst));
-        CREATE TABLE IF NOT EXISTS node_history (
+          effective_status TEXT NOT NULL DEFAULT 'active', PRIMARY KEY(src, relation, dst))""",
+        """CREATE TABLE IF NOT EXISTS node_history (
           version_id INTEGER PRIMARY KEY, node_id TEXT NOT NULL, kind TEXT, label TEXT,
-          data TEXT NOT NULL, source TEXT NOT NULL, superseded_at TEXT NOT NULL);
-        CREATE INDEX IF NOT EXISTS idx_nodes_kind ON nodes(kind);
-        CREATE INDEX IF NOT EXISTS idx_edges_relation_dst ON edges(relation, dst);
-        CREATE INDEX IF NOT EXISTS idx_edges_relation_src ON edges(relation, src);
-        CREATE INDEX IF NOT EXISTS idx_node_history_node ON node_history(node_id);"""
+          data TEXT NOT NULL, source TEXT NOT NULL, superseded_at TEXT NOT NULL)""",
+        "CREATE INDEX IF NOT EXISTS idx_nodes_kind ON nodes(kind)",
+        "CREATE INDEX IF NOT EXISTS idx_edges_relation_dst ON edges(relation, dst)",
+        "CREATE INDEX IF NOT EXISTS idx_edges_relation_src ON edges(relation, src)",
+        "CREATE INDEX IF NOT EXISTS idx_node_history_node ON node_history(node_id)",
+    )),
+]
 
 
 _active: ContextVar[sqlite3.Connection | None] = ContextVar("private_graph_transaction", default=None)
@@ -85,7 +88,7 @@ def connection():
     if active is not None:
         yield active
         return
-    with open_db(DB_PATH, ddl=GRAPH_DDL, row_factory=sqlite3.Row, foreign_keys=True) as conn:
+    with open_db(DB_PATH, migrations=GRAPH_MIGRATIONS, row_factory=sqlite3.Row, foreign_keys=True) as conn:
         yield conn
 
 
@@ -98,7 +101,7 @@ def transaction():
     if _active.get() is not None:
         yield
         return
-    with open_db(DB_PATH, ddl=GRAPH_DDL, row_factory=sqlite3.Row, foreign_keys=True) as conn:
+    with open_db(DB_PATH, migrations=GRAPH_MIGRATIONS, row_factory=sqlite3.Row, foreign_keys=True) as conn:
         token = _active.set(conn)
         try:
             yield

@@ -10,6 +10,8 @@ Dành cho chủ dự án, người dựng và đăng bản cài. Lý do của t�
 |---|---|---|
 | `forbidden.txt` | Mỗi dòng một chuỗi không được lọt vào bản phát hành: email, mã số sinh viên, tên tài khoản Windows. Thấy chuỗi nào thì bản dựng dừng | đã tạo ngày 2026-12-29, chủ dự án xem lại và thêm bớt |
 | `google-client.json` | Client Google dùng chung cho mọi sinh viên (mục 2) | chủ dự án |
+| `signing-key.bin` | Khóa ký chính (mục 6). Windows mã hóa cho đúng tài khoản này trên đúng máy này, nên chép sang nơi khác cũng không dùng được | `publish.py keys` |
+| `signing-key-spare.txt` | Khóa ký dự phòng, chữ thường: ai đọc được là ký được. Chép sang nơi khác rồi xóa khỏi máy này | `publish.py keys` |
 
 ## 2. Tạo client Google dùng chung
 
@@ -69,6 +71,7 @@ Sửa `scripts/release/version.json` trước mỗi lần phát hành:
 - `app`: `x.y.z`, luôn tăng.
 - `corpus`: ngày của gói quy chế, dạng `2026.12.29`. Đổi bất kỳ tệp nào trong gói quy chế thì phải tăng số này; máy sinh viên chỉ tải gói có
   số mới hơn.
+- `updates`: nơi app tìm bản mới và hai khóa được phép ký (mục 6). `publish.py keys` điền phần khóa; ngoài lần đó thì không sửa.
 
 ### Đổi phiên bản Python hoặc thư viện
 
@@ -87,7 +90,8 @@ Kịch bản nằm ở `scripts/release/bk-agent.iss`.
 - **Cài đè:** bản mới được chép vào thư mục con `.new` trong lúc bản cũ vẫn chạy. Chép xong, bộ cài yêu cầu app thoát như bấm «Thoát hẳn» rồi đổi
   chỗ hai bản; app ngưng khoảng 13 giây. Bấm Hủy, có lỗi hay mất điện ở bất kỳ lúc nào thì vẫn còn một bản nguyên vẹn: ngay lúc đó, hoặc sau
   lần chạy bộ cài kế tiếp nếu máy tắt đúng lúc đang đổi chỗ.
-- **Dữ liệu người dùng** ở `%LOCALAPPDATA%\BK-Agent`: cài và cài đè không đụng tới. Lúc gỡ, trình gỡ hỏi giữ hay xóa; gỡ im lặng thì luôn giữ.
+- **Dữ liệu người dùng** ở `%LOCALAPPDATA%\BK-Agent`: cài và cài đè chỉ để lại một bản của chính bộ cài trong thư mục con `updates`, để app quay
+  lại được bản này. Lúc gỡ, `updates` luôn bị xóa; phần còn lại thì trình gỡ hỏi giữ hay xóa, gỡ im lặng thì luôn giữ.
 - Nhật ký của mỗi lần cài ở `%TEMP%\Setup Log <ngày> #<số>.txt`. Sinh viên cài lỗi thì xin tệp này.
 
 Tham số dòng lệnh, ngoài các tham số có sẵn của Inno Setup (`/VERYSILENT`, `/DIR=...`):
@@ -153,7 +157,76 @@ Bước nào hỏng thì gửi lại ảnh màn hình và hai chỗ này: `%TEMP
 Đã thử tự động trên máy chủ dự án ngày 2026-12-29 (Windows 11, bộ cài thật): cài vào đường dẫn có dấu và khoảng trắng, cài đè khi app đang mở, bộ
 cài hỏng giữa chừng, cổng 80, 8000, 8001 bận, mở QLĐT bằng Edge, gỡ kèm giữ hoặc xóa dữ liệu.
 
-## 6. Giấy phép của phần đi kèm
+## 6. Phát hành
+
+App đã cài đọc `latest.json` mỗi ngày một lần, ở địa chỉ `updates.url` trong `version.json`. Tệp này ghi bản app và gói quy chế mới nhất kèm cỡ và
+SHA-256, và được ký. App bỏ qua tệp không mang chữ ký của một trong hai khóa trong `version.json`, và không bao giờ tự lùi phiên bản.
+
+`publish.py` chuẩn bị và ký mọi thứ vào `.release/publish/`; **chủ dự án tự đăng** lên GitHub.
+
+### Làm một lần, trước khi đưa bản cài cho bất kỳ ai
+
+1. **Tạo khóa ký:**
+
+   ```powershell
+   .\.venv\Scripts\python.exe -X utf8 scripts/release/publish.py keys
+   ```
+
+   Chép `signing-key-spare.txt` sang USB hoặc kho mật khẩu, mở lại xem đọc được, rồi xóa khỏi máy này. Commit `version.json`, trong đó
+   giờ có hai khóa công khai. Bản cài dựng trước bước này không có khóa nên không bao giờ tự cập nhật được.
+2. **Chọn repo để phát hành.** App tải tệp mà không đăng nhập, nên repo phải công khai. `version.json` đang trỏ tới repo `BK_agent`.
+   - Repo đó đang riêng tư và có code thì đừng bật công khai khi chưa xem lại: cả lịch sử commit cũng thành công khai, kể cả thứ đã
+     xóa ở commit sau.
+   - An toàn hơn là tạo một repo mới chỉ để phát hành, có một README (repo trống thì chưa tạo release được), rồi sửa `updates.url` theo
+     tên repo đó. Sửa trước khi đưa bản cài cho người khác: bản đã cài chỉ biết địa chỉ cũ.
+3. **Đừng bật «Immutable releases»** trong cài đặt của repo. Release đã khóa thì không thay được `latest.json`.
+
+### Mỗi bản app
+
+1. Tăng `app` trong `version.json` và viết mục `## <phiên bản>` trong `scripts/release/whats_new.md`: sinh viên thấy đúng những dòng này trong app
+   và trên trang tải, tối đa 4.000 ký tự. Commit.
+2. Dựng (mục 3), chạy `try_installer.py` (mục 4), rồi thử cài đè lên bản đang phát hành.
+3. Chuẩn bị và ký:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -X utf8 scripts/release/publish.py app
+   ```
+
+4. Trên GitHub, tạo release với tag **`v<phiên bản>`**. Đính kèm bộ cài và tệp `.sha256`; dán nội dung `trang-tai.md` vào phần mô tả.
+5. **Sau đó** mới tới release có tag cố định **`cap-nhat`** (lần đầu thì tạo): tải `latest.json` đang ở đó về giữ lại, xóa nó, rồi đính kèm tệp mới trong
+   `.release/publish/cap-nhat/`. Bỏ chọn «Set as the latest release» để người vào trang vẫn thấy bộ cài đầu tiên. Làm ngược thứ tự thì app
+   được báo có bản mới mà chưa có tệp để tải.
+6. Kiểm lại đúng như app sẽ tải, rồi commit `scripts/release/published.json`:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -X utf8 scripts/release/publish.py check
+   ```
+
+### Chỉ có quy chế mới
+
+Tăng `corpus` trong `version.json` rồi commit cùng quy chế, không cần dựng bộ cài. Chạy `publish.py corpus`, đính kèm tệp ZIP vào release tag
+**`quy-che-<ngày>`** (cũng bỏ chọn «Set as the latest release»), rồi làm bước 5 và 6 ở trên. Cây làm việc không có tệp gốc của nguồn thì thêm `--originals`
+như ở mục 3.
+
+Gói mới có thứ mà bản app cũ không đọc được thì tăng `NEEDS_APP` trong `scripts/release/corpus.py` trong cùng commit: app cũ hơn sẽ bỏ qua gói đó.
+
+### Khi có chuyện
+
+| Chuyện | Cách làm |
+|---|---|
+| Bản vừa đăng bị lỗi | Đính kèm lại `latest.json` cũ đã giữ ở bước 5: từ lần kiểm tra kế tiếp, máy chưa cập nhật không lên bản đó nữa. Sửa lỗi rồi phát hành **số cao hơn**; app không nhận số thấp hơn, và đừng thay tệp của số đã đăng |
+| Bản mới không mở được trên máy sinh viên | Mở hỏng hai lần liền thì app mời quay lại bản trước, và không mời lại bản hỏng |
+| Mất khóa chính (hỏng máy, cài lại Windows) | Ký bằng khóa dự phòng: thêm `--key <đường dẫn tệp>` vào `publish.py app` hoặc `corpus` |
+| Lộ một khóa | Đổi ngay mật khẩu GitHub: kẻ có khóa còn phải đăng được lên repo thì mới lừa được app. Chưa có lệnh đổi khóa; bản đang cài chỉ nhận hai khóa cũ |
+| Mất cả hai khóa | Không cập nhật được cho bản đang cài nữa: sinh viên phải tự tải bộ cài mới |
+
+### Dữ liệu cũ phải đọc được
+
+Quay lại bản trước không đụng tới dữ liệu, nên bản trước phải đọc và ghi được tệp mà bản mới đã mở. Vì thế migration SQLite **chỉ được thêm**
+([db_schema.md](db_schema.md) mục 5), và tệp cài đặt chỉ được thêm mục. App có sao lưu trước mỗi lần cập nhật ([data_retention.md](data_retention.md)),
+nhưng không tự khôi phục bản đó khi quay lại.
+
+## 7. Giấy phép của phần đi kèm
 
 `licenses\THIRD-PARTY.txt` trong thư mục cài liệt kê mọi thư viện cùng giấy phép; `build.py` viết tệp này mỗi lần dựng. Ba chỗ cần nhớ:
 

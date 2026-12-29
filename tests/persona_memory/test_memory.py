@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app import chat_store
+from app.core import sqlite_db
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
 from app.core.memory import context, recall, review, store, threats
@@ -224,8 +225,8 @@ def test_messages_written_before_the_index_are_indexed_once():
         conn.execute("INSERT INTO chat_messages(session, request, role, text) VALUES (?, 'r', 'user', 'học bổng KKHT')",
                      (session,))
         conn.execute("DELETE FROM chat_search")
-    from app.db.repositories import chat_store as repository
-    repository._upgraded_paths.clear()
+        conn.execute("DROP TABLE schema_version")  # a file from before the numbered migrations
+    sqlite_db.ready.clear()
     assert chat_store.search_messages("hoc bong")[0]["session"] == session
 
 

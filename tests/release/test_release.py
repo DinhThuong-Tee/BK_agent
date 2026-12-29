@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import base64
 import hashlib
 import json
 import re
@@ -19,7 +20,7 @@ ROOT = common.ROOT
 PINS = dict(re.findall(r"^([A-Za-z0-9_.-]+)==\S+ --hash=sha256:([0-9a-f]{64})$", (ROOT / "requirements-release.txt").read_text(encoding="utf-8"), re.M))
 # Module → the package it comes from, where the names differ.
 PACKAGE = {"PIL": "pillow", "opentelemetry": "opentelemetry-api", "yaml": "PyYAML", "webview": "pywebview",
-           "dotenv": "python-dotenv", "clr": "pythonnet", "google": "google-auth"}
+           "dotenv": "python-dotenv", "clr": "pythonnet", "System": "pythonnet", "google": "google-auth"}
 # Parts the packaged app leaves out: each is imported only when it is turned on (GraphRAG, Langfuse, PostgreSQL).
 OPTIONAL = {"graphrag_llm", "lancedb", "pandas", "langfuse", "psycopg"}
 
@@ -67,7 +68,14 @@ def test_the_pins_are_whole_and_our_own_wheel_is_the_pinned_one():
 
 def test_the_versions_are_ones_the_app_can_compare():
     versions = json.loads(build.VERSIONS.read_text(encoding="utf-8"))
-    assert set(versions) == {"app", "corpus"} and all(paths.VERSION.fullmatch(version) for version in versions.values())
+    assert set(versions) == {"app", "corpus", "updates"} and all(paths.VERSION.fullmatch(versions[name]) for name in ("app", "corpus"))
+
+
+def test_the_app_is_told_where_new_versions_are_and_who_may_sign_them():
+    updates = json.loads(build.VERSIONS.read_text(encoding="utf-8"))["updates"]
+    assert set(updates) == {"url", "keys"} and re.fullmatch(r"https://\S+/releases/download/[^/]+/latest\.json", updates["url"])
+    assert len(updates["keys"]) in (0, 2)  # none before scripts/release/publish.py keys; then the main one and the spare
+    assert all(len(base64.b64decode(key, validate=True)) == 32 for key in updates["keys"])
 
 
 def test_the_sandbox_folder_is_the_one_the_app_looks_for(monkeypatch, tmp_path):

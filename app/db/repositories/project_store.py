@@ -1,13 +1,14 @@
 """Project storage and session/document persistence."""
 from __future__ import annotations
 
-import sqlite3
 from contextlib import contextmanager
 from uuid import uuid4
 
 from fastapi import HTTPException
 
 from app import chat_store
+from app.core.sqlite_db import open_db
+from app.db.repositories.chat_store import CHAT_MIGRATIONS
 
 FIELDS = ("name", "subject", "level", "student_goal", "deadlines", "custom_instructions", "student_notes")
 
@@ -15,42 +16,18 @@ FIELDS = ("name", "subject", "level", "student_goal", "deadlines", "custom_instr
 @contextmanager
 def connection():
     dsn = chat_store.postgres_url()
-    if dsn:
-        import psycopg
-        from app.db.repositories.chat_postgres import ensure_schema
-        conn = psycopg.connect(dsn, connect_timeout=5)
+    if not dsn:
+        with open_db(chat_store.DB_PATH, migrations=CHAT_MIGRATIONS, foreign_keys=True) as conn:
+            yield conn, "?"
+        return
+    import psycopg
+    from app.db.repositories.chat_postgres import ensure_schema
+    conn = psycopg.connect(dsn, connect_timeout=5)
+    try:
         # study_* tables come from migration 0003, applied once per process under the migration lock; this used
         # to run five DDL statements on every call without it (F088, F148).
-        try:
-            ensure_schema(conn, dsn)
-        except BaseException:
-            conn.close()
-            raise
-        sql = []
-        placeholder = "%s"
-    else:
-        chat_store.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-        conn = sqlite3.connect(chat_store.DB_PATH, timeout=15)
-        conn.execute("PRAGMA foreign_keys=ON")
-        sql = [
-            """CREATE TABLE IF NOT EXISTS study_projects (id TEXT PRIMARY KEY, name TEXT NOT NULL,
-            subject TEXT NOT NULL, level TEXT NOT NULL, student_goal TEXT NOT NULL, deadlines TEXT NOT NULL,
-            custom_instructions TEXT NOT NULL, student_notes TEXT NOT NULL,
-            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
-            """CREATE TABLE IF NOT EXISTS study_documents (id TEXT PRIMARY KEY, project_id TEXT NOT NULL
-            REFERENCES study_projects(id) ON DELETE CASCADE, filename TEXT NOT NULL, content TEXT NOT NULL,
-            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""",
-            """CREATE TABLE IF NOT EXISTS study_sessions (session_id TEXT PRIMARY KEY, project_id TEXT NOT NULL
-            REFERENCES study_projects(id) ON DELETE CASCADE)""",
-            "CREATE INDEX IF NOT EXISTS study_documents_project_idx ON study_documents(project_id)",
-            "CREATE INDEX IF NOT EXISTS study_sessions_project_idx ON study_sessions(project_id)",
-        ]
-        placeholder = "?"
-    try:
-        for statement in sql:
-            conn.execute(statement)
-        conn.commit()
-        yield conn, placeholder
+        ensure_schema(conn, dsn)
+        yield conn, "%s"
         conn.commit()
     finally:
         conn.close()

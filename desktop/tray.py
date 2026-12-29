@@ -49,6 +49,8 @@ class Controller:
         self.set_autostart = set_autostart
         self.app_url = app_url
         self.quitting = False
+        self.failed = False  # the app server did not start (shell.boot)
+        self.then = ""  # what shell.main does once everything is closed: "update", "open", or nothing
 
     # --- window -----------------------------------------------------------------------------------------------
     def on_closing(self) -> bool:
@@ -73,9 +75,20 @@ class Controller:
         self.open()
 
     def quit(self) -> None:
-        log.info("Desktop: asked to quit (Thoát hẳn, or the installer)")
+        log.info("Desktop: asked to quit")
         self.quitting = True
         self.window.destroy()
+
+    def leave(self) -> None:
+        """«Thoát hẳn»: a new version that has arrived may take its place now (app/core/updates/service.py). Not when the
+        installer asks the app to quit, nor when Windows ends."""
+        self.then = "update"
+        self.quit()
+
+    def reopen(self) -> None:
+        """The page «Ứng dụng» asked for it (app/core/app_page.py)."""
+        self.then = "open"
+        self.quit()
 
     # --- menu toggles -----------------------------------------------------------------------------------------
     def toggle_autostart(self) -> None:
@@ -119,6 +132,6 @@ def build_icon(controller: Controller, icon_path: Path, title: str = "BK-Agent")
         pystray.Menu.SEPARATOR,
         item("Chạy cùng Windows", lambda: controller.toggle_autostart(), checked=lambda _: controller.autostart_enabled()),
         pystray.Menu.SEPARATOR,
-        item("Thoát hẳn", lambda: controller.quit()),
+        item("Thoát hẳn", lambda: controller.leave()),
     )
     return pystray.Icon("BK-Agent", image, title, menu)

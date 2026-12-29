@@ -13,6 +13,7 @@ import errno
 import logging
 import os
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -208,6 +209,28 @@ def boot(window, backend: Backend, on_failed=None) -> None:
         on_failed()
 
 
+def let_windows_end(window) -> None:
+    """Signing out or shutting down closes the window for good. Without this it would hide in the tray as on «×», and Windows
+    would say that BK-Agent keeps the computer from shutting down."""
+    if sys.platform != "win32":
+        return
+    from System.Windows.Forms import CloseReason  # there once pywebview has loaded .NET
+
+    def closing(_sender, args) -> None:
+        if args.CloseReason == CloseReason.WindowsShutDown:
+            args.Cancel = False
+
+    window.native.FormClosing += closing  # after pywebview's own, which has asked Controller.on_closing
+
+
+def open_again() -> None:
+    from desktop.autostart import pythonw
+
+    apart = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen([str(pythonw()), "-X", "utf8", str(PROGRAM / "bk_agent.py")], cwd=PROGRAM, creationflags=apart,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def foreground_is(title: str = TITLE) -> bool:
     """True when this app's window is visible and in front (no notification is needed then)."""
     if sys.platform != "win32":
@@ -249,79 +272,101 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     show_signal, quit_signal = Signal(SHOW_EVENT_NAME), Signal(QUIT_EVENT_NAME)
     try:
-        from run_local import configure_logging
-
-        configure_logging(console=not Path(sys.executable).name.lower().startswith("pythonw"))
-        address.choose()
-        if not PACKAGED and not address.port_free(address.app_port()):
-            message_box(port_busy())
-            return 1
-        try:
-            import webview
-        except ImportError:
-            message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
-            return 1
-        from app.core import desktop_events
-        from desktop import autostart, webview2
-        from desktop.bridge import DesktopApi, save_dialog
-        from desktop.tray import Controller, build_icon
-
-        if not webview2.ready(tell=message_box, ask=ask_box):
-            return 1
-        webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True  # window.open and the like, if the page's hook misses
-        webview.settings["ALLOW_DOWNLOADS"] = True  # fallback for a download the page's hook does not catch
-        backend = Backend(web_port=WEB_PORT)
-        bridge = DesktopApi(web_url=backend.web_url)
-        window = webview.create_window(TITLE, html=splash_page(), js_api=bridge, width=1280, height=860,
-                                       min_size=(720, 520), text_select=True, background_color="#faf9f5",
-                                       hidden=args.tray, maximized=True)
-        bridge._ask_save_path = save_dialog(window)
-        icon_holder: list = []
-
-        def notify(text: str) -> None:
-            if icon_holder:
-                try:
-                    icon_holder[0].notify(text, TITLE)
-                except Exception:  # noqa: BLE001 - a notification is never worth a crash
-                    log.exception("Desktop: notification failed")
-
-        controller = Controller(
-            window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE, os.getpid()),
-            state_file=HOME / "data" / "desktop-state.json",
-            autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=address.app_url())
-        window.events.closing += controller.on_closing
-        tray = build_icon(controller, ICON, TITLE)
-        icon_holder.append(tray)
-        threading.Thread(target=tray.run, name="bk-agent-tray", daemon=True).start()
-        show_signal.listen(controller.open)
-        quit_signal.listen(controller.quit)
-        desktop_events.subscribe(controller.on_turn)
-        desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
-
-        def failed() -> None:
-            controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
-            controller.open()
-
-        # The MCP server mcp_servers opens and closes with the app; the agent loop reads through it with the app's own
-        # key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
-        from app.core.mcp import old_places, server_link
-
-        old_places.move()  # the student's servers and switches, kept among the code until 2026-12-29
-        server_link.start()  # a port check and a Popen: no wait for the server itself
-        STORAGE.mkdir(parents=True, exist_ok=True)
-        log.info("Desktop: opening the window%s", " in the tray" if args.tray else "")
-        try:
-            webview.start(boot, (window, backend, failed), private_mode=False, storage_path=str(STORAGE),
-                          icon=str(ICON) if ICON.is_file() else None)
-        finally:
-            log.info("Desktop: quitting, stopping the app server")
-            desktop_events.unsubscribe(controller.on_turn)
-            desktop_events.unsubscribe_pages(controller.show_page)
-            backend.stop()
-            server_link.stop()
-            tray.stop()
-        return 0
+        code, then = _run(args, show_signal, quit_signal)
     finally:
         show_signal.close()
         quit_signal.close()
         instance.release()
+    if then == "open":
+        open_again()
+    elif then == "update":
+        from app.core.updates import service
+
+        service.install_when_quitting()
+    return code
+
+
+def _run(args, show_signal, quit_signal) -> tuple[int, str]:
+    """The app from its first file to its last: the exit code, and what to do next (Controller.then)."""
+    from app.core import backup
+
+    trouble = backup.do_what_was_asked()  # before anything opens a file of the data folder, the log included
+    from run_local import configure_logging
+
+    configure_logging(console=not Path(sys.executable).name.lower().startswith("pythonw"))
+    if trouble:
+        message_box(trouble)
+    address.choose()
+    if not PACKAGED and not address.port_free(address.app_port()):
+        message_box(port_busy())
+        return 1, ""
+    try:
+        import webview
+    except ImportError:
+        message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
+        return 1, ""
+    from app.core import desktop_events
+    from app.core.updates import opening
+    from desktop import autostart, webview2
+    from desktop.bridge import DesktopApi, save_dialog
+    from desktop.tray import Controller, build_icon
+
+    if not webview2.ready(tell=message_box, ask=ask_box):
+        opening.opened()  # Windows lacks a part: that is no fault of this version
+        return 1, ""
+    webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True  # window.open and the like, if the page's hook misses
+    webview.settings["ALLOW_DOWNLOADS"] = True  # fallback for a download the page's hook does not catch
+    backend = Backend(web_port=WEB_PORT)
+    bridge = DesktopApi(web_url=backend.web_url)
+    window = webview.create_window(TITLE, html=splash_page(), js_api=bridge, width=1280, height=860,
+                                   min_size=(720, 520), text_select=True, background_color="#faf9f5",
+                                   hidden=args.tray, maximized=True)
+    bridge._ask_save_path = save_dialog(window)
+    icon_holder: list = []
+
+    def notify(text: str) -> None:
+        if icon_holder:
+            try:
+                icon_holder[0].notify(text, TITLE)
+            except Exception:  # noqa: BLE001 - a notification is never worth a crash
+                log.exception("Desktop: notification failed")
+
+    controller = Controller(
+        window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE, os.getpid()),
+        state_file=HOME / "data" / "desktop-state.json",
+        autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=address.app_url())
+    window.events.closing += controller.on_closing
+    window.events.before_show += lambda: let_windows_end(window)
+    tray = build_icon(controller, ICON, TITLE)
+    icon_holder.append(tray)
+    threading.Thread(target=tray.run, name="bk-agent-tray", daemon=True).start()
+    show_signal.listen(controller.open)
+    quit_signal.listen(controller.quit)
+    desktop_events.subscribe(controller.on_turn)
+    desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
+    desktop_events.set_opener(controller.reopen)
+
+    def failed() -> None:
+        controller.failed = controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
+        controller.open()
+
+    # The MCP server mcp_servers opens and closes with the app; the agent loop reads through it with the app's own
+    # key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
+    from app.core.mcp import old_places, server_link
+
+    old_places.move()  # the student's servers and switches, kept among the code until 2026-12-29
+    server_link.start()  # a port check and a Popen: no wait for the server itself
+    STORAGE.mkdir(parents=True, exist_ok=True)
+    log.info("Desktop: opening the window%s", " in the tray" if args.tray else "")
+    try:
+        webview.start(boot, (window, backend, failed), private_mode=False, storage_path=str(STORAGE),
+                      icon=str(ICON) if ICON.is_file() else None)
+    finally:
+        log.info("Desktop: quitting, stopping the app server")
+        desktop_events.unsubscribe(controller.on_turn)
+        desktop_events.unsubscribe_pages(controller.show_page)
+        desktop_events.set_opener(None)
+        backend.stop()
+        server_link.stop()
+        tray.stop()
+    return int(controller.failed), controller.then

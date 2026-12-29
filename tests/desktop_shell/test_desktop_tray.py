@@ -55,6 +55,22 @@ def test_closing_hides_to_the_tray_and_explains_once(tmp_path):
     assert ctl.on_closing() is True
 
 
+@pytest.mark.parametrize("how, then", [("leave", "update"), ("quit", ""), ("reopen", "open")])
+def test_what_follows_depends_on_who_closed_the_app(tmp_path, how, then):
+    """A waiting version is installed after «Thoát hẳn», not when the installer itself or the page «Ứng dụng» closes the app."""
+    ctl, window = controller(tmp_path)
+    getattr(ctl, how)()
+    window.destroy.assert_called_once()
+    assert ctl.on_closing() is True and ctl.then == then
+
+
+def test_the_tray_item_is_the_one_that_may_install(tmp_path):
+    ctl, _ = controller(tmp_path)
+    leave = next(item for item in shell_icon(ctl).menu.items if item.text == "Thoát hẳn")
+    leave(None)
+    assert ctl.then == "update"
+
+
 def test_open_shows_maximizes_and_brings_forward(tmp_path):
     ctl, window = controller(tmp_path)
     ctl.open()

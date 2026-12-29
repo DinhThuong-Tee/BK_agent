@@ -6,6 +6,7 @@
 // Ctrl+K lists commands beside the conversations (layout/commands.tsx); the skills for its "Dùng skill …" commands are
 // read from GET /v1/skills when it first opens on the chat page (``onInsert``).
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useAbout } from "../api/about";
 import { api } from "../api/client";
 import { buildCommands, type SkillEntry } from "./commands";
 import { Icons } from "./icons";
@@ -67,6 +68,7 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   const [skills, setSkills] = useState<SkillEntry[] | null>(null);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const userName = store.get(NAME_KEY, "").trim();
+  const update = useAbout()?.update;
   const [drawer, setDrawer] = useState(false);  // the rail's list (under 860px; wider, the list is always there)
   const drawerButton = useRef<HTMLButtonElement>(null);
   const extra = useRef<HTMLDivElement>(null);
@@ -163,6 +165,7 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
             })}
           </nav>
           {sidebarExtra && <div id="app-menu-extra" ref={extra} className={`app-menu-extra${drawer ? " is-open" : ""}`} onClick={onExtraClick}>{sidebarExtra}</div>}
+          {update && <a className="app-side-btn app-update" href="/settings/app" title={`Có bản ${update}`}>{Icons.download}<span>Có bản {update}</span></a>}
           <div className="app-menu-theme" role="group" aria-label="Giao diện">
             <span className="app-menu-label">Giao diện</span>
             <div className="theme-options">

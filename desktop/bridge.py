@@ -1,9 +1,10 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only five things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
+Only six things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
 address the shell serves there), save a text file the page offers for download (the form draft
-.txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), and save a file a
-skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»). Every argument
+.txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), save a file a
+skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), and save a copy of the student's data
+(the page «Ứng dụng»). Every argument
 comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
 path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
 """
@@ -153,6 +154,20 @@ class DesktopApi:
             log.warning("Desktop: could not write the chosen file", exc_info=True)
             return {"path": "", "error": "Chưa lưu được: tệp đang mở trong chương trình khác hoặc thư mục không cho ghi."}
         _mark_from_outside(path)
+        return {"path": str(path), "error": ""}
+
+    def save_backup(self) -> dict:
+        """Ask where to save, then write the student's data there (app/core/backup.py). {"path", "error"}, as save_file."""
+        from app.core import backup, paths
+
+        path = self._ask_save_path(backup.export_name()) if paths.PACKAGED and self._ask_save_path else None
+        if not path:
+            return {"path": "", "error": ""}
+        try:
+            backup.write(Path(path))
+        except OSError:
+            log.warning("Desktop: could not write the copy of the data", exc_info=True)
+            return {"path": "", "error": "Chưa lưu được: ổ đĩa đầy hoặc thư mục không cho ghi. Hãy chọn chỗ khác."}
         return {"path": str(path), "error": ""}
 
 

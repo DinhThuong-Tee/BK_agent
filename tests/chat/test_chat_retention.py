@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import chat_postgres, chat_store
+from app.core import sqlite_db
 from app.core.session_guard import session_guard
 from app.db.repositories import chat_store as repository
 from app.db.repositories import project_store
@@ -176,7 +177,7 @@ def test_existing_sqlite_database_gains_created_at(tmp_path, monkeypatch, no_pru
     assert rows[("s", "r")][2] is not None  # the upgrade time: kept another 30 days
     chat_store.put_receipt("s", "r2", "fp", PAYLOAD)  # named columns work on the upgraded table
     assert set(receipt_rows()) == {("s", "r"), ("s", "r2")}
-    repository._upgraded_paths.discard(str(path))
+    sqlite_db.ready.discard(str(path))
     assert receipt_rows()[("s", "r")] == rows[("s", "r")]  # a second upgrade check changes nothing
 
 

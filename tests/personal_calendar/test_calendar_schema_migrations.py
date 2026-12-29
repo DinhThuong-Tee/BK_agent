@@ -1,4 +1,5 @@
-"""Numbered migrations of the calendar store (calendar_schema): an old file keeps every row, nothing runs twice."""
+"""Numbered migrations of the calendar store (calendar_schema): a file from before them keeps every row. How migrations run:
+tests/core/test_sqlite_db.py."""
 
 import sqlite3
 from contextlib import closing
@@ -7,6 +8,7 @@ from unittest.mock import patch
 
 import pytest
 
+from app.core.sqlite_db import current_version, migrate
 from app.skill_runtime.personal_calendar import calendar_schema
 from app.skill_runtime.personal_calendar import calendar_store as tg
 
@@ -34,7 +36,7 @@ def versions(path):
 @pytest.fixture
 def store(tmp_path):
     db = tmp_path / "telegram-calendar.sqlite3"
-    with patch.object(tg, "DB_PATH", db), patch.object(tg, "schema_ready", set()):
+    with patch.object(tg, "DB_PATH", db):
         yield db
 
 
@@ -43,10 +45,10 @@ def test_old_store_is_adopted_by_migration_one_without_losing_rows(store):
     before = rows(store)
     assert before["deliveries"] and before["delivery_acknowledgements"]
     with closing(sqlite3.connect(store)) as conn:
-        assert calendar_schema.current_version(conn) == 0
+        assert current_version(conn) == 0
 
     with tg.connection() as conn:
-        assert calendar_schema.current_version(conn) == len(calendar_schema.MIGRATIONS)
+        assert current_version(conn) == len(calendar_schema.MIGRATIONS)
 
     assert rows(store) == before
     assert versions(store) == [number for number, _, _ in calendar_schema.MIGRATIONS]
@@ -55,17 +57,6 @@ def test_old_store_is_adopted_by_migration_one_without_losing_rows(store):
     with tg.connection() as conn:
         conn.execute("INSERT INTO deliveries VALUES ('ev-old', '2026-11-17T08:00:00+07:00', 'sent', 1, 0)")
     assert len(rows(store)["deliveries"]) == 3
-
-
-def test_migrations_run_once_per_file(store):
-    old_store(store)
-    with closing(sqlite3.connect(store)) as conn:
-        assert calendar_schema.migrate(conn) == [1]
-        assert calendar_schema.migrate(conn) == []
-    tg.schema_ready.clear()
-    with tg.connection():
-        pass
-    assert versions(store) == [1]
 
 
 def test_new_store_gets_the_tables_and_a_version(store):
@@ -87,11 +78,11 @@ def test_later_migration_applies_in_order_on_old_and_current_files(tmp_path):
     old = old_store(tmp_path / "old.sqlite3")
     before = rows(old)
     with closing(sqlite3.connect(old)) as conn:
-        assert calendar_schema.migrate(conn, extra) == [1, 2, 3]
+        assert migrate(conn, extra) == [1, 2, 3]
     current = tmp_path / "current.sqlite3"
     with closing(sqlite3.connect(current)) as conn:
-        assert calendar_schema.migrate(conn) == [1]
-        assert calendar_schema.migrate(conn, extra) == [2, 3]
+        assert migrate(conn, calendar_schema.MIGRATIONS) == [1]
+        assert migrate(conn, extra) == [2, 3]
         columns = [row[1] for row in conn.execute("PRAGMA table_info(events)")]
     assert columns == ["id", "data", "third"]
     assert versions(old) == versions(current) == [1, 2, 3]
@@ -108,7 +99,7 @@ def test_failed_migration_rolls_back_and_keeps_version(tmp_path):
     ]
     with closing(sqlite3.connect(old)) as conn:
         with pytest.raises(sqlite3.OperationalError):
-            calendar_schema.migrate(conn, broken)
+            migrate(conn, broken)
         assert not conn.execute("SELECT 1 FROM sqlite_master WHERE name IN ('extra', 'schema_version')").fetchone()
     assert rows(old) == before
 
@@ -116,7 +107,7 @@ def test_failed_migration_rolls_back_and_keeps_version(tmp_path):
 def test_store_from_a_newer_app_is_left_alone(store):
     old_store(store)
     with closing(sqlite3.connect(store)) as conn:
-        calendar_schema.migrate(conn, calendar_schema.MIGRATIONS + [(9, "future", ())])
+        migrate(conn, calendar_schema.MIGRATIONS + [(9, "future", ())])
     with tg.connection():
         pass
     assert versions(store) == [1, 9]

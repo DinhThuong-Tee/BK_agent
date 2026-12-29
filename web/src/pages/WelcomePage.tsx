@@ -2,6 +2,7 @@
 // home page's status card later: a model, the search model, Google Calendar. Every part can be skipped; the line beside the
 // button says what is still missing.
 import { useCallback, useEffect, useState } from "react";
+import { useAbout } from "../api/about";
 import { api, json } from "../api/client";
 import { OllamaSetup, type Ollama, type Readiness } from "../chat/ModelHint";
 import { startOAuth, type ConnectResult } from "../desktop";
@@ -68,6 +69,7 @@ export function WelcomePage() {
   const [ollama, setOllama] = useState<Ollama & { machine?: Machine } | null>(null);
   const [search, setSearch] = useState<SearchModel | null>(null);
   const [google, setGoogle] = useState(false);
+  const version = useAbout()?.version;
   const load = useCallback(() => {
     api<Readiness>("/v1/models/status").then(setModel).catch(() => undefined);
     api<{ ollama?: Ollama & { machine?: Machine } }>("/v1/models/settings").then(state => setOllama(state.ollama ?? null)).catch(() => undefined);
@@ -93,7 +95,7 @@ export function WelcomePage() {
           <h1>Chào mừng bạn đến với BK-Agent</h1>
           <p>Trợ lý học tập chạy trên máy của bạn: hỏi quy chế có dẫn nguồn, xem lịch học, lập kế hoạch ôn thi. Dưới đây là ba phần
             cần thiết lập. Phần nào cũng bỏ qua được và làm lại sau.</p>
-          <p className="first-run-note">BK-Agent không phải sản phẩm chính thức của Đại học Bách khoa Hà Nội.</p>
+          <p className="first-run-note">{version && `Bản ${version}. `}BK-Agent không phải sản phẩm chính thức của Đại học Bách khoa Hà Nội.</p>
         </header>
 
         <Part id="welcome-model" title="Model AI" pill={ready ? "Sẵn sàng" : "Cần để hỏi"} done={ready}

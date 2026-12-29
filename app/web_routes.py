@@ -46,6 +46,7 @@ def web_home() -> Response:
 @router.get("/projects", include_in_schema=False)
 @router.get("/settings/models", include_in_schema=False)
 @router.get("/settings/personal", include_in_schema=False)
+@router.get("/settings/app", include_in_schema=False)
 def web_client() -> Response:
     return client_page()
 

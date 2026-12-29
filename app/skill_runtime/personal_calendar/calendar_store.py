@@ -23,7 +23,6 @@ from mcp_servers.services.study_profile import schedule_times
 DB_PATH = HOME / "data" / "telegram-calendar.sqlite3"
 LOCAL = 'local'  # calendar_provider of an event saved here
 lock = threading.RLock()
-schema_ready: set[str] = set()  # DB files this process already migrated (calendar_schema)
 
 
 def is_local(item) -> bool:
@@ -34,13 +33,7 @@ def is_local(item) -> bool:
 @contextmanager
 def connection():
     owner_data.check("lịch cá nhân (calendar_store)")  # closed while an outside agent's MCP call runs
-    path = str(DB_PATH)
-    # The migrations run once per file and process (again if the file was removed).
-    needs_schema = path not in schema_ready or not DB_PATH.is_file()
-    with open_db(DB_PATH, timeout=20) as conn:
-        if needs_schema:
-            calendar_schema.migrate(conn)
-        schema_ready.add(path)
+    with open_db(DB_PATH, migrations=calendar_schema.MIGRATIONS, timeout=20) as conn:
         yield conn
 
 

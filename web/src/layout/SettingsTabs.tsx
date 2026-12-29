@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Icons } from "./icons";
 
-export type SettingsPath = "/settings/personal" | "/settings/models" | "/connections" | "/skills" | "/mcp";
+export type SettingsPath = "/settings/personal" | "/settings/models" | "/connections" | "/skills" | "/mcp" | "/settings/app";
 
 /** ``label`` is the page's name (also in Ctrl+K), ``tab`` a shorter or clearer one for the tab. */
 export const SETTINGS: { href: SettingsPath; label: string; tab?: string; icon: ReactNode }[] = [
@@ -12,6 +12,7 @@ export const SETTINGS: { href: SettingsPath; label: string; tab?: string; icon: 
   { href: "/connections", label: "Trình kết nối", icon: Icons.connections },
   { href: "/skills", label: "Skills", icon: Icons.skills },
   { href: "/mcp", label: "MCP", tab: "Nâng cao (MCP)", icon: Icons.mcp },
+  { href: "/settings/app", label: "Ứng dụng và dữ liệu", tab: "Ứng dụng", icon: Icons.app },
 ];
 
 export function SettingsTabs({ active }: { active: SettingsPath }) {

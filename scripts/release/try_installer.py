@@ -18,18 +18,24 @@ import time
 import winreg
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+# The installers started here inherit it, so nothing touches the data of the real app; the app's modules read it when imported.
+DATA = REPO / ".release" / "try" / "Dữ Liệu ĐÃ CÀI"
+os.environ["BK_AGENT_HOME"] = str(DATA)
 
+from app.core.updates import setup_program  # noqa: E402
+from desktop.single_instance import MUTEX_NAME  # noqa: E402
 from scripts.release import installer, scan  # noqa: E402
-from scripts.release.common import ROOT, WORK, Stop, say  # noqa: E402
+from scripts.release.common import ROOT, Stop, say  # noqa: E402
 
-PLACE = WORK / "try"
+PLACE = DATA.parent
 TARGET = PLACE / "Người dùng thử" / "BK-Agent thử"
 UNINSTALL = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{219E0610-9131-4599-9958-5E7DE7159F3F}_is1"
 SHORTCUT = Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "BK-Agent thử.lnk"
 SILENT = ("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART")
 OLD, NEW = "0.1.0", "0.2.0"
-NOT_SWAPPED = 10  # GetCustomSetupExitCode
+NOT_SWAPPED = setup_program.NOT_SWAPPED
 FOLDERS = sorted(scan.TOP - {"release.json", "bk_agent.py", "run_local.py"})
 PARTS = [*FOLDERS, "bk_agent.py", "run_local.py"]  # release.json moves last
 versions = {version: PLACE / version for version in (OLD, NEW)}
@@ -103,14 +109,35 @@ def in_windows(name: str) -> str | None:
         return None
 
 
+def kept() -> list[str]:
+    """The installers in the data folder."""
+    folder = setup_program.FOLDER
+    return sorted(path.name for path in folder.iterdir()) if folder.is_dir() else []
+
+
+def keeps_itself(old: Path, new: Path) -> None:
+    """For the app to go back to the version before (app/core/updates/opening.py). The folder holds NEW, installed after OLD."""
+    files_of = {version: setup_program.file_of(version) for version in versions}
+    same = all(files_of[version].is_file() and files_of[version].read_bytes() == setup.read_bytes() for version, setup in ((OLD, old), (NEW, new)))
+    step("mỗi bản để lại bộ cài của mình", same and len(kept()) == 2, kept())
+    code = run(files_of[OLD], "/OPEN=1")
+    step("quay lại bản cũ bằng bộ cài đã giữ", code == 0 and holds() == OLD and files_of[OLD].read_bytes() == old.read_bytes() and len(kept()) == 2,
+         f"mã {code}, {holds()}, {kept()}")
+    shutil.rmtree(setup_program.FOLDER)
+    setup_program.FOLDER.write_text("không phải thư mục", encoding="utf-8")
+    code = run(new)
+    step("không giữ được bộ cài: vẫn cài xong", code == 0 and holds() == NEW, f"mã {code}, {holds()}")
+    setup_program.FOLDER.unlink()
+
+
 def installs_and_updates(old: Path, new: Path) -> None:
     code = run(old)
     step("cài mới", code == 0 and holds() == OLD and SHORTCUT.exists() and in_windows("DisplayVersion") == OLD, f"mã {code}, {holds()}")
     (TARGET / "ghi-chu.txt").write_text("của người dùng", encoding="utf-8")
     code = run(new)
-    kept = (TARGET / "ghi-chu.txt").is_file()
+    note = (TARGET / "ghi-chu.txt").is_file()
     (TARGET / "ghi-chu.txt").unlink(missing_ok=True)
-    step("lên bản mới, tệp của người dùng còn nguyên", code == 0 and kept and holds() == NEW and in_windows("DisplayVersion") == NEW, f"mã {code}, {holds()}")
+    step("lên bản mới, tệp của người dùng còn nguyên", code == 0 and note and holds() == NEW and in_windows("DisplayVersion") == NEW, f"mã {code}, {holds()}")
 
 
 def failures(old: Path, new: Path, broken: Path) -> None:
@@ -153,11 +180,12 @@ def busy(new: Path) -> None:
     step("chương trình khác đang mở tệp: giữ bản cũ", code == NOT_SWAPPED and holds() == OLD, f"mã {code}, {holds()}")
     kernel32 = ctypes.WinDLL("kernel32")
     kernel32.CreateMutexW.restype = ctypes.c_void_p
-    mutex = kernel32.CreateMutexW(None, False, r"Local\BK-Agent.Desktop.App")  # as if the app were open
+    mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)  # as if the app were open
     code = run(new, "/IFCLOSED=1")
     step("/IFCLOSED=1 khi app đang mở: giữ bản cũ", code == NOT_SWAPPED and holds() == OLD, f"mã {code}, {holds()}")
     code = run(new)
     step("app không chịu tắt: giữ bản cũ", code == NOT_SWAPPED and holds() == OLD, f"mã {code}, {holds()}")
+    step("chưa đổi được thì không giữ bộ cài mới", setup_program.file_of(NEW).name not in kept(), kept())
     kernel32.CloseHandle(ctypes.c_void_p(mutex))
     code = run(new, "/IFCLOSED=1")
     step("/IFCLOSED=1 khi app đã tắt: lên bản mới", code == 0 and holds() == NEW, f"mã {code}, {holds()}")
@@ -174,7 +202,9 @@ def places(old: Path) -> None:
         folder = PLACE / ("x" * 90) / ("y" * (length - len(str(PLACE)) - 92))
         code = run(old, folder=folder)
         step(f"đường dẫn {len(str(folder))} ký tự: {'cài được' if fits else 'từ chối'}", (code == 0) == fits == folder.exists(), f"mã {code}")
+    before = kept()
     uninstall(folder)
+    step("gỡ khi chưa có dữ liệu nào: thư mục dữ liệu cũng hết", before and not DATA.exists(), before)
 
 
 def main() -> None:
@@ -189,10 +219,15 @@ def main() -> None:
     broken = installer.pack(versions[NEW], "try-hong", Trial="1", Broken="1")
 
     installs_and_updates(old, new)
+    keeps_itself(old, new)
     failures(old, new, broken)
     busy(new)
+    (DATA / "data").mkdir()
+    (DATA / "data" / "lich.txt").write_text("của người dùng", encoding="utf-8")
     code = uninstall(TARGET)
     step("gỡ sạch", code == 0 and holds() == "không có" and not SHORTCUT.exists() and in_windows("DisplayName") is None, f"mã {code}, {holds()}")
+    step("gỡ: dữ liệu ở lại, bộ cài đã giữ thì không", list(files(DATA)) == ["data/lich.txt"] and not setup_program.FOLDER.exists(), sorted(files(DATA)))
+    shutil.rmtree(DATA)
     places(old)
 
     for path in installer.BUILD.glob("try-*"):

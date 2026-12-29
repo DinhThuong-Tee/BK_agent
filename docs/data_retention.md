@@ -1,9 +1,10 @@
-# Giữ và dọn dữ liệu trong `data/` và `logs/`
+# Giữ, dọn và sao lưu dữ liệu
 
-Hai thư mục này nằm trong `HOME` (`app/core/paths.py`): gốc repo khi chạy từ repo, `%LOCALAPPDATA%\BK-Agent` ở bản đóng gói.
+`data/` và `logs/` nằm trong `HOME` (`app/core/paths.py`): gốc repo khi chạy từ repo, `%LOCALAPPDATA%\BK-Agent` ở bản đóng gói.
 
 Tài liệu này liệt kê những gì BK-Agent ghi vào `data/` và `logs/` khi chạy, cho biết loại nào có thể phình theo thời
-gian và chính sách giữ hay dọn của từng loại. Kích thước đo trên máy của chủ dự án ngày 2026-12-16.
+gian và chính sách giữ hay dọn của từng loại. Kích thước đo trên máy của chủ dự án ngày 2026-12-16. Bản đóng gói ghi
+thêm `backups/`, `updates/` và `corpus/`: xem [Chỉ có ở bản đóng gói](#chỉ-có-ở-bản-đóng-gói).
 
 Việc dọn chạy nền, lúc app khởi động và sau đó mỗi giờ, trong vòng việc nền `app/core/background_jobs.py` (`app/main.py` gắn các việc này
 bằng `background_jobs.add`):
@@ -16,8 +17,8 @@ Mỗi bước dọn mà lỗi chỉ được ghi log rồi bỏ qua; nó không 
 
 ## Những thứ không bao giờ tự động xóa
 
-Việc dọn chỉ đụng tới đúng các đường dẫn ghi trong bảng bên dưới. Những thứ sau không bao giờ bị xóa tự động; chỉ
-sinh viên mới xóa được, trên giao diện của app:
+Việc dọn chỉ đụng tới đúng các đường dẫn ghi trong các bảng bên dưới. Những thứ sau không bao giờ bị xóa tự động; chỉ
+sinh viên mới xóa được, trên giao diện của app hoặc khi chọn «Xóa hết» lúc gỡ bản đóng gói:
 
 - **Hồ sơ học tập:** `private_graph.sqlite3` (graph dữ kiện, tài liệu, điểm), `tkb/` (thời khóa biểu đã lưu),
   `planner.sqlite3`, cùng tài liệu dự án và ghi chú dự án trong `chat.sqlite3` và `memories/projects/`.
@@ -64,6 +65,46 @@ vừa thêm.
 | Ollama và model cục bộ | `data/ollama/` | 8,3 GB | Do sinh viên quyết định | Chỉ tải khi sinh viên bấm «Tải về Ollama». Muốn bỏ model thì gỡ nó trong Ollama. App không tự xóa model. |
 | Runtime sandbox | `data/python-wasi/<phiên bản>/` | 65 MB | Cố định | Mỗi phiên bản một bản. Thư mục staging cũ được dọn như dòng «Thư mục cài dở». |
 
+## Chỉ có ở bản đóng gói
+
+Nằm trong `HOME`, ngang hàng với `data/`, trừ khi ghi rõ. Chạy từ repo thì không có thứ nào trong bảng này.
+
+| Loại | Nơi lưu (ai ghi) | Chính sách |
+|---|---|---|
+| Bản sao lưu app tự giữ | `backups/bk-agent-<ngày>-<giờ>.zip` (`app/core/backup.py`): trước mỗi lần cài bản mới và trước mỗi lần khôi phục | Giữ 3 bản mới nhất. Lúc khôi phục, bản đang được khôi phục không bị xóa dù đã cũ hơn 3 bản đó. |
+| Tệp sao lưu sinh viên vừa chọn | `backups/tu-tep.zip` | Xóa ở lần mở app sau, đã khôi phục hay chưa. |
+| Bộ cài | `updates/BK-Agent-Setup-<phiên bản>.exe` (app tải về, hoặc bộ cài tự chép vào khi cài xong) | Giữ bản đang dùng, bản trước đó (để quay lại) và bản mới đang chờ cài; bộ cài khác bị xóa mỗi lần mở app (`setup_program.keep_only`). |
+| Đang tải dở | `updates/*.part`, `updates/quy-che-<ngày>.zip` | Tải tiếp ở lần sau, kể cả khi đã đóng app. Gói quy chế xóa ngay khi giải nén xong. |
+| Quy chế tải về | `corpus/<ngày>/` | Bản mới có hiệu lực ở lần mở app sau; khi đó bản cũ hơn bị xóa (`regulations.clean`). Gói đi kèm bộ cài nằm trong thư mục chương trình, không bị đụng. |
+| Trạng thái cập nhật | `data/updates.json` (`updates/service.py`) | Ghi đè: công tắc «Tự cập nhật», lần kiểm tra gần nhất và bản mới nhất đã thấy. |
+| Đếm lần mở | `data/opening.json` (`updates/opening.py`) | Ghi đè: bản mở gần nhất, bản trước đó, số lần mở hỏng liên tiếp và bản sinh viên đã từ chối. |
+| Việc chờ lần mở sau | `asked.json` (`backup.ask_for`) | Có khi sinh viên bấm khôi phục hoặc xóa hết; xóa khi làm xong. Bị ngắt giữa chừng thì lần mở sau làm lại từ đầu. |
+| Đã qua trang chào mừng | `data/welcomed` | Tệp rỗng, giữ mãi. |
+| Nhật ký cài bản mới | `logs/setup.log` | Mỗi lần app chạy bộ cài thì ghi đè. |
+
+### Tệp sao lưu có gì
+
+`backup.belongs` quyết định từng tệp; tệp xuất từ trang «Ứng dụng» và bản app tự giữ có nội dung như nhau.
+
+- **Có:** `data/`, `user_skills/` và `user_mcp/`, tức cuộc trò chuyện, lịch, hồ sơ học tập, ghi nhớ, cài đặt, skill và MCP server
+  tự thêm. Tệp SQLite được chép qua SQLite nên app vẫn chạy trong lúc sao lưu.
+- **Không có:** key, token và các tệp `*-client.json`, `client_secret_*.json` ở `data/`. Windows mã hóa key và token cho riêng tài
+  khoản đó, đem sang máy khác không đọc được.
+- **Không có:** hồ sơ trình duyệt (`webview/`, `hust-browser*/`, `guest-browser/`), thứ tải lại được (`ollama/`, `python-wasi/`), ảnh dẫn
+  đường, `mcp_results/`, log, và trạng thái chỉ đúng trên máy này (`ports.json`, `desktop-state.json`, `opening.json`,
+  `updates.json`, `welcomed`).
+
+Khôi phục thay các tệp thuộc nhóm «Có» bằng bản trong ZIP; key và đăng nhập đang có trên máy được giữ. App từ chối tệp do
+bản mới hơn tạo ra, và tệp có thứ không thuộc nhóm «Có».
+
+### Xóa hết
+
+- **Trang «Ứng dụng»** (`backup._erase`, làm ở lần mở app sau): xóa `logs/`, `user_skills/`, `user_mcp/`, `backups/` và mọi thứ trong
+  `data/` trừ `ollama/`, `python-wasi/`, `opening.json`, `updates.json`. Mô hình tìm kiếm (`.cache/`), `updates/` và `corpus/` cũng còn,
+  vì chúng không nói gì về sinh viên.
+- **Gỡ app** (`scripts/release/bk-agent.iss`): `updates/` luôn bị xóa. Phần còn lại chỉ bị xóa khi sinh viên chọn «Xóa hết»; gỡ
+  im lặng thì luôn giữ.
+
 ## Không do app ghi khi chạy
 
 Các thư mục sau nằm trong `data/` nhưng do script phát triển tạo, không phải app khi đang chạy:
@@ -88,6 +129,8 @@ Kích thước của chúng không tăng khi dùng app, và việc dọn không 
   - không đụng hồ sơ học tập, lịch, khóa và cài đặt;
   - lịch chạy: một lần lúc khởi động, sau đó mỗi giờ.
 - `tests/wayfinding/test_image_cleanup.py`: dọn ảnh dẫn đường.
+- `tests/updates/test_backup.py`: sao lưu, khôi phục, xóa hết; `tests/updates/test_service.py`, `test_opening.py`: bộ cài và quy chế nào
+  được giữ.
 - `tests/core/test_review_core_infra.py::test_large_library_log_is_rotated_at_start`: `rotate_if_large`.
 - `tests/conftest.py` thay `retention.run_due` bằng hàm rỗng và trỏ `DATA_DIR` / `LOG_DIR` sang thư mục tạm, nên
   khi chạy test, app không bao giờ dọn `data/` hay `logs/` thật.

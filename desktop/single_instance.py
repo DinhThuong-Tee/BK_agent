@@ -23,6 +23,7 @@ def mark() -> str:
 
 MUTEX_NAME = "Local\\BK-Agent.Desktop" + mark()
 ERROR_ALREADY_EXISTS = 183
+SYNCHRONIZE = 0x00100000
 SW_RESTORE, SW_SHOW = 9, 5
 # pywebview's WinForms window; filtering on it keeps an Explorer window on the T:\BK-Agent folder (same title) out.
 WINDOW_CLASS_PREFIX = "WindowsForms10."
@@ -48,6 +49,19 @@ class SingleInstance:
         if self.handle:
             ctypes.WinDLL("kernel32").CloseHandle(wintypes.HANDLE(self.handle))
             self.handle = None
+
+
+def is_open(name: str = MUTEX_NAME) -> bool:
+    """Whether a BK-Agent holds the mutex now. It does not take the mutex, not even for a moment."""
+    if sys.platform != "win32":
+        return False
+    kernel32 = ctypes.WinDLL("kernel32")
+    kernel32.OpenMutexW.restype = wintypes.HANDLE
+    kernel32.OpenMutexW.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.LPCWSTR)
+    handle = kernel32.OpenMutexW(SYNCHRONIZE, False, name)
+    if handle:
+        kernel32.CloseHandle(wintypes.HANDLE(handle))
+    return bool(handle)
 
 
 def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX, process: int | None = None) -> int | None:

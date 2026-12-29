@@ -56,7 +56,7 @@ def find_home(program: Path, env: Mapping[str, str]) -> Path:
     return Path(env.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "BK-Agent"
 
 
-def _version(text: object) -> tuple[int, ...]:
+def version_key(text: object) -> tuple[int, ...]:
     """(2026, 12, 29) of "2026.12.29"; () of anything else, older than every version."""
     return tuple(map(int, text.split("."))) if isinstance(text, str) and VERSION.fullmatch(text) else ()
 
@@ -64,10 +64,10 @@ def _version(text: object) -> tuple[int, ...]:
 def find_corpus(program: Path, home: Path) -> Path:
     if not is_packaged(program):
         return program
-    choices = [(_version(read_release(program).get("corpus")), program / "corpus")]
+    choices = [(version_key(read_release(program).get("corpus")), program / "corpus")]
     downloaded = home / "corpus"
     if downloaded.is_dir():
-        choices += [(_version(folder.name), folder) for folder in downloaded.iterdir() if folder.is_dir()]
+        choices += [(version_key(folder.name), folder) for folder in downloaded.iterdir() if folder.is_dir()]
     return max(choices, key=lambda choice: choice[0])[1]  # the first of equals: the one that came with the app
 
 
