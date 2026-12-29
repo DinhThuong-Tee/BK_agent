@@ -71,8 +71,9 @@ def _secret(parts: list[str], is_folder: bool) -> bool:
     return any(map(secrets_kept.folder, parts)) or bool(parts) and not is_folder and secrets_kept.file(parts[-1])
 
 
-def locate(root: Path, relative: str) -> Place:
-    """The place ``relative`` names in ``root``, there or not ('' is the folder itself). Refused otherwise."""
+def locate(root: Path, relative: str, folder: bool = False) -> Place:
+    """The place ``relative`` names in ``root``, there or not ('' is the folder itself). Refused otherwise. ``folder``: what
+    is not there yet will be a folder, so a name like "tokens" is no secret file's."""
     parts = names(relative)
     shown = "/".join(parts)
     base = long(root)
@@ -90,7 +91,7 @@ def locate(root: Path, relative: str) -> Place:
             if linked:
                 raise Refused(LINK.format(path=shown))
             last = path
-    if _secret(parts, there and os.path.isdir(path)):
+    if _secret(parts, os.path.isdir(path) if there else folder):
         raise Refused(SECRET.format(path=shown))
     try:
         true, true_base = os.path.realpath(last, strict=True), os.path.realpath(base, strict=True)

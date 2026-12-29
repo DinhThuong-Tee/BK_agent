@@ -99,7 +99,7 @@ def _write(arguments, context: ToolContext) -> dict:
         written = file_changes.apply(ready)
     except file_changes.ChangeError as failure:
         raise ToolRetry(str(failure)) from None
-    files = ', '.join(f"{DONE_WORDS[file['action']]} {file['path']}" + (f" thành {file['to']}" if file.get('to') else '') for file in written['files'])
+    files = ', '.join(f"{DONE_WORDS[file['action']]} {'thư mục ' if file.get('is_folder') else ''}{file['path']}" + (f" thành {file['to']}" if file.get('to') else '') for file in written['files'])
     return {'text': f'Sinh viên đã duyệt và app đã ghi xong: {files}. Sinh viên hoàn tác được bằng nút «Hoàn tác» trên thẻ.',
             'written': {'type': 'file_changes_done', 'change_id': written['id'], 'folder': written['folder'], 'files': written['files']}}
 

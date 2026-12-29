@@ -17,9 +17,9 @@ PAUSE = 0.05
 
 def put_in_place(source: Path | str, target: Path | str, wait: float | None = None, *, new: bool = False) -> None:
     """``os.replace``: over an old file, never over a folder; ``new``: over nothing (FileExistsError when a file appeared
-    there meanwhile). OSError when Windows still refuses after ``wait`` seconds (by default FILE_WAIT or FOLDER_WAIT)."""
+    there meanwhile), except the same name in other small and capital letters. OSError when Windows still refuses after ``wait`` seconds (by default FILE_WAIT or FOLDER_WAIT)."""
     folder = os.path.isdir(source)
-    if (folder or new) and os.path.lexists(target):
+    if (folder or new) and os.path.lexists(target) and not (os.path.normcase(source) == os.path.normcase(target) and str(source) != str(target)):
         raise FileExistsError(f"{target} is already there")
     give_up = time.monotonic() + (wait if wait is not None else FOLDER_WAIT if folder else FILE_WAIT)
     while True:

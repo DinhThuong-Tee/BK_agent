@@ -7,8 +7,9 @@
 - ``apply``: all the files or none. Each old file is first copied into ``KEPT/<id>/`` (in HOME, not in the student's
   folder), each new one is written beside its place and moved in; a failure puts back what was already done.
 - ``undo``: puts the kept copies back, only while every file is still as the agent left it.
-- A ``move`` (another name, another folder, or both) never opens the file, so any kind and size of file can be moved. It
-  goes over nothing, and its undo moves the file back with what the student has written in it since.
+- A ``move`` (another name, another folder, or both) never opens the file, so any kind and size of file can be moved, and
+  so can a folder with all that is in it. It goes over nothing, and its undo moves the file or folder back with what the
+  student has written in it since.
 
 The model sees text with the student's personal data masked (app/core/pii.py). An edit is therefore made on the file
 itself, and one that names a masked part is refused: the words «đã che» must never reach a file. A file name can be
@@ -17,7 +18,6 @@ masked too («BT1 [tên đã che].docx»): ``_unmasked`` finds the one it stands
 from __future__ import annotations
 
 import codecs
-import difflib
 import hashlib
 import json
 import logging
@@ -28,12 +28,11 @@ import stat
 import threading
 import time
 import uuid
-from bisect import bisect_right
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from app.core import recycle_bin
-from app.core.files import put_in_place
+from app.core import changed_lines, recycle_bin
+from app.core import files as disk
 from app.core.paths import HOME
 from app.core.pii import redact_user_text
 from mcp_servers.services.work_folder import folder as work_folder
@@ -48,11 +47,10 @@ WRITTEN_FILES = 10       # files edited, created or deleted in one set; moves ar
 NEW_CHARS = 8_000        # new text of one set of changes: the student reads all of it on the card
 EDITED_BYTES = 512_000   # the largest file an edit is made in
 DELETED_BYTES = 20_000_000
+COUNT_SECONDS = 2.0      # counting what is in a folder to be moved
 LINE_CHARS = 4_000       # a changed line longer than this cannot be read on the card
-CONTEXT_LINES = 3
-CONTEXT_CHARS = 300
 RECORD = "record.json"
-SHOWN = ("path", "action", "added", "removed", "to")  # of each file, after the change; ``to`` only of a move
+SHOWN = ("path", "action", "added", "removed", "to", "is_folder")  # of each file, after the change; the last two only of a move
 MASKED = re.compile(r"\[[^\[\]\n]{0,40}đã che[^\[\]\n]{0,40}\]|\[BK-Agent đã chặn")
 # Not text, or a file Windows acts on when it is only looked at or opened (a shortcut's icon can call another machine).
 _NOT_TEXT = {".docx", ".doc", ".docm", ".xlsx", ".xls", ".xlsm", ".pptx", ".ppt", ".pdf", ".odt", ".rtf", ".png", ".jpg",
@@ -87,14 +85,15 @@ class FileChange:
     # Of a move, which has no bytes: ``path`` is the old place and ``target`` the new one on the disk.
     to: str | None = None   # the new place as shown
     source: str = ""        # the old place on the disk
-    stamp: str = ""         # _stamp of the file
+    stamp: str = ""         # _stamp of the file or folder
+    holds: str = ""         # of a folder: how much is in it, "12 tệp, 3 MB"
 
     def card(self) -> dict:
         found = {"path": self.path, "action": self.action, "lines": self.lines,
                  "added": sum(line["kind"] == "add" for line in self.lines),
                  "removed": sum(line["kind"] == "del" for line in self.lines)}
         if self.action == "move":
-            return {**found, "to": self.to}
+            return {**found, "to": self.to, **({"is_folder": True, "size": self.holds} if self.holds else {})}
         return {**found, "size": reading.size(len(self.before))} if self.action == "delete" else found
 
 
@@ -140,16 +139,23 @@ def plan(summary: str, changes: list[dict]) -> Plan:
         keys = {os.path.normcase(path) for path in (made.target, made.source) if path}
         if keys & seen:
             raise ChangeError(f"«{made.to or made.path}» có hai lần trong một đề xuất; gộp vào một mục hoặc chia thành hai lần.")
+        if any(_under(key, other) or _under(other, key) for key in keys for other in seen):
+            raise ChangeError(f"«{made.path}» và một mục khác của đề xuất nằm trong nhau, ví dụ một thư mục được chuyển và một tệp "
+                              "trong đó; chia thành hai lần, lần sau dùng đường dẫn mới.")
         seen |= keys
         files.append(made)
     return Plan(str(root), " ".join(summary.split()), files)
+
+
+def _under(path: str, folder: str) -> bool:
+    return path.startswith(folder + os.sep)
 
 
 def _planned(root: Path, change: dict) -> FileChange:
     known: dict[str, str] = {}
     place, action = inside.locate(root, _unmasked(root, change["path"], known)), change["action"]
     if not place.shown:
-        raise ChangeError("Cần đường dẫn của một tệp.")
+        raise ChangeError("Cần đường dẫn của một tệp trong thư mục làm việc.")
     if action != "move" and change.get("to") is not None:
         raise ChangeError(f"Chỉ action move dùng to («{place.shown}»).")
     if action == "create":
@@ -203,33 +209,56 @@ def _refuse_kind(place: inside.Place) -> None:
 def _move(root: Path, place: inside.Place, change: dict, known: dict[str, str]) -> FileChange:
     if not change.get("to") or change.get("content") is not None or change.get("edits"):
         raise ChangeError(f"Chuyển «{place.shown}» chỉ cần to: đường dẫn mới, đủ cả tên tệp.")
-    if os.path.isdir(place.path):
-        raise ChangeError(f"«{place.shown}» là thư mục; app chỉ đổi tên và chuyển từng tệp.")
+    is_folder = os.path.isdir(place.path)
     asked = _unmasked(root, change["to"], known)
-    new = inside.locate(root, asked)
+    new = inside.locate(root, asked, folder=is_folder)
     path, shown = new.path, new.shown
     if new.exists:
         name, old_name = inside.names(asked)[-1] if new.shown else "", os.path.basename(place.path)
         if os.path.normcase(path) == os.path.normcase(place.path) and name != old_name and os.path.normcase(name) == os.path.normcase(old_name):
             path = os.path.join(os.path.dirname(place.path), name)  # only small and capital letters change
             shown = "/".join([*place.shown.split("/")[:-1], name])
-        elif os.path.isdir(path):
-            raise ChangeError(f"«{shown or '.'}» là thư mục; to phải có cả tên tệp, ví dụ {'/'.join(filter(None, [shown, old_name]))}.")
         elif os.path.normcase(path) == os.path.normcase(place.path):
             raise ChangeError(f"«{place.shown}» đã ở đúng chỗ đó với tên đó.")
+        elif os.path.isdir(path):
+            raise ChangeError(f"Đã có thư mục «{shown or '.'}»; muốn chuyển vào trong đó thì to phải có cả tên, ví dụ "
+                              f"{'/'.join(filter(None, [shown, old_name]))}.")
         else:
             raise ChangeError(f"Đã có tệp «{shown}» nên app không chuyển đè lên; chọn tên khác.")
-    _refuse_acted_on(place.shown, "chuyển")
-    _refuse_acted_on(shown, "chuyển")
-    if _suffix(shown) != _suffix(place.shown):  # a kind the card does not show, such as a .txt that becomes a .bat
-        raise ChangeError(f"Giữ nguyên đuôi tệp của «{place.shown}» khi đổi tên; đổi đuôi không đổi được loại tệp.")
+    if _under(os.path.normcase(path), os.path.normcase(place.path)):
+        raise ChangeError(f"Không chuyển «{place.shown}» vào chính nó được.")
+    if not is_folder:
+        _refuse_acted_on(place.shown, "chuyển")
+        _refuse_acted_on(shown, "chuyển")
+        if _suffix(shown) != _suffix(place.shown):  # a kind the card does not show, such as a .txt that becomes a .bat
+            raise ChangeError(f"Giữ nguyên đuôi tệp của «{place.shown}» khi đổi tên; đổi đuôi không đổi được loại tệp.")
     try:
         stamp = _stamp(place.path)
     except OSError:
         stamp = None
     if stamp is None:
         raise ChangeError(f"Không mở được «{place.shown}».")
-    return FileChange(place.shown, path, "move", None, None, to=shown, source=place.path, stamp=stamp)
+    return FileChange(place.shown, path, "move", None, None, to=shown, source=place.path, stamp=stamp,
+                      holds=_holds(place.path) if is_folder else "")
+
+
+def _holds(folder: str) -> str:
+    """How much is in a folder, for the card: names and sizes only, links not followed, COUNT_SECONDS at most."""
+    count, total, unread, waiting, stop = 0, 0, False, [folder], time.monotonic() + COUNT_SECONDS
+    while waiting and time.monotonic() < stop:
+        try:
+            with os.scandir(waiting.pop()) as found:
+                for entry in found:
+                    if entry.is_dir(follow_symlinks=False):
+                        if not inside.is_link(entry.path):
+                            waiting.append(entry.path)
+                    else:
+                        count, total = count + 1, total + entry.stat(follow_symlinks=False).st_size
+        except OSError:
+            unread = True
+    if not count and not waiting and not unread:
+        return "trống"
+    return f"{'hơn ' if waiting or unread else ''}{count} tệp, {reading.size(total)}"
 
 
 def _refuse_text(text: str, path: str) -> None:
@@ -242,6 +271,13 @@ def _refuse_text(text: str, path: str) -> None:
         raise ChangeError(inside.SECRET.format(path=path))
 
 
+def _lines(old: str, new: str, spans: list[tuple[int, int, str]], path: str) -> list[dict]:
+    lines = changed_lines.changed_lines(old, new, spans)
+    if any(line["kind"] in ("add", "del") and len(line["text"]) > LINE_CHARS for line in lines):
+        raise ChangeError(f"Dòng cần đổi trong «{path}» dài quá {LINE_CHARS} ký tự nên không hiện đủ cho sinh viên duyệt được.")
+    return lines
+
+
 def _create(place: inside.Place, change: dict) -> FileChange:
     if place.exists:
         raise ChangeError(f"Đã có «{place.shown}»; dùng action edit để sửa.")
@@ -251,20 +287,11 @@ def _create(place: inside.Place, change: dict) -> FileChange:
     _refuse_kind(place)
     _refuse_text(content, place.shown)
     text = content.replace("\r\n", "\n")
-    lines = _changed_lines("", text, [(0, 0, text)], place.shown)
+    lines = _lines("", text, [(0, 0, text)], place.shown)
     if place.shown.lower().endswith((".bat", ".cmd")):
         text = text.replace("\n", "\r\n")
     mark = codecs.BOM_UTF8 if place.shown.lower().endswith(".csv") else b""  # without it Excel misreads Vietnamese
     return FileChange(place.shown, place.path, "create", None, mark + text.encode("utf-8", "replace"), lines)
-
-
-def _spliced(text: str, spans: list[tuple[int, int, str]], start: int, end: int) -> str:
-    """``text[start:end]`` with the spans replaced; none of them crosses the ends."""
-    parts, at = [], start
-    for first, last, replacement in spans:
-        parts += [text[at:first], replacement]
-        at = last
-    return "".join([*parts, text[at:end]])
 
 
 def _edit(place: inside.Place, change: dict) -> FileChange:
@@ -295,7 +322,7 @@ def _edit(place: inside.Place, change: dict) -> FileChange:
     spans.sort()
     if any(after[0] < before[1] for before, after in zip(spans, spans[1:])):
         raise ChangeError(f"Hai chỗ sửa của «{place.shown}» chồng lên nhau; gộp thành một.")
-    new = _spliced(text, spans, 0, len(text))
+    new = changed_lines.spliced(text, spans, 0, len(text))
     if new == text:
         raise ChangeError(f"Đề xuất không đổi gì trong «{place.shown}».")
     mark = {"utf-8-sig": codecs.BOM_UTF8, "utf-16-le": codecs.BOM_UTF16_LE, "utf-16-be": codecs.BOM_UTF16_BE}.get(encoding, b"")
@@ -303,80 +330,7 @@ def _edit(place: inside.Place, change: dict) -> FileChange:
         after = mark + new.encode(encoding.removesuffix("-sig"))
     except UnicodeEncodeError:
         raise ChangeError(f"Nội dung mới cho «{place.shown}» có ký tự không ghi được.") from None
-    return FileChange(place.shown, place.path, "edit", before, after, _changed_lines(text, new, spans, place.shown))
-
-
-def _split(text: str) -> list[str]:
-    """The lines with their "\\n", counted as ``read_file`` counts them."""
-    *lines, rest = text.split("\n")
-    return [*(line + "\n" for line in lines), *([rest] if rest else [])]
-
-
-def _codes(text: str, new: str, spans: list[tuple[int, int, str]]) -> list[tuple[str, int, int, int, int]]:
-    """What became of the lines, as difflib's opcodes. Only the lines an edit touched are compared: on a whole file of
-    repeated lines difflib takes minutes."""
-    old = _split(text)
-    offsets = [0]
-    for line in old:
-        offsets.append(offsets[-1] + len(line))
-    codes, at_old, at_new, taken = [], 0, 0, 0
-    while taken < len(spans):
-        first = max(0, bisect_right(offsets, spans[taken][0], hi=len(old)) - 1)
-        last, start = first, taken
-        while True:  # whole lines, with every edit that touches them; joined to the next line when the "\n" went
-            while taken < len(spans) and (taken == start or spans[taken][0] < offsets[last]):
-                last = max(last, bisect_right(offsets, spans[taken][1] - 1, hi=len(old)))
-                taken += 1
-            made = _spliced(text, spans[start:taken], offsets[first], offsets[last])
-            if not made or made.endswith("\n") or last == len(old):
-                break
-            last += 1
-        codes.append(("equal", at_old, first, at_new, at_new + first - at_old))
-        at_old, at_new = first, at_new + first - at_old
-        made_lines = _split(made)
-        codes += [(kind, a1 + at_old, a2 + at_old, b1 + at_new, b2 + at_new) for kind, a1, a2, b1, b2
-                  in difflib.SequenceMatcher(None, old[first:last], made_lines, autojunk=False).get_opcodes()]
-        at_old, at_new = last, at_new + len(made_lines)
-    codes.append(("equal", at_old, len(old), at_new, at_new + len(old) - at_old))
-    merged: list[tuple[str, int, int, int, int]] = []
-    for code in codes:
-        if merged and code[0] == merged[-1][0] == "equal":
-            merged[-1] = ("equal", merged[-1][1], code[2], merged[-1][3], code[4])
-        else:
-            merged.append(code)
-    return merged
-
-
-def _changed_lines(old: str, new: str, spans: list[tuple[int, int, str]], path: str) -> list[dict]:
-    """Every removed and added line, whole, with CONTEXT_LINES around them: {kind: same|del|add|gap, text, old, new}."""
-    a, b, codes = _split(old), _split(new), _codes(old, new, spans)
-    lines: list[dict] = []
-
-    def add(kind: str, text: str, at_old: int | None, at_new: int | None) -> None:
-        text = text.rstrip("\r\n")
-        if kind == "same":
-            text = text[:CONTEXT_CHARS] + ("…" if len(text) > CONTEXT_CHARS else "")
-        elif len(text) > LINE_CHARS:
-            raise ChangeError(f"Dòng cần đổi trong «{path}» dài quá {LINE_CHARS} ký tự nên không hiện đủ cho sinh viên duyệt được.")
-        lines.append({"kind": kind, "text": text, "old": at_old, "new": at_new})
-
-    for at, (kind, a1, a2, b1, b2) in enumerate(codes):
-        if kind == "equal":
-            keep = [row for row in range(a2 - a1) if (at > 0 and row < CONTEXT_LINES) or (at < len(codes) - 1 and row >= a2 - a1 - CONTEXT_LINES)]
-            last = -1
-            for row in keep:
-                if row > last + 1:
-                    lines.append({"kind": "gap", "text": "", "old": None, "new": None})
-                add("same", a[a1 + row], a1 + row + 1, b1 + row + 1)
-                last = row
-            if last + 1 < a2 - a1 and at > 0:
-                lines.append({"kind": "gap", "text": "", "old": None, "new": None})
-            continue
-        for row in range(a1, a2):
-            add("del", a[row], row + 1, None)
-        for row in range(b1, b2):
-            add("add", b[row], None, row + 1)
-    return lines
+    return FileChange(place.shown, place.path, "edit", before, after, _lines(text, new, spans, place.shown))
 
 
 # --- Writing ----------------------------------------------------------------------------------------------------------
@@ -400,7 +354,7 @@ class _Move:
     path: str
     source: str
     target: str
-    stamp: str  # of the file at ``source``; a move keeps it
+    stamp: str  # of what is at ``source``; a move keeps it
 
     @property
     def same_place(self) -> bool:
@@ -421,11 +375,14 @@ def _step(change: FileChange) -> _Step | _Move:
 
 
 def _stamp(path: str) -> str | None:
-    """Which state of a file this is, without opening it (a OneDrive file stays in the cloud); None: no file there."""
+    """Which state of a file this is, without opening it (a OneDrive file stays in the cloud), or which folder: what is in
+    a folder may change, it is moved with all of it. None: neither is there."""
     try:
         info = os.lstat(path)
     except FileNotFoundError:
         return None
+    if stat.S_ISDIR(info.st_mode):
+        return f"folder-{info.st_ino}"
     return f"{info.st_size}-{info.st_mtime_ns}" if stat.S_ISREG(info.st_mode) else None
 
 
@@ -452,7 +409,8 @@ def _put(step: _Step | _Move, made: list[str]) -> None:
     """Make one file what it should be. ``made``: the folders created for it, outermost first."""
     if isinstance(step, _Move):
         _make_folder(step.target, made)
-        put_in_place(step.source, step.target, new=not step.same_place)
+        # FILE_WAIT for a folder too: it was not just unpacked, so what holds it is a program of the student
+        disk.put_in_place(step.source, step.target, disk.FILE_WAIT, new=True)
         return
     if step.wanted is None:
         if not recycle_bin.recycle(step.target):
@@ -465,7 +423,7 @@ def _put(step: _Step | _Move, made: list[str]) -> None:
             file.write(step.wanted)
             file.flush()
             os.fsync(file.fileno())
-        put_in_place(temporary, step.target, new=step.expected is None)
+        disk.put_in_place(temporary, step.target, new=step.expected is None)
     finally:
         if os.path.lexists(temporary):
             os.remove(temporary)
@@ -487,7 +445,8 @@ def _carry_out(steps: list[_Step | _Move], changed: str) -> list[str]:
         except OSError as failure:
             logger.warning("file change not made: %s", type(failure).__name__)
             left = _back(done, made)
-            why = f"Chưa ghi được «{step.path}»: tệp đang mở trong chương trình khác, chỉ cho đọc, hoặc thư mục không cho ghi."
+            held = "có tệp trong đó" if isinstance(step, _Move) and os.path.isdir(step.source) else "tệp"
+            why = f"Chưa đổi được «{step.path}»: {held} đang mở trong chương trình khác, chỉ cho đọc, hoặc thư mục không cho ghi."
             if left:
                 raise HalfDone(f"{why} App chưa trả lại được: {', '.join(left)}. Đóng tệp đó rồi bấm «Hoàn tác» ở Cài đặt → "
                                "Thư mục.") from None
@@ -548,7 +507,7 @@ def _write_record(found: dict) -> None:
     path = KEPT / found["id"] / RECORD
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(found, ensure_ascii=False), encoding="utf-8")
-    put_in_place(temporary, path)
+    disk.put_in_place(temporary, path)
 
 
 def _record(change_id: str) -> dict | None:
@@ -577,11 +536,11 @@ def recent(limit: int = 20) -> list[dict]:
 
 def _move_back(root: Path, file: dict) -> _Move | None:
     """The step that undoes a move, whatever is in the file by now; None when the file is at its old place already."""
-    old, new = inside.locate(root, file["path"]), inside.locate(root, file["to"])
+    old, new = (inside.locate(root, file[key], folder=bool(file.get("is_folder"))) for key in ("path", "to"))
     same = os.path.normcase(old.path) == os.path.normcase(new.path)
     if old.exists and (not same or old.shown.rsplit("/", 1)[-1] == file["path"].rsplit("/", 1)[-1]):
         if new.exists and not same:
-            raise ChangeError(f"Chưa hoàn tác: đã có tệp khác ở «{file['path']}», nên app không ghi đè.")
+            raise ChangeError(f"Chưa hoàn tác: chỗ cũ «{file['path']}» đã có tệp hoặc thư mục khác, nên app không ghi đè.")
         return None
     stamp = _stamp(new.path)
     if stamp is None:

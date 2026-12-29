@@ -11,14 +11,14 @@ const action = {
   type: "file_changes" as const, call_id: "c1", nonce: "n".repeat(64), folder: "D:\\Học tập\\Giải tích", summary: "Sửa tiêu đề",
   expires_at: new Date(Date.now() + 600_000).toISOString(),
   files: [
-    { path: "bai1.md", action: "edit" as const, added: 1, removed: 1, size: null, lines: [
+    { path: "bai1.md", action: "edit" as const, is_folder: false, added: 1, removed: 1, size: null, lines: [
       { kind: "same" as const, text: "đầu", old: 1, new: 1 }, { kind: "del" as const, text: "# Bài 1", old: 2, new: null },
       { kind: "add" as const, text: "# <b>Bài một</b>\u202e", old: null, new: 2 }, { kind: "gap" as const, text: "", old: null, new: null }] },
-    { path: "cu/nhap.txt", action: "delete" as const, added: 0, removed: 0, size: "2 KB", lines: [] },
+    { path: "cu/nhap.txt", action: "delete" as const, is_folder: false, added: 0, removed: 0, size: "2 KB", lines: [] },
   ],
 };
 const done = { type: "file_changes_done" as const, change_id: "0123456789abcdef", folder: "D:\\Học tập\\Giải tích",
-               files: [{ path: "bai1.md", action: "edit" as const, added: 1, removed: 1 }] };
+               files: [{ path: "bai1.md", action: "edit" as const, is_folder: false, added: 1, removed: 1 }] };
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -55,11 +55,13 @@ describe("FileChangesCard", () => {
   });
 
   it("shows the old and the new place of a moved file, hidden characters written out", () => {
-    const moved = [{ path: "de thi.pdf", to: "Đề thi/de thi.pdf", action: "move" as const, added: 0, removed: 0, size: null, lines: [] },
-                   { path: "Cũ/a.md", to: "Cũ/b\u202e.md", action: "move" as const, added: 0, removed: 0, size: null, lines: [] }];
+    const moved = [{ path: "de thi.pdf", to: "Đề thi/de thi.pdf", action: "move" as const, is_folder: false, added: 0, removed: 0, size: null, lines: [] },
+                   { path: "Cũ/a.md", to: "Cũ/b\u202e.md", action: "move" as const, is_folder: false, added: 0, removed: 0, size: null, lines: [] },
+                   { path: "Cũ", to: "Kỳ 1/Cũ", action: "move" as const, is_folder: true, added: 0, removed: 0, size: "12 tệp, 3 MB", lines: [] }];
     const { container } = render(<ActionCard action={{ ...action, files: moved }} ctx={ctx()} />);
     expect([...container.querySelectorAll(".file-change-move")].map(item => item.textContent)).toEqual([
-      "Chuyển de thi.pdf →thành Đề thi/de thi.pdf", "Đổi tên Cũ/a.md →thành Cũ/b⟦U+202E⟧.md"]);
+      "Chuyển de thi.pdf →thành Đề thi/de thi.pdf", "Đổi tên Cũ/a.md →thành Cũ/b⟦U+202E⟧.md",
+      "Chuyển thư mục Cũ →thành Kỳ 1/Cũ (cả thư mục: 12 tệp, 3 MB)"]);
     expect(container.querySelector("details")).toBeNull();
     expect(screen.getByRole("button", { name: "Cho phép một lần" })).toBeTruthy();
   });

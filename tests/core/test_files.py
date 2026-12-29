@@ -74,3 +74,13 @@ def test_every_rename_of_the_app_waits():
              if "tests" not in path.parts and "node_modules" not in path.parts and "scripts" not in path.parts
              and re.search(r"\bos\.(replace|rename)\(|\.rename\(", path.read_text(encoding="utf-8"))]
     assert sorted(set(found) - own) == [], "dùng app.core.files.put_in_place"
+
+
+def test_another_case_of_the_same_name_is_no_other_file(tmp_path):
+    (tmp_path / "cu").mkdir()
+    (tmp_path / "a.txt").write_text("a", encoding="utf-8")
+    files.put_in_place(tmp_path / "cu", tmp_path / "CU", new=True)
+    files.put_in_place(tmp_path / "a.txt", tmp_path / "A.txt", new=True)
+    assert {"A.txt", "CU"} <= {path.name for path in tmp_path.iterdir()}
+    with pytest.raises(FileExistsError):
+        files.put_in_place(tmp_path / "CU", tmp_path / "CU")

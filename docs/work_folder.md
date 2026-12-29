@@ -1,7 +1,7 @@
 # Thư mục làm việc
 
-Sinh viên chọn một thư mục trên máy; BK-Agent xem, tìm và đọc tệp trong đó, đề xuất sửa, tạo, xóa tệp chữ, và đổi tên hay chuyển mọi loại tệp. App chỉ
-ghi sau khi sinh viên xem đủ thay đổi và bấm «Cho phép một lần», mỗi lần một thẻ, và hoàn tác được. Không có tool chạy
+Sinh viên chọn một thư mục trên máy; BK-Agent xem, tìm và đọc tệp trong đó, đề xuất sửa, tạo, xóa tệp chữ, và đổi tên hay
+chuyển mọi loại tệp và thư mục con. App chỉ ghi sau khi sinh viên xem đủ thay đổi và bấm «Cho phép một lần», mỗi lần một thẻ, và hoàn tác được. Không có tool chạy
 lệnh hay chương trình. Đây là bước 8g của [packaging_plan.md](packaging_plan.md) (P6, C5).
 
 ## Sinh viên thấy gì
@@ -23,15 +23,15 @@ lệnh hay chương trình. Đây là bước 8g của [packaging_plan.md](packa
 | `list_files` | Không | 200 mục mỗi lần |
 | `search_files` | Không | 50 kết quả, 2.000 tệp, 10 giây; không tìm trong Word, PDF, PowerPoint, Excel, tệp hơn 1 MB, thư mục như `node_modules`, `.venv` |
 | `read_file` | Không | 300 dòng hoặc 12.000 ký tự mỗi trang; tệp chữ tới 5 MB; Word, PDF, PowerPoint, Excel tới 20 MB |
-| `draft_file_changes` | Mỗi lần | 10 tệp sửa, tạo, xóa và 8.000 ký tự chữ mới mỗi bộ; chuyển thì tới 30 tệp, cỡ nào cũng được; sửa tệp tới 512 KB; xóa tệp tới 20 MB |
+| `draft_file_changes` | Mỗi lần | 10 tệp sửa, tạo, xóa và 8.000 ký tự chữ mới mỗi bộ; chuyển thì tới 30 tệp hay thư mục, cỡ nào cũng được; sửa tệp tới 512 KB; xóa tệp tới 20 MB |
 
 - Ba tool đọc chạy trên server MCP 8001 (`mcp_servers/services/work_folder/`). Word, PDF, PowerPoint và Excel do app
   trích chữ (`Skill.document_text`), vì code đó thuộc skill `document_reader`.
-- `draft_file_changes` chạy trong app (`app/core/agent/file_tools.py`, `app/core/file_changes.py`), theo đường duyệt có sẵn
+- `draft_file_changes` chạy trong app (`app/core/agent/file_tools.py`, `app/core/file_changes.py`; dòng thêm và bớt trên thẻ: `app/core/changed_lines.py`), theo đường duyệt có sẵn
   của thẻ `mcp_call`.
 - Cả bốn mang nhãn `data: owner`: agent ngoài không thấy và gọi thì bị từ chối, kể cả khi công tắc của server con bật.
 - Tool chỉ có trong danh mục của agent khi đã chọn thư mục. Chưa chọn thì prompt giữ nguyên từng byte. Đã chọn thì prompt
-  quyết định dài thêm 853 token (16.909 → 17.762, đếm bằng `tiktoken` `o200k_base` ngày 2026-12-30, không gọi model; trước khi
+  quyết định dài thêm 865 token (16.909 → 17.774, đếm bằng `tiktoken` `o200k_base` ngày 2026-12-30, không gọi model; trước khi
   có `move` là 759).
 - Chat trong dự án không dùng thư mục, vì không đi qua vòng agent.
 
@@ -68,7 +68,7 @@ khi gửi model như mọi kết quả khác. App chưa đọc tệp hướng d�
 4. **Xóa:** đưa vào Thùng rác của Windows; ổ không có Thùng rác thì xóa hẳn, bản cũ vẫn ở `file-changes`.
 5. **Hoàn tác:** chỉ khi mọi tệp vẫn đúng như lúc agent ghi xong. Sinh viên đã sửa tiếp thì app không ghi đè.
 
-## Đổi tên và chuyển tệp
+## Đổi tên, chuyển tệp và thư mục
 
 Là action `move` của `draft_file_changes`, với `path` là chỗ cũ và `to` là đường dẫn mới đủ cả tên. Đi cùng thẻ, cùng nút duyệt và
 cùng cách ghi ở trên; khác ở các điểm sau:
@@ -82,9 +82,16 @@ cùng cách ghi ở trên; khác ở các điểm sau:
 - **Tên bị che:** model chỉ thấy `BT1 [tên đã che].docx`. App tìm tệp có tên bị che ra đúng như vậy và hiện tên thật trên thẻ; không có
   hoặc có hơn một tệp như vậy thì từ chối. Tên mới chỉ dùng lại được phần che khi chép nguyên cả tên cũ. `read_file` chưa hiểu tên bị che.
 - **Hoàn tác** đưa tệp về chỗ cũ kèm những gì sinh viên đã viết thêm từ đó. Chỗ cũ đã có tệp khác, hoặc tệp đã chuyển không còn, thì
-  cả bộ không hoàn tác.
+  cả bộ không hoàn tác. Nhiều lần thay đổi dính tới cùng một tệp thì hoàn tác lần mới nhất trước.
 
-Chưa có: đổi tên hay chuyển cả thư mục.
+Với cả thư mục:
+
+- Thư mục đi cùng mọi thứ bên trong, kể cả tệp ẩn, tệp giữ khóa và liên kết; app không mở tệp nào. Thẻ ghi số tệp và tổng cỡ (đếm
+  tối đa 2 giây, chưa hết thì ghi «hơn»).
+- Không gộp vào thư mục đã có, không chuyển vào chính nó. Không chuyển được thư mục đang chọn làm thư mục làm việc.
+- Tệp thêm hay sửa trong thư mục sau khi thẻ hiện ra vẫn đi cùng. Thư mục bị thay bằng một thư mục khác cùng tên thì app không chuyển.
+- Có tệp bên trong đang mở thì Windows không cho chuyển; app chờ 2 giây rồi trả mọi thứ về như cũ và báo.
+- Không chung một bộ với thay đổi khác nằm trong thư mục đó, ở chỗ cũ hay chỗ mới: chia thành hai lần.
 
 Bản cũ giữ 30 ngày và tối đa 50 bộ ([data_retention.md](data_retention.md)).
 

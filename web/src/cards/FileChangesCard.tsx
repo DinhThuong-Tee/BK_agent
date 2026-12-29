@@ -18,15 +18,15 @@ const HIDDEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b
 export const visible = (text: string) =>
   text.replace(HIDDEN, char => `⟦U+${char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}⟧`);
 
-type Changed = { path: string; action: FileChange["action"]; to?: string | null };
+type Changed = { path: string; action: FileChange["action"]; to?: string | null; is_folder?: boolean };
 const parent = (path: string) => path.slice(0, path.lastIndexOf("/") + 1);
 
-/** "Sửa bai1.md", "Đổi tên a.md → b.md", "Chuyển a.md → Cũ/a.md": what is done to one file. */
+/** "Sửa bai1.md", "Đổi tên a.md → b.md", "Chuyển thư mục Cũ → Kỳ 1/Cũ": what is done to one file or folder. */
 export function ChangedFile({ file }: { file: Changed }) {
   const renamed = file.action === "move" && !!file.to && parent(file.to) === parent(file.path);
   return (
     <>
-      <span className={`file-change-action is-${file.action}`}>{renamed ? "Đổi tên" : ACTION_WORDS[file.action]}</span>{" "}
+      <span className={`file-change-action is-${file.action}`}>{renamed ? "Đổi tên" : ACTION_WORDS[file.action]}{file.is_folder && " thư mục"}</span>{" "}
       <code>{visible(file.path)}</code>
       {file.to && <>{" "}<span aria-hidden="true">→</span><span className="sr-only">thành</span>{" "}<code>{visible(file.to)}</code></>}
     </>
@@ -63,9 +63,11 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
   return (
     <section className="chat-confirm file-changes" aria-label="Duyệt thay đổi tệp">
       <p><strong>{visible(action.summary)}</strong></p>
-      <p className="chat-confirm-time">{action.files.length} tệp trong <span title={action.folder}>«{folderName(action.folder)}»</span></p>
+      <p className="chat-confirm-time">{action.files.length} {action.files.some(file => file.is_folder) ? "mục" : "tệp"} trong <span title={action.folder}>«{folderName(action.folder)}»</span></p>
       {action.files.map(file => file.action === "move"
-        ? <p key={file.path} className="file-change file-change-move"><ChangedFile file={file} /></p>
+        ? <p key={file.path} className="file-change file-change-move">
+            <ChangedFile file={file} />{file.is_folder && <>{" "}<small>(cả thư mục: {file.size})</small></>}
+          </p>
         : (
         <details key={file.path} className="file-change" open>
           <summary>

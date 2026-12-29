@@ -23,6 +23,7 @@ class ChangedFile(BaseModel):
     added: int
     removed: int
     to: str | None = None  # the new place of a moved file
+    is_folder: bool = False
 
 
 class ChangeSet(BaseModel):
