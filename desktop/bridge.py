@@ -85,13 +85,14 @@ class DesktopApi:
 
     def open_web(self, path: str) -> bool:
         """Open ``path`` of this app in the system browser, at the app's browser address."""
+        from app.core import entry
         from app.core.desktop_events import safe_page_path
 
         target = safe_page_path(path)
         if target is None or self._web_url is None:
             log.warning("Desktop: refused to open a page on the web")
             return False
-        return self.open_external(self._web_url() + target)
+        return self.open_external(self._web_url() + entry.browser_path(target))
 
     def open_external(self, url: str) -> bool:
         target = external_target(url)

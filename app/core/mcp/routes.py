@@ -7,9 +7,9 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
-from app.core import address
+from app.core import address, entry
 from app.core.http_guard import require_local_json, require_loopback_origin, require_page_click
-from app.core.mcp import approvals, catalog, drafts, endpoints, protocol, remote
+from app.core.mcp import approvals, catalog, drafts, endpoints, protocol, remote, server_link
 
 router = APIRouter(tags=["mcp"])
 FORWARD_TIMEOUT = 600.0  # a portal tool may wait for the sign-in in the Chrome window
@@ -197,7 +197,8 @@ def forwarder(asgi_app) -> protocol.Forward:
         transport = httpx.ASGITransport(app=asgi_app)
         async with httpx.AsyncClient(transport=transport, base_url=address.app_url(),
                                      timeout=FORWARD_TIMEOUT) as client:
-            response = await client.request(method, url, params=query or None, json=body)
+            response = await client.request(method, url, params=query or None, json=body,
+                                            headers={entry.SERVER_HEADER: server_link.KEY})
         return response.status_code, response.text
 
     return forward

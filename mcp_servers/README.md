@@ -21,7 +21,7 @@ thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch,
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server            # HTTP ở http://127.0.0.1:8001/mcp/<server con> (cổng cố định; bận thì thoát 1)
-.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio    # stdio (mọi tool): client tự mở tiến trình
+.\.venv\Scripts\python.exe -X utf8 -m mcp_servers.server --stdio    # stdio: client tự mở tiến trình; tool `runs: app` chỉ chạy khi app mở bằng uvicorn (cửa sổ app đòi mã phiên)
 claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     # nối Claude Code, mỗi server con một lệnh (trang MCP chép sẵn các lệnh này)
 .\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.new_tool <tool> --server <server con> --skill <id-skill> [--runs app]   # thêm tool
 .\.venv\Scripts\python.exe -X utf8 -m mcp_servers.scripts.build_skill_map    # sinh lại SKILL_TOOL_MAP.md / .json

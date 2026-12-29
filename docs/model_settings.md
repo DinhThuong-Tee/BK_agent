@@ -87,7 +87,7 @@ Thẻ dựng sẵn cho người mới (bước 8d, 2026-12-29): sinh viên chọ
 | DeepSeek | `deepseek-flash`, `deepseek-v4-flash` | trả phí, ước tính 100–300 đồng mỗi câu | lưu ở Trung Quốc |
 | OpenRouter | `~z-ai/glm-latest:free`, `z-ai/glm-5.3:free`, `google/gemma-4-31b-it:free`, `openrouter/free` | miễn phí, 50 lượt gọi mỗi ngày | tùy nơi chạy model |
 
-- Thẻ khuyên dùng đang là Gemini (`presets.RECOMMENDED`), chờ chủ dự án chốt (C1 trong [packaging_plan.md](packaging_plan.md)).
+- Thẻ khuyên dùng là Gemini (`presets.RECOMMENDED`; chủ dự án chốt C1 ngày 2026-12-30), kèm lời nhắc không dùng gói miễn phí cho lịch, điểm hay hồ sơ. Phải thử bằng key thật trước khi phát bản cài.
 - Giá, giới hạn, tuổi và cách dùng dữ liệu đọc trên trang chính thức của từng nơi vào ngày ghi ở `presets.CHECKED`. Các trang đó đổi không báo trước, nên thẻ có link tới chúng; xem lại trước mỗi lần phát hành.
 - Groq không có thẻ: gói miễn phí cho 8.000 token mỗi phút, ít hơn một quyết định của agent (khoảng 15.000).
 - Chưa thử Gemini và OpenRouter bằng key thật.

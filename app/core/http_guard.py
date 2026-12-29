@@ -1,7 +1,7 @@
 """Requests the local app accepts: only from its own page, opened as 127.0.0.1, localhost or bk-agent.localhost.
 
-There is no login (single local user), so these checks are what keeps another website open in the same browser
-from driving the API: no CORS headers are sent, the Origin must be the app's own, and Fetch Metadata must not
+There is no login (single local user); app/core/entry.py keeps out programs and tabs that did not come from the app's window.
+These checks are what keeps another website open in the same browser from driving the API: no CORS headers are sent, the Origin must be the app's own, and Fetch Metadata must not
 say cross-site. Used by every state-changing route.
 """
 from __future__ import annotations

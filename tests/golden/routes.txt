@@ -11,6 +11,7 @@ GET /connections
 GET /connections/google
 GET /docs
 GET /docs/oauth2-redirect
+GET /enter/{key}
 GET /health
 GET /mcp
 GET /mcp/{name}

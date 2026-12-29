@@ -14,7 +14,6 @@ Kept in memory, like ``oauth_state.PendingStates``: a restart simply means conne
 """
 from __future__ import annotations
 
-import html
 import secrets
 import threading
 import time
@@ -23,7 +22,7 @@ from dataclasses import dataclass
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.core import address
+from app.core import address, plain_page
 from app.core.http_guard import require_oauth_host
 
 router = APIRouter(prefix="/v1/desktop/oauth", tags=["desktop"])
@@ -98,14 +97,7 @@ def done_page(result: str) -> HTMLResponse:
         "denied": "Bạn đã không cấp quyền, nên chưa kết nối.",
         "failed": "Kết nối không thành công. Thử lại từ cửa sổ BK-Agent.",
     }.get(result, "Kết nối không thành công. Thử lại từ cửa sổ BK-Agent.")
-    body = (
-        "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><title>BK-Agent</title>"
-        "<style>body{font-family:'Segoe UI',system-ui,sans-serif;background:#faf9f5;color:#1f1e1d;"
-        "display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:28rem;padding:1rem;text-align:center}"
-        "@media(prefers-color-scheme:dark){body{background:#262624;color:#f5f4ef}}</style></head>"
-        f"<body><main><h1>{html.escape(text)}</h1><p>Quay lại cửa sổ BK-Agent. Bạn có thể đóng thẻ này.</p></main></body></html>"
-    )
-    return HTMLResponse(body, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+    return plain_page.answer(text, "Quay lại cửa sổ BK-Agent. Bạn có thể đóng thẻ này.")
 
 
 @router.get("/{ticket}", dependencies=[Depends(require_oauth_host)])

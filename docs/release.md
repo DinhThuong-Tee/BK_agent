@@ -178,10 +178,11 @@ SHA-256, và được ký. App bỏ qua tệp không mang chữ ký của một 
 
    Chép `signing-key-spare.txt` sang USB hoặc kho mật khẩu, mở lại xem đọc được, rồi xóa khỏi máy này. Commit `version.json`, trong đó
    giờ có hai khóa công khai. Bản cài dựng trước bước này không có khóa nên không bao giờ tự cập nhật được.
-2. **Chọn repo để phát hành.** App tải tệp mà không đăng nhập, nên repo phải công khai. `version.json` đang trỏ tới repo `BK_agent`.
+2. **Mở repo phát hành.** Chủ dự án chọn repo `BK_agent` (2026-12-30) và `version.json` đã trỏ tới đó. App tải tệp mà không đăng nhập, nên
+   repo phải công khai.
    - Repo đó đang riêng tư và có code thì đừng bật công khai khi chưa xem lại: cả lịch sử commit cũng thành công khai, kể cả thứ đã
      xóa ở commit sau.
-   - An toàn hơn là tạo một repo mới chỉ để phát hành, có một README (repo trống thì chưa tạo release được), rồi sửa `updates.url` theo
+   - Nếu xem lại mà không muốn công khai lịch sử đó: tạo một repo mới chỉ để phát hành, có một README (repo trống thì chưa tạo release được), rồi sửa `updates.url` theo
      tên repo đó. Sửa trước khi đưa bản cài cho người khác: bản đã cài chỉ biết địa chỉ cũ.
 3. **Đừng bật «Immutable releases»** trong cài đặt của repo. Release đã khóa thì không thay được `latest.json`.
 
@@ -236,7 +237,9 @@ nhưng không tự khôi phục bản đó khi quay lại.
 
 - [ ] Bảng kiểm ở mục 5 đạt trên ít nhất một máy Windows 10, một máy Windows 11 không có Python và một tài khoản có dấu.
 - [ ] Đã phát hành thật một bản rồi một bản cao hơn: máy cài bản trước tự lên bản sau, dữ liệu còn đủ.
-- [ ] Đã quyết việc ký số (C2), sau khi thử trên máy bật Smart App Control.
+- [ ] Đã quyết lại việc ký số, sau khi thử trên máy bật Smart App Control. Bản thử thì không ký (C2, chủ dự án chốt 2026-12-30).
+- [ ] Đã thử model khuyên dùng (Gemini) bằng key thật, cả câu hỏi quy chế lẫn việc gọi tool.
+- [ ] Đã có tên miền cho trang chủ và chính sách riêng tư: Google cần để xác minh (C3, chưa mua cho tới lúc này).
 - [ ] Google đã xác minh app (mục 2). Chưa xác minh thì tối đa 100 người nối được Google Calendar.
 - [ ] Khóa ký dự phòng đã cất ngoài máy này và mở lại đọc được.
 - [ ] Đã có bản quyền Visual Studio Community cho hai DLL của Microsoft, và đã đọc lại `licenses\THIRD-PARTY.txt` của bản dựng (mục 7).

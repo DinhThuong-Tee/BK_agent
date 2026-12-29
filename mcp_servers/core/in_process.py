@@ -15,7 +15,7 @@ from fastapi.testclient import TestClient
 
 from mcp_servers.core.config import Config
 from mcp_servers.core.forward import APP_KEY_HEADER
-from mcp_servers.core.upstream import AppClient, Breaker
+from mcp_servers.core.upstream import SERVER_HEADER, AppClient, Breaker
 from mcp_servers.server import create_app
 
 
@@ -23,7 +23,7 @@ def client(app, results_dir: Path, app_key: str) -> TestClient:
     app_client = TestClient(app)
 
     def to_app(request: httpx.Request) -> httpx.Response:
-        kept = {name: request.headers[name] for name in ("content-type", APP_KEY_HEADER) if name in request.headers}
+        kept = {name: request.headers[name] for name in ("content-type", APP_KEY_HEADER, SERVER_HEADER) if name in request.headers}
         answer = app_client.request(request.method, request.url.raw_path.decode(), content=request.content or None,
                                     headers=kept)
         return httpx.Response(answer.status_code, headers={"content-type": answer.headers.get("content-type", "")},
@@ -31,5 +31,5 @@ def client(app, results_dir: Path, app_key: str) -> TestClient:
 
     config = replace(Config(), allowed_hosts=("testserver",), results_dir=results_dir, app_key=app_key)
     upstream = AppClient(config.app_url, config.upstream_timeout_s, transport=httpx.MockTransport(to_app),
-                         breaker=Breaker(failures=10**9), sleep=lambda seconds: None)
+                         breaker=Breaker(failures=10**9), sleep=lambda seconds: None, app_key=app_key)
     return TestClient(create_app(config, upstream=upstream))

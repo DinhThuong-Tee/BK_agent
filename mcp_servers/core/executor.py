@@ -146,7 +146,7 @@ class Executor:
     def upstream(self) -> AppClient:
         with self._upstream_lock:
             if self._upstream is None:
-                self._upstream = AppClient(self.config.app_url, self.config.upstream_timeout_s)
+                self._upstream = AppClient(self.config.app_url, self.config.upstream_timeout_s, app_key=self.config.app_key)
             return self._upstream
 
     def upstream_state(self) -> str:

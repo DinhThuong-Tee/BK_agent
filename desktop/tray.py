@@ -13,6 +13,7 @@ import threading
 from pathlib import Path
 from typing import Callable
 
+from app.core import entry
 from app.core.desktop_events import TurnDone
 
 log = logging.getLogger("bk_agent.desktop")
@@ -71,7 +72,7 @@ class Controller:
     def show_page(self, path: str) -> None:
         """«Mở trong app» from a browser tab (app/core/desktop_events.py show_page, which checked ``path``): load the
         same page of this app in the window, then show it as the tray's Mở BK-Agent does."""
-        self.window.load_url(self.app_url.rstrip("/") + path)
+        self.window.load_url(self.app_url.rstrip("/") + entry.window_path(path))
         self.open()
 
     def quit(self) -> None:

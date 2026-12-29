@@ -83,3 +83,12 @@ def test_timeout_is_timeout() -> None:
     with pytest.raises(ToolError) as raised:
         app.call("POST", "/v1/x")
     assert raised.value.code is ErrorCode.TIMEOUT
+
+
+def test_an_app_that_does_not_know_this_server_is_said_plainly():
+    """A server another program started (stdio) has no key: the app opened from its window answers 401."""
+    client = AppClient("http://127.0.0.1:8000", 5, transport=httpx.MockTransport(lambda request: httpx.Response(401, json={"detail": "x"})))
+    with pytest.raises(ToolError) as refused:
+        client.call("GET", "/v1/student-requests")
+    assert refused.value.code == ErrorCode.PERMISSION_DENIED and "do chính app mở" in str(refused.value.message)
+    assert "/mcp/" in refused.value.hint

@@ -383,7 +383,7 @@ JSON như cũ và phải tự đặt thời gian chờ dài (Claude Code: `MCP_T
 - Chưa thử đăng nhập thật với `get_gpa`, `get_marks`, `get_program`.
 
 Giới hạn (`mcp_servers/RISKS.md` R19–R21): chỉ chặn đường MCP, chương trình khác trên cùng máy vẫn đọc được tệp trong
-`data/` và gọi được API ở cổng 8000; cửa sổ mở trên máy chạy BK-Agent; mỗi lần đọc phải đăng nhập lại.
+`data/`, còn API của app thì đòi mã phiên từ 2026-12-30 (`app/core/entry.py`); cửa sổ mở trên máy chạy BK-Agent; mỗi lần đọc phải đăng nhập lại.
 
 ## Chưa làm
 

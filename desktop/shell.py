@@ -190,9 +190,11 @@ def boot(window, backend: Backend, on_failed=None) -> None:
 
     pywebview loads ``window.real_url``, else ``window.html``, when WebView2 has come up. That can be after this, when the
     server fails at once or WebView2 is slow, so both name the page to show too: else the logo would cover it for good."""
+    from app.core import entry
+
     backend.start()
     if backend.wait_ready():
-        window.real_url = address.app_url() + START_PAGE
+        window.real_url = address.app_url() + entry.window_path(START_PAGE)
         window.load_url(window.real_url)
         return
     from app.core.updates import opening
@@ -354,9 +356,11 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
 
     # The MCP server mcp_servers opens and closes with the app; the agent loop reads through it with the app's own
     # key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
+    from app.core import entry
     from app.core.mcp import old_places, server_link
 
     old_places.move()  # the student's servers and switches, kept among the code until 2026-12-29
+    entry.guard(server_link.KEY)  # before the app server starts (boot)
     server_link.start()  # a port check and a Popen: no wait for the server itself
     STORAGE.mkdir(parents=True, exist_ok=True)
     log.info("Desktop: opening the window%s", " in the tray" if args.tray else "")
