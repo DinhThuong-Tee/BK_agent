@@ -2,8 +2,13 @@
 tests/conftest.py puts the server in this process; nothing here opens the real port."""
 from __future__ import annotations
 
+import socket
+import subprocess
+import sys
+import time
 from pathlib import Path
 
+from app.core import address
 from app.core.mcp import server_link
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,3 +81,51 @@ def test_a_busy_port_is_left_alone(monkeypatch):
     monkeypatch.setattr(server_link.subprocess, "Popen", popen)
     monkeypatch.setitem(server_link._state, "process", None)
     assert server_link.start() is False
+
+
+def test_a_server_that_ends_by_itself_is_opened_again_but_not_for_ever(monkeypatch):
+    opened = []
+
+    def popen(*args, **kwargs):
+        opened.append(FakeProcess())
+        return opened[-1]
+
+    monkeypatch.setattr(server_link.address, "port_free", lambda port: True)
+    monkeypatch.setattr(server_link.subprocess, "Popen", popen)
+    monkeypatch.setattr(server_link.win_job, "tie", lambda process, label: None)
+    monkeypatch.setattr(server_link, "_opened_again", [])
+    monkeypatch.setitem(server_link._state, "process", None)
+    server_link.keep_open()
+    assert not opened  # the app never opened one: run_local, tests
+    server_link.start()
+    server_link.keep_open()
+    assert len(opened) == 1  # it runs
+    for _ in range(server_link.AGAIN + 2):
+        opened[-1].ended = True
+        server_link.keep_open()
+    assert len(opened) == 1 + server_link.AGAIN
+    monkeypatch.setattr(server_link, "readiness", lambda: {"ready": True})
+    assert server_link.restart() and len(opened) == 2 + server_link.AGAIN  # the button still does
+    server_link.stop()
+
+
+def test_the_button_opens_it_again_while_the_old_one_still_has_the_port(monkeypatch):
+    """A real process with a real port: closing its job only asks Windows to end it."""
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    listen = f"import socket, time; s = socket.create_server(('127.0.0.1', {port})); time.sleep(60)"
+    real = subprocess.Popen
+    monkeypatch.setattr(server_link.subprocess, "Popen", lambda command, **options: real([sys.executable, "-c", listen]))
+    monkeypatch.setattr(server_link.address, "mcp_port", lambda: port)
+    monkeypatch.setattr(server_link, "readiness", lambda: None if address.port_free(port) else {"ready": True})
+    monkeypatch.setitem(server_link._state, "process", None)
+    try:
+        assert server_link.start()
+        first = server_link._state["process"]
+        while address.port_free(port):
+            time.sleep(0.05)
+        assert server_link.restart()
+        assert first.poll() is not None and server_link._state["process"].poll() is None
+    finally:
+        server_link.stop()

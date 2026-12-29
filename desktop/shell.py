@@ -43,19 +43,6 @@ def port_busy() -> str:
             f"BK-Agent chạy từ repo không tự đổi cổng vì đăng nhập Google và hộp thư chỉ quay về {HOST}:{port}.")
 
 
-def loading_page(message: str = "Đang khởi động BK-Agent…", detail: str = "Lần đầu có thể mất khoảng nửa phút.") -> str:
-    import html
-
-    return (
-        "<!doctype html><html lang='vi'><head><meta charset='utf-8'><style>"
-        "body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Segoe UI',system-ui,sans-serif;"
-        "background:#faf9f5;color:#1f1e1d}p{color:#73726c}"
-        "@media(prefers-color-scheme:dark){body{background:#262624;color:#f5f4ef}p{color:#a6a39a}}</style></head>"
-        f"<body><main style='text-align:center;padding:16px'><h2>{html.escape(message)}</h2>"
-        f"<p>{html.escape(detail)}</p></main></body></html>"
-    )
-
-
 def splash_page() -> str:
     """The window while the app server starts (owner, 2026-12-02): only the logo (the same design as
     desktop/make_icon.py and web/src/layout/Logo.tsx) with its spark pulsing as a loading cue, no text on screen."""
@@ -198,13 +185,21 @@ class Backend:
 
 
 def boot(window, backend: Backend, on_failed=None) -> None:
-    """Runs on pywebview's worker thread once the window exists: start the app, then show it."""
+    """Runs on pywebview's worker thread once the window exists: start the app, then show it. ``on_failed`` readies the
+    buttons of the page that says it did not start.
+
+    pywebview loads ``window.real_url``, else ``window.html``, when WebView2 has come up. That can be after this, when the
+    server fails at once or WebView2 is slow, so both name the page to show too: else the logo would cover it for good."""
     backend.start()
     if backend.wait_ready():
-        window.load_url(address.app_url() + START_PAGE)
+        window.real_url = address.app_url() + START_PAGE
+        window.load_url(window.real_url)
         return
-    log_file = HOME / "logs" / "app.log"
-    window.load_html(loading_page("BK-Agent chưa khởi động được.", f"Xem chi tiết trong {log_file}, rồi đóng cửa sổ này."))
+    from app.core.updates import opening
+    from desktop import trouble
+
+    window.html = trouble.page(opening.version_before())
+    window.load_html(window.html)
     if on_failed:
         on_failed()
 
@@ -309,8 +304,12 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     from app.core.updates import opening
     from desktop import autostart, webview2
     from desktop.bridge import DesktopApi, save_dialog
+    from desktop.single_instance import bring_forward
     from desktop.tray import Controller, build_icon
+    from desktop.trouble import AfterFailure
 
+    threading.excepthook = lambda failed: log.error("Desktop: %s stopped with an error", getattr(failed.thread, "name", "a thread"), exc_info=(
+        failed.exc_type, failed.exc_value, failed.exc_traceback))  # pythonw has no console: it would be lost
     if not webview2.ready(tell=message_box, ask=ask_box):
         opening.opened()  # Windows lacks a part: that is no fault of this version
         return 1, ""
@@ -348,6 +347,8 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
 
     def failed() -> None:
         controller.failed = controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
+        bridge._after_failure = AfterFailure(again=controller.reopen, back=opening.go_back, close=controller.quit,
+                                             ask_save_path=save_dialog(window))
         controller.open()
 
     # The MCP server mcp_servers opens and closes with the app; the agent loop reads through it with the app's own

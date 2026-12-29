@@ -6,6 +6,7 @@ import { api, json } from "../api/client";
 import type { components } from "../api/schema";
 import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
+import { CheckupCard } from "./CheckupCard";
 import { DataCard } from "./DataCard";
 import { closing, reopened } from "./reopen";
 
@@ -146,10 +147,11 @@ export function AppPage({ pollMs = 1500, now }: { pollMs?: number; now?: Date })
           <SettingsTabs active="/settings/app" />
           <div className="connections-heading"><div>
             <h1>Ứng dụng</h1>
-            <p>Phiên bản đang dùng, bản mới và dữ liệu của bạn trên máy này.</p>
+            <p>Phiên bản đang dùng, dữ liệu của bạn và những gì app cần trên máy này.</p>
           </div></div>
           <VersionCard pollMs={pollMs} now={now} />
           <DataCard />
+          <CheckupCard />
         </div>
       </section>
     </Shell>

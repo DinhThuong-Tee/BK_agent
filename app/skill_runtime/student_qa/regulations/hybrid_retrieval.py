@@ -20,6 +20,12 @@ REBUILD_COOLDOWN_SECONDS = 600
 logger = logging.getLogger(__name__)
 
 
+def _file_missing(error: BaseException | None) -> bool:
+    while error is not None and not isinstance(error, FileNotFoundError):
+        error = error.__cause__
+    return error is not None
+
+
 class HybridNotReady(RuntimeError):
     """The index/model is still loading or rebuilding in another thread; this question uses BM25."""
 
@@ -122,7 +128,9 @@ class HybridRegulationRetriever:
                 load()
             return True
         except Exception as exc:
-            logger.error("embedding_hybrid_unavailable reason=%s detail=%s", type(exc).__name__, exc)
+            # No model file: the student has not downloaded it (search_model.py), which is no fault. BM25 answers.
+            level = logging.INFO if _file_missing(exc) else logging.ERROR
+            logger.log(level, "embedding_hybrid_unavailable reason=%s detail=%s", type(exc).__name__, exc)
             return False
 
     def reload(self) -> bool:

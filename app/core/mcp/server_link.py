@@ -14,7 +14,7 @@ for the loop to tell the model; it never raises.
 
 ``start``/``stop``: the desktop shell (desktop/shell.py) opens the server with the app, without a window and in a
 Windows job that ends it with the app (``win_job``). Its port, like the app's, comes from app/core/address.py; when it is
-taken after all, that is logged and no second server starts.
+taken after all, that is logged and no second server starts. One that ends by itself is opened again (``keep_open``).
 Tests and the agent eval put an in-process server behind ``use(client)``."""
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ import secrets
 import subprocess
 import sys
 import threading
+import time
 
 import yaml
 
@@ -42,12 +43,17 @@ SWITCHES = HOME / "data" / "mcp-switches.json"
 SERVER = "mcp_servers"  # the process; its tools are named after their sub-server
 HEADER = "X-BK-Agent-Key"
 KEY = os.environ.get("MCP_APP_KEY", "").strip() or secrets.token_urlsafe(32)
-DOWN = "Phần công cụ của BK-Agent (server MCP mcp_servers) chưa chạy: thoát hẳn rồi mở lại app."
+DOWN = ("Phần công cụ của BK-Agent (server MCP mcp_servers) chưa chạy. App tự mở lại phần này trong ít giây; nếu vẫn vậy, "
+        "vào Cài đặt → Ứng dụng → Kiểm tra máy.")
 READY_TIMEOUT = 2.0
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+PORT_WAIT = 5.0
+AGAIN, WITHIN = 3, 600.0  # a server that ends by itself is opened again so many times in so many seconds
 
 _state: dict = {"client": None, "process": None, "job": None, "stamp": None, "manifests": {}}
+_opened_again: list[float] = []
 _lock = threading.Lock()
+_opening = threading.Lock()  # the button and the background job may both open it
 
 
 def _stamp() -> tuple:
@@ -212,15 +218,54 @@ def start() -> bool:
     return True
 
 
+def keep_open() -> None:
+    """The background job (app/main.py): open the server again when it ended by itself. Not for ever: one that ends right
+    after each start has a fault that starting it does not mend."""
+    process = _state["process"]
+    if process is None or process.poll() is None:
+        return
+    now = time.monotonic()
+    _opened_again[:] = [then for then in _opened_again if now - then < WITHIN]
+    if len(_opened_again) < AGAIN:
+        _opened_again.append(now)
+        logger.error("MCP server: ended by itself with %s, opening it again (%s of %s)", process.poll(), len(_opened_again), AGAIN)
+        _open_again()
+        if len(_opened_again) == AGAIN:
+            logger.error("MCP server: next time it stays closed until the student opens it (Kiểm tra máy)")
+
+
+def restart(wait: float = 20.0) -> bool:
+    """The button of the student's check of this computer (app/core/checkup.py): True once the server answers."""
+    _opened_again.clear()
+    if not _open_again():
+        return False
+    deadline = time.monotonic() + wait
+    while readiness() is None:
+        if time.monotonic() >= deadline or _state["process"].poll() is not None:
+            return False
+        time.sleep(0.2)
+    return True
+
+
+def _open_again() -> bool:
+    with _opening:
+        stop()
+        deadline = time.monotonic() + PORT_WAIT
+        while not address.port_free(address.mcp_port()) and time.monotonic() < deadline:
+            time.sleep(0.1)  # Windows gives the port back a moment after the process that had it
+        return start()
+
+
 def stop() -> None:
     """App shutdown: end the server the app started (its job, or the process itself)."""
-    job, process = _state.pop("job", None), _state.pop("process", None)
-    _state["job"] = _state["process"] = None
+    job, process = _state["job"], _state["process"]
+    _state.update(job=None, process=None)
     win_job.close(job)
-    if process is not None and process.poll() is None:
+    if process is not None:
         try:
-            process.terminate()
-            process.wait(timeout=10)
+            if job is None and process.poll() is None:
+                process.terminate()
+            process.wait(timeout=10)  # closing the job only asks Windows to end it
         except Exception:  # noqa: BLE001 - shutting down: nothing more to do
             pass
 

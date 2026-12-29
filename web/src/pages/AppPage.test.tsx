@@ -22,6 +22,7 @@ function server(answers: { updates?: object | (() => object); data?: object; abo
     const refused = answers.refuse?.[path];
     if (refused) return new Response(JSON.stringify({ detail: refused }), { status: 409 });
     if (path === "/v1/app") return new Response(JSON.stringify({ ...ABOUT, ...answers.about }));
+    if (path === "/v1/checkup") return new Response("[]");
     if (path.startsWith("/v1/updates")) return new Response(JSON.stringify({ ...UPDATES, ...(typeof updates === "function" ? updates() : updates) }));
     if (path === "/v1/data/upload") return new Response(JSON.stringify({ ...COPY, name: "tu-tep.zip" }));
     if (path === "/v1/data") return new Response(JSON.stringify({ ...DATA, ...answers.data }));

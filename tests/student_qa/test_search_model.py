@@ -189,6 +189,18 @@ def test_reload_does_not_wait_out_an_earlier_failure(tmp_path):
     assert hybrid.reload() is True and loads == [1]
 
 
+def test_a_model_that_was_never_downloaded_is_no_error_in_the_log(tmp_path, caplog):
+    hybrid = HybridRegulationRetriever(object(), tmp_path / "index.npz", enabled=True, embedder=LocalE5Embedding(tmp_path))
+    hybrid._index = object()
+    with caplog.at_level("INFO"):
+        assert hybrid.warm() is False
+    (tmp_path / "model.onnx").write_bytes(b"broken")
+    hybrid._failed_at, hybrid._embedder = None, LocalE5Embedding(tmp_path)
+    with caplog.at_level("INFO"):
+        assert hybrid.warm() is False
+    assert [record.levelname for record in caplog.records if "embedding_hybrid_unavailable" in record.message] == ["INFO", "ERROR"]
+
+
 def test_the_pinned_files_are_the_ones_on_this_computer():
     """The hashes in the code, against the real files when the developer has them."""
     folder = search_model.settings.embedding_model_dir

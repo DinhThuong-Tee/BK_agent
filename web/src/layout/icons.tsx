@@ -22,6 +22,8 @@ export const Icons = {
   person: icon(<><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></>),
   chevron: icon(<path d="m6 8 4 4 4-4" />),
   down: icon(<path d="M10 4v11.5M5 10.5l5 5 5-5" />),
+  check: icon(<path d="M4 10.5 8.2 14.5 16 6" />),
+  minus: icon(<path d="M5 10h10" />),
   warning: icon(<><path d="M10 3.2 17.5 16H2.5Z" /><path d="M10 8.3v3.6M10 14h.01" /></>),
   upload: icon(<path d="M10 12.5v-9M6.5 7 10 3.5 13.5 7M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1" />),
   download: icon(<path d="M10 3.5v9M6.5 9 10 12.5 13.5 9M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1" />),

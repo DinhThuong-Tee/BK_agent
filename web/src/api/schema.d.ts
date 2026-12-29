@@ -363,6 +363,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/checkup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check This Computer */
+        get: operations["check_this_computer_v1_checkup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/checkup/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Diagnostic Report
+         * @description The student reads it on the page before saving it.
+         */
+        get: operations["diagnostic_report_v1_checkup_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/checkup/{part}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fix Part */
+        post: operations["fix_part_v1_checkup__part__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/models/settings": {
         parameters: {
             query?: never;
@@ -2914,6 +2968,16 @@ export interface components {
             /** Label */
             label: string;
         };
+        /**
+         * Fix
+         * @description A page to go to (``href``), or a button that ``POST /v1/checkup/<part>`` answers.
+         */
+        Fix: {
+            /** Label */
+            label: string;
+            /** Href */
+            href?: string | null;
+        };
         /** FreeSlots */
         FreeSlots: {
             /**
@@ -3222,6 +3286,21 @@ export interface components {
             } | null;
             /** Enum */
             enum?: (string | number)[] | null;
+        };
+        /** Part */
+        Part: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "ok" | "off" | "warn" | "bad";
+            /** Text */
+            text: string;
+            fix?: components["schemas"]["Fix"] | null;
         };
         /** Passage */
         Passage: {
@@ -4667,6 +4746,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    check_this_computer_v1_checkup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Part"][];
+                };
+            };
+        };
+    };
+    diagnostic_report_v1_checkup_report_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+        };
+    };
+    fix_part_v1_checkup__part__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                part: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Part"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

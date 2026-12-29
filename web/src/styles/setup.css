@@ -52,6 +52,16 @@ ul.app-notes { display:grid; gap:4px; padding-left:18px; }
 .app-copies li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; color:var(--ink-2); font-size:13.5px; font-variant-numeric:tabular-nums; }
 .app-copies li + li { border-top:1px solid var(--line); }
 .app-copies small { display:block; margin-top:2px; color:var(--muted); font-size:12.5px; }
+.app-checks { margin:0; padding:0; list-style:none; }
+.app-checks li { display:grid; grid-template-columns:104px minmax(0,1fr) auto; align-items:center; gap:4px 14px; padding:10px 0; }
+.app-checks li + li { border-top:1px solid var(--line); }
+.app-checks strong { display:block; color:var(--ink); font-size:13.5px; font-weight:600; }
+.app-checks small { display:block; margin-top:2px; color:var(--muted); font-size:12.5px; line-height:1.5; overflow-wrap:anywhere; }
+.app-check-state { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12.5px; font-weight:600; }
+.app-check-state svg { flex:none; color:inherit; }
+.app-checks .ok .app-check-state { color:var(--ok); }
+.app-checks :is(.warn,.bad) .app-check-state { color:var(--warn-ink); }
+.app-report { max-height:320px; margin:10px 0; padding:12px; overflow:auto; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink-2); font:12px/1.5 var(--mono, ui-monospace, Consolas, monospace); white-space:pre-wrap; overflow-wrap:anywhere; }
 /* The new version that waits, in the sidebar (layout/Shell.tsx). */
 .app-side-btn.app-update { margin-top:auto; color:var(--accent); font-weight:600; text-decoration:none; }
 .app-side-btn.app-update svg { color:inherit; }
@@ -74,6 +84,8 @@ ul.app-notes { display:grid; gap:4px; padding-left:18px; }
 
 @media (max-width:560px) {
   .app-buttons .danger { margin-left:0; }
+  .app-checks li { grid-template-columns:minmax(0,1fr) auto; }
+  .app-check-state { grid-column:1 / -1; }
   .choice-facts { grid-template-columns:minmax(0,1fr); gap:2px; }
   .choice-facts dd + dt { margin-top:8px; }
   .choice-key { grid-template-columns:minmax(0,1fr); }

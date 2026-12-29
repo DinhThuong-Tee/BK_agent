@@ -25,10 +25,10 @@ from app.core.http_guard import TRUSTED_HOSTS
 from app.core import background_jobs, retention, tracing
 from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
-from app.core import about, app_page, desktop_routes
+from app.core import about, app_page, checkup, desktop_routes
 from app.core.models import ollama as ollama_setup
 from app.core.memory import dreaming as memory_dreaming, routes as memory_routes
-from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, skill_api
+from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, server_link, skill_api
 from app.core.persona import personalization_routes
 from app.core.updates import service as updates
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
@@ -49,6 +49,7 @@ async def lifespan(app):
     background_jobs.add(retention.run_due)
     # Dreaming: once a day, while no one chats, one pass consolidates the memory (app/core/memory/dreaming.py).
     background_jobs.add(memory_dreaming.run_due)
+    background_jobs.add(server_link.keep_open)  # the MCP server, when it ends by itself
     background_jobs.start()
     # The vector index (rebuilt if input/ changed) and model load in the background, so the
     # server answers at once and the first question does not pay for loading them.
@@ -75,6 +76,7 @@ app.include_router(oauth_handoff.router)
 app.include_router(desktop_routes.router)
 app.include_router(about.router)
 app.include_router(app_page.router)
+app.include_router(checkup.router)
 app.include_router(model_routes.router)
 app.include_router(personalization_routes.router)
 app.include_router(memory_routes.router)

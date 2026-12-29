@@ -1,10 +1,10 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only six things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
+Only seven things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
 address the shell serves there), save a text file the page offers for download (the form draft
 .txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), save a file a
-skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), and save a copy of the student's data
-(the page «Ứng dụng»). Every argument
+skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), save a copy of the student's data
+(the page «Ứng dụng»), and the buttons of the window that says the app did not start (desktop/trouble.py). Every argument
 comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
 path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
 """
@@ -76,6 +76,11 @@ class DesktopApi:
         self._ask_save_path = ask_save_path
         self._opener = opener
         self._web_url = web_url  # shell.Backend.web_url: known only once the server has its ports
+        self._after_failure: Callable[[object], str] | None = None  # shell.boot, when the app server did not start
+
+    def after_failure(self, button: str) -> str:
+        """Nothing while the app runs: only the page of trouble.py has these buttons."""
+        return self._after_failure(button) if self._after_failure else ""
 
     def open_web(self, path: str) -> bool:
         """Open ``path`` of this app in the system browser, at the app's browser address."""

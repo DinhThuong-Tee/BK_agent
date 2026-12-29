@@ -9,6 +9,7 @@ import sys
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlparse
 
@@ -229,7 +230,7 @@ def test_save_zip_writes_only_a_zip_under_a_zip_name(tmp_path):
 
 def test_bridge_exposes_only_the_page_methods():
     public = {name for name in dir(bridge.DesktopApi(ask_save_path=lambda n: None)) if not name.startswith("_")}
-    assert public == {"open_external", "open_web", "save_backup", "save_file", "save_text", "save_zip"}
+    assert public == {"after_failure", "open_external", "open_web", "save_backup", "save_file", "save_text", "save_zip"}
 
 
 def test_the_copy_of_the_data_goes_where_the_student_chose(tmp_path, monkeypatch):
@@ -385,9 +386,15 @@ def test_splash_is_the_logo_only_and_the_window_opens_a_new_chat():
     assert shell.START_PAGE == "/?new=1"
 
 
-def test_loading_page_escapes_text():
-    page = shell.loading_page("<b>x</b>", "C:\\a & b")
-    assert "<b>x</b>" not in page and "&lt;b&gt;" in page and "&amp; b" in page
+@pytest.mark.parametrize("starts", [True, False])
+def test_the_page_shows_even_when_webview2_comes_up_after_it(starts):
+    """pywebview's on_webview_ready loads ``real_url``, else ``html``: it must not put the logo back over the page."""
+    shown = []
+    window = SimpleNamespace(real_url=None, html=shell.splash_page(), load_url=shown.append, load_html=shown.append)
+    readied = []
+    shell.boot(window, SimpleNamespace(start=lambda: None, wait_ready=lambda: starts), lambda: readied.append(True))
+    assert shown == [window.real_url or window.html] and readied == ([] if starts else [True])
+    assert (window.real_url or "").endswith(shell.START_PAGE) if starts else "chưa khởi động được" in window.html
 
 
 def test_logging_without_console(tmp_path):

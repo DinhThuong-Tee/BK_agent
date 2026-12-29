@@ -119,7 +119,8 @@ Muốn thử cả bộ cài thật trên máy đang có bản thật thì dựng
 ## 5. Bảng kiểm trên máy khác
 
 Dành cho người thử trên một máy chưa từng chạy BK-Agent. Chép bộ cài và tệp `.sha256` sang máy đó, làm lần lượt, ghi kết quả vào cột cuối.
-Bước nào hỏng thì gửi lại ảnh màn hình và hai chỗ này: `%TEMP%\Setup Log *.txt` và thư mục `%LOCALAPPDATA%\BK-Agent\logs`.
+Bước nào hỏng thì gửi lại ảnh màn hình, tệp `%TEMP%\Setup Log *.txt` (lỗi lúc cài) và gói chẩn đoán lấy ở Cài đặt → «Ứng dụng» → «Kiểm tra máy»
+(lỗi trong app). App không mở được thì cửa sổ báo lỗi cũng có nút «Lưu gói chẩn đoán».
 
 ### Máy nào cũng làm
 
@@ -136,7 +137,9 @@ Bước nào hỏng thì gửi lại ảnh màn hình và hai chỗ này: `%TEMP
 | 9 | Đóng cửa sổ, bấm biểu tượng ở khay; rồi «Thoát hẳn», mở lại từ Start | Cửa sổ hiện lại; mở lại còn đủ cuộc trò chuyện; chỉ một biểu tượng trên thanh tác vụ | |
 | 10 | Chạy lại bộ cài trong lúc app đang mở | App tự đóng một lúc; mở lại còn đủ cuộc trò chuyện, key, mô hình tìm kiếm | |
 | 11 | Gỡ trong **Settings → Apps**, chọn «Giữ lại», rồi cài lại | Dữ liệu cũ còn đủ | |
-| 12 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |
+| 12 | Cài đặt → «Ứng dụng» → «Kiểm tra máy» | Không mục nào ghi «Cần sửa»; mở «Gói chẩn đoán» không thấy tên, mail hay key của mình | |
+| 13 | Mở Task Manager → Details, kết thúc tiến trình `python.exe` hoặc `pythonw.exe` con có dòng lệnh chứa `mcp_servers.server`, chờ nửa phút | «Kiểm tra máy» lại ghi «Công cụ của agent» là «Tốt» | |
+| 14 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |
 
 ### Từng loại máy
 
@@ -225,6 +228,19 @@ Gói mới có thứ mà bản app cũ không đọc được thì tăng `NEEDS_
 Quay lại bản trước không đụng tới dữ liệu, nên bản trước phải đọc và ghi được tệp mà bản mới đã mở. Vì thế migration SQLite **chỉ được thêm**
 ([db_schema.md](db_schema.md) mục 5), và tệp cài đặt chỉ được thêm mục. App có sao lưu trước mỗi lần cập nhật ([data_retention.md](data_retention.md)),
 nhưng không tự khôi phục bản đó khi quay lại.
+
+### Trước khi mở cho mọi sinh viên
+
+Đưa bản thử cho 5–10 người thì chỉ cần phần «Làm một lần» và bảng kiểm mục 5. Trước khi mở rộng, đủ cả danh sách này:
+
+- [ ] Bảng kiểm ở mục 5 đạt trên ít nhất một máy Windows 10, một máy Windows 11 không có Python và một tài khoản có dấu.
+- [ ] Đã phát hành thật một bản rồi một bản cao hơn: máy cài bản trước tự lên bản sau, dữ liệu còn đủ.
+- [ ] Đã quyết việc ký số (C2), sau khi thử trên máy bật Smart App Control.
+- [ ] Google đã xác minh app (mục 2). Chưa xác minh thì tối đa 100 người nối được Google Calendar.
+- [ ] Khóa ký dự phòng đã cất ngoài máy này và mở lại đọc được.
+- [ ] Đã có bản quyền Visual Studio Community cho hai DLL của Microsoft, và đã đọc lại `licenses\THIRD-PARTY.txt` của bản dựng (mục 7).
+- [ ] Trang tải ghi rõ đây không phải sản phẩm chính thức của Đại học Bách khoa Hà Nội (`publish.py` đã viết sẵn trong `trang-tai.md`).
+- [ ] Trang tải có ảnh chụp cảnh báo của Windows và cách đi tiếp (bước 2 của bảng kiểm).
 
 ## 7. Giấy phép của phần đi kèm
 

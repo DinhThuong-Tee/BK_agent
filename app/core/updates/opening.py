@@ -48,25 +48,41 @@ def begin(ask: Callable[[str], bool]) -> bool:
     state = read()
     if state.get("version") != paths.APP_VERSION:  # the first start of this version
         state = {"version": paths.APP_VERSION, "before": state.get("version"), "failed": 0, "refused": state.get("refused")}
-    before, failed = state.get("before"), int(state.get("failed") or 0)
-    if failed >= FAILURES and _is_older(before) and setup_program.file_of(before).is_file() and ask(
+    before, failed = _to_go_back_to(state), int(state.get("failed") or 0)
+    if failed >= FAILURES and before and ask(
             f"BK-Agent {paths.APP_VERSION} không mở được {failed} lần liền.\n\n"
             f"Bấm OK để quay lại bản {before}: mất khoảng một phút, dữ liệu của bạn giữ nguyên.\n"
             "Bấm Cancel để thử mở lại bản này."):
-        try:
-            setup_program.run(before, "/SILENT", "/OPEN=1")
-        except OSError:
-            pass  # Windows or an antivirus refuses it: this version tries once more
-        else:
-            _write({"version": before, "before": None, "failed": 0, "refused": paths.APP_VERSION})
+        if go_back():
             return True
     _trying = True
     _write({**state, "failed": failed + 1})
     return False
 
 
-def _is_older(version: object) -> bool:
-    return bool(paths.version_key(version)) and paths.version_key(version) < paths.version_key(paths.APP_VERSION)
+def _to_go_back_to(state: dict) -> str | None:
+    before = state.get("before")
+    older = bool(paths.version_key(before)) and paths.version_key(before) < paths.version_key(paths.APP_VERSION)
+    return before if older and setup_program.file_of(before).is_file() else None
+
+
+def version_before() -> str | None:
+    """The version the student can go back to: its installer is still here."""
+    return _to_go_back_to(read()) if paths.PACKAGED else None
+
+
+def go_back() -> bool:
+    """Run the installer of the version before, which waits for the app to close and opens that version. False: Windows or an
+    antivirus refuses it, or there is none."""
+    before = version_before()
+    if before is None:
+        return False
+    try:
+        setup_program.run(before, "/SILENT", "/OPEN=1")
+    except OSError:
+        return False
+    _write({"version": before, "before": None, "failed": 0, "refused": paths.APP_VERSION})
+    return True
 
 
 def opened() -> None:

@@ -70,6 +70,18 @@ def test_an_installer_that_windows_refuses_lets_this_version_try_again(ran, monk
     assert opening.read()["version"] == "1.0.0" and opening.read().get("refused") is None
 
 
+def test_the_window_that_says_the_app_did_not_start_can_go_back(ran, monkeypatch):
+    before("1.0.0", before="0.9.0", failed=1)
+    assert opening.version_before() == "0.9.0"
+    assert opening.go_back() and ran == [("0.9.0", "/SILENT", "/OPEN=1")]
+    assert opening.read()["refused"] == "1.0.0" and opening.read()["version"] == "0.9.0"
+    before("1.0.0", before="1.1.0")  # nothing older
+    assert opening.version_before() is None and not opening.go_back() and len(ran) == 1
+    before("1.0.0", before="0.9.0")
+    monkeypatch.setattr(paths, "PACKAGED", False)  # from the repo there is no installer to run
+    assert opening.version_before() is None and not opening.go_back() and len(ran) == 1
+
+
 def test_only_the_process_that_counted_ends_the_count(ran, monkeypatch):
     """A second start while the first one hangs: it finds the app open and ends at once."""
     before()
