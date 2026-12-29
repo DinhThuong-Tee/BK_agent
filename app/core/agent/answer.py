@@ -14,6 +14,8 @@ A tool call of the run that failed (its ``error``, the tool's own words for the 
 "no result was returned" (2026-12-17); a turn without a failure sends what it always did.
 When the run opened a skill marked ``Skill.agent_guide`` (exam-planning), its steps join the system prompt (``GUIDE_TASK``)
 and the answer may be longer: the plan is the model's own work on the results, which WRITE_TASK alone forbids.
+The skill may check that answer (``Skill.answer_check``: the plan's table against the free slots); a wrong one is written
+once more with what is wrong, and what is still wrong then is said under it (``_guided``, 2026-12-29).
 An answer the model stopped at ``MAX_TOKENS`` says so and ends ``partial``, never «Đã hoàn tất» (2026-12-15).
 The model is told the results are data and that nothing was saved or sent: actions still go through drafts. While the
 chat stream listens, the agent model's text is shown as it is written, its last words held back (``shown``).
@@ -21,6 +23,7 @@ chat stream listens, the agent model's text is shown as it is written, its last 
 from __future__ import annotations
 
 import json
+import logging
 
 from app.core import progress, tracing
 from app.core.agent import system_prompt
@@ -28,10 +31,13 @@ from app.core.agent import tools as agent_tools
 from app.core.links import source_links
 from app.core.memory import context as memory_context
 from app.core.models import llm
+from app.core.models.router import ModelFailed
 from app.core.pii import redact_user_data
 from app.core.settings import settings
 from app.core.skills import bridge as skill_bridge
 from app.core.tasks.helpers import reply
+
+logger = logging.getLogger(__name__)
 
 MAX_TOKENS = 1500
 GUIDED_MAX_TOKENS = 4000  # a plan table of two to four weeks
@@ -102,6 +108,10 @@ FAILED_NOTE = ('failed_calls: các lần gọi tool trong lượt này bị lỗ
 ASKED_NOTE = ('student_answers: sinh viên vừa trả lời câu hỏi của app trong lượt này (thẻ ask_user); câu trả lời phải '
               'theo đúng lựa chọn đó. skipped, timed_out hay câu hỏi không được trả lời: nói rõ một câu mặc định nào '
               'đã được chọn thay cho sinh viên.')
+REWRITE_NOTE = ('draft: câu trả lời bạn vừa viết; app đã kiểm tra và thấy các lỗi trong draft_problems. Viết lại toàn bộ câu trả '
+                'lời, sửa hết các lỗi đó mà vẫn đúng goal, giữ nguyên các dòng không liên quan, lời giải thích khớp với bảng '
+                'mới. Không nhắc tới bản trước, lỗi hay việc kiểm tra.')
+STILL_WRONG = '\n\n_(App đã kiểm tra bảng này và thấy chỗ chưa ổn: {problems} Bạn nhắn mình sửa trước khi lập lịch nhé.)_'
 QUIET_TOOLS = ('memory', 'skill_view')  # their failures are not the student's business (no memory talk in answers)
 
 
@@ -111,11 +121,51 @@ def failed_calls(trace: list[dict]) -> list[dict]:
             for item in trace if item.get('error') and item.get('tool') and item['tool'] not in QUIET_TOOLS]
 
 
-def skill_guides(trace: list[dict]) -> str:
-    """The steps of the ``agent_guide`` skills this run opened ('' for none), for the answer model."""
+def _opened_guides(trace: list[dict]) -> dict[str, str]:
     opened = {item['result']['skill']: item['result']['content'] for item in trace
               if item.get('tool') == 'skill_view' and item.get('result') and item['result'].get('file') == 'SKILL.md'}
-    return '\n\n'.join(text for skill, text in opened.items() if skill_bridge.agent_guide(skill))
+    return {skill: text for skill, text in opened.items() if skill_bridge.agent_guide(skill)}
+
+
+def skill_guides(trace: list[dict]) -> str:
+    """The steps of the ``agent_guide`` skills this run opened ('' for none), for the answer model."""
+    return '\n\n'.join(_opened_guides(trace).values())
+
+
+def _problems(text: str, goal: str, trace: list[dict], kept: list[dict], now) -> list[str]:
+    """What the opened skills' checks find wrong with the answer; a check that fails finds nothing."""
+    found: list[str] = []
+    for skill in _opened_guides(trace):
+        check = skill_bridge.answer_check(skill)
+        try:
+            found += check(text, goal, trace, kept, now) if check else []
+        except Exception:  # noqa: BLE001 - the answer is shown as before the check existed
+            logger.exception('answer_check_failed skill=%s', skill)
+    return list(dict.fromkeys(found))
+
+
+def _guided(goal: str, trace: list[dict], kept: list[dict], now, write_answer):
+    """``write_answer(redo)``, checked by the opened skill and written once more when it is wrong; the better of the two,
+    with what is still wrong under it. A second model call that fails leaves the first answer."""
+    result = write_answer(None)
+    if now is None or result.task_status == 'partial':  # a table cut off is no table to check
+        return result
+    wrong = _problems(result.answer, goal, trace, kept, now)
+    if not wrong:
+        return result
+    logger.info('answer_rewritten problems=%d', len(wrong))
+    progress.report('Sửa lại bảng cho khớp giờ trống')
+    progress.checkpoint()
+    try:
+        second = write_answer((result.answer, wrong))
+        left = _problems(second.answer, goal, trace, kept, now)
+        if second.task_status != 'partial' and len(left) <= len(wrong):
+            result, wrong = second, left
+    except (Exception, ModelFailed):  # noqa: BLE001 - Dừng (progress.Stopped) still stops the turn
+        logger.warning('answer_rewrite_failed', exc_info=True)
+    if not wrong:
+        return result
+    return result.model_copy(update={'answer': result.answer + STILL_WRONG.format(problems=' '.join(wrong[:3]))})
 
 
 def student_answers(trace: list[dict]) -> list[dict]:
@@ -154,12 +204,13 @@ def _read_stream(chunks, before: str) -> tuple[str, str | None]:
 
 def write(goal: str, results: list[str], answered_above: str | None = None, attachment: str = '',
           earlier: list[str] | None = None, failed: list[dict] | None = None, asked: list[dict] | None = None,
-          guide: str = '', card: bool = False):
+          guide: str = '', card: bool = False, redo: tuple[str, list[str]] | None = None):
     """The agent model's answer from the shown results (``WRITE_TASK``); ``answered_above``: the part of the turn a
     skill already answered (shown first), so the model writes only the rest; ``attachment``: the text read from the
     file the chat holds (an image's OCR), which the step model saw too: without it, "đọc ảnh" was answered with
     "hãy gửi kèm ảnh" although the image had been read (2026-12-04); ``guide``: ``skill_guides``, the app's own text, so
-    it goes in the system prompt; ``card``: a timetable card is shown under the answer, so no table is written."""
+    it goes in the system prompt; ``card``: a timetable card is shown under the answer, so no table is written; ``redo``: (the
+    answer written before, what its skill's check found wrong), see ``_guided``."""
     from app.core.tasks import intents as task_intents  # the OpenAI factory tests replace (as runtime.decide)
 
     client = llm.make_client('intent', config=settings, factory=task_intents.OpenAI)
@@ -175,6 +226,8 @@ def write(goal: str, results: list[str], answered_above: str | None = None, atta
         data.update(failed_calls=failed, failed_note=FAILED_NOTE)
     if asked:  # only when the run asked: a turn without a card sends what it always did
         data.update(student_answers=asked, student_answers_note=ASKED_NOTE)
+    if redo:
+        data.update(draft=redo[0], draft_problems=redo[1], draft_note=REWRITE_NOTE)
     streaming = progress.listening()
     before = answered_above + '\n\n' if answered_above else ''
     with tracing.naming('agent-answer'):
@@ -211,9 +264,9 @@ def shown_card(trace: list[dict]) -> dict | None:
 
 
 def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[str] | None = None,
-            previous: str = ''):
+            previous: str = '', kept: list[dict] | None = None, now=None):
     """``_compose``, with the card the run made under the answer."""
-    result = _compose(goal, trace, attachment, earlier, previous)
+    result = _compose(goal, trace, attachment, earlier, previous, kept or [], now)
     card = shown_card(trace)
     return result.model_copy(update={'actions': [*result.actions, card]}) if card else result
 
@@ -227,10 +280,11 @@ def _shown_text(item: dict) -> str:
 
 
 def _compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[str] | None = None,
-            previous: str = ''):
+            previous: str = '', kept: list[dict] | None = None, now=None):
     """The ChatResponse of a main-path run that the model finished; ``attachment``: see ``write``; ``earlier``: what
     the conversation's earlier questions read (agent/read_cache.py ``for_answer``), for the agent model's part;
-    ``previous``: the last question a tool with its own answer was read for (``previous_question``), for that tool."""
+    ``previous``: the last question a tool with its own answer was read for (``previous_question``), for that tool;
+    ``kept``: the earlier reads themselves, and ``now``, for the check of a guided answer (``_guided``)."""
     found = answering_tool(trace)
     failed = failed_calls(trace)
     asked = student_answers(trace)
@@ -252,8 +306,8 @@ def _compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[s
     if not above:
         progress.report(progress.answer_title())  # the model's line for its finish, else "Soạn câu trả lời"
         progress.checkpoint()  # Dừng: the results are read, the answer model is not called yet
-        return progress.interruptible(lambda: write(goal, others, attachment=attachment, earlier=earlier,
-                                                    failed=failed, asked=asked, guide=guide, card=card))
+        return _guided(goal, trace, kept or [], now, lambda redo: progress.interruptible(lambda: write(
+            goal, others, attachment=attachment, earlier=earlier, failed=failed, asked=asked, guide=guide, card=card, redo=redo)))
     if own is not None and not as_is and not others:
         return own
     # The app's own text (the tables as read: their links stay clickable) and the skill's answer, kept whole.
@@ -266,8 +320,9 @@ def _compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[s
     # Mixed turn: what is answered above first, then the agent model's part from the other results.
     progress.report('Soạn phần trả lời còn lại')
     progress.checkpoint()
-    rest = progress.interruptible(lambda: write(goal, others, answered_above=above, attachment=attachment,
-                                                earlier=earlier, failed=failed, asked=asked, guide=guide, card=card))
+    rest = _guided(goal, trace, kept or [], now, lambda redo: progress.interruptible(lambda: write(
+        goal, others, answered_above=above, attachment=attachment, earlier=earlier, failed=failed, asked=asked, guide=guide,
+        card=card, redo=redo)))
     if links is not None or own is None:
         links = list(dict.fromkeys([*(links or []), *source_links(*as_is), *(rest.links or [])]))
     status = rest.task_status if rest.task_status == 'partial' else shown_answer.task_status

@@ -32,7 +32,8 @@ def answer(work, state, image_text, now, persist, step=None):
     try:
         with progress.answer_titled(step):
             result = agent_answer.compose(goal, work['trace'], image_text, earlier=read_cache.for_answer(state, now),
-                                          previous=read_cache.previous_question(state, now))
+                                          previous=read_cache.previous_question(state, now),
+                                          kept=read_cache.entries(state, now), now=now)
     except Exception as exc:  # a routed model's failure is ModelFailed (BaseException): one_turn answers it
         work['status'] = 'interrupted'
         work['failure_type'] = type(exc).__name__

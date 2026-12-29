@@ -1,5 +1,6 @@
 """A skill that is steps only (``Skill.agent_guide``: exam-planning, study-plan): the decision model sees it, and the answer model
 gets its steps once the run opened it, so it can write the plan; other turns send what they always did."""
+from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
@@ -7,6 +8,8 @@ import pytest
 from app.core.agent import answer as agent_answer
 from app.core.agent import runtime as agent_runtime
 from app.core.memory import context as memory_context
+from app.core.models.router import ModelFailed
+from app.core.skills import bridge
 from skills import registry
 
 
@@ -58,3 +61,60 @@ def test_a_plan_is_kept_whole_for_the_next_turn(monkeypatch, skill, heading):
     recent = memory_context.conversation('s')['recent']
     assert recent[1]['text'] == plan and len(recent[2]['text']) < 2100
     assert f'`{heading}`' in registry.skill_document(skill)
+
+
+# --- answer_check: the answer written by the steps is checked, and written once more when it is wrong ------------------
+@pytest.fixture
+def written(monkeypatch):
+    """The answers the model gives in order, and the check: every «sai» in an answer is one problem."""
+    calls, answers = [], []
+
+    def create(**request):
+        calls.append(request)
+        answer = answers.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=answer), finish_reason='stop')])
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(agent_answer.llm, 'make_client', lambda *args, **kwargs: client)
+    monkeypatch.setattr(bridge, 'answer_check', lambda skill: lambda text, *rest: [f'Lỗi {n}.' for n in range(text.count('sai'))])
+    return calls, answers
+
+
+def compose(skill='study-plan'):
+    return agent_answer.compose('Lập kế hoạch', [opened(skill)], kept=[], now=datetime(2027, 1, 4)).answer
+
+
+def test_a_right_answer_is_written_once(written):
+    calls, answers = written
+    answers.append('bảng đúng')
+    assert compose() == 'bảng đúng' and len(calls) == 1 and 'draft' not in calls[0]['messages'][1]['content']
+
+
+def test_a_wrong_answer_is_written_once_more_with_what_is_wrong(written):
+    calls, answers = written
+    answers += ['bảng sai', 'bảng đúng']
+    assert compose() == 'bảng đúng'
+    sent = calls[1]['messages'][1]['content']
+    assert 'bảng sai' in sent and 'Lỗi 0.' in sent and agent_answer.REWRITE_NOTE in sent
+
+
+@pytest.mark.parametrize('second, kept', [('vẫn sai', 'vẫn sai'), ('sai sai sai', 'bảng sai'), (RuntimeError('x'), 'bảng sai'),
+                                          (ModelFailed('hết lượt'), 'bảng sai')])
+def test_what_is_still_wrong_is_said_under_the_better_answer(written, second, kept):
+    calls, answers = written
+    answers += ['bảng sai', second]
+    shown = compose()
+    assert shown.startswith(kept + '\n\n_(App đã kiểm tra') and 'Lỗi 0.' in shown and len(calls) == 2
+
+
+def test_stop_during_the_second_writing_stops_the_turn(written):
+    written[1].extend(['bảng sai', agent_answer.progress.Stopped()])
+    with pytest.raises(agent_answer.progress.Stopped):
+        compose()
+
+
+def test_a_check_that_fails_leaves_the_answer(written, monkeypatch):
+    written[1].append('bảng sai')
+    monkeypatch.setattr(bridge, 'answer_check', lambda skill: lambda *args: 1 / 0)
+    assert compose() == 'bảng sai'

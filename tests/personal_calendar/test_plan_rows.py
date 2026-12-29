@@ -61,7 +61,7 @@ def test_an_exam_plan_row_names_its_kind():
 
 def test_a_table_the_model_wrote_again_below_replaces_the_first():
     head = '| Ngày | Giờ | Phần | Việc làm |\n|---|---|---|---|\n'
-    text = (head + '| T2 28/12 | 18:00–19:00 | Sai | x |\n\nKhoan, bảng trên lệch.\n\n' + head
+    text = (head + '| T7 02/01 | 18:00–19:00 | Sai | x |\n\nKhoan, bảng trên lệch.\n\n' + head
             + '| T7 02/01 | 18:00–19:00 | Dự phòng | bù |\n| T7 02/01 | 18:00–19:00 | Ôn tuần 1 | chữa bài sai |\n\n| Môn | Giờ |\n|---|---|\n| Python | 20 |')
     row, = plan_rows.read(text, NOW)
     assert row.title == 'Ôn tuần 1 – chữa bài sai' and not row.spare
@@ -79,6 +79,13 @@ def test_one_common_name_becomes_the_name_of_each_row_and_the_card_says_what_is_
     assert titles[0] == 'Phần 0 – bài 0' and len(set(titles)) == 10
     note = drafting.scratch[plan_rows.NOTE]
     assert 'có 20 buổi' in note and 'có 10 buổi (28/12–08/01)' in note and 'Còn 10 buổi (11/01–22/01)' in note
+
+
+def test_the_exam_itself_is_not_a_session_left_to_draft():
+    text = ('| Ngày | Giờ | Môn | Nội dung cụ thể | Loại |\n|---|---|---|---|---|\n| T2 28/12 | 19:00–20:30 | Vật lý | chương 1 | học mới |\n'
+            '| T3 29/12 | 19:00–20:30 | Vật lý | 1 đề | luyện đề |\n| T4 30/12 | 07:00–09:00 | Vật lý | Thi | |')
+    rows = plan_rows.read(text, NOW)
+    assert 'Kế hoạch có 2 buổi' in plan_rows.left_note(rows, {'a': rows[0]}) and plan_rows.left_note(rows, {'a': rows[0], 'b': rows[1]}) == ''
 
 
 def test_the_last_draft_of_a_plan_leaves_nothing_to_say(drafting):

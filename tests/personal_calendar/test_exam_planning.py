@@ -84,6 +84,12 @@ def test_bad_limits_are_refused(changes):
         search(**changes)
 
 
+def test_the_shown_slots_name_their_weekday(calendar):
+    result, _ = searched()
+    shown = free_time.render_slots(result)
+    assert '| T2 2027-01-04 | 19:00 |' in shown and '| CN 2027-01-10 | 19:00 |' in shown
+
+
 # --- draft_calendar ---------------------------------------------------------------------------------------------------
 def test_each_session_has_its_own_title_and_description(calendar):
     result, context = searched()

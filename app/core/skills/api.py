@@ -233,6 +233,10 @@ class Skill:
     # declares no tool of its own, and once a run opened its SKILL.md the answer model gets those steps too
     # (app/core/agent/answer.py): the answer is a plan made by them, not only what the tools returned.
     agent_guide: bool = False
+    # For such a skill: what is wrong with the answer the model wrote by its steps, one Vietnamese sentence each, [] when
+    # it is right. ``answer_check(text, goal, trace, earlier, now)``: the student's words, this run's steps and the
+    # kept reads of the earlier questions (tool, arguments, result). The answer is then written once more.
+    answer_check: Callable[[str, str, list, list, Any], list[str]] | None = None
 
     @property
     def summary(self) -> str:

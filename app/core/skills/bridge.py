@@ -41,6 +41,12 @@ def agent_guide(skill_id: str) -> bool:
     return bool(skill and skill.agent_guide)
 
 
+def answer_check(skill_id: str):
+    """The check of an answer written by the skill's steps (``Skill.answer_check``), or None."""
+    skill = registry().get(skill_id)
+    return skill.answer_check if skill else None
+
+
 def skill_files(skill_id: str) -> tuple[str, ...]:
     return registry().skill_files(skill_id)
 

@@ -54,6 +54,8 @@ SKILL_REQUIRES = {
     "academic_progress": {"study_profile", "academic_registration"},  # /tiendo reads QLĐT in its window
     "timetable_lookup": {"academic_registration", "wayfinding", "personal_calendar", "study_profile"},  # /homnay, /tkb xuất (.ics)
     "document_reader": {"study_projects"},
+    "exam_planning": {"personal_calendar"},  # the plan's table is checked against its free slots (plan_check.py)
+    "study_plan": {"personal_calendar"},
     "custom_skills": set(),
     "wayfinding": {"study_profile", "personal_calendar"},  # «lớp tiếp theo» reads the saved timetable
 }

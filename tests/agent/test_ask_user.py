@@ -61,7 +61,7 @@ def started():
 @pytest.fixture
 def client(monkeypatch):
     # The answer at finish says what the run knew: its last ask_user result (no answer model in the tests).
-    monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, earlier=None, previous=None: reply(
+    monkeypatch.setattr(agent_answer, 'compose', lambda goal, trace, image_text, **_: reply(
         'Xong theo: ' + repr([item.get('result') for item in trace if item['tool'] == 'ask_user'][-1:]), 'done'))
     with started() as http:
         yield http

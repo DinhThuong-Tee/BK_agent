@@ -92,8 +92,10 @@ def free_slots(args, busy_intervals, now):
 
 
 def render_slots(result: dict) -> str:
+    """Each day with its weekday: a model that had only the date wrote a whole exam plan one weekday off (2026-12-29)."""
+    weekday = lambda day: ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')[datetime.fromisoformat(day).weekday()]
     lines = ['| Ngày | Bắt đầu | Kết thúc |', '|---|---|---|']
-    lines += [f"| {slot['day']} | {slot['start']} | {slot['end']} |" for slot in result.get('slots', [])]
+    lines += [f"| {weekday(slot['day'])} {slot['day']} | {slot['start']} | {slot['end']} |" for slot in result.get('slots', [])]
     return (('Các khoảng trống dự kiến:\n' + '\n'.join(lines) if result.get('slots')
              else 'Không tìm thấy khoảng trống phù hợp.')
             + (f"\nTổng giờ trống dùng được: {result['usable_minutes'] / 60:g} giờ ({result['usable_minutes']} phút)."

@@ -17,7 +17,9 @@ WORK_COLUMNS = ('việc làm', 'nội dung cụ thể', 'nội dung')
 KIND_COLUMN = 'loại'
 SPARE = re.compile(r'(?:buổi |tuần )?(?:dự phòng|nghỉ|bù)\b', re.IGNORECASE)
 DAY = re.compile(r'\b(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\b')
-START = re.compile(r'\b(\d{1,2})(?::|h)(\d{2})?')
+TIME = re.compile(r'\b(\d{1,2})(?::|h)(\d{2})?')
+LABEL = re.compile(r'(T[2-7]|CN)\b', re.IGNORECASE)
+EXAM = re.compile(r'\W*(?:(?:ngày|buổi|giờ|lịch)\s+)?thi\b(?!\s+thử)', re.IGNORECASE)  # the exam itself, not a session
 TITLE_CHARS = 200  # EventDraft.title
 # The student names the events themselves: the title the model passes is theirs, not a shortcut.
 OWN_NAME = re.compile(r'đặt tên|tên chung|cùng tên|cùng một tên|tên là|tiêu đề', re.IGNORECASE)
@@ -29,6 +31,10 @@ class PlanRow:
     start: str   # 19:00
     title: str
     spare: bool  # «Dự phòng», «Nghỉ»: not a study session
+    end: str = ''    # '' when the row has none («18:00 (1h30)» gives a length)
+    label: str = ''  # the weekday as written, T2…CN
+    rest: bool = False
+    exam: bool = False
 
     @property
     def key(self) -> tuple[str, str]:
@@ -55,11 +61,9 @@ def _day(text: str, now: datetime) -> date | None:
     return min(days, key=lambda item: abs((item - now.date()).days), default=None)
 
 
-def read(text: str, now: datetime) -> list[PlanRow]:
-    """The rows of the last table that has «Ngày» and «Giờ», in time order; [] for a plan by weeks or without a table.
-    The last: a model that sees its table is wrong writes the right one below it (2026-12-28). Two rows at one time
-    are one session, the study one before a spare one."""
-    columns, rows = None, {}
+def _tables(text: str, now: datetime) -> list[list[PlanRow]]:
+    """The tables that have «Ngày» and «Giờ», each with its dated rows as written."""
+    tables, columns = [], None
     for line in text.splitlines():
         if not line.lstrip().startswith('|'):
             columns = None
@@ -68,19 +72,42 @@ def read(text: str, now: datetime) -> list[PlanRow]:
         if columns is None:
             names = [cell.casefold() for cell in cells]
             columns = {name: index for index, name in reversed(list(enumerate(names)))} if {'ngày', 'giờ'} <= set(names) else None
-            pending = {}
+            tables.append([])
             continue
         cell = lambda *names: next((cells[columns[name]] for name in names if name in columns and columns[name] < len(cells)), '')
-        day, start = _day(cell('ngày'), now), START.search(cell('giờ'))
-        if not day or not start:
+        day, times = _day(cell('ngày'), now), [f'{int(hour):02d}:{minute or "00"}' for hour, minute in TIME.findall(cell('giờ'))]
+        if not day or not times:
             continue
         name, work, kind = cell(*NAME_COLUMNS), cell(*WORK_COLUMNS), cell(KIND_COLUMN)
         title = ' – '.join(filter(None, (name, work))) + (f' ({kind})' if kind else '')
-        row = PlanRow(day.isoformat(), f'{int(start[1]):02d}:{start[2] or "00"}', title[:TITLE_CHARS].strip(),
-                      bool(SPARE.match(name or work)))
-        if row.key not in pending or (pending[row.key].spare and not row.spare):
-            pending[row.key] = row
-        rows = pending
+        label = LABEL.match(cell('ngày'))
+        tables[-1].append(PlanRow(
+            day.isoformat(), times[0], title[:TITLE_CHARS].strip(), bool(SPARE.match(name or work)),
+            end=times[1] if len(times) > 1 and times[1] > times[0] else '', label=label[1].upper() if label else '',
+            rest=(name or work).casefold().startswith('nghỉ'), exam=any(EXAM.match(part) for part in (name, work, kind))))
+    return [table for table in tables if table]
+
+
+def table(text: str, now: datetime) -> tuple[list[PlanRow], bool]:
+    """(the plan's rows as written, whether another table for the same days was left out). A plan may have a table for
+    each week; of two tables for the same days the last counts: a model that sees its table is wrong writes the right
+    one below it (2026-12-28)."""
+    rows, replaced = [], False
+    for part in reversed(_tables(text, now)):
+        if {row.day for row in part} & {row.day for row in rows}:
+            replaced = True
+        else:
+            rows = part + rows
+    return rows, replaced
+
+
+def read(text: str, now: datetime) -> list[PlanRow]:
+    """The plan's sessions in time order; [] for a plan by weeks or without a table. Two rows at one time are one
+    session, the study one before a spare one."""
+    rows: dict[tuple[str, str], PlanRow] = {}
+    for row in table(text, now)[0]:
+        if row.key not in rows or (rows[row.key].spare and not row.spare):
+            rows[row.key] = row
     return sorted(rows.values(), key=lambda row: row.key)
 
 
@@ -102,11 +129,11 @@ def _dates(rows: list[PlanRow]) -> str:
 
 def left_note(rows: list[PlanRow], chosen: dict[str, PlanRow]) -> str:
     """What the card says when sessions of the plan after this draft's first one are not in it; '' when none is left."""
-    here = sorted((row for row in chosen.values() if not row.spare), key=lambda row: row.key)
+    here = sorted((row for row in chosen.values() if not row.spare and not row.exam), key=lambda row: row.key)
     if not here:
         return ''
     keys = {row.key for row in here}
-    study = [row for row in rows if not row.spare]
+    study = [row for row in rows if not row.spare and not row.exam]
     left = [row for row in study if row.key > here[0].key and row.key not in keys]
     if not left:
         return ''
