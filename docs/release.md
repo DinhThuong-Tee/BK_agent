@@ -28,8 +28,8 @@ mới nối được Google Calendar.
 4. Vào **Data Access → Add or remove scopes**, dán vào ô nhập tay rồi lưu: `https://www.googleapis.com/auth/calendar.events.owned`.
    Đây là quyền duy nhất app xin. Ghi lại Google xếp nó vào nhóm nào (non-sensitive, sensitive hay restricted), vì tài liệu không nói; nhóm này
    quyết định có phải xác minh app hay không. Ngày 2026-12-30 Google xếp quyền này vào nhóm **sensitive**: phải xác minh trước khi mở rộng.
-5. Điền địa chỉ trang chủ và trang chính sách riêng tư ở **Branding** trước; thiếu hai địa chỉ này thì nút Publish bị khóa. Bản nháp hai trang ở
-   `scripts/release/site/`. Rồi vào **Audience**, bấm **Publish app** để chuyển sang **In production**. Để ở **Testing** thì phải thêm email của từng sinh viên, và mỗi lần
+5. Điền địa chỉ trang chủ và trang chính sách riêng tư ở **Branding** trước; thiếu hai địa chỉ này thì nút Publish bị khóa. Tên miền
+   của hai trang cũng phải có trong **Authorized domains**. Rồi vào **Audience**, bấm **Publish app** để chuyển sang **In production**. Để ở **Testing** thì phải thêm email của từng sinh viên, và mỗi lần
    đăng nhập hết hạn sau 7 ngày. Khi chưa xác minh, sinh viên thấy cảnh báo «Google hasn't verified this app» (bấm **Advanced → Go to
    BK-Agent**), và tối đa 100 người mới được dùng.
 6. Vào **Clients → Create client**:
@@ -37,6 +37,19 @@ mới nối được Google Calendar.
    - Tích **Use this client for an AI-powered agent**: BK-Agent đúng là agent làm việc thay người dùng, và mục này không đổi được sau khi tạo.
    - Bấm **Create**, rồi **Download JSON** ngay trong hộp hiện ra. Google chỉ cho xem client secret một lần này.
 7. Đổi tên tệp vừa tải thành `google-client.json`, chép vào `%USERPROFILE%\.bk-agent\release\`, rồi dựng lại (mục 3).
+
+Đã làm xong cả bảy bước ngày 2026-12-30: project `bk-agent-519219` đang ở **In production**, chưa xác minh.
+
+Hai trang nằm ở <https://dinhthuong-tee.github.io/BK_agent/> và <https://dinhthuong-tee.github.io/BK_agent/privacy.html>, đăng bằng GitHub Pages từ nhánh
+`gh-pages`; nhánh đó chỉ chứa nội dung của `scripts/release/site/`. Sửa trang thì sửa ở thư mục này, commit, rồi đẩy lại (chủ dự án duyệt từng lần đẩy):
+
+```powershell
+git fetch github gh-pages
+$c = git commit-tree HEAD:scripts/release/site -p github/gh-pages -m "Cập nhật trang"
+git push github "${c}:refs/heads/gh-pages"
+```
+
+App đổi cách dùng hay gửi dữ liệu Google thì phải sửa trang chính sách trước khi phát bản đó.
 
 Client loại Desktop không giữ được bí mật: ai có bộ cài đều đọc được client secret. Google thiết kế loại này như vậy; phần bảo vệ nằm ở PKCE và
 ở chỗ địa chỉ quay về chỉ có trên máy của người đăng nhập. Vì thế không dùng client này cho việc gì khác.
