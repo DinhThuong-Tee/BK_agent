@@ -1,0 +1,11 @@
+{
+  "app": {
+    "version": "0.1.0",
+    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.0/BK-Agent-Setup-0.1.0.exe",
+    "size": 110238494,
+    "sha256": "8dcf77cea53d9c9c30a1ed4ab66d98a98dd61a0dca2658c6f9f98e2382b4fd02",
+    "notes": "- Bản thử đầu tiên: hỏi quy chế kèm nguồn, đọc thời khóa biểu và điểm từ QLĐT, nhắc lịch qua Google Calendar, soạn đơn và mail.\n- Chạy với model AI bạn chọn. Key và dữ liệu lưu trên máy của bạn; khi trả lời, app gửi câu hỏi và phần dữ liệu liên quan tới dịch vụ AI đó.\n- Gemini, DeepSeek và OpenRouter không nhận lịch Google của bạn, trừ khi bạn cho phép ở Cài đặt model → Nâng cao.\n- Đọc và sửa tệp chữ trong một thư mục bạn chọn: mỗi thay đổi đều hiện ra để bạn duyệt và hoàn tác được.\n- Chỉ cửa sổ BK-Agent xem được dữ liệu của bạn; trình duyệt và chương trình khác không vào được.\n- Tự cập nhật, sao lưu dữ liệu và kiểm tra máy ở Cài đặt → «Ứng dụng».",
+    "needs_app": "0"
+  },
+  "corpus": null
+}
