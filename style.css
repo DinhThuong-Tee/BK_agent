@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --soft: #eef4fb; --text: #1c2733; --muted: #4c5b6a; --line: #d3deea; --accent: #175ea8; --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131a22; --soft: #1c2632; --text: #e6edf4; --muted: #a9b8c7; --line: #33414f; --accent: #8cc0f5; --on-accent: #0e1b29; }
+}
+* { box-sizing: border-box; }
+html { scrollbar-color: var(--line) var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 "Segoe UI", system-ui, sans-serif; }
+::selection { background: var(--accent); color: var(--on-accent); }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.25rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 650; color: var(--text); text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+main { padding-top: 3rem; padding-bottom: 3rem; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.85rem, 5vw, 2.5rem); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 2.75rem 0 .6rem; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
+h3 { margin: 1.75rem 0 .5rem; font-size: 1.1rem; line-height: 1.35; }
+p, ul, dl { margin: 0 0 1rem; }
+ul { padding-left: 1.3rem; }
+li { margin-bottom: .4rem; }
+li::marker { color: var(--accent); }
+.lead { font-size: 1.2rem; line-height: 1.55; }
+.muted { color: var(--muted); }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.button { display: inline-block; margin-top: .5rem; padding: .7rem 1.25rem; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.note { padding: 1rem 1.25rem; border-radius: 12px; background: var(--soft); }
+.note > :last-child { margin-bottom: 0; }
+dt { margin-top: 1rem; font-weight: 650; }
+dd { margin: .15rem 0 0; }
+footer { padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+code { overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: .93em; }
