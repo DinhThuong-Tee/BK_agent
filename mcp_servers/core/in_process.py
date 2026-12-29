@@ -1,5 +1,5 @@
 """The server in the caller's own process, for tests and the agent eval (scripts/eval_agent_main_path.py): no socket,
-never the real 127.0.0.1:8000 or :8001.
+never the real app or server.
 
 ``client(app, results_dir, app_key)`` is a TestClient of the server's own app (its real registry) whose ``runs: app``
 tools reach ``app``, the BK-Agent FastAPI app of the same process, through a TestClient too. The app's link

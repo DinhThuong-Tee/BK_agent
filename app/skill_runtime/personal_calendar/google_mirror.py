@@ -76,7 +76,7 @@ class GoogleMirrorMixin:
 
     @staticmethod
     def google_sign_in():
-        if not oauth_clients.exists(google_calendar.CLIENT_FILE):
+        if google_calendar.client_file() is None:
             return reply("Chưa cấu hình kết nối Google Calendar. Cần thiết lập OAuth một lần theo hướng dẫn; sau đó nhắn 'kết nối Google'. Công việc của bạn được giữ để tiếp tục sau khi kết nối.", "setup_required", [{"type": "setup_google", "url": "/connections/google", "label": "Hướng dẫn thiết lập Google Calendar"}])
         return reply("Mình cần bạn đăng nhập Google và cấp quyền Calendar. Sau khi cấp quyền, cuộc chat sẽ tiếp tục công việc đang chờ.", "authentication_required", [{"type": "connect_google", "label": "Đăng nhập Google"}])
 

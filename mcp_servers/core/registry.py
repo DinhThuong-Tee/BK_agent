@@ -112,7 +112,7 @@ class Manifest(BaseModel):
     tags: list[str] = Field(default_factory=list)
     deprecated: bool = False
     upstream: str | None = None  # where the work really happens, for the reader: "app:POST /v1/tools/…" or a URL
-    # Project fields: ``local`` runs the handler's code in this process, ``app`` forwards to the app on 8000;
+    # Project fields: ``local`` runs the handler's code in this process, ``app`` forwards to the app;
     # ``draft`` is a write tool that ends at the student's «Cho phép một lần» in the app.
     runs: Literal["local", "app"] = "local"
     approval: Literal["none", "draft"] = "none"

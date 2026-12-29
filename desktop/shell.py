@@ -1,10 +1,10 @@
-"""BK-Agent desktop window: the FastAPI app on 127.0.0.1:8000 in a background thread, shown in a pywebview window.
+"""BK-Agent desktop window: the FastAPI app in a background thread, shown in a pywebview window.
 
-Started by ``bk_agent.py`` (the Desktop / Start Menu shortcuts run it with the venv's pythonw.exe, so there is no
-console). The port stays 8000: the Google and mail OAuth redirects are registered for http://127.0.0.1:8000
-(docs/desktop_agent_plan.md, ràng buộc 4.1). When the port is taken the app says so and stops; it never picks
-another one. The same server also answers on port 80 for the browser address http://bk-agent.localhost (owner,
-2026-12-19); when port 80 is taken the app runs on and the browser gets http://bk-agent.localhost:8000.
+Started by ``bk_agent.py`` (the Desktop / Start Menu shortcuts run it with pythonw.exe, so there is no console). Its
+port comes from app/core/address.py: run from the repo it stays 8000 (Google clients of type Web are registered for
+it), and when that is taken the app says so and stops; the packaged app takes another one. The same server also answers
+on port 80 for the browser address http://bk-agent.localhost (owner, 2026-12-19); when port 80 is taken the app runs on
+and the browser gets http://bk-agent.localhost:<the app's port>.
 """
 from __future__ import annotations
 
@@ -18,12 +18,12 @@ import threading
 import time
 from pathlib import Path
 
-from app.core.paths import HOME, PROGRAM
+from app.core import address
+from app.core.address import HOST, WEB_PORT
+from app.core.paths import HOME, PACKAGED, PROGRAM, missing_part
 
-HOST, PORT = "127.0.0.1", 8000
-URL = f"http://{HOST}:{PORT}/"
-WEB_HOST, WEB_PORT = "bk-agent.localhost", 80  # http_guard.WEB_HOST: the browser's address, without a port
-START_URL = URL + "?new=1"  # the chat page opens a new conversation when the window first loads
+WEB_HOST = "bk-agent.localhost"  # http_guard.WEB_HOST: the browser's address, without a port
+START_PAGE = "/?new=1"  # the chat page opens a new conversation when the window first loads
 TITLE = "BK-Agent"
 APP_ID = "BKAgent.Desktop"
 ICON = Path(__file__).resolve().parent / "assets" / "bk-agent.ico"
@@ -32,12 +32,14 @@ START_TIMEOUT = 180.0
 STOP_TIMEOUT = 20.0
 log = logging.getLogger("bk_agent.desktop")
 
-PORT_BUSY = (
-    f"Cổng {PORT} đang bị một chương trình khác dùng, nên BK-Agent không mở được.\n\n"
-    "Thường đó là BK-Copilot bản cũ (T:\\Studen_Rag) hoặc một lệnh uvicorn đang chạy. "
-    "Tắt chương trình đó rồi mở lại BK-Agent.\n\n"
-    f"BK-Agent không tự đổi cổng vì đăng nhập Google và hộp thư chỉ quay về 127.0.0.1:{PORT}."
-)
+
+def port_busy() -> str:
+    """Only from the repo: the packaged app takes another port (address.choose)."""
+    port = address.app_port()
+    return (f"Cổng {port} đang bị một chương trình khác dùng, nên BK-Agent không mở được.\n\n"
+            "Thường đó là BK-Copilot bản cũ (T:\\Studen_Rag) hoặc một lệnh uvicorn đang chạy. "
+            "Tắt chương trình đó rồi mở lại BK-Agent.\n\n"
+            f"BK-Agent chạy từ repo không tự đổi cổng vì đăng nhập Google và hộp thư chỉ quay về {HOST}:{port}.")
 
 
 def loading_page(message: str = "Đang khởi động BK-Agent…", detail: str = "Lần đầu có thể mất khoảng nửa phút.") -> str:
@@ -79,18 +81,6 @@ def splash_page() -> str:
     )
 
 
-def port_free(host: str = HOST, port: int = PORT) -> bool:
-    """True when nothing listens on ``host:port`` (exclusive bind, so a server sharing the port is noticed too)."""
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
-        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
-            probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        try:
-            probe.bind((host, port))
-        except OSError:
-            return False
-    return True
-
-
 def bind(host: str, port: int) -> socket.socket:
     """A socket on ``host:port`` that no other program can share; OSError when it is taken."""
     sock = socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET, socket.SOCK_STREAM)
@@ -116,7 +106,8 @@ def bind_web(port: int) -> list[socket.socket]:
                 continue
             for sock in sockets:
                 sock.close()
-            log.warning("Desktop: port %s is taken (%s); the browser address keeps port %s", port, error, PORT)
+            log.warning("Desktop: port %s is taken (%s); the browser address keeps port %s", port, error,
+                        address.app_port())
             return []
     return sockets
 
@@ -148,10 +139,11 @@ class Backend:
     """uvicorn in a daemon thread; ``stop`` asks it to exit, which runs the app's lifespan shutdown
     (``background_jobs.stop`` and the QLĐT browser close in app/main.py)."""
 
-    def __init__(self, app: str = "app.main:app", host: str = HOST, port: int = PORT,
+    def __init__(self, app: str = "app.main:app", host: str = HOST, port: int | None = None,
                  web_port: int | None = None):
         import uvicorn
 
+        port = address.app_port() if port is None else port
         self.host, self.port, self.web_port = host, port, web_port
         self.on_web_port = False
 
@@ -203,7 +195,7 @@ def boot(window, backend: Backend, on_failed=None) -> None:
     """Runs on pywebview's worker thread once the window exists: start the app, then show it."""
     backend.start()
     if backend.wait_ready():
-        window.load_url(START_URL)
+        window.load_url(address.app_url() + START_PAGE)
         return
     log_file = HOME / "logs" / "app.log"
     window.load_html(loading_page("BK-Agent chưa khởi động được.", f"Xem chi tiết trong {log_file}, rồi đóng cửa sổ này."))
@@ -212,12 +204,12 @@ def boot(window, backend: Backend, on_failed=None) -> None:
 
 
 def foreground_is(title: str = TITLE) -> bool:
-    """True when the BK-Agent window is visible and in front (no notification is needed then)."""
+    """True when this app's window is visible and in front (no notification is needed then)."""
     if sys.platform != "win32":
         return True
     from desktop.single_instance import find_window
 
-    hwnd = find_window(title)
+    hwnd = find_window(title, process=os.getpid())
     user32 = ctypes.windll.user32
     user32.GetForegroundWindow.restype = ctypes.c_void_p
     return bool(hwnd) and user32.IsWindowVisible(hwnd) and user32.GetForegroundWindow() == hwnd
@@ -252,13 +244,14 @@ def main(argv: list[str] | None = None) -> int:
         from run_local import configure_logging
 
         configure_logging(console=not Path(sys.executable).name.lower().startswith("pythonw"))
-        if not port_free():
-            message_box(PORT_BUSY)
+        address.choose()
+        if not PACKAGED and not address.port_free(address.app_port()):
+            message_box(port_busy())
             return 1
         try:
             import webview
         except ImportError:
-            message_box(r"Thiếu thư viện pywebview. Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt")
+            message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
             return 1
         from app.core import desktop_events
         from desktop import autostart
@@ -283,9 +276,9 @@ def main(argv: list[str] | None = None) -> int:
                     log.exception("Desktop: notification failed")
 
         controller = Controller(
-            window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE),
+            window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE, os.getpid()),
             state_file=HOME / "data" / "desktop-state.json",
-            autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=URL)
+            autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=address.app_url())
         window.events.closing += controller.on_closing
         tray = build_icon(controller, ICON, TITLE)
         icon_holder.append(tray)
@@ -298,8 +291,8 @@ def main(argv: list[str] | None = None) -> int:
             controller.quitting = True  # nothing to keep running in the tray; closing the window ends the app
             controller.open()
 
-        # The MCP server mcp_servers (127.0.0.1:8001) opens and closes with the app; the agent loop reads through it
-        # with the app's own key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
+        # The MCP server mcp_servers opens and closes with the app; the agent loop reads through it with the app's own
+        # key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
         from app.core.mcp import old_places, server_link
 
         old_places.move()  # the student's servers and switches, kept among the code until 2026-12-29

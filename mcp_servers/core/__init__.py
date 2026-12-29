@@ -1,6 +1,6 @@
 """The core of the MCP server ``mcp_servers``. What each module does; no code here.
 
-- ``config``: the fixed address (127.0.0.1:8001), the app's (8000), size and time limits, folders.
+- ``config``: the server's address and the app's, size and time limits, folders.
 - ``errors``: business error codes (INVALID_INPUT, NOT_FOUND, TIMEOUT, UPSTREAM_ERROR, PERMISSION_DENIED, INTERNAL)
   and ``ToolError`` with its ``hint``.
 - ``logging``: JSON lines on stderr (``request_id``, ``tool_name``, ``duration_ms``, ``status``); never stdout.
@@ -11,7 +11,7 @@
 - ``executor``: input check -> concurrency limit -> timeout -> handler -> output check -> error mapping; the counts
   /metrics shows.
 - ``jobs``: long tools (``async_job``) run in the background, read at /jobs/{id}.
-- ``upstream``: the HTTP client back to the BK-Agent app at 127.0.0.1:8000 (timeout, retry only when idempotent,
+- ``upstream``: the HTTP client back to the BK-Agent app (timeout, retry only when idempotent,
   circuit breaker).
 - ``forward``: how a ``runs: app`` tool hands its work to the app: a read tool to ``/v1/tools/...``, a drafting tool
   to the app's ``/mcp/<server>`` (draft, «Cho phép một lần» on the app's MCP page, receipt).

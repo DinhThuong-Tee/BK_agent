@@ -64,7 +64,7 @@ describe("ConnectionsPage mailbox setup", () => {
     fireEvent.click(await screen.findByRole("tab", { name: "Khám phá" }));
     fireEvent.click(screen.getByRole("button", { name: "Kết nối Gmail" }));
     expect(screen.getByRole("region", { name: "Thiết lập Gmail" })).toBeTruthy();
-    expect(screen.getByText("http://127.0.0.1:8000/v1/student-requests/mail/gmail/callback")).toBeTruthy();
+    expect(screen.getByText("Desktop app")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Chọn tệp JSON của OAuth client"),
                      { target: { files: [jsonFile(JSON.stringify(CLIENT))] } });
     expect(await screen.findByText("Đã lưu cấu hình Gmail trên máy.")).toBeTruthy();

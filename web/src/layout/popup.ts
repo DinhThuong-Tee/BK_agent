@@ -1,4 +1,4 @@
-// In-page replacements for window.confirm / window.alert: the native boxes are titled "127.0.0.1:8000 says" and look
+// In-page replacements for window.confirm / window.alert: the native boxes are titled with the app's address ("127.0.0.1:… says") and look
 // like a browser, not BK-Agent. askConfirm() opens a modal <dialog class="bk-dialog bk-confirm"> and resolves to the
 // student's answer; showToast() puts a short notice in the stack at the top right. Both build plain DOM appended to
 // <body>, so any page or card can call them without a provider, and text goes in only through textContent.

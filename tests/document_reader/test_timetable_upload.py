@@ -104,7 +104,7 @@ def test_another_excel_file_is_read_as_text(send):
 def test_a_broken_excel_file_and_a_locked_one_say_what_to_do(send):
     response, _ = send("tkb.xlsx", b"not a zip")
     assert response.status_code == 422 and "lưu lại thành .xlsx" in response.json()["detail"]
-    with patch.object(timetable.os, "replace", side_effect=PermissionError()):
+    with patch.object(timetable, "put_in_place", side_effect=PermissionError()):
         response, _ = send("tkb.xlsx", xlsx([HEADER, *rows()]))
     assert response.status_code == 503 and "đóng Excel" in response.json()["detail"]
     assert kept() == []  # no half-written file left

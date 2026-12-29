@@ -46,6 +46,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.clock import now_local
+from app.core.files import put_in_place
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
@@ -444,7 +445,7 @@ def _save_sent() -> None:
             handle.write(payload)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temp, SENT_FILE)
+        put_in_place(temp, SENT_FILE)
     except OSError as error:
         logger.warning("student_mail_sent_file_write_failed path=%s error=%s", SENT_FILE.name, type(error).__name__)
         try:

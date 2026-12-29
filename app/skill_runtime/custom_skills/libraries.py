@@ -19,6 +19,7 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
+from app.core.files import put_in_place
 from app.skill_runtime.custom_skills import sandbox
 
 
@@ -146,7 +147,7 @@ def ensure(files: dict[str, bytes]) -> Path | None:
                     path = staging.joinpath(*PurePosixPath(name).parts)
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(content)
-            staging.rename(target)
+            put_in_place(staging, target)
         finally:
             shutil.rmtree(staging, ignore_errors=True)
     return target

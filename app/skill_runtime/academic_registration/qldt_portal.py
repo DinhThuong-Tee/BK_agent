@@ -25,7 +25,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
 from urllib.parse import urlsplit
 
-from app.core.paths import HOME
+from app.core.paths import HOME, missing_part
 from app.skill_runtime.academic_registration.sis_courses import SisCoursesMixin
 from app.skill_runtime.academic_registration.sis_pages import SisPagesMixin
 
@@ -143,7 +143,7 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
         except PortalMismatch as exc:
             return {"status": "mismatch", "message": str(exc)}
         except ImportError:
-            return {"status": "unavailable", "message": "Chưa cài Playwright. Cài requirements.txt để app thao tác trên cổng."}
+            return {"status": "unavailable", "message": missing_part("phần mở cổng của Trường", "Chạy pip install -r requirements.txt.")}
         except Exception:
             # Only the operation and the error: a page's text (marks, names) is never in a Playwright error.
             logger.warning("QLĐT %s failed", operation, exc_info=True)

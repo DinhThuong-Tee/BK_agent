@@ -31,6 +31,22 @@ def is_packaged(program: Path) -> bool:
     return (program / RELEASE).is_file()
 
 
+def read_release(program: Path) -> dict:
+    """What ``release.json`` says: ``app`` and ``corpus``, their versions; {} from the repo or when it cannot be read."""
+    try:
+        found = json.loads((program / RELEASE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return found if isinstance(found, dict) else {}
+
+
+def missing_part(what: str, developer: str) -> str:
+    """What the user is told when a part of the program is not there: reinstall the packaged app; from the repo, what
+    the developer has to run."""
+    return (f"Bản cài BK-Agent thiếu {what}. Hãy cài lại app; dữ liệu của bạn vẫn giữ nguyên." if PACKAGED
+            else f"Thiếu {what}. {developer}")
+
+
 def find_home(program: Path, env: Mapping[str, str]) -> Path:
     chosen = env.get(HOME_VARIABLE, "").strip()
     if chosen:
@@ -48,18 +64,23 @@ def _version(text: object) -> tuple[int, ...]:
 def find_corpus(program: Path, home: Path) -> Path:
     if not is_packaged(program):
         return program
-    try:
-        release = json.loads((program / RELEASE).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        release = None
-    choices = [(_version(release.get("corpus") if isinstance(release, dict) else None), program / "corpus")]
+    choices = [(_version(read_release(program).get("corpus")), program / "corpus")]
     downloaded = home / "corpus"
     if downloaded.is_dir():
         choices += [(_version(folder.name), folder) for folder in downloaded.iterdir() if folder.is_dir()]
     return max(choices, key=lambda choice: choice[0])[1]  # the first of equals: the one that came with the app
 
 
+def corpus_version(program: Path, corpus: Path) -> str | None:
+    """The version of the regulations in use; None from the repo."""
+    if not is_packaged(program):
+        return None
+    return read_release(program).get("corpus") if corpus == program / "corpus" else corpus.name
+
+
 PROGRAM = Path(__file__).resolve().parents[2]
 PACKAGED = is_packaged(PROGRAM)
 HOME = find_home(PROGRAM, os.environ)
 CORPUS = find_corpus(PROGRAM, HOME)
+APP_VERSION: str | None = read_release(PROGRAM).get("app")
+CORPUS_VERSION = corpus_version(PROGRAM, CORPUS)

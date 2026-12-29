@@ -1,4 +1,4 @@
-"""The app's link to the MCP server ``mcp_servers`` (its own process at 127.0.0.1:8001; docs/mcp_server_plan.md, bước 4h).
+"""The app's link to the MCP server ``mcp_servers`` (its own process; docs/mcp_server_plan.md, bước 4h).
 
 The server's tools are split into topic sub-servers (owner, 2026-12-18; ``mcp_servers/servers.yaml``, folders
 ``mcp_servers/tools/<server>/<tool>/``). The agent loop calls the reading tools over HTTP (``call``) under the names an
@@ -13,7 +13,8 @@ sub-server folder it sits in) without importing the server's code: the server is
 for the loop to tell the model; it never raises.
 
 ``start``/``stop``: the desktop shell (desktop/shell.py) opens the server with the app, without a window and in a
-Windows job that ends it with the app (``win_job``); a busy port 8001 is logged and left alone (never another port).
+Windows job that ends it with the app (``win_job``). Its port, like the app's, comes from app/core/address.py; when it is
+taken after all, that is logged and no second server starts.
 Tests and the agent eval put an in-process server behind ``use(client)``."""
 from __future__ import annotations
 
@@ -21,14 +22,14 @@ import json
 import logging
 import os
 import secrets
-import socket
 import subprocess
 import sys
 import threading
 
 import yaml
 
-from app.core import tracing, win_job
+from app.core import address, tracing, win_job
+from app.core.files import put_in_place
 from app.core.paths import HOME, HOME_VARIABLE, PROGRAM
 
 logger = logging.getLogger(__name__)
@@ -39,12 +40,9 @@ TOOLS_DIR = PROGRAM / "mcp_servers" / "tools"
 SERVERS = PROGRAM / "mcp_servers" / "servers.yaml"
 SWITCHES = HOME / "data" / "mcp-switches.json"
 SERVER = "mcp_servers"  # the process; its tools are named after their sub-server
-HOST, PORT = "127.0.0.1", 8001
-URL = f"http://{HOST}:{PORT}"
 HEADER = "X-BK-Agent-Key"
 KEY = os.environ.get("MCP_APP_KEY", "").strip() or secrets.token_urlsafe(32)
-DOWN = (f"Server MCP mcp_servers chưa chạy ở {HOST}:{PORT}: mở lại app BK-Agent (app tự mở server), hoặc chạy "
-        "`python -X utf8 -m mcp_servers.server`.")
+DOWN = "Phần công cụ của BK-Agent (server MCP mcp_servers) chưa chạy: thoát hẳn rồi mở lại app."
 READY_TIMEOUT = 2.0
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -118,11 +116,11 @@ def set_switch(server: str, on: bool) -> None:
         SWITCHES.parent.mkdir(parents=True, exist_ok=True)
         temporary = SWITCHES.with_suffix(".tmp")
         temporary.write_text(json.dumps(found, indent=2), encoding="utf-8")
-        os.replace(temporary, SWITCHES)
+        put_in_place(temporary, SWITCHES)
 
 
 def use(client) -> None:
-    """Tests and the eval: calls go to ``client`` (an in-process server, base URL included); None: the real 8001."""
+    """Tests and the eval: calls go to ``client`` (an in-process server, base URL included); None: the real one."""
     _state["client"] = client
 
 
@@ -131,7 +129,7 @@ def _client():
 
     with _lock:
         if _state["client"] is None:
-            _state["client"] = httpx.Client(base_url=URL, follow_redirects=False)
+            _state["client"] = httpx.Client(base_url=address.mcp_url(), follow_redirects=False)
         return _state["client"]
 
 
@@ -142,7 +140,7 @@ def _failure(text: str, code: str = "UNAVAILABLE") -> dict:
 def call(tool: str, arguments: dict) -> dict:
     """Run one tool of the server: ``{'failed', 'data', 'text', 'code'}``; ``data`` is its structured result,
     ``text`` the message (and hint) of a failure. In the turn's trace it is a span under the agent's tool span
-    (app/core/tracing.py ``within``): the request to 8001, its outcome, and a failure as ERROR with its message."""
+    (app/core/tracing.py ``within``): the request to the server, its outcome, and a failure as ERROR with its message."""
     sub_server = (manifests().get(tool) or {}).get("server") or ""
     with tracing.observe(f"{SERVER}/{tool}", as_type="tool", input=tracing.content(arguments),
                          metadata={"server": SERVER, "sub_server": sub_server, "endpoint": f"/tools/{tool}"}) as seen:
@@ -193,23 +191,14 @@ def readiness() -> dict | None:
     return body if isinstance(body, dict) else None
 
 
-def _port_free() -> bool:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
-        try:
-            probe.bind((HOST, PORT))
-        except OSError:
-            return False
-    return True
-
-
 def start() -> bool:
     """Open the server with the app (desktop shell). False when it was not opened: port busy or launch failed."""
     if _state["process"] is not None:
         return True
-    if not _port_free():
-        logger.warning("MCP server: port %s:%s is busy, not starting another one (never another port)", HOST, PORT)
+    if not address.port_free(address.mcp_port()):
+        logger.warning("MCP server: port %s is busy, not starting another one", address.mcp_port())
         return False
-    env = {**os.environ, "MCP_APP_KEY": KEY, HOME_VARIABLE: str(HOME)}
+    env = {**os.environ, "MCP_APP_KEY": KEY, HOME_VARIABLE: str(HOME), **address.environment()}
     try:
         process = subprocess.Popen([sys.executable, "-X", "utf8", "-m", "mcp_servers.server"], cwd=str(PROGRAM), env=env,
                                    creationflags=NO_WINDOW, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,

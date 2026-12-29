@@ -1,16 +1,25 @@
 # Google Calendar và lịch công việc
 
-Mở `http://127.0.0.1:8000/connections/google` để xem hướng dẫn ngay trong app.
+Mở trang Trình kết nối → Google Calendar (`/connections/google`) để xem hướng dẫn ngay trong app.
 
-## Cấu hình một lần
+## OAuth client: dùng chung hoặc tự tạo
+
+- **Bản đóng gói** đi kèm một client loại Desktop dùng chung của chủ dự án (`config/google-client.json` trong thư mục cài,
+  không nằm trong git). Sinh viên chỉ bấm «Kết nối» rồi đăng nhập. Client loại này không giữ được bí mật; phần bảo vệ là
+  PKCE, `state` dùng một lần và địa chỉ quay về chỉ nằm trên máy.
+- **Client tự tạo** được ưu tiên hơn client đi kèm (`google_calendar.client_file()`). Bản chạy từ repo cần cách này. Nên tạo
+  loại **Desktop app**: Google nhận địa chỉ `http://127.0.0.1` ở mọi cổng nên không phải khai báo gì. Loại Web application vẫn
+  dùng được, nhưng phải khai báo đúng `http://127.0.0.1:8000/v1/google/callback`, và chỉ chạy khi app nghe ở cổng đó.
+
+Tự tạo client, làm một lần:
 
 1. Trong [Google Cloud Console](https://console.cloud.google.com/), bật Google Calendar API.
 2. Cấu hình consent screen trong Google Auth Platform (Gmail cá nhân: loại **External**). Vào **Audience → Test users → Add users** và thêm email sẽ kết nối, **kể cả email chủ project**: app ở chế độ Testing chặn mọi tài khoản ngoài danh sách với lỗi `403 access_denied` (“chưa hoàn tất quy trình xác minh của Google”). Ở chế độ Testing refresh token hết hạn sau 7 ngày; muốn tránh thì **Publish app** (dùng cá nhân không cần Google xác minh, chỉ hiện cảnh báo “chưa xác minh”, bấm Tiếp tục).
-3. Tạo OAuth client loại **Web application**, đăng ký redirect URI chính xác: `http://127.0.0.1:8000/v1/google/callback`.
-4. Bấm **Download JSON** trên trang client, rồi trong app mở Trình kết nối → Google Calendar (trang `/connections/google`) và bấm **Chọn tệp JSON…**. App kiểm tra tệp (loại Web application, client ID, client secret, đúng redirect URI ở bước 3) và chỉ giữ `client_id`, `client_secret`, lưu mã hóa DPAPI ở `data/google-calendar-client.bin` (`app/core/oauth/clients.py`). Cách cũ vẫn dùng được: chép tay JSON vào `data/google-calendar-client.json` (khóa gốc `web`); khi đã có tệp `.bin` thì tệp `.bin` được ưu tiên, và lần tải lên sau đổi tên tệp chép tay thành `.json.old`. Endpoint OAuth luôn cố định tới Google; app không sử dụng endpoint tùy ý từ file.
-5. Cài dependencies từ `requirements.txt`, chạy `run_local.py`, mở `http://127.0.0.1:8000/`, nhắn “kết nối Google Calendar” rồi bấm đăng nhập và cấp quyền trong chat.
+3. Tạo OAuth client loại **Desktop app**.
+4. Bấm **Download JSON** trên trang client, rồi trong app mở Trình kết nối → Google Calendar (trang `/connections/google`) và bấm **Chọn tệp JSON…**. App kiểm tra tệp (client ID, client secret; với loại Web application thì cả redirect URI) và chỉ giữ `client_id`, `client_secret`, lưu mã hóa DPAPI ở `data/google-calendar-client.bin` (`app/core/oauth/clients.py`). Cách cũ vẫn dùng được: chép tay JSON vào `data/google-calendar-client.json` (khóa gốc `installed` hoặc `web`); khi đã có tệp `.bin` thì tệp `.bin` được ưu tiên, và lần tải lên sau đổi tên tệp chép tay thành `.json.old`. Endpoint OAuth luôn cố định tới Google; app không sử dụng endpoint tùy ý từ file.
+5. Trong app, nhắn “kết nối Google Calendar” rồi bấm đăng nhập và cấp quyền trong chat.
 
-OAuth dùng thư viện `google-auth-oauthlib`, PKCE, state dùng một lần có TTL 10 phút và cookie HttpOnly SameSite=Lax để gắn với trình duyệt khởi tạo. URI callback cố định cho loopback port 8000; không dùng địa chỉ `localhost` thay thế `127.0.0.1` trong luồng này. App dành cho một người dùng trên máy local.
+OAuth dùng thư viện `google-auth-oauthlib`, PKCE, state dùng một lần có TTL 10 phút và cookie HttpOnly SameSite=Lax để gắn với trình duyệt khởi tạo. Google trả về `http://127.0.0.1:<cổng của app>/v1/google/callback` (`google_calendar.redirect_uri()`, cổng lấy từ `app/core/address.py`); không dùng `localhost` thay cho `127.0.0.1` trong luồng này. App dành cho một người dùng trên máy local.
 
 Scope: `https://www.googleapis.com/auth/calendar.events.owned`. Chỉ gửi tới lịch chính (`primary`) của người cấp quyền. Không đọc hoặc thu thập mật khẩu Google/HUST. Token lưu ở `data/google-calendar-token.bin`: Windows dùng DPAPI gắn với tài khoản hệ điều hành, POSIX dùng file quyền 0600. Thông tin OAuth không đưa vào API trạng thái. Trạng thái “đã kết nối” cần token đọc được và có `refresh_token`; khi Google trả `invalid_grant` (quyền đã bị thu hồi hoặc hết hạn hẳn) app xóa token local, để lại tệp đánh dấu `data/google-calendar-token.expired` (rỗng, không chứa bí mật) và yêu cầu kết nối lại. `GET /v1/google/status` trả thêm `expired`; với `?check=true` (trang Trình kết nối) app thử làm mới phiên ngay, mất mạng thì không tính là hết phiên. Dịch vụ hết phiên vẫn nằm ở tab «Của bạn», nhãn «Hết phiên đăng nhập», có «Kết nối lại» và «Gỡ»; kết nối lại hoặc ngắt kết nối thì xóa tệp đánh dấu. App không xin `include_granted_scopes`: Gmail có thể dùng chung OAuth client, và khi đó Google trả thêm quyền Gmail khiến oauthlib từ chối token (“Scope has changed”), nên mọi lần kết nối đều thất bại. Ngắt kết nối xóa token local; muốn thu hồi quyền ở Google, dùng [trang kết nối tài khoản](https://myaccount.google.com/connections).
 

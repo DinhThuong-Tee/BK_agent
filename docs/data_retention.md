@@ -25,7 +25,8 @@ sinh viên mới xóa được, trên giao diện của app:
 - **Khóa và token:** `model-keys.bin`, `google-calendar-token.bin`, `student-mail-*-token.bin`,
   các tệp `*-client.json`, `client_secret_*.json`, và hồ sơ trình duyệt `webview/` và `hust-browser/` (giữ cookie đăng
   nhập).
-- **Cài đặt:** `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`,
+- **Cài đặt:** `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`, `ports.json` (hai cổng
+  bản đóng gói đang dùng; bản chạy từ repo không có tệp này),
   và bộ nhớ `memories/USER.md` / `memories/MEMORY.md`.
 - **Lịch sử chat:** các tin nhắn, bản tóm tắt và chỉ mục tìm kiếm trong `chat.sqlite3`. Chúng chỉ mất khi sinh viên
   xóa cuộc trò chuyện.

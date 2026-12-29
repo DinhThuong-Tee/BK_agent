@@ -1,5 +1,5 @@
 """The app's link to the MCP server mcp_servers (app/core/mcp/server_link.py; docs/mcp_server_plan.md bước 4h).
-tests/conftest.py puts the server in this process; nothing here opens 127.0.0.1:8001."""
+tests/conftest.py puts the server in this process; nothing here opens the real port."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -54,13 +54,14 @@ def test_start_hands_the_key_to_the_server_it_opens_and_stop_ends_it(monkeypatch
         opened.append((command, options))
         return FakeProcess()
 
-    monkeypatch.setattr(server_link, "_port_free", lambda: True)
+    monkeypatch.setattr(server_link.address, "port_free", lambda port: True)
     monkeypatch.setattr(server_link.subprocess, "Popen", popen)
     monkeypatch.setattr(server_link.win_job, "tie", lambda process, label: None)
     monkeypatch.setitem(server_link._state, "process", None)
     assert server_link.start()
     command, options = opened[0]
     assert command[-2:] == ["-m", "mcp_servers.server"] and options["env"]["MCP_APP_KEY"] == server_link.KEY
+    assert options["env"]["BK_AGENT_PORT"] == "8000" and options["env"]["BK_AGENT_MCP_PORT"] == "8001"
     process = server_link._state["process"]
     assert server_link.start() and len(opened) == 1  # already open
     server_link.stop()
@@ -69,9 +70,9 @@ def test_start_hands_the_key_to_the_server_it_opens_and_stop_ends_it(monkeypatch
 
 def test_a_busy_port_is_left_alone(monkeypatch):
     def popen(*args, **kwargs):
-        raise AssertionError("no second server, never another port")
+        raise AssertionError("no second server")
 
-    monkeypatch.setattr(server_link, "_port_free", lambda: False)
+    monkeypatch.setattr(server_link.address, "port_free", lambda port: False)
     monkeypatch.setattr(server_link.subprocess, "Popen", popen)
     monkeypatch.setitem(server_link._state, "process", None)
     assert server_link.start() is False

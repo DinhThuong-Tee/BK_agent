@@ -4,11 +4,6 @@ import { useState, type ReactNode } from "react";
 import { api, json } from "../api/client";
 import { busyClass } from "../layout/shimmer";
 
-const ORIGIN = "http://127.0.0.1:8000";
-export const REDIRECT = {
-  google: `${ORIGIN}/v1/google/callback`,
-  gmail: `${ORIGIN}/v1/student-requests/mail/gmail/callback`,
-};
 const MAX_BYTES = 100_000;
 type Saved = { configured: boolean; message?: string };
 
@@ -62,24 +57,6 @@ export function ClientFileUpload({ endpoint, onSaved }: { endpoint: string; onSa
   );
 }
 
-/** A redirect URI to paste into the provider's console, with a copy button. */
-function CopyUri({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch { /* clipboard unavailable: the text stays selectable */ }
-  };
-  return (
-    <div className="setup-uri">
-      <code>{value}</code>
-      <button type="button" className="mbtn" onClick={() => void copy()}>{copied ? "Đã chép" : "Sao chép"}</button>
-    </div>
-  );
-}
-
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return <li className="setup-step"><span className="setup-step-n" aria-hidden="true">{n}</span><div>{children}</div></li>;
 }
@@ -97,7 +74,7 @@ export function MailSetup({ onSaved, onClose }: { onSaved: (message: string) => 
       </header>
       <ol className="setup-steps">
         <Step n={1}>Mở <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, bật <b>Gmail API</b> và cấu hình màn hình đồng ý. Trong Google Auth Platform → <b>Audience</b> → <b>Test users</b>, thêm email Gmail bạn sẽ kết nối, kể cả khi bạn là chủ dự án; thiếu bước này Google báo lỗi <i>403 access_denied</i>.</Step>
-        <Step n={2}>Tạo OAuth client loại <b>Web application</b> với Authorized redirect URI:<CopyUri value={REDIRECT.gmail} /></Step>
+        <Step n={2}>Tạo OAuth client loại <b>Desktop app</b>; đặt tên tùy ý, không cần điền địa chỉ nào.</Step>
         <Step n={3}>Bấm <b>Download JSON</b> rồi chọn tệp đó. Ứng dụng kiểm tra tệp và lưu mã hóa trên máy.
           <ClientFileUpload endpoint="/v1/student-requests/mail/gmail/client" onSaved={onSaved} /></Step>
       </ol>

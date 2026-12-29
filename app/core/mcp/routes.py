@@ -1,12 +1,13 @@
 """HTTP side of the MCP tab: the management API the page uses (/v1/mcp/…) and the MCP endpoint itself
 (POST /mcp/<server>, MCP Streamable HTTP with JSON responses). A tool's call reaches the app in process
-(httpx ASGI transport), so it works whatever process listens on port 8000 and never leaves the machine.
+(httpx ASGI transport), so it works whatever process listens on the app's port and never leaves the machine.
 """
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
+from app.core import address
 from app.core.http_guard import require_local_json, require_loopback_origin, require_page_click
 from app.core.mcp import approvals, catalog, drafts, endpoints, protocol, remote
 
@@ -22,16 +23,15 @@ def _server_or_404(name: str) -> dict:
     return server
 
 
-def _with_url(request: Request, server: dict) -> dict:
-    port = request.url.port or 8000
-    return {**server, "url": f"http://127.0.0.1:{port}/mcp/{server['name']}",
+def _with_url(server: dict) -> dict:
+    return {**server, "url": f"{address.app_url()}/mcp/{server['name']}",
             "tools": [{**tool, "read_only": endpoints.Endpoint(tool["method"], tool["path"]).read_only}
                       for tool in server["tools"]]}
 
 
 @router.get("/v1/mcp/servers", dependencies=[Depends(require_loopback_origin)])
-def list_servers(request: Request) -> dict:
-    return {"servers": [_with_url(request, server) for server in catalog.list_servers()]}
+def list_servers() -> dict:
+    return {"servers": [_with_url(server) for server in catalog.list_servers()]}
 
 
 @router.get("/v1/mcp/endpoints", dependencies=[Depends(require_loopback_origin)])
@@ -41,7 +41,7 @@ def list_endpoints(request: Request) -> dict:
 
 
 @router.post("/v1/mcp/servers", dependencies=[Depends(require_local_json)])
-def create_server(request: Request, data: catalog.ServerIn) -> dict:
+def create_server(data: catalog.ServerIn) -> dict:
     """A server wrapping the app's API, or (``url``) a server outside the app, whose tools are read at once: a server
     that does not answer is kept, with ``refresh_error`` saying why (the student presses «Làm mới» later)."""
     try:
@@ -49,31 +49,31 @@ def create_server(request: Request, data: catalog.ServerIn) -> dict:
     except catalog.CatalogError as failure:
         raise HTTPException(400, str(failure)) from None
     if not server["remote_url"]:
-        return _with_url(request, server)
-    return _refreshed(request, server)
+        return _with_url(server)
+    return _refreshed(server)
 
 
-def _refreshed(request: Request, server: dict) -> dict:
+def _refreshed(server: dict) -> dict:
     try:
         server = catalog.put_remote_tools(server["name"], remote.list_tools(server["remote_url"]))
     except remote.RemoteError as failure:
-        return {**_with_url(request, server), "refresh_error": str(failure)}
-    return {**_with_url(request, server), "refresh_error": None}
+        return {**_with_url(server), "refresh_error": str(failure)}
+    return {**_with_url(server), "refresh_error": None}
 
 
 @router.post("/v1/mcp/servers/{name}/refresh", dependencies=[Depends(require_local_json)])
-def refresh_server(request: Request, name: str) -> dict:
+def refresh_server(name: str) -> dict:
     """Read the tools of a server outside the app again (its ``tools/list``); the old list stays when it fails."""
     server = _server_or_404(name)
     if not server["remote_url"]:
         raise HTTPException(400, "Chỉ server bên ngoài mới đọc lại danh sách tool từ URL.")
-    return _refreshed(request, server)
+    return _refreshed(server)
 
 
 @router.put("/v1/mcp/servers/{name}", dependencies=[Depends(require_local_json)])
-def update_server(request: Request, name: str, data: catalog.ServerUpdate) -> dict:
+def update_server(name: str, data: catalog.ServerUpdate) -> dict:
     try:
-        return _with_url(request, catalog.update_server(name, data))
+        return _with_url(catalog.update_server(name, data))
     except KeyError:
         raise HTTPException(404, NOT_FOUND) from None
 
@@ -188,14 +188,14 @@ def decline_call(call_id: str) -> dict:
     return answer
 
 
-def forwarder(asgi_app, port: int = 8000) -> protocol.Forward:
+def forwarder(asgi_app) -> protocol.Forward:
     """Tool requests sent to the app itself in process (no socket); also for the app's own agent (external=False)."""
 
     async def forward(method: str, url: str, query: dict, body: dict | None) -> tuple[int, str]:
         import httpx  # here, not at the top: ~0.1 s off the desktop app's start (goal 18)
 
         transport = httpx.ASGITransport(app=asgi_app)
-        async with httpx.AsyncClient(transport=transport, base_url=f"http://127.0.0.1:{port}",
+        async with httpx.AsyncClient(transport=transport, base_url=address.app_url(),
                                      timeout=FORWARD_TIMEOUT) as client:
             response = await client.request(method, url, params=query or None, json=body)
         return response.status_code, response.text
@@ -211,7 +211,7 @@ async def mcp_endpoint(request: Request, name: str) -> Response:
         message = protocol.parse(await request.body())
     except ValueError:
         return JSONResponse(protocol.error(None, protocol.PARSE_ERROR, "Parse error"), status_code=400)
-    answer = await protocol.handle(name, message, forwarder(request.app, request.url.port or 8000), external=True)
+    answer = await protocol.handle(name, message, forwarder(request.app), external=True)
     if answer is None:
         return Response(status_code=202)
     return JSONResponse(answer)

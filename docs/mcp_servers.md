@@ -169,7 +169,7 @@ thực.
   `[A-Za-z0-9_-]{1,64}`, mô tả tối đa 1.000 ký tự, schema tối đa 8.000 ký tự). Mọi tool của server ngoài là tool hỏi
   trước, kể cả tool server tự ghi `readOnlyHint` (trang chỉ hiện gợi ý «server ghi “chỉ đọc”»).
   - URL phải là `https`; `http` chỉ nhận cho server chạy trên chính máy này (`127.0.0.1`, `localhost`, `::1`), trừ các
-    cổng của app (80, 8000, 8001). Từ chối URL có user/password, có `#…`, địa chỉ mạng nội bộ, và tên miền dẫn tới địa
+    cổng dẫn về chính app và server MCP của nó (`address.own_ports()`: 80 và hai cổng app đang dùng). Từ chối URL có user/password, có `#…`, địa chỉ mạng nội bộ, và tên miền dẫn tới địa
     chỉ nội bộ (kiểm trước request đầu tiên). Quy tắc ở `remote_check.py` (2026-12-25, M9 của `agent-review.md`).
   - Mô tả và chữ trong schema của tool đi vào prompt của agent nên được quét mẫu chèn lệnh (`memory/threats.py`); ký tự
     ẩn bị bỏ. Tool khớp mẫu, hoặc có schema không kiểm được, vẫn hiện trên trang MCP kèm lý do nhưng agent không thấy.
@@ -332,6 +332,9 @@ VND/USD, tức kết quả thấp hơn khoảng 1,1–1,3%: dùng để tham kh�
 ```powershell
 claude mcp add --transport http mcp_servers http://127.0.0.1:8001/mcp
 ```
+
+Cổng 8001 là của bản chạy từ repo. Bản đóng gói đổi cổng khi 8000 hoặc 8001 bận rồi nhớ cổng đó (`app/core/address.py`,
+`data/ports.json`): trang MCP hiện địa chỉ thật để chép.
 
 ## Agent ngoài dùng tool của BK-Agent (2026-12-25)
 

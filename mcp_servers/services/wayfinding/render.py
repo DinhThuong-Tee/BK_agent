@@ -16,6 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from app.core.files import put_in_place
 from app.core.paths import HOME
 from mcp_servers.services.wayfinding import places
 from mcp_servers.services.wayfinding.graph import Route
@@ -292,7 +293,7 @@ def _save(canvas: Image.Image, target: Path) -> None:
     tmp = Path(name)
     try:
         out.save(tmp, "PNG", optimize=True)
-        os.replace(tmp, target)
+        put_in_place(tmp, target)
     finally:
         tmp.unlink(missing_ok=True)
 

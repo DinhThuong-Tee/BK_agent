@@ -39,8 +39,7 @@ class Controller:
 
     def __init__(self, window, *, notify: Callable[[str], None], foreground: Callable[[], bool],
                  bring_forward: Callable[[], object], state_file: Path,
-                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None],
-                 app_url: str = "http://127.0.0.1:8000/"):
+                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None], app_url: str):
         self.window = window
         self.notify = notify
         self.foreground = foreground

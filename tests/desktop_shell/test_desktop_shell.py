@@ -16,6 +16,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app.core import address
 from app.core.oauth import handoff as oauth_handoff
 from app.skill_runtime.connections import google_calendar as google
 from desktop import bridge, shell, shortcuts
@@ -249,15 +250,26 @@ def test_second_instance_does_not_get_the_mutex():
         second.release()
 
 
-def test_port_busy_is_detected_and_never_replaced():
-    with socket.socket() as taken:
-        taken.bind(("127.0.0.1", 0))
-        taken.listen()
-        port = taken.getsockname()[1]
-        assert shell.port_free("127.0.0.1", port) is False
-    assert shell.port_free("127.0.0.1", port) is True
-    assert shell.PORT == 8000 and shell.URL == "http://127.0.0.1:8000/"
-    assert "8000" in shell.PORT_BUSY and "không tự đổi cổng" in shell.PORT_BUSY
+def test_one_running_app_per_data_folder(monkeypatch, tmp_path):
+    """The repo's app keeps the names it always had; scripts/release/bk-agent.iss waits for the packaged app's."""
+    from desktop import single_instance
+
+    monkeypatch.delenv("BK_AGENT_HOME", raising=False)
+    monkeypatch.setattr(single_instance.paths, "PACKAGED", False)
+    assert single_instance.mark() == ""
+    monkeypatch.setattr(single_instance.paths, "PACKAGED", True)
+    assert single_instance.mark() == ".App"
+    monkeypatch.setenv("BK_AGENT_HOME", str(tmp_path))
+    marks = set()
+    for home in (tmp_path / "a", tmp_path / "b"):
+        monkeypatch.setattr(single_instance.paths, "HOME", home)
+        marks.add(single_instance.mark())
+    assert len(marks) == 2 and not marks & {"", ".App"}
+
+
+def test_from_the_repo_a_busy_port_is_said_and_never_replaced():
+    assert address.app_url() == "http://127.0.0.1:8000"
+    assert "8000" in shell.port_busy() and "không tự đổi cổng" in shell.port_busy()
 
 
 def test_backend_starts_in_a_thread_and_stops_through_the_lifespan():
@@ -300,7 +312,7 @@ def test_backend_also_serves_the_browser_address_and_frees_both_ports():
         assert httpx.get(f"http://127.0.0.1:{number}/ping", trust_env=False).json() == "ok"
     assert backend.web_url() == f"http://bk-agent.localhost:{web_port}"
     backend.stop(timeout=20)
-    assert shell.port_free("127.0.0.1", port) and shell.port_free("127.0.0.1", web_port)
+    assert address.port_free(port) and address.port_free(web_port)
 
 
 def test_a_taken_web_port_leaves_the_app_running_on_its_own():
@@ -345,7 +357,7 @@ def test_splash_is_the_logo_only_and_the_window_opens_a_new_chat():
     page = shell.splash_page()
     assert "class='logo'" in page and "@keyframes" in page
     assert "Lần đầu" not in page and "<h2>" not in page  # no visible text, only the screen-reader status
-    assert shell.START_URL == "http://127.0.0.1:8000/?new=1"
+    assert shell.START_PAGE == "/?new=1"
 
 
 def test_loading_page_escapes_text():

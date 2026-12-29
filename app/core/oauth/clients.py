@@ -1,8 +1,8 @@
 """OAuth client settings (client id and secret) that the student adds from the app instead of copying files by hand.
 
 Google Calendar and Gmail each need an OAuth client the student creates once in Google Cloud Console. The
-setup pages upload it here: the content is checked (type, id, secret, the exact redirect URI this app uses), only the
-fields the app needs are kept, and they are saved encrypted for the current Windows user (``local_secrets``, DPAPI)
+setup pages upload it here: the content is checked (type, id, secret, and for a client of type Web the exact redirect URI
+this app uses; a Desktop client may come back to any port of this computer), only the fields the app needs are kept, and they are saved encrypted for the current Windows user (``local_secrets``, DPAPI)
 next to the old plain file: ``data/google-calendar-client.json`` -> ``data/google-calendar-client.bin``.
 
 Reading prefers the encrypted file and still accepts the plain JSON file written by hand (docs/google_calendar.md,
@@ -67,16 +67,13 @@ def _secret(value: object, where: str) -> str:
     return value.strip()
 
 
-def google_client(config: object, redirect_uri: str, *, allow_installed: bool = False) -> dict:
+def google_client(config: object, redirect_uri: str) -> dict:
     """Check a client JSON downloaded from Google Cloud Console; returns ``{"web"|"installed": {id, secret}}``."""
     config = _size_ok(config)
     kind = "web" if isinstance(config.get("web"), dict) else "installed" if isinstance(config.get("installed"), dict) else ""
     if not kind:
         raise ClientConfigError("Đây không phải tệp OAuth client của Google. Trong Google Cloud Console, mở Clients, "
                                 "chọn client rồi bấm Download JSON.")
-    if kind == "installed" and not allow_installed:
-        raise ClientConfigError("Tệp này là client loại Desktop app. Hãy tạo OAuth client loại Web application "
-                                f"với Authorized redirect URI {redirect_uri} rồi tải lại JSON.")
     client = config[kind]
     client_id = client.get("client_id")
     if not isinstance(client_id, str) or not GOOGLE_CLIENT_ID.fullmatch(client_id.strip()):

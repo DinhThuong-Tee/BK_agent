@@ -76,7 +76,7 @@ describe("McpPage", () => {
     const dialog = screen.getByRole("dialog", { name: "Sửa tool mcp__bk_agent__search_regulations" });
     expect((within(dialog).getByPlaceholderText("Lấy bảng điểm sinh viên") as HTMLTextAreaElement).value).toBe("Tra cứu quy chế");
     expect((within(dialog).getByRole("combobox", { name: /Endpoint/ }) as HTMLSelectElement).value).toBe("POST /retrieval");
-    expect(within(dialog).getByText("http://127.0.0.1:8000/retrieval · chỉ đọc: agent gọi được ngay")).toBeTruthy();
+    expect(within(dialog).getByText("/retrieval · chỉ đọc: agent gọi được ngay")).toBeTruthy();
     expect((within(dialog).getByLabelText("Tên tham số 1") as HTMLInputElement).value).toBe("query");
     fireEvent.click(within(dialog).getByRole("button", { name: "Hủy" }));
     expect(screen.queryByRole("dialog")).toBeNull();

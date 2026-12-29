@@ -12,10 +12,9 @@ from __future__ import annotations
 
 from pydantic import Field
 
+from app.core import address
 from app.core.skills.api import AgentTool, ToolArguments
 from mcp_servers.services.wayfinding import directions, next_class, places
-
-IMAGE_BASE = "http://127.0.0.1:8000"
 
 
 class Place(ToolArguments):
@@ -42,7 +41,7 @@ def find_place(args: Place) -> dict:
 def get_directions(args: Route) -> dict:
     text = args.destination + (f" từ {args.origin}" if args.origin.strip() else "")
     text, status, *rest = directions.answer(text)
-    images = [IMAGE_BASE + action["image_url"] for action in (rest[0] if rest else ())
+    images = [address.app_url() + action["image_url"] for action in (rest[0] if rest else ())
               if action.get("type") == "route_map" and action.get("image_url")]
     return {"found": status == "done", "text": text, "images": images}
 

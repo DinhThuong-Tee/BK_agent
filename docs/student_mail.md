@@ -13,9 +13,11 @@ Cần đủ cả ba điều kiện. Thiếu điều kiện nào thì thẻ chỉ
 
 1. Trong `.env`, đặt `STUDENT_MAIL_SEND_ENABLED=true`. Mặc định là `false`.
 2. Có file cấu hình OAuth của Gmail:
-   - **Gmail**: `data/student-mail-gmail-client.json`. Đây là file "OAuth client ID" loại *Web application* tải từ
-     Google Cloud Console, cùng định dạng với `data/google-calendar-client.json`.
-     - Redirect URI: `http://127.0.0.1:8000/v1/student-requests/mail/gmail/callback`.
+   - **Gmail**: `data/student-mail-gmail-client.json`. Đây là file "OAuth client ID" tải từ Google Cloud Console, cùng định
+     dạng với `data/google-calendar-client.json`.
+     - Loại *Desktop app* (nên dùng): không phải khai báo địa chỉ quay về.
+     - Loại *Web application*: khai báo `http://127.0.0.1:8000/v1/student-requests/mail/gmail/callback`, và app phải nghe ở
+       cổng 8000.
      - Bật Gmail API. Scope chỉ gồm `gmail.send`, `openid`, `email`.
    - File nằm trong `data/` và không được commit.
    - Không cần chép tay: trong Trình kết nối, bấm «Kết nối» ở Gmail chưa thiết lập sẽ mở khung thiết lập, rồi chọn tệp JSON tải từ Google (`POST …/mail/gmail/client`). App kiểm tra rồi lưu mã hóa DPAPI ở `data/student-mail-<provider>-client.bin`; tệp `.bin` được ưu tiên hơn tệp `.json` chép tay (`app/core/oauth/clients.py`).

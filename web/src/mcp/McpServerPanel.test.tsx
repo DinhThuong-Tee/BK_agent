@@ -84,7 +84,7 @@ describe("McpServerPanel", () => {
       status: { ...STATE.status, running: false, served: 0, version: null },
       tools: STATE.tools.map(item => ({ ...item, served: null })) }) });
     render(<McpServerPanel onMessage={() => {}} />);
-    expect(await screen.findByText("Chưa chạy: app BK-Agent mở server này cùng cửa sổ desktop (cổng 8001).")).toBeTruthy();
+    expect(await screen.findByText("Chưa chạy: app BK-Agent mở server này cùng cửa sổ desktop.")).toBeTruthy();
     vi.restoreAllMocks();
     server({ "GET /v1/mcp/server": () => ({ ...STATE,
       status: { ...STATE.status, served: 2, rejected: [{ tool: "get_gpa", reasons: ["inputSchema sai"] }] },

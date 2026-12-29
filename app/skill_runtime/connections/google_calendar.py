@@ -1,4 +1,9 @@
-"""Explicit, one-way local event publishing through Google OAuth consent."""
+"""Explicit, one-way local event publishing through Google OAuth consent.
+
+The OAuth client is the student's own when they added one (``CLIENT_FILE``), else the one that comes with the packaged
+app (``SHARED_CLIENT``, type Desktop, put there by scripts/release/build.py; not in git). Google does not treat a Desktop
+client's secret as a secret: every flow carries PKCE. Such a client may come back to any port of this computer; a client
+of type Web only to the redirect URI registered for it."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -17,19 +22,20 @@ from fastapi import APIRouter, HTTPException, Request, Depends
 from fastapi.responses import RedirectResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict
 
-from app.core import local_secrets
+from app.core import address, local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
 from app.core.http_guard import require_local_json, require_loopback_origin, require_oauth_start, web_origin
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET
-from app.core.paths import HOME
+from app.core.paths import HOME, PROGRAM, missing_part
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/google", tags=["google-calendar"])
 CLIENT_FILE = HOME / "data" / "google-calendar-client.json"
 TOKEN_FILE = HOME / "data" / "google-calendar-token.bin"
-REDIRECT_URI = "http://127.0.0.1:8000/v1/google/callback"
+SHARED_CLIENT = PROGRAM / "config" / "google-client.json"
+CALLBACK = "/v1/google/callback"
 SCOPES = ["https://www.googleapis.com/auth/calendar.events.owned"]
 EVENTS_URL = "https://www.googleapis.com/calendar/v3/calendars/primary/events"
 lock = threading.RLock()
@@ -37,25 +43,35 @@ pending = PendingStates(ttl=600, limit=20)  # state -> (expires, PKCE verifier)
 destinations: dict[str, str] = {}
 
 
+def redirect_uri() -> str:
+    return address.app_url() + CALLBACK
+
+
+def client_file() -> Path | None:
+    """The OAuth client in use: the student's own, else the packaged app's; None: Google is not set up."""
+    return next((path for path in (CLIENT_FILE, SHARED_CLIENT) if oauth_clients.exists(path)), None)
+
+
 def new_flow(**kwargs):
     try:
         from google_auth_oauthlib.flow import Flow
     except ImportError:
-        raise HTTPException(503, "Cài requirements.txt để có google-auth-oauthlib.")
+        raise HTTPException(503, missing_part("phần đăng nhập Google", "Chạy pip install -r requirements.txt."))
     try:
-        # The upload from the setup page (encrypted) or a hand-copied JSON file (app/core/oauth/clients.py).
-        config = oauth_clients.load(CLIENT_FILE)
+        # The upload from the setup page (encrypted) or a JSON file (app/core/oauth/clients.py).
+        config = oauth_clients.load(client_file())
+        kind = "web" if "web" in config else "installed"
+        client = config[kind]
         # Never accept endpoint URLs from a client file as network destinations.
-        client = config["web"]
-        safe_config = {"web": {
+        safe_config = {kind: {
             "client_id": client["client_id"], "client_secret": client["client_secret"],
             "auth_uri": "https://accounts.google.com/o/oauth2/auth",
             "token_uri": "https://oauth2.googleapis.com/token",
         }}
-    except (OSError, ValueError, KeyError, TypeError):
-        raise HTTPException(503, "Chưa thiết lập Google Calendar: mở Trình kết nối → Google Calendar và chọn tệp JSON "
-                                 "của OAuth client loại Web application (hoặc chép tay vào data/google-calendar-client.json).")
-    return Flow.from_client_config(safe_config, scopes=SCOPES, redirect_uri=REDIRECT_URI, **kwargs)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(503, "Chưa thiết lập Google Calendar: mở Trình kết nối → Google Calendar và làm theo các "
+                                 "bước để chọn tệp JSON của OAuth client.")
+    return Flow.from_client_config(safe_config, scopes=SCOPES, redirect_uri=redirect_uri(), **kwargs)
 
 
 def save_credentials(credentials):
@@ -157,7 +173,7 @@ def status(check: bool = False):
         except HTTPException:
             pass  # GoogleUnreachable keeps the session; a dead grant left the marker
     connected = has_session()
-    return {"configured": oauth_clients.exists(CLIENT_FILE), "connected": connected,
+    return {"configured": client_file() is not None, "connected": connected,
             "expired": not connected and expired_marker().is_file(),
             "calendar": "primary", "direction": "local-to-google", "setup": "/connections/google"}
 
@@ -171,7 +187,7 @@ class ClientUpload(BaseModel):
 def save_client(payload: ClientUpload):
     """The setup page's "Chọn tệp JSON": check the downloaded client file, then store it encrypted."""
     try:
-        client = oauth_clients.google_client(payload.config, REDIRECT_URI)
+        client = oauth_clients.google_client(payload.config, redirect_uri())
     except oauth_clients.ClientConfigError as error:
         raise HTTPException(400, str(error)) from None
     with lock:

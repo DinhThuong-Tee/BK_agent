@@ -27,6 +27,7 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from app.core.files import put_in_place
 from app.core.paths import HOME
 from app.core.settings import settings
 
@@ -98,7 +99,7 @@ def _unpack(archive: Path) -> None:
             bundle.extractall(staging)
         if target.exists():
             shutil.rmtree(target)
-        staging.rename(target)
+        put_in_place(staging, target)
     finally:
         shutil.rmtree(staging, ignore_errors=True)
 

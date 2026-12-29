@@ -1,11 +1,26 @@
-"""One BK-Agent at a time: a named Windows mutex, and a second launch brings the first window forward."""
+"""One BK-Agent at a time on one data folder: a named Windows mutex, and a second launch brings the first window forward.
+
+The names carry ``mark``: none for the app run from the repo on its own data, ``.App`` for the packaged app on the data
+folder it always uses (scripts/release/bk-agent.iss waits for that mutex), else a short hash of the data folder. So the
+packaged app, the repo's and a trial on an empty folder can be open side by side, never two on the same files."""
 from __future__ import annotations
 
 import ctypes
+import hashlib
+import os
 import sys
 from ctypes import wintypes
 
-MUTEX_NAME = "Local\\BK-Agent.Desktop"
+from app.core import paths
+
+
+def mark() -> str:
+    if not os.environ.get(paths.HOME_VARIABLE, "").strip():
+        return ".App" if paths.PACKAGED else ""
+    return "." + hashlib.sha256(str(paths.HOME).casefold().encode("utf-8")).hexdigest()[:12]
+
+
+MUTEX_NAME = "Local\\BK-Agent.Desktop" + mark()
 ERROR_ALREADY_EXISTS = 183
 SW_RESTORE, SW_SHOW = 9, 5
 # pywebview's WinForms window; filtering on it keeps an Explorer window on the T:\BK-Agent folder (same title) out.
@@ -34,8 +49,9 @@ class SingleInstance:
             self.handle = None
 
 
-def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX) -> int | None:
-    """The top-level window called exactly ``title`` whose class starts with ``class_prefix``."""
+def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX, process: int | None = None) -> int | None:
+    """The top-level window called exactly ``title`` whose class starts with ``class_prefix``; ``process``: only one of
+    that process (another BK-Agent, on other data, has the same title)."""
     if sys.platform != "win32":
         return None
     user32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -46,7 +62,9 @@ def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX) -> int | No
         text, klass = ctypes.create_unicode_buffer(256), ctypes.create_unicode_buffer(256)
         user32.GetWindowTextW(hwnd, text, 256)
         user32.GetClassNameW(hwnd, klass, 256)
-        if text.value == title and klass.value.startswith(class_prefix):
+        owner = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if text.value == title and klass.value.startswith(class_prefix) and process in (None, owner.value):
             found.append(hwnd)
             return False
         return True
@@ -55,9 +73,9 @@ def find_window(title: str, class_prefix: str = WINDOW_CLASS_PREFIX) -> int | No
     return found[0] if found else None
 
 
-def bring_forward(title: str) -> bool:
+def bring_forward(title: str, process: int | None = None) -> bool:
     """Restore and focus the running BK-Agent window; False when it cannot be found (still starting up)."""
-    hwnd = find_window(title)
+    hwnd = find_window(title, process=process)
     if not hwnd:
         return False
     user32 = ctypes.WinDLL("user32")
@@ -66,7 +84,7 @@ def bring_forward(title: str) -> bool:
     return True
 
 
-SHOW_EVENT_NAME = r"Local\BK-Agent.Show"
+SHOW_EVENT_NAME = r"Local\BK-Agent.Show" + mark()
 EVENT_MODIFY_STATE = 0x0002
 WAIT_OBJECT_0 = 0
 

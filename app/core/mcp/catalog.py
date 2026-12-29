@@ -19,7 +19,7 @@ double underscore of ``mcp__<server>__<tool>`` stays unambiguous. The MCP page w
 written by hand (a file the catalog cannot read is listed under the server's ``errors`` and its tool is not served).
 
 Every server here is one the student made (or wrote by hand). The app's own tools are the MCP server
-``mcp_servers`` (its own process at 127.0.0.1:8001, ``mcp_servers/tools/``); the 13 servers that came with the app
+``mcp_servers`` (its own process, ``mcp_servers/tools/``); the 13 servers that came with the app
 (``builtin: true``) and the tab that served them were removed in đợt 2 (mcp_servers/DECISIONS.md D30). A hand-written
 server.yaml may still name a ``skill`` (its SKILL.md and references/ are MCP resources) and hold ``prompts/``.
 """
@@ -37,11 +37,12 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.core import address
+from app.core.files import put_in_place
 from app.core.mcp import remote_check, server_link
 from app.core.paths import HOME
 
 MCP_ROOT = HOME / "user_mcp"
-LOCAL_ORIGINS = ("http://127.0.0.1:8000", "http://localhost:8000")
 SERVER_FILE = "server.yaml"
 TOOLS_DIR = "tools"
 REMOTE_FILE = "remote_tools.yaml"  # a server outside the app: its tools as its tools/list gave them
@@ -101,7 +102,7 @@ class ToolIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     description: str = Field(min_length=1, max_length=2_000)
     method: Method
-    endpoint: str = Field(min_length=1, max_length=300, description="Đường dẫn của app, như /retrieval hoặc http://127.0.0.1:8000/retrieval")
+    endpoint: str = Field(min_length=1, max_length=300, description="Đường dẫn của app, như /retrieval, hoặc cả địa chỉ của nó trên máy này")
     params: list[Param] = Field(default_factory=list, max_length=MAX_PARAMS)
 
 
@@ -183,16 +184,16 @@ def check_arguments(params: list[dict], arguments: object) -> dict:
 
 
 def local_path(endpoint: str) -> str:
-    """The path of an endpoint written as ``/x`` or ``http://127.0.0.1:8000/x`` (``localhost`` too); nothing else: a
-    tool only ever calls this app (owner, 2026-12-09)."""
+    """The path of an endpoint written as ``/x`` or as the app's whole address of it (``address.app_origins``); nothing
+    else: a tool only ever calls this app (owner, 2026-12-09)."""
     text = endpoint.strip()
     if text.startswith("/") and not text.startswith("//"):
         path = text
     else:
         parts = urlsplit(text)
-        if f"{parts.scheme}://{parts.netloc}" not in LOCAL_ORIGINS or not parts.path.startswith("/"):
-            raise CatalogError("Endpoint chỉ được là API của chính BK-Agent: http://127.0.0.1:8000/… "
-                               "(hoặc localhost:8000), hay đường dẫn bắt đầu bằng /.")
+        if f"{parts.scheme}://{parts.netloc}" not in address.app_origins() or not parts.path.startswith("/"):
+            raise CatalogError(f"Endpoint chỉ được là API của chính BK-Agent: {address.app_url()}/… "
+                               f"(hoặc localhost:{address.app_port()}), hay đường dẫn bắt đầu bằng /.")
         if parts.query or parts.fragment:
             raise CatalogError("Endpoint không kèm ?query hay #; tham số khai báo ở phần đầu vào của tool.")
         path = parts.path
@@ -260,7 +261,7 @@ def _write_yaml(path: Path, data: dict) -> None:
     try:
         with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(text)
-        os.replace(temporary, path)
+        put_in_place(temporary, path)
     except BaseException:
         Path(temporary).unlink(missing_ok=True)
         raise

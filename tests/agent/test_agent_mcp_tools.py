@@ -8,6 +8,7 @@ from datetime import datetime
 import httpx
 import pytest
 
+from app.core import address
 from app.core.agent import mcp_tools, prompt_builder
 from app.core.agent import tools as agent_tools
 from app.core.clock import LOCAL_TZ
@@ -121,7 +122,7 @@ def test_the_server_down_is_a_retry_the_model_reports(monkeypatch):
     def refuse(request):
         raise httpx.ConnectError('refused')
 
-    monkeypatch.setitem(server_link._state, 'client', httpx.Client(base_url=server_link.URL,
+    monkeypatch.setitem(server_link._state, 'client', httpx.Client(base_url=address.mcp_url(),
                                                                     transport=httpx.MockTransport(refuse)))
     for name, arguments in (('school_week', {'day': '2026-12-10'}), ('read_graph', {'query': ''})):
         args = agent_tools.find(full(name)).arguments.model_validate(arguments)

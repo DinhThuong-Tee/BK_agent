@@ -2,7 +2,7 @@
 its topic sub-servers with their «Cho agent ngoài gọi» switches, and the drafts its drafting tools hand to the app.
 
 - ``GET /v1/mcp/server``: its tools, read from their ``tool.yaml`` files (``server_link.manifests``, the files the
-  server loads), and its state, read from the server itself at 127.0.0.1:8001 (``/readyz``: running or not, the tools
+  server loads), and its state, read from the server itself (``/readyz``: running or not, the tools
   it serves, those it left out and why). The tools are grouped by their sub-server (``mcp_servers/servers.yaml``,
   folder ``tools/<server>/``; owner, 2026-12-18), each with its own MCP address ``/mcp/<server>``.
 - ``PUT /v1/mcp/server/switches/<server>``: one sub-server's switch, in ``data/mcp-switches.json``. It stops outside
@@ -22,6 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 
+from app.core import address
 from app.core.http_guard import require_local_json, require_loopback_origin
 from app.core.mcp import protocol, routes, server_link
 
@@ -44,7 +45,7 @@ def _servers(names: set[str]) -> list[dict]:
     return [{"name": name, "title": str((known.get(name) or {}).get("title") or name),
              "description": str((known.get(name) or {}).get("description") or ""),
              "external": server_link.switch_on(name),
-             "url": f"{server_link.URL}/mcp/{name}"} for name in order]
+             "url": f"{address.mcp_url()}/mcp/{name}"} for name in order]
 
 
 def _outside(manifest: dict) -> str:
@@ -79,7 +80,7 @@ def server_state() -> dict:
               "version": (ready or {}).get("version"), "served": len(served or ()),
               "rejected": list((ready or {}).get("rejected") or ()),
               "app_upstream": (ready or {}).get("app_upstream")}
-    return {"name": server_link.SERVER, "url": f"{server_link.URL}/mcp", "status": status, "tools": tools,
+    return {"name": server_link.SERVER, "url": f"{address.mcp_url()}/mcp", "status": status, "tools": tools,
             "servers": _servers({tool["server"] for tool in tools})}
 
 
@@ -128,4 +129,4 @@ async def server_draft(request: Request) -> JSONResponse:
     if not hmac.compare_digest(request.headers.get(server_link.HEADER, "").encode(), server_link.KEY.encode()):
         return JSONResponse(protocol.error(message.get("id") if isinstance(message, dict) else None,
                                            protocol.NOT_ALLOWED, APP_ONLY))
-    return JSONResponse(await call_draft_tool(message, routes.forwarder(request.app, request.url.port or 8000)))
+    return JSONResponse(await call_draft_tool(message, routes.forwarder(request.app)))

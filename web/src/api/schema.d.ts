@@ -166,6 +166,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** About */
+        get: operations["about_v1_app_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/models/settings": {
         parameters: {
             query?: never;
@@ -2029,6 +2046,19 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** About */
+        About: {
+            /** Packaged */
+            packaged: boolean;
+            /** Version */
+            version: string | null;
+            /** Corpus */
+            corpus: string | null;
+            /** Address */
+            address: string;
+            /** Mcp Address */
+            mcp_address: string;
+        };
         /**
          * AskOption
          * @description One choice of an ``ask_user`` question (app/core/agent/questions.py).
@@ -3638,7 +3668,7 @@ export interface components {
             method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
             /**
              * Endpoint
-             * @description Đường dẫn của app, như /retrieval hoặc http://127.0.0.1:8000/retrieval
+             * @description Đường dẫn của app, như /retrieval, hoặc cả địa chỉ của nó trên máy này
              */
             endpoint: string;
             /** Params */
@@ -3968,6 +3998,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    about_v1_app_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["About"];
                 };
             };
         };

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import csv
 import io
-import os
 import re
 import zipfile
 from collections import Counter
@@ -18,6 +17,7 @@ from uuid import uuid4
 from xml.etree import ElementTree
 
 from app.core.routing_text import fold
+from app.core.files import put_in_place
 from app.core.paths import HOME
 
 FOLDER = HOME / "data" / "tkb"
@@ -207,7 +207,7 @@ def save_upload(filename: str, data: bytes, rows: list[dict], folder: Path | Non
     partial = folder / f"{path.name}.{uuid4().hex}.part"  # not a name _files lists: never read half written
     try:
         partial.write_bytes(data)
-        os.replace(partial, path)
+        put_in_place(partial, path)
     finally:
         partial.unlink(missing_ok=True)
     return path

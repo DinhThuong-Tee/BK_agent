@@ -6,7 +6,7 @@ For a client that starts the server itself (Claude Code ``"type": "stdio"``). Ea
 message, each answer one line on stdout (UTF-8, no embedded newline); a notification gets no line. Logs stay on stderr
 (``core/logging``), so stdout carries nothing but answers. A line over the limit, or one that is not JSON, gets a
 parse error with id null, as the HTTP route answers; a batch is refused by ``protocol.handle``. No port is opened:
-tools that run in the app (``runs: app``) still call it at 127.0.0.1:8000.
+tools that run in the app (``runs: app``) still call it at its address (``core/config``).
 """
 from __future__ import annotations
 

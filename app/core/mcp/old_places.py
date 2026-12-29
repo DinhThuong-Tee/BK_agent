@@ -11,12 +11,12 @@ on another folder (``BK_AGENT_HOME``) must not take the owner's. What cannot be 
 from __future__ import annotations
 
 import logging
-import os
 import re
 from pathlib import Path
 
 import yaml
 
+from app.core.files import put_in_place
 from app.core.mcp import server_link
 from app.core.paths import HOME, PROGRAM
 
@@ -50,7 +50,7 @@ def _move_switches() -> None:
             logger.info("MCP: the switch of %s moved to %s", name, server_link.SWITCHES)
     temporary = servers.with_suffix(".yaml.tmp")
     temporary.write_bytes(kept.encode("utf-8"))
-    os.replace(temporary, servers)
+    put_in_place(temporary, servers)
 
 
 def _move_server(folder: Path) -> None:
@@ -62,7 +62,7 @@ def _move_server(folder: Path) -> None:
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
-        folder.rename(target)
+        put_in_place(folder, target, wait=0)  # not just written, and the window is waiting to open
     except OSError:
         logger.exception("MCP: %s could not be moved, trying again at the next start", folder)
         return

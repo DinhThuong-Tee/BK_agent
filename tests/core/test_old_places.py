@@ -1,7 +1,5 @@
 """The student's MCP servers and switches that sat in the repo's mcp_servers/ move to their own folder when the app opens
 (app/core/mcp/old_places.py; bước 8a of docs/packaging_plan.md)."""
-from pathlib import Path
-
 import pytest
 
 from app.core.mcp import catalog, old_places, server_link
@@ -58,11 +56,11 @@ def test_what_the_student_already_has_in_the_new_place_wins(old):
 
 
 def test_a_server_that_cannot_be_moved_stays_for_the_next_start(old, monkeypatch, caplog):
-    def locked(self, target):
+    def locked(source, target, wait=None):
         raise PermissionError("in use")
 
     with monkeypatch.context() as patch:
-        patch.setattr(Path, "rename", locked)
+        patch.setattr(old_places, "put_in_place", locked)
         old_places.move()  # the app still opens
     assert "could not be moved" in caplog.text and (old / "exchange_rates" / "server.yaml").is_file()
     assert server_link.switch_on("timetable") is True

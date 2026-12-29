@@ -1,6 +1,6 @@
 """MCP servers of the app (tab MCP, docs/mcp_servers.md): a tool is a wrapper of one of the app's own HTTP endpoints,
 described (name, description, input params) so that any agent can call it; a server groups tools and is served at
-``http://127.0.0.1:8000/mcp/<server>`` over MCP's Streamable HTTP transport (JSON responses, no SSE).
+``/mcp/<server>`` of the app over MCP's Streamable HTTP transport (JSON responses, no SSE).
 
 - ``catalog``: the servers and tools, one folder per server in ``mcp_servers/`` (not in ``skills/``: a skill's
   SKILL.md only names the tool, ``mcp__<server>__<tool>``), their names, params and input schema;

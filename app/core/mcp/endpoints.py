@@ -1,6 +1,6 @@
 """Which of the app's own routes an MCP tool may wrap, and the HTTP request one call becomes.
 
-A tool only ever calls this app (http://127.0.0.1:8000, owner 2026-12-09): the endpoint is a documented API route
+A tool only ever calls this app (owner, 2026-12-09): the endpoint is a documented API route
 of the app's OpenAPI schema, written as its path (``/v1/projects/{project_id}``) or as the full local URL
 (``catalog.local_path``). Some routes are never wrapped:
 - the MCP endpoints and the MCP page's own API, so a call can never approve another call;

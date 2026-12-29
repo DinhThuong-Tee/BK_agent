@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from fastapi import HTTPException, Request
 
+from app.core import address
+
 REFUSED = "Chỉ thao tác từ ứng dụng BK-Agent trên máy này."
 # Host names the server answers to (TrustedHostMiddleware in app/main.py). The Origin checks below only guard
 # writes; without a Host check a DNS-rebinding page (evil.example re-resolved to 127.0.0.1) could read every GET
@@ -23,7 +25,7 @@ def require_loopback_origin(request: Request) -> None:
     """The app's own page: the very address the request came to, or 127.0.0.1 / localhost on its port; no other site.
 
     On WEB_HOST only the exact address counts: when another program holds port 80, its page there is not ours."""
-    port = request.url.port or 8000
+    port = request.url.port or address.app_port()
     origin = request.headers.get("origin")
     allowed = {f"http://{request.url.netloc}"}
     if request.url.hostname != WEB_HOST:
@@ -50,11 +52,12 @@ def require_page_click(request: Request) -> None:
 
 
 def web_origin(request: Request) -> str | None:
-    """The address to bring the browser back to after OAuth when the page is open on WEB_HOST (port 80, or 8000 when
-    80 was taken); None on any other host."""
-    if request.url.hostname != WEB_HOST or request.url.port not in (None, 80, 8000):
+    """The address to bring the browser back to after OAuth when the page is open on WEB_HOST (port 80, or the app's own
+    when 80 was taken); None on any other host."""
+    port = request.url.port
+    if request.url.hostname != WEB_HOST or port not in (None, address.WEB_PORT, address.app_port()):
         return None
-    return f"http://{WEB_HOST}" + (":8000" if request.url.port == 8000 else "")
+    return f"http://{WEB_HOST}" + (f":{port}" if port == address.app_port() else "")
 
 
 def require_oauth_start(request: Request) -> None:
@@ -64,7 +67,7 @@ def require_oauth_start(request: Request) -> None:
 
 
 def require_oauth_host(request: Request) -> None:
-    """OAuth returns to the fixed redirect URI on 127.0.0.1; a flow started on localhost would lose its state cookie."""
+    """OAuth returns to the redirect URI on 127.0.0.1; a flow started on localhost would lose its state cookie."""
     if request.url.hostname != "127.0.0.1":
-        raise HTTPException(409, f"Hãy mở ứng dụng tại http://127.0.0.1:{request.url.port or 8000} rồi kết nối lại; "
+        raise HTTPException(409, f"Hãy mở ứng dụng tại http://127.0.0.1:{request.url.port or address.app_port()} rồi kết nối lại; "
                                  "Google/Microsoft chỉ trả về địa chỉ này.")

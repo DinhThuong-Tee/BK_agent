@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 
+from app.core.paths import missing_part
 from app.db.repositories import project_store
 from app.skill_runtime.student_qa.runtime_service import service
 from app.schemas import HealthResponse
@@ -13,7 +14,7 @@ router = APIRouter()
 # The web client (React + Vite + TypeScript in web/) is built with `npm run build` into app/web/dist; that build is
 # the whole browser UI (the old HTML/JS pages were removed in Phase 6 step F7).
 DIST_DIR = Path(__file__).resolve().parent / "web" / "dist"
-NOT_BUILT = "Giao diện chưa được build. Chạy `npm install` rồi `npm run build` trong thư mục web/, sau đó tải lại trang."
+NOT_BUILT = missing_part("phần giao diện", "Chạy `npm install` rồi `npm run build` trong thư mục web/, sau đó tải lại trang.")
 
 
 def client_page(status_code: int = 200) -> Response:

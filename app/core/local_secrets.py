@@ -11,6 +11,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from app.core.files import put_in_place
+
 
 def protect(data: bytes, decrypt: bool = False) -> bytes:
     if os.name != "nt":
@@ -49,7 +51,7 @@ def save(path: Path, value: dict) -> None:
             temporary = Path(output.name)
             os.chmod(temporary, 0o600)
             output.write(encrypted)
-        os.replace(temporary, path)
+        put_in_place(temporary, path)
     finally:
         if temporary:
             temporary.unlink(missing_ok=True)

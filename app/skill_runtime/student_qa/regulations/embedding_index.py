@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import tempfile
 from zipfile import BadZipFile
 from dataclasses import dataclass
@@ -12,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+from app.core.files import put_in_place
 from app.core.paths import CORPUS
 from app.skill_runtime.student_qa.regulations.embedding_model import LocalE5Embedding, MODEL_REVISION, MODEL_SHA256
 from app.skill_runtime.student_qa.regulations.retrieval import Passage
@@ -113,7 +113,7 @@ def build_index(path: Path, passages: list[Passage], embedder: LocalE5Embedding)
             np.savez_compressed(stream, version=INDEX_VERSION, revision=MODEL_REVISION,
                                 model_sha256=MODEL_SHA256, ids=np.asarray(ids),
                                 hashes=np.asarray(hashes), vectors=vectors)
-        os.replace(temporary, path)
+        put_in_place(temporary, path)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

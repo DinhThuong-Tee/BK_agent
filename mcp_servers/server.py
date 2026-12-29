@@ -3,7 +3,7 @@
     .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server            # HTTP, for every client
     .\\.venv\\Scripts\\python.exe -X utf8 -m mcp_servers.server --stdio    # one client that starts it (core/stdio)
 
-serves at http://127.0.0.1:8001:
+serves on this computer only, at port 8001 when run from the repo (``core/config``):
 
 - ``POST /mcp/<server>``: MCP over Streamable HTTP (``core/protocol``), for the tools of one topic sub-server
   (``servers.yaml``; owner, 2026-12-18); ``POST /mcp``: every tool. The answer is plain JSON, or an event stream when it
@@ -16,8 +16,8 @@ sent, must be this server's or the app's page. A call with the app's key (``X-BK
 only to the server the app starts) is the app's own agent loop: it gets every tool and the «Cho agent ngoài gọi» switches
 do not stop it. Any other call, stdio included, is an agent outside the app: it never sees the tools on the student's data
 and sends its own user's (core/registry.py ``data``; DECISIONS.md D32). A body over ``max_input_bytes`` (or over the largest
-``max_input_bytes`` a tool.yaml asks for, plus the envelope) is refused before it is read. The port
-is fixed: when 8001 is taken the server says so on stderr and exits 1; it never picks another (as the app's 8000).
+``max_input_bytes`` a tool.yaml asks for, plus the envelope) is refused before it is read. When
+its port is taken the server says so on stderr and exits 1; it never picks another by itself.
 """
 from __future__ import annotations
 
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
         log.error("Tham số lạ %s: chỉ có --stdio.", argv)
         return 2
     if not port_free():
-        log.error("Cổng %s:%s đang bận: báo chủ dự án, không đổi cổng.", HOST, PORT)
+        log.error("Cổng %s:%s đang bận nên server MCP không mở được.", HOST, PORT)
         return 1
     import uvicorn  # only to serve; tests build the app without it
 

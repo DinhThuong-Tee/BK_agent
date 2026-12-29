@@ -23,11 +23,11 @@ from dataclasses import dataclass
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 
+from app.core import address
 from app.core.http_guard import require_oauth_host
 
 router = APIRouter(prefix="/v1/desktop/oauth", tags=["desktop"])
 PREFIX = "/v1/desktop/oauth"
-CALLBACK_BASE = "http://127.0.0.1:8000"  # where the registered redirect URIs live, so where the cookie must be set
 TTL = 600
 LIMIT = 20
 RESULTS = ("connected", "denied", "failed")
@@ -71,8 +71,8 @@ def offer(state: str, *, cookie: str, cookie_path: str, provider_url: str, query
 
 
 def browser_url(path: str) -> str:
-    """The handoff link for a tab that is not on 127.0.0.1."""
-    return CALLBACK_BASE + path
+    """The handoff link for a tab that is not on 127.0.0.1, where the redirect URIs live, so where the cookie must be set."""
+    return address.app_url() + path
 
 
 def finish(state: str, result: str, now: float | None = None) -> HTMLResponse | RedirectResponse | None:

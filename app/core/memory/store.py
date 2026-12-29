@@ -30,6 +30,7 @@ from contextvars import ContextVar
 from pathlib import Path
 
 from app import chat_store
+from app.core.files import put_in_place
 from app.core.memory import threats
 from app.core.paths import HOME
 
@@ -168,7 +169,7 @@ def _write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
     temporary.write_text(text, encoding="utf-8")
-    os.replace(temporary, path)
+    put_in_place(temporary, path)
 
 
 class Unreadable(Exception):

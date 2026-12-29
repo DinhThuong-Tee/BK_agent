@@ -45,7 +45,7 @@ class GoogleCalendarTests(unittest.TestCase):
     def test_missing_configuration_is_actionable(self):
         response = self.client.post("/v1/google/connect", json={})
         self.assertEqual(response.status_code, 503)
-        self.assertIn("google-calendar-client.json", response.json()["detail"])
+        self.assertIn("Trình kết nối", response.json()["detail"])
 
     def test_status_never_exposes_secrets(self):
         self.configure()
@@ -63,7 +63,7 @@ class GoogleCalendarTests(unittest.TestCase):
         url = urlparse(response.json()["url"])
         query = parse_qs(url.query)
         self.assertEqual(url.hostname, "accounts.google.com")
-        self.assertEqual(query["redirect_uri"], [google.REDIRECT_URI])
+        self.assertEqual(query["redirect_uri"], [google.redirect_uri()])
         self.assertEqual(query["code_challenge_method"], ["S256"])
         self.assertEqual(query["access_type"], ["offline"])
         self.assertEqual(query["scope"], google.SCOPES)

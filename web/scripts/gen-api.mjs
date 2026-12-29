@@ -1,5 +1,6 @@
 // Regenerate src/api/schema.d.ts from FastAPI's OpenAPI document, without starting the server:
-// the repo's Python dumps app.openapi(), openapi-typescript turns it into types. Commit the result.
+// the repo's Python (or BK_AGENT_PYTHON, for a git worktree without a .venv) dumps app.openapi(), openapi-typescript turns
+// it into types. Commit the result.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,7 @@ import path from "node:path";
 import openapiTS, { astToString } from "openapi-typescript";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
-const python = path.join(root, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+const python = process.env.BK_AGENT_PYTHON ?? path.join(root, ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 const json = execFileSync(python, ["-X", "utf8", "-c", "import json; from app.main import app; print(json.dumps(app.openapi()))"],
   { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
 const ast = await openapiTS(JSON.parse(json));

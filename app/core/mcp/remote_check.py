@@ -16,11 +16,11 @@ from __future__ import annotations
 import ipaddress
 import socket
 
+from app.core import address
 from app.core.guardrails import UNTRUSTED_SKIP
 from app.core.memory import threats
 
 LOOPBACK = ("127.0.0.1", "localhost", "::1")
-OWN_PORTS = {80, 8000, 8001}  # the app's page and API, and its own MCP server (mcp_servers)
 MAX_DEPTH = 40
 _NAMED_SCHEMAS = ("properties", "$defs", "definitions", "dependentSchemas")  # {name: schema}: a name is no keyword
 _DATA = ("enum", "const", "default", "examples")
@@ -50,7 +50,7 @@ def address_refusal(scheme: str, host: str, port: int | None) -> str | None:
     """Why a server at this address is refused, from the URL alone, or None."""
     host = host.lower().rstrip(".")
     if host in LOOPBACK:
-        return OWN if (port or (443 if scheme == "https" else 80)) in OWN_PORTS else None
+        return OWN if (port or (443 if scheme == "https" else 80)) in address.own_ports() else None
     if scheme != "https":
         return NOT_HTTPS
     if host.endswith((".localhost", ".local", ".internal", ".lan", ".home.arpa")) or (is_address(host) and not _public(host)):

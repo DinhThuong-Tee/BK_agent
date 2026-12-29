@@ -25,6 +25,7 @@ GET /requests
 GET /settings/models
 GET /settings/personal
 GET /skills
+GET /v1/app
 GET /v1/calendar/classes.ics
 GET /v1/chat/sessions
 GET /v1/chat/sessions/{session_id}/messages

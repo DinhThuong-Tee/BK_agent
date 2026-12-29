@@ -35,6 +35,7 @@ import time
 from pathlib import Path
 
 from app.core import win_job
+from app.core.files import put_in_place
 from app.core.models import router as model_router
 
 logger = logging.getLogger(__name__)
@@ -180,7 +181,7 @@ def install() -> None:
                 shutil.rmtree(target)
             elif target.exists():
                 target.unlink()
-            item.replace(target)  # the same folder tree: a rename, not a copy
+            put_in_place(item, target)  # the same folder tree: a rename, not a copy
     finally:
         shutil.rmtree(work, ignore_errors=True)
     if not model_router.OLLAMA_EXE.is_file():

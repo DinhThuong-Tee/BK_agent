@@ -112,7 +112,7 @@ def test_the_app_tells_the_mcp_server_where_the_users_files_are(monkeypatch):
 
     monkeypatch.setenv("BK_AGENT_HOME", "C:/another")
     monkeypatch.setattr(server_link.subprocess, "Popen", popen)
-    monkeypatch.setattr(server_link, "_port_free", lambda: True)
+    monkeypatch.setattr(server_link.address, "port_free", lambda port: True)
     monkeypatch.setattr(server_link.win_job, "tie", lambda process, name: None)
     monkeypatch.setattr(server_link, "_state", {**server_link._state, "process": None})
     assert server_link.start() is True

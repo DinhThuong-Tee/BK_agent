@@ -16,7 +16,7 @@ saved conversations, SQLite only). Both are reads for the loop: ``memory`` write
 
 On the main path the skills' tools carry their MCP names (docs/mcp_server_plan.md bước 4h, ``mcp_tools.py``): a tool
 the MCP server ``mcp_servers`` also has for its skill is ``mcp__<server>__<tool>``, ``<server>`` its topic sub-server
-(a plain read then runs on that server, at 127.0.0.1:8001), and the server's other reading tools join the catalogue. Every lookup here takes the name
+(a plain read then runs on that server), and the server's other reading tools join the catalogue. Every lookup here takes the name
 the catalogue shows."""
 from __future__ import annotations
 

@@ -24,6 +24,7 @@ import uuid
 from pathlib import Path
 
 from app.core import pii
+from app.core.files import put_in_place
 from app.core.memory import store, threats
 
 ENTRY_DELIMITER = "\n§\n"
@@ -62,7 +63,7 @@ def _write(path: Path, text: str) -> None:
     try:
         with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
             stream.write(text)
-        os.replace(temporary, path)
+        put_in_place(temporary, path)
     except BaseException:
         Path(temporary).unlink(missing_ok=True)
         raise

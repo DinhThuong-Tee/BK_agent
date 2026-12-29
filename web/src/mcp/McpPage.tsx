@@ -27,15 +27,15 @@ function Explainer() {
         <li><b>MCP tool</b> là một lớp bọc (wrapper) quanh một API, để agent rất dễ giao tiếp: có tên, mô tả để agent
           biết khi nào cần gọi, và schema đầu vào.</li>
         <li>MCP tool <b>dùng lại được</b>: nhiều agent (BK-Agent, Claude Code…) cùng gọi vào một tool.</li>
-        <li><b>MCP server</b> là một server chứa các MCP tool; mỗi server ở đây chạy tại
-          <code> http://127.0.0.1:8000/mcp/&lt;server&gt;</code>. Một server có nhiều tool.</li>
+        <li><b>MCP server</b> là một server chứa các MCP tool; mỗi server có địa chỉ riêng trên máy này, xem ở nút
+          «Sửa» của nó. Một server có nhiều tool.</li>
         <li>Mỗi tool cần: <b>mô tả</b> (agent biết khi nào gọi), <b>schema đầu vào</b> (các tham số), và
           <b> endpoint</b> (API của app mà tool bọc).</li>
       </ul>
       <p className="mcp-example">Ví dụ: server <code>sinhvien_infor</code> có các tool <code>get_schedule</code>,
         <code> get_gpa</code>, <code>subject_registration</code>. Tool <code>mcp__sinhvien_infor__get_gpa</code>:
         mô tả «Lấy bảng điểm sinh viên», đầu vào <code>mssv</code>, <code>ky</code>, endpoint
-        <code> http://localhost:8000/student/get_gpa</code>.</p>
+        <code> /student/get_gpa</code>.</p>
       <p className="mcp-muted">Tool nằm trong thư mục <code>user_mcp/</code>, tách khỏi skill. Thư mục skill chỉ chứa
         script; <code>SKILL.md</code> chỉ ghi «khi sinh viên cần xem điểm thì gọi tool
         <code> mcp__sinhvien_infor__get_gpa</code>» thay vì chạy <code>scripts/get_gpa.py</code>. Tool bạn tạo ở đây chỉ
@@ -43,7 +43,7 @@ function Explainer() {
       <p className="mcp-muted">Bạn cũng thêm được <b>MCP server bên ngoài</b> bằng URL (chỉ HTTP, không đăng nhập). Agent
         của BK-Agent thấy tool của nó, nhưng mỗi lần gọi đều dừng ở thẻ «Cho phép một lần» trong chat, vì tham số sẽ
         được gửi ra khỏi máy.</p>
-      <p className="mcp-muted">Tool của chính BK-Agent nằm ở server <code>mcp_servers</code> (cổng 8001). Agent của
+      <p className="mcp-muted">Tool của chính BK-Agent nằm ở server <code>mcp_servers</code>. Agent của
         BK-Agent luôn gọi được mọi server. Agent khác (Claude Code…) chỉ gọi được server hay nhóm tool đã bật «Cho agent
         ngoài gọi»; nhóm có dữ liệu cá nhân (lịch, điểm, hồ sơ, trí nhớ) mặc định tắt.</p>
     </details>

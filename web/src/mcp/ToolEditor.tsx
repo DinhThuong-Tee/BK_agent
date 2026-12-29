@@ -74,7 +74,7 @@ export function ToolEditor({ server, tool, endpoints, onSaved, onCancel }: {
             </option>
           ))}
         </select>
-        {chosen && <small>http://127.0.0.1:8000{chosen.path} · {chosen.read_only
+        {chosen && <small>{chosen.path} · {chosen.read_only
           ? "chỉ đọc: agent gọi được ngay"
           : "tool ghi: mỗi lần gọi chờ bạn bấm «Cho phép một lần» ở trang này"}</small>}
       </label>

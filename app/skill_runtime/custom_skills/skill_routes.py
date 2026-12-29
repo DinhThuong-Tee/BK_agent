@@ -1,7 +1,6 @@
 """HTTP endpoints for local skill packages."""
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import tempfile
@@ -12,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 
 from app.skill_runtime.custom_skills import model_check, screening, skill_import, skills as skill_state
 from app.skill_runtime.custom_skills.skill_package import content_hash
+from app.core.files import put_in_place
 from app.core.http_guard import require_local_json, require_loopback_origin
 
 # Look up mutable state through app.skill_runtime.custom_skills.skills so existing DB/root patches reach these routes.
@@ -190,7 +190,7 @@ async def upload_skill(request: Request):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(content)
             target.parent.mkdir(parents=True, exist_ok=True)
-            os.replace(staging, target)
+            put_in_place(staging, target)
             conn.execute("""INSERT INTO skill_versions(id, version, status, content_hash, storage_path)
                 VALUES (?, ?, 'pending_review', ?, ?)""",
                 (manifest.id, manifest.version, content_hash(files), storage_path))

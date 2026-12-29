@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 
+from mcp_servers.core.config import APP_URL
 from mcp_servers.core.errors import ErrorCode, ToolError
 
 REFUSED = re.compile(r"HTTP 4\d\d: (.*)", re.DOTALL)  # protocol.call_draft's words for a 4xx of /v1/drafts
@@ -31,7 +32,7 @@ APP_KEY_HEADER = "X-BK-Agent-Key"  # app/core/mcp/server_link.py HEADER
 GUEST_TIMEOUT_S = 290  # the window's 180 s (qldt_portal.RUN_TIMEOUT) and its closing; under those tools' timeout_s (300)
 DRAFTS_PATH = "/v1/mcp/server/drafts"  # app/core/mcp/server_page.py
 APP_ONLY_HINT = "Người dùng nhờ BK-Agent làm việc này trong khung chat của app; không tự làm thay, không gọi lại."
-APPROVAL_HINT = ("Sinh viên duyệt trên trang MCP của BK-Agent (http://127.0.0.1:8000/mcp). Không gọi lại khi sinh viên "
+APPROVAL_HINT = (f"Sinh viên duyệt trên trang MCP của BK-Agent ({APP_URL}/mcp). Không gọi lại khi sinh viên "
                  "chưa yêu cầu lại.")
 
 

@@ -16,7 +16,7 @@ from app.core.oauth.clients import ClientConfigError
 from app.skill_runtime.connections import google_calendar as google
 from app.skill_runtime.student_requests import mail_providers, mail_send
 
-CAL_URI = google.REDIRECT_URI
+CAL_URI = google.redirect_uri()
 GMAIL_URI = mail_providers.PROVIDERS["gmail"].redirect_uri
 
 
@@ -46,7 +46,6 @@ def test_google_web_client_keeps_only_id_and_secret():
 @pytest.mark.parametrize("config, words", [
     (downloaded(uris=["http://localhost:8000/v1/google/callback"]), CAL_URI),
     (downloaded(uris=None), "Authorized redirect URI"),
-    (downloaded(kind="installed"), "Desktop app"),
     (downloaded(client_id="not-google"), "Client ID"),
     (downloaded(secret=""), "client secret"),
     (downloaded(secret="has space"), "client secret"),
@@ -60,11 +59,11 @@ def test_google_client_problems_say_what_to_fix(config, words):
     assert words in str(error.value)
 
 
-def test_gmail_accepts_a_desktop_client_but_checks_its_own_redirect_for_web():
-    assert "installed" in oauth_clients.google_client(downloaded(kind="installed", uris=None), GMAIL_URI,
-                                                      allow_installed=True)
+def test_a_desktop_client_needs_no_redirect_and_a_web_client_its_own():
+    for uri in (CAL_URI, GMAIL_URI):
+        assert "installed" in oauth_clients.google_client(downloaded(kind="installed", uris=["http://localhost"]), uri)
     with pytest.raises(ClientConfigError, match="gmail/callback"):
-        oauth_clients.google_client(downloaded(uris=[CAL_URI]), GMAIL_URI, allow_installed=True)
+        oauth_clients.google_client(downloaded(uris=[CAL_URI]), GMAIL_URI)
 
 
 def test_saved_encrypted_and_preferred_over_the_hand_copied_file(tmp_path):
@@ -93,6 +92,21 @@ def test_google_setup_page_upload_makes_calendar_configured():
         assert client.get("/v1/google/status").json()["configured"] is True
     assert google.new_flow().client_config["client_id"] == "123-abc.apps.googleusercontent.com"
     assert google.new_flow().client_config["auth_uri"] == "https://accounts.google.com/o/oauth2/auth"  # never the file's
+
+
+def test_the_packaged_apps_client_serves_until_the_student_adds_one(monkeypatch, tmp_path):
+    """config/google-client.json, put there by scripts/release/build.py: type Desktop, shared by everyone."""
+    monkeypatch.setattr(google, "SHARED_CLIENT", tmp_path / "google-client.json")
+    assert google.client_file() is None
+    google.SHARED_CLIENT.write_text(json.dumps(downloaded(kind="installed", uris=["http://localhost"], client_id="shared.apps.googleusercontent.com")), encoding="utf-8")
+    with app_client() as client:
+        assert client.get("/v1/google/status").json()["configured"] is True
+        flow = google.new_flow()
+        assert flow.client_config["client_id"] == "shared.apps.googleusercontent.com" and flow.redirect_uri == CAL_URI
+        assert flow.client_config["token_uri"] == "https://oauth2.googleapis.com/token"  # never the file's
+        assert client.post("/v1/google/client", json={"config": downloaded()}).status_code == 200
+    assert google.new_flow().client_config["client_id"] == "123-abc.apps.googleusercontent.com"
+    assert google.SHARED_CLIENT.is_file()
 
 
 def test_upload_only_from_the_app_itself():

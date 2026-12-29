@@ -1,4 +1,4 @@
-"""The client of ``runs: app`` tools back to the BK-Agent app at 127.0.0.1:8000 (docs/mcp_server_plan.md).
+"""The client of ``runs: app`` tools back to the BK-Agent app on this computer (docs/mcp_server_plan.md).
 
 Some tools cannot run in this process: the portal reads share the app's one Chrome window and its sign-in, and the
 drafts, approvals and the 30-minute portal reading live in the app's memory. Their handlers call the app here.
@@ -21,13 +21,14 @@ from typing import Any, Callable
 import httpx
 
 from mcp_servers.core import owner_data
+from mcp_servers.core.config import APP_PORT, HOST
 from mcp_servers.core.errors import ErrorCode, ToolError
 
 FAILURES = 5
 OPEN_S = 30.0
 RETRIES = 2
 BACKOFF_S = 0.2
-APP_DOWN_HINT = "App BK-Agent (127.0.0.1:8000) chưa chạy hoặc không phản hồi: mở app rồi gọi lại; không tự làm thay."
+APP_DOWN_HINT = f"App BK-Agent ({HOST}:{APP_PORT}) chưa chạy hoặc không phản hồi: mở app rồi gọi lại; không tự làm thay."
 STATUS_CODES = {400: ErrorCode.INVALID_INPUT, 422: ErrorCode.INVALID_INPUT, 409: ErrorCode.INVALID_INPUT,
                 401: ErrorCode.PERMISSION_DENIED, 403: ErrorCode.PERMISSION_DENIED, 404: ErrorCode.NOT_FOUND,
                 408: ErrorCode.TIMEOUT, 504: ErrorCode.TIMEOUT}

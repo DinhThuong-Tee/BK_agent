@@ -496,6 +496,9 @@ def run_plan(plan_id: str, payload: RunRequest) -> dict:
         site = libraries.ensure({**files, **plan.carried})
     except sandbox.RuntimeMissing as error:
         raise HTTPException(503, str(error)) from None
+    except OSError as error:  # the disk is full, or a program still holds the files just unpacked
+        raise HTTPException(503, f"Chưa ghi được Python cho script vào máy ({error.strerror or type(error).__name__}). "
+                                 "Kiểm tra dung lượng trống của ổ đĩa rồi nhờ mình chạy lại.") from None
     with _guard:
         _running[plan.id] = plan
     try:

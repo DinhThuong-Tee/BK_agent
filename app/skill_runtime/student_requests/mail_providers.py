@@ -21,11 +21,11 @@ from email.utils import formatdate
 from pathlib import Path
 from urllib.parse import urlencode
 
-from app.core import local_secrets
+from app.core import address, local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.paths import HOME
 
-REDIRECT_BASE = "http://127.0.0.1:8000/v1/student-requests/mail"
+REDIRECT_PATH = "/v1/student-requests/mail"
 TIMEOUT = 30
 
 
@@ -125,7 +125,7 @@ class Provider:
 
     @property
     def redirect_uri(self) -> str:
-        return f"{REDIRECT_BASE}/{self.id}/callback"
+        return f"{address.app_url()}{REDIRECT_PATH}/{self.id}/callback"
 
     def configured(self) -> bool:
         try:
@@ -183,7 +183,7 @@ class Gmail(Provider):
             raise ProviderError("Chưa thiết lập Gmail. Mở Trình kết nối, bấm Kết nối ở Gmail để thêm tệp OAuth client.")
 
     def checked_client(self, config: object) -> dict:
-        return oauth_clients.google_client(config, self.redirect_uri, allow_installed=True)
+        return oauth_clients.google_client(config, self.redirect_uri)
 
     def scopes(self) -> list[str]:
         return ["openid", "email", self.send_scope]

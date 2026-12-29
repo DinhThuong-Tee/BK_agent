@@ -1,10 +1,10 @@
-"""The MCP server ``mcp_servers`` of BK-Agent: its own process at 127.0.0.1:8001 (owner, 2026-12-16;
-docs/mcp_server_plan.md). What each part does; no code here.
+"""The MCP server ``mcp_servers`` of BK-Agent: its own process on this computer (owner, 2026-12-16;
+docs/mcp_server_plan.md; its port: ``core/config``). What each part does; no code here.
 
 - ``server``: the HTTP app (POST /mcp over MCP, each tool's HTTP route, /healthz, /readyz, /metrics, /jobs/{id}) and
   its start with uvicorn.
 - ``core/``: registry (scans ``tools/*``), executor (the one way a tool runs), protocol, errors, config, logging,
-  path sandbox, long jobs, the client back to the app on 8000.
+  path sandbox, long jobs, the client back to the app.
 - ``api/``: the side HTTP endpoints, over the same executor.
 - ``tools/<tool>/``: one self-contained folder per tool (``tool.yaml``, ``handler.py``, ``tests/``); ``_template/``
   is what ``scripts/new_tool.py`` copies.

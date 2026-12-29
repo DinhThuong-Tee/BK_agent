@@ -8,7 +8,7 @@ from pathlib import Path
 
 import uvicorn
 
-from app.core import retention
+from app.core import address, retention
 from app.core.paths import HOME
 
 LOG_DIR = HOME / "logs"
@@ -55,7 +55,7 @@ def configure_logging(log_dir: Path = LOG_DIR, console: bool = True) -> None:
 
 if __name__ == "__main__":
     configure_logging()
-    threading.Timer(2, lambda: webbrowser.open("http://127.0.0.1:8000/")).start()
+    threading.Timer(2, lambda: webbrowser.open(address.app_url() + "/")).start()
     # OAuth callback query strings carry short-lived authorization codes.
     # log_config=None keeps the handlers above instead of uvicorn's own untimestamped console format.
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, access_log=False, log_config=None)
+    uvicorn.run("app.main:app", host=address.HOST, port=address.app_port(), access_log=False, log_config=None)

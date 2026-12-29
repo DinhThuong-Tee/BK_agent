@@ -1,10 +1,11 @@
-// The MCP server mcp_servers on the MCP page: whether it runs at 127.0.0.1:8001, then its topic sub-servers (owner,
+// The MCP server mcp_servers on the MCP page: whether it runs, then its topic sub-servers (owner,
 // 2026-12-18; mcp_servers/servers.yaml), each with its own address /mcp/<server>, its «Cho agent ngoài gọi» switch, the
 // command that connects Claude Code to it, and its tools (mcp__<server>__<tool>). The app's own agent always calls
 // every sub-server; a switch only lets other agents in, and only to the tools that do not use the student's data (each
 // tool says which: OUTSIDE). Not reachable or not running: what to do (Thử lại, the command that starts it;
-// layout/EmptyState.tsx). «Xem» of a tool opens its details (ToolDetails.tsx).
+// layout/EmptyState.tsx; the command only from the repo). «Xem» of a tool opens its details (ToolDetails.tsx).
 import { useCallback, useEffect, useState } from "react";
+import { useAbout } from "../api/about";
 import { api } from "../api/client";
 import { EmptyState } from "../layout/EmptyState";
 import { ToolDetails } from "./ToolDetails";
@@ -76,6 +77,7 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
   const [state, setState] = useState<CentralServer | null>(null);
   const [failed, setFailed] = useState("");
   const [viewing, setViewing] = useState<ServerTool | null>(null);
+  const packaged = useAbout()?.packaged ?? true;
 
   const load = useCallback(async () => {
     try {
@@ -113,12 +115,16 @@ export function McpServerPanel({ onMessage }: { onMessage: (text: string) => voi
           <h2>Server MCP tập trung <code>{state.name}</code></h2>
           <p role="status">{status.running
             ? `Đang chạy · ${state.servers.length} server con · ${status.served}/${state.tools.length} tool được phục vụ${status.version ? ` · phiên bản ${status.version}` : ""}`
-            : "Chưa chạy: app BK-Agent mở server này cùng cửa sổ desktop (cổng 8001)."}</p>
-          {!status.running && (
+            : "Chưa chạy: app BK-Agent mở server này cùng cửa sổ desktop."}</p>
+          {!status.running && (packaged ? (
+            <EmptyState actions={[{ label: "Thử lại", onClick: () => void load() }]}>
+              <p>Bấm chuột phải vào biểu tượng BK-Agent ở khay hệ thống, chọn «Thoát hẳn», rồi mở lại app.</p>
+            </EmptyState>
+          ) : (
             <EmptyState command={START_COMMAND} actions={[{ label: "Thử lại", onClick: () => void load() }]}>
               <p>Đang chạy chỉ server web (không có cửa sổ desktop)? Mở server MCP bằng lệnh dưới đây trong thư mục BK-Agent, rồi bấm «Thử lại».</p>
             </EmptyState>
-          )}
+          ))}
           {status.rejected.map(item => <p key={item.tool} className="connection-message">
             Tool bị loại: <code>{item.tool}</code>: {item.reasons.join("; ")}</p>)}
         </div>
