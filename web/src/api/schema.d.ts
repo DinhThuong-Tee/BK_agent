@@ -2591,6 +2591,11 @@ export interface components {
             removed: number;
             /** To */
             to?: string | null;
+            /**
+             * Is Folder
+             * @default false
+             */
+            is_folder: boolean;
         };
         /** ChangedLine */
         ChangedLine: {
@@ -3067,13 +3072,19 @@ export interface components {
              */
             to?: string | null;
             /**
+             * Is Folder
+             * @description Đổi tên hoặc chuyển cả thư mục
+             * @default false
+             */
+            is_folder: boolean;
+            /**
              * Lines
              * @description Mọi dòng thêm và bớt; rỗng khi xóa hoặc chuyển cả tệp
              */
             lines: components["schemas"]["ChangedLine"][];
             /**
              * Size
-             * @description Cỡ của tệp sẽ bị xóa
+             * @description Cỡ của tệp sẽ bị xóa; số tệp và cỡ của thư mục được chuyển
              */
             size?: string | null;
         };
@@ -3095,6 +3106,12 @@ export interface components {
              * @description Chỗ mới của tệp được đổi tên hoặc chuyển (move); path là chỗ cũ
              */
             to?: string | null;
+            /**
+             * Is Folder
+             * @description Đổi tên hoặc chuyển cả thư mục
+             * @default false
+             */
+            is_folder: boolean;
         };
         /**
          * FileChangesAction

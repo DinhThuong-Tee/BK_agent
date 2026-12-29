@@ -51,7 +51,7 @@ export function WorkFolderPage() {
             <ul className="work-folder-rules">
               <li>Xem danh sách, tìm và đọc tệp mà không hỏi. Phần đã đọc được gửi tới model bạn chọn, sau khi che tên, số điện
                 thoại và mã số.</li>
-              <li>Tạo, sửa, xóa tệp chữ, đổi tên và chuyển mọi loại tệp, chỉ sau khi bạn xem từng thay đổi và bấm «Cho phép một lần».</li>
+              <li>Tạo, sửa, xóa tệp chữ, đổi tên và chuyển mọi loại tệp hay thư mục con, chỉ sau khi bạn xem từng thay đổi và bấm «Cho phép một lần».</li>
               <li>Không ra ngoài thư mục này, không đọc tệp giữ khóa hay mật khẩu, không chạy lệnh hay chương trình nào.</li>
             </ul>
           </section>

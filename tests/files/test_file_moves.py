@@ -1,9 +1,10 @@
-"""Renaming and moving files of the work folder (app/core/file_changes.py ``move``): any kind of file, over nothing,
+"""Renaming and moving files and folders of the work folder (app/core/file_changes.py ``move``): any kind of file, over nothing,
 all or none, undone without losing what was written in the file since."""
 from __future__ import annotations
 
 import ctypes
 import os
+import time
 
 import pytest
 
@@ -60,7 +61,9 @@ def test_only_the_case_of_a_name_changes(root):
     (move("a.md", "NUL.md"), "Windows"), (move("a.md", ".git/x.md"), "khóa"), (move("b.txt", "mật khẩu.txt"), "khóa"),
     (move("de thi.pdf", "DE THI 2.txt"), "đuôi tệp"), (move("b.txt", "b.bat"), "đuôi tệp"), (move("b.txt", "b.exe"), "tự chạy"),
     (move("chay.lnk", "x/chay.lnk"), "tự chạy"), (move("a.md", "a.md"), "đúng chỗ đó"), (move("a.md", "./a.md"), "đúng chỗ đó"),
-    (move("de thi.pdf", "Cũ"), "Cũ/de thi.pdf"), (move("Cũ", "Mới"), "là thư mục"), (move("khong co.md", "x.md"), "Không có tệp"),
+    (move("de thi.pdf", "Cũ"), "Cũ/de thi.pdf"), (move("Cũ", "Cũ/Mới"), "vào chính nó"), (move("Cũ", "cũ/x/y"), "vào chính nó"), (move("a.md", "a.md/a.md"), "vào chính nó"),
+    (move("Cũ", "Cũ"), "đúng chỗ đó"), (move("Cũ", ".git"), "khóa"), (move("Cũ", "../Mới"), "tương đối"), (move("Cũ", "a.md"), "Đã có tệp"),
+    (move("", "Mới"), "một tệp"), (move("Cũ", "."), "ví dụ Cũ"), (move("khong co.md", "x.md"), "Không có tệp"),
     (move("a.md", "[tên đã che].md"), "đã che"), (move("[tên đã che].md", "x.md"), "đã che"), (create("[tên đã che].md", "x"), "đã che"),
     ({"path": "a.md", "action": "move"}, "chỉ cần to"), ({**move("a.md", "x.md"), "content": "x"}, "chỉ cần to"),
     ({**edit("a.md", ("một", "hai")), "to": "x.md"}, "Chỉ action move"),
@@ -112,13 +115,99 @@ def test_undo_keeps_what_was_written_since_and_goes_over_nothing(root):
     (root / "moi" / "y.md").write_text("viết tiếp", encoding="utf-8")
     (root / "b.txt").write_text("tệp mới cùng tên", encoding="utf-8")
     before = hashes(root)
-    with pytest.raises(ChangeError, match="đã có tệp khác"):
+    with pytest.raises(ChangeError, match="«b.txt» đã có"):
         file_changes.undo(done["id"])
     assert hashes(root) == before
     (root / "b.txt").unlink()
     os.replace(root / "moi" / "z.txt", root / "b.txt")  # the student moved this one back
     file_changes.undo(done["id"])
     assert (root / "a.md").read_text(encoding="utf-8") == "viết tiếp" and not (root / "moi").exists()
+
+
+def test_a_folder_goes_with_all_that_is_in_it(root):
+    (root / "Cũ" / "sâu" / ".git").mkdir(parents=True)
+    (root / "Cũ" / "sâu" / ".env").write_text("KEY=1", encoding="utf-8")
+    before, there = hashes(root), names(root)
+    ready = file_changes.plan("Sắp xếp", [move("Cũ", "Kỳ 1/Giải tích 1.2"), move("a.md", "Kỳ 1/a.md")])
+    card = ready.card()["files"][0]
+    assert (card["is_folder"], card["size"], card["lines"]) == (True, "2 tệp, 8 byte", []) and ".env" not in str(ready.card())
+    assert names(root) == there
+    done = file_changes.apply(ready)
+    assert (root / "Kỳ 1/Giải tích 1.2/sâu/.env").read_text(encoding="utf-8") == "KEY=1" and not (root / "Cũ").exists()
+    assert done["files"][0] == {"path": "Cũ", "action": "move", "added": 0, "removed": 0, "to": "Kỳ 1/Giải tích 1.2", "is_folder": True}
+    (root / "Kỳ 1/Giải tích 1.2/c.docx").write_bytes(b"later")
+    (root / "Kỳ 1/Giải tích 1.2/moi.txt").write_text("thêm sau", encoding="utf-8")
+    file_changes.undo(done["id"])
+    assert (root / "Cũ/c.docx").read_bytes() == b"later" and (root / "Cũ/moi.txt").exists() and not (root / "Kỳ 1").exists()
+    (root / "Cũ/moi.txt").unlink()
+    (root / "Cũ/c.docx").write_bytes(b"PK\x00")
+    assert hashes(root) == before and names(root) == there
+
+
+def test_only_the_case_of_a_folder_changes_and_an_empty_one_moves(root):
+    (root / "Rỗng").mkdir()
+    ready = file_changes.plan("Đổi tên", [move("Cũ", "CŨ"), move("Rỗng", "CÓ/Rỗng")])
+    assert ready.card()["files"][1]["size"] == "trống"
+    done = file_changes.apply(ready)
+    assert {"CŨ", "CŨ/c.docx", "CÓ/Rỗng"} <= set(names(root)) and "Cũ" not in names(root)
+    file_changes.undo(done["id"])
+    assert {"Cũ", "Rỗng"} <= set(names(root)) and "CÓ" not in names(root)
+
+
+def test_a_folder_and_what_is_in_it_are_not_changed_together(root):
+    for other in (move("Cũ/c.docx", "c.docx"), create("Cũ/moi.md", "x"), create("Mới/moi.md", "x"), move("a.md", "mới/a.md")):
+        for changes in ([move("Cũ", "Mới"), other], [other, move("Cũ", "Mới")]):
+            with pytest.raises(ChangeError, match="nằm trong nhau"):
+                file_changes.plan("Chuyển", changes)
+    file_changes.plan("Chuyển", [move("Cũ", "Mới"), move("a.md", "Mới 2/a.md")])  # only the start of the name is the same
+
+
+def test_a_folder_is_not_merged_and_not_moved_when_another_took_its_place(root):
+    (root / "Có").mkdir()
+    with pytest.raises(ChangeError, match="ví dụ Có/Cũ"):
+        file_changes.plan("Chuyển", [move("Cũ", "có")])
+    ready = file_changes.plan("Chuyển", [move("Cũ", "Mới")])
+    (root / "Cũ" / "them.txt").write_text("x", encoding="utf-8")  # it goes along: the card said the whole folder
+    assert file_changes.plan("Chuyển", [move("Cũ", "Mới")]).mark == ready.mark
+    (root / "Cũ").rename(root / "Khác")
+    (root / "Cũ").mkdir()
+    with pytest.raises(ChangeError, match="đã đổi"):
+        file_changes.apply(ready)
+    done = file_changes.apply(file_changes.plan("Chuyển", [move("Khác", "Mới")]))
+    (root / "Khác").mkdir()
+    with pytest.raises(ChangeError, match="«Khác» đã có"):
+        file_changes.undo(done["id"])
+    assert (root / "Mới" / "c.docx").exists()
+
+
+def test_a_folder_named_like_a_secret_file_can_come_back(root):
+    (root / "tokens").mkdir()
+    done = file_changes.apply(file_changes.plan("Chuyển", [move("tokens", "Từ vựng"), move("Cũ", "passwords")]))
+    file_changes.undo(done["id"])
+    assert (root / "tokens").is_dir() and (root / "Cũ" / "c.docx").exists()
+
+
+def test_a_folder_with_a_file_open_moves_nothing_and_does_not_wait_long(root):
+    there, handle = names(root), held(root / "Cũ" / "c.docx")
+    started = time.monotonic()
+    try:
+        with pytest.raises(ChangeError, match="có tệp trong đó đang mở"):
+            file_changes.apply(file_changes.plan("Chuyển", [move("a.md", "moi/y.md"), move("Cũ", "moi/Cũ")]))
+    finally:
+        ctypes.windll.kernel32.CloseHandle(handle)
+    assert names(root) == there and time.monotonic() - started < 6
+
+
+def test_counting_a_folder_does_not_follow_a_link(root, tmp_path):
+    import _winapi
+
+    (tmp_path / "ngoai").mkdir()
+    (tmp_path / "ngoai" / "x.txt").write_text("x" * 5000, encoding="utf-8")
+    _winapi.CreateJunction(str(tmp_path / "ngoai"), str(root / "Cũ" / "link"))
+    done = file_changes.apply(file_changes.plan("Chuyển", [move("Cũ", "Mới")]))
+    assert file_changes.plan("Chuyển", [move("Mới", "Cũ")]).card()["files"][0]["size"] == "1 tệp, 3 byte"
+    file_changes.undo(done["id"])
+    assert (tmp_path / "ngoai" / "x.txt").exists() and (root / "Cũ" / "link" / "x.txt").exists()
 
 
 def test_undo_when_the_moved_file_is_gone(root):

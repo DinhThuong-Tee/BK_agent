@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from app.core import file_changes, files, recycle_bin
+from app.core import changed_lines, file_changes, files, recycle_bin
 from app.core.file_changes import ChangeError
 from mcp_servers.services.work_folder import folder
 
@@ -74,15 +74,15 @@ def test_the_shown_lines_make_the_new_file(root):
         text = "".join(chance.choice("ab\n") for _ in range(40))
         cuts = sorted(chance.sample(range(41), 6))
         spans = [(start, end, "".join(chance.choice("xy\n") for _ in range(chance.randrange(4)))) for start, end in zip(cuts[::2], cuts[1::2])]
-        new = file_changes._spliced(text, spans, 0, len(text))
-        a, b = file_changes._split(text), file_changes._split(new)
+        new = changed_lines.spliced(text, spans, 0, len(text))
+        a, b = changed_lines.split(text), changed_lines.split(new)
         at_old = at_new = 0
-        for kind, a1, a2, b1, b2 in file_changes._codes(text, new, spans):
+        for kind, a1, a2, b1, b2 in changed_lines.codes(text, new, spans):
             assert (a1, b1) == (at_old, at_new)
             assert kind != "equal" or a[a1:a2] == b[b1:b2], (text, spans)
             at_old, at_new = a2, b2
         assert (at_old, at_new) == (len(a), len(b)), (text, spans)
-        lines = file_changes._changed_lines(text, new, spans, "x")
+        lines = changed_lines.changed_lines(text, new, spans)
         for line in lines:
             assert line["old"] is None or a[line["old"] - 1].rstrip("\n") == line["text"]
             assert line["new"] is None or b[line["new"] - 1].rstrip("\n") == line["text"]

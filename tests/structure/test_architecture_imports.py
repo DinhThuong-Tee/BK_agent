@@ -38,7 +38,7 @@ PLATFORM = {f"app.core.{name}" for name in (
     "persona.student_wording", "chat.quick_replies", "memory.threats", "memory.store",
     "mcp.catalog", "mcp.endpoints", "mcp.approvals", "mcp.protocol", "mcp.core_tools", "mcp.client", "mcp.remote", "mcp.remote_check", "mcp.registry", "mcp.server_link", "mcp.old_places", "win_job",
     "guardrails", "user_files", "memory.skill_lessons",
-    "file_changes", "recycle_bin", "folder_picker")} | {"app.chat_store", "app.chat_postgres"}
+    "file_changes", "changed_lines", "recycle_bin", "folder_picker")} | {"app.chat_store", "app.chat_postgres"}
 ENGINE = {f"app.core.{name}" for name in (
     "chat.dispatcher", "tasks.task_agent", "tasks.intents", "tasks.intent_schema", "tasks.calendar_rules", "tasks.helpers", "tasks.memory", "tasks.gate", "tasks.session_locks", "tasks.advisory_memory",
     "chat.follow_up", "chat.main_path", "chat.route_hint", "agent.runtime", "agent.tools", "agent.prompt_builder", "agent.system_prompt", "agent.answer", "agent.mcp_tools", "agent.mcp_discovery", "agent.file_tools", "agent.calls", "agent.questions", "agent.read_cache", "agent.rest", "agent.run_end", "skills.bridge", "persona.identity",

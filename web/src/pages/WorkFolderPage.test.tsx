@@ -8,7 +8,7 @@ import { WorkFolderPage } from "./WorkFolderPage";
 
 const FOLDER = "D:\\Học tập\\Giải tích";
 const change = { id: "0123456789abcdef", at: 1_798_000_000, folder: FOLDER, summary: "Sửa tiêu đề", state: "done" as const,
-                 files: [{ path: "bai1.md", action: "edit" as const, added: 1, removed: 1 }] };
+                 files: [{ path: "bai1.md", action: "edit" as const, is_folder: false, added: 1, removed: 1 }] };
 
 /** The app's answers; ``chosen`` is what its dialog gives. */
 function server(state: WorkFolderState, chosen = { path: FOLDER, error: "" }) {

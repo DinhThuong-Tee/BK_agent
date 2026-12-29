@@ -423,11 +423,12 @@ class FileChangeCount(BaseModel):
     added: int
     removed: int
     to: str | None = Field(None, description="Chỗ mới của tệp được đổi tên hoặc chuyển (move); path là chỗ cũ")
+    is_folder: bool = Field(False, description="Đổi tên hoặc chuyển cả thư mục")
 
 
 class FileChange(FileChangeCount):
     lines: list[ChangedLine] = Field(description="Mọi dòng thêm và bớt; rỗng khi xóa hoặc chuyển cả tệp")
-    size: str | None = Field(None, description="Cỡ của tệp sẽ bị xóa")
+    size: str | None = Field(None, description="Cỡ của tệp sẽ bị xóa; số tệp và cỡ của thư mục được chuyển")
 
 
 class FileChangesAction(BaseModel):
