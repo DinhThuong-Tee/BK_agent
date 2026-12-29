@@ -8,7 +8,7 @@ prompt is the measured one.
   ``tools/list``: nothing of the student.
 - ``connect_mcp_server`` (asks first): the run stops at the ``mcp_call`` card, which names the new server, its address
   and the exact arguments. Only that button runs it (agent/calls.py): the tool is read again and must still be the one the
-  card showed, it is called once, and a server that answered is kept in mcp_servers/ (``registry``, ``offer`` in its
+  card showed, it is called once, and a server that answered is kept in user_mcp/ (``registry``, ``offer`` in its
   server.yaml) with the shown tools only, so one server does not flood the prompt; a later search may find more of its
   tools, which join them. Each later call of its tools stops at its own card, as for every server outside the app; the
   student deletes the server on the MCP page.

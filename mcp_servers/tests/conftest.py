@@ -4,6 +4,7 @@ test_outside.py checks the other labels); the temporary servers.yaml has ``test`
 ``other``, both with «Cho agent ngoài gọi» on, so calls from tests pass the switch (test_switches.py checks off)."""
 from __future__ import annotations
 
+import json
 import textwrap
 from dataclasses import replace
 from pathlib import Path
@@ -38,8 +39,8 @@ def tools_dir(tmp_path: Path) -> Path:
     return folder
 
 
-SERVERS = {"test": {"title": "Thử", "description": "Server con của test", "external": True},
-           "other": {"title": "Khác", "description": "Server con thứ hai", "external": True}}
+SERVERS = {"test": {"title": "Thử", "description": "Server con của test"},
+           "other": {"title": "Khác", "description": "Server con thứ hai"}}
 
 
 @pytest.fixture
@@ -50,10 +51,17 @@ def servers_file(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def config(tools_dir: Path, tmp_path: Path, servers_file: Path) -> Config:
+def switches_file(tmp_path: Path) -> Path:
+    path = tmp_path / "mcp-switches.json"
+    path.write_text(json.dumps(dict.fromkeys(SERVERS, True)), encoding="utf-8")
+    return path
+
+
+@pytest.fixture
+def config(tools_dir: Path, tmp_path: Path, servers_file: Path, switches_file: Path) -> Config:
     return replace(Config(), tools_dir=tools_dir, tools_package=None, allowed_hosts=("testserver",),
                    results_dir=tmp_path / "results", allowed_roots=(tmp_path / "data",), max_output_chars=500,
-                   servers_file=servers_file)
+                   servers_file=servers_file, switches_file=switches_file)
 
 
 @pytest.fixture

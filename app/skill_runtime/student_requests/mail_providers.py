@@ -23,7 +23,7 @@ from urllib.parse import urlencode
 
 from app.core import local_secrets
 from app.core.oauth import clients as oauth_clients
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 REDIRECT_BASE = "http://127.0.0.1:8000/v1/student-requests/mail"
 TIMEOUT = 30
@@ -112,11 +112,11 @@ class Provider:
 
     @property
     def client_file(self) -> Path:
-        return ROOT / "data" / f"student-mail-{self.id}-client.json"
+        return HOME / "data" / f"student-mail-{self.id}-client.json"
 
     @property
     def token_file(self) -> Path:
-        return ROOT / "data" / f"student-mail-{self.id}-token.bin"
+        return HOME / "data" / f"student-mail-{self.id}-token.bin"
 
     @property
     def expired_marker(self) -> Path:

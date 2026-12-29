@@ -1,5 +1,7 @@
 # Giữ và dọn dữ liệu trong `data/` và `logs/`
 
+Hai thư mục này nằm trong `HOME` (`app/core/paths.py`): gốc repo khi chạy từ repo, `%LOCALAPPDATA%\BK-Agent` ở bản đóng gói.
+
 Tài liệu này liệt kê những gì BK-Agent ghi vào `data/` và `logs/` khi chạy, cho biết loại nào có thể phình theo thời
 gian và chính sách giữ hay dọn của từng loại. Kích thước đo trên máy của chủ dự án ngày 2026-12-16.
 

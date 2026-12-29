@@ -19,9 +19,9 @@ import yaml
 
 from app.core.persona import personalization
 from app.core.routing_text import rule_text
-from app.core.settings import ROOT
+from app.core.paths import PROGRAM
 
-PERSONA_FILE = ROOT / "config" / "persona.yaml"
+PERSONA_FILE = PROGRAM / "config" / "persona.yaml"
 
 # A small-talk message is short; a longer one carries a real request.
 MAX_SMALL_TALK_CHARS = 80

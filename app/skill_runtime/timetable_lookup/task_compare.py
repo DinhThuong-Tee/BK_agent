@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import json
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.timetable_lookup import compare
 
-SEEN_FILE = ROOT / "data" / "timetable-compare-seen.json"
+SEEN_FILE = HOME / "data" / "timetable-compare-seen.json"
 SHOWN = 8
 
 

@@ -13,7 +13,7 @@ from app.core.chat import api as chat_api
 from app.core.tasks import task_agent as chat_tasks
 from app.db.repositories import chat_store as repository
 from app.schemas import ChatRequest
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 
 # Collected from every chat_store.* reference and patch in tests/ and scripts/.
@@ -28,7 +28,7 @@ REFERENCED_NAMES = {
 def test_all_referenced_legacy_names_are_exported():
     assert all(hasattr(chat_store, name) for name in REFERENCED_NAMES)
     assert chat_store.time is repository.time
-    assert chat_store.DB_PATH == ROOT / "data" / "chat.sqlite3"
+    assert chat_store.DB_PATH == HOME / "data" / "chat.sqlite3"
     assert chat_store.connection is repository.connection
 
 

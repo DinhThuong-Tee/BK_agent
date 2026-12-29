@@ -7,14 +7,19 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from app.core.paths import PROGRAM
+
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 VALUE_NAME = "BK-Agent"
 
 
-def command(root: Path = ROOT) -> str:
-    pythonw = root / ".venv" / "Scripts" / "pythonw.exe"
-    return f'"{pythonw}" -X utf8 "{root / "bk_agent.py"}" --tray'
+def pythonw() -> Path:
+    """The Python without a console beside the one running now: the repo's .venv, or the packaged app's own."""
+    return Path(sys.executable).with_name("pythonw.exe")
+
+
+def command(root: Path = PROGRAM) -> str:
+    return f'"{pythonw()}" -X utf8 "{root / "bk_agent.py"}" --tray'
 
 
 def _open(write: bool, key: str):
@@ -40,12 +45,13 @@ def current(key: str = RUN_KEY, name: str = VALUE_NAME) -> str | None:
     return value if kind in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) and isinstance(value, str) else None
 
 
-def enabled(key: str = RUN_KEY, name: str = VALUE_NAME, root: Path = ROOT) -> bool:
-    """On only when the value starts this copy of the app (a value left by a moved or old copy counts as off)."""
-    return current(key, name) == command(root)
+def enabled(key: str = RUN_KEY, name: str = VALUE_NAME, root: Path = PROGRAM) -> bool:
+    """On only when the value starts this copy of the app (a value left by a moved or old copy counts as off). Case
+    does not count: ``sys.executable`` is written the way the app was started, «t:\\» or «T:\\»."""
+    return (current(key, name) or "").casefold() == command(root).casefold()
 
 
-def set_enabled(on: bool, key: str = RUN_KEY, name: str = VALUE_NAME, root: Path = ROOT) -> None:
+def set_enabled(on: bool, key: str = RUN_KEY, name: str = VALUE_NAME, root: Path = PROGRAM) -> None:
     if sys.platform != "win32":
         return
     import winreg

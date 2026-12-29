@@ -22,12 +22,12 @@ import threading
 import time
 from pathlib import Path
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 logger = logging.getLogger(__name__)
 
-DATA_DIR = ROOT / "data"
-LOG_DIR = ROOT / "logs"
+DATA_DIR = HOME / "data"
+LOG_DIR = HOME / "logs"
 LOG_BYTES = 2_000_000
 LOG_BACKUPS = 3
 EVERY_SECONDS = 3600

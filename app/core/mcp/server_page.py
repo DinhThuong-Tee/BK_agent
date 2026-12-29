@@ -5,7 +5,7 @@ its topic sub-servers with their «Cho agent ngoài gọi» switches, and the dr
   server loads), and its state, read from the server itself at 127.0.0.1:8001 (``/readyz``: running or not, the tools
   it serves, those it left out and why). The tools are grouped by their sub-server (``mcp_servers/servers.yaml``,
   folder ``tools/<server>/``; owner, 2026-12-18), each with its own MCP address ``/mcp/<server>``.
-- ``PUT /v1/mcp/server/switches/<server>``: one sub-server's switch, in ``mcp_servers/servers.yaml``. It stops outside
+- ``PUT /v1/mcp/server/switches/<server>``: one sub-server's switch, in ``data/mcp-switches.json``. It stops outside
   agents only; the app's own agent loop is never stopped by it (D22).
 - ``POST /v1/mcp/server/drafts``: a drafting tool of the server (``approval: draft``, mcp_servers/core/forward.py)
   as one JSON-RPC ``tools/call``. The draft is made in a hidden session, waits for «Cho phép một lần» on the MCP page
@@ -27,6 +27,7 @@ from app.core.mcp import protocol, routes, server_link
 
 router = APIRouter(tags=["mcp"])
 UNKNOWN_SERVER = "Không có server con này."
+NOT_SAVED = "Chưa lưu được công tắc vào ổ đĩa nên nó giữ như cũ; hãy thử lại."
 APP_ONLY = "Tool này ghi vào lịch hay đăng ký của người dùng BK-Agent, chỉ agent của BK-Agent gọi được."
 
 
@@ -42,7 +43,7 @@ def _servers(names: set[str]) -> list[dict]:
     order = [name for name in known if name in names] + sorted(names - set(known))
     return [{"name": name, "title": str((known.get(name) or {}).get("title") or name),
              "description": str((known.get(name) or {}).get("description") or ""),
-             "external": (known.get(name) or {}).get("external") is True,
+             "external": server_link.switch_on(name),
              "url": f"{server_link.URL}/mcp/{name}"} for name in order]
 
 
@@ -89,8 +90,10 @@ def put_switch(server: str, data: SwitchIn) -> dict:
         raise HTTPException(404, UNKNOWN_SERVER)
     try:
         server_link.set_switch(server, data.external)
-    except (KeyError, OSError):
+    except KeyError:
         raise HTTPException(404, UNKNOWN_SERVER) from None
+    except OSError:
+        raise HTTPException(500, NOT_SAVED) from None
     return _servers({server})[0]
 
 

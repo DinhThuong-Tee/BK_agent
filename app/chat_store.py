@@ -1,8 +1,8 @@
 """Compatibility exports and mutable patch points for chat storage."""
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
-DB_PATH = ROOT / "data" / "chat.sqlite3"
+DB_PATH = HOME / "data" / "chat.sqlite3"
 
 from app.db.repositories.chat_store import (
     attachment_text, claim_receipt, compaction, connection, messages_after, put_compaction, conversations, delete_conversation,

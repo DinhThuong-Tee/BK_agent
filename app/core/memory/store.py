@@ -31,9 +31,9 @@ from pathlib import Path
 
 from app import chat_store
 from app.core.memory import threats
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
-MEMORY_DIR = ROOT / "data" / "memories"
+MEMORY_DIR = HOME / "data" / "memories"
 ENTRY_DELIMITER = "\n§\n"
 FILES = {"user": "USER.md", "memory": "MEMORY.md"}
 HEADERS = {"user": "HỒ SƠ SINH VIÊN (sinh viên là ai)", "memory": "GHI CHÚ CỦA BẠN (điều bạn tự ghi lại)"}

@@ -34,7 +34,7 @@ class EventModelTests(unittest.TestCase):
 class OcrGuardTests(unittest.TestCase):
     def test_ocr_missing_dependency_has_actionable_error(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(ocr.shutil, "which", return_value=None), \
-                patch.object(ocr, "ROOT", Path(temp)), self.assertRaises(HTTPException) as caught:
+                patch.object(ocr, "PROGRAM", Path(temp)), self.assertRaises(HTTPException) as caught:
             ocr.read_image_bytes(b"\x89PNG\r\n\x1a\nplaceholder")
         self.assertEqual(caught.exception.status_code, 503)
         self.assertIn("Tesseract", caught.exception.detail)

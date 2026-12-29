@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.contracts.regulations import RegulationSearchInput
 from app.schemas import RetrievalMode
 from app.skill_runtime.student_qa.service import StudentAdvisoryService
-from app.core.settings import AppSettings, ROOT
+from app.core.paths import PROGRAM as ROOT
+from app.core.settings import AppSettings
 from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection
 from scripts import eval_regulations as evaluator
 from scripts import eval_regulations_holdout as gate

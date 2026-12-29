@@ -18,11 +18,11 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from app.core.persona import identity as persona
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from app.core.skills import bridge as skill_bridge
 
 # --- SOUL.md (Hermes: $HERMES_HOME/SOUL.md, identity slot #1) ----------------------------------------------------------
-SOUL_FILE = ROOT / "data" / "SOUL.md"
+SOUL_FILE = HOME / "data" / "SOUL.md"
 SOUL_LIMIT = 4000  # characters; the default identity is about 300
 
 IDENTITY_HEADING = "# Danh tính"

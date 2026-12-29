@@ -371,12 +371,13 @@ def test_logging_without_console(tmp_path):
 
 # --- shortcuts -----------------------------------------------------------------------------------------------------
 
-def test_shortcuts_run_pythonw_with_the_launcher(tmp_path):
+def test_shortcuts_run_the_pythonw_beside_the_running_python(tmp_path, monkeypatch):
+    monkeypatch.setattr("sys.executable", str(tmp_path / "python" / "python.exe"))  # the packaged app's own Python
     root = tmp_path / "BK-Agent"
     items = shortcuts.plan(root, [tmp_path / "Desktop" / "BK-Agent.lnk", tmp_path / "Programs" / "BK-Agent.lnk"])
     assert [item.path.name for item in items] == ["BK-Agent.lnk", "BK-Agent.lnk"]
     for item in items:
-        assert item.target == root / ".venv" / "Scripts" / "pythonw.exe"
+        assert item.target == tmp_path / "python" / "pythonw.exe"
         assert item.arguments == f'-X utf8 "{root / "bk_agent.py"}"'
         assert item.working_dir == root
         assert item.icon.name == "bk-agent.ico" and item.icon.is_file()
@@ -392,5 +393,5 @@ def test_shortcut_script_quotes_every_path():
 
 
 def test_launcher_exists_and_delegates_to_the_shell():
-    text = (shell.ROOT / "bk_agent.py").read_text(encoding="utf-8")
+    text = (shell.PROGRAM / "bk_agent.py").read_text(encoding="utf-8")
     assert "from desktop.shell import main" in text

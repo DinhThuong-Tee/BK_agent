@@ -12,12 +12,12 @@ from pathlib import Path
 
 import numpy as np
 
-from app.core.settings import ROOT
+from app.core.paths import CORPUS
 from app.skill_runtime.student_qa.regulations.embedding_model import LocalE5Embedding, MODEL_REVISION, MODEL_SHA256
 from app.skill_runtime.student_qa.regulations.retrieval import Passage
 
 
-DEFAULT_INDEX_PATH = ROOT / ".cache" / "embeddings" / "regulations.npz"
+DEFAULT_INDEX_PATH = CORPUS / ".cache" / "embeddings" / "regulations.npz"
 INDEX_VERSION = 1
 
 

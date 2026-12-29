@@ -42,11 +42,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.core import local_secrets, progress
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 logger = logging.getLogger(__name__)
-SETTINGS_FILE = ROOT / "data" / "model-settings.json"
-KEYS_FILE = ROOT / "data" / "model-keys.bin"
+SETTINGS_FILE = HOME / "data" / "model-settings.json"
+KEYS_FILE = HOME / "data" / "model-keys.bin"
 AUTO = "auto"
 VERSION = 2
 TYPES = ("llm", "embedding", "ocr")
@@ -95,7 +95,7 @@ OLLAMA_MODEL = os.getenv("OLLAMA_DEFAULT_MODEL", "").strip() or DEFAULT_OLLAMA_M
 # Ollama lives in the app's own folder (chủ dự án, 2026-12-09): the standalone build (ollama.exe and lib/, no window, no
 # tray, no Start menu entry) in data/ollama, its models in data/ollama/models. Only this copy counts as installed; the
 # app starts it and it ends with the app (app/core/models/ollama.py).
-OLLAMA_HOME = ROOT / "data" / "ollama"
+OLLAMA_HOME = HOME / "data" / "ollama"
 OLLAMA_MODELS = OLLAMA_HOME / "models"
 OLLAMA_EXE = (Path(os.environ["OLLAMA_EXE"].strip().strip('"')) if os.getenv("OLLAMA_EXE", "").strip()
               else OLLAMA_HOME / "ollama.exe")

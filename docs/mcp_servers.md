@@ -5,6 +5,10 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
+> **Cập nhật 2026-12-29 (D34):** server sinh viên thêm nằm ở `user_mcp/<server>/` (trước là `mcp_servers/<server>/`), công
+> tắc «Cho agent ngoài gọi» của 7 server con lưu ở `data/mcp-switches.json` (trước là `servers.yaml`). App desktop tự chuyển
+> chỗ cũ sang chỗ mới lúc mở (`app/core/mcp/old_places.py`).
+>
 > **Cập nhật 2026-12-25 (`mcp_servers/DECISIONS.md` D32, D33):** agent ngoài chỉ dùng code của tool, không bao giờ nhận dữ
 > liệu của người dùng BK-Agent, kể cả khi «Cho agent ngoài gọi» đang bật. Xem mục «Agent ngoài dùng tool của BK-Agent».
 >
@@ -38,10 +42,10 @@ server ngoài app».
 
 ## Bố cục và code
 
-- `mcp_servers/<server>/server.yaml` (`title`, `description`, `external`) và `mcp_servers/<server>/tools/<tool>.yaml`
+- `user_mcp/<server>/server.yaml` (`title`, `description`, `external`) và `user_mcp/<server>/tools/<tool>.yaml`
   (`description`, `method`, `endpoint`, `params`). Cách viết tệp xem [mcp_servers/README.md](../mcp_servers/README.md).
-  Không còn server đi kèm app (đợt 2, D30): thư mục này chỉ chứa server sinh viên thêm trên trang MCP, cùng server
-  tập trung `mcp_servers` (`tools/`, `core/`, `services/`).
+  Không còn server đi kèm app (đợt 2, D30): `user_mcp/` chỉ chứa server sinh viên thêm trên trang MCP; `mcp_servers/` là code
+  của server tập trung (`tools/`, `core/`, `services/`).
 - `app/core/mcp/`:
   - `catalog`: đọc và ghi các tệp YAML; kiểm tên (chữ thường, số, `_` đơn) và đối số; dựng `inputSchema`.
   - `endpoints`: route nào được bọc (lấy từ OpenAPI của app, trừ các tiền tố bị cấm) và request mà một lời gọi tạo ra.
@@ -214,7 +218,7 @@ Khi không tool nào có sẵn làm được một việc công khai (thời ti�
    `connects`: tên trong registry, địa chỉ, danh sách tool và lời nhắc đây là server của người lạ.
 3. Sinh viên bấm **«Kết nối và cho phép một lần»**: app đọc lại tool; mô tả hay schema khác lúc hiện thẻ thì dừng, không
    gửi gì. Giống thì gọi đúng một lần.
-4. Gọi được thì server được lưu vào `mcp_servers/<tên>/server.yaml` với `registry:` (tên trong registry) và `offer:` (các
+4. Gọi được thì server được lưu vào `user_mcp/<tên>/server.yaml` với `registry:` (tên trong registry) và `offer:` (các
    tool agent thấy). Tool khác của server chỉ hiện trên trang MCP. Các lần gọi sau dùng `mcp__<tên>__<tool>` và vẫn hỏi
    từng lần. Giữ tối đa 5 server do agent tìm; quá số đó thì vẫn trả kết quả nhưng không lưu. Xóa ở trang MCP.
 
@@ -280,7 +284,7 @@ VND/USD, tức kết quả thấp hơn khoảng 1,1–1,3%: dùng để tham kh�
   trả `SKILL.md` và `references/` (`protocol._documentation`): trang Skills hiện mọi tệp của thư mục skill (chủ dự án,
   2026-12-11; từ bước 4g thư mục không còn mã), client MCP thì không bao giờ nhận mã. URI
   `bk-agent://skill/<id>/<path>`; chỉ đọc được tệp của chính skill đó.
-- **Prompt** (đợt M5): `mcp_servers/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
+- **Prompt** (đợt M5): `user_mcp/<server>/prompts/<lệnh>.yaml` (`description`, `arguments`, `text` có `{đối số}`).
   `student_qa/prompts/hoi.yaml` từng là prompt duy nhất (`/hoi`); nó bị gỡ cùng server `student_qa` ở đợt 2 (D30). Chữ của prompt chỉ agent
   gọi đúng tool MCP; test giữ mọi tool được nhắc là tool có thật.
 - Resource và prompt là tài liệu, không có dữ liệu của sinh viên, nên phục vụ cả khi «Cho agent ngoài gọi» tắt.

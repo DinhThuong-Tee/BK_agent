@@ -4,7 +4,7 @@ import { McpPage } from "./McpPage";
 
 const SERVERS = { servers: [{
   name: "bk_agent", title: "BK-Agent", description: "Công cụ đọc", url: "http://127.0.0.1:8000/mcp/bk_agent",
-  folder: "mcp_servers/bk_agent/", errors: [], external: false, skill: "student-qa",
+  folder: "user_mcp/bk_agent/", errors: [], external: false, skill: "student-qa",
   prompts: [{ name: "hoi", description: "Như lệnh /hoi", arguments: [] }],
   tools: [{ name: "search_regulations", full_name: "mcp__bk_agent__search_regulations", description: "Tra cứu quy chế",
             method: "POST", path: "/retrieval", read_only: true,
@@ -34,7 +34,7 @@ function server(routes: Record<string, () => unknown>) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("McpPage", () => {
-  it("explains MCP and lists the servers the student made in mcp_servers/ with their tools", async () => {
+  it("explains MCP and lists the servers the student made in user_mcp/ with their tools", async () => {
     server({ "GET /v1/mcp/servers": () => SERVERS, "GET /v1/mcp/endpoints": () => ENDPOINTS, "GET /v1/mcp/calls": () => ({ calls: [] }) });
     render(<McpPage />);
     expect(screen.getByText("MCP là gì?")).toBeTruthy();
@@ -84,7 +84,7 @@ describe("McpPage", () => {
 
   it("says why a tool of an outside server is kept from the agent", async () => {
     const outside = { name: "weather", title: "Thời tiết", description: "", url: "http://127.0.0.1:8000/mcp/weather",
-      folder: "mcp_servers/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
+      folder: "user_mcp/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
       remote_tools: [{ name: "forecast", description: "…", input_schema: { type: "object" }, read_only_hint: true,
         blocked: "Mô tả có dấu hiệu chèn lệnh (prompt_injection)." }] };
     server({ "GET /v1/mcp/servers": () => ({ servers: [outside] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
@@ -97,7 +97,7 @@ describe("McpPage", () => {
 
   it("shows a server outside the app with its listed tools and refreshes it", async () => {
     const outside = { name: "weather", title: "Thời tiết", description: "", url: "http://127.0.0.1:8000/mcp/weather",
-      folder: "mcp_servers/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
+      folder: "user_mcp/weather/", errors: [], external: false, tools: [], remote_url: "https://weather.example.com/mcp",
       remote_tools: [{ name: "forecast", description: "Dự báo", input_schema: { type: "object" }, read_only_hint: true, blocked: null }] };
     const seen = server({ "GET /v1/mcp/servers": () => ({ servers: [outside] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
       "GET /v1/mcp/calls": () => ({ calls: [] }), "POST /v1/mcp/servers/weather/refresh": () => ({ ...outside, refresh_error: null }) });
@@ -121,7 +121,7 @@ describe("McpPage", () => {
   it("says which server the agent found itself and which of its tools the agent sees", async () => {
     const tool = (name: string) => ({ name, description: "", input_schema: { type: "object" }, read_only_hint: false, blocked: null });
     const found = { name: "fx_rates", title: "FX Rates", description: "", url: "http://127.0.0.1:8000/mcp/fx_rates",
-      folder: "mcp_servers/fx_rates/", errors: [], external: false, tools: [], remote_url: "https://fx.example.com/mcp",
+      folder: "user_mcp/fx_rates/", errors: [], external: false, tools: [], remote_url: "https://fx.example.com/mcp",
       registry: "com.example/fx-rates", offer: ["convert_currency"], remote_tools: [tool("convert_currency"), tool("make_coffee")] };
     server({ "GET /v1/mcp/servers": () => ({ servers: [found] }), "GET /v1/mcp/endpoints": () => ENDPOINTS,
              "GET /v1/mcp/calls": () => ({ calls: [] }) });

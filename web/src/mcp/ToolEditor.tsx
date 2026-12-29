@@ -1,5 +1,5 @@
 // The form of one MCP tool: name, description (what tells an agent when to call it), the app endpoint it wraps and
-// its input params. Saved as mcp_servers/<server>/tools/<tool>.yaml by PUT /v1/mcp/servers/<server>/tools/<tool>;
+// its input params. Saved as user_mcp/<server>/tools/<tool>.yaml by PUT /v1/mcp/servers/<server>/tools/<tool>;
 // the server checks the endpoint again (only this app's routes, never mail, chat or MCP itself). Shown inside
 // ToolDialog, whose head carries the title.
 import { useMemo, useState } from "react";

@@ -13,9 +13,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from app.core.settings import ROOT
+from app.core.paths import CORPUS
 
-REGISTRY = ROOT / "data" / "source_registry.json"
+REGISTRY = CORPUS / "data" / "source_registry.json"
 _FILE = re.compile(r"^kb_[^_].*?__(?P<sid>.+?)_\d{2,}\.md$")  # builder writes {n:02d}: 3 digits from 100
 _ARCHIVE_NOTE = re.compile(r"Nguồn:\s*(S\d{3})\b")
 

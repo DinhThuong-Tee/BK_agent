@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.core.settings import ROOT
+from app.core.paths import PROGRAM as ROOT
 from app.skill_runtime.student_requests import procedures, student_requests
 from tests.student_requests.test_student_requests_api import CASES, NAME, STUDENT_ID
 

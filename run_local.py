@@ -9,8 +9,9 @@ from pathlib import Path
 import uvicorn
 
 from app.core import retention
+from app.core.paths import HOME
 
-LOG_DIR = Path(__file__).resolve().parent / "logs"
+LOG_DIR = HOME / "logs"
 LOG_BYTES = retention.LOG_BYTES  # app.log: 2 MB × 3 bản cũ (docs/data_retention.md)
 LOG_BACKUPS = retention.LOG_BACKUPS
 

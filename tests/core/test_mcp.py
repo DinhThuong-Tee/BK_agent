@@ -197,8 +197,9 @@ def test_cancelled_wait_expires_the_call():
         approvals.decide(call.id, True)
 
 
-def test_servers_are_folders_of_mcp_servers(client, regulations):
-    """One folder per server, apart from skills/: server.yaml and tools/<tool>.yaml (owner, 2026-12-09)."""
+def test_servers_are_folders_of_user_mcp(client, regulations):
+    """One folder per server, apart from skills/ and from the app's own files: server.yaml and tools/<tool>.yaml (owner,
+    2026-12-09; bước 8a of docs/packaging_plan.md)."""
     folder = catalog.MCP_ROOT / "bk_tools"
     assert sorted(path.name for path in (folder / "tools").iterdir()) == ["create_project.yaml", "search_regulations.yaml"]
     written = (folder / "tools" / "search_regulations.yaml").read_text(encoding="utf-8")
@@ -206,7 +207,7 @@ def test_servers_are_folders_of_mcp_servers(client, regulations):
     (folder / "tools" / "broken.yaml").write_text("method: FETCH\n", encoding="utf-8")
     listed = client.get("/v1/mcp/servers").json()["servers"]
     assert [server["name"] for server in listed] == ["bk_tools"]
-    assert listed[0]["url"].endswith("/mcp/bk_tools") and listed[0]["folder"] == "mcp_servers/bk_tools/"
+    assert listed[0]["url"].endswith("/mcp/bk_tools") and listed[0]["folder"] == "user_mcp/bk_tools/"
     assert [tool["name"] for tool in listed[0]["tools"]] == ["create_project", "search_regulations"]
     assert listed[0]["errors"] and listed[0]["errors"][0].startswith("tools/broken.yaml")
     assert client.post("/v1/mcp/servers", json={"name": "bk_tools"}).status_code == 400
@@ -232,18 +233,17 @@ def test_every_server_here_is_the_students_own(client, regulations):
     assert catalog.get_server("bk_tools") is None
 
 
-@pytest.mark.real_paths
 def test_the_repo_has_no_old_builtin_server_left():
     """Đợt 2 (D30): the 13 servers that came with the app are gone; the app's own tools are the MCP server mcp_servers
-    (mcp_servers/tools/). The repo's mcp_servers/ holds no server.yaml, so the MCP page lists only the student's."""
+    (mcp_servers/tools/). None is in git: the app would take it for one the student added before 2026-12-29 and move it
+    to user_mcp/ (app/core/mcp/old_places.py)."""
+    import subprocess
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[2] / "mcp_servers"
-    assert not list(root.glob("*/server.yaml"))
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(catalog, "MCP_ROOT", root)
-        assert catalog.list_servers() == []
-    assert not (root.parent / "scripts" / "sync_mcp_tools.py").exists()
+    root = Path(__file__).resolve().parents[2]
+    listed = subprocess.run(["git", "ls-files", "mcp_servers/*/server.yaml", "scripts/sync_mcp_tools.py", "user_mcp"],
+                            cwd=root, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    assert listed == ""
 
 
 def test_skill_api_tools_are_tools_of_mcp_servers():
@@ -331,13 +331,13 @@ def test_external_agents_call_only_servers_switched_on(client, regulations):
     assert "result" in rpc(client, "rieng", "tools/list").json()
 
 
-@pytest.mark.real_paths
 def test_sub_servers_start_switched_off():
-    """«Cho agent ngoài gọi» of the sub-servers of mcp_servers (mcp_servers/servers.yaml, S13): merging the 13 old
-    groups kept off every switch that was off (owner, 2026-12-11: off for groups with personal data), and each
-    sub-server holds a group that was off, so all start off; ping stays callable (``always_callable``)."""
+    """«Cho agent ngoài gọi» of the sub-servers of mcp_servers (S13): every one is off until the student turns it on, in
+    a file of their own (data/mcp-switches.json); servers.yaml comes with the app and holds no switch. ping stays
+    callable (``always_callable``)."""
+    from app.core.mcp import server_link
     from mcp_servers.core import switches
-    from mcp_servers.core.config import Config
 
-    switched = {name: entry["external"] for name, entry in switches.servers(Config().servers_file).items()}
-    assert len(switched) == 7 and not any(switched.values())
+    names = list(server_link.servers())
+    assert len(names) == 7 and not server_link.SWITCHES.exists()
+    assert not any(server_link.switch_on(name) or switches.is_on(server_link.SWITCHES, name) for name in names)

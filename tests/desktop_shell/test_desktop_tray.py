@@ -143,9 +143,17 @@ def test_a_broken_listener_never_breaks_the_turn():
 
 # --- start with Windows --------------------------------------------------------------------------------------------
 
-def test_autostart_command_starts_this_copy_in_the_tray(tmp_path):
-    assert autostart.command(tmp_path) == (f'"{tmp_path / ".venv" / "Scripts" / "pythonw.exe"}" -X utf8 '
+@pytest.mark.parametrize("python", ["python.exe", "pythonw.exe"])
+def test_autostart_command_starts_this_copy_in_the_tray(tmp_path, monkeypatch, python):
+    """With the pythonw.exe beside the Python running now: the repo's .venv or the packaged app's own."""
+    monkeypatch.setattr("sys.executable", str(tmp_path / "Scripts" / python))
+    assert autostart.command(tmp_path) == (f'"{tmp_path / "Scripts" / "pythonw.exe"}" -X utf8 '
                                            f'"{tmp_path / "bk_agent.py"}" --tray')
+
+
+def test_autostart_stays_on_when_the_drive_is_written_in_another_case(monkeypatch):
+    monkeypatch.setattr(autostart, "current", lambda key, name: autostart.command().swapcase())
+    assert autostart.enabled() is True
 
 
 @windows_only

@@ -17,14 +17,15 @@ from functools import lru_cache
 
 from fastapi import HTTPException
 
-from app.core.settings import DOCUMENT_TEXT_LIMIT, ROOT
+from app.core.paths import PROGRAM
+from app.core.settings import DOCUMENT_TEXT_LIMIT
 
 WANTED_LANGUAGES = ("vie", "eng")
 PAGE_MODE = ("--psm", "6")
 
 
 def _tesseract() -> str | None:
-    bundled = ROOT / ".tools" / "Tesseract" / "tesseract.exe"
+    bundled = PROGRAM / ".tools" / "Tesseract" / "tesseract.exe"
     return os.getenv("TESSERACT_CMD") or shutil.which("tesseract") or (str(bundled) if bundled.is_file() else None)
 
 

@@ -1,4 +1,4 @@
-"""Settings relocation must preserve paths, objects and dotenv loading."""
+"""The settings' paths, the one settings object, and the .env read once from the repo."""
 
 import importlib
 import subprocess
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_old_and_new_settings_share_root_and_objects():
     old = importlib.import_module("app.core.settings")
     new = importlib.import_module("app.core.settings")
-    assert old.ROOT == new.ROOT == ROOT
+    assert not hasattr(new, "ROOT")  # the roots are app.core.paths's, under their own names
     assert old.settings is new.settings
     assert old.AppSettings is new.AppSettings
     assert old.settings.root == ROOT
@@ -30,7 +30,7 @@ from unittest.mock import patch
 with patch('dotenv.load_dotenv') as load:
     old = importlib.import_module('app.core.settings')
     new = importlib.import_module('app.core.settings')
-    assert old.ROOT == new.ROOT == Path.cwd()
+    assert new.settings.root == Path.cwd()
     assert old.settings is new.settings
     assert load.call_count == 1
     assert Path(load.call_args.args[0]) == Path.cwd() / '.env'

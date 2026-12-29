@@ -10,11 +10,12 @@ import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import lru_cache
-from pathlib import Path
 
 import yaml
 
-DATA = Path(__file__).resolve().parents[2] / "config" / "school_calendar.yaml"
+from app.core.paths import CORPUS
+
+DATA = CORPUS / "config" / "school_calendar.yaml"
 # The weeks a class meets, as class_table.compact_weeks writes them in an event's notes: "Tuần học: 2-9,11-18".
 WEEKS_NOTE = re.compile(r"Tuần học:\s*(\d{1,2}(?:\s*-\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*-\s*\d{1,2})?)*)")
 TERM = re.compile(r"^(20\d{2})\.?[123]$")

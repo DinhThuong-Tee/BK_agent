@@ -211,7 +211,7 @@ class Executor:
 
     def _checked_switch(self, tool: Tool) -> None:
         server = tool.server
-        if not tool.manifest.always_callable and not switches.is_on(self.config.servers_file, server):
+        if not tool.manifest.always_callable and not switches.is_on(self.config.switches_file, server):
             raise ToolError(ErrorCode.PERMISSION_DENIED, f"Server con {server} của BK-Agent chưa bật «Cho agent ngoài "
                             f"gọi», nên tool {tool.name} không chạy.", switches.HINT.format(server=server))
 

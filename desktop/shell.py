@@ -18,7 +18,8 @@ import threading
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from app.core.paths import HOME, PROGRAM
+
 HOST, PORT = "127.0.0.1", 8000
 URL = f"http://{HOST}:{PORT}/"
 WEB_HOST, WEB_PORT = "bk-agent.localhost", 80  # http_guard.WEB_HOST: the browser's address, without a port
@@ -26,7 +27,7 @@ START_URL = URL + "?new=1"  # the chat page opens a new conversation when the wi
 TITLE = "BK-Agent"
 APP_ID = "BKAgent.Desktop"
 ICON = Path(__file__).resolve().parent / "assets" / "bk-agent.ico"
-STORAGE = ROOT / "data" / "webview"  # cookies and localStorage (theme, sidebar) survive a restart
+STORAGE = HOME / "data" / "webview"  # cookies and localStorage (theme, sidebar) survive a restart
 START_TIMEOUT = 180.0
 STOP_TIMEOUT = 20.0
 log = logging.getLogger("bk_agent.desktop")
@@ -204,7 +205,7 @@ def boot(window, backend: Backend, on_failed=None) -> None:
     if backend.wait_ready():
         window.load_url(START_URL)
         return
-    log_file = ROOT / "logs" / "app.log"
+    log_file = HOME / "logs" / "app.log"
     window.load_html(loading_page("BK-Agent chưa khởi động được.", f"Xem chi tiết trong {log_file}, rồi đóng cửa sổ này."))
     if on_failed:
         on_failed()
@@ -232,9 +233,9 @@ def parse_args(argv: list[str] | None = None):
 
 def main(argv: list[str] | None = None) -> int:
     detach_missing_streams()
-    os.chdir(ROOT)
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
+    os.chdir(PROGRAM)
+    if str(PROGRAM) not in sys.path:
+        sys.path.insert(0, str(PROGRAM))
     set_app_id()
     args = parse_args(argv)
 
@@ -283,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
 
         controller = Controller(
             window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE),
-            state_file=ROOT / "data" / "desktop-state.json",
+            state_file=HOME / "data" / "desktop-state.json",
             autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=URL)
         window.events.closing += controller.on_closing
         tray = build_icon(controller, ICON, TITLE)
@@ -299,8 +300,9 @@ def main(argv: list[str] | None = None) -> int:
 
         # The MCP server mcp_servers (127.0.0.1:8001) opens and closes with the app; the agent loop reads through it
         # with the app's own key (app/core/mcp/server_link.py). Port busy: logged, the app runs on.
-        from app.core.mcp import server_link
+        from app.core.mcp import old_places, server_link
 
+        old_places.move()  # the student's servers and switches, kept among the code until 2026-12-29
         server_link.start()  # a port check and a Popen: no wait for the server itself
         STORAGE.mkdir(parents=True, exist_ok=True)
         log.info("Desktop: opening the window%s", " in the tray" if args.tray else "")

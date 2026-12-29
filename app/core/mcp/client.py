@@ -1,12 +1,11 @@
-"""The app's own MCP client (docs/mcp_plan.md M4): the agent loop reads the tools of mcp_servers/ and calls them
+"""The app's own MCP client (docs/mcp_plan.md M4): the agent loop reads the tools of user_mcp/ and calls them
 through ``protocol.handle`` in process (no socket), as the app's own agent (``external=False``: the «Cho agent ngoài
 gọi» switch does not apply to it; owner, 2026-12-11).
 
 The forward (a request to the app itself) comes from composition: app/main.py calls ``attach`` with
-``routes.forwarder(app)``. ``servers()`` is every server of mcp_servers/: the built-in skills', the core's and the
-ones the student added on the MCP page, wrapping the app's API or (``remote_url``) outside the app. ``call`` runs a
-reading tool of the app's own servers with no question asked; ``call_approved`` runs a tool the student allowed for
-this one call in the chat (a write tool of a server they made; app/core/agent/mcp_tools.py), straight to its endpoint
+``routes.forwarder(app)``. ``servers()`` is every server the student added on the MCP page (user_mcp/), wrapping the
+app's API or (``remote_url``) outside the app. ``call`` runs a reading tool of those that wrap the app's API with no
+question asked; ``call_approved`` runs a tool the student allowed for this one call in the chat (a write tool of a server they made; app/core/agent/mcp_tools.py), straight to its endpoint
 since the approval was given there, not on the MCP page. A drafting tool (``/v1/drafts/…``) never runs from here: in
 the chat a draft ends at the chat's own card.
 
@@ -31,7 +30,7 @@ def attach(forward: protocol.Forward | None) -> None:
 
 
 def _stamp() -> tuple:
-    """Every YAML file under mcp_servers/ with its time and size: the catalogue changed when this did."""
+    """Every YAML file under user_mcp/ with its time and size: the catalogue changed when this did."""
     found = []
     for folder, _, files in os.walk(catalog.MCP_ROOT):
         for name in files:

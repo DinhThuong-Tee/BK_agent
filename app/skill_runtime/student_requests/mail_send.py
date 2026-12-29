@@ -50,7 +50,8 @@ from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
 from app.core.http_guard import require_local_json, require_oauth_start, web_origin
-from app.core.settings import ROOT, settings
+from app.core.paths import HOME
+from app.core.settings import settings
 from app.skill_runtime.student_requests import mail_providers, message_rules, procedures
 from app.skill_runtime.student_requests.mail_providers import Attachment, Outgoing, ProviderError
 
@@ -68,7 +69,7 @@ SCHOOL_DOMAIN = "hust.edu.vn"
 STATE_COOKIE = "student_mail_state"
 COOKIE_PATH = "/v1/student-requests/mail"
 # Duplicate guard on disk: {"version": 1, "sent": {sha256 hex digest: UTC unix time}}. Nothing else is stored.
-SENT_FILE = ROOT / "data" / "student-mail-sent.json"
+SENT_FILE = HOME / "data" / "student-mail-sent.json"
 DIGEST_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 lock = threading.Lock()

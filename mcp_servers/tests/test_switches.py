@@ -1,5 +1,5 @@
 """R6 (DECISIONS.md D6, D29, D31): a tool runs for an outside agent only while its topic sub-server (the folder
-``tools/<server>/`` it sits in) has «Cho agent ngoài gọi» on in mcp_servers/servers.yaml; off, missing or unreadable is
+``tools/<server>/`` it sits in) has «Cho agent ngoài gọi» on in the student's data/mcp-switches.json; off, missing or unreadable is
 PERMISSION_DENIED before the handler runs. Only ``always_callable`` (ping) passes a switch that is off. Each sub-server
 is also its own MCP endpoint, ``/mcp/<server>``, with only its tools (owner, 2026-12-18)."""
 from __future__ import annotations
@@ -17,33 +17,31 @@ from mcp_servers.server import create_app
 
 
 @pytest.fixture
-def servers(tmp_path):
-    """A servers file. YAML 1.1 reads a bare on/off key as a boolean, so these are quoted, as yaml.safe_dump writes
-    them."""
-    bad = tmp_path / "bad.yaml"
-    bad.write_text("'on': {title: On, external: true}\n'off': {title: Off, external: false}\n"
-                   "text: {external: 'true'}\nbroken: [\n", encoding="utf-8")
-    good = tmp_path / "good.yaml"
-    good.write_text("'on': {title: On, external: true}\n'off': {title: Off, external: false}\nbroken: {external: 1}\n",
-                    encoding="utf-8")
-    return good
+def switched(config, tmp_path):
+    """``config`` with three sub-servers, only ``on`` switched on. YAML 1.1 reads a bare on/off key as a boolean, so
+    these are quoted. The ``external`` of ``off`` is one left in servers.yaml from before 2026-12-29: it opens nothing."""
+    servers, own = tmp_path / "three.yaml", tmp_path / "own.json"
+    servers.write_text("'on': {title: On}\n'off': {title: Off, external: true}\nbroken: {title: Broken}\n", encoding="utf-8")
+    own.write_text('{"on": true, "broken": 1}', encoding="utf-8")
+    return replace(config, servers_file=servers, switches_file=own)
 
 
-def test_the_switch_is_read_from_the_servers_file(servers, tmp_path) -> None:
-    assert switches.is_on(servers, "on") is True
+def test_the_switch_is_read_from_the_students_file(switched, tmp_path) -> None:
+    assert switches.is_on(switched.switches_file, "on") is True
     for name in ("off", "broken", "missing"):
-        assert switches.is_on(servers, name) is False, name
-    unreadable = tmp_path / "bad.yaml"  # does not parse: every sub-server is off
-    assert switches.servers(unreadable) == {} and switches.is_on(unreadable, "on") is False
-    assert switches.is_on(tmp_path / "missing.yaml", "on") is False
+        assert switches.is_on(switched.switches_file, name) is False, name
+    for text in ('{"on": true', '["on"]', "true", ""):  # no table in it: every sub-server is off
+        unreadable = tmp_path / "bad.json"
+        unreadable.write_text(text, encoding="utf-8")
+        assert switches.is_on(unreadable, "on") is False, text
+    assert switches.is_on(tmp_path / "missing.json", "on") is False
 
 
 @pytest.mark.parametrize("server, ok", [("on", True), ("off", False), ("broken", False)])
-def test_a_call_runs_only_while_the_switch_is_on(config, add_tool, servers, tmp_path, server, ok) -> None:
+def test_a_call_runs_only_while_the_switch_is_on(switched, add_tool, tmp_path, server, ok) -> None:
     marker = tmp_path / "ran"
     add_tool("echo", server=server, code=f"def run(a, c):\n    open({str(marker)!r}, 'w').close()\n    return {{'echo': 'x'}}\n")
-    config = replace(config, servers_file=servers)
-    executor = Executor(load(config, env={}), config)
+    executor = Executor(load(switched, env={}), switched)
     outcome = executor.call("echo", {"text": "hi"})
     executor.close()
     assert outcome.ok is ok and marker.exists() is ok
@@ -51,27 +49,25 @@ def test_a_call_runs_only_while_the_switch_is_on(config, add_tool, servers, tmp_
         assert outcome.error.code.value == "PERMISSION_DENIED" and server in outcome.error.hint
 
 
-def test_always_callable_passes_a_switch_that_is_off(config, add_tool, servers) -> None:
+def test_always_callable_passes_a_switch_that_is_off(switched, add_tool) -> None:
     add_tool("echo", server="off", always_callable=True)
-    config = replace(config, servers_file=servers)
-    executor = Executor(load(config, env={}), config)
+    executor = Executor(load(switched, env={}), switched)
     assert executor.call("echo", {"text": "hi"}).ok is True
     executor.close()
 
 
-def test_a_tool_in_a_folder_that_is_no_sub_server_is_left_out(config, add_tool, servers) -> None:
+def test_a_tool_in_a_folder_that_is_no_sub_server_is_left_out(switched, add_tool) -> None:
     add_tool("echo", server="nope")
-    registry = load(replace(config, servers_file=servers), env={})
+    registry = load(switched, env={})
     assert registry.get("echo") is None and "không phải server con" in " ".join(registry.rejected["echo"])
 
 
-def test_every_sub_server_of_the_repo_has_tools_and_a_switch() -> None:
+def test_every_sub_server_of_the_repo_has_tools_and_a_description() -> None:
     registry = load(replace(Config(), strict=True))
     known = switches.servers(Config().servers_file)
     assert set(registry.servers()) == set(known) == {"academic", "profile", "timetable", "calendar", "campus",
                                                       "documents", "system"}
-    assert all(isinstance(entry.get("external"), bool) and entry.get("title") and entry.get("description")
-               for entry in known.values())
+    assert all(entry.get("title") and entry.get("description") for entry in known.values())
     assert [name for name, tool in registry.tools.items() if tool.manifest.always_callable] == ["ping"]
     assert registry.get("ping").server == "system"
 
@@ -98,7 +94,7 @@ def test_each_sub_server_is_its_own_endpoint(config, add_tool) -> None:
         assert client.get("/mcp/other").status_code == 405
 
 
-def test_the_apps_own_calls_pass_a_switch_that_is_off(config, add_tool, servers) -> None:
+def test_the_apps_own_calls_pass_a_switch_that_is_off(switched, add_tool) -> None:
     """Bước 4h (owner, 2026-12-16): the app's agent loop calls with the key it gave the server it started
     (MCP_APP_KEY); the switch stops every other caller, a wrong or missing key included, and stdio never has the key."""
     from mcp_servers.core.config import from_env
@@ -106,7 +102,7 @@ def test_the_apps_own_calls_pass_a_switch_that_is_off(config, add_tool, servers)
 
     key = "k" * 40
     add_tool("echo", server="off")
-    config = replace(config, app_key=key, servers_file=servers)
+    config = replace(switched, app_key=key)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "echo", "arguments": {}}}
     with TestClient(create_app(config, load(config, env={}))) as client:
         for path in ("/mcp", "/mcp/off"):

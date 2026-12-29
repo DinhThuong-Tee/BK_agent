@@ -49,6 +49,8 @@ data/planner.sqlite3*
 data/chat.sqlite3*
 data/skills.sqlite3*
 user_skills/.skills.sqlite3*
+# MCP server người dùng tự thêm trên trang MCP (app/core/mcp/catalog.py)
+/user_mcp/
 logs/skills.log*
 data/private_graph.sqlite3*
 data/telegram-calendar.sqlite3*

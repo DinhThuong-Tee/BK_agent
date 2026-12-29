@@ -23,7 +23,7 @@ GROUP = "timetable"  # the sub-server of the portal timetable tools
 
 @pytest.fixture
 def client():
-    server_link.set_switch(GROUP, True)  # the test's copy of servers.yaml (tests/conftest.py)
+    server_link.set_switch(GROUP, True)  # the test's own switches (tests/conftest.py)
     return TestClient(app)
 
 

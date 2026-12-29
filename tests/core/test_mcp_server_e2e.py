@@ -115,7 +115,7 @@ def app_client(monkeypatch):
 
 def _server(tmp_path, transport: httpx.MockTransport) -> TestClient:
     config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results",
-                     servers_file=server_link.SERVERS, app_key=server_link.KEY)
+                     switches_file=server_link.SWITCHES, app_key=server_link.KEY)
     return TestClient(create_app(config, REGISTRY, AppClient("http://127.0.0.1:8000", 30, transport=transport)))
 
 

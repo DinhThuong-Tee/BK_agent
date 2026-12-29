@@ -25,18 +25,19 @@ import socket
 import subprocess
 import sys
 import threading
-from pathlib import Path
 
 import yaml
 
 from app.core import tracing, win_job
+from app.core.paths import HOME, HOME_VARIABLE, PROGRAM
 
 logger = logging.getLogger(__name__)
 
-ROOT = Path(__file__).resolve().parents[3]
-TOOLS_DIR = ROOT / "mcp_servers" / "tools"
-# The sub-servers, each with its «Cho agent ngoài gọi» switch (mcp_servers/core/switches.py).
-SERVERS = ROOT / "mcp_servers" / "servers.yaml"
+TOOLS_DIR = PROGRAM / "mcp_servers" / "tools"
+# The sub-servers, and the student's «Cho agent ngoài gọi» switches of them: the same two files as the server's
+# (mcp_servers/core/config.py), which reads them at each call (mcp_servers/core/switches.py).
+SERVERS = PROGRAM / "mcp_servers" / "servers.yaml"
+SWITCHES = HOME / "data" / "mcp-switches.json"
 SERVER = "mcp_servers"  # the process; its tools are named after their sub-server
 HOST, PORT = "127.0.0.1", 8001
 URL = f"http://{HOST}:{PORT}"
@@ -81,8 +82,7 @@ def manifests() -> dict[str, dict]:
 
 
 def servers() -> dict[str, dict]:
-    """{sub-server: {title, description, external}} of ``servers.yaml``, read as the server reads it; {} when it
-    cannot be read (every switch then counts as off)."""
+    """{sub-server: {title, description}} of ``servers.yaml``; {} when it cannot be read."""
     try:
         data = yaml.safe_load(SERVERS.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError, UnicodeDecodeError):
@@ -96,25 +96,29 @@ def server_names() -> set[str]:
     return set(servers()) | {manifest["server"] for manifest in manifests().values()}
 
 
+def switches() -> dict:
+    """{sub-server: True or False} as the student left them; {} (every one off) with no readable file."""
+    try:
+        found = json.loads(SWITCHES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return found if isinstance(found, dict) else {}
+
+
 def switch_on(server: str) -> bool:
-    return servers().get(server, {}).get("external") is True
+    return switches().get(server) is True
 
 
-def set_switch(server: str, on: bool) -> dict:
-    """Turn one sub-server's switch on or off (the MCP page); the file's comment and the other sub-servers stay.
-    KeyError for a sub-server the file does not have."""
+def set_switch(server: str, on: bool) -> None:
+    """Turn one sub-server's switch on or off (the MCP page); the others stay. KeyError for an unknown sub-server."""
+    if server not in servers():
+        raise KeyError(server)
     with _lock:
-        text = SERVERS.read_text(encoding="utf-8")
-        found = yaml.safe_load(text)
-        if not isinstance(found, dict) or not isinstance(found.get(server), dict):
-            raise KeyError(server)
-        found[server]["external"] = bool(on)
-        header = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
-        temporary = SERVERS.with_suffix(".yaml.tmp")
-        temporary.write_text(header + yaml.safe_dump(found, allow_unicode=True, sort_keys=False, width=120),
-                             encoding="utf-8")
-        os.replace(temporary, SERVERS)
-    return found[server]
+        found = {**switches(), server: bool(on)}
+        SWITCHES.parent.mkdir(parents=True, exist_ok=True)
+        temporary = SWITCHES.with_suffix(".tmp")
+        temporary.write_text(json.dumps(found, indent=2), encoding="utf-8")
+        os.replace(temporary, SWITCHES)
 
 
 def use(client) -> None:
@@ -205,9 +209,9 @@ def start() -> bool:
     if not _port_free():
         logger.warning("MCP server: port %s:%s is busy, not starting another one (never another port)", HOST, PORT)
         return False
-    env = {**os.environ, "MCP_APP_KEY": KEY}
+    env = {**os.environ, "MCP_APP_KEY": KEY, HOME_VARIABLE: str(HOME)}
     try:
-        process = subprocess.Popen([sys.executable, "-X", "utf8", "-m", "mcp_servers.server"], cwd=str(ROOT), env=env,
+        process = subprocess.Popen([sys.executable, "-X", "utf8", "-m", "mcp_servers.server"], cwd=str(PROGRAM), env=env,
                                    creationflags=NO_WINDOW, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                    stderr=subprocess.DEVNULL, close_fds=True)
     except OSError:

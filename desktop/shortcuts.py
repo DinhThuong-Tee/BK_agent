@@ -1,4 +1,5 @@
-r"""Desktop and Start Menu shortcuts that start BK-Agent with the venv's pythonw.exe (no console window).
+r"""Desktop and Start Menu shortcuts that start BK-Agent with the pythonw.exe beside the Python running this (no
+console window).
 
     .\.venv\Scripts\python.exe -X utf8 -m desktop.shortcuts            # create or update both
     .\.venv\Scripts\python.exe -X utf8 -m desktop.shortcuts --remove   # delete both
@@ -14,7 +15,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from app.core.paths import PROGRAM
+from desktop.autostart import pythonw
+
 NAME = "BK-Agent"
 ICON = Path(__file__).resolve().parent / "assets" / "bk-agent.ico"
 
@@ -52,10 +55,9 @@ def locations(desktop: Path | None = None, programs: Path | None = None) -> list
     return [desktop / f"{NAME}.lnk", programs / f"{NAME}.lnk"]
 
 
-def plan(root: Path = ROOT, places: list[Path] | None = None) -> list[Shortcut]:
-    pythonw = root / ".venv" / "Scripts" / "pythonw.exe"
+def plan(root: Path = PROGRAM, places: list[Path] | None = None) -> list[Shortcut]:
     arguments = f'-X utf8 "{root / "bk_agent.py"}"'
-    return [Shortcut(path, pythonw, arguments, root, ICON) for path in (places or locations())]
+    return [Shortcut(path, pythonw(), arguments, root, ICON) for path in (places or locations())]
 
 
 def _ps_quote(value: object) -> str:

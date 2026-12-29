@@ -17,12 +17,12 @@ from urllib.parse import urlsplit
 import yaml
 
 from app.core.routing_text import fold
-from app.core.settings import ROOT
+from app.core.paths import CORPUS, PROGRAM
 
 logger = logging.getLogger(__name__)
 
-PROCEDURES_FILE = ROOT / "data" / "corpus_updates" / "hd-thu-tuc-ban-dao-tao-2026" / "hd-thu-tuc-ban-dao-tao-2026__17_don_vi_lien_he.md"
-TEMPLATES_FILE = ROOT / "config" / "student_request_templates.yaml"
+PROCEDURES_FILE = CORPUS / "data" / "corpus_updates" / "hd-thu-tuc-ban-dao-tao-2026" / "hd-thu-tuc-ban-dao-tao-2026__17_don_vi_lien_he.md"
+TEMPLATES_FILE = PROGRAM / "config" / "student_request_templates.yaml"
 OFFICE = "Ban Đào tạo"
 SUBMISSIONS = {"email", "in_person", "form", "guide"}  # guide: no draft, only the table's link and note
 # Corpus bookkeeping that must never reach a student (archive note ids, chunk files, verification labels).

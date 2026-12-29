@@ -16,12 +16,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from app.core.paths import HOME
 from mcp_servers.services.wayfinding import places
 from mcp_servers.services.wayfinding.graph import Route
 from mcp_servers.services.wayfinding.places import Destination, Place
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "data" / "wayfinding" / "out"
+OUT = HOME / "data" / "wayfinding" / "out"
 IMAGE_ID = re.compile(r"^[0-9a-f]{20}$")
 
 WIDTH, HEIGHT = 1200, 900

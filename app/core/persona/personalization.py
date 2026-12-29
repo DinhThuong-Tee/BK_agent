@@ -21,9 +21,9 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
-SETTINGS_FILE = ROOT / "data" / "personalization.json"
+SETTINGS_FILE = HOME / "data" / "personalization.json"
 Style = Literal["default", "concise", "detailed"]
 STYLES: dict[str, str] = {
     "default": "Mặc định",

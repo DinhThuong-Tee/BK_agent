@@ -15,7 +15,7 @@ import yaml
 
 from app.core.sqlite_db import open_db
 from app.core import guardrails
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from app.core.agent import system_prompt
 from app.core.pii import redact_user_text
 from app.skill_runtime.custom_skills.skill_package import (
@@ -24,10 +24,10 @@ from app.skill_runtime.custom_skills.skill_package import (
     _folder_hash, _version_tuple, parse_skill, read_manifest, safe_path,
 )
 
-SKILL_ROOT = ROOT / "user_skills"
+SKILL_ROOT = HOME / "user_skills"
 DB_PATH = SKILL_ROOT / ".skills.sqlite3"
-LEGACY_DB_PATH = ROOT / "data" / "skills.sqlite3"
-LOG_PATH = ROOT / "logs" / "skills.log"  # tests point it elsewhere (tests/conftest.py)
+LEGACY_DB_PATH = HOME / "data" / "skills.sqlite3"
+LOG_PATH = HOME / "logs" / "skills.log"  # tests point it elsewhere (tests/conftest.py)
 _event_logger = logging.getLogger("bk_copilot.skills")
 
 

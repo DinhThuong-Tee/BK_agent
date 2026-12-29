@@ -87,7 +87,7 @@ def test_these_tools_run_on_mcp_servers_for_the_app_agent_without_approval(tool,
 
 def test_outside_agents_reach_only_switched_on_sub_servers():
     """Without the app's key a call is an outside agent's: every sub-server starts off (S13), ping is always callable;
-    a sub-server the student switches on (the test's copy of servers.yaml) lets its tools in, the others stay off."""
+    a sub-server the student switches on (the test's own switches) lets its tools in, the others stay off."""
     outside = server_link._state["client"]
     assert outside.post("/tools/ping", json={}).status_code == 200
     assert outside.post("/tools/school_week", json={}).status_code == 403

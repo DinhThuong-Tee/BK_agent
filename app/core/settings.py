@@ -6,9 +6,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from app.core.paths import CORPUS, HOME, PACKAGED, PROGRAM
 
-ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(ROOT / ".env")
+if not PACKAGED:  # the packaged app has no .env: its user chooses everything in the app
+    load_dotenv(PROGRAM / ".env")
 
 # How much text one place keeps, in characters (one constant per kind, not a number at each call site):
 # a message or answer kept in a turn's history or handed to a model/router, a script's output shown in the chat;
@@ -19,9 +20,9 @@ DOCUMENT_TEXT_LIMIT = 30000
 
 @dataclass(frozen=True, slots=True)
 class AppSettings:
-    root: Path = ROOT
-    input_dir: Path = ROOT / "input"
-    output_dir: Path = ROOT / "output"
+    root: Path = PROGRAM
+    input_dir: Path = CORPUS / "input"
+    output_dir: Path = PROGRAM / "output"
     deepseek_model: str = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
     deepseek_base_url: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
     linear_top_k: int = int(os.getenv("LINEARRAG_TOP_K", "6"))
@@ -31,10 +32,11 @@ class AppSettings:
     embedding_hybrid_enabled: bool = True
     regulations_context_variant: str = "a3"
     embedding_rrf_k: int = int(os.getenv("REGULATIONS_EMBEDDING_RRF_K", "60"))
-    embedding_index_path: Path = ROOT / ".cache" / "embeddings" / "regulations.npz"
-    embedding_model_dir: Path = (ROOT / ".cache" / "embeddings" / "models" /
+    embedding_index_path: Path = CORPUS / ".cache" / "embeddings" / "regulations.npz"
+    embedding_model_dir: Path = (HOME / ".cache" / "embeddings" / "models" /
                                  "multilingual-e5-small" / "614241f622f53c4eeff9890bdc4f31cfecc418b3" / "onnx")
-    graph_enabled: bool = os.getenv("GRAPHRAG_ENABLED", "true").lower() == "true"
+    # The packaged app comes without GraphRAG (docs/packaging_plan.md P5).
+    graph_enabled: bool = os.getenv("GRAPHRAG_ENABLED", "false" if PACKAGED else "true").lower() == "true"
     graph_global_enabled: bool = os.getenv("GRAPHRAG_GLOBAL_ENABLED", "true").lower() == "true"
     # Leiden level global search reads: 0 has the fewest, broadest community reports (cheapest).
     graph_global_level: int = int(os.getenv("GRAPHRAG_GLOBAL_LEVEL") or "0")

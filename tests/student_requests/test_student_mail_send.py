@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.core import local_secrets
-from app.core.settings import ROOT
+from app.core.paths import PROGRAM as ROOT
 from app.skill_runtime.student_requests import mail_providers, mail_send
 from app.skill_runtime.student_requests.mail_providers import Attachment, Outgoing, ProviderError
 from tests.student_requests.test_student_requests_api import CASES
@@ -299,7 +299,7 @@ def test_agent_tools_cannot_send_mail():
 
 def test_status_never_contains_tokens(monkeypatch, tmp_path):
     monkeypatch.setattr(mail_send, "settings", SimpleNamespace(student_mail_send_enabled=True))
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "student-mail-gmail-client.json").write_text(
         json.dumps({"web": {"client_id": "id", "client_secret": "CLIENT-SECRET"}}), encoding="utf-8")
@@ -311,7 +311,7 @@ def test_status_never_contains_tokens(monkeypatch, tmp_path):
 
 
 def test_authorization_url_is_fixed_and_carries_pkce_not_the_secret(monkeypatch, tmp_path):
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "student-mail-gmail-client.json").write_text(
         json.dumps({"web": {"client_id": "id", "client_secret": "CLIENT-SECRET"}}), encoding="utf-8")
@@ -338,7 +338,7 @@ def id_token(claims):
 
 
 def test_finish_requires_the_send_permission_and_stores_the_token_encrypted(monkeypatch, tmp_path):
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "student-mail-gmail-client.json").write_text(
         json.dumps({"web": {"client_id": "id", "client_secret": "s"}}), encoding="utf-8")
@@ -364,7 +364,7 @@ def test_finish_requires_the_send_permission_and_stores_the_token_encrypted(monk
     (requests.ReadTimeout(), False, True),
 ])
 def test_send_reports_whether_the_mail_may_have_gone(monkeypatch, tmp_path, outcome, reconnect, uncertain):
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     gmail = mail_providers.get("gmail")
     local_secrets.save(gmail.token_file, {"refresh_token": "R", "access_token": "A", "expires_at": 9e12, "account": ACCOUNT})
     calls = []
@@ -476,7 +476,7 @@ def test_unexpected_error_keeps_the_reservation(on, monkeypatch):
 
 @pytest.mark.parametrize("reply", [{}, {"expires_in": 3600}, {"access_token": ""}])
 def test_refresh_without_access_token_is_a_clear_provider_error(monkeypatch, tmp_path, reply):
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     gmail = mail_providers.get("gmail")
     local_secrets.save(gmail.token_file, {"refresh_token": "R", "account": ACCOUNT})  # access token expired
     monkeypatch.setattr(gmail.__class__, "client", lambda self: {"client_id": "c", "client_secret": "s"})
@@ -518,7 +518,7 @@ def sent_file():
 
 
 def test_the_redirected_guard_file_is_not_under_data():
-    assert mail_send.ROOT / "data" not in mail_send.SENT_FILE.parents
+    assert mail_send.HOME / "data" not in mail_send.SENT_FILE.parents
 
 
 def test_duplicate_guard_survives_a_restart(on):
@@ -604,7 +604,7 @@ def test_guard_file_holds_no_mail_content(on):
                                             (FakeResponse(503), False)])
 def test_a_dead_session_is_remembered_as_expired_until_reconnect_or_remove(monkeypatch, tmp_path, reply, expired):
     """The connections page keeps an expired mailbox under «Của bạn» with «Kết nối lại»; an outage is not expired."""
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     gmail = mail_providers.get("gmail")
     monkeypatch.setattr(type(gmail), "client", lambda self: {"client_id": "id", "client_secret": "secret"})
     local_secrets.save(gmail.token_file, {"refresh_token": "R", "access_token": "A", "expires_at": 0, "account": ACCOUNT})

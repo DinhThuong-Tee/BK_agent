@@ -10,13 +10,13 @@ import math
 import re
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
 
 import yaml
 
+from app.core.paths import PROGRAM
 from app.core.routing_text import fold
 
-DATA = Path(__file__).resolve().parents[3] / "config" / "wayfinding"
+DATA = PROGRAM / "config" / "wayfinding"
 
 LAT0 = 21.0045
 M_LAT = 111_320.0

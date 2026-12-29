@@ -7,12 +7,12 @@ import time
 from pathlib import Path
 from threading import Lock
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 
 MODEL_REVISION = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
 MODEL_SHA256 = "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665"
-DEFAULT_MODEL_DIR = (ROOT / ".cache" / "embeddings" / "models"
+DEFAULT_MODEL_DIR = (HOME / ".cache" / "embeddings" / "models"
                      / "multilingual-e5-small" / MODEL_REVISION / "onnx")
 
 

@@ -18,9 +18,9 @@ from uuid import uuid4
 from xml.etree import ElementTree
 
 from app.core.routing_text import fold
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
-FOLDER = ROOT / "data" / "tkb"
+FOLDER = HOME / "data" / "tkb"
 # How the student gives the app a timetable file. No answer names FOLDER: the student never has to open the app's own
 # folders; the chat upload puts the file there (save_upload).
 SEND_FILE = ("Bạn tải file TKB của kỳ (.xlsx hoặc .csv) từ trang của Trường rồi gửi vào khung chat của BK-Agent (kéo thả file "

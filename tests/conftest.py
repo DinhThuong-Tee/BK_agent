@@ -16,7 +16,6 @@ Sockets may only connect to loopback (asyncio on Windows needs a loopback socket
 connection raises, so a test that forgets a mock fails instead of calling a paid or real service.
 """
 import os
-import shutil
 import socket
 from dataclasses import replace
 
@@ -69,8 +68,8 @@ def _session_dir(tmp_path_factory):
 class _LazyMcpServer:
     """The MCP server mcp_servers in this process (mcp_servers/core/in_process.py), built at the first call of a run:
     the agent loop's tools named mcp__<sub-server>__<tool> reach it through app/core/mcp/server_link.py, never the
-    real 127.0.0.1:8001 nor the owner's app on 8000. It reads the sub-servers' switches from the test's copy of
-    servers.yaml (``server_link.SERVERS``), as the app does, so a switch a test turns on counts on both sides."""
+    real 127.0.0.1:8001 nor the owner's app on 8000. It reads the sub-servers' switches from the test's own file
+    (``server_link.SWITCHES``), as the app does, so a switch a test turns on counts on both sides."""
 
     def __init__(self, results_dir):
         self._results_dir, self._client = results_dir, None
@@ -85,7 +84,7 @@ class _LazyMcpServer:
         from app.core.mcp import server_link
 
         executor = self._client.app.state.executor
-        executor.config = replace(executor.config, servers_file=server_link.SERVERS)
+        executor.config = replace(executor.config, switches_file=server_link.SWITCHES)
         return self._client
 
     def post(self, *args, **kwargs):
@@ -141,7 +140,7 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     # The script sandbox's runtime: never fetched in tests (tests/skill_system/test_skill_scripts.py uses the installed one).
     from app.skill_runtime.custom_skills import sandbox
     monkeypatch.setattr(sandbox, "RUNTIME_ROOT", data / "python-wasi")
-    monkeypatch.setattr(mail_providers, "ROOT", base)  # token and client files live in ROOT / "data"
+    monkeypatch.setattr(mail_providers, "HOME", base)  # token and client files live in HOME / "data"
     from app.core.models import router as model_router
     # The owner's model settings and keys stay out of tests: the router is off until a test turns it on.
     for name in ("SETTINGS_FILE", "KEYS_FILE"):
@@ -157,15 +156,14 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     # refresh_snapshot sets the turn's snapshot; outside chat_api.one_turn nothing resets it, so it would reach the
     # next test's prompt (a golden prompt included).
     memory_store.prompt_snapshot.set(None)
-    from app.core.mcp import approvals as mcp_approvals, catalog as mcp_catalog
-    monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "mcp_servers")  # the repo's mcp_servers/ stays out
+    from app.core.mcp import approvals as mcp_approvals, catalog as mcp_catalog, old_places
+    monkeypatch.setattr(mcp_catalog, "MCP_ROOT", base / "user_mcp")  # the owner's own servers stay out
+    monkeypatch.setattr(old_places, "OLD_ROOT", base / "mcp_servers")  # and are never moved by a test
     from app.core.mcp import server_link
     monkeypatch.setitem(server_link._state, "client", _mcp_server)  # mcp_servers in this process
-    # The sub-servers and their «Cho agent ngoài gọi» switches: a copy, so the MCP page's switch in a test never
-    # turns a real sub-server on.
-    servers_copy = tmp_path / "mcp-servers.yaml"
-    shutil.copyfile(server_link.SERVERS, servers_copy)
-    monkeypatch.setattr(server_link, "SERVERS", servers_copy)
+    # The «Cho agent ngoài gọi» switches: the test's own file, so every sub-server starts off whatever the owner turned
+    # on, and the MCP page's switch in a test never turns a real one on.
+    monkeypatch.setattr(server_link, "SWITCHES", data / "mcp-switches.json")
     # No background search ahead of the agent's first decision (goal 3b): it would load the real corpus and run on
     # after the test's patches are gone. tests/agent/test_agent_prefetch.py turns it on.
     from app.core.agent import tools as agent_tools

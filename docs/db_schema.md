@@ -5,6 +5,8 @@ module đó tạo bảng ngay lần đầu mở kết nối. Không có công c�
 kho lịch có migration đánh số (mục 2). Các kho còn lại vẫn chạy `CREATE … IF NOT EXISTS` mỗi lần mở, qua
 `app/core/sqlite_db.py::open_db`.
 
+Đường dẫn trong bảng tính từ `HOME` (`app/core/paths.py`): gốc repo khi chạy từ repo, `%LOCALAPPDATA%\BK-Agent` ở bản đóng gói.
+
 | Tệp | Module sở hữu | Cách tạo / nâng lược đồ |
 |---|---|---|
 | `data/chat.sqlite3` | `app/db/repositories/chat_store.py` (patch qua `app/chat_store.py`), `app/db/repositories/project_store.py` | `CHAT_DDL` mỗi lần mở; `_upgrade_sqlite` một lần cho mỗi tệp trong mỗi tiến trình |

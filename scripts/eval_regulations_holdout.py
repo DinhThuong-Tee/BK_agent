@@ -17,7 +17,8 @@ from app.skill_runtime.student_qa.regulations.embedding_index import INDEX_VERSI
 from app.skill_runtime.student_qa.regulations.embedding_model import MODEL_REVISION, MODEL_SHA256
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
-from app.core.settings import AppSettings, ROOT
+from app.core.paths import PROGRAM as ROOT
+from app.core.settings import AppSettings
 from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection, select_regulation_passages
 from scripts.eval_regulations import load_cases
 from scripts.eval_regulations_context import score_selection

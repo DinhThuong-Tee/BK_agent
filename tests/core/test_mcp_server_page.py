@@ -1,8 +1,7 @@
 """The MCP page's view of the MCP server mcp_servers (app/core/mcp/server_page.py): its 37 tools from their tool.yaml,
 grouped by their topic sub-server (mcp_servers/servers.yaml, folders tools/<server>/<tool>/; owner, 2026-12-18), its
 state from the server's own /readyz (the in-process server of tests/conftest.py), and the student's «Cho agent ngoài
-gọi» switch of each sub-server."""
-import shutil
+gọi» switch of each sub-server (data/mcp-switches.json, the test's own)."""
 from pathlib import Path
 
 import pytest
@@ -20,16 +19,7 @@ TOOLS = sorted(FOLDERS)
 SERVERS = ["academic", "profile", "timetable", "calendar", "campus", "documents", "system"]
 
 
-@pytest.fixture
-def servers(tmp_path, monkeypatch):
-    """A copy of the repo's servers.yaml, so a test may turn a sub-server on."""
-    path = tmp_path / "servers.yaml"
-    shutil.copyfile(REPO / "servers.yaml", path)
-    monkeypatch.setattr(server_link, "SERVERS", path)
-    return path
-
-
-def test_the_page_lists_every_tool_of_the_server_by_sub_server(servers):
+def test_the_page_lists_every_tool_of_the_server_by_sub_server():
     body = TestClient(app).get("/v1/mcp/server", headers=PAGE).json()
     assert len(TOOLS) == 37 and [tool["name"] for tool in body["tools"]] == TOOLS
     assert body["name"] == "mcp_servers" and body["url"] == "http://127.0.0.1:8001/mcp"
@@ -49,11 +39,11 @@ def test_the_page_lists_every_tool_of_the_server_by_sub_server(servers):
     assert [server["name"] for server in body["servers"]] == SERVERS  # the order of servers.yaml
     academic = body["servers"][0]
     assert academic["title"] == "Điểm và tiến độ học tập" and academic["url"] == "http://127.0.0.1:8001/mcp/academic"
-    # Merging the old groups kept every switch that was off off (S13): each sub-server starts off.
+    # Each sub-server starts off (S13).
     assert not any(server["external"] for server in body["servers"])
 
 
-def test_a_server_that_does_not_answer_is_shown_as_not_running(servers, monkeypatch):
+def test_a_server_that_does_not_answer_is_shown_as_not_running(monkeypatch):
     monkeypatch.setattr(server_link, "readiness", lambda: None)
     body = TestClient(app).get("/v1/mcp/server", headers=PAGE).json()
     assert body["status"]["running"] is False and body["status"]["served"] == 0
@@ -71,16 +61,28 @@ def test_readiness_is_none_when_the_server_is_down(monkeypatch):
     assert server_link.readiness() is None
 
 
-def test_a_switch_turns_one_sub_server_on_and_off(servers):
+def test_a_switch_turns_one_sub_server_on_and_off():
     client = TestClient(app)
+    shipped = server_link.SERVERS.read_bytes()
     answer = client.put("/v1/mcp/server/switches/academic", json={"external": True}, headers=PAGE)
     assert answer.status_code == 200 and answer.json()["external"] is True
     assert server_link.switch_on("academic") is True and server_link.switch_on("calendar") is False
-    assert switches.is_on(servers, "academic") is True  # what the server itself reads
-    assert servers.read_text(encoding="utf-8").startswith("# Các MCP server con")  # the comment stays
+    assert switches.is_on(server_link.SWITCHES, "academic") is True  # what the server itself reads
+    assert server_link.SERVERS.read_bytes() == shipped  # the app writes nothing among its own files
     body = client.get("/v1/mcp/server", headers=PAGE).json()
     assert next(server for server in body["servers"] if server["name"] == "academic")["external"] is True
+    client.put("/v1/mcp/server/switches/campus", json={"external": True}, headers=PAGE)
     client.put("/v1/mcp/server/switches/academic", json={"external": False}, headers=PAGE)
+    assert server_link.switch_on("academic") is False and server_link.switch_on("campus") is True
+
+
+def test_a_switch_that_cannot_be_saved_says_so_and_stays_off(monkeypatch):
+    def full(source, target):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(server_link.os, "replace", full)
+    answer = TestClient(app).put("/v1/mcp/server/switches/academic", json={"external": True}, headers=PAGE)
+    assert answer.status_code == 500 and "Chưa lưu được công tắc" in answer.json()["detail"]
     assert server_link.switch_on("academic") is False
 
 
@@ -89,12 +91,12 @@ def test_a_switch_turns_one_sub_server_on_and_off(servers):
     ("academic_progress", {"external": True}, 404),  # an old group's name is no sub-server
     ("academic", {"external": "yes", "x": 1}, 422),
 ])
-def test_a_bad_switch_request_is_refused(servers, server, body, status):
+def test_a_bad_switch_request_is_refused(server, body, status):
     answer = TestClient(app).put(f"/v1/mcp/server/switches/{server}", json=body, headers=PAGE)
     assert answer.status_code == status
 
 
-def test_another_site_cannot_read_or_switch(servers):
+def test_another_site_cannot_read_or_switch():
     other = {"Origin": "https://evil.example"}
     client = TestClient(app)
     assert client.get("/v1/mcp/server", headers=other).status_code == 403

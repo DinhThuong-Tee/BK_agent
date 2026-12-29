@@ -1,7 +1,7 @@
 // MCP page (/mcp): what an MCP server and an MCP tool are, the calls of write tools waiting for approval, the MCP
-// server mcp_servers (McpServerPanel), and the servers the student made in mcp_servers/ with their tools (add, edit,
+// server mcp_servers (McpServerPanel), and the servers the student made in user_mcp/ with their tools (add, edit,
 // delete). Each server is served at /mcp/<server>; a skill's
-// SKILL.md only names a tool (mcp__<server>__<tool>), its definition lives in mcp_servers/, never in skills/.
+// SKILL.md only names a tool (mcp__<server>__<tool>), its definition lives in user_mcp/ or mcp_servers/tools/, never in skills/.
 import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
@@ -36,7 +36,7 @@ function Explainer() {
         <code> get_gpa</code>, <code>subject_registration</code>. Tool <code>mcp__sinhvien_infor__get_gpa</code>:
         mô tả «Lấy bảng điểm sinh viên», đầu vào <code>mssv</code>, <code>ky</code>, endpoint
         <code> http://localhost:8000/student/get_gpa</code>.</p>
-      <p className="mcp-muted">Tool nằm trong thư mục <code>mcp_servers/</code>, tách khỏi skill. Thư mục skill chỉ chứa
+      <p className="mcp-muted">Tool nằm trong thư mục <code>user_mcp/</code>, tách khỏi skill. Thư mục skill chỉ chứa
         script; <code>SKILL.md</code> chỉ ghi «khi sinh viên cần xem điểm thì gọi tool
         <code> mcp__sinhvien_infor__get_gpa</code>» thay vì chạy <code>scripts/get_gpa.py</code>. Tool bạn tạo ở đây chỉ
         bọc được API của chính app; tool ghi (không phải GET) chờ bạn bấm «Cho phép một lần» mỗi lần được gọi.</p>
@@ -115,7 +115,7 @@ function ServerForm({ server, onSaved, onCancel }: { server: Server | null; onSa
           : `Đã thêm server ${name}: ${made.remote_tools?.length ?? 0} tool.`);
       } else {
         await api("/v1/mcp/servers", json({ name, title, description, external }));
-        onSaved(`Đã tạo server ${name} (mcp_servers/${name}/).`);
+        onSaved(`Đã tạo server ${name} (user_mcp/${name}/).`);
       }
     } catch (failure) {
       setError((failure as Error).message);
@@ -238,7 +238,7 @@ export function McpPage() {
           <Approvals calls={calls} busy={busy} onStep={step} />
           <McpServerPanel onMessage={setMessage} />
           <div className="connections-toolbar">
-            <p className="mcp-muted">Server của bạn (thư mục <code>mcp_servers/</code>) · {servers?.length ?? 0} server</p>
+            <p className="mcp-muted">Server của bạn (thư mục <code>user_mcp/</code>) · {servers?.length ?? 0} server</p>
             <button type="button" className="skill-upload" onClick={() => setEditing({ kind: "server", server: null })}>{Icons.mcp}<span>Thêm MCP server</span></button>
           </div>
           {message && <p className={busyClass("connection-message", message)} role="status">{message}</p>}

@@ -26,9 +26,9 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from app.core.settings import ROOT
+from app.core.paths import CORPUS
 
-SOURCES = ROOT / "data" / "corpus_sources"
+SOURCES = CORPUS / "data" / "corpus_sources"
 START_WORDS = 8   # words of a passage line looked up in the original
 END_WORDS = 6     # words of the passage's last found line, the end of the highlight
 MIN_WORDS = 4     # a shorter line ("Điều 5.") matches too much to point at anything

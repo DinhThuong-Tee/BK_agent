@@ -1,9 +1,10 @@
-"""The MCP servers and their tools: one folder per server in ``mcp_servers/`` at the repo root, apart from the skills
+"""The MCP servers the student added and their tools: one folder per server in ``user_mcp/``, among the user's files
+(app/core/paths.py ``HOME``; until 2026-12-29 they sat in ``mcp_servers/``, see old_places.py) and apart from the skills
 (owner, 2026-12-09: a skill's folder holds its own code only; its SKILL.md names the MCP tool it calls,
-``mcp__<server>__<tool>``, and the tool itself lives here).
+``mcp__<server>__<tool>``).
 
-    mcp_servers/<server>/server.yaml        title, description
-    mcp_servers/<server>/tools/<tool>.yaml  description, method, endpoint, params
+    user_mcp/<server>/server.yaml        title, description
+    user_mcp/<server>/tools/<tool>.yaml  description, method, endpoint, params
 
 A tool wraps one endpoint of the app (``method`` + ``endpoint``, checked by ``endpoints``), with a description that
 tells an agent when to call it and its input params.
@@ -37,9 +38,9 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.core.mcp import remote_check, server_link
+from app.core.paths import HOME
 
-ROOT = Path(__file__).resolve().parents[3]
-MCP_ROOT = ROOT / "mcp_servers"
+MCP_ROOT = HOME / "user_mcp"
 LOCAL_ORIGINS = ("http://127.0.0.1:8000", "http://localhost:8000")
 SERVER_FILE = "server.yaml"
 TOOLS_DIR = "tools"
@@ -271,7 +272,7 @@ def _tool(server: str, name: str, data: dict) -> dict:
     params = check_params(tool.params)
     return {"name": name, "full_name": full_name(server, name), "description": tool.description.strip(),
             "method": tool.method, "path": path, "params": params, "input_schema": input_schema(params),
-            "file": f"mcp_servers/{server}/{TOOLS_DIR}/{name}.yaml"}
+            "file": f"user_mcp/{server}/{TOOLS_DIR}/{name}.yaml"}
 
 
 class PromptArgument(BaseModel):
@@ -342,7 +343,7 @@ def _server(folder: Path) -> dict:
             errors.append(str(failure).splitlines()[0])
             url, remote = None, []
     return {"name": name, "title": str(head.get("title") or name), "description": str(head.get("description") or ""),
-            "external": head.get("external") is True and not url, "folder": f"mcp_servers/{name}/", "tools": tools,
+            "external": head.get("external") is True and not url, "folder": f"user_mcp/{name}/", "tools": tools,
             "skill": skill if isinstance(skill, str) and SKILL_ID.match(skill) and not url else None,
             "prompts": prompts, "errors": errors, "remote_url": url, "remote_tools": remote,
             "registry": registry, "offer": offer}

@@ -13,14 +13,14 @@ from datetime import datetime, timedelta
 from fastapi import HTTPException
 
 from app.core.clock import LOCAL_TZ
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from app.core.sqlite_db import open_db
 from app.skill_runtime.personal_calendar import calendar_schema
 from mcp_servers.core import owner_data
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 
-DB_PATH = ROOT / "data" / "telegram-calendar.sqlite3"
+DB_PATH = HOME / "data" / "telegram-calendar.sqlite3"
 LOCAL = 'local'  # calendar_provider of an event saved here
 lock = threading.RLock()
 schema_ready: set[str] = set()  # DB files this process already migrated (calendar_schema)

@@ -21,10 +21,10 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from app.skill_runtime.academic_registration.qldt_portal import QldtPortal
 
-GUEST_DIR = ROOT / "data" / "guest-browser"
+GUEST_DIR = HOME / "data" / "guest-browser"
 WAIT = 130  # seconds for the sign-in, inside qldt_portal.RUN_TIMEOUT (180)
 # The portal class can also register and drop classes: a guest never reaches those.
 READS = frozenset({"aggregate_result", "course_marks", "program", "my_timetable"})

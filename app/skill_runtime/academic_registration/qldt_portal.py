@@ -25,12 +25,12 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeout
 from urllib.parse import urlsplit
 
-from app.core.settings import ROOT
+from app.core.paths import HOME
 from app.skill_runtime.academic_registration.sis_courses import SisCoursesMixin
 from app.skill_runtime.academic_registration.sis_pages import SisPagesMixin
 
 START_URL = "https://qldt.hust.edu.vn/students"
-PROFILE = ROOT / "data" / "hust-browser"
+PROFILE = HOME / "data" / "hust-browser"
 # Read by the transcript page /students/learn/personal-transcript; cookie-only, CORS allows qldt with credentials.
 AGGREGATE_RESULT_URL = "https://student.hust.edu.vn/api/v1/academic-result/aggregate-result"
 # The student's own timetable (menu "Học tập" → "Thời khoá biểu"), an Ant Design table; URL from the owner, 2026-12-09.

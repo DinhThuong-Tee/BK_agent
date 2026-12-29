@@ -27,13 +27,14 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
-from app.core.settings import ROOT, settings
+from app.core.paths import HOME
+from app.core.settings import settings
 
 VERSION = "3.15.2"
 ARCHIVE = f"python-{VERSION}-wasi_sdk-33.zip"
 URL = f"https://github.com/brettcannon/cpython-wasi-build/releases/download/v{VERSION}/{ARCHIVE}"
 SHA256 = "b8a63559c56760bbdc310dedb74fd69d10bcbafae26b705bea0ad353ad256888"
-RUNTIME_ROOT = ROOT / "data" / "python-wasi"  # tests point it elsewhere
+RUNTIME_ROOT = HOME / "data" / "python-wasi"  # tests point it elsewhere
 # The same Python with zlib in it, built on this computer by scripts/build_sandbox_python.py and kept next to the original
 # (owner, 2026-12-28). Without the file, or with SKILL_SANDBOX_ZLIB=false, the original runs.
 ZLIB_WASM = "python-zlib.wasm"

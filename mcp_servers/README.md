@@ -34,8 +34,9 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
 - **Hai loại tool** (`runs` trong `tool.yaml`): `local` chạy trong server (logic ở `services/<miền>/`, chỉ đọc tệp và
   SQLite trong `data/`); `app` gọi app BK-Agent ở `127.0.0.1:8000` (cần app đang chạy, không thì `UPSTREAM_ERROR`).
   Tool `approval: draft` chỉ lập nháp: sinh viên duyệt «Cho phép một lần» trên trang MCP của app, mỗi lần.
-- **Server con và công tắc:** thư mục cha của tool là server con của nó; `servers.yaml` ghi tiêu đề, mô tả và
-  «Cho agent ngoài gọi» của từng server con, bật tắt ở thẻ server con trên trang MCP. Server con chưa bật thì tool trả
+- **Server con và công tắc:** thư mục cha của tool là server con của nó; `servers.yaml` ghi tiêu đề và mô tả.
+  Công tắc «Cho agent ngoài gọi» của từng server con bật tắt ở thẻ server con trên trang MCP và lưu ở
+  `data/mcp-switches.json` (D34). Server con chưa bật thì tool trả
   `PERMISSION_DENIED` trước khi chạy (D6, D29, D31); chỉ `ping` (`always_callable: true`) luôn gọi được. `POST
   /mcp/<server con>` chỉ có tool của server con đó; `POST /mcp` có mọi tool người gọi được dùng. Mail không bao giờ là tool (test `test_no_tool_sends_mail`).
 - **Agent ngoài dùng code, không dùng dữ liệu của chủ** (chủ dự án 2026-12-25, D32, D33): nhãn `data` trong `tool.yaml`
@@ -75,7 +76,7 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
   đầu vào. Một tool dùng lại được, nhiều agent có thể cùng gọi.
 - **MCP server** là một server chứa các MCP tool. Tool của các skill có sẵn đều nằm trong server `mcp_servers`
   (cổng 8001), chia thành 7 server con theo chủ đề (`tools/<server con>/<tool>/`, mỗi server con ở
-  `http://127.0.0.1:8001/mcp/<server con>`). Server do sinh viên tự tạo trên trang MCP nằm ở `mcp_servers/<server>/`,
+  `http://127.0.0.1:8001/mcp/<server con>`). Server do sinh viên tự tạo trên trang MCP nằm ở `user_mcp/<server>/` (D34),
   không được trùng tên server con, và được app phục vụ tại `http://127.0.0.1:8000/mcp/<server>`.
 - Tên mà agent thấy là `mcp__<server>__<tool>`, ví dụ `mcp__academic__get_gpa`.
 
@@ -83,17 +84,17 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
 
 Từ đợt 2 (DECISIONS.md D30), app không còn server đi kèm: 13 server cũ của tab MCP (`academic_progress`, `bk_agent`,
 `bk_memory`, …) và `scripts/sync_mcp_tools.py` đã bị gỡ. Mọi tool của skill có sẵn là tool của server `mcp_servers`;
-mô tả và schema mà vòng agent của app dùng nằm trong khối `agent_prompt` của `tool.yaml` (D28). Thư mục
-`mcp_servers/<server>/` chỉ còn dành cho server do sinh viên tự tạo; server con của `mcp_servers` (D31) là thư mục
-trong `tools/`, không phải ở đây.
+mô tả và schema mà vòng agent của app dùng nằm trong khối `agent_prompt` của `tool.yaml` (D28). Server
+do sinh viên tự tạo nằm ở `user_mcp/<server>/`, ngoài thư mục này (D34); server con của `mcp_servers` (D31) là thư mục
+trong `tools/`.
 
 ## Bố cục
 
 ```
-mcp_servers/<server>/server.yaml          # title, description, external («Cho agent ngoài gọi», mặc định false), skill (id skill: resource)
-mcp_servers/<server>/prompts/<lệnh>.yaml  # description, arguments, text: lệnh cố định thành MCP prompt
-mcp_servers/<server>/tools/<tool>.yaml    # description, method, endpoint, params
-mcp_servers/<server>/remote_tools.yaml    # chỉ server ngoài app (server.yaml có url:): tool đọc được lần «Làm mới» gần nhất
+user_mcp/<server>/server.yaml          # title, description, external («Cho agent ngoài gọi», mặc định false), skill (id skill: resource)
+user_mcp/<server>/prompts/<lệnh>.yaml  # description, arguments, text: lệnh cố định thành MCP prompt
+user_mcp/<server>/tools/<tool>.yaml    # description, method, endpoint, params
+user_mcp/<server>/remote_tools.yaml    # chỉ server ngoài app (server.yaml có url:): tool đọc được lần «Làm mới» gần nhất
 ```
 
 Tên server và tool chỉ gồm chữ thường không dấu, số và dấu `_` đơn, bắt đầu bằng chữ, tối đa 40 ký tự. Ví dụ

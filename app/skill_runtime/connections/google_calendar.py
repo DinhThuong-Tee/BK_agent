@@ -23,12 +23,12 @@ from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
 from app.core.http_guard import require_local_json, require_loopback_origin, require_oauth_start, web_origin
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET
-from app.core.settings import ROOT
+from app.core.paths import HOME
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/google", tags=["google-calendar"])
-CLIENT_FILE = ROOT / "data" / "google-calendar-client.json"
-TOKEN_FILE = ROOT / "data" / "google-calendar-token.bin"
+CLIENT_FILE = HOME / "data" / "google-calendar-client.json"
+TOKEN_FILE = HOME / "data" / "google-calendar-token.bin"
 REDIRECT_URI = "http://127.0.0.1:8000/v1/google/callback"
 SCOPES = ["https://www.googleapis.com/auth/calendar.events.owned"]
 EVENTS_URL = "https://www.googleapis.com/calendar/v3/calendars/primary/events"

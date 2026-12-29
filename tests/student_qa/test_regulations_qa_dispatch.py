@@ -20,7 +20,8 @@ from app.core.agent import runtime as agent_runtime
 from app.skill_runtime.student_qa import runtime_service
 from app.skill_runtime.custom_skills import skills
 from app.skill_runtime.student_qa.service import StudentAdvisoryService
-from app.core.settings import AppSettings, ROOT
+from app.core.paths import PROGRAM as ROOT
+from app.core.settings import AppSettings
 from scripts.eval_regulations import load_cases
 from tests.agent.fake_writer import deciding
 

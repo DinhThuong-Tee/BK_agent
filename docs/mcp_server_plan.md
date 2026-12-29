@@ -18,7 +18,7 @@ thêm) vẫn ở [mcp_servers.md](mcp_servers.md) cho tới khi đợt chuyển 
 | S7 | Thêm tool nháp `draft_save_marks`, `draft_timetable_file_refresh`? | Để Claude chọn: **chưa thêm** (thêm hành vi mới, trái «không đổi hành vi nghiệp vụ»); làm đợt riêng sau khi chuyển xong |
 | S8 | Thay đổi đang dở | Commit theo nhóm trước khi chuyển (`336cc58` … `18d342a`) |
 | S9 | Tool nháp chờ lâu hơn 600 giây (đăng ký: duyệt 3 phút, mỗi «Tiếp tục» tới 15 phút)? | Trần riêng cho tool `approval: draft`: `max_draft_timeout_s` = 3600 giây, vẫn gọi đồng bộ như endpoint MCP cũ của app; tool khác giữ trần 600 (bước 4c) |
-| S11 | Chia server thành nhóm nhỏ? (chủ dự án, 2026-12-18) | Có: 7 MCP server con theo chủ đề trong cùng tiến trình `mcp_servers` (cổng 8001 giữ nguyên): `academic` (điểm, tiến độ), `profile` (hồ sơ, trí nhớ), `timetable` (TKB, đăng ký lớp), `calendar` (lịch, nhắc), `campus` (chỉ đường), `documents` (quy chế, đơn từ, tài liệu, dự án), `system` (lõi: `ping`, tuần học, skill). Danh sách, tiêu đề, mô tả và công tắc ở `mcp_servers/servers.yaml` (thay `switches.yaml`) |
+| S11 | Chia server thành nhóm nhỏ? (chủ dự án, 2026-12-18) | Có: 7 MCP server con theo chủ đề trong cùng tiến trình `mcp_servers` (cổng 8001 giữ nguyên): `academic` (điểm, tiến độ), `profile` (hồ sơ, trí nhớ), `timetable` (TKB, đăng ký lớp), `calendar` (lịch, nhắc), `campus` (chỉ đường), `documents` (quy chế, đơn từ, tài liệu, dự án), `system` (lõi: `ping`, tuần học, skill). Danh sách, tiêu đề, mô tả và công tắc ở `mcp_servers/servers.yaml` (thay `switches.yaml`); từ 2026-12-29 công tắc ở `data/mcp-switches.json` (D34) |
 | S12 | Tên tool agent thấy | `mcp__<server con>__<tool>` (thay `mcp__mcp_servers__<tool>` của S2), cho cả vòng agent của app lẫn agent ngoài; golden agent prompt sinh lại. Eval trả phí của S6 vẫn hỏi trước khi chạy |
 | S13 | Thư mục | `mcp_servers/tools/<server con>/<tool>/`; thư mục cha là server con (không còn trường `switch:` trong `tool.yaml`). Tên tool vẫn duy nhất trên cả server (route `/tools/<tool>`). Công tắc «Cho agent ngoài gọi» theo server con; gộp 13 nhóm cũ giữ mọi công tắc đang tắt là tắt, nên cả 7 server con bắt đầu ở tắt; `ping` có `always_callable: true` nên agent ngoài luôn gọi được |
 | S14 | Endpoint riêng | Có: `POST /mcp/<server con>` chỉ liệt kê và chỉ gọi tool của server con đó (`initialize` trả tên và lời dẫn của server con); `POST /mcp` vẫn có mọi tool. Trang MCP chép lệnh `claude mcp add --transport http <server con> http://127.0.0.1:8001/mcp/<server con>` cho từng server con, nên tên trong Claude Code khớp `SKILL.md`. Sinh viên không được tạo server trùng tên server con |
@@ -50,7 +50,7 @@ mcp_servers/
   server.py                 # python -X utf8 -m mcp_servers.server → 127.0.0.1:8001
   core/  config errors logging sandbox registry executor jobs upstream protocol
   api/   health (/healthz, /readyz) metrics (/metrics) jobs (/jobs/{id})
-  servers.yaml              # 7 server con (S11–S14): tiêu đề, mô tả, «Cho agent ngoài gọi»
+  servers.yaml              # 7 server con (S11–S14): tiêu đề, mô tả; công tắc ở data/mcp-switches.json (D34)
   tools/_template/          # *.tmpl, scripts/new_tool.py chép ra
   tools/<server con>/<tool>/  # tool.yaml, handler.py, __init__.py, tests/
   services/<miền>/          # logic thuần chuyển từ skills/*/scripts (wayfinding, study_profile, timetable_lookup)

@@ -11,7 +11,8 @@ from app.skill_runtime.student_qa.regulations.graphrag_adapter import MicrosoftG
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.skill_runtime.student_qa.regulations.routing import QuestionRouter
 from app.schemas import GRAPH_LED_MODES, ChatResponse, RetrievalMode
-from app.core.settings import ROOT as PROJECT_ROOT, AppSettings
+from app.core.paths import CORPUS, PACKAGED
+from app.core.settings import AppSettings
 from app.contracts.regulations import RegulationSearchInput
 from app.skill_runtime.student_qa.regulations import RegulationsSearchTool
 from app.core.pii import redact_user_text
@@ -136,9 +137,10 @@ class StudentAdvisoryService:
             self.linear, config.embedding_index_path, enabled=config.embedding_hybrid_enabled,
             rrf_k=config.embedding_rrf_k, model_dir=config.embedding_model_dir,
             # Only the real corpus may rebuild the shared index file; a service over another folder
-            # (tests, experiments) must never overwrite it, and falls back to BM25 instead.
-            auto_build=(config.input_dir.resolve() == (PROJECT_ROOT / "input").resolve()
-                        and config.embedding_index_path.resolve().is_relative_to(PROJECT_ROOT.resolve())),
+            # (tests, experiments) must never overwrite it, and falls back to BM25 instead. The packaged app
+            # never builds it either: its index comes with the regulations.
+            auto_build=(not PACKAGED and config.input_dir.resolve() == (CORPUS / "input").resolve()
+                        and config.embedding_index_path.resolve().is_relative_to(CORPUS.resolve())),
         )
         self.graph = MicrosoftGraphRAGAdapter(config.root, config.output_dir, config.graph_enabled,
                                               global_enabled=config.graph_global_enabled,

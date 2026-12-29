@@ -20,7 +20,7 @@ MAIL = Outgoing(ACCOUNT, "dat.nguyenquoc@hust.edu.vn", "[Rút học phần] 1 �
 
 @pytest.fixture
 def gmail(monkeypatch, tmp_path):
-    monkeypatch.setattr(mail_providers, "ROOT", tmp_path)
+    monkeypatch.setattr(mail_providers, "HOME", tmp_path)
     monkeypatch.setattr(mail_providers.Gmail, "client", lambda self: {"client_id": "c", "client_secret": "s"})
     provider = mail_providers.get("gmail")
     local_secrets.save(provider.token_file, {"refresh_token": "R", "access_token": "A", "expires_at": 9e12, "account": ACCOUNT})
