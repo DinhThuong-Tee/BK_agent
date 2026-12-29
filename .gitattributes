@@ -1,0 +1,2 @@
+# Golden được so từng byte: luôn giữ LF, kể cả khi core.autocrlf bật.
+tests/golden/* text eol=lf
