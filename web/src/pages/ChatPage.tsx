@@ -111,7 +111,7 @@ export function ChatPage() {
   const [sessionsNext, setSessionsNext] = useState<number | null>(null);  // offset of the next page, null: none
   const [loadingMore, setLoadingMore] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
-  const [healthText, setHealthText] = useState<{ text: string; hint?: string; error?: boolean; documents?: number }>({ text: "Đang kiểm tra hệ thống…" });
+  const [healthText, setHealthText] = useState<{ text: string; hint?: string; error?: boolean; documents?: number; search?: boolean }>({ text: "Đang kiểm tra hệ thống…" });
   // Google Calendar on the home card: shown once connected, and still shown when its session expired; never connected → hidden.
   const [google, setGoogle] = useState<{ connected: boolean; expired?: boolean } | null>(null);
   const [modelStatus, setModelStatus] = useState<Readiness | null>(null);  // read by the home page's ModelHint
@@ -365,7 +365,7 @@ export function ChatPage() {
   useEffect(() => {
     refreshSessions();
     health().then(data => setHealthText(data.documents
-      ? { text: `Sẵn sàng · ${count.format(data.documents)} đoạn quy chế`, documents: data.documents }
+      ? { text: `Sẵn sàng · ${count.format(data.documents)} đoạn quy chế`, documents: data.documents, search: data.search_model }
       : { text: "Chưa có dữ liệu quy chế", error: true, documents: 0 }))
       .catch(() => setHealthText({ text: "Mất kết nối", hint: "Không kết nối được tới BK-Agent trên máy", error: true }));
     // check=true as on the connections page: an old session is refreshed now, so a dead one shows as expired.
@@ -529,6 +529,9 @@ export function ChatPage() {
           <li className={healthText.error ? "bad" : healthText.documents ? "good" : ""}>
             <span>Tài liệu quy chế</span><b>{healthText.documents ? "sẵn sàng" : healthText.documents === 0 ? "chưa có dữ liệu" : healthText.error ? "mất kết nối" : "đang kiểm tra…"}</b>
           </li>
+          {healthText.search === false && (  // questions are searched by their words alone until it is downloaded
+            <li className="bad"><span>Mô hình tìm kiếm</span><b><a href="/welcome">chưa có</a></b></li>
+          )}
           {modelStatus?.router && (
             <li className={modelStatus.ready ? "good" : "bad"}>
               <span>Model trả lời</span>

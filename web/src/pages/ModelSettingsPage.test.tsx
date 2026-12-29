@@ -26,6 +26,7 @@ function server(routes: Record<string, unknown> = {}) {
       return value instanceof Response ? value : new Response(JSON.stringify(value));
     }
     if (key === "GET /v1/models/settings") return new Response(JSON.stringify(STATE));
+    if (key === "GET /v1/models/presets") return new Response("[]");  // setup/setup.test.tsx
     if (init?.method === "POST") return new Response(JSON.stringify(STATE));
     return new Response('{"phase": "idle", "message": "", "percent": null}');
   });
@@ -102,6 +103,22 @@ describe("ModelSettingsPage", () => {
       options: { temperature: 0.7, reasoning_effort: "high", thinking: "disabled" } }));
   });
 
+  it("keeps and changes «chờ khi hết lượt» of a free model", async () => {
+    const free = model("gemini", "llm", "gemini-helium", { options: { max_tokens: 8000, wait_for_quota: true } });
+    const state = { ...STATE, models: [free] };
+    const calls = server({ "GET /v1/models/settings": state, "POST /v1/models/items/gemini": state });
+    render(<ModelSettingsPage />);
+    const row = await screen.findByRole("article", { name: "gemini-helium" });
+    fireEvent.click(within(row).getByRole("button", { name: "Nâng cao" }));
+    const waits = within(row).getByRole("checkbox", { name: /Hết lượt miễn phí thì chờ/ }) as HTMLInputElement;
+    expect(waits.checked).toBe(true);
+    fireEvent.click(within(row).getByRole("button", { name: "Lưu nâng cao" }));
+    await waitFor(() => expect(calls.at(-1)!.body).toEqual({ options: { max_tokens: 8000, wait_for_quota: true } }));
+    fireEvent.click(waits);
+    fireEvent.click(within(row).getByRole("button", { name: "Lưu nâng cao" }));
+    await waitFor(() => expect(calls.at(-1)!.body).toEqual({ options: { max_tokens: 8000 } }));
+  });
+
   it("removes a model after a confirm", async () => {
     const calls = server();
     render(<ModelSettingsPage />);
@@ -127,6 +144,12 @@ describe("Ollama trên máy này", () => {
     fireEvent.click(within(card).getByRole("button", { name: "Tải về Ollama" }));
     await waitFor(() => expect(calls.filter(call => call.url === "/v1/models/ollama/setup" && call.body !== undefined))
       .toEqual([{ url: "/v1/models/ollama/setup", body: {} }]));
+  });
+
+  it("says beside the button that this computer is too weak", async () => {
+    server({ "GET /v1/models/settings": { ...EMPTY, ollama: { state: "missing", models: [], machine: { level: "no", why: "Máy này không có card đồ họa rời." } } } });
+    render(<ModelSettingsPage />);
+    expect((await screen.findByRole("region", { name: "Ollama trên máy này" })).textContent).toContain("Máy này không có card đồ họa rời.");
   });
 
   it("says Ollama is ready when it is", async () => {

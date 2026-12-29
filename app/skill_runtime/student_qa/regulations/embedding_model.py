@@ -85,6 +85,10 @@ class LocalE5Embedding:
             self._tokenizer = tokenizer
             self._session = session
 
+    def retry_now(self) -> None:
+        """Its files have just been put in place."""
+        self._failed_at = None
+
     def token_count(self, text: str) -> int:
         """Count tokens before truncation, including special tokens and E5 prefix."""
         from tokenizers import Tokenizer

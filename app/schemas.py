@@ -458,3 +458,4 @@ class HealthResponse(BaseModel):
     status: str
     documents: int
     graphrag_ready: bool
+    search_model: bool  # False: questions are searched by their words alone (app/skill_runtime/student_qa/search_model.py)

@@ -3,6 +3,9 @@
 ``address`` and ``mcp_address`` are where it really listens (app/core/address.py): a page open on
 http://bk-agent.localhost cannot tell from its own address, and an agent outside the app is given these. ``packaged`` is
 False for the app run from the repo, which has no version of its own (app/core/paths.py).
+
+The packaged app opens on /welcome (a model, the search model, Google Calendar) until the student leaves that page with its
+button; the file ``WELCOMED`` remembers it.
 """
 from __future__ import annotations
 
@@ -10,9 +13,10 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from app.core import address, paths
-from app.core.http_guard import require_loopback_origin
+from app.core.http_guard import require_local_json, require_loopback_origin
 
 router = APIRouter(prefix="/v1/app", tags=["app"])
+WELCOMED = paths.HOME / "data" / "welcomed"
 
 
 class About(BaseModel):
@@ -27,3 +31,13 @@ class About(BaseModel):
 def about() -> About:
     return About(packaged=paths.PACKAGED, version=paths.APP_VERSION, corpus=paths.CORPUS_VERSION,
                  address=address.app_url(), mcp_address=address.mcp_url())
+
+
+def starts_on_welcome() -> bool:
+    return paths.PACKAGED and not WELCOMED.exists()
+
+
+@router.post("/welcomed", dependencies=[Depends(require_local_json)], status_code=204)
+def leave_welcome() -> None:
+    WELCOMED.parent.mkdir(parents=True, exist_ok=True)
+    WELCOMED.touch()

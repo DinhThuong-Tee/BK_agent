@@ -13,6 +13,7 @@ const ConnectionsPage = lazy(() => import("./pages/ConnectionsPage").then(m => (
 const GoogleSetupPage = lazy(() => import("./pages/GoogleSetupPage").then(m => ({ default: m.GoogleSetupPage })));
 const ModelSettingsPage = lazy(() => import("./pages/ModelSettingsPage").then(m => ({ default: m.ModelSettingsPage })));
 const PersonalizationPage = lazy(() => import("./pages/PersonalizationPage").then(m => ({ default: m.PersonalizationPage })));
+const WelcomePage = lazy(() => import("./pages/WelcomePage").then(m => ({ default: m.WelcomePage })));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage").then(m => ({ default: m.ProjectsPage })));
 const ProjectHomePage = lazy(() => import("./pages/ProjectHomePage").then(m => ({ default: m.ProjectHomePage })));
 
@@ -45,6 +46,7 @@ function Pages() {
   return (
       <Routes key={location.key}>
         <Route path="/" element={<ChatPage />} />
+        <Route path="/welcome" element={<WelcomePage />} />
         <Route path="/skills" element={<SkillsPage />} />
         <Route path="/mcp" element={<McpPage />} />
         <Route path="/connections" element={<ConnectionsPage />} />

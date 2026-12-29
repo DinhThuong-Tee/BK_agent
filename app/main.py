@@ -32,6 +32,7 @@ from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as m
 from app.core.persona import personalization_routes
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from app.skill_runtime.student_qa.retrieval import sources as source_routes
+from app.skill_runtime.student_qa import search_model
 from app.skill_runtime.timetable_lookup import guest_reads as timetable_guest_reads
 from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_routes
 
@@ -51,6 +52,7 @@ async def lifespan(app):
     # The vector index (rebuilt if input/ changed) and model load in the background, so the
     # server answers at once and the first question does not pay for loading them.
     threading.Thread(target=service.warm, name="student-qa-warm", daemon=True).start()
+    search_model.on_startup()  # goes on with a download the student asked for before the app was closed
     # Ollama starts with the app when it is in data/ollama; it is only ever downloaded from Cài đặt model.
     threading.Thread(target=ollama_setup.on_startup, name="ollama-start", daemon=True).start()
     try:
@@ -73,6 +75,7 @@ app.include_router(personalization_routes.router)
 app.include_router(memory_routes.router)
 app.include_router(retrieval_api.router)
 app.include_router(source_routes.router)
+app.include_router(search_model.router)
 app.include_router(student_requests_router)
 app.include_router(chat_routes)
 app.include_router(project_routes.router)

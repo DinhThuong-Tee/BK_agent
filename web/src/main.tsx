@@ -19,6 +19,8 @@ import "./chat/chat.css";
 import "./styles/bk-ui.css";
 // Phần thêm (bước có thời gian, thẻ duyệt, Ctrl+K, «Hôm nay», Nguồn ghim, cỡ chữ): sau bk-ui.css để đè lên nó.
 import "./styles/bk-extras.css";
+// Danh sách nơi cung cấp model và màn hình lần đầu: dùng lại các lớp .model-* ở trên.
+import "./styles/setup.css";
 
 installDesktopLinks();  // no-op outside the BK-Agent desktop window
 

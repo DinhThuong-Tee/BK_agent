@@ -14,11 +14,12 @@ from pydantic import BaseModel, ConfigDict, Field
 from app import chat_store
 from app.core.models import client as routed_client
 from app.core.models import router as model_router
+from app.core.models import machine, presets
 from app.core.models import ollama as ollama_setup
 from app.core.http_guard import require_local_json, require_loopback_origin
 
 router = APIRouter(prefix="/v1/models", tags=["models"])
-MODEL_ID = r"^[A-Za-z0-9._:/@+-]{1,200}$"
+MODEL_ID = r"^[A-Za-z0-9._:/@~+-]{1,200}$"  # "~": OpenRouter's names for the latest model of a family
 ModelType = Literal["llm", "embedding", "ocr"]
 
 
@@ -31,6 +32,7 @@ class Options(BaseModel):
     reasoning_effort: Literal["low", "medium", "high"] | None = None
     thinking: Literal["auto", "enabled", "disabled"] | None = None
     timeout_seconds: float | None = Field(default=None, ge=5, le=600)
+    wait_for_quota: bool | None = None
 
 
 def _item(item: model_router.Model) -> dict:
@@ -44,7 +46,7 @@ def _state() -> dict:
     return {"active": model_router.active(), "models": [_item(item) for item in model_router.models(settings)],
             "default": settings["default"], "tasks": settings["tasks"], "task_labels": model_router.TASK_LABELS,
             "using": model_router.summary(settings),
-            "ollama": {**model_router.ollama_state(refresh=True), "setup": ollama_setup.state()}}
+            "ollama": {**model_router.ollama_state(refresh=True), "setup": ollama_setup.state(), "machine": machine.advice(machine.look())}}
 
 
 def _known(model_id: str) -> None:
@@ -172,6 +174,66 @@ def test_model(payload: TestRequest) -> dict:
         raise HTTPException(422, "Cần Base URL.")
     key = (payload.api_key or "").strip() or (model_router.key_for(saved) if saved else None)
     return routed_client.test_endpoint(base, key, payload.model_id or (saved.model_id if saved else None))
+
+
+# --- ready cards: the student only pastes a key (app/core/models/presets.py) -----------------------------------------
+
+class PresetLink(BaseModel):
+    text: str
+    url: str
+
+
+class PresetCard(BaseModel):
+    id: str
+    name: str
+    free: bool
+    recommended: bool
+    price: str
+    limits: str
+    privacy: str
+    steps: list[str]
+    key_url: str
+    links: list[PresetLink]
+    key_hint: str | None  # the saved key's last characters; None: no key yet
+    in_use: bool  # its model is the default one
+
+
+@router.get("/presets", dependencies=[Depends(require_loopback_origin)])
+def list_presets() -> list[PresetCard]:
+    default = model_router.load_settings()["default"]
+    cards = []
+    for preset in presets.PRESETS:
+        found = presets.saved(preset)
+        cards.append(PresetCard(
+            id=preset.id, name=preset.name, free=preset.free, recommended=preset.id == presets.RECOMMENDED, price=preset.price,
+            limits=preset.limits, privacy=preset.privacy, steps=list(preset.steps), key_url=preset.key_url,
+            links=[PresetLink(text=text, url=url) for text, url in preset.links],
+            key_hint=model_router.key_hint(found) if found else None, in_use=bool(found) and found.id == default))
+    return cards
+
+
+class PresetKey(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    api_key: str = Field(min_length=8, max_length=500)
+
+
+class PresetSaved(BaseModel):
+    ready: bool  # False: the key is right and saved, but cannot answer yet (no money, the day's calls used up)
+    message: str
+
+
+@router.post("/presets/{preset_id}", dependencies=[Depends(require_local_json)])
+def connect_preset(preset_id: str, payload: PresetKey) -> PresetSaved:
+    """«Lưu và dùng»: the key is tried with one very short question, saved, and its model becomes the default."""
+    try:
+        preset = presets.get(preset_id)
+    except KeyError:
+        raise HTTPException(404, "Không có nhà cung cấp này.") from None
+    try:
+        item, problem = presets.connect(preset, payload.api_key.strip())
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
+    return PresetSaved(ready=not problem, message=problem or f"{item.label} trả lời được ({item.model_id}) và là model mặc định.")
 
 
 # --- Ollama, the built-in default (app/core/models/ollama.py) --------------------------------------------------------

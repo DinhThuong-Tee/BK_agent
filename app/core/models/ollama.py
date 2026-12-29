@@ -54,6 +54,9 @@ NETWORK_BLOCKED = ("Không tải được model: mạng của bạn không kết
                    "ứng dụng 1.1.1.1 (WARP) rồi bấm lại; phần đã tải được giữ lại.")
 NEEDED_FREE_BYTES = 8 * 1024**3  # a 7B model is about 4.7 GB; keep room for the unpacking
 START_WAIT_SECONDS = 60
+# A decision sends about 15,000 tokens as Qwen counts them (50,000 characters, 2026-12-29), then what the tools found and
+# 2,000 for the answer. Every 1,000 tokens cost a 7B model about 57 MB of memory.
+CONTEXT_TOKENS = 24_576
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 _lock = threading.Lock()
@@ -242,14 +245,15 @@ def launch_env() -> dict:
     """Ollama listens where the app looks for it: OLLAMA_HOST (Ollama's own variable) from ``OLLAMA_BASE``; its
     models stay in the app's folder (OLLAMA_MODELS), and so does the rest of its "~/.ollama" (its key pair and cache,
     always under the user's home): its home is data/ollama, so they are in data/ollama/.ollama (chủ dự án,
-    2026-12-09)."""
+    2026-12-09). OLLAMA_CONTEXT_LENGTH: without it a model keeps 4,096 tokens on a card under 24 GB, and Ollama silently cuts
+    the beginning of a decision's prompt."""
     from urllib.parse import urlsplit
 
     parts = urlsplit(model_router.OLLAMA_BASE)
     host = f"[{parts.hostname}]" if ":" in (parts.hostname or "") else parts.hostname
     home = str(model_router.OLLAMA_HOME)
     return {**os.environ, "OLLAMA_HOST": f"{host}:{parts.port or 11434}", "OLLAMA_MODELS": str(model_router.OLLAMA_MODELS),
-            "USERPROFILE": home, "HOME": home}
+            "USERPROFILE": home, "HOME": home, "OLLAMA_CONTEXT_LENGTH": os.getenv("OLLAMA_CONTEXT_LENGTH") or str(CONTEXT_TOKENS)}
 
 
 def wait_until_running(seconds: float = START_WAIT_SECONDS, step: float = 1.0) -> dict:
@@ -340,6 +344,11 @@ def is_cloud_model(model_id: str) -> bool:
     return model_id.rsplit(":", 1)[-1].endswith("cloud")
 
 
+def here(item) -> bool:
+    """``item`` is a model that runs on this computer, on the app's Ollama."""
+    return serves(item.base_url) and not is_cloud_model(item.model_id)
+
+
 def pulled(model_id: str, names: list[str]) -> bool:
     """Ollama lists names with a tag; a model id without one means ``:latest``."""
     return model_id in names or (":" not in model_id and f"{model_id}:latest" in names)
@@ -347,7 +356,7 @@ def pulled(model_id: str, names: list[str]) -> bool:
 
 def usable(item) -> bool:
     """A model on this Ollama answers only while Ollama runs and has pulled it (30 s cache); any other model: True."""
-    if not serves(item.base_url) or is_cloud_model(item.model_id):
+    if not here(item):
         return True
     found = model_router.ollama_state()
     return found["state"] == "ready" and pulled(item.model_id, found.get("models", []))
@@ -356,7 +365,7 @@ def usable(item) -> bool:
 def on_this_computer(task: str, settings: dict | None = None) -> bool:
     """The first model of ``task`` is a model on this Ollama that runs here (not a cloud model)."""
     found = model_router.chain(task, settings)
-    return bool(found) and serves(found[0].base_url) and not is_cloud_model(found[0].model_id)
+    return bool(found) and here(found[0])
 
 
 def on_startup() -> None:

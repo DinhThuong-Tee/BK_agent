@@ -1,4 +1,4 @@
-// Cài đặt model (owner, 2026-11-30; docs/model_settings.md): the default model, a model for each task, the list of
+// Cài đặt model (owner, 2026-11-30; docs/model_settings.md): the ready providers, the default model, a model for each task, the list of
 // models by type (LLM, OCR) with an on/off switch, «Thêm model» (a modal: type, name, model ID, base URL,
 // API key) and «Nâng cao» per model (temperature, top_p, max tokens, reasoning effort, thinking, timeout). Ollama on
 // this computer is the built-in default, installed at the first start. Keys are sent once and never come back
@@ -11,11 +11,13 @@ import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { askConfirm } from "../layout/popup";
 import { busyClass } from "../layout/shimmer";
+import { ProviderList } from "../setup/Providers";
 
 export type ModelType = "llm" | "embedding" | "ocr";
 export type Options = {
   temperature?: number; top_p?: number; max_tokens?: number;
   reasoning_effort?: "low" | "medium" | "high"; thinking?: "auto" | "enabled" | "disabled"; timeout_seconds?: number;
+  wait_for_quota?: boolean;
 };
 export type Model = {
   id: string; type: ModelType; name: string; model_id: string; base_url: string; enabled: boolean; local: boolean;
@@ -25,7 +27,7 @@ type Task = "agent" | "answer" | "ocr";
 export type ModelState = {
   active: boolean; models: Model[]; default: string | null; tasks: Record<Task, string | null>;
   task_labels: Record<Task, string>; using: Record<Task, string | null>;
-  ollama?: Ollama & { setup?: { phase: string } };
+  ollama?: Ollama & { setup?: { phase: string }; machine?: { level: string; why: string } };
 };
 type Tested = { ok: boolean; message: string; models: string[]; missing?: boolean };
 
@@ -166,6 +168,7 @@ const numberOrUndefined = (text: string) => (text.trim() === "" ? undefined : Nu
 
 export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (options: Options) => Promise<boolean> }) {
   const [form, setForm] = useState<Record<string, string>>({});
+  const [waits, setWaits] = useState(false);
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     const own = model.options;
@@ -174,6 +177,7 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
       max_tokens: own.max_tokens?.toString() ?? "", timeout_seconds: own.timeout_seconds?.toString() ?? "",
       reasoning_effort: own.reasoning_effort ?? "", thinking: own.thinking ?? "auto",
     });
+    setWaits(own.wait_for_quota ?? false);
   }, [model]);
   const set = (key: string) => (event: { target: { value: string } }) => { setSaved(false); setForm(current => ({ ...current, [key]: event.target.value })); };
   const submit = async (event: FormEvent) => {
@@ -183,6 +187,7 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
       max_tokens: numberOrUndefined(form.max_tokens), timeout_seconds: numberOrUndefined(form.timeout_seconds),
       reasoning_effort: (form.reasoning_effort || undefined) as Options["reasoning_effort"],
       thinking: (form.thinking === "auto" ? undefined : form.thinking) as Options["thinking"],
+      wait_for_quota: waits || undefined,
     };
     setSaved(await onSave(options));
   };
@@ -211,6 +216,10 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
                   options={[{ value: "auto", label: "Tự động (tắt với DeepSeek)" }, { value: "enabled", label: "Bật" }, { value: "disabled", label: "Tắt" }]} />
         </div>
       </div>
+      <label className="model-check">
+        <input type="checkbox" checked={waits} onChange={event => { setSaved(false); setWaits(event.target.checked); }} />
+        <span>Hết lượt miễn phí thì chờ rồi thử lại<small>Dành cho gói giới hạn số lượt mỗi phút; chờ tối đa khoảng 1 phút.</small></span>
+      </label>
       <div className="model-inline">
         <button type="submit" className="mbtn primary">Lưu nâng cao</button>
         {saved && <span className="model-small" role="status">Đã lưu.</span>}
@@ -302,11 +311,18 @@ export function ModelSettingsPage() {
             )}
             {message && <p className="model-alert" role="alert">{message}</p>}
 
+            <section className="model-card" aria-labelledby="quick-title">
+              <h2 id="quick-title">Thêm nhanh</h2>
+              <p className="model-small">Chọn một nơi rồi dán key: app thử key và đặt làm model mặc định. Nơi khác thì bấm «+ Thêm model» ở dưới.</p>
+              <ProviderList onSaved={() => void load()} />
+            </section>
+
             <section className="model-card" aria-labelledby="ollama-title">
               <h2 id="ollama-title">Ollama trên máy này</h2>
               <p className="model-small">Chạy model AI ngay trên máy: không cần key, dữ liệu không rời máy. Chỉ tải khi bạn bấm:
                 khoảng 6,5 GB (Ollama 1,7 GB và model Qwen2.5 7B 4,7 GB), lưu trong thư mục của BK-Agent; Ollama chạy cùng app
                 và tắt khi tắt app.</p>
+              {state.ollama?.machine && state.ollama.state !== "ready" && <p className="model-small model-error">{state.ollama.machine.why}</p>}
               <OllamaSetup ollama={state.ollama ?? null} onDone={() => { void load(); }} />
             </section>
 

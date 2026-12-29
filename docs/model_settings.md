@@ -53,7 +53,7 @@ Model được dùng là model đầu tiên đang bật theo thứ tự (`model_
 2. model của việc đó;
 3. model mặc định.
 
-**Model lỗi thì dừng, không có dự phòng** (chủ dự án, 02/12/2026). Chỉ gọi đúng một model. Lỗi có thể tự hết (429, quá thời gian, mất kết nối, 408, 5xx, trả về rỗng) thì gọi lại **chính model đó** đúng một lần sau 1 giây, hoặc theo `Retry-After` khi không quá 5 giây (chủ dự án, 19/12/2026); key sai, hết tiền, sai model ID, câu trả lời bị cắt vì hết token, hay câu trả lời đang hiện dở thì không gọi lại. Nếu vẫn lỗi (429/hết lượt, 402, quá thời gian, mất kết nối, key bị từ chối, model ID không có, mã lỗi khác), trả về rỗng, hoặc câu trả lời JSON bị cắt vì hết token, thì `RoutedClient` (`app/core/models/client.py`) ném `model_router.ModelFailed`:
+**Model lỗi thì dừng, không có dự phòng** (chủ dự án, 02/12/2026). Chỉ gọi đúng một model. Lỗi có thể tự hết (429, quá thời gian, mất kết nối, 408, 5xx, trả về rỗng) thì gọi lại **chính model đó** đúng một lần sau 1 giây, hoặc theo `Retry-After` khi không quá 5 giây (chủ dự án, 19/12/2026); key sai, hết tiền, sai model ID, hết lượt của cả ngày, câu trả lời bị cắt vì hết token, hay câu trả lời đang hiện dở thì không gọi lại. Model bật «Hết lượt miễn phí thì chờ rồi thử lại» được chờ lâu hơn (mục «Chờ lượt miễn phí»). Nếu vẫn lỗi (429/hết lượt, 402, quá thời gian, mất kết nối, key bị từ chối, model ID không có, mã lỗi khác), trả về rỗng, hoặc câu trả lời JSON bị cắt vì hết token, thì `RoutedClient` (`app/core/models/client.py`) ném `model_router.ModelFailed`:
 
 - không thử model kế tiếp (kể cả model mặc định);
 - không dùng các đường thay thế không cần model: trích nguyên văn đoạn quy chế, hiểu yêu cầu bằng luật trong code, bỏ qua skill mở rộng rồi trả lời quy chế khi bộ chọn skill lỗi;
@@ -74,15 +74,44 @@ Mỗi model có các tùy chọn sau. Ô để trống thì dùng giá trị c�
 | Temperature (0–2), Top P (0–1), Max tokens | thay giá trị của chỗ gọi |
 | Reasoning effort (thấp/vừa/cao) | `reasoning_effort` |
 | Thinking | Tự động: model DeepSeek gửi `thinking: disabled`, như đường `.env` cũ. Bật/Tắt: gửi `extra_body.thinking.type` |
-| Thời gian chờ (5–600 giây) | timeout của lần gọi |
+| Thời gian chờ (5–600 giây) | timeout của lần gọi. Để trống thì 60 giây; model chạy trên máy được 600 giây (`client.LOCAL_TIMEOUT`) |
+| Hết lượt miễn phí thì chờ rồi thử lại | không gửi đi, xem mục «Chờ lượt miễn phí» |
+
+## Thêm nhanh
+
+Thẻ dựng sẵn cho người mới (bước 8d, 2026-12-29): sinh viên chọn một nơi, đọc giá, giới hạn và dữ liệu đi đâu, rồi chỉ dán key. Thẻ có ở màn hình lần đầu và ở đầu trang Cài đặt model (`app/core/models/presets.py`, `web/src/setup/Providers.tsx`).
+
+| Thẻ | Model, thử theo thứ tự này | Giá và giới hạn | Dữ liệu |
+|---|---|---|---|
+| Gemini | `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` | miễn phí; Google không công bố số lượt của từng model | Google dùng nội dung để cải tiến sản phẩm, có thể có người đọc, và yêu cầu không gửi thông tin cá nhân |
+| DeepSeek | `deepseek-flash`, `deepseek-v4-flash` | trả phí, ước tính 100–300 đồng mỗi câu | lưu ở Trung Quốc |
+| OpenRouter | `~z-ai/glm-latest:free`, `z-ai/glm-5.3:free`, `google/gemma-4-31b-it:free`, `openrouter/free` | miễn phí, 50 lượt gọi mỗi ngày | tùy nơi chạy model |
+
+- Thẻ khuyên dùng đang là Gemini (`presets.RECOMMENDED`), chờ chủ dự án chốt (C1 trong [packaging_plan.md](packaging_plan.md)).
+- Giá, giới hạn, tuổi và cách dùng dữ liệu đọc trên trang chính thức của từng nơi vào ngày ghi ở `presets.CHECKED`. Các trang đó đổi không báo trước, nên thẻ có link tới chúng; xem lại trước mỗi lần phát hành.
+- Groq không có thẻ: gói miễn phí cho 8.000 token mỗi phút, ít hơn một quyết định của agent (khoảng 15.000).
+- Chưa thử Gemini và OpenRouter bằng key thật.
+
+Bấm «Lưu và dùng» thì `presets.connect` làm lần lượt:
+
+1. Hỏi model đầu tiên một câu rất ngắn, tính là một lượt gọi của key. Chỉ liệt kê model thì chưa đủ: DeepSeek vẫn liệt kê khi tài khoản chưa có tiền, OpenRouter liệt kê với key bất kỳ.
+2. Model đó không còn, hoặc key không có lượt miễn phí nào cho nó, thì thử model kế tiếp.
+3. Trả lời được thì lưu key và đặt model đó làm mặc định. Key đúng nhưng chưa dùng được ngay (hết lượt, chưa nạp tiền) thì vẫn lưu và nói còn thiếu gì. Key sai hoặc mất mạng thì không lưu gì.
+4. Nơi đó đã có model từ trước thì sửa đúng model đó, giữ model ID và các tùy chọn sinh viên đã đặt.
+
+### Chờ lượt miễn phí
+
+Gói miễn phí giới hạn số lượt mỗi phút, mà một câu hỏi cần vài lượt gọi. Model bật «Hết lượt miễn phí thì chờ rồi thử lại» (`wait_for_quota`; hai thẻ miễn phí bật sẵn, model khác tắt) gặp 429 thì chờ theo thời gian nơi đó báo, rồi gọi lại chính model đó một lần. Không báo thời gian thì chờ 30 giây; báo quá 65 giây thì dừng luôn. Trong lúc chờ, chat hiện «Chờ lượt miễn phí của …» và nút Dừng có tác dụng ngay. Hết lượt của cả ngày thì báo ngay, không chờ.
+
+Lượt chạy của agent cũng được dài hơn khi model của nó miễn phí (`runtime.limits`): 300 giây với model có `wait_for_quota`, 1.200 giây với model trên máy; model khác theo `AGENT_MAX_SECONDS` (120).
 
 ## Ollama chỉ tải khi sinh viên bấm
 
 App không bao giờ tự cài Ollama hay tự tải model (chủ dự án, 2026-12-09).
 
-**Lần mở app đầu tiên** của một bản cài mới (chưa có `data/model-settings.json`): danh sách model trống, chưa có model mặc định. Trang chat hiện gợi ý `ModelHint`: «Chưa có model AI để trả lời», mời vào Cài đặt model để thêm key API của một model, hoặc tải Ollama về máy. Lệnh `/` và nhắc lịch vẫn dùng được.
+**Lần mở app đầu tiên** của một bản cài mới (chưa có `data/model-settings.json`): danh sách model trống, chưa có model mặc định. Bản đóng gói mở màn hình lần đầu trước (mục «Màn hình lần đầu»). Trang chat hiện gợi ý `ModelHint`: «Chưa có model AI để trả lời», mời vào Cài đặt model để thêm key API của một model, hoặc tải Ollama về máy. Lệnh `/` và nhắc lịch vẫn dùng được.
 
-**«Tải về Ollama»** nằm ở mục «Ollama trên máy này» của trang Cài đặt model (`POST /v1/models/ollama/setup`, `ollama_setup.start`). Bấm nút thì app chạy nền:
+**«Tải về Ollama»** nằm ở mục «Ollama trên máy này» của trang Cài đặt model và của màn hình lần đầu (`POST /v1/models/ollama/setup`, `ollama_setup.start`). Bấm nút thì app chạy nền:
 
 1. Tải bản standalone `ollama-windows-amd64.zip` (khoảng 1,7 GB) từ ollama.com (chuyển sang release GitHub của Ollama), giải nén vào thư mục riêng, kiểm tra chữ ký số của `ollama.exe`, rồi mới chuyển vào `data/ollama`. Không cài gì cho Windows: không có cửa sổ, biểu tượng khay hay mục Start menu của Ollama.
 2. Mở Ollama và tải model `qwen2.5:7b` (khoảng 4,7 GB) vào `data/ollama/models`. Nếu máy chủ của Ollama bị chặn, app tải bản tương đương từ Hugging Face.
@@ -101,6 +130,48 @@ Trong lúc tải, mục đó (và gợi ý trong chat, khi Ollama là mặc đ�
 **Chế độ dev** (`MODEL_SOURCE=env`) không mở Ollama lúc khởi động.
 
 Sinh viên vẫn thêm được model khác và chọn làm mặc định. Model `ollama` tắt được. Khi có lần tải mới, `use_ollama_model` ghi model vừa tải vào mục `ollama`, và chỉ đặt Ollama làm mặc định nếu chưa có model mặc định.
+
+### Máy nào chạy được Ollama
+
+Tốc độ phụ thuộc vào việc đọc: một quyết định của agent gửi khoảng 50.000 ký tự, tức 14.000–15.000 token. App xem cấu hình máy (`app/core/models/machine.py`) và nói trước khi sinh viên tải 6,5 GB; nút tải vẫn bấm được ở mọi máy.
+
+| Bộ nhớ riêng của card đồ họa | App nói |
+|---|---|
+| từ 7,5 GB | đủ sức chạy model ngay trên máy |
+| 5,5–7,5 GB | chạy được nhưng chậm |
+| ít hơn, hoặc không có card rời | mỗi câu có thể mất trên 5 phút, nên dùng một model có key |
+
+Đo ngày 2026-12-29 trên máy i7-1270P, RAM 16 GB, không có card rời:
+
+| Model | Chạy trên | Đọc (token/giây) | Viết (token/giây) | Quyết định đầu tiên |
+|---|---|---|---|---|
+| `qwen2.5:7b` | CPU | 35 | 9,2 | ước tính 7 phút; model chiếm 6,2 GB RAM |
+| `qwen2.5:7b` | GPU tích hợp | 104 | không đo | ước tính 2–2,5 phút |
+| `qwen3.5:4b` | CPU | 63 | 13,3 | ước tính 4 phút; model chiếm 4,4 GB RAM |
+| `qwen3.5:4b` | GPU tích hợp | 116 | không đo | 138 giây, gọi đúng tool; RAM trống tụt còn 759 MB |
+
+Ollama mặc định bỏ qua GPU tích hợp; hai dòng GPU đo với `OLLAMA_IGPU_ENABLE=1`. Kết luận: máy không có card rời chưa dùng được Ollama, kể cả với model nhỏ hơn. Muốn dùng được thì phải rút gọn prompt (chỉ nạp tool của skill liên quan). Model mặc định vẫn là `qwen2.5:7b`, cho máy có card. Chưa đo trên máy có card rời.
+
+**Ngữ cảnh.** Với card dưới 24 GB, Ollama mặc định chỉ giữ 4.096 token và lặng lẽ cắt phần đầu prompt. App mở Ollama với `OLLAMA_CONTEXT_LENGTH` = 24.576 (`ollama.CONTEXT_TOKENS`), đủ cho một quyết định, kết quả của tool và câu trả lời. Chạy từ repo thì đổi được bằng biến cùng tên trong `.env`.
+
+## Màn hình lần đầu
+
+Bản đóng gói mở `/welcome` (`web/src/pages/WelcomePage.tsx`) cho tới khi sinh viên bấm nút ở chân trang; app nhớ bằng tệp `data/welcomed` (`app/core/about.py`). Chạy từ repo thì trang chủ mở như cũ, muốn xem thì vào thẳng địa chỉ `/welcome`. Trang có ba phần, phần nào cũng bỏ qua được và làm lại sau:
+
+1. **Model AI:** các thẻ «Thêm nhanh», và Ollama kèm lời nói về sức của máy.
+2. **Mô hình tìm kiếm quy chế:** nút tải E5 (mục dưới).
+3. **Google Calendar:** đăng nhập xong thì quay lại đúng trang này. Bản cài chưa có client Google thì dẫn sang trang kết nối.
+
+Chân trang nói còn thiếu gì. Bỏ qua hết thì app vẫn vào được; thẻ «Tình trạng hệ thống» ở trang chủ ghi phần nào chưa có, kèm link tới chỗ làm.
+
+## Mô hình tìm kiếm quy chế
+
+E5 (`multilingual-e5-small`, ONNX, 487 MB) không nằm trong bản đóng gói. App chỉ tải khi sinh viên bấm «Tải về» (`app/skill_runtime/student_qa/search_model.py`). Chưa có thì app tìm quy chế theo từ khóa (BM25).
+
+- **Nguồn:** Hugging Face, đúng revision và SHA-256 ghim trong code. Sai SHA-256 thì bỏ và tải lại; sai hai lần thì báo.
+- **Đứt mạng:** giữ phần đã tải (`*.part`), tự thử lại sau 5, 15, 30 rồi mỗi 60 giây cho tới khi có mạng. Đóng app giữa chừng thì lần mở sau tải tiếp (tệp `download.wanted`).
+- **«Tạm dừng»:** giữ phần đã tải và không tự tải tiếp nữa.
+- **Tải xong** thì dùng được ngay, không phải mở lại app.
 
 ## Embedding
 
@@ -137,10 +208,14 @@ Muốn dùng model embedding khác thì phải dựng lại chỉ mục vector c
 | `POST /items/{id}` | sửa model (tên, model ID, base URL, key, `clear_key`, bật/tắt, `options`) |
 | `POST /items/{id}/remove` | xóa model và key của nó |
 | `POST /default` | đặt model mặc định |
+| `GET /presets` | các thẻ «Thêm nhanh»: chữ trên thẻ, vài ký tự cuối của key đã lưu, đang dùng hay không |
+| `POST /presets/{id}` | thử key bằng một câu rất ngắn, lưu và đặt làm mặc định |
 | `POST /tasks` | đặt model cho từng việc |
 | `POST /test` | «Kiểm tra kết nối»: đọc `GET {base_url}/models` bằng key, không gọi model |
 | `GET` / `POST /ollama/setup` | tiến độ cài Ollama; cài lại |
 | `GET /choices?session_id=` | danh sách cho ô chọn model trong chat: các LLM đang bật, «Tự động» đang là model nào, lựa chọn của cuộc trò chuyện |
+
+Ngoài `/v1/models`: `GET /v1/search-model`, `POST /v1/search-model/download`, `POST /v1/search-model/pause` (E5) và `POST /v1/app/welcomed` (đã xong màn hình lần đầu).
 
 **Chọn model ngay trong chat** (chủ dự án chọn ngày 30/11/2026; `web/src/chat/ModelPicker.tsx`):
 
@@ -158,7 +233,8 @@ Không có lệnh chat để đổi model (lệnh này bỏ ngày 11/12/2026): c
 
 **Test:**
 
-- `tests/models/test_model_router.py`
-- `tests/models/test_ollama_setup.py`
+- `tests/models/test_model_router.py`, `test_ollama_setup.py`, `test_presets.py`, `test_preset_routes.py`, `test_quota.py`, `test_machine.py`
+- `tests/student_qa/test_search_model.py`, `tests/core/test_welcome.py`
+- `web/src/setup/setup.test.tsx`
 - `web/src/pages/ModelSettingsPage.test.tsx`
 - `web/src/chat/ModelHint.test.tsx`

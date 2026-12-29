@@ -26,6 +26,8 @@ from app.core.memory import context as memory_context
 from app.core.memory import store as memory_store
 from app.core.memory import tool as memory_tool
 from app.core.models import llm
+from app.core.models import ollama
+from app.core.models import router as model_router
 from app.core.tasks import memory as task_memory
 from app.core.tasks import intents as task_intents
 from app.core.tasks.advisory_memory import fresh_advisory
@@ -36,11 +38,21 @@ from app.core.tasks.intent_schema import Intent
 
 # Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
 MIN_DECISION_SECONDS = 5
+# Models that cost nothing take longer: one on this computer may read its first decision for minutes, one with
+# ``wait_for_quota`` waits for the calls of the next minute (about once in a run).
+LOCAL_RUN_SECONDS = 1200
+QUOTA_RUN_SECONDS = 300
 
 
 def limits() -> tuple[int, int]:
-    """(steps, seconds) of one run: AGENT_MAX_STEPS / AGENT_MAX_SECONDS."""
-    return settings.agent_max_steps, settings.agent_max_seconds
+    """(steps, seconds) of one run: AGENT_MAX_STEPS / AGENT_MAX_SECONDS, longer when the agent's model costs nothing."""
+    seconds = settings.agent_max_seconds
+    for model in model_router.chain("agent")[:1] if model_router.active() else []:
+        if ollama.here(model):
+            seconds = max(seconds, LOCAL_RUN_SECONDS)
+        elif model.options.get("wait_for_quota"):
+            seconds = max(seconds, QUOTA_RUN_SECONDS)
+    return settings.agent_max_steps, seconds
 
 
 def token_limit() -> int:

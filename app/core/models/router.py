@@ -19,7 +19,8 @@ A call that fails for a passing reason (429, timeout, network, 5xx, an empty rep
 
 Advanced options per model (``options``): temperature, top_p, max_tokens, reasoning_effort, thinking, timeout. A set
 value replaces what the call site asked for; ``thinking`` "auto" keeps the old rule (DeepSeek models get
-``thinking: disabled``).
+``thinking: disabled``). ``wait_for_quota`` is about the retry: a model with few free calls a minute makes the student wait
+for the next minute's instead of failing the turn (the free cards of ``presets`` set it).
 
 Ollama on this computer is offered, never installed by itself (chủ dự án, 2026-12-09): a fresh install has no model,
 and the chat asks the student to add a model with a key or to press «Tải về Ollama» in Cài đặt model. That download
@@ -34,6 +35,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import secrets
 import threading
 import time
@@ -56,7 +58,7 @@ TASK_LABELS = {"agent": "Agent: phân tích yêu cầu, tác vụ, dự án",
                "answer": "Trả lời câu hỏi quy chế",
                "ocr": "Đọc ảnh (OCR)"}
 TASK_TYPE = {"agent": "llm", "answer": "llm", "ocr": "ocr"}
-OPTION_KEYS = ("temperature", "top_p", "max_tokens", "reasoning_effort", "thinking", "timeout_seconds")
+OPTION_KEYS = ("temperature", "top_p", "max_tokens", "reasoning_effort", "thinking", "timeout_seconds", "wait_for_quota")
 DEFAULT_TIMEOUT = 60.0
 NO_MODEL = ("Chưa có model nào dùng được nên mình đã dừng và chưa thực hiện gì cho yêu cầu này. "
             "Mở [Cài đặt model](/settings/models) để thêm hoặc bật một model và chọn làm mặc định.")
@@ -119,13 +121,50 @@ class ModelFailed(progress.Stopped):
         self.message = message
 
 
+@dataclass(frozen=True)
+class Quota:
+    """What a 429 says: ``wait`` seconds until the next call may pass (None: it does not say), ``day``: the day's calls are
+    used up, ``none``: this key has no free call of this model at all."""
+    words: str
+    wait: float | None = None
+    day: bool = False
+    none: bool = False
+
+
+def quota(error: BaseException) -> Quota:
+    """A 429 in the words of Gemini (the error's details), of OpenRouter (its message, X-RateLimit-Reset) or with a plain
+    Retry-After."""
+    response = getattr(error, "response", None)
+    try:
+        text, headers = response.text, response.headers
+    except Exception:  # noqa: BLE001 - an error made without a response, or one whose body was not read
+        text, headers = "", {}
+    text = f"{text} {error}"
+    if re.search(r"limit:\s*0\b", text):
+        return Quota("gói miễn phí của key này không có lượt nào cho model này", none=True)
+    wait = None
+    told = re.search(r'retry(?:Delay"?\s*:\s*"?| (?:in|after) )([\d.]+)\s*s', text, re.IGNORECASE)
+    try:
+        if headers.get("retry-after"):
+            wait = float(headers["retry-after"])
+        elif told:
+            wait = float(told[1])
+        elif headers.get("x-ratelimit-reset"):  # milliseconds since 1970
+            wait = max(0.0, float(headers["x-ratelimit-reset"]) / 1000 - time.time())
+    except ValueError:
+        pass  # a date, or not a number
+    if re.search(r"per.?day|daily", text, re.IGNORECASE):
+        return Quota("đã hết lượt gọi của hôm nay (429); đợi hôm sau hoặc dùng model khác", wait, day=True)
+    return Quota("hết lượt hoặc vượt giới hạn gọi (429)", wait)
+
+
 def failure_reason(error: BaseException) -> str:
     """Why a call failed, in the student's words: quota, timeout, refused key, unknown model id, status."""
     import openai
 
     status = getattr(error, "status_code", None)
     if isinstance(error, openai.RateLimitError):
-        return "hết lượt hoặc vượt giới hạn gọi (429)"
+        return quota(error).words
     if isinstance(error, openai.APITimeoutError):
         return "quá thời gian chờ"
     if isinstance(error, openai.APIConnectionError):

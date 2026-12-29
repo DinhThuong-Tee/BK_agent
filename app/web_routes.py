@@ -5,8 +5,10 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 
+from app.core import about
 from app.core.paths import missing_part
 from app.db.repositories import project_store
+from app.skill_runtime.student_qa import search_model
 from app.skill_runtime.student_qa.runtime_service import service
 from app.schemas import HealthResponse
 
@@ -30,6 +32,13 @@ def client_page(status_code: int = 200) -> Response:
 
 
 @router.get("/", include_in_schema=False)
+def web_home() -> Response:
+    if about.starts_on_welcome():
+        return RedirectResponse("/welcome", status_code=307, headers={"Cache-Control": "no-store"})
+    return client_page()
+
+
+@router.get("/welcome", include_in_schema=False)
 @router.get("/skills", include_in_schema=False)
 @router.get("/mcp", include_in_schema=False)
 @router.get("/connections", include_in_schema=False)
@@ -79,4 +88,5 @@ def web_retired() -> RedirectResponse:
 
 @router.get("/health", response_model=HealthResponse, tags=["system"])
 def health() -> HealthResponse:
-    return HealthResponse(status="ok", documents=len(service.linear.passages), graphrag_ready=service.graph.ready)
+    return HealthResponse(status="ok", documents=len(service.linear.passages), graphrag_ready=service.graph.ready,
+                          search_model=search_model.state().phase == "ready")

@@ -441,6 +441,19 @@ describe("ChatPage conversation list (F126)", () => {
     }
   });
 
+  it("says on the status card that the search model is missing, with the way to get it", async () => {
+    const empty = { "/v1/chat/sessions": { sessions: [], has_more: false, next_offset: null } };
+    for (const [there, shown] of [[false, true], [true, false]]) {
+      listServer({ ...empty, "/health": { documents: 12, search_model: there } });
+      const { unmount } = render(<ChatPage />);
+      await waitFor(() => expect(screen.getByText("Tài liệu quy chế").closest("li")!.className).toBe("good"));
+      const row = screen.queryByText("Mô hình tìm kiếm")?.closest("li");
+      expect(row?.querySelector("a")?.getAttribute("href") ?? null).toBe(shown ? "/welcome" : null);
+      unmount();
+      vi.restoreAllMocks();
+    }
+  });
+
   it("puts a missing model first: its hint, a quiet Google line and a row in the status card", async () => {
     const calls = listServer({ "/v1/chat/sessions": { sessions: [], has_more: false, next_offset: null },
       "/v1/google/status?check=true": { configured: true, connected: false, expired: false },

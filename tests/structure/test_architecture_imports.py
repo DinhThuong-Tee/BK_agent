@@ -34,7 +34,7 @@ CONTRACTS = {"app.schemas", "app.core.skills.api", "mcp_servers.services.persona
 PLATFORM = {f"app.core.{name}" for name in (
     "paths", "files", "address", "settings", "pii", "codes", "clock", "session_guard", "routing_text", "timeutil", "school_calendar", "local_secrets",
     "http_guard", "oauth.state", "oauth.handoff", "oauth.clients", "desktop_events", "models.router", "models.client",
-    "models.ollama", "persona.personalization", "models.llm", "sqlite_db", "progress", "tracing", "links", "retention", "background_jobs",
+    "models.ollama", "models.presets", "models.machine", "persona.personalization", "models.llm", "sqlite_db", "progress", "tracing", "links", "retention", "background_jobs",
     "persona.student_wording", "chat.quick_replies", "memory.threats", "memory.store",
     "mcp.catalog", "mcp.endpoints", "mcp.approvals", "mcp.protocol", "mcp.core_tools", "mcp.client", "mcp.remote", "mcp.remote_check", "mcp.registry", "mcp.server_link", "mcp.old_places", "win_job",
     "guardrails", "user_files", "memory.skill_lessons")} | {"app.chat_store", "app.chat_postgres"}

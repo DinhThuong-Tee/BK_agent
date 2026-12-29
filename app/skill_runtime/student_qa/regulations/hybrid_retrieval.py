@@ -125,6 +125,13 @@ class HybridRegulationRetriever:
             logger.error("embedding_hybrid_unavailable reason=%s detail=%s", type(exc).__name__, exc)
             return False
 
+    def reload(self) -> bool:
+        """The model has just been downloaded (search_model.py): load it now, not after the wait of an earlier failure."""
+        self._failed_at = None
+        if self._embedder is not None:
+            self._embedder.retry_now()
+        return self.warm()
+
     def search(self, question: str, limit: int) -> list[RetrievedPassage]:
         if not self.enabled or limit <= 0:
             return self.bm25.search(question, limit)

@@ -210,4 +210,4 @@ export async function uploadAttachment(file: File, sessionId: string, projectId:
   }
 }
 
-export const health = () => api<{ documents: number }>("/health");
+export const health = () => api<components["schemas"]["HealthResponse"]>("/health");

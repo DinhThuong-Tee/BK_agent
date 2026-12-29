@@ -183,6 +183,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/app/welcomed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leave Welcome */
+        post: operations["leave_welcome_v1_app_welcomed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/models/settings": {
         parameters: {
             query?: never;
@@ -319,6 +336,43 @@ export interface paths {
          * @description Kiểm tra kết nối: lists the endpoint's models with the key; no model is called.
          */
         post: operations["test_model_v1_models_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/models/presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Presets */
+        get: operations["list_presets_v1_models_presets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/models/presets/{preset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect Preset
+         * @description «Lưu và dùng»: the key is tried with one very short question, saved, and its model becomes the default.
+         */
+        post: operations["connect_preset_v1_models_presets__preset_id__post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -564,6 +618,57 @@ export interface paths {
         get: operations["get_source_document_v1_sources_document_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search-model": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Model */
+        get: operations["search_model_v1_search_model_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search-model/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download */
+        post: operations["download_v1_search_model_download_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search-model/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause Download */
+        post: operations["pause_download_v1_search_model_pause_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2364,7 +2469,7 @@ export interface components {
              * @default /
              * @enum {string}
              */
-            return_to: "/" | "/connections";
+            return_to: "/" | "/connections" | "/welcome";
         };
         /** ConnectRequest */
         ConnectRequest: {
@@ -2679,6 +2784,8 @@ export interface components {
             documents: number;
             /** Graphrag Ready */
             graphrag_ready: boolean;
+            /** Search Model */
+            search_model: boolean;
         };
         /** Image */
         Image: {
@@ -2866,6 +2973,8 @@ export interface components {
             thinking?: ("auto" | "enabled" | "disabled") | null;
             /** Timeout Seconds */
             timeout_seconds?: number | null;
+            /** Wait For Quota */
+            wait_for_quota?: boolean | null;
         };
         /**
          * OutsideData
@@ -3008,6 +3117,52 @@ export interface components {
             provider: string;
             /** Attachments */
             attachments?: components["schemas"]["AttachmentIn"][];
+        };
+        /** PresetCard */
+        PresetCard: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Free */
+            free: boolean;
+            /** Recommended */
+            recommended: boolean;
+            /** Price */
+            price: string;
+            /** Limits */
+            limits: string;
+            /** Privacy */
+            privacy: string;
+            /** Steps */
+            steps: string[];
+            /** Key Url */
+            key_url: string;
+            /** Links */
+            links: components["schemas"]["PresetLink"][];
+            /** Key Hint */
+            key_hint: string | null;
+            /** In Use */
+            in_use: boolean;
+        };
+        /** PresetKey */
+        PresetKey: {
+            /** Api Key */
+            api_key: string;
+        };
+        /** PresetLink */
+        PresetLink: {
+            /** Text */
+            text: string;
+            /** Url */
+            url: string;
+        };
+        /** PresetSaved */
+        PresetSaved: {
+            /** Ready */
+            ready: boolean;
+            /** Message */
+            message: string;
         };
         /** ProjectInput */
         ProjectInput: {
@@ -3349,6 +3504,20 @@ export interface components {
              * @default 5
              */
             limit: number;
+        };
+        /** SearchModel */
+        SearchModel: {
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "missing" | "downloading" | "waiting" | "checking" | "ready" | "failed";
+            /** Message */
+            message: string;
+            /** Done Mb */
+            done_mb: number;
+            /** Total Mb */
+            total_mb: number;
         };
         /** Semester */
         Semester: {
@@ -4022,6 +4191,24 @@ export interface operations {
             };
         };
     };
+    leave_welcome_v1_app_welcomed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     get_settings_v1_models_settings_get: {
         parameters: {
             query?: never;
@@ -4263,6 +4450,61 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_presets_v1_models_presets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PresetCard"][];
+                };
+            };
+        };
+    };
+    connect_preset_v1_models_presets__preset_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                preset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresetKey"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PresetSaved"];
                 };
             };
             /** @description Validation Error */
@@ -4732,6 +4974,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_model_v1_search_model_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchModel"];
+                };
+            };
+        };
+    };
+    download_v1_search_model_download_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchModel"];
+                };
+            };
+        };
+    };
+    pause_download_v1_search_model_pause_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchModel"];
                 };
             };
         };

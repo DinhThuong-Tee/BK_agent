@@ -196,7 +196,7 @@ def save_client(payload: ClientUpload):
 
 
 class ConnectOptions(BaseModel):
-    return_to: Literal["/", "/connections"] = "/"
+    return_to: Literal["/", "/connections", "/welcome"] = "/"
 
 
 @router.post("/connect", dependencies=[Depends(require_local_json)])
