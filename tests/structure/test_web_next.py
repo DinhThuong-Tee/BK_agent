@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from app import web_routes
 from app.main import app
 
-PAGES = ("/", "/skills", "/connections", "/connections/google", "/projects", "/settings/folder")
+PAGES = ("/", "/skills", "/connections", "/connections/google", "/projects", "/settings/files")
 
 
 @pytest.fixture

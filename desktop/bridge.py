@@ -3,10 +3,10 @@
 Only seven things: open a link outside the window, save a text file the page offers for download (the form draft
 .txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), save a file a
 skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), save a copy of the student's data
-(the page «Ứng dụng»), choose the agent's work folder in Windows' own dialog (app/core/folder_picker.py; it takes no path from
-the page), and the buttons of the window that says the app did not start (desktop/trouble.py). Every argument
-comes from the page, so all are checked here: a link must be http(s) or mailto (never file:, a program or a UNC
-path), a file name is reduced to a plain name before the Save dialog suggests it, and a .zip must be a ZIP.
+(the page «Ứng dụng»), save an edited copy the agent made (its id only; app/core/file_copies.py), and the buttons of
+the window that says the app did not start (desktop/trouble.py). Every argument comes from the page, so all are
+checked here: a link must be http(s) or mailto (never file:, a program or a UNC path), a file name is reduced to a
+plain name before the Save dialog suggests it, and a .zip must be a ZIP.
 """
 from __future__ import annotations
 
@@ -92,15 +92,6 @@ class DesktopApi:
             log.exception("Desktop: could not open a link outside the window")
             return False
 
-    def pick_folder(self) -> dict:
-        """Ask for the work folder and keep it: {"path", "error"}; both empty when cancelled."""
-        from app.core import folder_picker
-
-        try:
-            return folder_picker.pick()
-        except folder_picker.Unavailable as failure:
-            return {"path": "", "error": str(failure)}
-
     def save_text(self, name: str, text: str) -> str:
         """Ask where to save, then write ``text`` as UTF-8. Returns the path, or "" when cancelled or refused."""
         if not isinstance(text, str) or len(text) > MAX_TEXT or self._ask_save_path is None:
@@ -158,6 +149,25 @@ class DesktopApi:
         _mark_from_outside(path)
         return {"path": str(path), "error": ""}
 
+    def save_copy(self, copy_id: str) -> dict:
+        """Ask where to save, then write an edited copy there (app/core/file_copies.py), never over the file it was made
+        from. {"path", "error"}, as save_file."""
+        from app.core import file_copies
+
+        try:
+            name = file_copies.info(copy_id if isinstance(copy_id, str) else "")["name"]
+        except KeyError:
+            return {"path": "", "error": file_copies.GONE}
+        kind = Path(name).suffix.lower()
+        path = self._ask_save_path(safe_filename(name, "ban-sua" + kind, (kind,))) if self._ask_save_path else None
+        if not path:
+            return {"path": "", "error": ""}
+        try:
+            file_copies.save(copy_id, path)
+        except file_copies.CopyError as failure:
+            return {"path": "", "error": str(failure)}
+        return {"path": str(path), "error": ""}
+
     def save_backup(self) -> dict:
         """Ask where to save, then write the student's data there (app/core/backup.py). {"path", "error"}, as save_file."""
         from app.core import backup, paths
@@ -182,7 +192,7 @@ def _mark_from_outside(path: str) -> None:
         pass  # a drive without such marks (FAT, some network shares)
 
 
-FILE_KINDS = {".xlsx": "Tệp Excel (*.xlsx)", ".pdf": "Tệp PDF (*.pdf)", ".csv": "Tệp CSV (*.csv)"}
+FILE_KINDS = {".xlsx": "Tệp Excel (*.xlsx)", ".docx": "Tệp Word (*.docx)", ".pptx": "Tệp PowerPoint (*.pptx)", ".pdf": "Tệp PDF (*.pdf)", ".csv": "Tệp CSV (*.csv)"}
 
 
 def _file_types(name: str) -> tuple[str, ...]:
@@ -190,23 +200,11 @@ def _file_types(name: str) -> tuple[str, ...]:
     lower = name.lower()
     if Path(lower).suffix in FILE_KINDS:
         return (FILE_KINDS[Path(lower).suffix],)
+    if Path(lower).suffix not in ("", ".zip", ".ics", ".txt"):  # an edited copy of another text file
+        return (f"Tệp {Path(lower).suffix[1:]} (*{Path(lower).suffix})", "Tất cả tệp (*.*)")
     kind = ("Tệp nén (*.zip)" if lower.endswith(".zip") else "Tệp lịch (*.ics)" if lower.endswith(".ics")
             else "Tệp văn bản (*.txt)")
     return (kind, "Tất cả tệp (*.*)")
-
-
-def folder_dialog(window, come_forward: Callable[[], None]) -> Callable[[], str | None]:
-    """The native folder dialog, as ``folder_picker`` expects it. The window comes to the front first: the student may
-    have asked from a browser tab."""
-    def ask() -> str | None:
-        import webview
-
-        come_forward()
-        chosen = window.create_file_dialog(webview.FileDialog.FOLDER)
-        if not chosen:
-            return None
-        return chosen if isinstance(chosen, str) else chosen[0]
-    return ask
 
 
 def save_dialog(window) -> Callable[[str], str | None]:

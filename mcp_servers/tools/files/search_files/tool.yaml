@@ -1,35 +1,43 @@
 name: search_files
-title: Tìm trong thư mục làm việc
-version: 1.0.0
+title: Tìm tệp trên máy
+version: 2.0.0
 description: >
-  Tìm một chuỗi chữ trong tên tệp và nội dung các tệp chữ của thư mục làm việc; trả tên tệp, số dòng và dòng khớp. Không
-  tìm trong nội dung Word, PDF, PowerPoint, Excel. Không phải để tra quy chế hay thông tin của Trường.
+  Tìm tệp trên mọi ổ đĩa của máy sinh viên theo tên và nội dung, cả Word, PDF, PowerPoint, Excel; trả đường dẫn, cỡ, ngày sửa và
+  dòng khớp. Dùng khi sinh viên hỏi trong máy có tài liệu, tệp gì. text là vài chữ có khả năng nằm trong tài liệu, ví dụ «xác
+  suất»; ít kết quả thì thử chữ khác. Trả lời thì đánh số các tệp để sinh viên chọn. Không phải để tra quy chế hay thông tin của
+  Trường.
 endpoint: { method: POST, path: /tools/search_files }
 handler: handler:run
-upstream: "logic: mcp_servers/services/work_folder/reading.search_files; đọc thư mục sinh viên đã chọn"
+upstream: "logic: mcp_servers/services/computer_files/reading.search_files; app tự chạy, có thêm nội dung Word, PDF, PowerPoint, Excel"
 inputSchema:
   type: object
   properties:
     text: { type: string, minLength: 1, maxLength: 200, description: 'Chữ cần tìm, không phải biểu thức chính quy' }
-    folder: { type: string, maxLength: 1000, default: '', description: Chỉ tìm trong thư mục con này }
+    folder: { type: string, maxLength: 1000, default: '', description: 'Chỉ tìm trong thư mục này; để trống = cả máy' }
   required: [text]
   additionalProperties: false
 outputSchema:
   type: object
   properties:
     text: { type: string }
-    names: { type: array, items: { type: string } }
-    lines:
+    folders: { type: array, items: { type: string } }
+    files:
       type: array
       items:
         type: object
         properties:
           path: { type: string }
-          line: { type: integer }
-          text: { type: string }
-        required: [path, line, text]
+          size: { type: string }
+          changed: { type: string }
+          lines:
+            type: array
+            items:
+              type: object
+              properties: { line: { type: integer }, text: { type: string } }
+              required: [line, text]
+        required: [path, size, changed, lines]
     note: { type: string }
-  required: [text, names, lines]
+  required: [text, files, folders]
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 30
 runs: local

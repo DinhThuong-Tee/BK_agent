@@ -4,7 +4,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import { Icons } from "../layout/icons";
 import { onMenuKey, useMenu } from "../layout/menu";
 import { showToast } from "../layout/popup";
-import { folderName, pickWorkFolder, useWorkFolder } from "../setup/workFolder";
+import { useFiles } from "../files/computerFiles";
 import { unsentText } from "./session";
 
 /** Work to ask for: each puts the start of a request in the box. The "+" menu lists them all, the home page the first
@@ -16,7 +16,8 @@ export const TASKS = [
   { prompt: "Đăng ký lịch học theo mã lớp: ", icon: Icons.timetable, title: "Đăng ký lịch học", hint: "Cung cấp mã lớp và học kỳ" },
 ];
 const HOI = "/hoi ";  // the one command typed in the box (app/core/chat/commands.py)
-const PROMPT_PREFIX = /^(Tạo lịch cá nhân:|Soạn đơn\/email:|Đăng ký học phần theo mã học phần:|Đăng ký lịch học theo mã lớp:)\s*/i;
+const FIND_FILE = "Tìm trong máy tài liệu về: ";
+const PROMPT_PREFIX = /^(Tạo lịch cá nhân:|Tìm trong máy tài liệu về:|Soạn đơn\/email:|Đăng ký học phần theo mã học phần:|Đăng ký lịch học theo mã lớp:)\s*/i;
 
 // The question sent with a file that has no words of its own.
 export const ATTACHMENT_ONLY_QUESTION = "Mình gửi tệp này.";
@@ -63,12 +64,7 @@ export const Composer = forwardRef<ComposerHandle, {
   const input = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const inProject = Boolean(projectId);
-  const work = useWorkFolder();
-  const chooseFolder = () => {
-    tasks.close();
-    pickWorkFolder().then(chosen => { if (chosen) showToast("Đã chọn thư mục làm việc. Bạn nhờ BK-Agent đọc hay sửa tệp trong đó được rồi.", "success"); })
-      .catch((cause: Error) => showToast(cause.message, "error"));
-  };
+  const files = useFiles();
 
   const typedNow = useRef(text);
   typedNow.current = text;
@@ -232,17 +228,17 @@ export const Composer = forwardRef<ComposerHandle, {
               <span aria-hidden="true">{Icons.upload}</span>
               <span>Thêm ảnh &amp; tệp<small>PDF, Word, PowerPoint tối đa 20 MB · {inProject ? "Excel, TXT, CSV, MD tối đa 20 MB · ảnh 8 MB" : "ảnh, Excel, TXT, CSV, MD tối đa 8 MB"}</small></span>
             </button>
-            {!inProject && work?.can_choose && (
-              <button type="button" role="menuitem" onClick={chooseFolder}>
+            {!inProject && (
+              <button type="button" role="menuitem" onClick={() => insertPrompt(FIND_FILE)}>
                 <span aria-hidden="true">{Icons.folder}</span>
-                <span>{work.folder ? "Đổi thư mục làm việc" : "Chọn thư mục làm việc"}<small>BK-Agent đọc tệp trong đó; sửa tệp thì hỏi bạn từng lần</small></span>
+                <span>Tìm tài liệu trên máy<small>Tìm, đọc và làm bản sửa; tệp gốc giữ nguyên</small></span>
               </button>
             )}
           </div>
         </div>
-        {!inProject && work?.folder && (
-          <a className={`composer-folder${work.problem ? " is-gone" : ""}`} href="/settings/folder" title={work.problem ?? `Thư mục làm việc: ${work.folder}`}>
-            {Icons.folder}<span>{folderName(work.folder)}</span>
+        {!inProject && files?.on && (
+          <a className="composer-files" href="/settings/files" title="BK-Agent đang được xem tệp trên máy này. Bấm để tắt hoặc xem các bản sửa.">
+            {Icons.folder}<span>Tệp trên máy</span>
           </a>
         )}
         <p className="composer-note">BK-Agent có thể nhầm. Hãy kiểm tra nguồn trích dẫn trước khi làm thủ tục.</p>

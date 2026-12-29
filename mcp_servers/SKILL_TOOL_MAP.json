@@ -3,6 +3,7 @@
   "generated_by": "mcp_servers/scripts/build_skill_map.py",
   "shared": [
     "draft_file_changes",
+    "edit_file_copy",
     "list_files",
     "list_skills",
     "ping",
@@ -819,7 +820,7 @@
     },
     "draft_file_changes": {
       "full_name": "mcp__files__draft_file_changes",
-      "title": "Đề xuất sửa tệp",
+      "title": "Đề xuất đổi tên, chuyển, xóa tệp",
       "skills": [],
       "runs": "local",
       "approval": "draft",
@@ -833,9 +834,28 @@
         "changes"
       ]
     },
+    "edit_file_copy": {
+      "full_name": "mcp__files__edit_file_copy",
+      "title": "Làm bản sửa của một tệp",
+      "skills": [],
+      "runs": "local",
+      "approval": "draft",
+      "server": "files",
+      "params": [
+        "cells",
+        "content",
+        "edits",
+        "path",
+        "summary"
+      ],
+      "required": [
+        "summary",
+        "path"
+      ]
+    },
     "list_files": {
       "full_name": "mcp__files__list_files",
-      "title": "Xem thư mục làm việc",
+      "title": "Xem thư mục trên máy",
       "skills": [],
       "runs": "local",
       "approval": "none",
@@ -848,7 +868,7 @@
     },
     "read_file": {
       "full_name": "mcp__files__read_file",
-      "title": "Đọc một tệp",
+      "title": "Đọc một tệp trên máy",
       "skills": [],
       "runs": "local",
       "approval": "none",
@@ -863,7 +883,7 @@
     },
     "search_files": {
       "full_name": "mcp__files__search_files",
-      "title": "Tìm trong thư mục làm việc",
+      "title": "Tìm tệp trên máy",
       "skills": [],
       "runs": "local",
       "approval": "none",

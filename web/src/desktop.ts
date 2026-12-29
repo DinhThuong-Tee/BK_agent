@@ -7,7 +7,7 @@
  * - OAuth: Google refuses sign-in in embedded windows, so the provider page opens in the system browser through the
  *   one-time handoff link from /connect (app/core/oauth/handoff.py); the window waits for the result.
  */
-import { api } from "./api/client";
+import { api, apiBytes } from "./api/client";
 import { go } from "./layout/navigate";
 import { showToast } from "./layout/popup";
 
@@ -20,8 +20,8 @@ export type DesktopApi = {
   save_file?(name: string, data: string): Promise<{ path: string; error: string }>;
   /** A copy of the student's data (the page «Ứng dụng»), written by the app itself; both empty when cancelled. */
   save_backup?(): Promise<{ path: string; error: string }>;
-  /** Windows' folder dialog for the agent's work folder; both empty when cancelled. */
-  pick_folder?(): Promise<{ path: string; error: string }>;
+  /** An edited copy the agent made, by its id, written by the app itself; both empty when cancelled. */
+  save_copy?(copyId: string): Promise<{ path: string; error: string }>;
 };
 
 declare global {
@@ -76,6 +76,8 @@ function saved(path: string): void {
 }
 
 const FILE_TYPES: Record<string, string> = {
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pdf": "application/pdf", ".csv": "text/csv", ".txt": "text/plain" };
 
 /**
@@ -108,6 +110,17 @@ export async function saveFile(name: string, load: () => Promise<Uint8Array>): P
   await writer.write(bytes);
   await writer.close();
   return target.name;
+}
+
+/** «Tải về» of an edited copy (files/SaveCopy.tsx): as ``saveFile``, but in the app's window the app writes the file, and
+ *  refuses the one the copy was made from. */
+export async function saveCopy(copyId: string, name: string): Promise<string> {
+  const bridge = desktopApi();
+  if (!bridge) return saveFile(name, () => apiBytes(`/v1/files/copies/${copyId}/download`));
+  if (!bridge.save_copy) throw new Error("Cửa sổ app đang chạy bản cũ. Hãy đóng rồi mở lại BK-Agent.");
+  const result = await bridge.save_copy(copyId);
+  if (result.error) throw new Error(result.error);
+  return result.path;
 }
 
 /** Installed once at start-up; a capturing listener so it runs before React's handlers and the default action. */

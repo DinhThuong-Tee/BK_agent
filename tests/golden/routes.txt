@@ -24,7 +24,7 @@ GET /projects/{project_id}
 GET /redoc
 GET /requests
 GET /settings/app
-GET /settings/folder
+GET /settings/files
 GET /settings/models
 GET /settings/personal
 GET /skills
@@ -38,6 +38,11 @@ GET /v1/data
 GET /v1/data/export
 GET /v1/desktop/oauth/{ticket}
 GET /v1/desktop/oauth/{ticket}/result
+GET /v1/files
+GET /v1/files/copies/{copy_id}
+GET /v1/files/copies/{copy_id}/download
+GET /v1/files/copies/{copy_id}/pages/{number}
+GET /v1/files/copies/{copy_id}/view
 GET /v1/google/callback
 GET /v1/google/status
 GET /v1/mcp/calls
@@ -68,7 +73,6 @@ GET /v1/student-requests/mail/status
 GET /v1/student-requests/mail/{provider_id}/callback
 GET /v1/updates
 GET /v1/wayfinding/image/{image}
-GET /v1/work-folder
 GET /welcome
 PATCH /v1/chat/sessions/{session_id}
 PATCH /v1/projects/{project_id}
@@ -90,6 +94,10 @@ POST /v1/drafts/personal-calendar/draft_calendar_change
 POST /v1/drafts/personal-calendar/draft_google_copy
 POST /v1/drafts/timetable-lookup/draft_portal_timetable_calendar
 POST /v1/drafts/timetable-lookup/draft_portal_timetable_refresh
+POST /v1/files/changes/{change_id}/undo
+POST /v1/files/copies/{copy_id}/discard
+POST /v1/files/off
+POST /v1/files/on
 POST /v1/google/client
 POST /v1/google/connect
 POST /v1/google/disconnect
@@ -157,9 +165,6 @@ POST /v1/tools/wayfinding/get_directions
 POST /v1/tools/wayfinding/next_class
 POST /v1/updates/check
 POST /v1/updates/install
-POST /v1/work-folder/changes/{change_id}/undo
-POST /v1/work-folder/choose
-POST /v1/work-folder/clear
 PUT /v1/mcp/server/switches/{server}
 PUT /v1/mcp/servers/{name}
 PUT /v1/mcp/servers/{name}/tools/{tool}

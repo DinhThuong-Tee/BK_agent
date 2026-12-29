@@ -7,8 +7,8 @@ Một việc nền mỗi giờ (``run_due``, gắn vào worker của nhắc lị
   ``logs/app.log`` và ``logs/skills.log`` đã do ``RotatingFileHandler`` giữ trần, không làm gì ở đây.
 - Chữ của tệp đính kèm (OCR ảnh, tệp văn bản) trong kho chat hết hạn sau một giờ; dòng hết hạn bị xóa ở đây thay vì
   chờ lần tải tệp kế tiếp (``chat_store.purge_attachments``).
-- Bản cũ của các tệp agent đã sửa trong thư mục làm việc, giữ để hoàn tác: quá 30 ngày hoặc quá 50 lần sửa
-  (``file_changes.cleanup``).
+- Bản sửa của tệp trên máy (``file_copies.cleanup``) và những gì giữ để hoàn tác lần chuyển, xóa tệp
+  (``file_changes.cleanup``): quá 30 ngày hoặc quá 50 bản, 50 lần.
 - Thư mục tạm bị bỏ lại khi app tắt giữa chừng, cũ hơn ``STAGING_SECONDS``: lần cài ``data/ollama/.install-*`` (Ollama)
   và ``data/python-wasi/python-wasi-*`` (runtime sandbox); cửa sổ cổng trường mở cho agent ngoài
   ``data/guest-browser/guest-*`` (guest_portal.py tự xóa khi đọc xong).
@@ -83,11 +83,11 @@ def cleanup(now: float | None = None, log_dir: Path | None = None, data_dir: Pat
     now = time.time() if now is None else now
     log_dir = LOG_DIR if log_dir is None else log_dir
     done = {"query_log_rotated": rotate_if_large(log_dir / "query.log"), "attachments": 0,
-            "staging": remove_stale_staging(now, data_dir), "file_changes": 0}
+            "staging": remove_stale_staging(now, data_dir), "file_changes": 0, "file_copies": 0}
     try:
-        from app.core import file_changes
+        from app.core import file_changes, file_copies
 
-        done["file_changes"] = file_changes.cleanup(now)
+        done["file_changes"], done["file_copies"] = file_changes.cleanup(now), file_copies.cleanup(now)
     except Exception:
         logger.warning("retention: could not clean the kept file copies", exc_info=True)
     try:
@@ -99,7 +99,7 @@ def cleanup(now: float | None = None, log_dir: Path | None = None, data_dir: Pat
         done["attachments"] = chat_store.purge_attachments(now)
     except Exception:
         logger.warning("retention: could not purge expired attachments", exc_info=True)
-    if done["query_log_rotated"] or done["attachments"] or done["staging"] or done["file_changes"]:
+    if done["query_log_rotated"] or done["attachments"] or done["staging"] or done["file_changes"] or done["file_copies"]:
         logger.info("retention: %s", done)
     return done
 

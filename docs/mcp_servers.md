@@ -5,7 +5,7 @@ tool. Tài liệu này thay mục "Để sau: MCP thật (D3)" của [agent_main
 server. App tự gọi MCP server sinh viên thêm (của app hoặc ở ngoài app) từ ngày 2026-12-11, mục «Server sinh viên thêm và
 server ngoài app».
 
-> **Cập nhật 2026-12-29 (D35):** thêm server con thứ 8 `files` (thư mục làm việc, [work_folder.md](work_folder.md)); agent ngoài
+> **Cập nhật 2026-12-30 (D35, D36):** thêm server con thứ 8 `files` (tệp trên máy, [computer_files.md](computer_files.md)); agent ngoài
 > không dùng được.
 >
 > **Cập nhật 2026-12-29 (D34):** server sinh viên thêm nằm ở `user_mcp/<server>/` (trước là `mcp_servers/<server>/`), công

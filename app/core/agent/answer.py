@@ -66,7 +66,10 @@ CARD_TASK = """
 Ngay dưới câu trả lời, app tự vẽ thẻ thời khóa biểu: mỗi phương án một lưới tuần, có nút ‹ › để chuyển phương án, kèm mã lớp, giờ, tuần, phòng và số lượng đăng ký; nút «Chọn lớp cố định» trên thẻ mở danh sách mọi lớp của từng môn (lớp chính và lớp thí nghiệm riêng) để sinh viên tích lớp muốn giữ rồi bấm «Xếp lại», nhóm không tích thì app tự chọn. Sinh viên muốn tự chọn lớp hay xem danh sách lớp thì chỉ họ bấm nút đó. Không chép lại bảng lớp hay lịch từng lớp, không kẻ bảng. Viết ngắn 3 đến 6 câu: đã làm theo điều kiện nào, mỗi phương án khác nhau ở điểm gì, và các lưu ý sinh viên cần biết (điều kiện chưa đáp ứng được, lớp chương trình riêng)."""
 WRITTEN_TASK = """
 
-Trong lượt này app đã ghi thay đổi vào tệp của sinh viên sau khi họ duyệt, như results ghi. Khác với quy tắc «không nói đã sửa gì»: nói ngắn gọn đã làm gì với tệp nào, đúng như results, không thêm. Thẻ có nút «Hoàn tác» hiện ngay dưới câu trả lời; không chép lại nội dung tệp."""
+Trong lượt này app đã đổi tên, chuyển hoặc xóa tệp trên máy sau khi sinh viên duyệt, như results ghi. Khác với quy tắc «không nói đã sửa gì»: nói ngắn gọn đã làm gì với tệp nào, đúng như results, không thêm. Thẻ có nút «Hoàn tác» hiện ngay dưới câu trả lời; không chép lại nội dung tệp."""
+COPY_TASK = """
+
+Trong lượt này app đã làm một bản sửa (hoặc tệp mới), như results ghi, và thẻ của nó hiện ngay dưới câu trả lời. Nói ngắn gọn đã sửa gì và tệp gốc giữ nguyên; mời sinh viên bấm «Xem bản sửa» để kiểm tra rồi «Tải về» nếu ưng, hoặc nói cần sửa gì thêm. Không nói đã lưu hay đã sửa vào tệp gốc, không chép lại cả nội dung tệp, không nêu path ban-sua."""
 CUT_OFF = ('\n\n_(Câu trả lời dài quá giới hạn của một lượt nên bị cắt ở đây. Hãy hỏi hẹp hơn, ví dụ từng học kỳ '
            'hoặc từng phần.)_')
 ATTACHMENT_CHARS = 10000  # of the attached file shown to the answer model (as to the step model, runtime._loop)
@@ -239,13 +242,13 @@ def _read_stream(chunks, before: str, frame=None) -> tuple[str, str | None]:
 
 def write(goal: str, results: list[str], answered_above: str | None = None, attachment: str = '',
           earlier: list[str] | None = None, failed: list[dict] | None = None, asked: list[dict] | None = None,
-          guide: str = '', card: bool = False, written: bool = False, redo: tuple[str, list[str]] | None = None, frame=None):
+          guide: str = '', card: bool = False, written: str = '', redo: tuple[str, list[str]] | None = None, frame=None):
     """The agent model's answer from the shown results (``WRITE_TASK``); ``answered_above``: the part of the turn a
     skill already answered (shown first), so the model writes only the rest; ``attachment``: the text read from the
     file the chat holds (an image's OCR), which the step model saw too: without it, "đọc ảnh" was answered with
     "hãy gửi kèm ảnh" although the image had been read (2026-12-04); ``guide``: ``skill_guides``, the app's own text, so
-    it goes in the system prompt; ``card``: a timetable card is shown under the answer, so no table is written; ``written``: the run
-    changed files the student allowed (agent/file_tools.py), which the answer may say; ``redo``: (the
+    it goes in the system prompt; ``card``: a timetable card is shown under the answer, so no table is written; ``written``: ``_files_task``, when the run
+    made or changed files (agent/file_tools.py), which the answer may say; ``redo``: (the
     answer written before, what its skill's check found wrong), and ``frame``: what the skill decides itself
     (``skills.api.AnswerFrame``), see ``_guided``. The reply is the model's own text, the frame's part not in it."""
     from app.core.tasks import intents as task_intents  # the OpenAI factory tests replace (as runtime.decide)
@@ -275,7 +278,7 @@ def write(goal: str, results: list[str], answered_above: str | None = None, atta
             **llm.thinking_options(model, settings),
             messages=[{'role': 'system', 'content': system_prompt.build_system_prompt(
                           WRITE_TASK + (GUIDE_TASK + guide if guide else '') + (frame.task if frame else '')
-                          + (CARD_TASK if card else '') + (WRITTEN_TASK if written else ''))},
+                          + (CARD_TASK if card else '') + written)},
                       {'role': 'user', 'content': json.dumps(redact_user_data(data), ensure_ascii=False)}],
             **({'stream': True} if streaming else {}))
         if streaming:
@@ -311,6 +314,11 @@ def compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[st
     return result.model_copy(update={'actions': [*result.actions, card]}) if card else result
 
 
+def _files_task(trace: list[dict]) -> str:
+    kinds = {result['written']['type'] for result in file_tools.written(trace)}
+    return (WRITTEN_TASK if 'file_changes_done' in kinds else '') + (COPY_TASK if 'file_copy' in kinds else '')
+
+
 def _shown_text(item: dict) -> str:
     """What the answer model reads of one result: the short text beside a card, else the rendered result."""
     result = item['result']
@@ -330,7 +338,7 @@ def _compose(goal: str, trace: list[dict], attachment: str = '', earlier: list[s
     asked = student_answers(trace)
     guide = skill_guides(trace)
     card = shown_card(trace) is not None
-    written = bool(file_tools.written(trace))
+    written = _files_task(trace)
     shown_reads = [item for item in trace
                    if item.get('result') is not None and agent_tools.shows_result(item['tool'])
                    and getattr(agent_tools.skill_tool(item['tool']), 'answer', None) is None]

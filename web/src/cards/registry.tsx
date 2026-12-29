@@ -8,6 +8,7 @@ import { startOAuth, type ConnectResult } from "../desktop";
 import { AskUserCard } from "./AskUserCard";
 import { ConfirmCard, PendingDraftNote } from "./ConfirmCard";
 import { FileChangesCard, FileChangesDoneCard } from "./FileChangesCard";
+import { AllowFilesCard, FileCopyCard } from "./FileCopyCard";
 import { ManagerCard } from "./ManagerCard";
 import { McpCallCard } from "./McpCallCard";
 import { MessageDraftCard } from "./MessageDraftCard";
@@ -92,6 +93,8 @@ export const CARDS: { [T in ActionType]: CardSpec<T> } = {
   ask_user: { Card: AskUserCard, replay: "interactive" },  // live while it is ctx.liveQuestion, even replayed
   file_changes: { Card: FileChangesCard, replay: "interactive" },  // replayed: the changes without buttons
   file_changes_done: { Card: FileChangesDoneCard, replay: "interactive" },
+  file_copy: { Card: FileCopyCard, replay: "interactive" },  // the app keeps the copy for 30 days; loaded when it is opened
+  allow_files: { Card: AllowFilesCard, replay: "interactive" },  // replayed: a link to the settings page
   timetable_options: { Card: TimetableOptionsCard, replay: "interactive" },  // everything is in the action
 };
 

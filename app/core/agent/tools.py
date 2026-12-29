@@ -111,7 +111,7 @@ def skill_tools() -> dict:
         offered[name] = mcp_tools.on_server(tool) if twin_on_server else tool
     offered.update(mcp_tools.only_tools({tool.name for tool in declared}))
     offered.update(mcp_discovery.tools())  # nothing unless MCP_DISCOVERY=true
-    offered.update(file_tools.tools())  # nothing until the student chose a work folder
+    offered.update(file_tools.tools())  # nothing until the student lets the agent see their files
     clash = set(offered) & (set(TOOLS) | set(MEMORY_TOOLS))
     if clash:
         raise RuntimeError(f'skill agent tools reuse engine tool names: {sorted(clash)}')

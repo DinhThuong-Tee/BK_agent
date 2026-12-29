@@ -38,12 +38,13 @@ PLATFORM = {f"app.core.{name}" for name in (
     "persona.student_wording", "chat.quick_replies", "memory.threats", "memory.store",
     "mcp.catalog", "mcp.endpoints", "mcp.approvals", "mcp.protocol", "mcp.core_tools", "mcp.client", "mcp.remote", "mcp.remote_check", "mcp.registry", "mcp.server_link", "mcp.old_places", "win_job",
     "guardrails", "user_files", "memory.skill_lessons",
-    "file_changes", "changed_lines", "recycle_bin", "folder_picker")} | {"app.chat_store", "app.chat_postgres"}
+    "file_changes", "changed_lines", "recycle_bin", "masked_names", "file_copies",
+    "documents.formats", "documents.new_word", "documents.office", "documents.ooxml", "documents.pdf", "documents.sheets", "documents.word_slides")} | {"app.chat_store", "app.chat_postgres"}
 ENGINE = {f"app.core.{name}" for name in (
     "chat.dispatcher", "tasks.task_agent", "tasks.intents", "tasks.intent_schema", "tasks.calendar_rules", "tasks.helpers", "tasks.memory", "tasks.gate", "tasks.session_locks", "tasks.advisory_memory",
     "chat.follow_up", "chat.main_path", "chat.route_hint", "agent.runtime", "agent.tools", "agent.prompt_builder", "agent.system_prompt", "agent.answer", "agent.mcp_tools", "agent.mcp_discovery", "agent.file_tools", "agent.calls", "agent.questions", "agent.read_cache", "agent.rest", "agent.run_end", "skills.bridge", "persona.identity",
     "memory.context", "memory.tool", "memory.review", "memory.recall", "memory.dreaming", "memory.skill_review")}
-COMPOSITION = {"app.main", "app.web_routes", "app.core.about", "app.core.app_page", "app.core.checkup", "app.core.work_folder_routes", "app.core.chat.api", "app.core.chat.routes", "app.core.chat.commands",
+COMPOSITION = {"app.main", "app.web_routes", "app.core.about", "app.core.app_page", "app.core.checkup", "app.core.computer_files_routes", "app.core.chat.api", "app.core.chat.routes", "app.core.chat.commands",
                "app.core.models.routes", "app.core.persona.personalization_routes", "app.core.memory.routes", "app.core.mcp.routes", "app.core.mcp.server_page", "app.core.mcp.skill_api", "app.core.mcp.drafts",
                "skills.registry"}
 PACKAGE_KINDS = {"contracts": "contracts", "db": "platform", "agent": "platform"}

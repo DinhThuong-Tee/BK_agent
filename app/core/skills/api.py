@@ -251,7 +251,7 @@ class Skill:
     answer_frame: Callable[[str, list, list, Any], AnswerFrame | None] | None = None
 
     # The text of a Word, PDF, PowerPoint or Excel file, ``document_text(file name, bytes)``, for the agent's ``read_file``
-    # in the work folder (app/core/agent/file_tools.py). ToolRetry when it cannot be read. One skill declares it.
+    # of the computer, for the kinds it does not read itself (app/core/agent/file_tools.py). ToolRetry when it cannot be read. One skill declares it.
     document_text: Callable[[str, bytes], str] | None = None
 
     @property

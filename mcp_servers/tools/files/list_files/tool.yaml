@@ -1,22 +1,22 @@
 name: list_files
-title: Xem thư mục làm việc
-version: 1.0.0
+title: Xem thư mục trên máy
+version: 2.0.0
 description: >
-  Liệt kê tệp và thư mục trong thư mục làm việc mà sinh viên đã chọn trên máy: tên, cỡ, ngày sửa. Dùng khi sinh viên hỏi
-  có tệp gì hoặc cần biết đúng tên tệp. folder để trống = gốc; đường dẫn luôn tương đối, dùng dấu /.
+  Liệt kê tệp và thư mục con của một thư mục trên máy sinh viên: đường dẫn, cỡ, ngày sửa. folder là đường dẫn đầy đủ, dùng dấu /,
+  ví dụ D:/Bài tập; để trống = các thư mục hay dùng (Desktop, Documents, Downloads…) và các ổ đĩa. Tìm một tài liệu mà chưa
+  biết ở đâu thì dùng search_files.
 endpoint: { method: POST, path: /tools/list_files }
 handler: handler:run
-upstream: "logic: mcp_servers/services/work_folder/reading.list_files; đọc thư mục sinh viên đã chọn"
+upstream: "logic: mcp_servers/services/computer_files/reading.list_files; app tự chạy, có thêm nội dung Word, PDF, PowerPoint, Excel"
 inputSchema:
   type: object
   properties:
-    folder: { type: string, maxLength: 1000, default: '', description: Thư mục con }
+    folder: { type: string, maxLength: 1000, default: '', description: 'Ví dụ D:/Bài tập' }
     deep: { type: boolean, default: false, description: true = cả các thư mục bên trong }
   additionalProperties: false
 outputSchema:
   type: object
   properties:
-    work_folder: { type: string, description: Tên thư mục làm việc }
     folder: { type: string }
     entries:
       type: array
@@ -28,7 +28,7 @@ outputSchema:
           changed: { type: string }
         required: [path]
     note: { type: string }
-  required: [work_folder, folder, entries]
+  required: [folder, entries]
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
 timeout_s: 20
 runs: local

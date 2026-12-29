@@ -1,4 +1,4 @@
-"""Which lines a change of a text file removes and adds, for the card of file_changes.py (docs/work_folder.md).
+"""Which lines a change of a text file removes and adds, for the page that shows an edited copy (file_copies.py) (docs/computer_files.md).
 
 ``spans`` is what is replaced in the old text: [(start, end, the new text)], in order and not overlapping."""
 from __future__ import annotations
@@ -8,6 +8,7 @@ from bisect import bisect_right
 
 CONTEXT_LINES = 3
 CONTEXT_CHARS = 300
+LONG = 2_000
 
 
 def spliced(text: str, spans: list[tuple[int, int, str]], start: int, end: int) -> str:
@@ -62,7 +63,26 @@ def codes(text: str, new: str, spans: list[tuple[int, int, str]]) -> list[tuple[
 
 def changed_lines(old: str, new: str, spans: list[tuple[int, int, str]]) -> list[dict]:
     """Every removed and added line, whole, with CONTEXT_LINES around them: {kind: same|del|add|gap, text, old, new}."""
-    a, b, found = split(old), split(new), codes(old, new, spans)
+    return _shown(split(old), split(new), codes(old, new, spans))
+
+
+def between(old: str, new: str) -> list[dict]:
+    """``changed_lines`` of two texts, when what was replaced is not known. Only the middle that differs is compared; in a
+    long one difflib leaves out the lines that come again and again, as it would take minutes."""
+    a, b = split(old), split(new)
+    first = 0
+    while first < min(len(a), len(b)) and a[first] == b[first]:
+        first += 1
+    last = 0
+    while last < min(len(a), len(b)) - first and a[-1 - last] == b[-1 - last]:
+        last += 1
+    middle = difflib.SequenceMatcher(None, a[first:len(a) - last], b[first:len(b) - last], autojunk=len(a) + len(b) - 2 * (first + last) > LONG)
+    found = [("equal", 0, first, 0, first), *((kind, a1 + first, a2 + first, b1 + first, b2 + first) for kind, a1, a2, b1, b2 in middle.get_opcodes()),
+             ("equal", len(a) - last, len(a), len(b) - last, len(b))]
+    return _shown(a, b, found)
+
+
+def _shown(a: list[str], b: list[str], found: list[tuple[str, int, int, int, int]]) -> list[dict]:
     lines: list[dict] = []
 
     def add(kind: str, text: str, at_old: int | None, at_new: int | None) -> None:

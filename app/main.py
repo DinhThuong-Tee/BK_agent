@@ -25,7 +25,7 @@ from app.core.http_guard import TRUSTED_HOSTS
 from app.core import background_jobs, entry, retention, tracing
 from app.core.models import routes as model_routes
 from app.core.oauth import handoff as oauth_handoff
-from app.core import about, app_page, checkup, work_folder_routes
+from app.core import about, app_page, checkup, computer_files_routes
 from app.core.models import ollama as ollama_setup
 from app.core.memory import dreaming as memory_dreaming, routes as memory_routes
 from app.core.mcp import client as mcp_client, drafts as mcp_drafts, routes as mcp_routes, server_page as mcp_server_page, server_link, skill_api
@@ -75,7 +75,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(TRUSTED_HOSTS))  # 
 app.include_router(entry.router)
 app.include_router(google_calendar_router)
 app.include_router(oauth_handoff.router)
-app.include_router(work_folder_routes.router)
+app.include_router(computer_files_routes.router)
 app.include_router(about.router)
 app.include_router(app_page.router)
 app.include_router(checkup.router)

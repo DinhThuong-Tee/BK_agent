@@ -295,6 +295,9 @@ của app trong trường hợp này.
 
 ### 8g. Thư mục làm việc
 
+> **Đã đổi (chủ dự án, 2026-12-30):** không chọn thư mục nữa. Sinh viên bật một công tắc, agent tìm và đọc trên cả máy, và chỉ làm bản sửa
+> riêng chứ không ghi vào tệp gốc. Cách làm hiện tại: [computer_files.md](computer_files.md). Phần dưới là kế hoạch ban đầu.
+
 Làm được ngay sau 8a và dùng được cả ở bản chạy từ repo.
 
 **Làm gì**

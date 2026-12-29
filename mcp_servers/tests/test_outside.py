@@ -25,7 +25,7 @@ from mcp_servers.tests.timetable_cases import HEADER, row
 SECRET = "BIMATCUACHU"
 NOW = datetime(2026, 11, 17, 8, 0, tzinfo=LOCAL_TZ)  # a Tuesday of week 12 of 2026-2027
 REGISTRY = load(replace(Config(), strict=True))
-OWNER = {"list_files", "search_files", "read_file", "draft_file_changes",
+OWNER = {"list_files", "search_files", "read_file", "edit_file_copy", "draft_file_changes",
          "read_schedule", "reminder_channels", "read_graph", "read_memory", "upcoming_deadlines", "list_projects",
          "get_project", "list_project_documents", "search_project_documents", "list_skills", "list_user_skills",
          "draft_calendar_change", "draft_google_copy", "draft_registration", "draft_portal_timetable_calendar",

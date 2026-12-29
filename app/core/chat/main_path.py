@@ -27,6 +27,7 @@ is claimed once, the attachment is read, the history is kept and a draft is stam
 from __future__ import annotations
 
 from app.core.agent import calls as agent_calls
+from app.core.agent import file_tools
 from app.core.agent import questions as agent_questions
 from app.core.agent import rest as agent_rest
 from app.core.agent import tools as agent_tools
@@ -103,6 +104,11 @@ def answer(request, state: dict, agent):
             and intent.action == 'agent_run' and not intent.continuation):
         # A file sent without words: ask what to do instead of guessing a task (skill_specs 7.8 A1). No model call.
         intent = Intent(action='clarify', clarification=ATTACHMENT_ONLY_CLARIFICATION)
+    # A file of this computer asked for while the switch is off: say so with the button that turns it on. No model call.
+    asks_files = (intent.action == 'agent_run' and not intent.continuation and not request.attachment_id
+                  and not file_tools.enabled() and file_tools.asks_for_files(request.question))
+    if asks_files:
+        intent = Intent(action='clarify', clarification=file_tools.OFF_TEXT)
     token = FORCED_INTENT.set(intent)
     answered = agent_calls.ANSWER.set(request.mcp_call.model_dump(mode='json') if request.mcp_call else None)
     replied = agent_questions.ANSWER.set(request.ask_user.model_dump(mode='json') if request.ask_user else None)
@@ -113,6 +119,8 @@ def answer(request, state: dict, agent):
         agent_calls.ANSWER.reset(answered)
         FORCED_INTENT.reset(token)
     actions = result.actions
+    if asks_files:
+        actions.append({'type': 'allow_files', 'question': request.question})
     if (any(action.get('type') == 'pending_draft' for action in actions)
             and not any(action.get('type') == 'confirm_draft' for action in actions)):
         result.answer += PENDING_REMINDER  # an answer in between: the waiting draft is still there (T-X-04)

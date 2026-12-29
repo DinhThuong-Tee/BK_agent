@@ -9,8 +9,8 @@ import { startOAuth, type ConnectResult } from "../desktop";
 import { Logo } from "../layout/Logo";
 import { go } from "../layout/navigate";
 import { Choice, ProviderList } from "../setup/Providers";
-import { WorkFolderPicker } from "../setup/WorkFolderPicker";
-import { useWorkFolder } from "../setup/workFolder";
+import { useFiles } from "../files/computerFiles";
+import { FilesSwitch } from "../files/FilesSwitch";
 import { SearchModelDownload, type SearchModel } from "../setup/SearchModel";
 
 type Machine = { level: "good" | "slow" | "no"; why: string };
@@ -72,7 +72,7 @@ export function WelcomePage() {
   const [search, setSearch] = useState<SearchModel | null>(null);
   const [google, setGoogle] = useState(false);
   const version = useAbout()?.version;
-  const folder = useWorkFolder()?.folder;
+  const files = useFiles()?.on;
   const load = useCallback(() => {
     api<Readiness>("/v1/models/status").then(setModel).catch(() => undefined);
     api<{ ollama?: Ollama & { machine?: Machine } }>("/v1/models/settings").then(state => setOllama(state.ollama ?? null)).catch(() => undefined);
@@ -122,9 +122,9 @@ export function WelcomePage() {
           <GoogleCalendar onConnected={setGoogle} />
         </Part>
 
-        <Part id="welcome-folder" title="Thư mục làm việc" pill={folder ? "Đã chọn" : "Không bắt buộc"} done={Boolean(folder)}
-              text="Để BK-Agent đọc và sửa tệp trong một thư mục của bạn, ví dụ của một môn học. App chỉ ghi sau khi bạn xem từng thay đổi và cho phép.">
-          <WorkFolderPicker />
+        <Part id="welcome-files" title="Tệp trên máy" pill={files ? "Đang bật" : "Không bắt buộc"} done={Boolean(files)}
+              text="Để BK-Agent tìm và đọc tài liệu trên máy khi bạn nhờ. App không sửa vào tệp gốc: mỗi lần sửa là một bản riêng cho bạn xem rồi tải về.">
+          <FilesSwitch />
         </Part>
       </div>
       <footer className="first-run-end">

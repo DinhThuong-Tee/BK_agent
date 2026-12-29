@@ -6,7 +6,7 @@
 // ``connects``: the call is the first one of a new server the agent found in the public MCP Registry
 // (app/core/agent/mcp_discovery.py): the card shows its address and tools, and allowing it also keeps the server.
 import { memo, useState } from "react";
-import { visible } from "./FileChangesCard";
+import { visible } from "./ChangedLines";
 import { expiryLine, onEnter, useNow } from "./shared";
 import type { CardProps } from "./types";
 

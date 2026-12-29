@@ -28,8 +28,8 @@ def with_held_memory(work, result, persist):
 
 
 def with_written_files(work, result, persist):
-    """The run's answer with the card of each set of file changes it wrote, once («Hoàn tác»), also when the run then
-    failed or stopped at another card: what was written must be seen."""
+    """The run's answer with the card of each edited copy it made and each set of files it moved or deleted, once, also when
+    the run then failed or stopped at another card: what was made or done must be seen."""
     new = [item for item in file_tools.written(work['trace']) if not item.get('told')]
     if not new:
         return result

@@ -132,15 +132,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/work-folder": {
+    "/v1/files": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Work Folder */
-        get: operations["work_folder_v1_work_folder_get"];
+        /** Computer Files */
+        get: operations["computer_files_v1_files_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -149,7 +149,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/work-folder/choose": {
+    "/v1/files/on": {
         parameters: {
             query?: never;
             header?: never;
@@ -158,18 +158,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Choose Folder
-         * @description Waits until the student closes the dialog.
-         */
-        post: operations["choose_folder_v1_work_folder_choose_post"];
+        /** Allow Files */
+        post: operations["allow_files_v1_files_on_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/work-folder/clear": {
+    "/v1/files/off": {
         parameters: {
             query?: never;
             header?: never;
@@ -178,15 +175,15 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Clear Folder */
-        post: operations["clear_folder_v1_work_folder_clear_post"];
+        /** Close Files */
+        post: operations["close_files_v1_files_off_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/work-folder/changes/{change_id}/undo": {
+    "/v1/files/changes/{change_id}/undo": {
         parameters: {
             query?: never;
             header?: never;
@@ -196,7 +193,98 @@ export interface paths {
         get?: never;
         put?: never;
         /** Undo Changes */
-        post: operations["undo_changes_v1_work_folder_changes__change_id__undo_post"];
+        post: operations["undo_changes_v1_files_changes__change_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/files/copies/{copy_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** File Copy */
+        get: operations["file_copy_v1_files_copies__copy_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/files/copies/{copy_id}/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * File Copy View
+         * @description How to show one side. May wait for Microsoft Office on this computer, the first time.
+         */
+        get: operations["file_copy_view_v1_files_copies__copy_id__view_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/files/copies/{copy_id}/pages/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * File Copy Page
+         * @description One page as a PNG, from 0.
+         */
+        get: operations["file_copy_page_v1_files_copies__copy_id__pages__number__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/files/copies/{copy_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** File Copy Download */
+        get: operations["file_copy_download_v1_files_copies__copy_id__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/files/copies/{copy_id}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Discard File Copy */
+        post: operations["discard_file_copy_v1_files_copies__copy_id__discard_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2421,6 +2509,20 @@ export interface components {
             mcp_address: string;
         };
         /**
+         * AllowFilesAction
+         * @description The student asked for a file of the computer while the switch is off: a button that turns it on (POST /v1/files/on)
+         *     and sends the question again.
+         */
+        AllowFilesAction: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "allow_files";
+            /** Question */
+            question: string;
+        };
+        /**
          * AskOption
          * @description One choice of an ``ask_user`` question (app/core/agent/questions.py).
          */
@@ -2564,8 +2666,6 @@ export interface components {
             id: string;
             /** At */
             at: number;
-            /** Folder */
-            folder: string;
             /** Summary */
             summary: string;
             /**
@@ -2574,28 +2674,7 @@ export interface components {
              */
             state: "writing" | "done" | "undone";
             /** Files */
-            files: components["schemas"]["ChangedFile"][];
-        };
-        /** ChangedFile */
-        ChangedFile: {
-            /** Path */
-            path: string;
-            /**
-             * Action
-             * @enum {string}
-             */
-            action: "edit" | "create" | "delete" | "move";
-            /** Added */
-            added: number;
-            /** Removed */
-            removed: number;
-            /** To */
-            to?: string | null;
-            /**
-             * Is Folder
-             * @default false
-             */
-            is_folder: boolean;
+            files: components["schemas"]["FileChangeCount"][];
         };
         /** ChangedLine */
         ChangedLine: {
@@ -2663,7 +2742,7 @@ export interface components {
             /** Generated By */
             generated_by: string;
             /** Actions */
-            actions?: (components["schemas"]["SkillBadge"] | components["schemas"]["UserSkillBadge"] | components["schemas"]["RequestFormAction"] | components["schemas"]["MessageDraftAction"] | components["schemas"]["ManagerAction"] | components["schemas"]["ConnectGoogleAction"] | components["schemas"]["SetupGoogleAction"] | components["schemas"]["ConfirmDraftAction"] | components["schemas"]["PendingDraftAction"] | components["schemas"]["QuickRepliesAction"] | components["schemas"]["RouteMapAction"] | components["schemas"]["RouteOriginPickerAction"] | components["schemas"]["ScriptRunAction"] | components["schemas"]["FileDownloadAction"] | components["schemas"]["McpCallAction"] | components["schemas"]["AskUserAction"] | components["schemas"]["TimetableOptionsAction"] | components["schemas"]["FileChangesAction"] | components["schemas"]["FileChangesDoneAction"])[];
+            actions?: (components["schemas"]["SkillBadge"] | components["schemas"]["UserSkillBadge"] | components["schemas"]["RequestFormAction"] | components["schemas"]["MessageDraftAction"] | components["schemas"]["ManagerAction"] | components["schemas"]["ConnectGoogleAction"] | components["schemas"]["SetupGoogleAction"] | components["schemas"]["ConfirmDraftAction"] | components["schemas"]["PendingDraftAction"] | components["schemas"]["QuickRepliesAction"] | components["schemas"]["RouteMapAction"] | components["schemas"]["RouteOriginPickerAction"] | components["schemas"]["ScriptRunAction"] | components["schemas"]["FileDownloadAction"] | components["schemas"]["McpCallAction"] | components["schemas"]["AskUserAction"] | components["schemas"]["TimetableOptionsAction"] | components["schemas"]["FileChangesAction"] | components["schemas"]["FileChangesDoneAction"] | components["schemas"]["FileCopyAction"] | components["schemas"]["AllowFilesAction"])[];
             /** Task Status */
             task_status?: string | null;
             /** Links */
@@ -2675,13 +2754,6 @@ export interface components {
             answered_by?: string | null;
             /** Trace Url */
             trace_url?: string | null;
-        };
-        /** Chosen */
-        Chosen: {
-            /** Path */
-            path: string;
-            /** Error */
-            error: string;
         };
         /** ChosenCopy */
         ChosenCopy: {
@@ -2743,6 +2815,17 @@ export interface components {
             status: "done" | "unfinished" | "unknown" | "cancelled" | "expired" | "replaced";
             /** At */
             at: string;
+        };
+        /** ComputerFiles */
+        ComputerFiles: {
+            /** On */
+            on: boolean;
+            /** Drives */
+            drives: string[];
+            /** Changes */
+            changes: components["schemas"]["ChangeSet"][];
+            /** Copies */
+            copies: components["schemas"]["FileCopy"][];
         };
         /**
          * ConfirmDraftAction
@@ -3115,8 +3198,8 @@ export interface components {
         };
         /**
          * FileChangesAction
-         * @description The agent asks to change files of the student's work folder (app/core/agent/file_tools.py). Nothing is written yet;
-         *     the card's button answers as an ``mcp_call`` card's does, with the same ``call_id`` and ``nonce``.
+         * @description The agent asks to rename, move or delete files of the student's computer (app/core/agent/file_tools.py). Nothing is
+         *     done yet; the card's button answers as an ``mcp_call`` card's does, with the same ``call_id`` and ``nonce``.
          */
         FileChangesAction: {
             /**
@@ -3128,7 +3211,11 @@ export interface components {
             call_id: string;
             /** Nonce */
             nonce: string;
-            /** Folder */
+            /**
+             * Folder
+             * @description Chỉ có ở thẻ cũ (trước 2026-12-30): thư mục mà các path nằm trong
+             * @default
+             */
             folder: string;
             /** Summary */
             summary: string;
@@ -3139,7 +3226,7 @@ export interface components {
         };
         /**
          * FileChangesDoneAction
-         * @description Files the agent changed after the student allowed it; «Hoàn tác» is POST /v1/work-folder/changes/{change_id}/undo.
+         * @description What the agent did after the student allowed it; «Hoàn tác» is POST /v1/files/changes/{change_id}/undo.
          */
         FileChangesDoneAction: {
             /**
@@ -3149,10 +3236,107 @@ export interface components {
             type: "file_changes_done";
             /** Change Id */
             change_id: string;
-            /** Folder */
+            /**
+             * Folder
+             * @description Chỉ có ở thẻ cũ
+             * @default
+             */
             folder: string;
             /** Files */
             files: components["schemas"]["FileChangeCount"][];
+        };
+        /** FileCopy */
+        FileCopy: {
+            /** Id */
+            id: string;
+            /** At */
+            at: number;
+            /** Name */
+            name: string;
+            /** Source */
+            source: string;
+            /** Summary */
+            summary: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "word" | "slides" | "sheets" | "pdf" | "text";
+            /** Added */
+            added: number;
+            /** Removed */
+            removed: number;
+            /** Size */
+            size: number;
+        };
+        /**
+         * FileCopyAction
+         * @description An edited copy of a file, or a new file, the agent made in the app's own data (app/core/file_copies.py). The file of
+         *     the computer is as it was: the student looks at the copy in the app and saves it, or drops it.
+         */
+        FileCopyAction: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "file_copy";
+            /** Copy Id */
+            copy_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Source
+             * @description Tệp gốc trên máy; rỗng khi là tệp mới
+             */
+            source: string;
+            /** Summary */
+            summary: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "word" | "slides" | "sheets" | "pdf" | "text";
+            /** Added */
+            added: number;
+            /** Removed */
+            removed: number;
+        };
+        /** FileCopyDetails */
+        FileCopyDetails: {
+            /** Id */
+            id: string;
+            /** At */
+            at: number;
+            /** Name */
+            name: string;
+            /** Source */
+            source: string;
+            /** Summary */
+            summary: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "word" | "slides" | "sheets" | "pdf" | "text";
+            /** Added */
+            added: number;
+            /** Removed */
+            removed: number;
+            /** Size */
+            size: number;
+            /** Lines */
+            lines: components["schemas"]["ChangedLine"][];
+            /** Cut */
+            cut: boolean;
+        };
+        /** FileCopyView */
+        FileCopyView: {
+            /** Pages */
+            pages: number;
+            /** Text */
+            text: string;
+            /** Note */
+            note: string;
         };
         /**
          * FileDownloadAction
@@ -4409,17 +4593,6 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
-        /** WorkFolder */
-        WorkFolder: {
-            /** Folder */
-            folder: string | null;
-            /** Problem */
-            problem: string | null;
-            /** Can Choose */
-            can_choose: boolean;
-            /** Changes */
-            changes: components["schemas"]["ChangeSet"][];
-        };
     };
     responses: never;
     parameters: never;
@@ -4643,7 +4816,7 @@ export interface operations {
             };
         };
     };
-    work_folder_v1_work_folder_get: {
+    computer_files_v1_files_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -4658,12 +4831,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["WorkFolder"];
+                    "application/json": components["schemas"]["ComputerFiles"];
                 };
             };
         };
     };
-    choose_folder_v1_work_folder_choose_post: {
+    allow_files_v1_files_on_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -4678,12 +4851,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Chosen"];
+                    "application/json": components["schemas"]["ComputerFiles"];
                 };
             };
         };
     };
-    clear_folder_v1_work_folder_clear_post: {
+    close_files_v1_files_off_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -4698,12 +4871,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["WorkFolder"];
+                    "application/json": components["schemas"]["ComputerFiles"];
                 };
             };
         };
     };
-    undo_changes_v1_work_folder_changes__change_id__undo_post: {
+    undo_changes_v1_files_changes__change_id__undo_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -4721,6 +4894,163 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChangeSet"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    file_copy_v1_files_copies__copy_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                copy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileCopyDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    file_copy_view_v1_files_copies__copy_id__view_get: {
+        parameters: {
+            query?: {
+                side?: "new" | "old";
+            };
+            header?: never;
+            path: {
+                copy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileCopyView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    file_copy_page_v1_files_copies__copy_id__pages__number__get: {
+        parameters: {
+            query?: {
+                side?: "new" | "old";
+                width?: number;
+            };
+            header?: never;
+            path: {
+                copy_id: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    file_copy_download_v1_files_copies__copy_id__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                copy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discard_file_copy_v1_files_copies__copy_id__discard_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                copy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComputerFiles"];
                 };
             };
             /** @description Validation Error */

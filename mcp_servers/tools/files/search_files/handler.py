@@ -1,8 +1,8 @@
-"""Tool ``search_files``: names and lines of the work folder with a text (services/work_folder/reading.py)."""
+"""Tool ``search_files``: files of the computer with a text in their name or, of a text file, in it (services/computer_files/reading.py)."""
 from __future__ import annotations
 
-from mcp_servers.services.work_folder import reading
-from mcp_servers.services.work_folder.answers import answer
+from mcp_servers.services.computer_files import reading
+from mcp_servers.services.computer_files.answers import answer
 
 
 def run(arguments: dict, context) -> dict:

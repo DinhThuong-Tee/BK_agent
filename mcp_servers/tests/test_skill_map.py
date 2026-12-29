@@ -32,7 +32,7 @@ def test_the_map_is_current_and_names_every_skill_and_tool() -> None:
         f"mcp__{path.parent.parent.name}__{path.parent.name}" for path in skill_map.TOOLS.glob("*/*/tool.yaml")
         if not path.parent.parent.name.startswith("_")}
     assert len(data["skills"]) == len([path for path in skill_map.SKILLS.glob("*/SKILL.md")])
-    assert data["shared"] == ["draft_file_changes", "list_files", "list_skills", "ping", "read_file", "read_memory",
+    assert data["shared"] == ["draft_file_changes", "edit_file_copy", "list_files", "list_skills", "ping", "read_file", "read_memory",
                               "school_week", "search_files"]
 
 

@@ -46,7 +46,7 @@ describe("Composer", () => {
     setup();
     fireEvent.click(screen.getByRole("button", { name: "Thêm tác vụ hoặc đính kèm" }));
     expect(screen.getAllByRole("menuitem").map(item => item.querySelector("span:last-child")!.firstChild!.textContent)).toEqual([
-      "Soạn đơn / email", "Tạo lịch cá nhân", "Đăng ký học phần", "Đăng ký lịch học", "Thêm ảnh & tệp"]);
+      "Soạn đơn / email", "Tạo lịch cá nhân", "Đăng ký học phần", "Đăng ký lịch học", "Thêm ảnh & tệp", "Tìm tài liệu trên máy"]);
   });
 
   it("moves in the \"+\" menu with the arrow keys and goes back to its button on Esc", () => {

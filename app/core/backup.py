@@ -38,8 +38,8 @@ MANIFEST = "bk-agent.json"
 ROOTS = ("data", "user_skills", "user_mcp")
 DOWNLOADED = {"ollama", "python-wasi"}  # folders of data/ that hold nothing of the student's
 LEFT_OUT = DOWNLOADED | {"webview", "hust-browser", "hust-browser-msedge", "guest-browser", "wayfinding", "mcp_results",
-                         "file-changes"}  # copies of files of the work folder, for «Hoàn tác» on this computer
-OF_THIS_COMPUTER = {"opening.json", "updates.json", "ports.json", "desktop-state.json", "welcomed", "work-folder.json"}  # files of data/
+                         "file-changes", "file-copies"}  # deleted files, for «Hoàn tác» on this computer, and edited copies not yet saved
+OF_THIS_COMPUTER = {"opening.json", "updates.json", "ports.json", "desktop-state.json", "welcomed", "work-folder.json", "computer-files.json"}  # files of data/
 SECRET = re.compile(r"\.bin$|-client\.json$|^client_secret_.*\.json$", re.IGNORECASE)
 PASSING = re.compile(r"-journal$|-wal$|-shm$|\.part$|\.tmp$", re.IGNORECASE)
 MAX_BYTES = 4 * 1024**3

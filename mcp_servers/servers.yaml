@@ -28,9 +28,10 @@ documents:
   description: Tra quy chế kèm nguồn, mở văn bản gốc, mẫu đơn và thủ tục, đọc ảnh/tệp đính kèm, dự án học tập và tài liệu
     trong dự án. Mail không bao giờ là tool MCP.
 files:
-  title: Thư mục làm việc
-  description: Xem, tìm và đọc tệp trong một thư mục sinh viên chọn trên máy; đề xuất sửa tệp, chỉ ghi sau «Cho phép một
-    lần» trong khung chat. Dữ liệu cá nhân nên agent ngoài không bao giờ gọi được.
+  title: Tệp trên máy
+  description: Tìm và đọc tệp trên các ổ đĩa của máy khi sinh viên đã bật; làm bản sửa để xem rồi tải về, không bao giờ sửa
+    tệp gốc; đổi tên, chuyển, xóa chỉ sau «Cho phép một lần» trong khung chat. Dữ liệu cá nhân nên agent ngoài không bao giờ
+    gọi được.
 system:
   title: Lõi BK-Agent
   description: 'Công cụ của lõi app: kiểm tra server (ping, luôn gọi được), tuần năm học, danh sách skill và skill mở rộng.'

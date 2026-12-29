@@ -27,7 +27,7 @@ from mcp_servers.core.config import Config
 from mcp_servers.core.registry import load
 from mcp_servers.core.upstream import AppClient
 from mcp_servers.server import create_app
-from mcp_servers.services.work_folder import folder as work_folder
+from mcp_servers.services.computer_files import places
 from app.skill_runtime.academic_registration import qldt_portal
 from app.skill_runtime.personal_calendar import calendar_store
 from app.skill_runtime.timetable_lookup import portal_timetable
@@ -49,6 +49,13 @@ def _image() -> str:
     buffer = io.BytesIO()
     picture.save(buffer, format="PNG")
     return base64.b64encode(buffer.getvalue()).decode()
+
+
+_files: dict[str, str] = {}  # the folder with the file the file tools look at (``_server``)
+
+
+def _note(name: str = "ghi-chu.md") -> str:
+    return f"{_files['folder']}/{name}"
 
 
 # tool -> (arguments that work, arguments meant to fail, the error_code they give)
@@ -100,12 +107,13 @@ CASES = {
     "list_request_templates": (lambda: {}, {"x": 1}, "INVALID_INPUT"),
     "list_files": (lambda: {}, {"folder": "../khac"}, "INVALID_INPUT"),
     "search_files": (lambda: {"text": "chuỗi"}, {"text": ""}, "INVALID_INPUT"),
-    "read_file": (lambda: {"path": "ghi-chu.md"}, {"path": "khong-co.md"}, "INVALID_INPUT"),
-    "draft_file_changes": (lambda: {"summary": "Xóa", "changes": [{"path": "ghi-chu.md", "action": "delete"}]},
+    "read_file": (lambda: {"path": _note()}, lambda: {"path": _note("khong-co.md")}, "INVALID_INPUT"),
+    "draft_file_changes": (lambda: {"summary": "Xóa", "changes": [{"path": _note(), "action": "delete"}]},
                            {"summary": "Xóa", "changes": []}, "INVALID_INPUT"),
+    "edit_file_copy": (lambda: {"summary": "Sửa", "path": _note(), "edits": [{"old": "Chuỗi", "new": "Dãy"}]}, {"summary": "Sửa"}, "INVALID_INPUT"),
 }
-# Only the app's chat, with its card, writes to the work folder (app/core/agent/file_tools.py): refused here at any time.
-IN_CHAT_ONLY = {"draft_file_changes"}
+# Only the app's chat edits a copy or, with its card, changes files (app/core/agent/file_tools.py): refused here at any time.
+IN_CHAT_ONLY = {"draft_file_changes", "edit_file_copy"}
 
 
 def test_the_tables_cover_every_tool() -> None:
@@ -125,7 +133,8 @@ def _server(tmp_path, transport: httpx.MockTransport) -> TestClient:
     folder = tmp_path / "Giải tích"
     folder.mkdir()
     (folder / "ghi-chu.md").write_text("Chuỗi Taylor", encoding="utf-8")
-    work_folder.choose(folder)
+    places.switch(True)
+    _files["folder"] = places.real(folder).replace("\\", "/")
     config = replace(Config(), allowed_hosts=("testserver",), results_dir=tmp_path / "results",
                      switches_file=server_link.SWITCHES, app_key=server_link.KEY)
     return TestClient(create_app(config, REGISTRY, AppClient("http://127.0.0.1:8000", 30, transport=transport)))

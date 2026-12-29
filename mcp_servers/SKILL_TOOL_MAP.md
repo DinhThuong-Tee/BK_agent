@@ -50,6 +50,7 @@ bảng các bước trong `skills/*/SKILL.md`; không sửa tay. `scripts/lint_s
 | `mcp__documents__search_project_documents` | study-projects | app | none | documents | limit, **project_id**, **question** |
 | `mcp__documents__search_regulations` | student-qa | app | none | documents | **query** |
 | `mcp__files__draft_file_changes` | Chung | local | draft | files | **changes**, **summary** |
+| `mcp__files__edit_file_copy` | Chung | local | draft | files | cells, content, edits, **path**, **summary** |
 | `mcp__files__list_files` | Chung | local | none | files | deep, folder |
 | `mcp__files__read_file` | Chung | local | none | files | **path**, start_line |
 | `mcp__files__search_files` | Chung | local | none | files | folder, **text** |

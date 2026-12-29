@@ -1,9 +1,9 @@
-"""Tool ``read_file``: a page of a text file of the work folder (services/work_folder/reading.py). A Word, PDF, PowerPoint
+"""Tool ``read_file``: a page of a text file of the computer (services/computer_files/reading.py). A Word, PDF, PowerPoint
 or Excel file is read by the app before it gets here (app/core/agent/file_tools.py)."""
 from __future__ import annotations
 
-from mcp_servers.services.work_folder import reading
-from mcp_servers.services.work_folder.answers import answer
+from mcp_servers.services.computer_files import reading
+from mcp_servers.services.computer_files.answers import answer
 
 
 def run(arguments: dict, context) -> dict:

@@ -51,7 +51,7 @@ describe("PersonalizationPage", () => {
       .getAttribute("href")).toBe("/settings/personal");
     const tabs = within(screen.getByRole("navigation", { name: "Các trang cài đặt" }));
     expect(tabs.getByRole("link", { current: "page" }).textContent).toBe("Cá nhân hóa");
-    expect(tabs.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/settings/personal", "/settings/models", "/settings/folder", "/connections", "/skills", "/mcp", "/settings/app"]);
+    expect(tabs.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/settings/personal", "/settings/models", "/settings/files", "/connections", "/skills", "/mcp", "/settings/app"]);
   });
 });
 

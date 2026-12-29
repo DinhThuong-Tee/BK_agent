@@ -1,8 +1,8 @@
-"""Tool ``list_files``: the work folder's files (services/work_folder/reading.py)."""
+"""Tool ``list_files``: the files of a folder of the computer (services/computer_files/reading.py)."""
 from __future__ import annotations
 
-from mcp_servers.services.work_folder import reading
-from mcp_servers.services.work_folder.answers import answer
+from mcp_servers.services.computer_files import reading
+from mcp_servers.services.computer_files.answers import answer
 
 
 def run(arguments: dict, context) -> dict:

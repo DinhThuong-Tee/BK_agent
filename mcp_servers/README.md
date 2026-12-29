@@ -47,7 +47,7 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
   | `shared` | gọi như app | `find_place`, `get_directions`, `search_regulations`, `get_source_document`, `list_request_templates`, `ocr_image`, `read_timetable`, `plan_classes`, `school_week`, `ping` |
   | `caller`, gửi dữ liệu | gửi dữ liệu của người dùng mình trong arguments; BK-Agent không lưu | `estimate_progress`, `check_registration`, `classes_on`, `compare_timetable`, `next_class`, `find_free_slots`, `export_ics` |
   | `caller`, tự đăng nhập | app mở cửa sổ Chrome mới, người dùng của agent đó tự đăng nhập ở trang của Trường; đọc xong xóa | `get_gpa`, `get_marks`, `get_program`, `read_portal_timetable` |
-  | `owner` (mặc định khi thiếu nhãn) | không thấy trong `tools/list`, gọi thì `PERMISSION_DENIED` | 20 tool còn lại: hồ sơ, trí nhớ, lịch đã lưu, dự án, danh sách skill, tệp trong thư mục làm việc, mọi tool `draft_*` |
+  | `owner` (mặc định khi thiếu nhãn) | không thấy trong `tools/list`, gọi thì `PERMISSION_DENIED` | 21 tool còn lại: hồ sơ, trí nhớ, lịch đã lưu, dự án, danh sách skill, tệp trên máy, mọi tool `draft_*` |
 
   Tool `caller` có khối `outside` (mô tả, `inputSchema`, `handler` hoặc `sign_in: true`) và hàm `run_outside` trong
   `handler.py`; tool `shared` chỉ có khối đó khi mô tả hay schema cần khác. Trong `run_outside`, chỗ nào mở kho của chủ

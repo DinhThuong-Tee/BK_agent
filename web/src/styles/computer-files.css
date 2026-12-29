@@ -1,0 +1,70 @@
+/* Files of the computer: the cards in the chat (cards/FileChangesCard.tsx, FileCopyCard.tsx), the viewer of an edited copy, Cài đặt → Tệp trên máy. */
+.file-changes > p { margin:0; }
+.file-changes > p + p { margin-top:2px; }
+.file-change { margin-top:10px; overflow:hidden; border:1px solid var(--line); border-radius:8px; }
+.file-change summary { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-height:36px; padding:4px 10px; background:var(--chip-bg); font-size:13px; cursor:pointer; }
+.file-changes > .file-change-move { margin-top:6px; padding:7px 10px; background:var(--chip-bg); font-size:13px; }
+.file-change-move code { overflow-wrap:anywhere; color:var(--ink); }
+.file-change-move small { color:var(--muted); }
+.file-change summary:focus-visible,.file-change-lines:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.file-change summary code,.file-changes-done code { min-width:0; overflow-wrap:anywhere; color:var(--ink); }
+.file-change summary small { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.file-change-action { color:var(--ink-2); font-weight:600; }
+.file-change-action.is-delete { color:var(--warn-ink); }
+.file-change-note { margin:0; padding:10px; color:var(--ink-2); font-size:13px; }
+.file-change-lines { max-height:420px; overflow:auto; border-top:1px solid var(--line); font:12.5px/1.6 var(--mono, ui-monospace, Consolas, monospace); }
+.file-change-lines > div { display:grid; grid-template-columns:4ch 1ch minmax(0,1fr); gap:0 8px; padding:0 10px; color:var(--ink-2); }
+.file-change-lines > div > span { color:var(--muted); text-align:right; user-select:none; }
+.file-change-lines code { padding:0; color:inherit; background:none; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere; }
+.file-change-lines > .is-add { color:var(--ink); background:var(--ok-bg); }
+.file-change-lines > .is-add > span { color:var(--ok); }
+.file-change-lines > .is-del { color:var(--ink); background:var(--warn-bg); }
+.file-change-lines > .is-del > span { color:var(--warn-ink); }
+.file-change-lines > .is-gap { display:block; color:var(--muted); text-align:center; }
+.file-changes-done { display:grid; gap:4px; margin:8px 0 0; padding:0; list-style:none; font-size:13px; }
+.file-changes .chat-confirm-actions { margin-top:12px; }
+
+.file-copy p { margin:0; overflow-wrap:anywhere; }
+.file-copy-name { font-size:15px; }
+.file-copy .chat-confirm-actions { margin-top:12px; }
+.file-copy .chat-confirm-note { margin-top:10px; }
+.file-copy-source { color:var(--ink-2); }
+
+.copy-viewer { width:min(1040px,calc(100vw - 28px)); height:92vh; max-height:92vh; }
+.copy-viewer[open] { display:flex; flex-direction:column; padding:0; overflow:hidden; }
+.copy-viewer .bk-dialog-head { padding:14px 20px; }
+.copy-viewer-tabs { display:flex; gap:4px; padding:0 16px; border-bottom:1px solid var(--line); }
+.copy-viewer-tabs button { min-height:40px; padding:0 12px; border:0; border-bottom:2px solid transparent; color:var(--ink-2); background:none; font:500 14px/1.4 var(--sans); cursor:pointer; }
+.copy-viewer-tabs button:hover { color:var(--ink); }
+.copy-viewer-tabs button[aria-selected="true"] { border-bottom-color:var(--accent); color:var(--accent); font-weight:600; }
+.copy-viewer-body { flex:1; min-height:0; overflow:auto; padding:16px 20px; background:var(--code-bg); }
+.copy-viewer-body:focus-visible { outline-offset:-2px; }
+.copy-viewer-page { display:block; width:100%; max-width:920px; min-height:320px; margin:0 auto 16px; border:1px solid var(--line); background:var(--card); }
+.copy-viewer-text { max-width:920px; margin:0 auto; padding:20px 24px; border:1px solid var(--line); color:var(--ink); background:var(--card); font:14px/1.65 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
+.copy-viewer-note { max-width:920px; margin:0 auto 12px; padding:0 4px; color:var(--ink-2); font-size:13.5px; line-height:1.55; }
+.copy-viewer > .copy-viewer-note { padding:16px 20px; margin:0; }
+.copy-viewer-body .file-change-lines { max-width:920px; max-height:none; margin:0 auto; border:1px solid var(--line); background:var(--card); }
+.copy-viewer-end { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; padding:12px 20px; border-top:1px solid var(--line); }
+.copy-viewer-end p { flex:1 1 320px; min-width:0; margin:0; color:var(--ink-2); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.copy-viewer-end .mbtn { flex:none; margin:0; }
+
+.files-switch { display:flex; align-items:flex-start; gap:14px; }
+.files-switch .model-toggle { margin-top:2px; }
+.files-switch p { margin:0; }
+.files-switch #files-on { font-size:14.5px; font-weight:600; }
+.files-switch .model-small { margin-top:3px; }
+.files-rules { display:grid; gap:6px; max-width:70ch; margin:10px 0 0; padding-left:20px; color:var(--ink-2); font-size:13.5px; line-height:1.55; }
+.files-list { margin:12px 0 0; padding:0; list-style:none; }
+.files-list > li { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px 16px; padding:12px 0; border-top:1px solid var(--line); font-size:13.5px; }
+.files-list > li > div:first-child { flex:1 1 260px; min-width:0; overflow-wrap:anywhere; }
+.files-list small { display:block; margin-top:2px; color:var(--muted); }
+.files-list ul { margin:6px 0 0; padding-left:18px; color:var(--ink-2); }
+.files-list code { overflow-wrap:anywhere; }
+.files-list .mbtn,.files-list .model-pill { flex:none; margin:0; }
+.files-actions { display:flex; flex-wrap:wrap; gap:6px; }
+
+.composer-files { display:inline-flex; align-items:center; gap:6px; min-width:0; min-height:32px; padding:0 8px; border-radius:8px; color:var(--ink-2); font-size:13px; text-decoration:none; white-space:nowrap; }
+.composer-files:hover { background:var(--hover); }
+.composer-files:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.composer-files svg { flex:none; width:16px; height:16px; }
+@media (max-width:560px) { .composer-files span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }

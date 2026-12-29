@@ -432,23 +432,43 @@ class FileChange(FileChangeCount):
 
 
 class FileChangesAction(BaseModel):
-    """The agent asks to change files of the student's work folder (app/core/agent/file_tools.py). Nothing is written yet;
-    the card's button answers as an ``mcp_call`` card's does, with the same ``call_id`` and ``nonce``."""
+    """The agent asks to rename, move or delete files of the student's computer (app/core/agent/file_tools.py). Nothing is
+    done yet; the card's button answers as an ``mcp_call`` card's does, with the same ``call_id`` and ``nonce``."""
     type: Literal["file_changes"]
     call_id: str
     nonce: str
-    folder: str
+    folder: str = Field("", description="Chỉ có ở thẻ cũ (trước 2026-12-30): thư mục mà các path nằm trong")
     summary: str
     files: list[FileChange] = Field(min_length=1, max_length=30)
     expires_at: str
 
 
 class FileChangesDoneAction(BaseModel):
-    """Files the agent changed after the student allowed it; «Hoàn tác» is POST /v1/work-folder/changes/{change_id}/undo."""
+    """What the agent did after the student allowed it; «Hoàn tác» is POST /v1/files/changes/{change_id}/undo."""
     type: Literal["file_changes_done"]
     change_id: str
-    folder: str
+    folder: str = Field("", description="Chỉ có ở thẻ cũ")
     files: list[FileChangeCount]
+
+
+class FileCopyAction(BaseModel):
+    """An edited copy of a file, or a new file, the agent made in the app's own data (app/core/file_copies.py). The file of
+    the computer is as it was: the student looks at the copy in the app and saves it, or drops it."""
+    type: Literal["file_copy"]
+    copy_id: str
+    name: str
+    source: str = Field(description="Tệp gốc trên máy; rỗng khi là tệp mới")
+    summary: str
+    kind: Literal["word", "slides", "sheets", "pdf", "text"]
+    added: int
+    removed: int
+
+
+class AllowFilesAction(BaseModel):
+    """The student asked for a file of the computer while the switch is off: a button that turns it on (POST /v1/files/on)
+    and sends the question again."""
+    type: Literal["allow_files"]
+    question: str
 
 
 class AskUserAction(BaseModel):
@@ -465,7 +485,7 @@ ChatAction = Annotated[
     SkillBadge | UserSkillBadge | RequestFormAction | MessageDraftAction | ManagerAction | ConnectGoogleAction
     | SetupGoogleAction | ConfirmDraftAction | PendingDraftAction | QuickRepliesAction | RouteMapAction
     | RouteOriginPickerAction | ScriptRunAction | FileDownloadAction | McpCallAction | AskUserAction
-    | TimetableOptionsAction | FileChangesAction | FileChangesDoneAction,
+    | TimetableOptionsAction | FileChangesAction | FileChangesDoneAction | FileCopyAction | AllowFilesAction,
     Field(discriminator="type"),
 ]
 

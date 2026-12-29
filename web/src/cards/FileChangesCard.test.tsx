@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { visible } from "./FileChangesCard";
+import { visible } from "./ChangedLines";
 import { ActionCard } from "./registry";
 import type { CardContext } from "./types";
 
@@ -66,6 +66,12 @@ describe("FileChangesCard", () => {
     expect(screen.getByRole("button", { name: "Cho phép một lần" })).toBeTruthy();
   });
 
+  it("names no folder when the files are anywhere on the computer", () => {
+    render(<ActionCard action={{ ...action, folder: "", files: [{ ...action.files[1], path: "D:/cu/nhap.txt" }] }} ctx={ctx()} />);
+    expect(screen.getByText("1 tệp trên máy này")).toBeTruthy();
+    expect(screen.getByText("D:/cu/nhap.txt")).toBeTruthy();
+  });
+
   it("writes out what cannot be seen", () => {
     expect(visible("a\u200bb\u2066c\ufeff\u0007")).toBe("a⟦U+200B⟧b⟦U+2066⟧c⟦U+FEFF⟧⟦U+0007⟧");
     expect(visible("Điểm\tgiữa kỳ")).toBe("Điểm\tgiữa kỳ");
@@ -83,13 +89,13 @@ describe("FileChangesDoneCard", () => {
     await screen.findByText(/đã được sửa sau đó/);
     fireEvent.click(screen.getByRole("button", { name: "Hoàn tác" }));
     await screen.findByText(/Đã hoàn tác/);
-    expect(fetch.mock.calls.every(([url]) => url === `/v1/work-folder/changes/${done.change_id}/undo`)).toBe(true);
+    expect(fetch.mock.calls.every(([url]) => url === `/v1/files/changes/${done.change_id}/undo`)).toBe(true);
     await waitFor(() => expect(screen.queryByRole("button")).toBeNull());
   });
 
   it("points to the settings page when replayed", () => {
     render(<ActionCard action={done} ctx={ctx({ live: false })} />);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByRole("link", { name: "Cài đặt → Thư mục" }).getAttribute("href")).toBe("/settings/folder");
+    expect(screen.getByRole("link", { name: "Cài đặt → Tệp trên máy" }).getAttribute("href")).toBe("/settings/files");
   });
 });
