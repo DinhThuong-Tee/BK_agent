@@ -38,7 +38,6 @@ GET /v1/data
 GET /v1/data/export
 GET /v1/desktop/oauth/{ticket}
 GET /v1/desktop/oauth/{ticket}/result
-GET /v1/desktop/status
 GET /v1/google/callback
 GET /v1/google/status
 GET /v1/mcp/calls
@@ -86,7 +85,6 @@ POST /v1/checkup/{part}
 POST /v1/data/erase
 POST /v1/data/restore
 POST /v1/data/upload
-POST /v1/desktop/show
 POST /v1/drafts/academic-registration/draft_registration
 POST /v1/drafts/personal-calendar/draft_calendar_change
 POST /v1/drafts/personal-calendar/draft_google_copy

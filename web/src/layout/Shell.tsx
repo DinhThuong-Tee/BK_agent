@@ -14,7 +14,6 @@ import { Logo } from "./Logo";
 import { withViewTransition } from "./motion";
 import { SearchDialog } from "./SearchDialog";
 import { SETTINGS, type SettingsPath } from "./SettingsTabs";
-import { SurfaceSwitch } from "./SurfaceSwitch";
 import { NAME_KEY, openChat, store } from "./storage";
 import { applyTheme, savedTheme, THEMES, type Theme } from "./theme";
 
@@ -45,7 +44,7 @@ export function initials(name: string): string {
   return words.length ? words.map(word => Array.from(word)[0].toUpperCase()).join("") : "SV";
 }
 
-export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, onInsert, projectId = null, surface, skip, children }: {
+export function Shell({ active, className = "", status, sidebarExtra, onNewChat, onOpenChat, onDeletedChat, onInsert, projectId = null, skip, children }: {
   active: NavPath; className?: string; status?: ReactNode; children: ReactNode;
   /** In a project's chat, the search lists that project's conversations only (others belong to another chat). */
   projectId?: string | null;
@@ -58,9 +57,6 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   onDeletedChat?: (sessionId: string) => void;
   /** The chat page: put text in the composer (Ctrl+K's /hoi and skill commands). */
   onInsert?: (text: string) => void;
-  /** «Mở trên web» / «Mở trong app» at the top right (SurfaceSwitch.tsx): by default the plain button; the chat page
-   *  gives its own (with the open conversation), or false when the button sits in its header instead. */
-  surface?: ReactNode | false;
   /** The link Tab reaches first, over the sidebar (seen only while focused): by default it goes to the page itself. */
   skip?: { label: string; run: () => void };
 }) {
@@ -119,17 +115,10 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
       .catch(() => { /* the other commands stay */ });
   }, [searchOpen, onInsert, skills]);
   const commands = useMemo(() => {
-    const list = buildCommands({
+    return buildCommands({
       pages: PAGES, newChat: () => (onNewChat ? onNewChat() : openChat(null)), chooseTheme, insert: onInsert, skills: skills ?? [],
     });
-    // «Mở trên web» / «Mở trong app»: the page's own button when it shows one (SurfaceSwitch knows which side it is).
-    const button = searchOpen ? document.querySelector<HTMLButtonElement>(".surface-switch:not(:disabled)") : null;
-    if (button?.textContent) {
-      list.splice(1, 0, { id: "surface", label: button.textContent.replace(/^Mở /u, "Mở trang này "), group: "Trang", icon: Icons.web,
-        run: () => button.click(), keywords: "web app trinh duyet cua so chuyen" });
-    }
-    return list;
-  }, [onNewChat, onInsert, skills, searchOpen]);  // chooseTheme only sets state and applies the theme
+  }, [onNewChat, onInsert, skills]);  // chooseTheme only sets state and applies the theme
 
   return (
     <>
@@ -186,8 +175,6 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
           </a>
         </aside>
         <main className="shell-main">{children}</main>
-        {/* After the page (absolute, top right): the page stays right after the menu, Tab reaches it last. */}
-        {surface !== false && <div className="surface-corner">{surface ?? <SurfaceSwitch />}</div>}
       </div>
       <SearchDialog open={searchOpen} projectId={projectId} commands={commands} onClose={() => setSearchOpen(false)}
                     onOpen={id => { setSearchOpen(false); (onOpenChat ?? openChat)(id); }} onDeleted={onDeletedChat} />

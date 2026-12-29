@@ -29,7 +29,6 @@ import { TodayCard } from "../chat/TodayCard";
 import { Icons } from "../layout/icons";
 import { onMenuKey, useMenu } from "../layout/menu";
 import { Shell } from "../layout/Shell";
-import { SurfaceSwitch } from "../layout/SurfaceSwitch";
 import { NAME_KEY, store } from "../layout/storage";
 import { askConfirm, askText, showToast } from "../layout/popup";
 import { busyClass } from "../layout/shimmer";
@@ -489,8 +488,6 @@ export function ChatPage() {
   const title = project?.name ?? saved?.title ?? "Cuộc trò chuyện mới";
   const asked = turns.some(turn => turn.role === "user");
   const home = historyReady && !turns.length;
-  // The main chat's home page hides its header (bk-ui.css), so «Mở trên web / trong app» goes to the page's corner.
-  const headerHidden = home && !projectId;
   // The given name is the last word of a Vietnamese name ("Nguyễn Văn An" → "An"), set in Cá nhân hóa.
   const givenName = store.get(NAME_KEY, "").trim().split(/\s+/).pop() ?? "";
   const googleMissing = google !== null && !google.connected;  // only Google Calendar reminds
@@ -575,8 +572,7 @@ export function ChatPage() {
            status={<span className={`app-menu-health${healthText.error ? " error" : ""}`} title={healthText.hint}>
              <span className={busyClass("app-menu-health-text", healthText.text)}>{healthText.text}</span></span>}
            skip={skip}
-           onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete} onInsert={insertText}
-           surface={headerHidden && <SurfaceSwitch sessionId={sessionId} busy={busy} />}>
+           onNewChat={() => switchTo(null)} onOpenChat={id => switchTo(id)} onDeletedChat={afterDelete} onInsert={insertText}>
       <section className={`chat-panel${projectId ? " in-project" : ""}${home ? " is-home" : ""}`} aria-label="Trò chuyện tư vấn sinh viên">
         <header className="topbar">
           <div className="chat-title-wrap" ref={titleMenu.wrap}>
@@ -597,7 +593,6 @@ export function ChatPage() {
             </div>
           </div>
           {projectId && <a className="topbar-link" href={`/projects/${encodeURIComponent(projectId)}`}>Tổng quan dự án</a>}
-          {!headerHidden && <SurfaceSwitch sessionId={sessionId} busy={busy} />}
         </header>
         <div ref={messages} className="messages" onScroll={onScroll}>
           {!turns.length && !projectId && <ModelHint onStatus={setModelStatus} />}

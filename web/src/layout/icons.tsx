@@ -31,8 +31,6 @@ export const Icons = {
   // Ctrl+K commands, the source panel and «Hôm nay» (2026-12-18).
   text: icon(<path d="M3 15.5 7 4.5l4 11M4.4 12h5.2M12.5 15.5l2.5-6.5 2.5 6.5M13.3 13.5h3.4" />),
   density: icon(<path d="M3.5 5h13M3.5 8.5h13M3.5 12h13M3.5 15.5h13" />),
-  // «Mở trên web» (a globe) / «Mở trong app» (a window), layout/SurfaceSwitch.tsx.
-  web: icon(<><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2 2.2 2.8 4.5 2.8 7s-.8 4.8-2.8 7c-2-2.2-2.8-4.5-2.8-7S8 5.2 10 3Z" /></>),
   app: icon(<><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 7.5h15M5 5.5h.01M7 5.5h.01" /></>),
   motion: icon(<path d="M2.5 7h4M1.5 10h5M2.5 13h4M9.5 15.5l7-5.5-7-5.5Z" />),
   folder: icon(<path d="M3 6a1.5 1.5 0 0 1 1.5-1.5h3.2l1.8 2h6A1.5 1.5 0 0 1 17 8v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5Z" />),

@@ -3,8 +3,8 @@
 Started by ``bk_agent.py`` (the Desktop / Start Menu shortcuts run it with pythonw.exe, so there is no console). Its
 port comes from app/core/address.py: run from the repo it stays 8000 (Google clients of type Web are registered for
 it), and when that is taken the app says so and stops; the packaged app takes another one. The same server also answers
-on port 80 for the browser address http://bk-agent.localhost (owner, 2026-12-19); when port 80 is taken the app runs on
-and the browser gets http://bk-agent.localhost:<the app's port>.
+on port 80 for the address http://bk-agent.localhost (owner, 2026-12-19); when port 80 is taken the app runs on without it. In a
+browser that address only says to use the window (app/core/entry.py; owner, 2026-12-30).
 """
 from __future__ import annotations
 
@@ -23,7 +23,6 @@ from app.core import address
 from app.core.address import HOST, WEB_PORT
 from app.core.paths import HOME, PACKAGED, PROGRAM, missing_part
 
-WEB_HOST = "bk-agent.localhost"  # http_guard.WEB_HOST: the browser's address, without a port
 START_PAGE = "/?new=1"  # the chat page opens a new conversation when the window first loads
 TITLE = "BK-Agent"
 APP_ID = "BKAgent.Desktop"
@@ -159,11 +158,6 @@ class Backend:
         finally:
             for sock in sockets:
                 sock.close()
-
-    def web_url(self) -> str:
-        """The address for the system browser, without a trailing slash."""
-        port = self.web_port if self.on_web_port else self.port
-        return f"http://{WEB_HOST}" + ("" if port == 80 else f":{port}")
 
     def start(self) -> None:
         self.thread.start()
@@ -318,7 +312,7 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True  # window.open and the like, if the page's hook misses
     webview.settings["ALLOW_DOWNLOADS"] = True  # fallback for a download the page's hook does not catch
     backend = Backend(web_port=WEB_PORT)
-    bridge = DesktopApi(web_url=backend.web_url)
+    bridge = DesktopApi()
     window = webview.create_window(TITLE, html=splash_page(), js_api=bridge, width=1280, height=860,
                                    min_size=(720, 520), text_select=True, background_color="#faf9f5",
                                    hidden=args.tray, maximized=True)
@@ -335,7 +329,7 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     controller = Controller(
         window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE, os.getpid()),
         state_file=HOME / "data" / "desktop-state.json",
-        autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, app_url=address.app_url())
+        autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled)
     window.events.closing += controller.on_closing
     window.events.before_show += lambda: let_windows_end(window)
     tray = build_icon(controller, ICON, TITLE)
@@ -344,7 +338,6 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     show_signal.listen(controller.open)
     quit_signal.listen(controller.quit)
     desktop_events.subscribe(controller.on_turn)
-    desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
     desktop_events.set_opener(controller.reopen)
     folder_picker.register(folder_dialog(window, controller.open))
 
@@ -370,7 +363,6 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     finally:
         log.info("Desktop: quitting, stopping the app server")
         desktop_events.unsubscribe(controller.on_turn)
-        desktop_events.unsubscribe_pages(controller.show_page)
         desktop_events.set_opener(None)
         folder_picker.register(None)
         backend.stop()

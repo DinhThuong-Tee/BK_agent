@@ -13,7 +13,6 @@ import threading
 from pathlib import Path
 from typing import Callable
 
-from app.core import entry
 from app.core.desktop_events import TurnDone
 
 log = logging.getLogger("bk_agent.desktop")
@@ -40,7 +39,7 @@ class Controller:
 
     def __init__(self, window, *, notify: Callable[[str], None], foreground: Callable[[], bool],
                  bring_forward: Callable[[], object], state_file: Path,
-                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None], app_url: str):
+                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None]):
         self.window = window
         self.notify = notify
         self.foreground = foreground
@@ -48,7 +47,6 @@ class Controller:
         self.state_file = state_file
         self.autostart_enabled = autostart_enabled
         self.set_autostart = set_autostart
-        self.app_url = app_url
         self.quitting = False
         self.failed = False  # the app server did not start (shell.boot)
         self.then = ""  # what shell.main does once everything is closed: "update", "open", or nothing
@@ -68,12 +66,6 @@ class Controller:
         self.window.show()
         self.window.maximize()  # un-minimize straight to full screen, as the window starts
         self.bring_forward()
-
-    def show_page(self, path: str) -> None:
-        """«Mở trong app» from a browser tab (app/core/desktop_events.py show_page, which checked ``path``): load the
-        same page of this app in the window, then show it as the tray's Mở BK-Agent does."""
-        self.window.load_url(self.app_url.rstrip("/") + entry.window_path(path))
-        self.open()
 
     def quit(self) -> None:
         log.info("Desktop: asked to quit")

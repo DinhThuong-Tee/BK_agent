@@ -29,8 +29,7 @@ def controller(tmp_path: Path, **overrides) -> tuple[Controller, Mock]:
     state = {"autostart": False}
     parts = dict(
         notify=Mock(), foreground=lambda: False, bring_forward=Mock(), state_file=tmp_path / "desktop-state.json",
-        autostart_enabled=lambda: state["autostart"], set_autostart=lambda value: state.update(autostart=value),
-        app_url="http://127.0.0.1:8000/")
+        autostart_enabled=lambda: state["autostart"], set_autostart=lambda value: state.update(autostart=value))
     parts.update(overrides)
     return Controller(window, **parts), window
 

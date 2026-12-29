@@ -1,5 +1,4 @@
-"""app/core/entry.py: once the desktop shell turns the check on, only its window, the tabs opened from it and its own MCP
-server get in (owner, 2026-12-30, C4)."""
+"""app/core/entry.py: once the desktop shell turns the check on, only its window and its own MCP server get in (owner, 2026-12-30, C4)."""
 from __future__ import annotations
 
 import re
@@ -13,7 +12,7 @@ from fastapi.testclient import TestClient
 from app.core import address, entry
 from app.core.mcp import server_link
 from app.main import app
-from desktop import bridge, shell
+from desktop import shell
 from mcp_servers.core import upstream
 
 KEY = "k" * 40
@@ -39,8 +38,8 @@ def browser(base: str = BROWSER, **options) -> TestClient:
 
 
 def test_without_the_desktop_shell_nothing_is_checked():
-    assert browser().get("/v1/desktop/status").status_code == 200
-    assert entry.window_path("/?new=1") == entry.browser_path("/?new=1") == "/?new=1"
+    assert browser().get("/v1/models/presets").status_code == 200
+    assert entry.window_path("/?new=1") == "/?new=1"
 
 
 def test_only_the_named_addresses_are_open(guarded):
@@ -56,62 +55,48 @@ def test_only_the_named_addresses_are_open(guarded):
     assert open_ones == SHOWN_BY_HAND - {"GET /enter/{key}"}  # that one itself says 401 to a wrong key
 
 
-def test_a_page_says_how_to_come_in_and_the_api_answers_json(guarded):
+def test_a_page_says_where_to_go_and_the_api_answers_json(guarded):
     page = browser().get("/settings/app", headers=PAGE)
-    assert page.status_code == 401 and "«Mở trên web»" in page.text and page.headers["cache-control"] == "no-store"
+    assert page.status_code == 401 and "chỉ dùng trong cửa sổ" in page.text and page.headers["cache-control"] == "no-store"
     answer = browser().get("/v1/chat/sessions")
-    assert answer.status_code == 401 and "«Mở trên web»" in answer.json()["detail"]
+    assert answer.status_code == 401 and "Chỉ cửa sổ BK-Agent" in answer.json()["detail"]
 
 
-def test_a_browser_link_works_once_and_soon(guarded, monkeypatch):
-    link = entry.browser_path("/settings/personal?theme=dark&text=large")
-    tab = browser()
-    came_in = tab.get(link)
-    assert came_in.status_code == 303 and came_in.headers["location"] == "/settings/personal?theme=dark&text=large"
-    cookie = came_in.headers["set-cookie"].lower()
-    assert "httponly" in cookie and "samesite=lax" in cookie and "domain" not in cookie and "max-age" not in cookie
-    assert came_in.headers["referrer-policy"] == "no-referrer"
-    assert tab.get("/v1/desktop/status").status_code == 200
-    assert tab.get(link).status_code == 303  # the same tab, from its history: goes on
-    other = browser()
-    assert other.get(link).status_code == 401 and other.get("/v1/desktop/status").status_code == 401
-
-    late = entry.browser_path("/")
-    now = entry.time.monotonic()
-    monkeypatch.setattr(entry.time, "monotonic", lambda: now + entry.TTL + 1)
-    assert browser().get(late).status_code == 401
-
-
-def test_the_window_may_load_its_link_again(guarded):
+def test_the_window_comes_in_with_its_link_and_may_load_it_again(guarded):
     link = entry.window_path("/?new=1")
     for _ in range(3):
         assert browser(WINDOW).get(link).headers["location"] == "/?new=1"
+    window = browser(WINDOW)
+    came_in = window.get(link)
+    cookie = came_in.headers["set-cookie"].lower()
+    assert "httponly" in cookie and "samesite=strict" in cookie and "domain" not in cookie and "max-age" not in cookie
+    assert came_in.status_code == 303 and came_in.headers["referrer-policy"] == "no-referrer"
+    assert window.get("/v1/models/presets").status_code == 200
+    assert browser(WINDOW).get("/v1/models/presets").status_code == 401
 
 
 @pytest.mark.parametrize("to", ["//evil.example", "https://evil.example/", "/\\evil.example"])
 def test_a_link_never_leads_to_another_site(guarded, to):
-    assert browser().get(entry.browser_path(to)).headers["location"] == "/"
+    assert browser().get(entry.window_path(to)).headers["location"] == "/"
 
 
-def test_an_app_opened_again_does_not_know_the_old_tabs(guarded):
-    tab, unused = browser(), entry.browser_path("/")
-    tab.get(entry.browser_path("/"))
-    window = entry.window_path("/")
+def test_an_app_opened_again_does_not_know_the_old_window(guarded):
+    window, link = browser(WINDOW), entry.window_path("/")
+    window.get(link)
     entry.guard(KEY)
-    assert tab.get("/v1/desktop/status").status_code == 401
-    assert browser().get(unused).status_code == browser().get(window).status_code == 401
+    assert window.get("/v1/models/presets").status_code == browser(WINDOW).get(link).status_code == 401
 
 
 def test_two_copies_of_the_app_keep_their_own_cookie(guarded, monkeypatch):
     monkeypatch.setattr(address, "app_port", lambda: 51234)
-    assert "bk_agent_51234=" in browser().get(entry.browser_path("/")).headers["set-cookie"]
+    assert "bk_agent_51234=" in browser().get(entry.window_path("/")).headers["set-cookie"]
 
 
 @pytest.mark.parametrize("cookie", ["", "x", "đ", "None"])
 def test_a_made_up_cookie_or_key_is_refused(guarded, cookie):
     sent = {"Cookie": f"{entry._cookie_name()}={cookie}".encode()}
-    assert browser().get("/v1/desktop/status", headers=sent).status_code == 401
-    assert browser().get("/v1/desktop/status", headers={entry.SERVER_HEADER: cookie.encode()}).status_code == 401
+    assert browser().get("/v1/models/presets", headers=sent).status_code == 401
+    assert browser().get("/v1/models/presets", headers={entry.SERVER_HEADER: cookie.encode()}).status_code == 401
     assert browser().get(f"/enter/{cookie or 'x'}").status_code == 401
 
 
@@ -136,13 +121,7 @@ def test_the_mcp_server_gets_in_with_its_key_but_does_not_pass_for_the_agent():
     assert upstream.SERVER_HEADER == entry.SERVER_HEADER != server_link.HEADER
 
 
-def test_the_shell_sends_both_sides_through_the_door(guarded):
-    opener = Mock()
-    assert bridge.DesktopApi(opener=opener, web_url=lambda: BROWSER).open_web("/settings/app") is True
-    opened = opener.call_args.args[0]
-    assert opened.startswith(f"{BROWSER}/enter/") and entry._state["window"] not in opened
-    assert browser().get(opened).headers["location"] == "/settings/app"
-
+def test_the_shell_sends_its_window_through_the_door(guarded):
     window = Mock()
     shell.boot(window, Mock(wait_ready=lambda: True))
     assert browser(WINDOW).get(window.load_url.call_args.args[0]).headers["location"] == shell.START_PAGE

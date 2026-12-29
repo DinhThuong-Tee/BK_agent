@@ -77,8 +77,8 @@ chờ (bận thì báo bận) và hạn 180 giây.
 App không có đăng nhập, nên trang web độc hại mở trong cùng trình duyệt, chương trình khác hay người khác dùng chung máy đều là
 mối nguy thật.
 
-- **Mã phiên** (`app/core/entry.py`, từ 2026-12-30): mở bằng cửa sổ app thì mỗi lần chạy có một mã riêng. Chỉ cửa sổ, tab mở bằng
-  «Mở trên web» (link dùng một lần, trong 2 phút) và server MCP do app mở là vào được. Nơi khác nhận 401. Không chặn được
+- **Mã phiên** (`app/core/entry.py`, từ 2026-12-30): mở bằng cửa sổ app thì mỗi lần chạy có một mã riêng. Chỉ cửa sổ
+  và server MCP do app mở là vào được, trình duyệt thì không. Nơi khác nhận 401. Không chặn được
   phần mềm độc chạy bằng chính tài khoản Windows của sinh viên: nó đọc thẳng được tệp trong `data/`.
 - **CSRF:** trang lạ gửi form tới `127.0.0.1`. Phòng: chỉ nhận JSON, kiểm `Origin` và `Sec-Fetch-Site`, không bật CORS.
 - **DNS rebinding:** tên miền của kẻ xấu đổi sang trỏ `127.0.0.1` để đọc dữ liệu. Phòng: `TrustedHostMiddleware` chỉ

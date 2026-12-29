@@ -1,7 +1,6 @@
 """What the page in the desktop window may ask of Python (``window.pywebview.api``; see web/src/desktop.ts).
 
-Only eight things: open a link outside the window, open a page of this app in the browser («Mở trên web», at the
-address the shell serves there), save a text file the page offers for download (the form draft
+Only seven things: open a link outside the window, save a text file the page offers for download (the form draft
 .txt, the class timetable .ics), save a skill's folder as a .zip (the Skills page's «Tải về»), save a file a
 skill's script wrote (.xlsx, .pdf, .csv, .txt; the script card's «Lưu về máy»), save a copy of the student's data
 (the page «Ứng dụng»), choose the agent's work folder in Windows' own dialog (app/core/folder_picker.py; it takes no path from
@@ -72,27 +71,14 @@ class DesktopApi:
     """Exposed to the page as ``window.pywebview.api``. pywebview skips names that start with ``_``."""
 
     def __init__(self, ask_save_path: Callable[[str], str | None] | None = None,
-                 opener: Callable[[str], None] = _open_with_system,
-                 web_url: Callable[[], str] | None = None):
+                 opener: Callable[[str], None] = _open_with_system):
         self._ask_save_path = ask_save_path
         self._opener = opener
-        self._web_url = web_url  # shell.Backend.web_url: known only once the server has its ports
         self._after_failure: Callable[[object], str] | None = None  # shell.boot, when the app server did not start
 
     def after_failure(self, button: str) -> str:
         """Nothing while the app runs: only the page of trouble.py has these buttons."""
         return self._after_failure(button) if self._after_failure else ""
-
-    def open_web(self, path: str) -> bool:
-        """Open ``path`` of this app in the system browser, at the app's browser address."""
-        from app.core import entry
-        from app.core.desktop_events import safe_page_path
-
-        target = safe_page_path(path)
-        if target is None or self._web_url is None:
-            log.warning("Desktop: refused to open a page on the web")
-            return False
-        return self.open_external(self._web_url() + entry.browser_path(target))
 
     def open_external(self, url: str) -> bool:
         target = external_target(url)
