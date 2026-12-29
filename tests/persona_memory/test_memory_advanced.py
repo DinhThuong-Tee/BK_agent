@@ -222,6 +222,39 @@ def test_a_correction_teaches_the_skill_that_was_in_play(monkeypatch):
     assert skill_review.review(session) == {} and len(sent) == 1
 
 
+def test_the_same_lesson_change_waits_for_the_student_only_once():
+    old = "Khi lập kế hoạch ôn thi, tổng giờ phải khớp với bảng lịch."
+    new = f"{old} Mỗi buổi không quá số giờ tối đa."
+    skill_lessons.apply("exam-planning", [{"action": "add", "content": old}])
+
+    def propose(**operation):
+        return skill_lessons.apply("exam-planning", [operation], background=True)["staged"]
+
+    first = propose(action="patch", old_text=old, content=new)
+    assert propose(action="patch", old_text=old, content=new) == first
+    assert propose(action="patch", old_text="tổng giờ phải khớp", content=new) == first  # the same lesson, quoted shorter
+    assert len(skill_lessons.pending()) == 1
+    # Another change to that lesson, and its removal, are proposals of their own.
+    assert propose(action="patch", old_text=old, content=f"{old} Không hỏi thêm.") != first
+    assert propose(action="remove", old_text=old) != first
+    assert len(skill_lessons.pending()) == 3
+
+
+def test_the_skill_review_is_told_which_changes_already_wait(monkeypatch):
+    skill_lessons.apply("personal-calendar", [{"action": "add", "content": "Khi lập lịch ôn thi, chia buổi 45 phút."}])
+    skill_lessons.apply("personal-calendar", [{"action": "patch", "old_text": "chia buổi 45 phút",
+                                               "content": "Khi lập lịch ôn thi, chia buổi 50 phút."}], background=True)
+    session = str(uuid4())
+    _exchange(session, "Không phải thế, lần sau chia buổi 50 phút", "Mình sửa lại nhé.")
+    chat_store.put_state(session, {"agent_run": {"trace": [{"tool": "skill_view",
+                                                            "arguments": {"skill": "personal-calendar"}}]}})
+    sent = []
+    monkeypatch.setattr(task_intents, "OpenAI", _model([json.dumps({"lessons": []})], sent))
+    assert skill_review.review(session) == {}
+    source = sent[0]["messages"][1]["content"]
+    assert source.startswith("ĐANG CHỜ SINH VIÊN DUYỆT (không đề xuất lại):") and "chia buổi 50 phút." in source
+
+
 def test_the_memory_page_shows_and_edits_lessons_dreams_and_settings(monkeypatch):
     skill_lessons.apply("student-qa", [{"action": "add", "content": "Khi trả lời quy chế, nêu kết luận trước."}])
     with TestClient(app, base_url="http://127.0.0.1:8000") as client:

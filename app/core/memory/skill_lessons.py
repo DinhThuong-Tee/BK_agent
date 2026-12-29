@@ -192,14 +192,27 @@ def pending() -> list[dict]:
     return items if isinstance(items, list) else []
 
 
+def _change(item: dict) -> tuple:
+    """What a proposal would do: two with the same one are one proposal."""
+    operation = item.get("operation") or {}
+    content = operation.get("content") if operation.get("action") == "patch" else None
+    return item.get("skill"), operation.get("action"), (content or "").strip(), item.get("matched_entry")
+
+
 def _stage(skill: str, op: dict, working: list[str]) -> str | None:
+    """Keep a patch/removal for approval, pinned to the full lesson it selects now. The same change proposed again
+    (another conversation's review, or the next message's) is not kept twice, however its ``old_text`` was quoted."""
     index = _find(working, str(op.get("old_text") or ""))
     if index is None:
         return None
     item = {"id": uuid.uuid4().hex[:12], "skill": skill, "created_at": time.time(),
             "operation": {key: op.get(key) for key in ("action", "content", "old_text") if op.get(key) is not None},
             "matched_entry": working[index]}
-    _write(_pending_path(), json.dumps([*pending(), item][-50:], ensure_ascii=False, indent=2))
+    waiting = pending()
+    for kept in waiting:
+        if _change(kept) == _change(item):
+            return kept["id"]
+    _write(_pending_path(), json.dumps([*waiting, item][-50:], ensure_ascii=False, indent=2))
     return item["id"]
 
 

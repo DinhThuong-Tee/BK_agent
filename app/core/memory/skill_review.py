@@ -99,6 +99,10 @@ def review(session: str) -> dict:
               f"CÁC SKILL: {json.dumps(known, ensure_ascii=False)}\n\n"
               f"BÀI HỌC HIỆN CÓ: {json.dumps({k: v for k, v in current.items() if v}, ensure_ascii=False)}\n\n"
               f"HỘI THOẠI GẦN ĐÂY:\n{turns}")
+    waiting = [{"skill": item["skill"], **item["operation"]} for item in skill_lessons.pending()
+               if item.get("skill") in current]
+    if waiting:  # patches and removals the student has not answered yet: not to be proposed again
+        source = f"ĐANG CHỜ SINH VIÊN DUYỆT (không đề xuất lại):\n{json.dumps(waiting, ensure_ascii=False)}\n\n{source}"
     proposed = _ask(source)
     by_skill: dict[str, list[dict]] = {}
     for op in (proposed.get("lessons") or [])[:3]:
