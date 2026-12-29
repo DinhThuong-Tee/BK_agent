@@ -5,6 +5,14 @@
 .chat-confirm .chat-confirm-effect { margin:0 0 10px; color:var(--ink); font-size:14px; }
 .bubble .chat-quick-past { margin:10px 0 0; color:var(--muted); font-size:13px; }
 .chat-confirm-time { margin:0; color:var(--muted); font-size:13px; }
+/* Where the data leaves the app: read before «Cho phép một lần», so not in the muted note style. */
+.chat-confirm-warning { margin:8px 0; padding:8px 10px; border:1px solid var(--warn-line); border-radius:8px; color:var(--warn-ink); background:var(--warn-bg); font-size:13px; overflow-wrap:anywhere; }
+.chat-confirm-warning code { color:inherit; }
+.chat-call-args { display:grid; gap:4px; max-height:220px; overflow:auto; margin:8px 0; font-size:13px; }
+.chat-call-args > div { display:grid; grid-template-columns:minmax(0,12ch) minmax(0,1fr); gap:10px; }
+.chat-call-args dt { color:var(--muted); overflow-wrap:anywhere; }
+.chat-call-args dd { margin:0; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+.chat-request-preview:has(.chat-request-send .chat-request-body) > :is(.mail-summary, .chat-request-body) { display:none; }
 .chat-confirm-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .chat-confirm-actions .chat-action { min-height:44px; }
 .bubble .chat-action:disabled { opacity:.55; cursor:not-allowed; }
@@ -47,7 +55,7 @@ p.chat-confirm-closed, .chat-confirm-closed summary { display:flex; flex-wrap:wr
 .project-form input, .project-form textarea, .project-create-form input { border-color:var(--field-line); }
 .composer-box:focus-within { border-color:var(--accent); }
 @media (pointer: coarse) {
-  .message-tool, .composer-plus, .composer-icon, #send, .bubble .chat-action, .chat-to-end, .sidebar-toggle { min-width:44px; min-height:44px; }
+  .message-tool, .composer-plus, #send, .bubble .chat-action, .chat-to-end, .sidebar-toggle { min-width:44px; min-height:44px; }
 }
 .chat-request-field input:focus-visible, .chat-request-field textarea:focus-visible, .chat-request-provider:focus-visible,
 .project-form input:focus-visible, .project-form textarea:focus-visible, .project-create-form input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }

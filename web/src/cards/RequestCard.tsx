@@ -91,8 +91,8 @@ function TemplateForm({ item, onStatus, sessionId }: { item: Template; onStatus:
       {item.fields.map(field => (
         <label key={field.name} className="chat-request-field">
           <span>{field.label}{field.required ? " *" : ""}</span>
-          {field.multiline ? <textarea name={field.name} required={field.required} maxLength={4000} />
-            : <input name={field.name} required={field.required} maxLength={300} />}
+          {field.multiline ? <textarea name={field.name} autoComplete="off" required={field.required} maxLength={4000} />
+            : <input name={field.name} autoComplete="off" required={field.required} maxLength={300} />}
         </label>
       ))}
       {guide && (item.links ?? []).map(link => (  // guide-only: no fields and no draft, the table's own links

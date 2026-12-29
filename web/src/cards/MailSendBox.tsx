@@ -5,6 +5,7 @@
 // that calls /mail/confirm (tests/structure/test_web_client_guard.py checks that).
 import { useEffect, useRef, useState } from "react";
 import { startOAuth } from "../desktop";
+import { askConfirm } from "../layout/popup";
 import { Select } from "../layout/Select";
 import { MailSummary } from "./MailSummary";
 import {
@@ -58,6 +59,11 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
   const chosen = connected.find(item => item.id === provider) ?? connected[0];
   const { max_files: maxFiles, max_total_bytes: maxBytes } = state.limits;
 
+  const unlink = async () => {
+    if (!await askConfirm(`Ngắt ${chosen.label} (${chosen.account})? Muốn gửi thư tiếp thì phải đăng nhập lại.`,
+                          { title: "Ngắt kết nối?", confirmLabel: "Ngắt kết nối", danger: true })) return;
+    await mailDisconnect(chosen.id).then(() => setUnlinked(true)).catch(fail);
+  };
   const prepare = async () => {
     setWorking("prepare");
     setPlan(null);
@@ -127,8 +133,7 @@ export function MailSendBox({ templateId = "", fields = {}, message, onStatus, s
           </div>
         )}
       </>}
-      <button type="button" className="chat-action chat-request-unlink"
-              onClick={() => mailDisconnect(chosen.id).then(() => setUnlinked(true)).catch(fail)}>
+      <button type="button" className="chat-action chat-request-unlink" disabled={working !== null} onClick={() => void unlink()}>
         Ngắt kết nối {chosen.label}
       </button>
     </div>

@@ -6,31 +6,17 @@
 // A calendar draft lists what it changes and shows the week it lands in (WeekPreview.tsx, 2026-12-18): display only.
 // A closed draft keeps one line with what became of it (allowed at 22:58, cancelled, expired, replaced) and its changes
 // folded, from the answer that closed it (ctx.closedDrafts): no buttons, no calls.
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ClosedDraft, DraftChange } from "../api/chat";
 import { COPY_ICONS } from "../chat/copy";
 import { Icons } from "../layout/icons";
+import { expiryLine, onEnter, useNow } from "./shared";
 import type { CardProps } from "./types";
 import { ChangeList, WeekPreview } from "./WeekPreview";
 
 const clock = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const day = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit" });  // "01/12", as in the changes below it (vi-VN writes 01-12)
 const LISTED = 20;  // app/agent/confirmations.MAX_CHANGES: a full list may leave some out, so it is not counted
-
-function useNow(active: boolean): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!active) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [active]);
-  return now;
-}
-
-export function remaining(expiresAt: number, now: number): string {
-  const seconds = Math.max(0, Math.round((expiresAt - now) / 1000));
-  return seconds >= 60 ? `còn ${Math.ceil(seconds / 60)} phút` : `còn ${seconds} giây`;
-}
 
 /** "Cho phép một lần", or the draft's own verb ("Xác nhận xóa") with "(một lần)". */
 export function allowLabel(confirmLabel: string): string {
@@ -91,17 +77,17 @@ export function ConfirmCard({ action, ctx }: CardProps<"confirm_draft">) {
   };
   return (
     <section className={`chat-confirm${action.danger ? " danger" : ""}`} aria-label="Duyệt bản nháp">
-      {action.effect && <p className="chat-confirm-effect"><strong>{action.effect}</strong>, chỉ lần này</p>}
+      {action.effect && <p className="chat-confirm-effect"><strong>{action.effect}</strong></p>}
       {action.changes?.length ? <>
         <ChangeList changes={action.changes} />
         <WeekPreview changes={action.changes} />
       </> : null}
       <p className="chat-confirm-time">
         {expired ? "Bản nháp đã hết hạn. Hãy yêu cầu lập lại."
-          : `Hết hạn lúc ${clock.format(expiresAt)} (${remaining(expiresAt, now)}). Bạn cũng có thể gõ “chốt” hoặc “hủy”.`}
+          : `${expiryLine(expiresAt, now)}. Bạn cũng có thể gõ “chốt” hoặc “hủy”.`}
       </p>
       {action.draft_hash && (
-        <p className="chat-confirm-hash" title={`Mã bản nháp ${action.draft_hash.slice(0, 12)}`}>Chỉ đúng nội dung ở trên được thực hiện, một lần.</p>
+        <p className="chat-confirm-hash" title={`Mã bản nháp ${action.draft_hash.slice(0, 12)}`}>Chỉ đúng nội dung ở trên được thực hiện.</p>
       )}
       <div className="chat-confirm-actions">
         <button type="button" className={`chat-action primary chat-confirm-yes${action.danger ? " danger" : ""}`}
@@ -114,7 +100,7 @@ export function ConfirmCard({ action, ctx }: CardProps<"confirm_draft">) {
         <div className="chat-confirm-reject">
           <textarea aria-label="Góp ý cho bản nháp" rows={2} value={feedback} disabled={locked}
                     placeholder="Ví dụ: đổi sang 15h, bỏ buổi thứ Bảy…" onChange={event => setFeedback(event.target.value)}
-                    onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendFeedback(); } }} />
+                    onKeyDown={onEnter(sendFeedback)} />
           <div className="chat-confirm-actions">
             <button type="button" className="chat-action" disabled={locked || !feedback.trim()} onClick={sendFeedback}>Gửi góp ý</button>
           </div>

@@ -148,7 +148,7 @@ describe("ConfirmCard", () => {
 
   it("says first what is written and where, when the server gives it", () => {
     const { container, rerender } = render(<ConfirmCard action={{ ...action, effect: "Xóa 2 lịch khỏi lịch trên máy và Google Calendar" }} ctx={ctx()} />);
-    expect(container.querySelector(".chat-confirm > :first-child")!.textContent).toBe("Xóa 2 lịch khỏi lịch trên máy và Google Calendar, chỉ lần này");
+    expect(container.querySelector(".chat-confirm > :first-child")!.textContent).toBe("Xóa 2 lịch khỏi lịch trên máy và Google Calendar");
     rerender(<ConfirmCard action={action} ctx={ctx()} />);  // an answer saved before the field
     expect(container.querySelector(".chat-confirm-effect")).toBeNull();
   });

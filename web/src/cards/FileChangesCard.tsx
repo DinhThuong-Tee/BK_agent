@@ -5,6 +5,7 @@
 import { memo, useState } from "react";
 import type { components } from "../api/schema";
 import { folderName, undoChanges } from "../setup/workFolder";
+import { expiryLine, onEnter, useNow } from "./shared";
 import type { CardProps } from "./types";
 
 type FileChange = components["schemas"]["FileChange"];
@@ -53,7 +54,9 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
   const [answered, setAnswered] = useState<"allowed" | "declined" | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [feedback, setFeedback] = useState("");
-  const expired = Date.now() >= Date.parse(action.expires_at);
+  const expiresAt = Date.parse(action.expires_at);
+  const now = useNow(ctx.live && !answered);
+  const expired = now >= expiresAt;
   const open = ctx.live && !answered && !expired;
   const answer = (allow: boolean, label: string) => {
     setAnswered(allow ? "allowed" : "declined");
@@ -79,6 +82,7 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
       ))}
       {!ctx.live && !answered && <p className="chat-confirm-note">Đề xuất này đã đóng.</p>}
       {ctx.live && !answered && expired && <p className="chat-confirm-note">Đề xuất đã hết hạn nên không ghi được nữa. Hãy nhờ lại.</p>}
+      {open && Number.isFinite(expiresAt) && <p className="chat-confirm-note">{expiryLine(expiresAt, now)}.</p>}
       {open && (
         <div className="chat-confirm-actions">
           <button type="button" className="chat-action primary chat-confirm-yes" disabled={ctx.busy}
@@ -90,7 +94,8 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
       {open && rejecting && (
         <div className="chat-confirm-reject">
           <textarea aria-label="Góp ý cho agent" rows={2} value={feedback} placeholder="Ví dụ: giữ nguyên phần mở đầu…"
-                    onChange={event => setFeedback(event.target.value)} />
+                    onChange={event => setFeedback(event.target.value)}
+                    onKeyDown={onEnter(() => { if (feedback.trim() && !ctx.busy) answer(false, feedback.trim()); })} />
           <div className="chat-confirm-actions">
             <button type="button" className="chat-action" disabled={!feedback.trim() || ctx.busy}
                     onClick={() => answer(false, feedback.trim())}>Gửi góp ý</button>
@@ -98,7 +103,7 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
           </div>
         </div>
       )}
-      {answered === "allowed" && <p className="chat-confirm-note" role="status">Đã cho phép ghi một lần.</p>}
+      {answered === "allowed" && <p className="chat-confirm-note" role="status">Đã gửi lời cho phép một lần; kết quả ở câu trả lời bên dưới.</p>}
       {answered === "declined" && <p className="chat-confirm-note" role="status">Đã từ chối; không tệp nào bị đổi.</p>}
     </section>
   );

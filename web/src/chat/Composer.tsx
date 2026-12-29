@@ -228,7 +228,7 @@ export const Composer = forwardRef<ComposerHandle, {
                 <span aria-hidden="true">{item.icon}</span><span>{item.title}<small>{item.hint}</small></span>
               </button>
             ))}
-            <button id="attach-file" type="button" role="menuitem" onClick={() => { tasks.close(); picker.current?.click(); }}>
+            <button id="attach-file" type="button" role="menuitem" title="Cũng có thể kéo thả vào khung chat hoặc dán bằng Ctrl+V" onClick={() => { tasks.close(); picker.current?.click(); }}>
               <span aria-hidden="true">{Icons.upload}</span>
               <span>Thêm ảnh &amp; tệp<small>PDF, Word, PowerPoint tối đa 20 MB · {inProject ? "Excel, TXT, CSV, MD tối đa 20 MB · ảnh 8 MB" : "ảnh, Excel, TXT, CSV, MD tối đa 8 MB"}</small></span>
             </button>
@@ -240,10 +240,6 @@ export const Composer = forwardRef<ComposerHandle, {
             )}
           </div>
         </div>
-        <button type="button" className="composer-icon" aria-label="Đính kèm ảnh hoặc tệp" title="Đính kèm ảnh/tệp (hoặc kéo thả vào khung chat, dán bằng Ctrl+V)"
-                disabled={busy} onClick={() => picker.current?.click()}>
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15.5 9.5-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.2 1.2 0 0 1-1.7-1.7l5.4-5.4" /></svg>
-        </button>
         {!inProject && work?.folder && (
           <a className={`composer-folder${work.problem ? " is-gone" : ""}`} href="/settings/folder" title={work.problem ?? `Thư mục làm việc: ${work.folder}`}>
             {Icons.folder}<span>{folderName(work.folder)}</span>

@@ -44,12 +44,12 @@ export const MessageDraftCard = memo(function MessageDraftCard({ action, ctx }: 
         <strong>Email soạn sẵn</strong>
         <label className="chat-request-field">
           <span>Người nhận *</span>
-          <input name="to" type="email" required maxLength={254} value={message.to} onChange={edit("to")}
+          <input name="to" type="email" autoComplete="off" spellCheck={false} required maxLength={254} value={message.to} onChange={edit("to")}
                  placeholder="ten@gmail.com hoặc ten.ho@hust.edu.vn" />
         </label>
         <label className="chat-request-field">
           <span>Tiêu đề *</span>
-          <input name="subject" required maxLength={200} value={message.subject} onChange={edit("subject")} />
+          <input name="subject" autoComplete="off" required maxLength={200} value={message.subject} onChange={edit("subject")} />
         </label>
         <label className="chat-request-field">
           <span>Nội dung *</span>

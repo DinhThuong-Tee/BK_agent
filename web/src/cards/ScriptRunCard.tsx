@@ -8,6 +8,7 @@ import { memo, useState } from "react";
 import { api, apiBytes, json } from "../api/client";
 import { saveFile } from "../desktop";
 import { Markdown } from "../chat/Markdown";
+import { expiryLine, onEnter, useNow } from "./shared";
 import type { CardProps } from "./types";
 
 // The input of a command-line script (script_runs.CLI_SCHEMA): the card shows its command, then each file.
@@ -80,7 +81,9 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
   const [rejecting, setRejecting] = useState(false);
   const [feedback, setFeedback] = useState("");
   const base = `/v1/skills/script-runs/${encodeURIComponent(action.plan_id)}`;
-  const expired = Date.now() >= Date.parse(action.expires_at);
+  const expiresAt = Date.parse(action.expires_at);
+  const now = useNow(ctx.live && phase === "open");
+  const expired = now >= expiresAt;
   const open = ctx.live && phase === "open" && !expired;
 
   const allow = async () => {
@@ -123,6 +126,7 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
       {(action.carried ?? []).length > 0 && <p className="chat-confirm-note">Dùng tiếp tệp của lần chạy trước: {action.carried!.join(", ")}.</p>}
       {!ctx.live && phase === "open" && <p className="chat-confirm-note">Yêu cầu chạy script này đã đóng.</p>}
       {ctx.live && phase === "open" && expired && <p className="chat-confirm-note">Yêu cầu đã hết hạn. Hãy hỏi lại skill.</p>}
+      {open && Number.isFinite(expiresAt) && <p className="chat-confirm-note">{expiryLine(expiresAt, now)}.</p>}
       {open && (
         <div className="chat-confirm-actions">
           <button type="button" className="chat-action primary chat-confirm-yes" disabled={ctx.busy} onClick={allow}>Cho phép một lần</button>
@@ -133,10 +137,11 @@ export const ScriptRunCard = memo(function ScriptRunCard({ action, ctx }: CardPr
       {open && rejecting && (
         <div className="chat-confirm-reject">
           <textarea aria-label="Góp ý cho skill" rows={2} value={feedback} placeholder="Ví dụ: dùng điểm kỳ 20261 thôi…"
-                    onChange={event => setFeedback(event.target.value)} />
+                    onChange={event => setFeedback(event.target.value)}
+                    onKeyDown={onEnter(() => { if (feedback.trim() && !ctx.busy) void decline(feedback); })} />
           <div className="chat-confirm-actions">
-            <button type="button" className="chat-action" disabled={!feedback.trim()} onClick={() => decline(feedback)}>Gửi góp ý</button>
-            <button type="button" className="chat-action" onClick={() => decline("")}>Chỉ từ chối</button>
+            <button type="button" className="chat-action" disabled={!feedback.trim() || ctx.busy} onClick={() => decline(feedback)}>Gửi góp ý</button>
+            <button type="button" className="chat-action" disabled={ctx.busy} onClick={() => decline("")}>Chỉ từ chối</button>
           </div>
         </div>
       )}
