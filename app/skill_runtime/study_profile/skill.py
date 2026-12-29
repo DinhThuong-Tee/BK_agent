@@ -3,6 +3,7 @@ from app.core.skills.api import Skill, TaskAction
 
 from app.skill_runtime.study_profile.task_profile import StudyProfileTaskMixin
 from app.skill_runtime.study_profile.agent_data import READ_GRAPH
+from app.skill_runtime.study_profile.draft_facts import DRAFT_PROFILE_FACTS
 
 from app.skill_runtime.study_profile.api_tools import CHECK_REGISTRATION, UPCOMING_DEADLINES
 
@@ -15,6 +16,6 @@ SKILL = Skill(
         TaskAction('graph_query', 140, method='graph_query', opens_task=False),
     ),
     agent_mixin=StudyProfileTaskMixin,
-    agent_tools=(READ_GRAPH,),
+    agent_tools=(READ_GRAPH, DRAFT_PROFILE_FACTS),
     api_tools=(READ_GRAPH, CHECK_REGISTRATION, UPCOMING_DEADLINES),  # tools of mcp_servers (mcp_servers/tools/)
 )

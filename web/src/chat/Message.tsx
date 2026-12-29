@@ -77,7 +77,8 @@ function Frame({ role, className = "", beside, children }: {
 }
 
 // Memoised: while an answer streams in, only the turn being written renders again, not the whole history.
-export const Message = memo(function Message({ turn, ctx, onRetry, onEdit, onAgain }: {
+export const Message = memo(function Message({ turn, ctx, last = true, onRetry, onEdit, onAgain }: {
+  last?: boolean;  // the newest turn: only its file or MCP card still waits
   turn: Turn; ctx: Omit<CardContext, "live">; onRetry: (body: ChatBody, turnId: string) => void;
   /** Put this question back in the box, to change and send as a new message. */
   onEdit?: (text: string) => void;
@@ -118,7 +119,7 @@ export const Message = memo(function Message({ turn, ctx, onRetry, onEdit, onAga
         </Frame>
       );
     case "assistant":
-      return <Answer turn={turn} ctx={ctx} onAgain={onAgain} />;
+      return <Answer turn={turn} ctx={ctx} last={last} onAgain={onAgain} />;
   }
 });
 
@@ -126,14 +127,15 @@ const NO_CITATIONS: Citation[] = [];
 
 /** An answer. Its link policy and card context are kept between renders, so a change of ctx.busy (each new turn)
  *  re-renders its cards but not its markdown or sources (both memoised). */
-function Answer({ turn, ctx, onAgain }: {
-  turn: Extract<Turn, { role: "assistant" }>; ctx: Omit<CardContext, "live">; onAgain?: () => void;
+function Answer({ turn, ctx, last, onAgain }: {
+  turn: Extract<Turn, { role: "assistant" }>; ctx: Omit<CardContext, "live">; last: boolean; onAgain?: () => void;
 }) {
   const payload = turn.payload;
   const links = useMemo(() => linkPolicy(payload), [payload]);
   // An answer that asked for a decision says «Chờ bạn duyệt» only while its draft waits; the card then tells the result.
   const draft = payload?.actions?.find(action => action.type === "confirm_draft");
-  const settled = payload?.task_status === "awaiting_confirmation" && draft?.type === "confirm_draft" && draft.draft_id !== ctx.liveDraftId;
+  const settled = payload?.task_status === "awaiting_confirmation"
+    && (draft?.type === "confirm_draft" ? draft.draft_id !== ctx.liveDraftId : !(turn.live && last));  // a file or MCP card closes with the next message
   const cardCtx = useMemo(() => ({ ...ctx, live: turn.live }), [ctx, turn.live]);
   const modelFailed = payload?.generated_by === "model-error";
   // An answer written without something one of its steps could not read is not «Đã hoàn tất».

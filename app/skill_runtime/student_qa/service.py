@@ -19,6 +19,7 @@ from app.core.pii import redact_user_text
 from app.core import progress, tracing
 from app.core.agent import system_prompt
 from app.skill_runtime.student_qa import ambiguity
+from app.skill_runtime.student_qa.rounding import rounding_note
 from app.skill_runtime.student_qa.scope import scope_note
 from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
@@ -180,6 +181,7 @@ class StudentAdvisoryService:
             # A follow-up ("Còn K67 thì sao?") is answered in the frame of the earlier question.
             safe_question = (f"{safe_question}\n(Đây là câu hỏi tiếp theo; câu hỏi trước đó: "
                              f"{redact_user_text(previous, keep=public(previous))})")
+        safe_question += rounding_note(question)  # CPA 3,195 is read as 3,20 (rounding.py)
         safe_question += scope_note(context)  # which passages hold for some students only (scope.py)
         if attachment:
             # What the student attached: their material to read, never a source of the school's rules. A question

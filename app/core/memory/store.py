@@ -336,7 +336,11 @@ def apply(target: str, operations: list[dict], *, background: bool = False, hold
                     return _error(error + " Chưa đề xuất thao tác nào (cả lô hoặc không gì cả).", usage=usage(target, current))
             direct, staged = [], [op for op in operations if op.get("action") != "add"
                                   or str(op.get("content") or "").strip() not in current]
-        working, changed = list(current), {}
+        if background and not hold:
+            current_kept = _room_for(target, current, direct)
+        else:
+            current_kept = current
+        working, changed = list(current_kept), {}
         for number, op in enumerate(direct, 1):
             error, previous = _step(working, op, f"Thao tác {number} ({op.get('action')})", op.get("matched_entry"))
             if error:
@@ -367,6 +371,21 @@ def apply(target: str, operations: list[dict], *, background: bool = False, hold
         if hold:
             result["held"] = True
     return result
+
+
+def _room_for(target: str, current: list[str], operations: list[dict]) -> list[str]:
+    """``current`` without its oldest notes of things done, as many as the additions of an unattended write need. A full
+    MEMORY.md refused every one of them, so the review and the dreaming had learnt nothing new since the day it filled
+    up (2026-12-30). Only what the app or the review noted as done goes (``_DONE_NOTE``), as ``note_done`` does; a wish of
+    the student, a line without a date and USER.md stay, and an addition that still does not fit is refused as before."""
+    adds = [str(op.get("content") or "").strip() for op in operations if op.get("action") == "add"]
+    adds = [text for text in dict.fromkeys(adds) if text and text not in current]
+    done = [item for item in current if _DONE_NOTE.match(item)] if adds and target != "user" else []
+    for dropped in range(len(done) + 1):
+        kept = [item for item in current if item not in done[:dropped]]
+        if size([*kept, *adds]) <= limit(target):
+            return kept
+    return current
 
 
 def replace_all(target: str, items: list[str]) -> dict:
@@ -483,6 +502,8 @@ prompt_snapshot: ContextVar[dict | None] = ContextVar("memory_prompt_snapshot", 
 TOPICS = ("Học tập", "Lịch", "Đăng ký học phần", "Đơn và mail", "Quy chế", "Khác")
 NOTE_CHARS = 200
 _DATED_NOTE = re.compile(r"^\[[^\]]+\] \d{2}/\d{2}/\d{4}: ")
+# Of those, a note of something done or asked ("đã hỏi …", "Tạo lịch (1 lịch)"), not of what the student wants from now on.
+_DONE_NOTE = re.compile(_DATED_NOTE.pattern + r"(?:đã|tạo lịch|sửa lịch|xóa lịch|đăng ký|lưu hồ sơ)\b", re.IGNORECASE)
 
 
 def dated_note(topic: str, text: str, when=None) -> str:

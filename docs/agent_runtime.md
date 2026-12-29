@@ -45,6 +45,10 @@ run đã tra quy chế thì câu trả lời có nguồn đứng trên thẻ (`r
 Tin sau là «làm nốt phần còn lại» thì run cũ chạy tiếp với goal ban đầu (`agent/rest.py`); thẻ thư hoặc mẫu đơn đã mở
 bị từ chối một lần nếu model gọi lại. «tiếp tục» vẫn như cũ.
 
+Câu trả lời mời bấm «Cho phép một lần» hay «Xác nhận gửi» mà lượt đó chưa có tool lập nháp nào chạy (nên không có thẻ) thì
+run chạy tiếp một lần để lập thẻ (`agent/card_claims.py`, 2026-12-30); lần sau vẫn vậy thì app ghi rõ dưới câu trả lời là
+chưa có nút duyệt và chưa có gì thay đổi.
+
 Trước vòng agent chỉ còn các đường tắt trong code: tin
 nhắn có phiên sau các đường tắt (mật khẩu, lệnh `/hoi`, dự án, chào hỏi) chạy ở đây, ý định của lượt dựng bằng
 code; bản nháp đang chờ được giữ khi agent trả lời câu chen giữa. Tool `use_user_skill` chạy skill mở rộng qua

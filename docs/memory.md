@@ -85,7 +85,9 @@ Chủ dự án chốt ngày 2026-12-03: làm bộ nhớ giống Hermes Agent, ch
   - **Ngay, bằng code, không gọi model** (`store.note_done`): bản nháp sinh viên xác nhận và đã làm xong
     (`task_agent.remember_done`: tên việc, số lượng, tối đa 3 tên lịch hoặc mã lớp; không giờ, không điểm) và mail đã gửi
     (`mail_send.confirm`: chỉ tiêu đề, không địa chỉ). `MEMORY.md` đầy thì ghi chú có ngày cũ nhất bị bỏ trước; dòng
-    không có ngày (sinh viên hoặc agent ghi) không bao giờ bị bỏ ở đây.
+    không có ngày (sinh viên hoặc agent ghi) không bao giờ bị bỏ ở đây. Từ 2026-12-30 phần thêm của review nền và của giấc mơ cũng
+    vậy (`store._room_for`), nhưng chỉ bỏ ghi chú việc đã làm hay đã hỏi; điều sinh viên muốn về lâu dài thì giữ. Trước đó bộ nhớ đầy
+    thì mọi ghi chú nền bị từ chối.
   - **Review nền sau mỗi tin** (mục 4): rút điểm chính của việc đã làm, điều sinh viên quan tâm, quy ước lâu dài.
   Ghi chú vào prompt từ cuộc trò chuyện sau (bản chụp); trong cuộc đang chat, các lượt gần nhất đã có việc đó.
 - **Bộ nhớ theo dự án** (chủ dự án, 2026-12-14, theo cách bộ nhớ dự án của Claude): mỗi dự án học tập có ghi chú riêng

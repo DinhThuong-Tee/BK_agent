@@ -35,6 +35,16 @@ class SchoolYear:
     def last_day(self) -> date:
         return self.week_one + timedelta(weeks=self.weeks, days=-1)
 
+    def holidays_from(self, day: date) -> list[tuple[date, date, str]]:
+        """(first day, last day, name) of each holiday that ends on ``day`` or later, in order."""
+        spans: list[tuple[date, date, str]] = []
+        for when, name in sorted(self.holidays.items()):
+            if spans and spans[-1][2] == name and when - spans[-1][1] == timedelta(days=1):
+                spans[-1] = (spans[-1][0], when, name)
+            else:
+                spans.append((when, when, name))
+        return [span for span in spans if span[1] >= day]
+
     def monday(self, week: int) -> date | None:
         return self.week_one + timedelta(weeks=week - 1) if 1 <= week <= self.weeks else None
 

@@ -45,7 +45,8 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 ## Các bước
 
-1. Vòng agent trích action và dữ kiện; Python kiểm từng trường.
+1. Vòng agent trích dữ kiện sinh viên nêu vào tool `draft_profile_facts`; Python kiểm từng trường (điểm chữ ngoài thang điểm thì báo
+   lại, không lập nháp).
 2. Lưu dữ kiện (điểm, tín chỉ, tiên quyết…) vào graph riêng trên máy sau khi sinh viên xác nhận bản xem trước.
 3. Câu hỏi về kết quả của chính mình đọc graph (`graph_query`); kiểm điều kiện học dùng `course_checks` (`mcp_servers/services/study_profile/`).
 4. Bảng lớp dán từ QLĐT hay chụp ảnh (TKB) được code đọc (`academic_registration/task_registration.py::
@@ -56,6 +57,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
 
 - Action `index_document` → `TaskAgent.index_document`
 - Action `graph_query` → `TaskAgent.graph_query`
+- Tool lập nháp của vòng agent: `draft_profile_facts` (bản nháp `index_document`, dừng ở thẻ xác nhận)
 - Tool chỉ đọc của vòng agent: `mcp__profile__read_graph`
 
 ## Code

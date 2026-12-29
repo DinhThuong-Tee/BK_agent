@@ -150,6 +150,27 @@ describe("ChatPage", () => {
     expect(screen.queryByText("Chờ bạn duyệt")).toBeNull();
   });
 
+  it("stops saying a file card waits once it is answered", async () => {
+    const card = { type: "file_changes", call_id: "c1", nonce: "n1", summary: "Sửa a.txt", folder: "T:/thu", expires_at: "2099-01-01T00:00:00+00:00", files: [] };
+    const replies = [{ ...answer("Mình đề xuất sửa a.txt"), actions: [card], task_status: "awaiting_confirmation" }, { ...answer("Đã ghi a.txt"), task_status: "done" }];
+    server(() => new Response(JSON.stringify(replies.shift())));
+    render(<ChatPage />);
+    typeAndSend("Sửa a.txt");
+    expect(await screen.findByText("Chờ bạn duyệt")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Cho phép một lần" }));
+    await answered("Đã ghi a.txt");
+    expect(screen.queryByText("Chờ bạn duyệt")).toBeNull();
+  });
+
+  it("does not say a file card of an earlier visit waits for a decision", async () => {
+    const card = { type: "file_changes", call_id: "c1", nonce: "n1", summary: "Sửa a.txt", folder: "T:/thu", expires_at: "2099-01-01T00:00:00+00:00", files: [] };
+    const payload = { ...answer("Mình đề xuất sửa a.txt"), actions: [card], task_status: "awaiting_confirmation" };
+    server(() => new Response("{}"), { pending: null, messages: [{ role: "user", text: "Sửa tệp" }, { role: "assistant", text: "Mình đề xuất sửa a.txt", payload }] });
+    render(<ChatPage />);
+    expect(await screen.findByText("Đề xuất này đã đóng.")).toBeTruthy();
+    expect(screen.queryByText("Chờ bạn duyệt")).toBeNull();
+  });
+
   it("does not call an answer finished when one of its steps failed", async () => {
     const payload = { ...answer("Lịch tuần này"), task_status: "done",
                       steps: [{ id: 1, kind: "tool_call", title: "Đọc lịch Google", state: "failed", detail: "Google chưa kết nối" }] };

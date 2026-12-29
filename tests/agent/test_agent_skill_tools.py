@@ -8,7 +8,7 @@ import pytest
 
 from app.core.agent import runtime as agent_runtime
 from app.core.agent import tools as agent_tools
-from app.core.skills.api import AgentTool, Skill, ToolArguments
+from app.core.skills.api import AgentTool, Skill, ToolArguments, ToolStop
 from skills import registry
 from app.skill_runtime.academic_progress import agent_tools as progress_tools
 from app.skill_runtime.custom_skills import agent_tools as user_skill_tools
@@ -18,7 +18,7 @@ NOW = datetime.fromisoformat('2026-12-03T12:00:00+07:00')
 MAIN_PATH = {'read_timetable', 'read_portal_timetable', 'estimate_progress', 'list_user_skills'}
 MAIN_PATH_DRAFTS = {'draft_calendar_change', 'draft_registration', 'draft_portal_timetable_calendar', 'draft_portal_timetable_refresh', 'draft_timetable_file_refresh', 'export_class_calendar', 'draft_save_marks',
                     'show_directions', 'open_request_form', 'compose_message', 'open_projects',
-                    'open_connections', 'use_user_skill', 'open_skills', 'show_waiting_draft'}
+                    'open_connections', 'use_user_skill', 'open_skills', 'show_waiting_draft', 'draft_profile_facts'}
 
 
 def test_the_catalogue_offers_every_skill_tool():
@@ -29,10 +29,10 @@ def test_the_catalogue_offers_every_skill_tool():
     assert MAIN_PATH | MAIN_PATH_DRAFTS <= set(catalog)
     # skill_view, then the drafting tools and ask_user/finish: the terminal tools stay last (no plain ask)
     assert 'ask' not in catalog
-    assert list(catalog)[-20:] == ['skill_view', 'draft_calendar', 'draft_calendar_change', 'draft_google_copy',
+    assert list(catalog)[-21:] == ['skill_view', 'draft_calendar', 'draft_calendar_change', 'draft_google_copy',
                                    'draft_registration', 'draft_portal_timetable_calendar', 'draft_portal_timetable_refresh',
                                    'draft_timetable_file_refresh', 'export_class_calendar', 'show_directions',
-                                   'open_request_form', 'compose_message', 'draft_save_marks', 'show_waiting_draft', 'open_projects',
+                                   'open_request_form', 'compose_message', 'draft_profile_facts', 'draft_save_marks', 'show_waiting_draft', 'open_projects',
                                    'open_connections', 'use_user_skill', 'open_skills', 'ask_user', 'finish']
     for name in MAIN_PATH:
         assert catalog[name]['terminal'] is False and catalog[name]['parameters']['type'] == 'object'
@@ -169,3 +169,11 @@ def test_read_schedule_reads_google_when_connected_even_with_scope_local(monkeyp
     monkeypatch.setattr(calendar_data, 'schedule_snapshot', snapshot)
     result = agent_tools.execute_read('read_schedule', args, {}, NOW)
     assert result['events'] == [] and 'Không đọc được lịch Google' in result['coverage']
+
+
+def test_a_built_in_skill_is_named_as_always_on_and_never_offered_to_turn_off():
+    arguments = agent_tools.find('open_skills').arguments
+    with pytest.raises(ToolStop, match='luôn bật'):
+        user_skill_tools.open_skills(arguments(skill_id='student-workflows'))
+    assert user_skill_tools.open_skills(arguments(skill_id='thu-excel-pdf')).response.actions[0]['manager'] == 'skills'
+    assert 'skill có sẵn, luôn bật' in user_skill_tools.render({'skills': [], 'builtin': ['Lịch cá nhân']})

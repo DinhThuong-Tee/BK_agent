@@ -79,6 +79,15 @@ describe("McpServerPanel", () => {
     expect(screen.queryByText("Tham số khi agent ngoài gọi")).toBeNull();
   });
 
+  it("offers no switch and no command for a sub-server no outside agent may call", async () => {
+    server({ "GET /v1/mcp/server": () => ({ ...STATE, tools: STATE.tools.map(item => ({ ...item, outside: "none" })) }) });
+    render(<McpServerPanel onMessage={() => {}} />);
+    const academic = await screen.findByRole("region", { name: "Server con academic" });
+    expect(within(academic).queryByRole("checkbox")).toBeNull();
+    expect(within(academic).queryByRole("button", { name: "Sao chép lệnh" })).toBeNull();
+    expect(within(academic).getByText(/Chỉ BK-Agent gọi được/)).toBeTruthy();
+  });
+
   it("says when the server does not run and names a tool it left out", async () => {
     server({ "GET /v1/mcp/server": () => ({ ...STATE,
       status: { ...STATE.status, running: false, served: 0, version: null },

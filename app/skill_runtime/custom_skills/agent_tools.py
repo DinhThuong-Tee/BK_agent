@@ -12,7 +12,8 @@ from __future__ import annotations
 from pydantic import Field, model_validator
 
 from app.core.chat.dispatcher import manager_reply
-from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext
+from app.core.skills import bridge as skill_bridge
+from app.core.skills.api import AgentTool, Draft, ToolArguments, ToolContext, ToolStop
 from app.skill_runtime.custom_skills import screening
 from app.skill_runtime.custom_skills.skills import enabled_skill_metadata, execute_skills
 
@@ -53,16 +54,18 @@ class NoArguments(ToolArguments):
 def run(args: NoArguments) -> dict:
     offered, blocked = _sorted_out()
     skills = [dict(zip(('id', 'name', 'description'), (item['id'], *_words(item, DESCRIPTION_CHARS)))) for item in offered]
-    return {'skills': skills, **({'blocked': len(blocked)} if blocked else {})}
+    return {'skills': skills, 'builtin': [name for _, name, _ in skill_bridge.skill_index()], **({'blocked': len(blocked)} if blocked else {})}
 
 
 def render(result: dict) -> str:
     skills, blocked = result.get('skills') or [], result.get('blocked') or 0
     note = f'{blocked} skill đang bật nhưng bị chặn vì mô tả đáng ngờ; lý do ở trang Skills.' if blocked else ''
+    builtin = result.get('builtin') or []
+    always = f"{len(builtin)} skill có sẵn, luôn bật: {', '.join(builtin)}." if builtin else ''
     if not skills:
-        return note or 'Chưa có skill mở rộng nào đang bật. Bạn thêm hoặc bật skill ở trang Skills.'
+        return '\n'.join(filter(None, (note or 'Chưa có skill mở rộng nào đang bật. Bạn thêm hoặc bật skill ở trang Skills.', always)))
     return 'Skill mở rộng đang bật:\n' + '\n'.join(
-        [f"• {item['name']} (`{item['id']}`)" for item in skills] + ([note] if note else []))
+        [f"• {item['name']} (`{item['id']}`)" for item in skills] + [line for line in (note, always) if line])
 
 
 LIST_USER_SKILLS = AgentTool(
@@ -117,14 +120,22 @@ USE_USER_SKILL = AgentTool(
 )
 
 
-def open_skills(args: NoArguments) -> Draft:
+class SkillsCard(ToolArguments):
+    skill_id: str | None = Field(default=None, max_length=80)
+
+
+def open_skills(args: SkillsCard) -> Draft:
+    builtin = {skill_id: name for skill_id, name, _ in skill_bridge.skill_index()}
+    if args.skill_id in builtin:
+        raise ToolStop(f'«{builtin[args.skill_id]}» (`{args.skill_id}`) là skill có sẵn của app, luôn bật; không tắt hay xóa được. '
+                       'Chỉ skill mở rộng bạn tải lên mới tắt, xóa được, ở trang [Skills](/skills).')
     return Draft(None, {}, response=manager_reply('skills', 'custom-skills'))
 
 
 OPEN_SKILLS = AgentTool(
     name='open_skills',
     description=('Mở thẻ Skills trong chat: tải gói skill ZIP lên, bật, tắt hay xóa skill mở rộng. Sinh viên tự thao '
-                 'tác trên thẻ; tool không cài, bật hay chạy skill nào. Không có arguments.'),
-    arguments=NoArguments, run=open_skills, drafts=True,
+                 'tác trên thẻ; tool không cài, bật hay chạy skill nào. skill_id = id của skill sinh viên muốn bật, tắt hay xóa, nếu có nêu.'),
+    arguments=SkillsCard, run=open_skills, drafts=True,
     title=lambda arguments: 'Mở thẻ Skills',
 )

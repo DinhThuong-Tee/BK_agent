@@ -55,14 +55,16 @@ function SubServerCard({ server, tools, onView, onSwitch, onCopy }: {
           <h3>{server.title} <code>{server.name}</code></h3>
           {server.description && <p className="mcp-muted">{server.description}</p>}
           <p className="mcp-muted"><code>{server.url}</code></p>
-          <p className="mcp-muted">Bật công tắc thì agent ngoài gọi được {open}/{tools.length} tool, không tool nào đọc dữ liệu của bạn.</p>
+          <p className="mcp-muted">{open
+            ? `Bật công tắc thì agent ngoài gọi được ${open}/${tools.length} tool, không tool nào đọc dữ liệu của bạn.`
+            : "Chỉ BK-Agent gọi được: mọi tool ở đây dùng dữ liệu của bạn nên không mở cho agent ngoài."}</p>
         </div>
         <div className="mcp-actions">
-          <label className="mcp-switch" title="Agent của BK-Agent luôn gọi được mọi tool; công tắc này chỉ cho agent khác, trên dữ liệu của họ">
+          {(open > 0 || server.external) && <label className="mcp-switch" title="Agent của BK-Agent luôn gọi được mọi tool; công tắc này chỉ cho agent khác, trên dữ liệu của họ">
             <input type="checkbox" checked={server.external} onChange={event => onSwitch(server, event.target.checked)} />
-            Cho agent ngoài gọi</label>
-          <button type="button" className="mbtn ghost" onClick={() => onCopy(connectCommand(server))}
-                  title={`Lệnh thêm server con ${server.name} vào Claude Code`}>Sao chép lệnh</button>
+            Cho agent ngoài gọi</label>}
+          {open > 0 && <button type="button" className="mbtn ghost" onClick={() => onCopy(connectCommand(server))}
+                  title={`Lệnh thêm server con ${server.name} vào Claude Code`}>Sao chép lệnh</button>}
         </div>
       </div>
       <details className="mcp-tools-wrap">

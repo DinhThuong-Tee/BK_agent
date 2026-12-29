@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError,
 
 from app import chat_store
 from app.core import progress, tracing, user_files
+from app.core.agent import card_claims
 from app.core.agent import calls as agent_calls
 from app.core.agent import questions as agent_questions
 from app.core.agent import read_cache
@@ -573,7 +574,12 @@ def _loop(agent, work, state, session, now, image_text, started, persist, seen, 
             return result
         if decision.tool == 'finish':
             tool_trace[0].end()
-            return run_end.answer(work, state, image_text, now, persist, decision.step)
+            result = card_claims.checked(work, state, run_end.answer(work, state, image_text, now, persist, decision.step))
+            if result is not None:
+                return result
+            seen.discard(signature)  # a second finish is no repeat
+            finish_now = False  # the answer named a card no tool had made: the model makes it now
+            continue
         target = agent_tools.asks_first(decision.tool)
         if target is not None:  # an MCP call the student allows first (agent/calls.py): the run waits at its card
             values = args.model_dump(mode='json', exclude_none=True)

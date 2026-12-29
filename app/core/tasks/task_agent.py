@@ -70,6 +70,14 @@ def remember_done(pending: dict) -> None:
         logger.warning("could not note the confirmed work in the memory", exc_info=True)
 
 
+def draft_to_show(pending: dict | None, status: str | None) -> bool:
+    """Whether the conversation holds a draft the student can go back to. A request that stopped before its preview (a
+    class code that is not in the timetable) leaves work behind but no draft: the answer said «vẫn còn một bản nháp đang
+    chờ» right after «nên chưa lập bản nháp» (2026-12-30)."""
+    return bool(pending) and (bool(pending.get('awaiting_confirmation') or pending.get('confirmed'))
+                              or status in {'authentication_required', 'setup_required', 'waiting'})
+
+
 def task_step(intent) -> tuple[str, str | None]:
     """The step line of a task and its size: ("Tạo lịch", "2 lịch"), ("Đăng ký hoặc hủy lớp", "3 lớp")."""
     words = action_words(intent.action)
@@ -359,7 +367,8 @@ class TaskAgentCore(AdvisoryMemoryMixin):
                 pending = state['pending']
                 if pending['id'] != active_pending_id:
                     pending.setdefault('expires_at', (now_local() + timedelta(minutes=15)).isoformat())
-                result.actions.append({'type': 'pending_draft', 'draft_id': pending['id'], 'expires_at': pending.get('expires_at')})
+                if draft_to_show(pending, result.task_status):
+                    result.actions.append({'type': 'pending_draft', 'draft_id': pending['id'], 'expires_at': pending.get('expires_at')})
             skill_id = skill_bridge.action_owner(intent.action)
             if skill_id:
                 result.actions.append({"type": "builtin_skill", "skill_id": skill_id})

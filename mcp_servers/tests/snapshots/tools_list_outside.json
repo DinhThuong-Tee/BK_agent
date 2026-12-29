@@ -1532,7 +1532,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày nghỉ trong tuần đó, theo kế hoạch năm học chính thức (config/school_calendar.yaml). day bỏ trống = hôm nay. Ngày ngoài mọi năm học có kế hoạch thì found=false và text nói vậy. Chỉ đọc, không cần app đang chạy. Tool lõi của BK-Agent, không thuộc skill nào.",
+      "description": "Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») các ngày nghỉ trong tuần đó và ngày nghỉ lễ, nghỉ Tết còn lại của năm học, theo kế hoạch năm học chính thức (config/school_calendar.yaml). day bỏ trống = hôm nay. Ngày ngoài mọi năm học có kế hoạch thì found=false và text nói vậy. Chỉ đọc, không cần app đang chạy. Tool lõi của BK-Agent, không thuộc skill nào.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1558,6 +1558,12 @@
           },
           "found": {
             "type": "boolean"
+          },
+          "holidays_ahead": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
           },
           "school_year": {
             "type": "string"

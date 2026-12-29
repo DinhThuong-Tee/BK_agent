@@ -150,7 +150,7 @@ mà không có ca thay:
 1. Gửi tệp không kèm chữ: không còn câu hỏi soạn sẵn, vòng agent tự xử lý. **Đã sửa 2026-12-25** (`main_path`).
 2. «Thứ 3 hằng tuần»: code không còn sửa thứ do mô hình chọn. **Đã sửa 2026-12-25** (`student_words.py`).
 3. Giờ không rõ sáng hay tối: code không còn chặn để hỏi, mô hình của vòng agent quyết định. **Đã sửa 2026-12-25**, chỉ hỏi khi lời sinh viên có đúng một mốc giờ.
-4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận). Kiểm lại 2026-12-25: không tool nào của vòng agent ghi dữ kiện hồ sơ từ lời gõ hay tệp (chỉ `draft_save_marks`, mã do code đọc từ ctt-sis), nên không có gì để lọc; việc lưu hồ sơ từ lời gõ hay tệp hiện không có trong chat.
+4. Mã học phần sinh viên không gõ: không còn bị lọc khỏi bản nháp hồ sơ (bản nháp vẫn chờ xác nhận). Kiểm lại 2026-12-25: không tool nào của vòng agent ghi dữ kiện hồ sơ từ lời gõ hay tệp (chỉ `draft_save_marks`, mã do code đọc từ ctt-sis), nên không có gì để lọc; việc lưu hồ sơ từ lời gõ hay tệp hiện không có trong chat. **Đã sửa 2026-12-30** (tool `draft_profile_facts`, vẫn chờ xác nhận).
 5. Lượt lỗi model không gắn lại `pending_draft` vào câu trả lời (xem lại nếu trang mất bản nháp đang chờ). **Đã sửa 2026-12-25.**
 
 R6. **Gỡ vòng lịch cũ và cờ.** `LEGACY` + golden, `_calendar_context`, giới hạn cũ, mọi nhánh `main_path()`,

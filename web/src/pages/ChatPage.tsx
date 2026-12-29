@@ -615,7 +615,7 @@ export function ChatPage() {
           {(hidden ? turns.slice(hidden) : turns).map((turn, index) => (
             <Fragment key={turn.id}>
               {compaction && compaction.turn === index + hidden && compaction.turn > 0 && <CompactionDivider info={compaction} />}
-              <Message turn={turn} ctx={ctx} onRetry={retry} onEdit={busy ? undefined : insertText}
+              <Message turn={turn} ctx={ctx} last={turn.id === turns[turns.length - 1].id} onRetry={retry} onEdit={busy ? undefined : insertText}
                        onAgain={repeat && turn.id === turns[turns.length - 1].id ? again : undefined} />
             </Fragment>
           ))}

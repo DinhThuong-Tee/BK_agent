@@ -501,3 +501,18 @@ def test_a_project_target_is_a_safe_file_name():
     assert store.valid_target("project:dab700da-81ec-4bc1-9bf1-99379bc2210a")
     assert not store.valid_target("project:../USER") and not store.valid_target("project:")
     assert not store.apply("project:../x", [{"action": "add", "content": "x"}])["success"]
+
+
+def test_an_unattended_addition_makes_room_by_dropping_the_oldest_done_notes(monkeypatch):
+    """The review and the dreaming were refused for good once MEMORY.md was full (2026-12-30)."""
+    wish, line = "[Lịch] 01/12/2026: muốn nhắc trước 30 phút", "Hay học ở thư viện"
+    old = [f"[Quy chế] {day:02d}/12/2026: đã hỏi việc thứ {day}" for day in range(2, 6)]
+    store.apply("memory", [{"action": "add", "content": text} for text in (wish, line, *old)])
+    monkeypatch.setattr(store, "limit", lambda target: store.size([wish, line, *old]) + 5)
+    new = {"action": "add", "content": "[Học tập] 30/12/2026: đã lập kế hoạch tự học Python"}
+    assert store.apply("memory", [new])["success"] is False  # the agent's own write still consolidates by itself
+    assert store.apply("memory", [new], background=True)["success"] is True
+    kept = store.entries("memory")
+    assert wish in kept and line in kept and new["content"] in kept and old[0] not in kept and old[-1] in kept
+    huge = {"action": "add", "content": "x" * (store.limit("memory") + 1)}
+    assert store.apply("memory", [huge], background=True)["success"] is False and store.entries("memory") == kept

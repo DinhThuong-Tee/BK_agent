@@ -83,8 +83,19 @@ def portal_preview(review, facts):
 
 
 def describe_fact(fact):
-    return (f"• {fact.code.upper()}" + (f" ({fact.title})" if fact.title else "")
-            + f": {fact.credits if fact.credits is not None else '?'} tín chỉ; tiên quyết {fact.prerequisite_groups if fact.prerequisite_groups is not None else fact.prerequisites if fact.prerequisites is not None else 'chưa rõ'}; tương đương {fact.equivalents if fact.equivalents is not None else 'chưa rõ'}; điểm tối thiểu {fact.minimum_grade if fact.minimum_grade is not None else fact.minimum_score if fact.minimum_score is not None else 'chưa rõ'}; điểm {fact.grade if fact.grade is not None else fact.score if fact.score is not None else 'chưa rõ'}; đã đạt {fact.passed if fact.passed is not None else 'chưa rõ'}")
+    """One course of the preview: only what the student gave, so nothing reads as if it were going to be saved empty."""
+    known = []
+    if fact.grade is not None: known.append(f"điểm {fact.grade}")
+    if fact.score is not None: known.append(f"điểm số {fact.score}")
+    if fact.credits is not None: known.append(f"{fact.credits} tín chỉ")
+    if fact.passed is not None: known.append("đã đạt" if fact.passed else "chưa đạt")
+    if fact.prerequisites is not None: known.append("tiên quyết: " + (", ".join(fact.prerequisites) or "không có"))
+    if fact.prerequisite_groups is not None:
+        known.append("tiên quyết (mỗi nhóm cần một môn): " + "; ".join(" hoặc ".join(group) for group in fact.prerequisite_groups))
+    if fact.minimum_grade is not None: known.append(f"môn tiên quyết cần đạt tối thiểu {fact.minimum_grade}")
+    if fact.minimum_score is not None: known.append(f"môn tiên quyết cần điểm số tối thiểu {fact.minimum_score}")
+    if fact.equivalents is not None: known.append("tương đương: " + (", ".join(fact.equivalents) or "không có"))
+    return f"• {fact.code.upper()}" + (f" ({fact.title})" if fact.title else "") + ": " + ("; ".join(known) or "chỉ có mã môn")
 
 
 # Where a saved fact came from, as the profile table says it. What the student typed or confirmed is never «Cổng trường»

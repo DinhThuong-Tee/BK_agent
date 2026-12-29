@@ -1,9 +1,9 @@
 name: school_week
 title: Tra tuần học
-version: 1.0.0
+version: 1.1.0
 description: >
-  Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày
-  nghỉ trong tuần đó, theo kế hoạch năm học chính thức (config/school_calendar.yaml). day bỏ trống = hôm nay. Ngày
+  Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») các ngày
+  nghỉ trong tuần đó và ngày nghỉ lễ, nghỉ Tết còn lại của năm học, theo kế hoạch năm học chính thức (config/school_calendar.yaml). day bỏ trống = hôm nay. Ngày
   ngoài mọi năm học có kế hoạch thì found=false và text nói vậy. Chỉ đọc, không cần app đang chạy. Tool lõi của
   BK-Agent, không thuộc skill nào.
 endpoint: { method: POST, path: /tools/school_week }
@@ -22,6 +22,7 @@ outputSchema:
     school_year: { type: string }
     week: { type: integer }
     days_off: { type: object }
+    holidays_ahead: { type: array, items: { type: object } }
     text: { type: string }
   required: [found, day, text]
 annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
@@ -34,7 +35,7 @@ data: shared
 agent_prompt:
   order: 6
   description: Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các
-    ngày nghỉ trong tuần đó, theo kế hoạch năm học chính thức.
+    ngày nghỉ lễ, nghỉ Tết từ ngày đó tới hết năm học, theo kế hoạch năm học chính thức.
   inputSchema:
     type: object
     properties:

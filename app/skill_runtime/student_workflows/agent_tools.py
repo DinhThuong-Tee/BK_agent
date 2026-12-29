@@ -24,7 +24,8 @@ SHOW_WAITING_DRAFT = AgentTool(
     name='show_waiting_draft',
     description=('Hiện lại thẻ của bản nháp đang chờ (mục tasks có active=true) khi sinh viên nói về nó bằng một câu '
                  '(muốn hủy, đồng ý, tiếp tục hay xem lại, ví dụ "thôi hủy cái vừa rồi nha", "ừ cứ tiếp tục đi"): sinh '
-                 'viên tự bấm «Cho phép một lần» hoặc «Hủy» trên thẻ. Tool không xác nhận hay hủy thay sinh viên. '
+                 'viên tự bấm «Cho phép một lần» hoặc «Hủy» trên thẻ. Tool không xác nhận hay hủy thay sinh viên. Hỏi lịch đã lưu («lịch ngày '
+                 'mai có gì») không phải nói về bản nháp: đọc lịch. '
                  'Không có arguments.'),
     arguments=NoArguments, run=show_waiting_draft, drafts=True,
     title=lambda arguments: 'Hiện lại bản nháp đang chờ',
