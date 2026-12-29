@@ -419,7 +419,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Đề xuất tạo, sửa hoặc xóa tệp chữ trong thư mục làm việc. Lượt dừng ở thẻ hiện từng thay đổi; chỉ ghi khi sinh viên bấm «Cho phép một lần», và hoàn tác được. Phải read_file trước khi sửa. edit: mỗi old chép nguyên văn từ tệp, chỉ có một chỗ khớp; giữ phần thay ngắn. Không sửa được Word, PDF, Excel và đoạn có chữ «đã che». Mỗi lần tối đa 10 tệp và 8000 ký tự mới; việc lớn hơn thì chia nhiều lần. Không chạy được lệnh hay chương trình.",
+      "description": "Đề xuất tạo, sửa, xóa tệp chữ, hoặc đổi tên, chuyển tệp trong thư mục làm việc. Lượt dừng ở thẻ hiện từng thay đổi; chỉ ghi khi sinh viên bấm «Cho phép một lần», và hoàn tác được. Phải read_file trước khi sửa. edit: mỗi old chép nguyên văn từ tệp, chỉ có một chỗ khớp; giữ phần thay ngắn. Không sửa được Word, PDF, Excel và đoạn có chữ «đã che». move: đổi tên hoặc chuyển một tệp loại nào cũng được; to là đường dẫn mới đủ cả tên, giữ đuôi tệp, chưa có tệp nào ở đó; thư mục chưa có thì app tự tạo. Mỗi lần tối đa 30 tệp chuyển, 10 tệp sửa, tạo, xóa và 8000 ký tự mới; việc lớn hơn thì chia nhiều lần. Không chạy được lệnh hay chương trình.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -431,7 +431,8 @@
                   "enum": [
                     "edit",
                     "create",
-                    "delete"
+                    "delete",
+                    "move"
                   ],
                   "type": "string"
                 },
@@ -469,6 +470,12 @@
                   "maxLength": 1000,
                   "minLength": 1,
                   "type": "string"
+                },
+                "to": {
+                  "description": "Chỉ với move",
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "type": "string"
                 }
               },
               "required": [
@@ -477,7 +484,7 @@
               ],
               "type": "object"
             },
-            "maxItems": 10,
+            "maxItems": 30,
             "minItems": 1,
             "type": "array"
           },

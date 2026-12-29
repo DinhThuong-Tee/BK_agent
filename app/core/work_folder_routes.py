@@ -19,9 +19,10 @@ router = APIRouter()
 
 class ChangedFile(BaseModel):
     path: str
-    action: Literal["edit", "create", "delete"]
+    action: Literal["edit", "create", "delete", "move"]
     added: int
     removed: int
+    to: str | None = None  # the new place of a moved file
 
 
 class ChangeSet(BaseModel):

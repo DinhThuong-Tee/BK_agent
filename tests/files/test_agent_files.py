@@ -99,7 +99,7 @@ def test_only_the_cards_button_writes_and_once(client, root, monkeypatch):
     done = ask(client, "Cho phép một lần", session, **word(shown))
     assert (root / "bai1.md").read_text(encoding="utf-8").startswith("# Bài một\n")
     written = card(done, "file_changes_done")
-    assert written["files"] == [{"path": "bai1.md", "action": "edit", "added": 1, "removed": 1}] and "sửa bai1.md" in done["answer"]
+    assert written["files"] == [{"path": "bai1.md", "action": "edit", "added": 1, "removed": 1, "to": None}] and "sửa bai1.md" in done["answer"]
     assert steps.contexts[-1]["observations"][-1]["result"]["written"]["change_id"] == written["change_id"]
     file_changes.undo(written["change_id"])
     assert (root / "bai1.md").read_bytes() == before
@@ -163,6 +163,26 @@ def test_a_bad_call_is_sent_back_before_any_card(client, root, monkeypatch):
     steps = decide(monkeypatch, *((WRITE, arguments) for arguments in bad), ("finish", {}))
     answer = ask(client, "Sửa", str(uuid4()))
     assert card(answer) is None and all(item["error"] for item in steps.contexts[-1]["observations"])
+
+
+def test_files_whose_names_are_masked_are_moved_by_the_card(client, root, monkeypatch):
+    """The model only ever sees «[tên đã che]»; the card shows the student the real name, and that file is moved."""
+    (root / "BT1 Nguyễn Văn An.docx").write_bytes(b"PK\x00")
+    move = {"summary": "Gom bài tập", "changes": [
+        {"path": "BT1 [tên đã che].docx", "action": "move", "to": "Bài tập/BT1 [tên đã che].docx"}, {"path": "bai1.md", "action": "move", "to": "Bài 1.md"}]}
+    steps = decide(monkeypatch, (LIST, {}), (WRITE, move), ("finish", {}))
+    session = str(uuid4())
+    waiting = ask(client, "Gom bài tập vào một thư mục", session)
+    shown = card(waiting)
+    assert [(file["path"], file["to"], file["lines"]) for file in shown["files"]] == [
+        ("BT1 Nguyễn Văn An.docx", "Bài tập/BT1 Nguyễn Văn An.docx", []), ("bai1.md", "Bài 1.md", [])]
+    assert (root / "bai1.md").exists() and not (root / "Bài tập").exists()
+    done = ask(client, "Cho phép một lần", session, **word(shown))
+    assert (root / "Bài tập" / "BT1 Nguyễn Văn An.docx").read_bytes() == b"PK\x00" and not (root / "bai1.md").exists()
+    written = card(done, "file_changes_done")
+    assert written["files"][1]["to"] == "Bài 1.md" and "chuyển bai1.md thành Bài 1.md" in done["answer"]
+    file_changes.undo(written["change_id"])
+    assert sorted(path.name for path in root.iterdir()) == ["BT1 Nguyễn Văn An.docx", "bai1.md"]
 
 
 def test_what_was_written_is_shown_even_when_the_model_then_fails(client, root, monkeypatch):

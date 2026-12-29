@@ -53,7 +53,8 @@ def is_link(path: str) -> bool:
     return stat.S_ISLNK(info.st_mode) or bool(getattr(info, "st_reparse_tag", 0) & _NAME_SURROGATE)
 
 
-def _parts(relative: str) -> list[str]:
+def names(relative: str) -> list[str]:
+    """The folder and file names of a relative path, as written; Refused when one of them may not be used."""
     text = relative.strip()
     if len(text) > MAX_PATH_CHARS or text.startswith(("/", "\\")) or _FORBIDDEN.search(text):
         raise Refused(OUTSIDE)
@@ -72,7 +73,7 @@ def _secret(parts: list[str], is_folder: bool) -> bool:
 
 def locate(root: Path, relative: str) -> Place:
     """The place ``relative`` names in ``root``, there or not ('' is the folder itself). Refused otherwise."""
-    parts = _parts(relative)
+    parts = names(relative)
     shown = "/".join(parts)
     base = long(root)
     path, there, last = base, True, base  # last: the deepest part that is there

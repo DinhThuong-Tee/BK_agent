@@ -5,7 +5,7 @@ one and costs nothing more.
 - ``list_files``, ``search_files``, ``read_file`` (reads) run on the MCP server, which looks the folder up at each call. A
   Word, PDF, PowerPoint or Excel file is read here instead: the code that takes the text out of it is a skill's
   (``Skill.document_text``), and the server does not import the app's skills.
-- ``draft_file_changes`` (asks first) stops the run at the ``file_changes`` card, which shows every changed line. It is
+- ``draft_file_changes`` (asks first) stops the run at the ``file_changes`` card, which shows every changed line and every new name. It is
   the ``mcp_call`` card's way (agent/calls.py): only «Cho phép một lần» on that card, within ten minutes, runs it, and a
   typed "ok" never does. Then the plan is made again from the disk and must be the one the card showed (``PLANNED``), so
   the student never allows one thing and gets another.
@@ -34,7 +34,7 @@ DECISION_TOKENS = 6000
 DECISION_SECONDS = 90
 CARD_TEXT = ('Mình đề xuất: {summary}. Chưa ghi gì vào thư mục «{folder}»: hãy xem từng thay đổi dưới đây, rồi bấm «Cho phép '
              'một lần» để ghi đúng các thay đổi này, hoặc «Từ chối».')
-DONE_WORDS = {'edit': 'sửa', 'create': 'tạo', 'delete': 'xóa'}
+DONE_WORDS = {'edit': 'sửa', 'create': 'tạo', 'delete': 'xóa', 'move': 'chuyển'}
 
 _document: dict = {'key': None, 'text': ''}  # the last document read, for its next pages
 
@@ -99,7 +99,7 @@ def _write(arguments, context: ToolContext) -> dict:
         written = file_changes.apply(ready)
     except file_changes.ChangeError as failure:
         raise ToolRetry(str(failure)) from None
-    files = ', '.join(f"{DONE_WORDS[file['action']]} {file['path']}" for file in written['files'])
+    files = ', '.join(f"{DONE_WORDS[file['action']]} {file['path']}" + (f" thành {file['to']}" if file.get('to') else '') for file in written['files'])
     return {'text': f'Sinh viên đã duyệt và app đã ghi xong: {files}. Sinh viên hoàn tác được bằng nút «Hoàn tác» trên thẻ.',
             'written': {'type': 'file_changes_done', 'change_id': written['id'], 'folder': written['folder'], 'files': written['files']}}
 
@@ -130,7 +130,7 @@ _TOOLS = {
     'search_files': (_server_read('search_files'), lambda arguments: f"Tìm «{_name(arguments, 'text')}» trong thư mục",
                      lambda result: f"{len(result.get('names') or []) + len(result.get('lines') or [])} kết quả", _render_search, False),
     'read_file': (_read_file, lambda arguments: f"Đọc {_name(arguments, 'path')}", lambda result: f"dòng {result.get('lines')}", _render_read, False),
-    'draft_file_changes': (_write, lambda arguments: f"Đề xuất sửa {len(arguments.get('changes') or [])} tệp",
+    'draft_file_changes': (_write, lambda arguments: f"Đề xuất thay đổi {len(arguments.get('changes') or [])} tệp",
                            lambda result: 'Đã ghi' if result.get('written') else '', lambda result: result.get('text') or '', True),
 }
 _built: dict = {'key': None, 'tools': {}}

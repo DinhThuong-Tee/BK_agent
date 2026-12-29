@@ -1,5 +1,5 @@
 // The agent asks to change files of the work folder (app/core/agent/file_tools.py). Nothing is written yet: the card shows
-// every removed and added line, and «Cho phép một lần» answers as an mcp_call card's does (call_id, nonce). The app then
+// every removed and added line and every moved file's old and new place, and «Cho phép một lần» answers as an mcp_call card's does (call_id, nonce). The app then
 // makes the plan again from the disk and writes only when it is this one. The lines are the student's own files and the
 // model's text: always shown as text, with the characters that do not show, or turn the reading order round, written out.
 import { memo, useState } from "react";
@@ -9,7 +9,7 @@ import type { CardProps } from "./types";
 
 type FileChange = components["schemas"]["FileChange"];
 type Line = components["schemas"]["ChangedLine"];
-export const ACTION_WORDS = { edit: "Sửa", create: "Tạo", delete: "Xóa" } as const;
+const ACTION_WORDS = { edit: "Sửa", create: "Tạo", delete: "Xóa", move: "Chuyển" } as const;
 const SIGN = { add: "+", del: "−", same: " ", gap: "" } as const;
 const SAID = { add: "Thêm: ", del: "Bớt: ", same: "", gap: "" } as const;
 const HIDDEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]/g;
@@ -17,6 +17,21 @@ const HIDDEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b
 /** "a⟦U+202E⟧b": what cannot be seen on the card is named on it. */
 export const visible = (text: string) =>
   text.replace(HIDDEN, char => `⟦U+${char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}⟧`);
+
+type Changed = { path: string; action: FileChange["action"]; to?: string | null };
+const parent = (path: string) => path.slice(0, path.lastIndexOf("/") + 1);
+
+/** "Sửa bai1.md", "Đổi tên a.md → b.md", "Chuyển a.md → Cũ/a.md": what is done to one file. */
+export function ChangedFile({ file }: { file: Changed }) {
+  const renamed = file.action === "move" && !!file.to && parent(file.to) === parent(file.path);
+  return (
+    <>
+      <span className={`file-change-action is-${file.action}`}>{renamed ? "Đổi tên" : ACTION_WORDS[file.action]}</span>{" "}
+      <code>{visible(file.path)}</code>
+      {file.to && <>{" "}<span aria-hidden="true">→</span><span className="sr-only">thành</span>{" "}<code>{visible(file.to)}</code></>}
+    </>
+  );
+}
 
 function Lines({ file }: { file: FileChange }) {
   if (file.action === "delete") return <p className="file-change-note">Cả tệp ({file.size}) được chuyển vào Thùng rác.</p>;
@@ -49,11 +64,12 @@ export const FileChangesCard = memo(function FileChangesCard({ action, ctx }: Ca
     <section className="chat-confirm file-changes" aria-label="Duyệt thay đổi tệp">
       <p><strong>{visible(action.summary)}</strong></p>
       <p className="chat-confirm-time">{action.files.length} tệp trong <span title={action.folder}>«{folderName(action.folder)}»</span></p>
-      {action.files.map(file => (
+      {action.files.map(file => file.action === "move"
+        ? <p key={file.path} className="file-change file-change-move"><ChangedFile file={file} /></p>
+        : (
         <details key={file.path} className="file-change" open>
           <summary>
-            <span className={`file-change-action is-${file.action}`}>{ACTION_WORDS[file.action]}</span>
-            <code>{visible(file.path)}</code>
+            <ChangedFile file={file} />
             {file.action !== "delete" && <small aria-label={`thêm ${file.added} dòng, bớt ${file.removed} dòng`}>+{file.added} −{file.removed}</small>}
           </summary>
           <Lines file={file} />
@@ -101,7 +117,7 @@ export const FileChangesDoneCard = memo(function FileChangesDoneCard({ action, c
       <p><strong>Đã ghi vào «{folderName(action.folder)}»</strong></p>
       <ul className="file-changes-done">
         {action.files.map(file => (
-          <li key={file.path}><span className={`file-change-action is-${file.action}`}>{ACTION_WORDS[file.action]}</span> <code>{visible(file.path)}</code></li>
+          <li key={file.path}><ChangedFile file={file} /></li>
         ))}
       </ul>
       {ctx.live && !undone && (
@@ -109,7 +125,7 @@ export const FileChangesDoneCard = memo(function FileChangesDoneCard({ action, c
           <button type="button" className="chat-action" disabled={busy} onClick={() => void undo()}>Hoàn tác</button>
         </div>
       )}
-      {undone && <p className="chat-confirm-note" role="status">Đã hoàn tác: các tệp như trước khi sửa.</p>}
+      {undone && <p className="chat-confirm-note" role="status">Đã hoàn tác: các tệp về như trước.</p>}
       {message && <p className="chat-request-status" role="alert">{message}</p>}
       {!ctx.live && <p className="chat-confirm-note">Muốn hoàn tác, mở <a href="/settings/folder">Cài đặt → Thư mục</a>.</p>}
     </section>

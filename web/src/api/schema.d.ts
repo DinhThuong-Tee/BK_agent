@@ -2584,11 +2584,13 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "edit" | "create" | "delete";
+            action: "edit" | "create" | "delete" | "move";
             /** Added */
             added: number;
             /** Removed */
             removed: number;
+            /** To */
+            to?: string | null;
         };
         /** ChangedLine */
         ChangedLine: {
@@ -3054,14 +3056,19 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "edit" | "create" | "delete";
+            action: "edit" | "create" | "delete" | "move";
             /** Added */
             added: number;
             /** Removed */
             removed: number;
             /**
+             * To
+             * @description Chỗ mới của tệp được đổi tên hoặc chuyển (move); path là chỗ cũ
+             */
+            to?: string | null;
+            /**
              * Lines
-             * @description Mọi dòng thêm và bớt; rỗng khi xóa cả tệp
+             * @description Mọi dòng thêm và bớt; rỗng khi xóa hoặc chuyển cả tệp
              */
             lines: components["schemas"]["ChangedLine"][];
             /**
@@ -3078,11 +3085,16 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "edit" | "create" | "delete";
+            action: "edit" | "create" | "delete" | "move";
             /** Added */
             added: number;
             /** Removed */
             removed: number;
+            /**
+             * To
+             * @description Chỗ mới của tệp được đổi tên hoặc chuyển (move); path là chỗ cũ
+             */
+            to?: string | null;
         };
         /**
          * FileChangesAction

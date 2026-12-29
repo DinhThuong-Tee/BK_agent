@@ -419,13 +419,14 @@ class ChangedLine(BaseModel):
 
 class FileChangeCount(BaseModel):
     path: str
-    action: Literal["edit", "create", "delete"]
+    action: Literal["edit", "create", "delete", "move"]
     added: int
     removed: int
+    to: str | None = Field(None, description="Chỗ mới của tệp được đổi tên hoặc chuyển (move); path là chỗ cũ")
 
 
 class FileChange(FileChangeCount):
-    lines: list[ChangedLine] = Field(description="Mọi dòng thêm và bớt; rỗng khi xóa cả tệp")
+    lines: list[ChangedLine] = Field(description="Mọi dòng thêm và bớt; rỗng khi xóa hoặc chuyển cả tệp")
     size: str | None = Field(None, description="Cỡ của tệp sẽ bị xóa")
 
 
@@ -437,7 +438,7 @@ class FileChangesAction(BaseModel):
     nonce: str
     folder: str
     summary: str
-    files: list[FileChange] = Field(min_length=1, max_length=10)
+    files: list[FileChange] = Field(min_length=1, max_length=30)
     expires_at: str
 
 

@@ -151,7 +151,7 @@ Bước nào hỏng thì gửi lại ảnh màn hình, tệp `%TEMP%\Setup Log *
 | 9 | Đóng cửa sổ, bấm biểu tượng ở khay; rồi «Thoát hẳn», mở lại từ Start | Cửa sổ hiện lại; mở lại còn đủ cuộc trò chuyện; chỉ một biểu tượng trên thanh tác vụ | |
 | 10 | Chạy lại bộ cài trong lúc app đang mở | App tự đóng một lúc; mở lại còn đủ cuộc trò chuyện, key, mô hình tìm kiếm | |
 | 11 | Gỡ trong **Settings → Apps**, chọn «Giữ lại», rồi cài lại | Dữ liệu cũ còn đủ | |
-| 12 | Cài đặt → «Thư mục», chọn một thư mục có vài tệp chữ; nhờ app tóm tắt một tệp rồi thêm một dòng vào tệp đó | App hiện thẻ có dòng sẽ thêm và chưa ghi gì; bấm «Cho phép một lần» thì tệp đổi; «Hoàn tác» trả tệp như cũ | |
+| 12 | Cài đặt → «Thư mục», chọn một thư mục có vài tệp chữ; nhờ app tóm tắt một tệp rồi thêm một dòng vào tệp đó; nhờ app gom vài tệp vào một thư mục con | App hiện thẻ có dòng sẽ thêm, hoặc chỗ cũ → chỗ mới của từng tệp, và chưa ghi gì; bấm «Cho phép một lần» thì tệp đổi; «Hoàn tác» trả tệp như cũ | |
 | 13 | Cài đặt → «Ứng dụng» → «Kiểm tra máy» | Không mục nào ghi «Cần sửa»; mở «Gói chẩn đoán» không thấy tên, mail hay key của mình | |
 | 14 | Mở Task Manager → Details, kết thúc tiến trình `python.exe` hoặc `pythonw.exe` con có dòng lệnh chứa `mcp_servers.server`, chờ nửa phút | «Kiểm tra máy» lại ghi «Công cụ của agent» là «Tốt» | |
 | 15 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |

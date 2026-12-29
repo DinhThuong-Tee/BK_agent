@@ -5,7 +5,7 @@ import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { WorkFolderPicker } from "../setup/WorkFolderPicker";
 import { folderName, undoChanges, useWorkFolder, type ChangeSet } from "../setup/workFolder";
-import { ACTION_WORDS, visible } from "../cards/FileChangesCard";
+import { ChangedFile, visible } from "../cards/FileChangesCard";
 
 const when = (at: number) => new Date(at * 1000).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
 
@@ -22,7 +22,7 @@ function Change({ change }: { change: ChangeSet }) {
       <div>
         <strong>{visible(change.summary)}</strong>
         <small>{when(change.at)} · {folderName(change.folder)}{change.state === "writing" && " · ghi dở vì app bị tắt giữa chừng"}</small>
-        <ul>{change.files.map(file => <li key={file.path}>{ACTION_WORDS[file.action]} <code>{visible(file.path)}</code></li>)}</ul>
+        <ul>{change.files.map(file => <li key={file.path}><ChangedFile file={file} /></li>)}</ul>
         {message && <p className="model-small model-error" role="alert">{message}</p>}
       </div>
       {change.state === "undone" ? <span className="model-pill">Đã hoàn tác</span>
@@ -51,7 +51,7 @@ export function WorkFolderPage() {
             <ul className="work-folder-rules">
               <li>Xem danh sách, tìm và đọc tệp mà không hỏi. Phần đã đọc được gửi tới model bạn chọn, sau khi che tên, số điện
                 thoại và mã số.</li>
-              <li>Tạo, sửa, xóa tệp chữ chỉ sau khi bạn xem từng thay đổi và bấm «Cho phép một lần».</li>
+              <li>Tạo, sửa, xóa tệp chữ, đổi tên và chuyển mọi loại tệp, chỉ sau khi bạn xem từng thay đổi và bấm «Cho phép một lần».</li>
               <li>Không ra ngoài thư mục này, không đọc tệp giữ khóa hay mật khẩu, không chạy lệnh hay chương trình nào.</li>
             </ul>
           </section>

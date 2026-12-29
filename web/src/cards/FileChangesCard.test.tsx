@@ -54,6 +54,16 @@ describe("FileChangesCard", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("shows the old and the new place of a moved file, hidden characters written out", () => {
+    const moved = [{ path: "de thi.pdf", to: "Đề thi/de thi.pdf", action: "move" as const, added: 0, removed: 0, size: null, lines: [] },
+                   { path: "Cũ/a.md", to: "Cũ/b\u202e.md", action: "move" as const, added: 0, removed: 0, size: null, lines: [] }];
+    const { container } = render(<ActionCard action={{ ...action, files: moved }} ctx={ctx()} />);
+    expect([...container.querySelectorAll(".file-change-move")].map(item => item.textContent)).toEqual([
+      "Chuyển de thi.pdf →thành Đề thi/de thi.pdf", "Đổi tên Cũ/a.md →thành Cũ/b⟦U+202E⟧.md"]);
+    expect(container.querySelector("details")).toBeNull();
+    expect(screen.getByRole("button", { name: "Cho phép một lần" })).toBeTruthy();
+  });
+
   it("writes out what cannot be seen", () => {
     expect(visible("a\u200bb\u2066c\ufeff\u0007")).toBe("a⟦U+200B⟧b⟦U+2066⟧c⟦U+FEFF⟧⟦U+0007⟧");
     expect(visible("Điểm\tgiữa kỳ")).toBe("Điểm\tgiữa kỳ");
