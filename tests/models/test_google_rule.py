@@ -82,9 +82,9 @@ def exchange(session: str, question: str, answer: str, how: str | None = None) -
 # --- which models ---------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("base, held", [
-    (GEMINI, True), (OPENROUTER, True), ("https://eu.openrouter.ai/api/v1", True), (OTHER, False),
+    (GEMINI, True), (OPENROUTER, True), ("https://api.deepseek.com", True), ("https://eu.openrouter.ai/api/v1", True), (OTHER, False),
     ("https://openrouter.ai.example.com/v1", False), ("https://notopenrouter.ai/v1", False)])
-def test_gemini_and_openrouter_are_held_back_by_their_address(on, base, held):
+def test_gemini_deepseek_and_openrouter_are_held_back_by_their_address(on, base, held):
     item = use(base)
     assert google_rule.may_train(item) is held
     assert (google_rule.blocked() == item) is held

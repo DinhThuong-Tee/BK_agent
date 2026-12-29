@@ -228,7 +228,7 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
       {model.may_train && (
         <label className="model-check">
           <input type="checkbox" checked={google} onChange={event => { setSaved(false); setGoogle(event.target.checked); }} />
-          <span>Cho model này đọc lịch Google của tôi<small>Google cấm đưa lịch cho nơi dùng nó để huấn luyện AI. Chỉ tích khi gói của bạn không dùng nội dung gửi lên để huấn luyện; gói miễn phí thường có dùng. Đổi key thì phải tích lại.</small></span>
+          <span>Cho model này đọc lịch Google của tôi<small>Google cấm đưa lịch cho nơi dùng nó để huấn luyện AI. Chỉ tích khi bạn chắc nơi này không dùng nội dung bạn gửi để huấn luyện; gói miễn phí thường có dùng. Đổi key thì phải tích lại.</small></span>
         </label>
       )}
       <div className="model-inline">

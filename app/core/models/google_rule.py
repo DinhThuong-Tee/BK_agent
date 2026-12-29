@@ -1,7 +1,8 @@
 """Which models may be given Google Calendar data (owner, 2026-12-30; docs/google_calendar.md).
 
 Google's user data policy forbids passing Calendar data to a service that trains AI on it. Gemini's free plan and some of
-OpenRouter's models do, and the app cannot see which plan a key belongs to: these hosts get no Google Calendar data until
+OpenRouter's models do, DeepSeek's policy names training and does not say the API is left out, and the app cannot see which
+plan a key belongs to: these hosts get no Google Calendar data until
 the student says, for that model, that its plan does not train on what it receives (option ``google_calendar``, «Nâng
 cao» in «Cài đặt model»). A new key or address asks again (``router.update_model``).
 
@@ -16,7 +17,7 @@ from app import chat_store
 from app.core import google_data
 from app.core.models import router as model_router
 
-HOSTS = ("generativelanguage.googleapis.com", "openrouter.ai")
+HOSTS = ("generativelanguage.googleapis.com", "openrouter.ai", "deepseek.com")
 HIDDEN = "[Phần này có dữ liệu lịch Google nên app không gửi cho model đang dùng.]"
 WHY = ("Chưa đọc lịch Google, vì {model} có thể dùng nội dung nhận được để huấn luyện AI. Lịch Google có thể vẫn có việc, "
        "đừng coi là trống. Muốn xem cả lịch Google: chọn model khác, hoặc xác nhận gói đang dùng không huấn luyện AI ở Cài đặt "

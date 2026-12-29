@@ -55,7 +55,8 @@ PRESETS = (
         id="deepseek", name="DeepSeek", base_url="https://api.deepseek.com", models=("deepseek-flash", "deepseek-v4-flash"),
         free=False, price="Trả phí theo lượng dùng, ước tính 100–300 đồng mỗi câu hỏi. Phải nạp tiền trước.",
         limits="Không giới hạn số lượt mỗi ngày. Đây là model BK-Agent được đo nhiều nhất.",
-        privacy="DeepSeek xử lý và lưu dữ liệu tại Trung Quốc. Bạn có quyền yêu cầu họ không dùng dữ liệu của bạn để huấn luyện.",
+        privacy="DeepSeek xử lý và lưu dữ liệu tại Trung Quốc. Bạn có quyền yêu cầu họ không dùng dữ liệu của bạn để huấn luyện. "
+                "App không gửi lịch Google cho DeepSeek, trừ khi bạn xác nhận ở phần Nâng cao.",
         steps=("Mở trang DeepSeek Platform, tạo tài khoản rồi nạp tiền ở mục Top up.", "Vào «API keys», bấm «Create new API key» rồi sao chép key.",
                "Dán key vào ô dưới đây."),
         key_url="https://platform.deepseek.com/api_keys",
