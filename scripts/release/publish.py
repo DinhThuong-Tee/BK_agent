@@ -226,6 +226,7 @@ Cần Windows 10 hoặc 11 (64-bit) và khoảng 1 GB trống. Không cần quy�
 
 1. Tải **{file}** ở mục Assets bên dưới ({size} MB).
 2. Mở tệp vừa tải. Bộ cài chưa có chữ ký số nên Windows hiện bảng «Windows protected your PC»: bấm **More info**, rồi **Run anyway**.
+   Máy bật Smart App Control có thể chặn hẳn và không có nút đó; hiện chưa cài được trên máy như vậy.
 3. Làm theo bộ cài. Lần mở đầu tiên, app giúp bạn chọn model AI để hỏi.
 
 Chỉ tải BK-Agent ở trang này. Muốn chắc tệp không bị sửa trên đường, mở PowerShell ở thư mục tải về và chạy
@@ -236,6 +237,13 @@ Chỉ tải BK-Agent ở trang này. Muốn chắc tệp không bị sửa trên
 ```
 
 Từ lần sau app tự tải bản mới. Tắt được ở Cài đặt → Ứng dụng.
+
+## Khi kết nối Google Calendar
+
+Kết nối là tùy chọn. Google chưa xác minh BK-Agent nên hiện cảnh báo «Google hasn't verified this app»: bấm **Advanced**, rồi **Go to BK-Agent**
+nếu bạn muốn đi tiếp. Trong lúc chưa xác minh, Google chỉ cho tối đa 100 người kết nối.
+
+App đọc gì, gửi cho ai và cách xóa: [chính sách riêng tư](https://dinhthuong-tee.github.io/BK_agent/privacy.html).
 """
 
 
