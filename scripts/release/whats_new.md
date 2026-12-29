@@ -4,9 +4,9 @@ Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: h�
 
 ## 0.1.1
 
-- Trong thư mục bạn chọn, app đổi tên được tệp và chuyển tệp sang thư mục khác, kể cả Word, PDF và ảnh. Ví dụ: «gom các tệp bài tập vào thư mục Giải tích».
-- Trước khi làm, app hiện chỗ cũ và chỗ mới của từng tệp để bạn duyệt. Bạn hoàn tác được, và app không bao giờ chuyển đè lên tệp khác.
-- Chưa đổi tên hay chuyển được cả một thư mục.
+- Trong thư mục bạn chọn, app đổi tên và chuyển được tệp sang chỗ khác, kể cả Word, PDF và ảnh. Ví dụ: «gom các tệp bài tập vào thư mục Giải tích».
+- Đổi tên và chuyển được cả một thư mục với mọi thứ bên trong. Ví dụ: «chuyển thư mục Giải tích vào Kỳ 1».
+- Trước khi làm, app hiện chỗ cũ và chỗ mới của từng mục để bạn duyệt. Bạn hoàn tác được, và app không bao giờ chuyển đè lên tệp hay thư mục khác.
 
 ## 0.1.0
 
