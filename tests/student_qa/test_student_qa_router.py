@@ -45,15 +45,19 @@ CASES = [
     ("Vì sao em bị cảnh báo học tập?", HYBRID),
     ("Điểm rèn luyện ảnh hưởng gì đến học bổng?", HYBRID),
     ("Lộ trình học tiếng Anh cho K68 nên thế nào?", HYBRID),
-    ("Học phí bao nhiêu? Hạn nộp khi nào?", HYBRID),             # two questions
+    ("Học phí bao nhiêu? Hạn nộp khi nào?", LINEAR),             # two lookups: nothing to synthesise
     ("Bảo lưu khác gì với nghỉ học tạm thời", HYBRID),
     ("Lộ trình học tiếng Anh nên làm gì trước?", HYBRID),           # a lookup word does not hide a synthesis one
-    # No clear signal: both tiers.
-    ("Em muốn hỏi về học bổng", HYBRID),
-    ("Hạnh kiểm của sinh viên", HYBRID),                          # "hạn" must not match inside "hạnh"
+    # No clear signal: the direct sources alone (GraphRAG made these slower, not better; owner, 2026-12-30).
+    ("Em muốn hỏi về học bổng", LINEAR),
+    ("Hạnh kiểm của sinh viên", LINEAR),                          # "hạn" must not match inside "hạnh"
     ("Tiếp nhận tạm thời vào chương trình Kỹ sư chuyên sâu có giống công nhận chính thức không?", HYBRID),
     ("Ban Đào tạo và Ban CTSV mỗi nơi hỗ trợ việc gì?", HYBRID),
     ("Trích sao bảng điểm khác bản sao văn bằng bảng điểm tốt nghiệp thế nào?", HYBRID),
+    ("đăng ký ít thì bị gì", LINEAR),
+    ("rớt lần 2 thì sao", LINEAR),
+    ("CPA 3,195 thì xếp loại gì?", LINEAR),
+    ("Muốn chuyển sang trường khác thì thế nào?", LINEAR),         # "khác" that compares nothing
     # A picture of a whole area: GraphRAG global alone.
     ("Tổng quan các đơn vị hỗ trợ sinh viên", GLOBAL),
     ("Tổng quan các quy định về học bổng", GLOBAL),

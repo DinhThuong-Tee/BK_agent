@@ -89,7 +89,7 @@ Câu hỏi mẫu thuộc và không thuộc skill nằm ở `references/cau_hoi_
     (action `calendar_mirror` → `TaskAgent.calendar_mirror`, card «Cho phép một lần»).
 - Chỉ Google Calendar nhắc (Telegram đã bỏ, 2026-12-19). Lịch mới luôn lưu trên máy; Google đã kết nối thì thêm vào
   Google Calendar và Google nhắc theo số phút nhắc trước. Google chưa kết nối (hoặc phiên đã hết) thì bản xem trước nói
-  rõ lịch chưa có thông báo nhắc; đăng nhập Google rồi “tiếp tục” trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu
+  rõ lịch chưa có thông báo nhắc và có nút «Kết nối Google Calendar»; đăng nhập xong trước khi chốt thì bản nháp thêm cả Google. Lịch đã lưu
   mà chưa có trên Google thì dùng `mcp__calendar__draft_google_copy`; “tiếp tục” sau khi đăng nhập Google mà không có
   việc đang chờ thì app đề nghị đưa lịch vừa lưu lên Google một lần.
 - Lớp vừa đăng ký đưa vào lịch («đưa các lớp vừa đăng ký vào lịch»): mỗi buổi học trong tuần là một chuỗi lặp theo

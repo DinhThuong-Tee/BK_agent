@@ -313,6 +313,8 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .memory-store li .mbtn { min-height:28px; padding:0 10px; opacity:0; transition:opacity .12s; }
 .memory-store li:hover .mbtn,.memory-store li:focus-within .mbtn { opacity:1; }
 .memory-pending li { background:var(--accent-soft); }
+.memory-pending li.memory-choices { flex-direction:column; align-items:stretch; }
+.memory-choices ul { margin:0; background:var(--card); }
 .memory-more { padding:4px 0; border:0; color:var(--accent); background:none; font:600 13px/1.4 var(--sans); cursor:pointer; }
 .memory-more:hover { text-decoration:underline; }
 .memory-add { margin-top:10px; }

@@ -57,6 +57,11 @@ def notes(courses, table: list[dict], fixed, avoid=()) -> list[str]:
     return said
 
 
+def any_left(courses, table: list[dict]) -> bool:
+    """Whether some class of ``courses`` is still open for registration, a full one included (a seat may free up)."""
+    return any(row.get("course_code") in courses and not class_table.is_closed(row) for row in table)
+
+
 def choices(courses, table: list[dict]) -> list[dict]:
     """Every class of each course the student may keep, those open first: the list behind «Chọn lớp cố định»."""
     from mcp_servers.services.academic_registration import timetable_card  # it imports class_table too

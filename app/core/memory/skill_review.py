@@ -102,7 +102,7 @@ def review(session: str) -> dict:
     waiting = [{"skill": item["skill"], **item["operation"]} for item in skill_lessons.pending()
                if item.get("skill") in current]
     if waiting:  # patches and removals the student has not answered yet: not to be proposed again
-        source = f"ĐANG CHỜ SINH VIÊN DUYỆT (không đề xuất lại):\n{json.dumps(waiting, ensure_ascii=False)}\n\n{source}"
+        source = f"ĐANG CHỜ SINH VIÊN DUYỆT (không đề xuất lại, kể cả diễn đạt khác; có ý thật sự mới cho cùng bài học thì viết một patch gộp cả ý đang chờ):\n{json.dumps(waiting, ensure_ascii=False)}\n\n{source}"
     proposed = _ask(source)
     by_skill: dict[str, list[dict]] = {}
     for op in (proposed.get("lessons") or [])[:3]:

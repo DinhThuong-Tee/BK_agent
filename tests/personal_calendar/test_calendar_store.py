@@ -116,6 +116,21 @@ class CalendarStoreTests(unittest.TestCase):
             # Each deleted event with its date and time (owner, 2026-12-15: twenty «Đi làm» said nothing).
             self.assertIn('• Đi làm — 2026-10-24 08:00', result.answer)
 
+    def test_a_draft_that_will_not_remind_offers_the_google_sign_in(self):
+        from app.skill_runtime.connections import google_calendar
+        event = {'title': 'Họp nhóm', 'day': '2026-10-24', 'start': '14:00', 'end': '15:00'}
+        for client, kind in ((Path('client.json'), 'connect_google'), (None, 'setup_google')):
+            with self.subTest(kind=kind), patch.object(google_calendar, 'has_session', return_value=False), \
+                    patch.object(google_calendar, 'client_file', return_value=client):
+                result = self.ask({'action': 'calendar_add', 'events': [event]})
+            shown = {action['type']: action for action in result.actions}
+            self.assertEqual(shown[kind]['label'], 'Kết nối Google Calendar')
+            self.assertIn('confirm_draft', shown)
+            self.assertNotIn('quick_replies', shown)  # «Tiếp tục» beside it did nothing before the sign-in
+        with patch.object(google_calendar, 'has_session', return_value=True):
+            result = self.ask({'action': 'calendar_add', 'events': [event]})
+        self.assertFalse({'connect_google', 'setup_google'} & {action['type'] for action in result.actions})
+
     def test_one_delete_covers_this_computer_and_google(self):
         # Owner, 2026-12-15: one draft and one 'chốt' delete the local reminder and the Google-only events of the same
         # name; the Google copy of the local reminder is left to mirror_delete, not listed twice.

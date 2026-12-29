@@ -217,6 +217,8 @@ def _stage(skill: str, op: dict, working: list[str]) -> str | None:
 
 
 def resolve_pending(item_id: str, approve: bool) -> dict:
+    """The student's answer to one proposal. Several proposals for the same lesson are choices of one card («Bộ nhớ»):
+    applying one closes the others, which were written against the lesson it just changed."""
     with _lock:
         items = pending()
         item = next((entry for entry in items if entry.get("id") == item_id), None)
@@ -227,7 +229,12 @@ def resolve_pending(item_id: str, approve: bool) -> dict:
             return {"success": True, "discarded": item_id}
         if item.get("matched_entry") not in entries(item["skill"]):
             return {"success": False, "error": "Bài học được đề xuất sửa/xóa đã đổi; đề xuất đã bỏ."}
-        return apply(item["skill"], [{**item["operation"], "old_text": item["matched_entry"]}])
+        result = apply(item["skill"], [{**item["operation"], "old_text": item["matched_entry"]}])
+        if result.get("success"):
+            lesson = item["skill"], item["matched_entry"]
+            _write(_pending_path(), json.dumps([entry for entry in pending() if (entry.get("skill"), entry.get("matched_entry")) != lesson],
+                                               ensure_ascii=False, indent=2))
+        return result
 
 
 # --- What the model reads ---------------------------------------------------------------------------------------------

@@ -84,6 +84,16 @@ function StoreCard({ title, note, store, enabled, save }: {
   );
 }
 
+/** The proposals waiting for one lesson, together: they are choices, and applying one closes the others. */
+function byLesson(items: SkillPending[]): SkillPending[][] {
+  const groups = new Map<string, SkillPending[]>();
+  for (const item of items) {
+    const key = `${item.skill}\n${item.matched_entry ?? item.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return [...groups.values()];
+}
+
 const isState = (value: unknown): value is MemoryState =>
   typeof value === "object" && value !== null && "stores" in value && "pending" in value;
 
@@ -172,14 +182,27 @@ export function MemorySection() {
         <div className="memory-pending">
           <h3>Bài học skill chờ bạn duyệt</h3>
           <ul>
-            {state.skills!.pending.map(item => (
+            {byLesson(state.skills!.pending).map(group => group.length > 1 ? (
+              <li key={group[0].id} className="memory-choices">
+                <span>[{group[0].name}] Bài học: «{group[0].matched_entry}». Có {group.length} đề xuất, chọn một:</span>
+                <ul aria-label={`Đề xuất cho bài học của ${group[0].name}`}>
+                  {group.map(item => (
+                    <li key={item.id}>
+                      <span>{item.operation.action === "remove" ? "Xóa bài học này" : <>Sửa thành «{item.operation.content}»</>}</span>
+                      <button type="button" className="mbtn primary" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: true }, "Đã áp dụng.")}>Áp dụng</button>
+                      <button type="button" className="mbtn" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: false }, "Đã bỏ đề xuất.")}>Bỏ</button>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : group.map(item => (
               <li key={item.id}>
                 <span>[{item.name}] {item.operation.action === "remove" ? "Xóa" : "Sửa"}: «{item.matched_entry ?? item.operation.old_text}»
                   {item.operation.action === "patch" && <> → «{item.operation.content}»</>}</span>
                 <button type="button" className="mbtn primary" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: true }, "Đã áp dụng.")}>Áp dụng</button>
                 <button type="button" className="mbtn" onClick={() => void send(`/v1/memory/skills/pending/${item.id}`, "POST", { approve: false }, "Đã bỏ đề xuất.")}>Bỏ</button>
               </li>
-            ))}
+            )))}
           </ul>
         </div>
       )}

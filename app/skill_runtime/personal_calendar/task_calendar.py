@@ -404,12 +404,14 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 mirrored = any(event.get('google_copy') for event in events)
                 channels = (' và ' + ('cập nhật bản trên' if updating else 'thêm vào') + ' Google Calendar để nhắc'
                             if mirrored else '')
+                google_off = bool(not mirrored and task.get('google_off'))
                 if not mirrored:
-                    warnings += GOOGLE_OFF_NOTE if task.get('google_off') else NOT_ON_GOOGLE_NOTE
+                    warnings += GOOGLE_OFF_NOTE if google_off else NOT_ON_GOOGLE_NOTE
                 changes = ('\n' + calendar_preview.change_lines(existing_target, events[-1], one, listed='listed_change' in task)) if updating else ''
                 shown = events[1:] if one else events
                 return reply(
-                    task.get(plan_rows.NOTE, '') + 'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy{channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[])
+                    task.get(plan_rows.NOTE, '') + 'Bảng lịch tổng hợp (giờ Việt Nam):\n' + self.preview_table(shown) + calendar_preview.series_counts(shown) + changes + warnings + f"\nNhắn 'chốt lịch' để lưu trên máy{channels}, hoặc gửi chỉnh sửa.", 'awaiting_confirmation', links=[],
+                    actions=[self.google_off_action()] if google_off else None)
             try:
                 if one:
                     for event in events:  # both are checked before either is written

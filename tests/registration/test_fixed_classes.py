@@ -41,6 +41,19 @@ def test_the_kept_class_wins_over_the_wishes_and_a_full_class_and_says_so():
     assert codes(answer) == [{"100002", "200002"}] and any("100002 đã đủ chỗ (50/50)" in note for note in answer["notes"])
 
 
+def test_no_card_when_every_class_is_closed():
+    """«Chọn lớp cố định» was offered with nothing to choose (IT3011 and IT3020 on the app, 2026-12-30)."""
+    shut = table(row("100001", "AC1000", "2", MORNING), row("200001", "AC2000", "4", MORNING))
+    for closed in shut:
+        closed["status"] = "Kết thúc đăng ký"
+    answer = plan(shut)
+    assert answer["found"] is False and "card" not in answer and "đã kết thúc đăng ký hoặc bị hủy" in answer["text"]
+    assert any("AC1000" in note for note in answer["notes"])
+    assert "card" in plan(shut, fixed_classes=["100001"])  # planned from a card: it stays, to change the choice
+    full = table(row("100001", "AC1000", "2", MORNING, taken="50"), row("200001", "AC2000", "4", MORNING, taken="50"))
+    assert "card" in plan(full)  # a full class can still be kept: a seat may free up
+
+
 def test_two_kept_classes_that_clash_are_named():
     answer = plan(fixed_classes=["100002", "200001"])
     assert not answer["found"] and answer["card"]["options"] == []

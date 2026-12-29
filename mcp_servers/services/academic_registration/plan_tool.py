@@ -68,6 +68,11 @@ def run(arguments: dict) -> dict:
         parts.insert(0, "Chưa chọn được lớp không trùng lịch.")
     parts.append("Chỉ là phương án (lớp TN trước); chưa đăng ký gì. Muốn đăng ký thì sinh viên nhờ BK-Agent trong chat "
                  "và chốt bản nháp ở đó.")
+    if not options and not fixed and not fixed_classes.any_left(courses, table):
+        # Every class is closed or cancelled: a card would only offer «Chọn lớp cố định» with nothing to choose.
+        return {"found": False, "options": [], "notes": notes, "alternatives": 0, "text": "\n".join([
+            "Chưa chọn được lớp nào: mọi lớp của các học phần này đã kết thúc đăng ký hoặc bị hủy.", *("• " + note for note in notes),
+            "Muốn xếp cho kỳ khác thì cần file thời khóa biểu của kỳ đó. " + timetable.SEND_FILE])}
     # The chat draws the options as weekly grids (app/core/agent/answer.py); outside agents read ``text``.
     card = timetable_card.card(plan["options"], table, semester, courses=courses, wishes=said, cohort=cohort, fixed=fixed, notes=notes)
     answer = {"found": bool(options), "options": options, "notes": notes, "alternatives": plan["alternatives"],

@@ -163,7 +163,7 @@ nhớ. Model lỗi thì nhật ký ghi lại và lần sau đọc lại cùng c�
   model `agent` rút bài học «Khi …, …» cho skill mà lượt đó dùng. Không có tín hiệu thì không gọi model.
 - Bài học nằm ở `data/memories/skills/<id>.md` (1.200 ký tự mỗi skill, 240 mỗi bài), **không sửa `SKILL.md` của repo**: golden và
   `scripts/lint_skills.py` giữ nguyên. Model đọc nó trong `skill_view` (`lessons`) và khối «# Bài học khi dùng skill».
-- Thêm thì ghi ngay, sửa/xóa chờ duyệt (cùng một thay đổi chỉ chờ một lần; model được báo các đề xuất đang chờ); qua cùng bộ quét với bộ nhớ. Bài học không bỏ được bước duyệt: việc duyệt do code giữ.
+- Thêm thì ghi ngay, sửa/xóa chờ duyệt (cùng một thay đổi chỉ chờ một lần; model được báo các đề xuất đang chờ; nhiều đề xuất khác nhau cho một bài học thì trang Trí nhớ gộp vào một thẻ, áp dụng một cái thì các cái còn lại bị bỏ); qua cùng bộ quét với bộ nhớ. Bài học không bỏ được bước duyệt: việc duyệt do code giữ.
 
 ## API và giao diện
 

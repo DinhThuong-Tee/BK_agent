@@ -26,7 +26,10 @@ class QuestionRouter:
     "học phí bao nhiêu". Every automatic plan includes the linear tier (BM25 + vectors, with
     citations) or GraphRAG alone. Order: an overview with no concrete lookup is global; a relationship
     with no concrete lookup, asked as one question, is local; comparing or joining ideas is hybrid
-    (linear + local); a concrete lookup is linear; anything else is hybrid. The GraphRAG-only modes have
+    (linear + local); anything else is linear, a question with no clear signal or two lookups in one message
+    too. Those used to be hybrid: with GraphRAG on, 98 answers were no better (0.854 fully right either way)
+    and P95 went from 13.6 to 31.1 s (evals/report/benchmark_answers_20261223_graph.md); 40 of the 69
+    questions of evals/regulations/vague.jsonl paid for it (owner, 2026-12-30). The GraphRAG-only modes have
     no citations, so a word asking for a concrete fact keeps a question out of them.
     Measured by tests/student_qa/test_student_qa_router.py.
     """
@@ -55,10 +58,12 @@ class QuestionRouter:
     _relation = _words("liên quan", "mối quan hệ", "quan hệ giữa", "gắn với những")
     # Comparing or joining several ideas: cited passages plus GraphRAG local search.
     _compare = _words(
-        "so sánh", "khác nhau", "khác gì", "giống nhau", "ảnh hưởng", "các đơn vị", "kết hợp", "đồng thời",
-        "trường hợp nào", "những trường hợp", "vì sao", "tại sao", "lộ trình", "kế hoạch", "nên chọn", "ưu tiên",
+        "so sánh", "khác nhau", "khác gì", "giống nhau", "có giống", "mỗi nơi", "ảnh hưởng", "các đơn vị", "kết hợp", "đồng thời",
+        "trường hợp nào", "những trường hợp", "vì sao", "tại sao", "lộ trình", "kế hoạch", "nên chọn", "nên ưu tiên", "ưu tiên gì",
         "lợi ích", "rủi ro",
     )
+    # "Trích sao bảng điểm khác bản sao văn bằng thế nào?": the thing compared stands between the two words.
+    _differs = re.compile(r"\bkhac (?!thi\b|nhu\b)(?:\w+ ){2,10}(?:the nao|nhu the nao|ra sao|o diem nao|cho nao)\b")
     # Two questions in one message.
     _second_question = re.compile(r"\?.*\S.*\?|;")
 
@@ -76,7 +81,7 @@ class QuestionRouter:
             return RetrievalPlan(RetrievalMode.GLOBAL, "Câu hỏi tổng quan cả một mảng nên dùng GraphRAG global.")
         if relation and not direct and not several:
             return RetrievalPlan(RetrievalMode.LOCAL, "Câu hỏi về mối quan hệ quanh một đối tượng nên dùng GraphRAG local.")
-        if overview or relation or several or self._compare.search(text):
+        if overview or relation or self._compare.search(text) or self._differs.search(text):
             return RetrievalPlan(
                 RetrievalMode.HYBRID,
                 "Câu hỏi cần liên kết hoặc tổng hợp nhiều ý nên dùng cả nguồn trực tiếp lẫn GraphRAG.",
@@ -87,6 +92,6 @@ class QuestionRouter:
                 "Câu hỏi tra cứu thông tin cụ thể nên ưu tiên nguồn trực tiếp (BM25 + vector).",
             )
         return RetrievalPlan(
-            RetrievalMode.HYBRID,
-            "Chưa rõ dạng câu hỏi nên dùng cả nguồn trực tiếp lẫn GraphRAG.",
+            RetrievalMode.LINEAR,
+            "Câu hỏi không cần tổng hợp nhiều văn bản nên dùng nguồn trực tiếp (BM25 + vector).",
         )

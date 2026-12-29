@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MemorySection, type MemoryState } from "./MemorySection";
 
@@ -52,6 +52,23 @@ describe("MemorySection", () => {
     expect(await screen.findByText("Thêm: «Học K68»")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Áp dụng" }));
     await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/pending/p2", body: { approve: true } }));
+  });
+
+  it("shows the changes proposed for one lesson as choices of one card", async () => {
+    const calls: { url: string; body?: unknown }[] = [];
+    const item = (id: string, content: string, matched_entry = "Tổng giờ phải khớp.") =>
+      ({ id, skill: "exam-planning", name: "Kế hoạch ôn thi", operation: { action: "patch", content }, matched_entry });
+    const state = { ...STATE, pending: [], skills: { lessons: [], pending: [item("a", "Tối đa 3 giờ."), item("b", "Có buổi dự phòng."), item("c", "Nghỉ 15 phút.", "Nghỉ 10 phút.")] } };
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      calls.push({ url: String(input), body: init?.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify(state));
+    });
+    render(<MemorySection />);
+    expect(await screen.findByText(/Có 2 đề xuất, chọn một/)).toBeTruthy();
+    expect(screen.getByText(/«Nghỉ 10 phút\.»/)).toBeTruthy();
+    const group = within(screen.getByRole("list", { name: "Đề xuất cho bài học của Kế hoạch ôn thi" }));
+    fireEvent.click(group.getAllByRole("button", { name: "Áp dụng" })[1]);
+    await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/skills/pending/b", body: { approve: true } }));
   });
 
   it("lists a project's own notes and saves them to that project", async () => {

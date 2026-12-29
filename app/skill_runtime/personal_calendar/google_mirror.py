@@ -49,7 +49,7 @@ GOOGLE_COPY_OFFERED = "calendar_google_copy_offered"
 # Only Google Calendar reminds. A new event drafted while Google is not signed in (task['google_off']) is saved on this
 # computer without a reminder and its preview says so; signing in before "chốt" puts it on Google (google_since_draft).
 GOOGLE_OFF_NOTE = ("\n⚠️ Google Calendar chưa kết nối (hoặc phiên đăng nhập đã hết) nên lịch này sẽ chỉ lưu trên máy, "
-                   "không có thông báo nhắc. Muốn được nhắc: kết nối Google ở trang Kết nối trước khi chốt, rồi nhắn “tiếp tục”.")
+                   "không có thông báo nhắc. Muốn được nhắc: bấm «Kết nối Google Calendar» bên dưới trước khi cho phép.")
 # An event of this computer without a Google copy, when it is edited or just saved.
 NOT_ON_GOOGLE_NOTE = ("\n⚠️ Lịch này chưa có trên Google Calendar nên sẽ không có thông báo nhắc. Muốn được nhắc: kết nối "
                       "Google ở trang Kết nối, rồi nhắn “đưa tất cả lịch cũ lên Google”.")
@@ -79,6 +79,14 @@ class GoogleMirrorMixin:
         if google_calendar.client_file() is None:
             return reply("Chưa cấu hình kết nối Google Calendar. Cần thiết lập OAuth một lần theo hướng dẫn; sau đó nhắn 'kết nối Google'. Công việc của bạn được giữ để tiếp tục sau khi kết nối.", "setup_required", [{"type": "setup_google", "url": "/connections/google", "label": "Hướng dẫn thiết lập Google Calendar"}])
         return reply("Mình cần bạn đăng nhập Google và cấp quyền Calendar. Sau khi cấp quyền, cuộc chat sẽ tiếp tục công việc đang chờ.", "authentication_required", [{"type": "connect_google", "label": "Đăng nhập Google"}])
+
+    @staticmethod
+    def google_off_action():
+        """The button beside a draft that will not remind (GOOGLE_OFF_NOTE): after the sign-in the page continues the
+        chat and ``google_since_draft`` puts the draft on Google too."""
+        if google_calendar.client_file() is None:
+            return {"type": "setup_google", "url": "/connections/google", "label": "Kết nối Google Calendar"}
+        return {"type": "connect_google", "label": "Kết nối Google Calendar"}
 
     @staticmethod
     def google_unavailable(exc, action):
