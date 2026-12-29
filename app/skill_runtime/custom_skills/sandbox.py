@@ -11,6 +11,7 @@ One script runs at a time in the whole app.
 The runtime (``python.wasm`` and its ``lib/``) is the CPython WASI build of brettcannon/cpython-wasi-build (Brett Cannon
 maintains WASI support in CPython), fetched once from a fixed URL into ``data/python-wasi/`` and checked against a
 pinned SHA-256 before it is unpacked. The few approved libraries are pinned the same way (``libraries.py``).
+The packaged app brings both (``SHIPPED``, scripts/release/build.py), so its scripts run without a download.
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 from app.core.files import put_in_place
-from app.core.paths import HOME
+from app.core.paths import HOME, PROGRAM
 from app.core.settings import settings
 
 VERSION = "3.15.2"
@@ -36,6 +37,9 @@ ARCHIVE = f"python-{VERSION}-wasi_sdk-33.zip"
 URL = f"https://github.com/brettcannon/cpython-wasi-build/releases/download/v{VERSION}/{ARCHIVE}"
 SHA256 = "b8a63559c56760bbdc310dedb74fd69d10bcbafae26b705bea0ad353ad256888"
 RUNTIME_ROOT = HOME / "data" / "python-wasi"  # tests point it elsewhere
+# In the packaged app: the Python with zlib and the libraries, laid out as in RUNTIME_ROOT and only read. What wasmtime
+# compiles from them still goes to RUNTIME_ROOT.
+SHIPPED = PROGRAM / "python-wasi"
 # The same Python with zlib in it, built on this computer by scripts/build_sandbox_python.py and kept next to the original
 # (owner, 2026-12-28). Without the file, or with SKILL_SANDBOX_ZLIB=false, the original runs.
 ZLIB_WASM = "python-zlib.wasm"
@@ -72,23 +76,28 @@ class RunResult:
 
 
 def runtime_dir() -> Path:
-    return RUNTIME_ROOT / VERSION
-
-
-def runtime_ready() -> bool:
-    folder = runtime_dir()
-    return (folder / "python.wasm").is_file() and (folder / "lib").is_dir()
+    shipped = SHIPPED / VERSION
+    return shipped if settings.skill_sandbox_zlib and (shipped / ZLIB_WASM).is_file() else RUNTIME_ROOT / VERSION
 
 
 def has_zlib() -> bool:
     return settings.skill_sandbox_zlib and (runtime_dir() / ZLIB_WASM).is_file()
 
 
+def _module() -> str:
+    return ZLIB_WASM if has_zlib() else "python.wasm"
+
+
+def runtime_ready() -> bool:
+    folder = runtime_dir()
+    return (folder / _module()).is_file() and (folder / "lib").is_dir()
+
+
 def _unpack(archive: Path) -> None:
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     if digest != SHA256:
         raise RuntimeMissing(f"Bản Python WebAssembly tải về có SHA-256 {digest[:12]}…, không khớp bản đã ghim.")
-    target = runtime_dir()
+    target = RUNTIME_ROOT / VERSION
     staging = Path(tempfile.mkdtemp(prefix="python-wasi-", dir=RUNTIME_ROOT))
     try:
         with zipfile.ZipFile(archive) as bundle:
@@ -207,7 +216,7 @@ def run(files: dict[str, bytes], entry: str, payload: dict, timeout: int = DEFAU
                 (work / "input.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             else:
                 (work / STDIN).write_text(stdin, encoding="utf-8", newline="")
-            job = json.dumps({"runtime": str(runtime_dir()), "module": ZLIB_WASM if has_zlib() else "python.wasm",
+            job = json.dumps({"runtime": str(runtime_dir()), "module": _module(), "cache": str(RUNTIME_ROOT / VERSION),
                               "work": str(work), "entry": entry, "timeout": timeout,
                               "args": args, "stdin": STDIN, "site": str(site) if site else None,
                               "memory": MEMORY, "max_output": MAX_OUTPUT, "poll": POLL,

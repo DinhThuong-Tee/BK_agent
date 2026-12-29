@@ -14,6 +14,9 @@ are looked up in ``extracted.txt``, case and punctuation ignored:
 A fragment is only made from words found in the original, and from its own text (with its punctuation), so it either
 lands on the passage or the page opens as before. A snapshot holding several files ("===== FILE …", a bundle of
 pages) or kept for another URL gives no anchor. Nothing here calls the network or a model.
+
+The regulations of the packaged app come without the originals (251 MB): ``original`` in their ``meta.json``, "pdf" or
+"html", says which one there was (scripts/release/corpus.py).
 """
 from __future__ import annotations
 
@@ -78,8 +81,9 @@ def _read(folder: str, stamp: int) -> _Snapshot | None:
     except (OSError, ValueError, UnicodeDecodeError):
         return None
     url = meta.get("url") if isinstance(meta, dict) else None
-    pdf = (path / "source.pdf").exists()
-    if not isinstance(url, str) or not (pdf or (path / "source.html").exists()):
+    original = meta.get("original") if isinstance(meta, dict) else None
+    pdf = original == "pdf" or (path / "source.pdf").exists()
+    if not isinstance(url, str) or not (pdf or original == "html" or (path / "source.html").exists()):
         return None
     if any(not _PAGE.fullmatch(marker) for marker in _MARKER.findall(text)):
         return None  # several files in one snapshot: the words may come from a page other than ``url``

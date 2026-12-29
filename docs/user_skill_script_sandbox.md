@@ -5,6 +5,8 @@ Trạng thái: **đã làm (2026-12-03).** Chủ dự án đồng ý cả 5 câu
 `tests/skill_system/test_skill_scripts.py`. Khác với bản đề xuất:
 - Runtime không nằm sẵn trong bản cài: lần chạy đầu tiên app tải bản CPython WASI 3.15.2 (khoảng 15 MB) từ địa chỉ cố
   định, kiểm SHA-256 đã ghim rồi mới giải nén vào `data/python-wasi/`. Sai hash thì không chạy gì.
+  Bản đóng gói (2026-12-29) mang sẵn Python của sandbox, bản có `zlib` và các thư viện ở `python-wasi/` cạnh chương trình, nên không phải tải gì
+  và không ghi vào thư mục chương trình (`sandbox.SHIPPED`).
 - Lần chạy không nằm trong một lượt chat mà do nút trên card gọi `POST /v1/skills/script-runs/{id}/run`; card có nút
   Dừng riêng (`…/stop`) thay cho nút Dừng của chat.
 - `/work` ban đầu chỉ đọc; từ 2026-12-28 ghi được trong thư mục tạm của lần chạy (phần bổ sung dưới đây); stdout/stderr giữ trong bộ nhớ.

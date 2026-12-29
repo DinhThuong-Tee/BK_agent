@@ -72,3 +72,5 @@ report_latex/
 .claude/
 CLAUDE.md
 tests/structure/test_claude_md.py
+# Bản dựng và tệp tải về để đóng gói (scripts/release/)
+/.release/

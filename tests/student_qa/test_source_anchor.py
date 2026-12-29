@@ -84,6 +84,20 @@ def test_a_pdf_gets_its_page_and_a_direct_link_jumps_to_it(tmp_path):
 
 # --- the source panel's document ------------------------------------------------------------------------------
 
+@pytest.mark.parametrize("kind", ["html", "pdf"])
+def test_the_packaged_regulations_say_what_the_original_was(tmp_path, kind):
+    text = "===== PDF page 3 =====\n" if kind == "pdf" else ""
+    url = PDF_URL if kind == "pdf" else PAGE_URL
+    snapshot(tmp_path, "hd-x", url, text + "Sinh viên đăng ký tham gia Ban cán sự lớp trên cổng thông tin trước ngày 15/9.\n", kind)
+    kept = locate("hd-x", url, PASSAGE, tmp_path)
+    (tmp_path / "hd-x" / f"source.{kind}").unlink()
+    source_anchor._read.cache_clear()
+    assert kept is not None and locate("hd-x", url, PASSAGE, tmp_path) is None
+    (tmp_path / "hd-x" / "meta.json").write_text(json.dumps({"url": url, "original": kind}), encoding="utf-8")
+    source_anchor._read.cache_clear()
+    assert locate("hd-x", url, PASSAGE, tmp_path) == kept
+
+
 def corpus(root: Path) -> Path:
     root.mkdir()
     (root / "kb_02_dang_ky__qd-x_01.md").write_text(

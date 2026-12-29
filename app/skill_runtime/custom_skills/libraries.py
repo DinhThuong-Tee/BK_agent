@@ -2,7 +2,7 @@
 
 Each file is pinned by version, URL and SHA-256. It is fetched from PyPI once, the first time a script that imports it is
 allowed to run, checked before it is read, and only the ``.py`` files of its package are kept, in one folder under
-``data/python-wasi/`` that the sandbox shows read-only at ``/site``. There is no pip here and a script installs nothing.
+``data/python-wasi/`` that the sandbox shows read-only at ``/site`` (the packaged app brings that folder). There is no pip here and a script installs nothing.
 Only pure-Python packages work: the sandbox loads no compiled extension. A new one needs the owner's approval.
 """
 from __future__ import annotations
@@ -75,7 +75,9 @@ def modules() -> frozenset[str]:
 def folder() -> Path:
     """Named after the pins, so changing one makes a new folder instead of reusing the old files."""
     pins = hashlib.sha256("".join(library.sha256 for library in pinned()).encode()).hexdigest()
-    return sandbox.RUNTIME_ROOT / f"site-{pins[:12]}"
+    name = f"site-{pins[:12]}"
+    shipped = sandbox.SHIPPED / name
+    return shipped if shipped.is_dir() else sandbox.RUNTIME_ROOT / name
 
 
 def wanted(files: dict[str, bytes]) -> bool:

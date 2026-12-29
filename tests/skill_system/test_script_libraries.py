@@ -210,6 +210,27 @@ def test_a_computer_without_the_build_uses_the_original():
     assert sandbox.has_zlib() and {"openpyxl", "et_xmlfile", "pypdf"} <= libraries.modules() and libraries.folder() != before
 
 
+def test_the_packaged_app_uses_the_python_and_libraries_it_came_with(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox, "SHIPPED", tmp_path / "python-wasi")
+    assert not sandbox.runtime_ready()
+    (tmp_path / "python-wasi" / sandbox.VERSION / "lib").mkdir(parents=True)
+    (sandbox.SHIPPED / sandbox.VERSION / sandbox.ZLIB_WASM).write_bytes(b"")
+    assert sandbox.has_zlib() and sandbox.ensure_runtime() == sandbox.SHIPPED / sandbox.VERSION  # nothing to fetch
+    name = libraries.folder().name
+    assert libraries.folder().parent == sandbox.RUNTIME_ROOT
+    (sandbox.SHIPPED / name).mkdir()
+    assert libraries.ensure(USES) == sandbox.SHIPPED / name
+
+
+def test_a_run_writes_nothing_beside_the_python_the_app_came_with(installed, tmp_path, monkeypatch):
+    before = {path: path.stat().st_mtime_ns for path in INSTALLED.rglob("*")}
+    monkeypatch.setattr(sandbox, "SHIPPED", INSTALLED)
+    monkeypatch.setattr(sandbox, "RUNTIME_ROOT", tmp_path / "home")
+    assert run("import yaml\nprint(yaml.safe_load('[1, 2]'))").stdout.strip() == "[1, 2]"
+    assert [path.suffix for path in (tmp_path / "home" / sandbox.VERSION).iterdir()] == [".cwasm"]  # compiled once, kept in HOME
+    assert {path: path.stat().st_mtime_ns for path in INSTALLED.rglob("*")} == before
+
+
 def test_the_build_script_pins_what_it_downloads_and_installs_only_the_pinned_result(tmp_path):
     from scripts import build_sandbox_python as builder
     assert builder.PYTHON == sandbox.VERSION
