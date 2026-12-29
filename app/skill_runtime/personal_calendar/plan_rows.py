@@ -1,6 +1,7 @@
 """The sessions of the exam or study plan the chat showed last (skills/exam_planning, skills/study_plan), read from its
 own table, so a draft of it does not depend on what the model copies: ``draft_calendar`` takes each session's title from
-its row and says on the card how many sessions are still to be drafted.
+its row and says on the card how many sessions are still to be drafted. plan_check.py checks a new plan by the same rows,
+and a study plan is laid out and edited as them (app/skill_runtime/study_plan/).
 
 2026-12-28: a real model drafted a 20-session plan as 14 sessions all called "Tự học Python", up to the middle of a week,
 without a word about the other 6.
@@ -8,12 +9,15 @@ without a word about the other 6.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime
 
 NOTE = 'plan_note'  # the run's scratch (draft_calendar) → the draft's card (CalendarTaskMixin.calendar)
+WEEKDAYS = ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')
 NAME_COLUMNS = ('phần', 'môn')
 WORK_COLUMNS = ('việc làm', 'nội dung cụ thể', 'nội dung')
+TEST_COLUMNS = ('tự kiểm tra', 'kiểm tra')
 KIND_COLUMN = 'loại'
 SPARE = re.compile(r'(?:buổi |tuần )?(?:dự phòng|nghỉ|bù)\b', re.IGNORECASE)
 DAY = re.compile(r'\b(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\b')
@@ -35,18 +39,50 @@ class PlanRow:
     label: str = ''  # the weekday as written, T2…CN
     rest: bool = False
     exam: bool = False
+    cells: tuple[str, str, str] = ('', '', '')  # «Phần», «Việc làm», «Tự kiểm tra» as written
 
     @property
     def key(self) -> tuple[str, str]:
         return self.day, self.start
 
+    @property
+    def length(self) -> int:
+        """Minutes; 0 for a row without an end."""
+        return max(0, minutes(self.end) - minutes(self.start)) if self.end else 0
 
-def _cells(line: str) -> list[str]:
-    return [re.sub(r'[*_`]{2,}|`', '', cell).replace('\\|', '|').strip()
-            for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
+
+def minutes(clock: str) -> int:
+    return int(clock[:2]) * 60 + int(clock[3:5])
 
 
-def _day(text: str, now: datetime) -> date | None:
+def week_of(day: str) -> tuple[int, int]:
+    """The week (Monday to Sunday) a day is in: its ISO year and number."""
+    return tuple(date.fromisoformat(day).isocalendar())[:2]
+
+
+def weeks(rows: list[PlanRow]) -> dict[tuple[int, int], list[PlanRow]]:
+    found: dict[tuple[int, int], list[PlanRow]] = {}
+    for row in rows:
+        found.setdefault(week_of(row.day), []).append(row)
+    return found
+
+
+def day_label(day: str) -> str:
+    """``2026-12-29`` as the table writes it: ``T3 29/12``."""
+    value = date.fromisoformat(day)
+    return f'{WEEKDAYS[value.weekday()]} {value:%d/%m}'
+
+
+def split_row(line: str) -> list[str]:
+    """The cells of a table line as written."""
+    return [cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
+
+
+def clean(cell: str) -> str:
+    return re.sub(r'[*_`]{2,}|`', '', cell).replace('\\|', '|').strip()
+
+
+def day_in(text: str, now: datetime) -> date | None:
     """``T2 28/12``: the plan's table has no year, so the nearest such day to now."""
     found = DAY.search(text)
     if not found:
@@ -68,14 +104,16 @@ def _tables(text: str, now: datetime) -> list[list[PlanRow]]:
         if not line.lstrip().startswith('|'):
             columns = None
             continue
-        cells = _cells(line)
+        written = split_row(line)
+        cells = [clean(cell) for cell in written]
         if columns is None:
             names = [cell.casefold() for cell in cells]
             columns = {name: index for index, name in reversed(list(enumerate(names)))} if {'ngày', 'giờ'} <= set(names) else None
             tables.append([])
             continue
-        cell = lambda *names: next((cells[columns[name]] for name in names if name in columns and columns[name] < len(cells)), '')
-        day, times = _day(cell('ngày'), now), [f'{int(hour):02d}:{minute or "00"}' for hour, minute in TIME.findall(cell('giờ'))]
+        of = lambda values, *names: next((values[columns[name]] for name in names if name in columns and columns[name] < len(values)), '')
+        cell = lambda *names: of(cells, *names)
+        day, times = day_in(cell('ngày'), now), [f'{int(hour):02d}:{minute or "00"}' for hour, minute in TIME.findall(cell('giờ'))]
         if not day or not times:
             continue
         name, work, kind = cell(*NAME_COLUMNS), cell(*WORK_COLUMNS), cell(KIND_COLUMN)
@@ -84,7 +122,8 @@ def _tables(text: str, now: datetime) -> list[list[PlanRow]]:
         tables[-1].append(PlanRow(
             day.isoformat(), times[0], title[:TITLE_CHARS].strip(), bool(SPARE.match(name or work)),
             end=times[1] if len(times) > 1 and times[1] > times[0] else '', label=label[1].upper() if label else '',
-            rest=(name or work).casefold().startswith('nghỉ'), exam=any(EXAM.match(part) for part in (name, work, kind))))
+            rest=(name or work).casefold().startswith('nghỉ'), exam=any(EXAM.match(part) for part in (name, work, kind)),
+            cells=tuple(of(written, *names) for names in (NAME_COLUMNS, WORK_COLUMNS, TEST_COLUMNS))))
     return [table for table in tables if table]
 
 
@@ -122,6 +161,14 @@ def drafted(rows: list[PlanRow], slots: list[dict]) -> dict[str, PlanRow]:
     return found
 
 
+def unseen(rows: list[PlanRow], sessions: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The (day, start) of a draft of this plan that are not in its table: the model changed the plan in the draft, and
+    the student has not seen the change (2026-12-29: «đổi buổi thứ Ba sang Chủ nhật» became a draft with a wrong Sunday).
+    [] for a draft of other events: fewer than three of them are at the plan's times."""
+    seen = {row.key for row in rows}
+    return [key for key in sessions if key not in seen] if len(seen & set(sessions)) >= 3 else []
+
+
 def _dates(rows: list[PlanRow]) -> str:
     first, last = (date.fromisoformat(row.day).strftime('%d/%m') for row in (rows[0], rows[-1]))
     return first if first == last else f'{first}–{last}'
@@ -144,12 +191,8 @@ def left_note(rows: list[PlanRow], chosen: dict[str, PlanRow]) -> str:
 def by_weeks(slots: list[dict], limit: int) -> list[int]:
     """How many sessions each draft takes when the slots (in time order) are split at whole weeks, at most ``limit`` in
     one; a week with more than that is cut at the limit."""
-    weeks: dict[tuple, int] = {}
-    for slot in slots:
-        week = tuple(date.fromisoformat(slot['day']).isocalendar())[:2]
-        weeks[week] = weeks.get(week, 0) + 1
     drafts = [0]
-    for count in weeks.values():
+    for count in Counter(week_of(slot['day']) for slot in slots).values():
         if drafts[-1] and drafts[-1] + count > limit:
             drafts.append(0)
         while drafts[-1] + count > limit:

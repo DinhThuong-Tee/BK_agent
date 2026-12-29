@@ -14,6 +14,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from app.core.clock import LOCAL_TZ
 from app.core.memory import context as memory_context
 from app.core.skills.api import STUDENT_WORDS, AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
@@ -166,6 +167,11 @@ def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
     return {'slots': slots, **found, 'coverage': coverage(args.scope)}
 
 
+PLAN_CHANGED = ('Chưa lập nháp: các buổi {sessions} không có trong bảng kế hoạch vừa hiện, sinh viên chưa thấy và chưa đồng ý. '
+                'Sinh viên đang muốn sửa kế hoạch thì finish để hiện bảng đã sửa trước (skill_view của skill kế hoạch nếu chưa '
+                'mở); chỉ lập nháp đúng các buổi có trong bảng.')
+
+
 def _too_many(chosen: list[str], known: dict) -> str:
     """The refusal of a draft over the limit, with the exact first part: whole weeks, so no week is cut in two."""
     slots = sorted((known[slot_id] for slot_id in chosen if slot_id in known), key=lambda slot: (slot['day'], slot['start']))
@@ -174,6 +180,13 @@ def _too_many(chosen: list[str], known: dict) -> str:
         limit=MAX_SESSIONS, count=len(chosen), drafts=len(parts) or -(-len(chosen) // MAX_SESSIONS),
         first=parts[0] if parts else MAX_SESSIONS,
         until=f" (hết tuần, tới slot_id {slots[parts[0] - 1]['slot_id']})" if parts else '')
+
+
+def _show_plan_first(sessions: list[tuple[str, str]], now: datetime) -> None:
+    """A draft of the plan just shown has only the sessions the student saw in it (``plan_rows.unseen``)."""
+    text = memory_context.latest_plan(just_shown=True)
+    if text and (new := plan_rows.unseen(plan_rows.read(text, now), sessions)):
+        raise ToolRetry(PLAN_CHANGED.format(sessions=', '.join(f'{plan_rows.day_label(day)} {start}' for day, start in new[:5])))
 
 
 def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
@@ -194,6 +207,7 @@ def draft_calendar(args: CalendarDraft, context: ToolContext) -> Draft:
                       for index, a in enumerate(found_slots) for b in found_slots[index + 1:])
     if any(not slot or span(slot)[0] <= context.now for slot in slots) or overlapping:
         raise ToolRetry(SLOT_REFUSED)
+    _show_plan_first([(slot['day'], slot['start']) for slot in slots], context.now)
     try:  # re-read the same coverage before presenting the draft, including Google
         # One read from the first to the last day: the slots are of one search, so at most 31 days apart.
         days = sorted(slot['day'] for slot in slots)
@@ -252,6 +266,8 @@ def draft_calendar_change(args: CalendarChange) -> Draft:
         hour = student_words.unclear_hour(args.events, words)
         if hour is not None:
             raise ToolStop(student_words.ASK_PERIOD.format(hour=hour))
+    if args.operation == 'add':
+        _show_plan_first([(str(event.day), str(event.start)[:5]) for event in args.events if event.day and event.start], datetime.now(LOCAL_TZ))
     intent = Intent(action=f'calendar_{args.operation}', continuation=False, **args.model_dump(exclude={'operation'}))
     return Draft(intent, {'operation': args.operation, 'events': len(args.events)})
 
