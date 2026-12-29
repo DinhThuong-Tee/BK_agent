@@ -1,29 +1,31 @@
-# Việc còn lại sau F4 và G
+# Việc còn lại
 
-Danh sách này ghi những việc chưa triển khai. Mỗi mục cần quyết định và cổng
-kiểm thử riêng; không suy ra rằng các hệ thống đích đã có trong runtime. Các việc tối ưu viết sẵn thành câu lệnh
+Danh sách này ghi những việc chưa triển khai, đối chiếu với code lần cuối ngày 2026-12-30. Mỗi mục cần quyết định và cổng
+kiểm thử riêng; không suy ra rằng các hệ thống đích đã có trong runtime. Tiến độ từng bước nằm ở
+[tracker](bk_agent_progress.md). Các việc tối ưu viết sẵn thành câu lệnh
 `/goal` cho Claude Code nằm ở [optimization_goals.md](optimization_goals.md).
 
 | Nhóm | Việc còn lại | Trạng thái hiện tại |
 |---|---|---|
-| Router/skill | Commit E dispatch thật từ registry theo từng skill, đối chiếu phản hồi/receipt/route và giữ cờ tắt mặc định đến khi đạt cổng | Hoãn; `SKILL_ROUTER_ENABLED` chỉ chạy shadow. |
-| Import | F3 giảm 52 ngoại lệ import còn lại và tháo dần façade/re-export, giữ điểm monkeypatch | Hoãn, cần duyệt riêng. |
-| Kho skill | Xem xét hợp nhất `user_skills/` và `app/agent/skills/` khi đã xác định người đọc và đường di trú | Đã đổi tên từ `skill/`, `skills/` (16/11/2026) nhưng chưa gộp; metadata tin cậy đã ở `skills/<skill>/`. |
-| Retrieval | Thử hybrid chọn ngữ cảnh top 6, citation top 3 theo BM25 hoặc cross-encoder rerank trên nhánh riêng; đo với model và tập giữ kín khi được phép | BM25 mặc định; hybrid ONNX/RRF tắt vì ngưỡng category top 3 chưa đạt. |
-| Cơ sở dữ liệu | Hợp nhất schema tạo khi chạy, cân nhắc di trú kho lịch/skill/hồ sơ; giữ SQLite/PostgreSQL và receipt cũ khi chuyển | Chưa hợp nhất schema; không bỏ nhánh SQLite. |
-| Lịch | Hợp nhất kho lịch. | Nhắc lịch chỉ còn qua Google Calendar (2026-12-19). |
-| Phạm vi xác nhận nhắc | Danh sách và nút **Đã kiểm tra** chỉ phù hợp bản cài local một người dùng; chưa có định danh để phân quyền sự kiện theo nhiều người dùng. Cần thiết kế chủ sở hữu và xác thực trước khi dùng chung máy chủ. | Xác nhận chỉ ẩn cảnh báo, không chứng minh đã gửi và không gửi lại. |
+| Phát hành | Thử bản 0.1.0 trên máy khác, đăng nhập Google thật, key Gemini thật, tự cập nhật lên bản cao hơn; xin Google xác minh app; quyết việc ký số bộ cài | Bản thử 0.1.0 đã đăng (2026-12-30). Chưa xác minh thì sinh viên thấy cảnh báo của Google và tối đa 100 người nối được ([release.md](release.md)). |
+| Trải nghiệm CLI | Bước 6 của [kế hoạch](desktop_agent_plan.md) | Chưa làm. |
+| Import | Gỡ nốt ngoại lệ `app.skill_runtime.custom_skills.skills → skills.registry` | Còn 2 ngoại lệ; `app.core.skills.bridge → skills.registry` là có chủ ý. |
+| Retrieval | Thử cross-encoder rerank trên nhánh riêng; tinh chỉnh bằng chỉ số miễn phí (goal 17); đo với model khi được phép | BM25 + vector E5 (RRF) luôn bật; sáu đoạn đưa cho model cũng là sáu đoạn được trích dẫn (biến thể `a3`). E5 chưa sẵn sàng thì dùng BM25. Chưa thử cross-encoder. |
+| Cơ sở dữ liệu | Cân nhắc hợp nhất schema của bốn kho SQLite; giữ SQLite/PostgreSQL và receipt cũ khi chuyển | Bốn kho riêng, cùng một cơ chế migration đánh số ([db_schema.md](db_schema.md)). Không bỏ nhánh SQLite. |
+| Nhiều người dùng | Thiết kế chủ sở hữu dữ liệu và xác thực trước khi dùng chung máy chủ | App chỉ dành cho một người dùng trên máy của họ; dữ liệu không ghi ai là chủ. |
 | Xác nhận | Nếu nối xóa hồ sơ (`remove_course`, `remove_class`) vào chat, agent hay API thì phải có bước nháp → xác nhận trước | Kiểm tra 2026-11-30: xóa tài liệu dự án đã phải bấm «Xác nhận xóa» lần hai (`ProjectsPage.tsx`, có vitest), xóa dự án phải gõ lại tên. `remove_course`/`remove_class` chưa được gọi ở đâu; `tests/study_profile/test_profile_delete_gate.py` báo lỗi nếu có code gọi chúng mà chưa có bước xác nhận. `/v1/planner/*` đã gỡ (2026-11-16). |
 | Hồ sơ/PII | Ba nhóm còn thiếu trước đây (tên một chữ, tên không dấu sau «thay»/«co», địa chỉ không nhãn) đã có luật; giới hạn còn lại của các luật dựa vào ngữ cảnh: tên một chữ không có từ xưng hô, không trong `_GIVEN_NAMES` và không đứng trước động từ nói/hỏi (`_TALK`) thì chưa che («hôm qua gặp Khoa ở thư viện», «Đông đi học chưa»); họ tên không dấu không có từ xưng hô chỉ che với họ không trùng từ thường (`_FOLDED_PLAIN_SURNAMES`), nên «le van an lop em», «do thi hoa lop em» chưa che; tên không dấu một chữ trùng từ thường («minh bao em», «dung noi») cố ý không che. Địa điểm chỉ ở mức thành phố («em ở Hà Nội») cố ý không che. Che thừa có thể có: «co do thi hoa» (có đô thị hóa) thành tên «Đỗ Thị Hoa»; «em hay học ở đường Lê Thanh Nghị» che tên phố dù không phải nhà. Tên công khai có họ đã biết («Thư viện Tạ Quang Bửu», «học bổng Trần Đại Nghĩa») vẫn cần nơi gọi truyền `keep`. | 2026-12-16 (`app/core/pii.py`, ca test trong `tests/core/test_model_payload_pii.py`, gồm cả ca không được che): **Tên một chữ** sau «thầy/cô/chị/anh/ông/bà/bạn/em» và «thay/co» không dấu («anh Hùng», «hỏi bạn Hùng», «thay Hung»; từ viết hoa chỉ tính ở đầu câu/vế, nên «phố Bà Triệu», «Hai Bà Trưng», «cô Giáo», «Thầy Hiệu trưởng», «Anh Văn», «Cô Tô», «các bạn Bách Khoa» giữ nguyên); tên thường gặp đứng một mình giữa câu («hôm qua Lan nhắn em») hoặc đầu câu trước động từ («Hùng bảo em»), trừ sau từ chỉ nơi chốn («miền Nam», «người Hà Giang») và «Mai» đầu câu (= ngày mai). **Tên không dấu sau «thay»/«co»**: họ + tên đệm thường gặp (kể cả «minh», «anh») + tên không phải từ thường, nên «thay do an», «co le thi minh nen», «co le anh nen», «thay le phi», «thay doi lop» giữ nguyên. **Địa chỉ không nhãn**: có số nhà/ngõ («số 12 ngõ 5 Tạ Quang Bửu, Hai Bà Trưng», «ở 45 Lê Thanh Nghị», «23 đường Giải Phóng», «hẻm 12/3 Lê Văn Sỹ»), không số nhà nhưng nói về nhà mình («nhà em ở phố Huế», «mình sống ở phường Bách Khoa», «quê em ở Nam Định»), không dấu («so 12 ngo 5 ta quang buu», «23 duong giai phong, hai ba trung»); không che «số 1 Đại Cồ Việt», «2 đường đi», «phòng 203 nhà C1», «trường ở phường Bách Khoa», «em ở ký túc xá». Tên chính sinh viên tự giới thiệu được giữ cả khi chỉ một chữ («mình là Thượng»), kể cả trong bản ghi hội thoại «[Sinh viên] …». `_NAME_WORD` chỉ nhận chữ hoa thật (trước đó «đ», «ơ», «ư» lọt vào lớp chữ hoa nên «Tô đẹp» bị che). Thêm cùng ngày: địa chỉ chỉ có tên phố/phường sau «ở/tại» khi vế câu không nói về cơ quan, nơi công cộng («ở phố Huế» bị che; «trường ở phường Bách Khoa», «Trung tâm ở đường Giải Phóng» giữ), «nhà em ở Hai Bà Trưng», nhà/quê không dấu không có từ phố («nha em o hai ba trung», «que minh o nam dinh»); họ tên không dấu không có từ xưng hô («nguyen van an lop em»; giữ «dang thi cuoi ky», «doan van nay», «tran thi dau»); tên một chữ không dấu trước động từ nói/hỏi («hung bao em», «hom qua hoa nhan em»; giữ «huong dan», «minh hoi thay»); từ viết hoa bất kỳ đứng đầu câu hoặc sau chữ thường rồi tới động từ nói/hỏi («Khoa bảo em», «hôm qua Đông nhắn em»; giữ «Em bảo», «Mẹ bảo», «Trường bảo», «Đơn xin hoãn thi», «Phòng Đào tạo nhắn»). 2026-12-09: `tests/study_profile/test_profile_provenance.py` (dữ kiện sinh viên khai chỉ là `user-declared`, chưa code nào ghi `portal-confirmed`), `tests/core/test_model_payload_pii.py` (mọi module gọi model nằm trong danh sách đã xem; tên viết HOA, tên sau «thầy/cô/chị», ngày sinh bị che; câu chào hỏi cũng được che). |
-| Mẫu đơn | Đồng bộ đầu mối hard-code trong `TEMPLATES` với nguồn quy chế, kiểm tra mẫu phúc tra thiếu email | Chưa đổi dữ liệu mẫu. |
-| Vòng đời skill | Đánh giá đồng bộ nội dung `SKILL.md` tin cậy với code; bổ sung handler thực trước khi đăng ký các skill dự kiến khác | Năm skill nấc 1 đang gọi lại mã cũ. |
-| Kiến trúc đích | PostgreSQL toàn phần, React, SSO, MCP, Redis/Elasticsearch (nếu chứng minh được lợi ích) | Chỉ là đề xuất trong [tài liệu thiết kế](student_ai_agent_architecture.md). |
+| Kiến trúc đích | PostgreSQL toàn phần, SSO, Redis/Elasticsearch (nếu chứng minh được lợi ích) | Chỉ là đề xuất trong [tài liệu thiết kế](student_ai_agent_architecture.md). React và MCP đã có trong runtime. |
 
 Xem [kiến trúc đang chạy](current_architecture.md) và
 [hướng dẫn skill](local_skills.md) để phân biệt các đường hiện hành.
 
 ## Việc còn lại về corpus và manifest
 
-- Hai manifest `reports/input_rebuild_manifest.json` và `evals/regulations/corpus_manifest.json` cùng ghi hash corpus; cần hợp nhất hoặc phân vai rõ để tránh lệch phiên bản.
-- `scripts/rebuild_input.py` dựng lại từ nguồn biên tập cũ, nên có thể đưa dòng cụt `- Từ 2025:` trở lại; cần sửa nguồn biên tập sau khi đối chiếu nguồn gốc.
-- `reports/` bị Git ignore, nhưng `reports/input_rebuild_manifest.json` hiện đã được theo dõi có chủ ý; cần ghi rõ chính sách với các báo cáo còn lại.
+- Hai manifest cùng ghi hash của `input/`: `reports/input_rebuild_manifest.json` (do `scripts/rebuild_input.py` ghi) và
+  `evals/regulations/corpus_manifest.json` (cho `scripts/eval_regulations_holdout.py`, ghim lại ngày 2026-12-30, 2.344 tệp).
+  `rebuild_input.py --publish` không ghim lại tệp thứ hai, nên sau mỗi lần dựng kho phải đổi `corpus_version`, `reason` trong
+  `scripts/build_corpus_manifest.py` rồi chạy nó, cho tới khi hợp nhất hai tệp (goal 9). Kết quả holdout đo trên kho cũ
+  (214 tệp) không so trực tiếp được với lần đo mới.
+- `reports/` bị Git ignore, trừ các báo cáo liệt kê trong `.gitignore`. `reports/input_rebuild_manifest.json` đang được theo dõi
+  có chủ ý nhưng chưa có trong danh sách đó; cần thêm vào.

@@ -19,30 +19,30 @@ Làm xong goal nào thì ghi vào nhật ký của tracker như mọi việc kh�
 
 | # | Việc | Cách chạy | Tốn phí model | Trạng thái |
 |---|---|---|---|---|
-| 1 | Dọn cây làm việc thành commit theo chủ đề | `/goal` | không | chưa |
+| 1 | Dọn cây làm việc thành commit theo chủ đề | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 2 | Thử đăng ký học phần trên ctt-sis thật | tin nhắn thường, trong đợt đăng ký | không | chưa |
 | 3a | Giảm chi phí mỗi lượt của vòng agent (đo offline) | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 3b | Đo độ trễ vòng agent bằng model thật | tin nhắn thường | **có** | chưa |
 | 4 | Gỡ chuỗi cũ sau khi agent là đường chính | tin nhắn thường | **có** (eval) | xong (2026-12-25, [kế hoạch](legacy_chain_removal_plan.md)) |
 | 5 | Tăng tốc bộ test | `/goal` | không | chưa |
-| 6 | Gỡ ngoại lệ import (F3) | `/goal` | không | chưa |
-| 7 | Tách module dài trên 600 dòng | `/goal` | không | chưa |
-| 8 | Migration cho một kho SQLite | `/goal` | không | chưa |
+| 6 | Gỡ ngoại lệ import (F3) | `/goal` | không | chưa; còn 2 ngoại lệ, một cái có chủ ý |
+| 7 | Tách module dài trên 600 dòng | `/goal` | không | chưa; còn 3 module: `agent/runtime.py`, `tracing.py`, `qldt_portal.py` |
+| 8 | Migration cho một kho SQLite | `/goal` | không | xong (2026-12-16, `42b59920`; ba kho còn lại 2026-12-29, [db_schema.md](db_schema.md)) |
 | 9 | Hợp nhất manifest corpus | `/goal` | không | chưa |
 | 10 | Hiệu năng giao diện web | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 11 | Dọn tài liệu còn nhắc lệnh `/` đã bỏ | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
-| 12 | Dọn ảnh bản đồ chỉ đường cũ | `/goal` | không | chưa |
-| 13 | Dọn dữ liệu tạm khác trong `data/` | `/goal` | không | chưa |
-| 14 | Lấp các lỗ che PII đã biết | `/goal` | không | chưa |
+| 12 | Dọn ảnh bản đồ chỉ đường cũ | `/goal` | không | xong (2026-12-16, `26dc133c`) |
+| 13 | Dọn dữ liệu tạm khác trong `data/` | `/goal` | không | xong (2026-12-16, `26dc133c`, [data_retention.md](data_retention.md)) |
+| 14 | Lấp các lỗ che PII đã biết | `/goal` | không | xong (2026-12-16, `c11c1919`); giới hạn còn lại ở [remaining_work.md](remaining_work.md) |
 | 15 | ~~Gửi nhắc Telegram sau restart~~ | — | — | bỏ: Telegram đã gỡ (2026-12-19) |
-| 16 | Đồng bộ đầu mối trong mẫu đơn | `/goal` | không | chưa |
+| 16 | Đồng bộ đầu mối trong mẫu đơn | `/goal` | không | xong; `tests/student_requests/test_student_request_procedures.py` kiểm |
 | 17 | Tinh chỉnh truy hồi quy chế bằng chỉ số miễn phí | `/goal` | không | chưa |
 | 18 | Thời gian khởi động app desktop | `/goal` | không | xong (2026-12-16, [tracker](bk_agent_progress.md)) |
 | 19 | Kiểm kiểu tĩnh cho `app/core` | `/goal` | không | chưa |
 | 20 | Tìm và gỡ code chết | `/goal` | không | xong |
 
-Thứ tự nên làm: goal 1 trước (cây làm việc sạch thì các goal sau dễ kiểm), rồi các goal `/goal` theo nhu cầu. Goal 2
-chờ tới đợt đăng ký. Goal 3b và 4 chờ chủ dự án duyệt chi phí.
+Còn lại: các goal `/goal` 5, 6, 7, 9, 17, 19 làm theo nhu cầu, lúc cây làm việc sạch. Goal 2 chờ tới đợt đăng ký. Goal 3b chờ
+chủ dự án duyệt chi phí.
 
 ## Câu lệnh
 
