@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách riêng tư của BK-Agent</title>
+<meta name="description" content="BK-Agent đọc dữ liệu gì, lưu ở đâu, gửi cho ai và cách xóa.">
+<link rel="icon" href="icon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="icon.ico" width="28" height="28" alt="">BK-Agent</a>
+  <nav><a href="./">Giới thiệu</a></nav>
+</header>
+<main>
+  <h1>Chính sách riêng tư của BK-Agent</h1>
+  <p class="muted">Áp dụng cho ứng dụng BK-Agent trên Windows, từ bản 0.1.0.</p>
+
+  <div class="note">
+    <p><strong>Tóm tắt</strong></p>
+    <ul>
+      <li>Dữ liệu của bạn lưu trên máy của bạn. Người làm BK-Agent không có máy chủ nhận dữ liệu và không xem được dữ liệu đó.</li>
+      <li>Để trả lời, app gửi câu hỏi và phần dữ liệu liên quan tới dịch vụ AI <strong>do bạn chọn</strong>. Trong đó có thể có lịch Google của bạn, trừ khi
+        dịch vụ đó thuộc nhóm app chặn (xem bên dưới).</li>
+      <li>Dữ liệu từ Google Calendar không được dùng để huấn luyện model AI.</li>
+      <li>App không bán dữ liệu, không quảng cáo và không theo dõi cách bạn dùng.</li>
+    </ul>
+  </div>
+
+  <h2>Dữ liệu từ Google Calendar</h2>
+  <p>Bạn chỉ cần kết nối nếu muốn dùng lịch Google. App xin đúng một quyền, <code>calendar.events.owned</code>: xem, tạo, sửa và xóa sự
+    kiện trên các lịch bạn sở hữu. App chỉ làm việc với lịch chính.</p>
+  <dl>
+    <dt>App đọc gì</dt>
+    <dd>Sự kiện trong khoảng ngày cần xem. App dùng tiêu đề, giờ và thông tin để nhận ra sự kiện, như mã sự kiện hay lịch lặp.</dd>
+    <dt>App dùng để làm gì</dt>
+    <dd>Trả lời câu hỏi về lịch, tìm giờ trống, kiểm tra trùng giờ và cập nhật sự kiện bạn yêu cầu.</dd>
+    <dt>Khi nào app ghi hoặc xóa</dt>
+    <dd>Chỉ sau khi bạn xem trước và đồng ý, mỗi lần một xác nhận.</dd>
+    <dt>App gửi cho ai</dt>
+    <dd>Khi bạn hỏi về lịch, tiêu đề và giờ của sự kiện liên quan được gửi tới dịch vụ AI bạn chọn, chỉ để soạn câu trả lời cho bạn. App không
+      gửi dữ liệu lịch cho người làm BK-Agent hay cho bên quảng cáo.</dd>
+    <dt>App không gửi cho ai</dt>
+    <dd>App không đưa lịch Google cho Gemini và OpenRouter, vì một số gói ở đó dùng nội dung nhận được để huấn luyện AI. App chỉ mở khi bạn xác
+      nhận trong Cài đặt model rằng gói của bạn không làm vậy. Khi đang chặn, app chỉ đưa cho AI lịch bạn lưu trong app.</dd>
+    <dt>App lưu gì</dt>
+    <dd>Phiên kết nối Google, được Windows mã hóa cho tài khoản Windows của bạn. Câu trả lời có nhắc tới lịch nằm trong lịch sử trò chuyện
+      trên máy.</dd>
+  </dl>
+  <h3>Cam kết về dữ liệu Google</h3>
+  <p>BK-Agent dùng và chuyển thông tin nhận từ các API của Google theo
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, gồm cả yêu cầu về Limited Use.
+    BK-Agent không dùng dữ liệu Google để phát triển, cải tiến hay huấn luyện model AI, và không chuyển dữ liệu đó cho bên khác để làm việc này.</p>
+  <p lang="en">BK-Agent's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the
+    Limited Use requirements. BK-Agent does not use Google user data to develop, improve or train AI models, and does not transfer it to others for
+    that purpose.</p>
+
+  <h2>Dịch vụ AI bạn chọn</h2>
+  <p>Mỗi câu hỏi được gửi thẳng từ máy bạn tới dịch vụ AI, kèm phần cần để trả lời: đoạn trò chuyện, ghi nhớ, lịch, điểm, hồ sơ học tập
+    hoặc tệp bạn đưa vào. App tự che email, số điện thoại, dãy số dài như mã sinh viên và tên người khác, nhưng có thể che sót. Tên của
+    chính bạn không bị che.</p>
+  <p>Dịch vụ AI xử lý dữ liệu theo chính sách riêng của họ. <strong>Một số gói miễn phí dùng nội dung bạn gửi để cải tiến hoặc huấn luyện
+    model</strong>. Đừng dùng các gói đó cho lịch, điểm hay hồ sơ của bạn. Với lịch Google, app tự chặn Gemini và
+    OpenRouter như nêu ở trên. App có ghi chú về việc này ở từng dịch vụ gợi ý. Nếu không
+    muốn gửi nội dung ra ngoài để AI xử lý, hãy chạy model ngay trên máy.</p>
+
+  <h2>Những kết nối khác</h2>
+  <ul>
+    <li><strong>Cổng của Trường:</strong> bạn tự đăng nhập trong cửa sổ trình duyệt. App đọc thời khóa biểu và điểm, không hỏi mật khẩu của bạn.</li>
+    <li><strong>GitHub:</strong> app kiểm tra và tải bản mới, bộ quy chế mới. Tắt được ở Cài đặt → Ứng dụng.</li>
+    <li><strong>Hugging Face, Ollama và nơi tải thư viện:</strong> chỉ khi bạn tải thêm model hoặc dùng tính năng cần thư viện đó.</li>
+    <li><strong>Công cụ bên ngoài bạn tự thêm:</strong> nhận dữ liệu cần cho yêu cầu mà bạn dùng tới chúng.</li>
+  </ul>
+  <p>Như mọi kết nối mạng, các dịch vụ này thấy được địa chỉ IP của bạn.</p>
+
+  <h2>Dữ liệu nằm ở đâu và được bảo vệ thế nào</h2>
+  <p>Trò chuyện, lịch, điểm, ghi nhớ và cài đặt nằm trong <code>%LOCALAPPDATA%\BK-Agent</code> trên máy bạn, cho tới khi bạn xóa. Key AI và phiên
+    Google được Windows mã hóa. Phần còn lại không được mã hóa riêng, nên ai dùng được tài khoản Windows của bạn có thể đọc được. Hãy đặt
+    mật khẩu cho máy và cẩn thận với tệp sao lưu bạn xuất ra.</p>
+
+  <h2>Cách xóa và ngừng chia sẻ</h2>
+  <ul>
+    <li><strong>Ngắt Google Calendar:</strong> mở Trình kết nối trong app và ngắt kết nối. App xóa phiên Google trên máy. Để thu hồi quyền ở phía
+      Google, mở <a href="https://myaccount.google.com/connections">trang kết nối của tài khoản Google</a> và xóa BK-Agent.</li>
+    <li><strong>Xóa một cuộc trò chuyện:</strong> xóa ngay trong danh sách trò chuyện.</li>
+    <li><strong>Xóa hết:</strong> vào Cài đặt → Ứng dụng, chọn «Xóa hết dữ liệu», hoặc chọn «Xóa hết» khi gỡ app.</li>
+  </ul>
+  <p>Sự kiện đã đưa lên Google Calendar vẫn còn ở đó; bạn xóa chúng trong Google Calendar. Tệp sao lưu bạn đã xuất cũng phải tự xóa. Với
+    nội dung đã gửi tới dịch vụ AI, hãy yêu cầu xóa theo chính sách của dịch vụ đó.</p>
+
+  <h2>Khi chính sách thay đổi</h2>
+  <p>Nội dung mới được đăng ở trang này. Nếu app dùng dữ liệu Google theo cách mới, app sẽ báo và hỏi lại bạn trước.</p>
+
+  <h2>Liên hệ</h2>
+  <p>Có câu hỏi về dữ liệu của bạn, hãy viết tới <a href="mailto:thuong2742004@gmail.com">thuong2742004@gmail.com</a>. Vì dữ liệu nằm trên máy
+    bạn, người làm BK-Agent không thể xem hay xóa giúp; email này dùng để giải đáp và hướng dẫn.</p>
+  <p class="muted">BK-Agent là sản phẩm cá nhân, không phải sản phẩm chính thức của Đại học Bách khoa Hà Nội.</p>
+</main>
+<footer>
+  <p>BK-Agent · <a href="./">Giới thiệu</a> · <a href="mailto:thuong2742004@gmail.com">Liên hệ</a></p>
+</footer>
+</body>
+</html>
