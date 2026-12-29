@@ -119,6 +119,11 @@ def message_box(text: str, error: bool = True) -> None:
         ctypes.windll.user32.MessageBoxW(None, text, TITLE, 0x10 if error else 0x40)
 
 
+def ask_box(text: str) -> bool:
+    """The same with OK and Cancel: True for OK."""
+    return sys.platform == "win32" and ctypes.windll.user32.MessageBoxW(None, text, TITLE, 0x41) == 1
+
+
 def detach_missing_streams() -> None:
     """pythonw.exe has no stdout/stderr; a library that prints would otherwise raise."""
     for name in ("stdout", "stderr"):
@@ -220,6 +225,7 @@ def parse_args(argv: list[str] | None = None):
 
     parser = argparse.ArgumentParser(prog="bk_agent.py", description="BK-Agent desktop app")
     parser.add_argument("--tray", action="store_true", help="start in the tray without showing the window (Windows startup)")
+    parser.add_argument("--quit", action="store_true", help="ask the running app to quit and wait for it (the installer)")
     return parser.parse_args(argv)
 
 
@@ -231,15 +237,17 @@ def main(argv: list[str] | None = None) -> int:
     set_app_id()
     args = parse_args(argv)
 
-    from desktop.single_instance import ShowSignal, SingleInstance, bring_forward, signal_running
+    from desktop.single_instance import QUIT_EVENT_NAME, SHOW_EVENT_NAME, Signal, SingleInstance, bring_forward, quit_running, signal_running
 
+    if args.quit:
+        return 0 if quit_running() else 1
     instance = SingleInstance()
     if not instance.acquired:
         # The running app may be hidden in the tray: ask it to show itself; an older running copy has no listener.
         if not args.tray and not signal_running():
             bring_forward(TITLE)
         return 0
-    show_signal = ShowSignal()
+    show_signal, quit_signal = Signal(SHOW_EVENT_NAME), Signal(QUIT_EVENT_NAME)
     try:
         from run_local import configure_logging
 
@@ -254,10 +262,12 @@ def main(argv: list[str] | None = None) -> int:
             message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
             return 1
         from app.core import desktop_events
-        from desktop import autostart
+        from desktop import autostart, webview2
         from desktop.bridge import DesktopApi, save_dialog
         from desktop.tray import Controller, build_icon
 
+        if not webview2.ready(tell=message_box, ask=ask_box):
+            return 1
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True  # window.open and the like, if the page's hook misses
         webview.settings["ALLOW_DOWNLOADS"] = True  # fallback for a download the page's hook does not catch
         backend = Backend(web_port=WEB_PORT)
@@ -284,6 +294,7 @@ def main(argv: list[str] | None = None) -> int:
         icon_holder.append(tray)
         threading.Thread(target=tray.run, name="bk-agent-tray", daemon=True).start()
         show_signal.listen(controller.open)
+        quit_signal.listen(controller.quit)
         desktop_events.subscribe(controller.on_turn)
         desktop_events.subscribe_pages(controller.show_page)  # «Mở trong app» from a browser tab
 
@@ -312,4 +323,5 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     finally:
         show_signal.close()
+        quit_signal.close()
         instance.release()

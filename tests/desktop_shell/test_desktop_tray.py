@@ -17,8 +17,8 @@ from fastapi.testclient import TestClient
 from app.core import desktop_events
 from app.core.chat import api as chat_api
 from app.core.desktop_events import TurnDone
-from desktop import autostart, shell
-from desktop.single_instance import ShowSignal, signal_running
+from desktop import autostart, shell, webview2
+from desktop.single_instance import Signal, SingleInstance, quit_running, signal_running
 from desktop.tray import ANSWERED, APPROVAL, TRAY_HINT, Controller, notification_for
 
 windows_only = pytest.mark.skipif(sys.platform != "win32", reason="Windows API")
@@ -179,9 +179,9 @@ def test_autostart_registry_round_trip():
                 pass
 
 
-def test_tray_flag():
+def test_tray_and_quit_flags():
     assert shell.parse_args(["--tray"]).tray is True
-    assert shell.parse_args([]).tray is False
+    assert (shell.parse_args([]).tray, shell.parse_args([]).quit, shell.parse_args(["--quit"]).quit) == (False, False, True)
 
 
 # --- second launch shows the hidden window -------------------------------------------------------------------------
@@ -190,7 +190,7 @@ def test_tray_flag():
 def test_second_launch_signals_the_running_app():
     name = f"Local\\BK-Agent.Test.{uuid.uuid4().hex}"
     assert signal_running(name) is False  # nobody listens
-    signal = ShowSignal(name)
+    signal = Signal(name)
     shown = threading.Event()
     try:
         signal.listen(shown.set, poll_ms=50)
@@ -198,3 +198,59 @@ def test_second_launch_signals_the_running_app():
         assert shown.wait(5)
     finally:
         signal.close()
+
+
+@windows_only
+def test_the_installer_asks_the_running_app_to_quit_and_waits():
+    mutex, event = (f"Local\\BK-Agent.Test.{uuid.uuid4().hex}" for _ in range(2))
+    assert quit_running(0, mutex, event) is True  # none is open
+    app = SingleInstance(mutex)
+    assert quit_running(0.1, mutex, event) is False  # open, and does not answer
+    signal = Signal(event)
+    try:
+        signal.listen(app.release, poll_ms=50)
+        assert quit_running(10, mutex, event) is True
+        assert app.handle is None
+    finally:
+        signal.close()
+
+
+# --- Microsoft Edge WebView2 -----------------------------------------------------------------------------------------
+
+@pytest.fixture
+def no_webview2(monkeypatch, tmp_path):
+    """A computer without it: ``ran`` is what was started, and afterwards it is there or not (``works``)."""
+    state = SimpleNamespace(there=False, works=True, ran=[])
+    monkeypatch.setattr(webview2, "found", lambda: state.there)
+    monkeypatch.setattr(webview2, "INSTALLER", tmp_path / "setup.exe")
+    monkeypatch.setattr(webview2.subprocess, "run", lambda command, **options: (state.ran.append(command), setattr(state, "there", state.works)))
+    return state
+
+
+def test_a_missing_webview2_is_installed_when_the_user_agrees(no_webview2):
+    tell, ask = Mock(), Mock(return_value=True)
+    webview2.INSTALLER.touch()
+    assert webview2.ready(tell, ask) is True
+    assert no_webview2.ran == [[str(webview2.INSTALLER), "/install"]] and not tell.called
+    assert webview2.ready(tell, ask) is True and ask.call_count == 1  # there now: nothing is asked
+
+
+def test_without_a_webview2_the_app_says_why_it_does_not_open(no_webview2):
+    tell = Mock()
+    assert webview2.ready(tell, Mock()) is False  # from the repo: no installer beside the code
+    assert webview2.PAGE in tell.call_args.args[0]
+    webview2.INSTALLER.touch()
+    assert webview2.ready(tell, Mock(return_value=False)) is False and no_webview2.ran == []  # Cancel
+    no_webview2.works = False
+    assert webview2.ready(tell, Mock(return_value=True)) is False
+    assert "Kiểm tra mạng" in tell.call_args.args[0]
+
+
+@windows_only
+def test_webview2_is_looked_for_where_the_window_library_does():
+    import inspect
+
+    import webview
+
+    source = (Path(inspect.getfile(webview)).parent / "platforms" / "winforms.py").read_text(encoding="utf-8")
+    assert webview2.CLIENT.rsplit("\\", 1)[1] in source and r"WOW6432Node\Microsoft\EdgeUpdate\Clients" in source

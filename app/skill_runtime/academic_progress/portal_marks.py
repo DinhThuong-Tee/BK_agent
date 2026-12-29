@@ -116,7 +116,7 @@ def sis_run(operation: str, reading: str, wait: int = SIGN_IN_WAIT) -> dict:
     steps.report(reading)
     result = qldt.run(operation)
     if result.get("status") == "authentication_required" and wait:
-        steps.report("Chờ bạn đăng nhập ctt-sis trong cửa sổ Chrome")
+        steps.report("Chờ bạn đăng nhập ctt-sis trong cửa sổ trình duyệt")
         turn = contextvars.copy_context()
         result = qldt.run(operation, wait, lambda: turn.run(_stop_pressed))
         if result.get("status") == "stopped":
@@ -151,10 +151,10 @@ def last() -> list[Attempt] | None:
 
 
 NOTES = {
-    "authentication_required": f"Mình đã mở trang điểm ctt-sis trong cửa sổ Chrome và chờ {SIGN_IN_WAIT // 60} phút "
+    "authentication_required": f"Mình đã mở trang điểm ctt-sis trong cửa sổ trình duyệt và chờ {SIGN_IN_WAIT // 60} phút "
                                "nhưng chưa thấy bạn đăng nhập. Bạn đăng nhập trong cửa sổ đó (không gửi mật khẩu vào "
                                "chat) rồi gõ lại lệnh.",
-    "busy": "Cửa sổ Chrome của cổng trường đang làm một việc khác. Bạn gõ lại lệnh sau ít phút.",
+    "busy": "Cửa sổ trình duyệt của cổng trường đang làm một việc khác. Bạn gõ lại lệnh sau ít phút.",
     "timeout": "Trang điểm ctt-sis không phản hồi, nên mình chưa đọc được điểm.",
     "data": "Trang điểm ctt-sis không có dòng điểm nào đúng dạng mình biết (học kỳ, mã học phần…), nên mình không dùng.",
     "mismatch": "Không thấy bảng điểm trên trang ctt-sis, nên mình không đọc gì.",

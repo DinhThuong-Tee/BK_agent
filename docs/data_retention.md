@@ -23,8 +23,8 @@ sinh viên mới xóa được, trên giao diện của app:
   `planner.sqlite3`, cùng tài liệu dự án và ghi chú dự án trong `chat.sqlite3` và `memories/projects/`.
 - **Lịch:** `telegram-calendar.sqlite3` (lịch; tên tệp giữ từ trước khi bỏ Telegram).
 - **Khóa và token:** `model-keys.bin`, `google-calendar-token.bin`, `student-mail-*-token.bin`,
-  các tệp `*-client.json`, `client_secret_*.json`, và hồ sơ trình duyệt `webview/` và `hust-browser/` (giữ cookie đăng
-  nhập).
+  các tệp `*-client.json`, `client_secret_*.json`, và hồ sơ trình duyệt `webview/`, `hust-browser/`,
+  `hust-browser-msedge/` (giữ cookie đăng nhập).
 - **Cài đặt:** `model-settings.json`, `personalization.json`, `SOUL.md`, `desktop-state.json`, `ports.json` (hai cổng
   bản đóng gói đang dùng; bản chạy từ repo không có tệp này),
   và bộ nhớ `memories/USER.md` / `memories/MEMORY.md`.
@@ -59,7 +59,7 @@ vừa thêm.
 | Đánh dấu so sánh thời khóa biểu | `data/timetable-compare-seen.json` | Chưa có | Đã có | Một mục duy nhất, bị ghi đè. |
 | Lịch sử chat | `chat_messages`, `chat_summaries`, `chat_search`, `chat_labels` (tên, ghim) trong `chat.sqlite3` (tổng 2,3 MB) | 342 tin, 48 cuộc trò chuyện | Không áp dụng | Không tự xóa, vì là nội dung của sinh viên. Sinh viên xóa từng cuộc trò chuyện trên giao diện. SQLite không tự thu nhỏ tệp sau khi xóa. |
 | Hồ sơ WebView | `data/webview/` (pywebview / WebView2) | 81 MB, trong đó `Cache` + `Code Cache` 43 MB | Do Chromium quản lý | Không dọn tay. Chromium tự giới hạn cache HTTP và cache mã. Thư mục còn giữ cookie, giao diện và localStorage. |
-| Hồ sơ trình duyệt QLĐT | `data/hust-browser/` (Playwright, `qldt_portal.py`) | 76 MB, trong đó cache 55 MB | Do Chromium quản lý | Không dọn tay, vì thư mục giữ phiên đăng nhập cổng trường (khóa). Chromium tự giới hạn cache. |
+| Hồ sơ trình duyệt QLĐT | `data/hust-browser/` (Playwright, `qldt_portal.py`); máy không có Chrome thì mở bằng Edge, hồ sơ ở `data/hust-browser-msedge/` | 76 MB, trong đó cache 55 MB | Do Chromium quản lý | Không dọn tay, vì thư mục giữ phiên đăng nhập cổng trường (khóa). Chromium tự giới hạn cache. |
 | Hồ sơ trình duyệt của khách | `data/guest-browser/guest-*` (`guest_portal.py`: agent ngoài nhờ đọc cổng trường, `mcp_servers/DECISIONS.md` D33) | Không có | Chưa có loại này | Mỗi lần đọc một hồ sơ mới, xóa ngay khi đọc xong. App bị tắt giữa lúc đọc thì lần đọc sau xóa phần sót lại; dọn mỗi giờ xóa hồ sơ cũ hơn 24 giờ (`retention.remove_stale_staging`). |
 | Ollama và model cục bộ | `data/ollama/` | 8,3 GB | Do sinh viên quyết định | Chỉ tải khi sinh viên bấm «Tải về Ollama». Muốn bỏ model thì gỡ nó trong Ollama. App không tự xóa model. |
 | Runtime sandbox | `data/python-wasi/<phiên bản>/` | 65 MB | Cố định | Mỗi phiên bản một bản. Thư mục staging cũ được dọn như dòng «Thư mục cài dở». |

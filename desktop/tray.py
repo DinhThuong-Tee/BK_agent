@@ -73,7 +73,7 @@ class Controller:
         self.open()
 
     def quit(self) -> None:
-        log.info("Desktop: Thoát hẳn from the tray")
+        log.info("Desktop: asked to quit (Thoát hẳn, or the installer)")
         self.quitting = True
         self.window.destroy()
 

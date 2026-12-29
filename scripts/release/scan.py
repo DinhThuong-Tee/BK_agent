@@ -16,8 +16,8 @@ from scripts.release.common import PRIVATE, Stop
 FORBIDDEN = PRIVATE / "forbidden.txt"
 CLIENT = "config/google-client.json"  # the shared Google client: it is meant to be inside, and is not secret in an installed app
 TOP = {"__pycache__", "app", "bk_agent.py", "config", "corpus", "desktop", "licenses", "mcp_servers", "python", "python-wasi", "release.json",
-       "run_local.py", "skills"}
-OTHERS = ("python/", "python-wasi/", "licenses/")  # other people's files: example keys are part of their documentation
+       "run_local.py", "skills", "webview2"}
+OTHERS = ("python/", "python-wasi/", "licenses/", "webview2/")  # other people's files: example keys are part of their documentation
 NAMES = re.compile(r"(^|/)(\.env[^/]*|[^/]*\.(sqlite3?|db|log|pem|key|pfx|p12|bak|tmp)([-.][^/]*)?|[^/]*(token|cookie|secret)[^/]*\.(bin|json|txt))$",
                    re.IGNORECASE)
 KEYS = {

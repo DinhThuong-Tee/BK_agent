@@ -397,7 +397,7 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
             result = portal.run("prepare", codes, operation, task.get("term"))
         status = result.get("status")
         if status == "authentication_required":
-            return reply("Mình đã mở cổng QLĐT trong cửa sổ Chrome. Hãy đăng nhập bằng tài khoản Office 365 của trường trong cửa sổ đó "
+            return reply("Mình đã mở cổng QLĐT trong cửa sổ trình duyệt. Hãy đăng nhập bằng tài khoản Office 365 của trường trong cửa sổ đó "
                          "(không gửi mật khẩu vào chat), rồi nhắn 'tiếp tục'.", "authentication_required")
         if status == "captcha_required":
             task["portal_phase"] = "captcha"
@@ -413,7 +413,7 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
                             + "\nNếu không muốn gửi thiếu (ví dụ thiếu lớp TN đi kèm), bấm “Đóng” trên cổng và nhắn 'hủy'.")
             return reply(f"Mình đã {verb} các lớp {', '.join(task['portal_codes'])} trên cổng và mở hộp “Bạn chắc chắn muốn đăng ký?”."
                          + left_out + "\n"
-                         "Việc của bạn: tích ô “Tôi không phải là người máy” (reCAPTCHA) trong cửa sổ Chrome, rồi nhắn 'tiếp tục'. "
+                         "Việc của bạn: tích ô “Tôi không phải là người máy” (reCAPTCHA) trong cửa sổ trình duyệt, rồi nhắn 'tiếp tục'. "
                          "Mình sẽ bấm “Xác nhận” và đọc kết quả. Muốn dừng: bấm “Đóng” trên cổng và nhắn 'hủy'.", "waiting", links=[])
         if status == "confirmation_closed":
             task.pop("portal_phase", None)
@@ -523,6 +523,6 @@ class RegistrationTaskMixin(CourseRegistrationMixin):
         if notes:
             parts.append("\nLưu ý:\n" + "\n".join("• " + note for note in notes))
         action = "đánh dấu hủy các lớp này ở Bước 2" if cancel else "tích các lớp này ở Bước 1 rồi mở hộp xác nhận ở Bước 2"
-        parts.append(f"\nNhắn 'chốt' để mình mở cổng QLĐT trong cửa sổ Chrome và {action}. Bạn chỉ cần đăng nhập (nếu cổng hỏi) "
+        parts.append(f"\nNhắn 'chốt' để mình mở cổng QLĐT trong cửa sổ trình duyệt và {action}. Bạn chỉ cần đăng nhập (nếu cổng hỏi) "
                      "và tích reCAPTCHA ở bước cuối; mình không tự vượt reCAPTCHA.")
         return "\n".join(parts)

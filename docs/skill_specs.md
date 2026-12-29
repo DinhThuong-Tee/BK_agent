@@ -533,7 +533,7 @@ Không dùng khi:
 
 - Thành công: sinh viên nhận bảng kết quả từng lớp, đọc từ cột "KQ đăng ký" trên QLĐT; tác vụ `done`; bản nháp bị xóa.
 - Không có thao tác nào trên QLĐT nếu sinh viên chưa chốt đúng bản nháp đang hiển thị.
-- Không lưu mật khẩu. Phiên QLĐT nằm trong profile Chrome bền `data/hust-browser`; cookie được giữ có chủ đích để lần sau không phải đăng nhập lại; app nhắc sinh viên "nhớ đăng xuất". Cửa sổ trình duyệt chỉ đóng khi tắt app.
+- Không lưu mật khẩu. Phiên QLĐT nằm trong profile Chrome bền `data/hust-browser` (máy chỉ có Edge: `data/hust-browser-msedge`); cookie được giữ có chủ đích để lần sau không phải đăng nhập lại; app nhắc sinh viên "nhớ đăng xuất". Cửa sổ trình duyệt chỉ đóng khi tắt app.
 
 **Luồng chính**
 
@@ -627,7 +627,7 @@ Như vậy sinh viên dừng hai lần: đăng nhập (bước 10) và tích reC
 | Dữ liệu | Đọc/Ghi | Lưu |
 | --- | --- | --- |
 | Mật khẩu QLĐT | Không bao giờ đọc (sinh viên nhập trực tiếp vào cổng) | Không lưu |
-| Cookie/phiên QLĐT | Dùng trong bước 10–13 | Giữ trong profile Chrome bền `data/hust-browser` để lần sau không phải đăng nhập lại; sinh viên tự đăng xuất |
+| Cookie/phiên QLĐT | Dùng trong bước 10–13 | Giữ trong profile Chrome bền `data/hust-browser` (máy chỉ có Edge: `data/hust-browser-msedge`) để lần sau không phải đăng nhập lại; sinh viên tự đăng xuất |
 | Kết quả đăng ký trên cổng | Đọc bước 11, 13 (chỉ các mã trong nháp) | Chỉ trong tác vụ; đề xuất hỏi sinh viên trước khi ghi vào `study-profile` |
 | Môn đã qua, giới hạn tín chỉ | Đọc từ `study-profile` | Do `study-profile` quản lý |
 | Bản nháp | Ghi vào state phiên (lưu bền) | Xóa khi `done`/`cancelled`; bản cất trong `task_archive` (tối đa 10) có thể còn |

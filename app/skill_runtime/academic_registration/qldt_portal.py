@@ -1,4 +1,4 @@
-"""Drive QLĐT "Đăng ký lớp học phần" in the student's own Chrome window.
+"""Drive QLĐT "Đăng ký lớp học phần" in the student's own browser window: Chrome, or Edge on a computer without it.
 
 Elements are found by the visible texts of the school's 2026 registration guide (menu "Học tập" →
 "Đăng ký lớp học phần", tabs "Bước 1: Chọn lớp" / "Bước 2: Gửi đăng ký", search box "Mã lớp, mã học
@@ -31,6 +31,7 @@ from app.skill_runtime.academic_registration.sis_pages import SisPagesMixin
 
 START_URL = "https://qldt.hust.edu.vn/students"
 PROFILE = HOME / "data" / "hust-browser"
+BROWSERS = ("chrome", "msedge")  # Playwright's names, in this order; every Windows comes with Edge
 # Read by the transcript page /students/learn/personal-transcript; cookie-only, CORS allows qldt with credentials.
 AGGREGATE_RESULT_URL = "https://student.hust.edu.vn/api/v1/academic-result/aggregate-result"
 # The student's own timetable (menu "Học tập" → "Thời khoá biểu"), an Ant Design table; URL from the owner, 2026-12-09.
@@ -90,6 +91,10 @@ class PortalMismatch(Exception):
     """The page does not look like the guide at a step; nothing further is clicked."""
 
 
+class NoBrowser(Exception):
+    """Neither Chrome nor Edge is on this computer."""
+
+
 class QldtPortal(SisPagesMixin, SisCoursesMixin):
     def __init__(self, start_url=START_URL, profile=PROFILE, headless=False, timeout_ms=8000):
         self.start_url, self.profile, self.headless, self.timeout_ms = start_url, profile, headless, timeout_ms
@@ -144,6 +149,9 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
             return {"status": "mismatch", "message": str(exc)}
         except ImportError:
             return {"status": "unavailable", "message": missing_part("phần mở cổng của Trường", "Chạy pip install -r requirements.txt.")}
+        except NoBrowser:
+            return {"status": "unavailable", "message": "Máy này không có Chrome hay Edge nên chưa mở được cổng của Trường. "
+                                                        "Cài một trong hai rồi thử lại."}
         except Exception:
             # Only the operation and the error: a page's text (marks, names) is never in a Playwright error.
             logger.warning("QLĐT %s failed", operation, exc_info=True)
@@ -186,12 +194,8 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
         if self.context is None:
             from playwright.sync_api import sync_playwright
             self.playwright = sync_playwright().start()
-            self.profile.mkdir(parents=True, exist_ok=True)
             try:
-                # A visible window: the student signs in (Office 365, MFA) and ticks reCAPTCHA there. Chrome's own
-                # sandbox stays on (Playwright turns it off by default, with a "--no-sandbox" warning bar).
-                self.context = self.playwright.chromium.launch_persistent_context(
-                    str(self.profile), channel="chrome", headless=self.headless, chromium_sandbox=True)
+                self.context = self._launch()
             except Exception:
                 self.playwright.stop()
                 self.playwright = None
@@ -202,6 +206,24 @@ class QldtPortal(SisPagesMixin, SisCoursesMixin):
             self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
             self.page.set_default_timeout(self.timeout_ms)
         return self.page
+
+    def _launch(self):
+        """A visible window: the student signs in (Office 365, MFA) and ticks reCAPTCHA there. The browser's own sandbox
+        stays on (Playwright turns it off by default, with a "--no-sandbox" warning bar)."""
+        for browser in BROWSERS:
+            profile = self._profile_of(browser)
+            profile.mkdir(parents=True, exist_ok=True)
+            try:
+                return self.playwright.chromium.launch_persistent_context(
+                    str(profile), channel=browser, headless=self.headless, chromium_sandbox=True)
+            except Exception as error:
+                if "is not found" not in str(error):  # Playwright's words for a browser that is not installed
+                    raise
+        raise NoBrowser
+
+    def _profile_of(self, browser):
+        """Two browsers cannot share a profile, and the student may install Chrome later."""
+        return self.profile if browser == "chrome" else self.profile.with_name(f"{self.profile.name}-{browser}")
 
     def _on_portal(self, url):
         """Same site as the start page (or the Microsoft sign-in in between): never reload, which

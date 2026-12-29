@@ -171,7 +171,7 @@ def read(wait: int = SIGN_IN_WAIT, own_steps: bool = True) -> tuple[list[dict] |
     result = qldt.run("my_timetable")
     if result.get("status") == "authentication_required" and wait:
         # Wait in the window for the sign-in and go on by itself; Dừng is checked from the portal's thread.
-        steps.report("Chờ bạn đăng nhập QLĐT trong cửa sổ Chrome")
+        steps.report("Chờ bạn đăng nhập QLĐT trong cửa sổ trình duyệt")
         turn = contextvars.copy_context()
         result = qldt.run("my_timetable", wait, lambda: turn.run(_stop_pressed))
         if result.get("status") == "stopped":
@@ -199,9 +199,9 @@ def last() -> list[dict] | None:
 
 
 NOTES = {
-    "authentication_required": "Mình đã mở cổng QLĐT trong cửa sổ Chrome nhưng chưa thấy bạn đăng nhập. Bạn đăng nhập "
+    "authentication_required": "Mình đã mở cổng QLĐT trong cửa sổ trình duyệt nhưng chưa thấy bạn đăng nhập. Bạn đăng nhập "
                                "trong cửa sổ đó (không gửi mật khẩu vào chat) rồi hỏi lại nhé.",
-    "busy": "Cổng QLĐT đang làm một việc khác trong cửa sổ Chrome. Bạn hỏi lại sau ít phút nhé.",
+    "busy": "Cổng QLĐT đang làm một việc khác trong cửa sổ trình duyệt. Bạn hỏi lại sau ít phút nhé.",
     "timeout": "Cổng QLĐT không phản hồi nên mình chưa đọc được thời khóa biểu.",
     "data": "Trang Thời khoá biểu trên QLĐT không đúng dạng bảng mình biết (thiếu cột Học phần hoặc Lịch học), nên "
             "mình không dùng.",

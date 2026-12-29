@@ -156,7 +156,7 @@ def test_tiendo_goes_on_by_itself_once_the_student_signs_in(client):
         result = tiendo()
     assert "| 20252 | 2,25 | 2,27 |" in result["answer"] and "gõ lại" not in result["answer"]
     assert [call.args[0] for call in report.call_args_list] == [
-        "Đọc bảng điểm tổng hợp trên cổng QLĐT", "Chờ bạn đăng nhập QLĐT trong cửa sổ Chrome",
+        "Đọc bảng điểm tổng hợp trên cổng QLĐT", "Chờ bạn đăng nhập QLĐT trong cửa sổ trình duyệt",
         "Đọc bảng điểm tổng hợp trên cổng QLĐT"]
 
 

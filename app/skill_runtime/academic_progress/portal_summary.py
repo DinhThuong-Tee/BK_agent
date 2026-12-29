@@ -15,10 +15,10 @@ from app.skill_runtime.academic_registration.qldt_portal import SIGN_IN_WAIT, po
 from mcp_servers.services.academic_progress import progress
 
 PORTAL_NOTES = {
-    "authentication_required": f"Mình đã mở cổng QLĐT trong cửa sổ Chrome và chờ {SIGN_IN_WAIT // 60} phút nhưng chưa "
+    "authentication_required": f"Mình đã mở cổng QLĐT trong cửa sổ trình duyệt và chờ {SIGN_IN_WAIT // 60} phút nhưng chưa "
                                "thấy bạn đăng nhập. Bạn đăng nhập trong cửa sổ đó (không gửi mật khẩu vào chat) rồi nhắn "
                                "lại để xem số liệu của Trường.",
-    "busy": "Cổng QLĐT đang làm một việc khác trong cửa sổ Chrome, nên mình chưa đọc được số liệu của Trường. "
+    "busy": "Cổng QLĐT đang làm một việc khác trong cửa sổ trình duyệt, nên mình chưa đọc được số liệu của Trường. "
             "Bạn thử lại sau ít phút.",
     "timeout": "Cổng QLĐT không phản hồi, nên mình chưa đọc được số liệu của Trường.",
     "empty": "Cổng QLĐT chưa có học kỳ nào trong bảng điểm tổng hợp của bạn.",
@@ -41,7 +41,7 @@ def command_answer(rules_folder: Path | None = None) -> tuple[str, str]:
     result = qldt.run("aggregate_result")
     if result.get("status") == "authentication_required":
         # Wait in the window for the sign-in and go on by itself; Dừng is checked from the portal's thread.
-        steps.report("Chờ bạn đăng nhập QLĐT trong cửa sổ Chrome")
+        steps.report("Chờ bạn đăng nhập QLĐT trong cửa sổ trình duyệt")
         turn = contextvars.copy_context()
         result = qldt.run("aggregate_result", SIGN_IN_WAIT, lambda: turn.run(_stop_pressed))
         if result.get("status") == "stopped":

@@ -9,6 +9,7 @@ import ctypes
 import hashlib
 import os
 import sys
+import time
 from ctypes import wintypes
 
 from app.core import paths
@@ -85,16 +86,18 @@ def bring_forward(title: str, process: int | None = None) -> bool:
 
 
 SHOW_EVENT_NAME = r"Local\BK-Agent.Show" + mark()
+QUIT_EVENT_NAME = r"Local\BK-Agent.Quit" + mark()
 EVENT_MODIFY_STATE = 0x0002
 WAIT_OBJECT_0 = 0
 
 
-class ShowSignal:
-    """A named Windows event: a second launch sets it, the running app shows its window (also from the tray).
+class Signal:
+    """A named Windows event that a second launch sets: the running app shows its window, also from the tray
+    (SHOW_EVENT_NAME), or quits (QUIT_EVENT_NAME, for the installer).
 
     ``listen`` runs ``on_signal`` on a daemon thread each time the event is set; ``close`` ends it."""
 
-    def __init__(self, name: str = SHOW_EVENT_NAME):
+    def __init__(self, name: str):
         self.name = name
         self.handle = None
         self._closed = False
@@ -114,7 +117,7 @@ class ShowSignal:
             while not self._closed and self.handle:
                 if kernel32.WaitForSingleObject(self.handle, poll_ms) == WAIT_OBJECT_0 and not self._closed:
                     on_signal()
-        thread = threading.Thread(target=run, name="bk-agent-show-signal", daemon=True)
+        thread = threading.Thread(target=run, name="bk-agent-signal", daemon=True)
         thread.start()
         return thread
 
@@ -126,7 +129,7 @@ class ShowSignal:
 
 
 def signal_running(name: str = SHOW_EVENT_NAME) -> bool:
-    """From a second launch: ask the running BK-Agent to show its window. False when no app listens."""
+    """From a second launch: set the event of the running BK-Agent, which shows its window. False when no app listens."""
     if sys.platform != "win32":
         return False
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -140,3 +143,17 @@ def signal_running(name: str = SHOW_EVENT_NAME) -> bool:
         return bool(kernel32.SetEvent(handle))
     finally:
         kernel32.CloseHandle(wintypes.HANDLE(handle))
+
+
+def quit_running(seconds: float = 45.0, mutex: str = MUTEX_NAME, event: str = QUIT_EVENT_NAME) -> bool:
+    """Ask the running BK-Agent to quit, as «Thoát hẳn» does, and wait: True when none is open any more."""
+    asked, deadline = False, time.monotonic() + seconds
+    while True:
+        instance = SingleInstance(mutex)
+        if instance.acquired:
+            instance.release()
+            return True
+        asked = asked or signal_running(event)  # an app that is still starting does not listen yet
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.3)

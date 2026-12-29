@@ -73,7 +73,7 @@ Khi yêu cầu rõ Google, lịch tạo bằng chat không tự sao chép vào k
 
 **Chọn lớp:** nhắn “đăng ký lớp cho AC2010, AC2020” (có thể thêm khóa, ví dụ “mình K70S”). Với mỗi học phần, app chọn một lớp chính: LT+BT, hoặc BT khi LT/BT tách riêng (lịch của lớp LT đi kèm cũng được tính). Học phần cần TN thì chọn thêm một lớp TN. App bỏ lớp đã đủ chỗ, ưu tiên lớp có Ghi_chú nêu đúng khóa, rồi tìm tổ hợp không trùng lịch (so theo thứ, kíp, tiết BĐ–KT, tuần). Có thể nhắn thẳng mã lớp thay vì để app chọn.
 
-**Đăng ký:** app hiện bảng lớp, chờ “chốt”, rồi mở QLĐT trong cửa sổ Chrome (hồ sơ riêng `data/hust-browser/`) và làm theo hướng dẫn đăng ký lớp 2026 của trường:
+**Đăng ký:** app hiện bảng lớp, chờ “chốt”, rồi mở QLĐT trong một cửa sổ Chrome riêng (hồ sơ `data/hust-browser/`; máy không có Chrome thì dùng Edge, hồ sơ `data/hust-browser-msedge/`) và làm theo hướng dẫn đăng ký lớp 2026 của trường:
 - Học tập → Đăng ký lớp học phần; kiểm tra kỳ trên tiêu đề khớp kỳ của thời khóa biểu;
 - Bước 1: tìm từng mã lớp, tích ô, lớp TN trước. Cổng báo “Trùng thời khoá biểu”, “Chưa chọn đủ các lớp”… thì app bấm “Hủy thay đổi” và dừng;
 - Bước 2: “Xác nhận đăng ký” → xem lại → “Xác nhận đăng ký”, rồi dừng ở hộp “Bạn chắc chắn muốn đăng ký?”.

@@ -73,7 +73,7 @@ function Approvals({ calls, busy, onStep }: { calls: PendingCall[]; busy: string
               : call.status === "continue"
               ? <>
                 <div className="mcp-preview mcp-next"><Markdown text={call.outcome?.text ?? ""} /></div>
-                <p className="mcp-muted">Làm xong việc trên (trong cửa sổ Chrome của app) rồi bấm «Tiếp tục», thay cho nhắn
+                <p className="mcp-muted">Làm xong việc trên (trong cửa sổ trình duyệt của app) rồi bấm «Tiếp tục», thay cho nhắn
                   «tiếp tục» trong chat.</p>
                 <div className="mcp-actions">
                   <button type="button" className="mbtn ghost" onClick={() => onStep(call, "stop")}>Dừng</button>

@@ -21,7 +21,7 @@ PROTECTED = (
     "model-keys.bin", "model-settings.json", "personalization.json", "google-calendar-token.bin",
     "student-mail-gmail-token.bin", "telegram-token.bin", "memories/USER.md", "memories/MEMORY.md", "SOUL.md",
     "ollama/models/blobs/sha256-x", "ollama/ollama.exe", "python-wasi/3.15.2/python.wasm",
-    "webview/EBWebView/Default/Cookies", "hust-browser/Default/Cookies",
+    "webview/EBWebView/Default/Cookies", "hust-browser/Default/Cookies", "hust-browser-msedge/Default/Cookies",
 )
 
 

@@ -1,5 +1,5 @@
 """The university's portals read for the user of an agent outside the app (owner, 2026-12-25; mcp_servers/DECISIONS.md
-D33): the same pages and scripts as ``qldt_portal``, in a Chrome window that has nothing of the student in it.
+D33): the same pages and scripts as ``qldt_portal``, in a browser window that has nothing of the student in it.
 
 - Its own profile folder, new and empty for every read (``data/guest-browser/guest-…``), never ``data/hust-browser``, which
   keeps the student's sign-in. It is deleted when the read ends, whatever happened, so the next caller starts signed out.
@@ -9,7 +9,7 @@ D33): the same pages and scripts as ``qldt_portal``, in a Chrome window that has
   30-minute readings the student's drafts use (``portal_marks._last``, ``portal_timetable._last``), not in the study
   profile, not in a log.
 
-One guest at a time; the student's own window (``qldt_portal.portal``) is another Chrome and is not held up. The window
+One guest at a time; the student's own window (``qldt_portal.portal``) is another browser and is not held up. The window
 opens on this computer, where the server runs: an agent on another machine needs BK-Agent there.
 """
 from __future__ import annotations
@@ -60,9 +60,12 @@ class GuestPortal(QldtPortal):
     def _browser_page(self):
         return self._open_page()  # a window the user closed is a refusal: never opened again
 
+    def _profile_of(self, browser):
+        return self.profile  # new for this read, so only one browser ever uses it
+
 
 def _remove(folder: Path) -> None:
-    for _ in range(6):  # Chrome lets go of its files a moment after it closes
+    for _ in range(6):  # the browser lets go of its files a moment after it closes
         shutil.rmtree(folder, ignore_errors=True)
         if not folder.exists():
             return

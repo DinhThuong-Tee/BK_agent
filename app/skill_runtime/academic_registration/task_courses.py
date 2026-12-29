@@ -22,7 +22,7 @@ SIS = "ctt-sis (Đào tạo → Đăng ký học phần)"
 # Seconds the run waits in the window for the ctt-sis sign-in, then goes on by itself (owner, 2026-12-15). Kept well
 # under qldt_portal.RUN_TIMEOUT, so the steps after the sign-in still finish inside it.
 SIGN_IN_WAIT = 90
-CLOSED_WINDOW = "Mình đã đóng cửa sổ Chrome của cổng."
+CLOSED_WINDOW = "Mình đã đóng cửa sổ trình duyệt của cổng."
 WORKING = "Thao tác trên trang Đăng ký học phần của ctt-sis"
 
 
@@ -41,7 +41,7 @@ def run_on_sis(codes, operation, term, allowed):
     steps.report(WORKING)
     result = portal.run("sis_courses", codes, operation, term, allowed)
     if result.get("status") == "authentication_required":
-        steps.report("Chờ bạn đăng nhập ctt-sis trong cửa sổ Chrome")
+        steps.report("Chờ bạn đăng nhập ctt-sis trong cửa sổ trình duyệt")
         turn = contextvars.copy_context()
         result = portal.run("sis_courses", codes, operation, term, allowed, SIGN_IN_WAIT, lambda: turn.run(_stop_pressed))
         if result.get("status") == "stopped":
@@ -117,7 +117,7 @@ class CourseRegistrationMixin:
         result = run_on_sis(codes, "cancel" if cancel else "register", term, allowed)
         status = result.get("status")
         if status == "authentication_required":
-            return reply(f"Mình đã mở trang Đăng ký học phần của ctt-sis trong cửa sổ Chrome và chờ {SIGN_IN_WAIT} giây nhưng "
+            return reply(f"Mình đã mở trang Đăng ký học phần của ctt-sis trong cửa sổ trình duyệt và chờ {SIGN_IN_WAIT} giây nhưng "
                          "chưa thấy bạn đăng nhập. Hãy đăng nhập ctt-sis trong cửa sổ đó (không gửi mật khẩu vào chat), rồi "
                          "nhắn 'tiếp tục'.", "authentication_required")
         if status == "stopped":  # Dừng was seen by the portal but not by checkpoint(): nothing was typed or clicked
@@ -185,7 +185,7 @@ class CourseRegistrationMixin:
             parts.append("\nLưu ý:\n" + "\n".join("• " + note for note in notes))
         steps = ("tích các học phần này trong bảng, bấm “Xóa các HP chọn” rồi “Gửi đăng ký”" if cancel
                  else "nhập từng mã vào ô “Mã HP đăng ký”, bấm “Đăng ký” rồi “Gửi đăng ký”")
-        parts.append(f"\nNhắn 'chốt' để mình mở trang Đăng ký học phần của ctt-sis trong cửa sổ Chrome, {steps}. Bạn chỉ cần "
+        parts.append(f"\nNhắn 'chốt' để mình mở trang Đăng ký học phần của ctt-sis trong cửa sổ trình duyệt, {steps}. Bạn chỉ cần "
                      "đăng nhập ctt-sis nếu trang hỏi. “Gửi đăng ký” gửi cả bảng, nên nếu bảng đã có học phần khác, mình dừng "
                      "lại cho bạn xem bảng trước khi đổi gì.")
         return "\n".join(parts)

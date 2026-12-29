@@ -4,13 +4,15 @@
     .venv\\Scripts\\python.exe -X utf8 scripts/release/build.py                 # from the commit you are on
     .venv\\Scripts\\python.exe -X utf8 scripts/release/build.py --dirty         # a trial, with what is not committed yet
         --originals FOLDER   where the originals of the sources are, when they are not in this checkout
+        --folder-only        without the installer (installer.py)
 
-Free: nothing is indexed and no model is called. The result, .release/build/BK-Agent/:
+Free: nothing is indexed and no model is called. The result, .release/build/BK-Agent/ and its installer:
 
     python/             Python of python.org (embeddable, signed) and the packages of requirements-release.txt
     app/ skills/ mcp_servers/ desktop/ config/ bk_agent.py run_local.py
     python-wasi/        the script sandbox's Python and libraries
     corpus/             the regulations package (corpus.py)
+    webview2/           Microsoft's installer of WebView2, for a computer without it (desktop/webview2.py)
     licenses/           licenses.py
     release.json        the versions (version.json) and the commit; this file is what makes it the packaged app
 
@@ -28,13 +30,14 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.release import corpus, licenses, scan  # noqa: E402
+from scripts.release import corpus, installer, licenses, scan  # noqa: E402
 from scripts.release.common import CACHE, PRIVATE, ROOT, WORK, Stop, commit_to_build, fetch, say, sha256, take  # noqa: E402
 
 BUILD = WORK / "build"
@@ -52,6 +55,8 @@ MSVC = ("https://files.pythonhosted.org/packages/57/99/0571bb13baed5596b7b941254
         "msvc_runtime-14.51.36231-cp314-cp314-win_amd64.whl",
         "55a017355394fa78f87dbab6967cf2131398671ca0a77f8c97dadfc6c6f3de38")
 DLLS = ("msvcp140.dll", "msvcp140_1.dll")
+# Microsoft changes this file now and then, so its signature is checked and not a hash.
+WEBVIEW2 = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
 
 OURS = ("app", "skills", "mcp_servers", "desktop", "config/persona.yaml", "config/student_request_templates.yaml",
         "config/wayfinding", "bk_agent.py", "run_local.py")
@@ -95,6 +100,23 @@ def _signer(path: Path) -> str:
                           env={**os.environ, "SIGNED": str(path)}, check=True).stdout
 
 
+def by_microsoft(path: Path) -> None:
+    if not _signer(path).startswith("Valid|CN=Microsoft "):
+        raise Stop(f"{path.name} không có chữ ký hợp lệ của Microsoft. Xóa bản đã tải trong {CACHE} rồi dựng lại.")
+
+
+def webview2(folder: Path) -> None:
+    kept = CACHE / "webview2" / "MicrosoftEdgeWebview2Setup.exe"
+    if not kept.is_file():
+        say(f"  tải {kept.name}")
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(WEBVIEW2, timeout=60) as answer:
+            kept.write_bytes(answer.read())
+    by_microsoft(kept)
+    folder.mkdir()
+    shutil.copyfile(kept, folder / kept.name)
+
+
 def python(folder: Path) -> None:
     with zipfile.ZipFile(fetch(*PYTHON_ZIP, folder=CACHE / "python")) as bundle:
         bundle.extractall(folder)
@@ -103,8 +125,7 @@ def python(folder: Path) -> None:
         for name in DLLS:
             inside = next(entry for entry in bundle.namelist() if entry.endswith(f".data/data/{name}"))
             (folder / name).write_bytes(bundle.read(inside))
-            if not _signer(folder / name).startswith("Valid|CN=Microsoft "):
-                raise Stop(f"{name} không có chữ ký hợp lệ của Microsoft")
+            by_microsoft(folder / name)
     packages(folder / "Lib" / "site-packages")
 
 
@@ -211,8 +232,8 @@ def build(dirty: bool, originals: Path) -> Path:
         say("  có client Google dùng chung")
     else:
         say(f"  CHƯA có client Google dùng chung ({GOOGLE_CLIENT}): sinh viên phải tự tạo client để nối Google Calendar")
-    with ThreadPoolExecutor(4) as pool:  # four parts that share no file
-        parts = [pool.submit(web_pages, PROGRAM), pool.submit(python, PROGRAM / "python"),
+    with ThreadPoolExecutor(5) as pool:  # parts that share no file
+        parts = [pool.submit(web_pages, PROGRAM), pool.submit(python, PROGRAM / "python"), pool.submit(webview2, PROGRAM / "webview2"),
                  pool.submit(corpus.build, PROGRAM / "corpus", commit, originals)]
         extra = pool.submit(sandbox, PROGRAM / "python-wasi", texts).result()
         for part in parts:
@@ -223,6 +244,7 @@ def build(dirty: bool, originals: Path) -> Path:
             bundle.read(next(name for name in bundle.namelist() if name.endswith("licenses/LICENSE"))))
     licenses.write(PROGRAM, [f"- Python {PYTHON}: PSF-2.0 (python\\LICENSE.txt)", *extra,
                              f"- {', '.join(DLLS)} của Microsoft Visual C++ Runtime: xem microsoft-visual-c++-runtime.txt",
+                             "- MicrosoftEdgeWebview2Setup.exe: bộ cài WebView2 của Microsoft, nguyên bản và còn chữ ký số",
                              "- Dữ liệu bản đồ khuôn viên (config\\wayfinding): © những người đóng góp OpenStreetMap, ODbL 1.0"])
     compile_all(PROGRAM)
     say(f"  biên dịch sẵn: xong sau {time.monotonic() - started:.0f} s")
@@ -240,10 +262,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Dựng thư mục cài của BK-Agent.")
     parser.add_argument("--dirty", action="store_true", help="dựng thử cả phần chưa commit")
     parser.add_argument("--originals", type=Path, default=ROOT / corpus.SOURCES, help="thư mục có tệp gốc của các nguồn quy chế")
+    parser.add_argument("--folder-only", action="store_true", help="chỉ dựng thư mục, không đóng thành bộ cài")
     args = parser.parse_args()
     if os.name != "nt":
         raise Stop("chỉ dựng được trên Windows")
-    build(args.dirty, args.originals)
+    program = build(args.dirty, args.originals)
+    if not args.folder_only:
+        installer.pack(program, f"BK-Agent-Setup-{json.loads(VERSIONS.read_text(encoding='utf-8'))['app']}-thu" if args.dirty else "")
 
 
 if __name__ == "__main__":

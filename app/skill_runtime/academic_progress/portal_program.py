@@ -130,9 +130,9 @@ def read(wait: int = SIGN_IN_WAIT) -> tuple[tuple[list[Course], list[Group], int
 
 
 NOTES = {
-    "authentication_required": "Mình đã mở trang chương trình đào tạo ctt-sis trong cửa sổ Chrome nhưng chưa thấy bạn "
+    "authentication_required": "Mình đã mở trang chương trình đào tạo ctt-sis trong cửa sổ trình duyệt nhưng chưa thấy bạn "
                                "đăng nhập. Bạn đăng nhập trong cửa sổ đó (không gửi mật khẩu vào chat) rồi gõ lại lệnh.",
-    "busy": "Cửa sổ Chrome của cổng trường đang làm một việc khác. Bạn gõ lại lệnh sau ít phút.",
+    "busy": "Cửa sổ trình duyệt của cổng trường đang làm một việc khác. Bạn gõ lại lệnh sau ít phút.",
     "timeout": "Trang chương trình đào tạo ctt-sis không phản hồi, nên mình chưa đọc được.",
     "data": "Trang chương trình đào tạo ctt-sis không có dòng nào có mã học phần đúng dạng, nên mình không dùng.",
     "mismatch": "Không thấy bảng chương trình đào tạo trên trang ctt-sis, nên mình không đọc gì.",

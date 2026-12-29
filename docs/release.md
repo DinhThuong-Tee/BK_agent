@@ -40,19 +40,22 @@ Client loại Desktop không giữ được bí mật: ai có bộ cài đều �
 
 Client không có ai dùng trong 6 tháng bị Google tự xóa; Google gửi email báo trước 30 ngày.
 
-## 3. Dựng thư mục cài
+## 3. Dựng bộ cài
 
 Cần: Windows x64, `.venv` của repo, Node.js, và mọi thay đổi của phần được đóng gói đã commit.
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/release/build.py            # từ commit hiện tại, khoảng 1 phút
-.\.venv\Scripts\python.exe -X utf8 scripts/release/build.py --dirty    # dựng thử cả phần chưa commit
+.\.venv\Scripts\python.exe -X utf8 scripts/release/build.py                  # từ commit hiện tại, khoảng 4 phút
+.\.venv\Scripts\python.exe -X utf8 scripts/release/build.py --dirty          # dựng thử cả phần chưa commit
+.\.venv\Scripts\python.exe -X utf8 scripts/release/build.py --folder-only    # chỉ dựng thư mục, khoảng 1 phút
 ```
 
-Lệnh này miễn phí: không index, không gọi model. Lần đầu nó tải Python và 72 gói (khoảng 150 MB) vào `.release/cache/`, mọi tệp đều đối chiếu
-SHA-256 đã ghim.
+Lệnh này miễn phí: không index, không gọi model. Lần đầu nó tải Python, 72 gói, Inno Setup và bộ cài WebView2 (khoảng 160 MB) vào
+`.release/cache/`. Mọi tệp đều đối chiếu SHA-256 đã ghim; riêng bộ cài WebView2 thì kiểm chữ ký số của Microsoft, vì Microsoft thỉnh thoảng đổi
+tệp này. Inno Setup chạy ở chế độ portable, không cài gì vào máy.
 
-- Kết quả ở `.release/build/BK-Agent/`, chạy được ngay bằng `python\pythonw.exe -X utf8 bk_agent.py`.
+- **Bộ cài** ở `.release/build/BK-Agent-Setup-<phiên bản>.exe`, khoảng 110 MB. Tệp `.sha256` cùng tên giữ mã để người tải đối chiếu.
+- Thư mục chương trình ở `.release/build/BK-Agent/`, chạy được ngay bằng `python\pythonw.exe -X utf8 bk_agent.py`.
 - `.release/build/files.txt` ghi từng tệp kèm hash. Dựng hai lần từ cùng một commit thì hai danh sách giống nhau.
 - Dựng trong một worktree không có `data/corpus_sources/**/source.*` thì thêm `--originals <thư mục data/corpus_sources của repo chính>`.
 
@@ -75,7 +78,82 @@ Sửa `scripts/release/version.json` trước mỗi lần phát hành:
   đóng gói `import` một thư viện chưa có trong tệp.
 - `proxy_tools` không có bản dựng sẵn trên PyPI nên bản dựng nằm trong `scripts/release/wheels/`.
 
-## 4. Giấy phép của phần đi kèm
+## 4. Bộ cài làm gì
+
+Kịch bản nằm ở `scripts/release/bk-agent.iss`.
+
+- Cài cho đúng tài khoản Windows đang dùng, vào `%LOCALAPPDATA%\Programs\BK-Agent`, không hỏi quyền quản trị. Cần khoảng 0,5 GB. Máy thiếu
+  WebView2 thì bộ cài của Microsoft tải phần này về; không có mạng thì app hỏi lại lúc mở.
+- **Cài đè:** bản mới được chép vào thư mục con `.new` trong lúc bản cũ vẫn chạy. Chép xong, bộ cài yêu cầu app thoát như bấm «Thoát hẳn» rồi đổi
+  chỗ hai bản; app ngưng khoảng 13 giây. Bấm Hủy, có lỗi hay mất điện ở bất kỳ lúc nào thì vẫn còn một bản nguyên vẹn: ngay lúc đó, hoặc sau
+  lần chạy bộ cài kế tiếp nếu máy tắt đúng lúc đang đổi chỗ.
+- **Dữ liệu người dùng** ở `%LOCALAPPDATA%\BK-Agent`: cài và cài đè không đụng tới. Lúc gỡ, trình gỡ hỏi giữ hay xóa; gỡ im lặng thì luôn giữ.
+- Nhật ký của mỗi lần cài ở `%TEMP%\Setup Log <ngày> #<số>.txt`. Sinh viên cài lỗi thì xin tệp này.
+
+Tham số dòng lệnh, ngoài các tham số có sẵn của Inno Setup (`/VERYSILENT`, `/DIR=...`):
+
+| Tham số | Tác dụng |
+|---|---|
+| `/OPEN=1` | Cài im lặng xong thì mở app |
+| `/IFCLOSED=1` | App đang mở thì để yên, giữ bản cũ |
+
+Mã thoát 10: đã chép xong nhưng chưa đổi được sang bản mới, vì app đang mở hoặc chương trình khác đang giữ tệp; bản cũ vẫn dùng được.
+
+**Sau mỗi lần sửa `bk-agent.iss` và trước mỗi lần phát hành**, chạy phép thử dưới đây. Nó cài, cập nhật, ngắt giữa chừng ở mọi chặng rồi gỡ một
+chương trình tí hon trên máy này, khoảng một phút, và tự dọn. Windows coi nó là app khác («BK-Agent thử») nên bản thật không bị đụng tới.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/release/try_installer.py
+```
+
+Muốn thử cả bộ cài thật trên máy đang có bản thật thì dựng nó với tên «BK-Agent thử»:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import sys; sys.path.insert(0, '.'); from scripts.release import installer; installer.pack(installer.BUILD / 'BK-Agent', 'BK-Agent-thu', Trial='1')"
+```
+
+## 5. Bảng kiểm trên máy khác
+
+Dành cho người thử trên một máy chưa từng chạy BK-Agent. Chép bộ cài và tệp `.sha256` sang máy đó, làm lần lượt, ghi kết quả vào cột cuối.
+Bước nào hỏng thì gửi lại ảnh màn hình và hai chỗ này: `%TEMP%\Setup Log *.txt` và thư mục `%LOCALAPPDATA%\BK-Agent\logs`.
+
+### Máy nào cũng làm
+
+| # | Làm | Đạt khi | Kết quả |
+|---|---|---|---|
+| 1 | Mở PowerShell trong thư mục chứa bộ cài, chạy `Get-FileHash .\BK-Agent-Setup-*.exe` | Trùng với tệp `.sha256` | |
+| 2 | Mở bộ cài. **Chụp lại từng cảnh báo** của trình duyệt và Windows: ảnh này đưa lên trang tải | Bấm **More info → Run anyway** thì cài được; Windows không hỏi mật khẩu quản trị | |
+| 3 | Bấm «Tiếp theo» tới hết, để dấu ở «Mở BK-Agent» | App mở trang «Chào mừng bạn đến với BK-Agent» có ba phần: «Model AI», «Mô hình tìm kiếm quy chế», «Google Calendar» | |
+| 4 | Ở «Model AI», chọn một nơi, dán key, bấm «Lưu và dùng» | Nhãn của phần này đổi thành «Sẵn sàng» | |
+| 5 | Bấm «Tải về» ở «Mô hình tìm kiếm quy chế» (487 MB); đang tải thì tắt mạng khoảng một phút rồi bật lại | App tự tải tiếp phần còn lại; xong nhãn đổi thành «Đã có», không phải mở lại app | |
+| 6 | Bấm «Bắt đầu dùng», hỏi «CPA bao nhiêu thì bị cảnh báo học tập?» | Có câu trả lời kèm nguồn; bấm nguồn thì mở đúng đoạn | |
+| 7 | Khi bản dựng có `google-client.json`: vào Kết nối, nối Google Calendar | Trình duyệt mở trang của Google; đăng nhập xong app ghi đã kết nối | |
+| 8 | Nhờ app lấy thời khóa biểu từ QLĐT, tự đăng nhập trong cửa sổ vừa mở | QLĐT mở trong một cửa sổ trình duyệt riêng; đăng nhập xong app đọc được thời khóa biểu | |
+| 9 | Đóng cửa sổ, bấm biểu tượng ở khay; rồi «Thoát hẳn», mở lại từ Start | Cửa sổ hiện lại; mở lại còn đủ cuộc trò chuyện; chỉ một biểu tượng trên thanh tác vụ | |
+| 10 | Chạy lại bộ cài trong lúc app đang mở | App tự đóng một lúc; mở lại còn đủ cuộc trò chuyện, key, mô hình tìm kiếm | |
+| 11 | Gỡ trong **Settings → Apps**, chọn «Giữ lại», rồi cài lại | Dữ liệu cũ còn đủ | |
+| 12 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |
+
+### Từng loại máy
+
+| Máy | Làm thêm | Đạt khi | Kết quả |
+|---|---|---|---|
+| Windows 10 22H2 (`winver` ghi 19045) | Trước khi cài, xem **Settings → Apps** có «Microsoft Edge WebView2 Runtime» không | Có hay không thì app cũng mở được | |
+| Tài khoản Windows có dấu và khoảng trắng | Tạo tài khoản cục bộ tên «Nguyễn Văn Thử», đăng nhập rồi cài. Cài thêm một skill có script: nén thư mục `user_skills/thu-excel-pdf/versions/1.0.0` của repo thành ZIP | Các bước 3, 6 đạt; nhờ app cộng một tệp Excel thì skill đó trả tổng | |
+| Không có Chrome | Bước 8 | QLĐT mở bằng Edge | |
+| Cổng bận | Mở một cửa sổ PowerShell, chạy lệnh ở dưới bảng, để nguyên rồi mở app | App mở bình thường | |
+| Không có mạng | Bật chế độ máy bay rồi mở app, hỏi câu ở bước 6 | App vẫn mở; câu trả lời nói không kết nối được tới máy chủ của model | |
+| Ổ C gần đầy (còn dưới 400 MB) | Chạy bộ cài | Bộ cài báo thiếu chỗ, không để lại gì | |
+| Smart App Control đang bật (**Windows Security → App & browser control**) | Bước 2, 3 | Ghi lại Windows chặn tệp nào: đây là căn cứ để quyết việc ký số (C2) | |
+
+```powershell
+8000, 8001 | ForEach-Object { $l = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $_); $l.Start(); $l }; Read-Host 'Đang giữ cổng, Enter để thả'
+```
+
+Đã thử tự động trên máy chủ dự án ngày 2026-12-29 (Windows 11, bộ cài thật): cài vào đường dẫn có dấu và khoảng trắng, cài đè khi app đang mở, bộ
+cài hỏng giữa chừng, cổng 80, 8000, 8001 bận, mở QLĐT bằng Edge, gỡ kèm giữ hoặc xóa dữ liệu.
+
+## 6. Giấy phép của phần đi kèm
 
 `licenses\THIRD-PARTY.txt` trong thư mục cài liệt kê mọi thư viện cùng giấy phép; `build.py` viết tệp này mỗi lần dựng. Ba chỗ cần nhớ:
 
