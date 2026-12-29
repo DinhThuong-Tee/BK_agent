@@ -53,6 +53,12 @@ def document_text(name: str, data: bytes) -> str:
     return read(name, data)
 
 
+def answer_frame(skill_id: str):
+    """What the app decides itself in such an answer (``Skill.answer_frame``), or None."""
+    skill = registry().get(skill_id)
+    return skill.answer_frame if skill else None
+
+
 def skill_files(skill_id: str) -> tuple[str, ...]:
     return registry().skill_files(skill_id)
 

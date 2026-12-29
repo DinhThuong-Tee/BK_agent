@@ -30,7 +30,7 @@ def plan(weeks=4):
 @pytest.fixture
 def drafting(monkeypatch):
     monkeypatch.setattr(agent_data, 'schedule_snapshot', lambda args: [])
-    monkeypatch.setattr(memory_context, 'latest_plan', plan)
+    monkeypatch.setattr(memory_context, 'latest_plan', lambda just_shown=False: plan())
     context = ToolContext(now=NOW, scratch={}, goal='Ổn rồi, lập bản nháp lịch cho kế hoạch này giúp mình')
     calendar_tools.find_free_slots(calendar_tools.FreeSlots(
         from_day='2026-12-28', to_day='2027-01-24', duration_minutes=60, window_start='18:00', window_end='22:00',
@@ -134,6 +134,22 @@ def test_the_latest_plan_of_the_conversation_is_read_whole(monkeypatch):
     assert memory_context.latest_plan() == ''  # no conversation this turn
     token = memory_context.turn_session.set('s')
     try:
-        assert memory_context.latest_plan() == long_plan
+        assert memory_context.latest_plan() == long_plan == memory_context.latest_plan(just_shown=True)
+        rows.append((5, 'assistant', 'Bảng lịch tổng hợp'))
+        assert memory_context.latest_plan() == long_plan and memory_context.latest_plan(just_shown=True) == ''
     finally:
         memory_context.turn_session.reset(token)
+
+
+# --- a draft has only the sessions the student saw in the plan
+
+def test_a_plan_changed_in_the_draft_is_shown_first(drafting, monkeypatch):
+    with pytest.raises(ToolRetry, match='CN 03/01 18:00'):
+        draft(drafting, sessions=[{'slot_id': name, 'title': 'x'} for name in [*study_ids(5), '2027-01-03T18:00']])
+    events = [{'title': 'x', 'day': name[:10], 'start': name[11:]} for name in [*study_ids(4), '2027-01-10T20:00']]
+    change = lambda chosen: calendar_tools.draft_calendar_change(calendar_tools.CalendarChange(operation='add', events=chosen))
+    with pytest.raises(ToolRetry, match='CN 10/01 20:00'):
+        change(events)
+    assert change(events[:4]).intent and change(events[3:]).intent  # the plan itself, and other events
+    monkeypatch.setattr(memory_context, 'latest_plan', lambda just_shown=False: '' if just_shown else plan())
+    assert change(events).intent  # a change of the draft shown after the plan

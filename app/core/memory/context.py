@@ -88,9 +88,10 @@ def conversation(session: str | None) -> dict:
     return {"summary": summary, "recent": list(reversed(recent))}
 
 
-def latest_plan() -> str:
+def latest_plan(just_shown: bool = False) -> str:
     """The exam or study plan this turn's conversation showed last, whole; '' without one among the messages the models
-    still read verbatim (``personal_calendar.plan_rows`` reads its table)."""
+    still read verbatim (``personal_calendar.plan_rows`` reads its table). ``just_shown``: only when it is the last answer
+    of all, nothing shown after it (a draft of it, for one)."""
     session = turn_session.get()
     if not session:
         return ""
@@ -100,8 +101,9 @@ def latest_plan() -> str:
     except Exception:  # noqa: BLE001 - as conversation(): a draft goes on without it
         logger.exception("could not read the conversation")
         return ""
-    return next((text for _, role, text in reversed(rows[-TAIL_MESSAGES:])
-                 if role == "assistant" and any(heading in (text or "") for heading in PLAN_HEADINGS)), "")
+    answers = [text or "" for _, role, text in reversed(rows[-TAIL_MESSAGES:]) if role == "assistant"]
+    return next((text for text in answers[:1 if just_shown else None]
+                 if any(heading in text for heading in PLAN_HEADINGS)), "")
 
 
 def for_prompt() -> dict:

@@ -148,6 +148,14 @@ class AgentTool:
     drafts: bool = False
 
 
+@dataclass(frozen=True, slots=True)
+class AnswerFrame:
+    """What the app decides itself in an answer the model writes by a skill's steps (the days and hours of a study plan)."""
+    task: str                                      # for the system prompt: what is decided, and how the text refers to it
+    data: dict[str, Any]                           # for the data beside ``goal`` and ``results``
+    fill: Callable[[str, bool], tuple[str, list[str]]]  # (text, done) → (the text shown, what could not be put in)
+
+
 class Stage(IntEnum):
     """When a route is tried for a chat message. Lower stages win; ``order`` breaks ties inside a stage.
 
@@ -237,6 +245,10 @@ class Skill:
     # it is right. ``answer_check(text, goal, trace, earlier, now)``: the student's words, this run's steps and the
     # kept reads of the earlier questions (tool, arguments, result). The answer is then written once more.
     answer_check: Callable[[str, str, list, list, Any], list[str]] | None = None
+    # For such a skill: what the app decides itself before that answer is written, or None when there is nothing to
+    # decide. ``answer_frame(goal, trace, earlier, now)``, as answer_check. The model's text goes through its ``fill``,
+    # also while it is streamed.
+    answer_frame: Callable[[str, list, list, Any], AnswerFrame | None] | None = None
 
     # The text of a Word, PDF, PowerPoint or Excel file, ``document_text(file name, bytes)``, for the agent's ``read_file``
     # in the work folder (app/core/agent/file_tools.py). ToolRetry when it cannot be read. One skill declares it.

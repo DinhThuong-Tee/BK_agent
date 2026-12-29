@@ -10,6 +10,7 @@ from app.core.agent import runtime as agent_runtime
 from app.core.memory import context as memory_context
 from app.core.models.router import ModelFailed
 from app.core.skills import bridge
+from app.core.skills.api import AnswerFrame
 from skills import registry
 
 
@@ -118,3 +119,41 @@ def test_a_check_that_fails_leaves_the_answer(written, monkeypatch):
     written[1].append('bảng sai')
     monkeypatch.setattr(bridge, 'answer_check', lambda skill: lambda *args: 1 / 0)
     assert compose() == 'bảng sai'
+
+
+# --- answer_frame: the skill decides a part itself, the model's text refers to it ---------------------------------------
+def frame_of(fill):
+    return lambda skill: (lambda *args: AnswerFrame('\nVIỆC CỦA KHUNG', {'khung': ['1 = T2']}, fill)) if skill == 'study-plan' else None
+
+
+def test_the_frame_reaches_the_model_and_its_part_the_student(written, monkeypatch):
+    calls, answers = written
+    monkeypatch.setattr(bridge, 'answer_frame', frame_of(lambda text, done: (text.replace('#1', 'T2'), ['Lỗi khung.'] if '#9' in text else [])))
+    answers += ['#1 #9', '#1']
+    assert compose() == 'T2' and len(calls) == 2
+    assert 'VIỆC CỦA KHUNG' in calls[0]['messages'][0]['content'] and '1 = T2' in calls[0]['messages'][1]['content']
+    assert '"draft": "#1 #9"' in calls[1]['messages'][1]['content'] and 'Lỗi khung.' in calls[1]['messages'][1]['content']
+
+
+@pytest.mark.parametrize('broken', [lambda skill: lambda *args: 1 / 0, frame_of(lambda text, done: 1 / 0)])
+def test_a_frame_that_fails_leaves_the_models_text(written, monkeypatch, broken):
+    written[1].append('bảng đúng')
+    monkeypatch.setattr(bridge, 'answer_frame', broken)
+    assert compose() == 'bảng đúng'
+
+
+def test_the_skill_opened_last_gives_the_frame(monkeypatch):
+    monkeypatch.setattr(bridge, 'answer_frame', frame_of(None))
+    now = datetime(2027, 1, 4)
+    assert agent_answer._frame('x', [opened('exam-planning'), opened('study-plan')], [], now)
+    assert agent_answer._frame('x', [opened('study-plan'), opened('exam-planning')], [], now) is None
+    assert agent_answer._frame('x', [opened('study-plan')], [], None) is None
+
+
+def test_the_students_text_is_filled_while_it_is_streamed(monkeypatch):
+    seen = []
+    monkeypatch.setattr(agent_answer.progress, 'answer_text', seen.append)
+    frame = AnswerFrame('', {}, lambda text, done: (text.replace('#1', 'T2'), []))
+    chunks = [SimpleNamespace(choices=[SimpleNamespace(finish_reason=None, delta=SimpleNamespace(content='#1 học ' * 10))]) for _ in range(5)]
+    text, _ = agent_answer._read_stream(chunks, 'trên\n\n', frame)
+    assert text.startswith('#1') and seen[-1].startswith('trên\n\nT2 học') and '#1' not in seen[-1]

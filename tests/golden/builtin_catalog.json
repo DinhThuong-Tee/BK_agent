@@ -28,7 +28,7 @@
  },
  {
   "id": "study-plan",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Lập kế hoạch học tập",
   "description": "Lập kế hoạch học hay tự học theo mục tiêu, thời hạn và giờ rảnh; không dùng khi ôn cho một kỳ thi đã có ngày thi.",
   "activation": [],

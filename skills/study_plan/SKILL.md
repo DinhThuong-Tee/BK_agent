@@ -45,8 +45,9 @@ Trong chat của app, bước 5 dùng `draft_calendar` (tool của vòng agent, 
 
 ## Bước 2. Tìm giờ trống
 
-- `mcp__calendar__find_free_slots` với `from_day` = hôm nay (hoặc ngày sinh viên muốn bắt đầu), `to_day` = hạn chót, `strategy=spread`, `duration_minutes` = độ dài một buổi (45–90, mặc định 60), `max_minutes_per_day` = 120 nếu sinh viên không nói khác. Không dùng luật "chọn khoảng sớm nhất".
+- `mcp__calendar__find_free_slots` với `from_day` = hôm nay (hoặc ngày sinh viên muốn bắt đầu), `to_day` = hạn chót, `strategy=spread`, `duration_minutes` = độ dài một buổi (45–90, mặc định 60), `max_minutes_per_day` = đúng độ dài một buổi (mỗi ngày một buổi), trừ khi sinh viên nói học mấy giờ một ngày. Không dùng luật "chọn khoảng sớm nhất".
 - Sinh viên đã nói giờ rảnh ("mỗi tối 90 phút", "chỉ T3, T5"): đưa vào `window_start`, `window_end`, `weekdays`, `duration_minutes`; chỉ xếp trong các giờ đó.
+- Sinh viên nói số buổi mỗi tuần mà không nói thứ: chọn `weekdays` cách đều, cộng một ngày cho buổi dự phòng (3 buổi: T2, T4, T6 và T7).
 - Một lần tìm tối đa 31 ngày. Dài hơn: xếp giờ cho 31 ngày đầu, phần sau chỉ ghi mục tiêu từng tuần và nói rõ.
 - Sinh viên chỉ cần khung theo tuần, không cần giờ cụ thể: bỏ bước này.
 
@@ -61,13 +62,14 @@ Trong chat của app, bước 5 dùng `draft_calendar` (tool của vòng agent, 
 
 ## Bước 4. Hiện kế hoạch (CHƯA tạo nháp)
 
+Trong chat của app, app tự xếp ngày giờ, buổi dự phòng, ngày nghỉ và tổng giờ từ kết quả bước 2; câu trả lời chỉ viết nội dung từng buổi. Các luật về ngày giờ ở bước 3 và 4 dành cho client ngoài app và cho bảng tự viết ngày giờ.
+
 - `finish`; câu trả lời mở đầu đúng dòng `## Kế hoạch học tập`, rồi bảng `Ngày | Giờ | Phần | Việc làm | Tự kiểm tra`. Buổi dự phòng là một dòng trong bảng, ở đúng ngày giờ của nó, cột Phần ghi "Dự phòng", Việc làm ghi "bù buổi lỡ hoặc phần còn yếu". Khung theo tuần thì bảng `Tuần | Mục tiêu | Việc làm | Tự kiểm tra`.
 - Cột Ngày chép từ `day` của khoảng trống (2027-01-01 → `T6 01/01`), không tự tính. Trước khi viết, kiểm từng tuần: có đúng một dòng dự phòng, đứng sau các buổi học.
 - Dưới bảng: tổng giờ học (không tính buổi dự phòng), các giả định đã đặt (tách khỏi điều sinh viên đã nói). Cuối cùng hỏi sinh viên muốn sửa gì.
-- Sinh viên góp ý: chỉ sửa phần được yêu cầu, giữ nguyên các buổi khác, hiện lại đủ bảng theo thứ tự ngày.
-- Dời buổi sang ngày hay giờ khác thì tìm lại một lần với đúng tham số của bước 2 và `weekdays` để trống, để thấy đủ mọi ngày trong tuần. Không tìm riêng một thứ: kết quả lọc theo thứ không nói gì về các thứ khác, và giờ đang có trong bảng vừa hiện vẫn là giờ trống.
-- Yêu cầu sửa chiếm chỗ của buổi dự phòng (dồn T6 sang T7, mà T7 đang là dự phòng): mỗi ngày giờ chỉ chứa MỘT buổi, nên buổi học lấy T7 còn buổi dự phòng của tuần đó sang khoảng trống khác sau các buổi học, thường là CN. Mỗi tuần thành: `T7 09/01 | … | Ôn tuần 2`, rồi `CN 10/01 | … | Dự phòng`. Nói rõ đã dời dự phòng và tuần không còn ngày nghỉ. Không còn khoảng nào: viết thẳng "các tuần này không còn buổi dự phòng", hỏi có muốn bớt một buổi học không.
-- Trước khi viết bảng đã sửa, kiểm từng tuần: không có hai dòng cùng ngày giờ, còn dòng "Dự phòng" hay không. Chỉ viết MỘT bảng, và lời giải thích phải khớp với bảng đó.
+- Sinh viên góp ý ("đổi buổi thứ Ba sang Chủ nhật") là sửa bảng, chưa phải lập nháp: `finish` để hiện bảng đã sửa. Chỉ sửa phần được yêu cầu, giữ nguyên các buổi khác, hiện lại đủ bảng theo thứ tự ngày. Mỗi ngày giờ chỉ có MỘT buổi.
+- Dời buổi trong những giờ đã tìm (T6 sang T7): không cần tìm lại nếu kết quả ở lượt trước đã xét thứ đó. Cần giờ khác hay thứ chưa tìm (lần trước lọc theo `weekdays`), hoặc không còn kết quả: tìm lại một lần với tham số của bước 2, giữ `from_day` và `to_day` của cả kế hoạch, `weekdays` để trống; không tự tính rồi tìm riêng một ngày.
+- Buổi học lấy chỗ của buổi dự phòng (dồn T6 sang T7): buổi dự phòng sang khoảng trống sau buổi học cuối của tuần, thường là CN. Không còn khoảng nào: viết "tuần này không còn buổi dự phòng", hỏi có muốn bớt một buổi học không.
 - Không nêu tín chỉ, điều kiện học phần hay quy chế từ trí nhớ: sinh viên hỏi điều đó thì là việc của skill `student-qa`.
 
 ## Bước 5. Tạo nháp lịch và lưu
