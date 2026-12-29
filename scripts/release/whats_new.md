@@ -2,6 +2,17 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: họ thấy đúng những dòng này trong app và trên trang tải.
 
+## 0.1.1
+
+- Tệp trên máy: bật một công tắc trong Cài đặt là app tìm và đọc được tài liệu trên cả máy. Công tắc mặc định tắt và thay cho việc chọn một thư mục ở bản trước.
+- Nhờ app sửa tệp Word, PowerPoint, Excel, PDF hay tệp chữ: app làm một bản sửa riêng, bạn xem ngay trong app rồi bấm «Tải về». Tệp gốc giữ nguyên.
+- Đổi tên, chuyển và xóa tệp, đổi tên và chuyển cả thư mục: app hiện từng mục để bạn duyệt trước, và bạn hoàn tác được.
+- Kể với app về ngành, khóa hay CPA của bạn ngay trong lúc trò chuyện: app soạn sẵn để bạn duyệt rồi lưu vào hồ sơ học tập.
+- CPA có nhiều chữ số thập phân được làm tròn theo quy chế trước khi xếp loại.
+- Chưa nối Google Calendar thì thẻ lịch có sẵn nút để nối.
+- Xếp lớp: khi mọi lớp đã đóng đăng ký, app nói rõ thay vì hiện thẻ trống.
+- Trí nhớ: các đề xuất cho cùng một bài học được gộp lại để bạn chọn một.
+
 ## 0.1.0
 
 - Bản thử đầu tiên: hỏi quy chế kèm nguồn, đọc thời khóa biểu và điểm từ QLĐT, nhắc lịch qua Google Calendar, soạn đơn và mail.
