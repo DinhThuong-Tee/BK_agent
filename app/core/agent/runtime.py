@@ -25,7 +25,7 @@ from app.core.chat import route_hint
 from app.core.memory import context as memory_context
 from app.core.memory import store as memory_store
 from app.core.memory import tool as memory_tool
-from app.core.models import llm
+from app.core.models import google_rule, llm
 from app.core.models import ollama
 from app.core.models import router as model_router
 from app.core.tasks import memory as task_memory
@@ -324,6 +324,8 @@ def _run(agent, intent, state, session, now, user_text='', image_text=''):
             state['agent_run_history'] = [*state.get('agent_run_history', []),
                 {key: old.get(key) for key in ('id', 'goal', 'status')}][-8:]
         state['agent_run'] = work
+    if read_cache.KEY in state or work['trace']:  # Google Calendar data read for another model (models/google_rule.py)
+        state[read_cache.KEY] = google_rule.check_run(work, state.get(read_cache.KEY) or [])
     # The last regulations answer of this chat, for a tool that goes on from it (ToolContext.previous_answer).
     work['previous_answer'] = fresh_advisory(state, now)
     started = clock.monotonic()
@@ -387,7 +389,7 @@ def _turn_data(state, now) -> dict:
     (app/core/memory/context.py: the summary of the older turns and the recent ones; the chat state's short history
     when there is no transcript, no session or PostgreSQL) and the earlier questions' reads (agent/read_cache.py)."""
     conversation = memory_context.for_prompt()
-    return {'now': now.isoformat(), 'recent': conversation.get('recent') or state.get('history', [])[-8:],
+    return {'now': now.isoformat(), 'recent': conversation.get('recent') or ([] if google_rule.blocked() else state.get('history', [])[-8:]),
             'summary': conversation.get('summary'), 'earlier_reads': read_cache.for_prompt(state, now)}
 
 

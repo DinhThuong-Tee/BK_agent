@@ -8,7 +8,7 @@ import threading
 import time
 from contextlib import contextmanager
 
-from app.core import guardrails
+from app.core import google_data, guardrails
 from app.core.routing_text import fold
 from app.core.sqlite_db import open_db
 
@@ -262,6 +262,8 @@ def record_exchange(session, request, question, response, hidden=False):
     checked = guardrails.answer(response.get("answer") or "")  # what is kept is what the student may read
     if checked.changed:
         response = {**response, "answer": checked.text}
+    if how := google_data.kind():  # kept from the models of models/google_rule.py in later turns
+        response = {**response, google_data.PAYLOAD_KEY: how}
     if dsn := _legacy_store().postgres_url():
         from app import chat_postgres
         return chat_postgres.record_exchange(dsn, session, request, question, response, hidden=hidden)
@@ -386,6 +388,17 @@ def messages_since(session, after_id=0):
     with _legacy_store().connection() as conn:
         return conn.execute("SELECT id, role, text FROM chat_messages WHERE session=? AND id>? ORDER BY id",
                             (session, int(after_id))).fetchall()
+
+
+def google_messages(session) -> dict[int, str]:
+    """{message id: "read" | "earlier"}: the conversation's answers that may hold Google Calendar data (google_data.py)."""
+    if _legacy_store().postgres_url():
+        return {}
+    path = "$." + google_data.PAYLOAD_KEY
+    with _legacy_store().connection() as conn:
+        return dict(conn.execute("""SELECT id, json_extract(payload, ?) FROM chat_messages
+            WHERE session=? AND role='assistant' AND payload LIKE ? AND json_extract(payload, ?) IS NOT NULL""",
+                                 (path, session, f"%{google_data.PAYLOAD_KEY}%", path)).fetchall())
 
 
 def summary(session):

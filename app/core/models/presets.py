@@ -44,7 +44,7 @@ PRESETS = (
         free=True, price="Miễn phí, không cần thẻ ngân hàng.",
         limits="Google giới hạn số lượt mỗi phút và mỗi ngày. Hết lượt trong phút thì app tự chờ; hết lượt trong ngày thì phải đợi hôm sau.",
         privacy="Ở gói miễn phí, Google dùng nội dung bạn gửi để cải tiến sản phẩm, có thể có người đọc, và yêu cầu không gửi thông tin cá nhân. "
-                "Chỉ nên hỏi quy chế; đừng dùng gói này cho lịch, điểm hay hồ sơ của bạn.",
+                "Chỉ nên hỏi quy chế; đừng dùng gói này cho lịch, điểm hay hồ sơ của bạn. App không gửi lịch Google cho Gemini, trừ khi bạn xác nhận ở phần Nâng cao.",
         steps=("Mở Google AI Studio, đăng nhập bằng Gmail (Google yêu cầu đủ 18 tuổi).", "Bấm «Create API key» rồi sao chép key.",
                "Dán key vào ô dưới đây."),
         key_url="https://aistudio.google.com/apikey",
@@ -67,7 +67,8 @@ PRESETS = (
         models=("~z-ai/glm-latest:free", "z-ai/glm-5.3:free", "google/gemma-4-31b-it:free", "openrouter/free"),
         free=True, price="Miễn phí, không cần thẻ ngân hàng.",
         limits="50 lượt gọi model mỗi ngày, khoảng 10–15 câu hỏi. Tài khoản từng nạp từ 10 USD được 1.000 lượt mỗi ngày.",
-        privacy="Model miễn phí do nhiều nhà cung cấp chạy; một số nơi lưu nội dung và dùng để huấn luyện. Đừng dùng cho lịch, điểm hay hồ sơ của bạn.",
+        privacy="Model miễn phí do nhiều nhà cung cấp chạy; một số nơi lưu nội dung và dùng để huấn luyện. Đừng dùng cho lịch, điểm hay hồ sơ của bạn. "
+                "App không gửi lịch Google cho OpenRouter, trừ khi bạn xác nhận ở phần Nâng cao.",
         steps=("Mở OpenRouter, tạo tài khoản (OpenRouter yêu cầu đủ 18 tuổi).", "Vào «Keys», bấm «Create API key» rồi sao chép key.",
                "Dán key vào ô dưới đây."),
         key_url="https://openrouter.ai/settings/keys",
@@ -131,7 +132,9 @@ def connect(preset: Preset, key: str) -> tuple[model_router.Model, str]:
 def _keep(preset: Preset, name: str, key: str) -> model_router.Model:
     old = saved(preset)
     if old is not None:
-        item = model_router.update_model(old.id, {"model_id": name, "enabled": True, "options": {**preset.options, **old.options}}, key)
+        options = {**preset.options, **old.options}
+        options.pop("google_calendar", None)  # said of the old key's plan (google_rule.py)
+        item = model_router.update_model(old.id, {"model_id": name, "enabled": True, "options": options}, key)
     else:
         item = model_router.add_model("llm", preset.name, name, preset.base_url, key, preset.options)
     model_router.set_default(item.id)

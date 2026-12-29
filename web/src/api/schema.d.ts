@@ -3420,6 +3420,8 @@ export interface components {
             timeout_seconds?: number | null;
             /** Wait For Quota */
             wait_for_quota?: boolean | null;
+            /** Google Calendar */
+            google_calendar?: boolean | null;
         };
         /**
          * OutsideData

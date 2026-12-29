@@ -76,6 +76,7 @@ Mỗi model có các tùy chọn sau. Ô để trống thì dùng giá trị c�
 | Thinking | Tự động: model DeepSeek gửi `thinking: disabled`, như đường `.env` cũ. Bật/Tắt: gửi `extra_body.thinking.type` |
 | Thời gian chờ (5–600 giây) | timeout của lần gọi. Để trống thì 60 giây; model chạy trên máy được 600 giây (`client.LOCAL_TIMEOUT`) |
 | Hết lượt miễn phí thì chờ rồi thử lại | không gửi đi, xem mục «Chờ lượt miễn phí» |
+| Cho model này đọc lịch Google của tôi | không gửi đi; chỉ hiện với Gemini và OpenRouter, mặc định tắt. Đổi key hoặc địa chỉ thì tắt lại. Xem [google_calendar.md](google_calendar.md), mục «Model nào được nhận lịch Google» |
 
 ## Thêm nhanh
 
@@ -83,9 +84,9 @@ Thẻ dựng sẵn cho người mới (bước 8d, 2026-12-29): sinh viên chọ
 
 | Thẻ | Model, thử theo thứ tự này | Giá và giới hạn | Dữ liệu |
 |---|---|---|---|
-| Gemini | `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` | miễn phí; Google không công bố số lượt của từng model | Google dùng nội dung để cải tiến sản phẩm, có thể có người đọc, và yêu cầu không gửi thông tin cá nhân |
+| Gemini | `gemini-helium`, `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` | miễn phí; Google không công bố số lượt của từng model | Google dùng nội dung để cải tiến sản phẩm, có thể có người đọc, và yêu cầu không gửi thông tin cá nhân. App không gửi lịch Google |
 | DeepSeek | `deepseek-flash`, `deepseek-v4-flash` | trả phí, ước tính 100–300 đồng mỗi câu | lưu ở Trung Quốc |
-| OpenRouter | `~z-ai/glm-latest:free`, `z-ai/glm-5.3:free`, `google/gemma-4-31b-it:free`, `openrouter/free` | miễn phí, 50 lượt gọi mỗi ngày | tùy nơi chạy model |
+| OpenRouter | `~z-ai/glm-latest:free`, `z-ai/glm-5.3:free`, `google/gemma-4-31b-it:free`, `openrouter/free` | miễn phí, 50 lượt gọi mỗi ngày | tùy nơi chạy model. App không gửi lịch Google |
 
 - Thẻ khuyên dùng là Gemini (`presets.RECOMMENDED`; chủ dự án chốt C1 ngày 2026-12-30), kèm lời nhắc không dùng gói miễn phí cho lịch, điểm hay hồ sơ. Phải thử bằng key thật trước khi phát bản cài.
 - Giá, giới hạn, tuổi và cách dùng dữ liệu đọc trên trang chính thức của từng nơi vào ngày ghi ở `presets.CHECKED`. Các trang đó đổi không báo trước, nên thẻ có link tới chúng; xem lại trước mỗi lần phát hành.
@@ -97,7 +98,7 @@ Bấm «Lưu và dùng» thì `presets.connect` làm lần lượt:
 1. Hỏi model đầu tiên một câu rất ngắn, tính là một lượt gọi của key. Chỉ liệt kê model thì chưa đủ: DeepSeek vẫn liệt kê khi tài khoản chưa có tiền, OpenRouter liệt kê với key bất kỳ.
 2. Model đó không còn, hoặc key không có lượt miễn phí nào cho nó, thì thử model kế tiếp.
 3. Trả lời được thì lưu key và đặt model đó làm mặc định. Key đúng nhưng chưa dùng được ngay (hết lượt, chưa nạp tiền) thì vẫn lưu và nói còn thiếu gì. Key sai hoặc mất mạng thì không lưu gì.
-4. Nơi đó đã có model từ trước thì sửa đúng model đó, giữ model ID và các tùy chọn sinh viên đã đặt.
+4. Nơi đó đã có model từ trước thì sửa đúng model đó, giữ model ID và các tùy chọn sinh viên đã đặt, trừ ô cho đọc lịch Google.
 
 ### Chờ lượt miễn phí
 

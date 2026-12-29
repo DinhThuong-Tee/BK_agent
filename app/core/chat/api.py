@@ -23,7 +23,7 @@ from app.core.http_guard import require_local_json
 from app.core import progress as turn_progress
 from app.core.progress import checkpoint, interruptible, quoted, report, reporting_to
 from app.skill_runtime.student_qa.runtime_service import service
-from app.core import desktop_events, guardrails, pii, tracing
+from app.core import desktop_events, google_data, guardrails, pii, tracing
 from app.core.agent import questions as agent_questions
 from app.core.agent import system_prompt
 from app.core.chat import commands
@@ -160,6 +160,7 @@ def one_turn(func, request: ChatRequest, http_request: Request):
                 conversation_model(str(request.session_id), request.model) if model_router.active() else None)
             memory_tokens = begin_memory(str(request.session_id), turn_project(request), request.question,
                                          request.attachment_id)
+            google_token = google_data.begin()  # what this turn's answer holds of Google Calendar
             try:
                 # A missed reminder or a failing channel is told once, under whatever this turn answered.
                 result = screened(agent.add_turn_notices(request, func(request, http_request)))
@@ -169,6 +170,7 @@ def one_turn(func, request: ChatRequest, http_request: Request):
             finally:
                 for variable, memory_token in memory_tokens:
                     variable.reset(memory_token)
+                google_data.end(google_token)
                 model_router.session_choice.reset(choice_token)
     except model_router.ModelFailed as failed:
         # The model failed or there is none: the turn stopped there, with no fallback (owner, 2026-12-02); the chat

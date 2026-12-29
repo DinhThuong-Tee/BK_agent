@@ -58,7 +58,8 @@ TASK_LABELS = {"agent": "Agent: phân tích yêu cầu, tác vụ, dự án",
                "answer": "Trả lời câu hỏi quy chế",
                "ocr": "Đọc ảnh (OCR)"}
 TASK_TYPE = {"agent": "llm", "answer": "llm", "ocr": "ocr"}
-OPTION_KEYS = ("temperature", "top_p", "max_tokens", "reasoning_effort", "thinking", "timeout_seconds", "wait_for_quota")
+OPTION_KEYS = ("temperature", "top_p", "max_tokens", "reasoning_effort", "thinking", "timeout_seconds", "wait_for_quota",
+               "google_calendar")  # the last: the plan does not train on what it gets (models/google_rule.py)
 DEFAULT_TIMEOUT = 60.0
 NO_MODEL = ("Chưa có model nào dùng được nên mình đã dừng và chưa thực hiện gì cho yêu cầu này. "
             "Mở [Cài đặt model](/settings/models) để thêm hoặc bật một model và chọn làm mặc định.")
@@ -337,6 +338,7 @@ def update_model(model_id: str, changes: dict, api_key: str | None = None, clear
                 if not text:
                     raise ValueError("Tên và Model ID không được để trống.")
                 item[key] = text[:200]
+        address = item["base_url"]
         if changes.get("base_url") is not None:
             item["base_url"] = check_base_url(changes["base_url"])
         if changes.get("enabled") is not None:
@@ -345,6 +347,8 @@ def update_model(model_id: str, changes: dict, api_key: str | None = None, clear
                 _forget(settings, model_id)
         if changes.get("options") is not None:
             item["options"] = clean_options(changes["options"])
+        elif api_key or clear_key or item["base_url"] != address:
+            item["options"] = {key: value for key, value in (item.get("options") or {}).items() if key != "google_calendar"}
         if item["type"] == "llm" and item["enabled"] and not settings["default"]:
             settings["default"] = item["id"]
         save_settings(settings)

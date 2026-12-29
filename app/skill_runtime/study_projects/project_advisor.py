@@ -1,9 +1,9 @@
 """Grounded, project-scoped teaching responses. No external-action tools run here."""
 from __future__ import annotations
 
-from app.core import guardrails, progress
+from app.core import google_data, guardrails, progress
 from app.core.agent import answer as agent_answer
-from app.core.models import llm
+from app.core.models import google_rule, llm
 from app.core.agent import system_prompt
 import logging
 
@@ -86,7 +86,9 @@ def answer(project_id: str, question: str, session_id: str | None = None) -> Cha
         previous = chat_store.transcript(session_id)[-8:]
         if previous:
             lines.append("\nCác lượt trước trong cùng cuộc trò chuyện:")
-            lines.extend(f"{item['role']}: {item['text'][:1500]}" for item in previous)
+            hides = google_rule.blocked() is not None
+            lines.extend(f"{item['role']}: " + (google_rule.HIDDEN if hides and google_data.PAYLOAD_KEY in (item.get('payload') or {})
+                                                else item['text'][:1500]) for item in previous)
     progress.detail(f"Dự án {project['name']}: {len(chunks)} đoạn liên quan" if chunks
                     else f"Dự án {project['name']}: không thấy đoạn liên quan")
     lines.append("\nTrích đoạn tài liệu liên quan trong dự án:")

@@ -16,6 +16,7 @@ from app.skill_runtime.connections import google_calendar
 from app.skill_runtime.personal_calendar import calendar_store
 from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
+from app.core import google_data
 from app.core.tasks import calendar_rules
 from app.core.tasks.intent_schema import Intent
 from app.core.clock import LOCAL_TZ
@@ -159,6 +160,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                 return reply("Hãy chọn khoảng ngày hợp lệ, tối đa một năm.", "needs_information")
             if intent.action == "calendar_delete" and task.get("delete_targets"):
                 matches = task["delete_targets"]
+                google_data.mark()
             elif intent.action == "calendar_delete" and intent.target_index:
                 listed = state.get("listed", [])
                 if intent.target_index > len(listed):
@@ -168,6 +170,7 @@ class CalendarTaskMixin(CalendarTurnsMixin, ClassEventsMixin, GoogleMirrorMixin)
                     # A number from the local listing (saved events, study profile): not a Google event ID.
                     return reply('Danh sách vừa đọc là lịch cá nhân trên máy, không phải lịch Google. Hãy nhắn “đọc lịch Google” '
                                  'trước khi chọn số để xóa; chưa xóa lịch nào.', 'needs_information')
+                google_data.mark()
             else:
                 matches = google_calendar.read_calendar(start, end, intent.query)
             if intent.action == "calendar_list":

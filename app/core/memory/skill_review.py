@@ -23,7 +23,7 @@ import re
 from app import chat_store
 from app.core import tracing
 from app.core.memory import context, skill_lessons
-from app.core.models import llm
+from app.core.models import google_rule, llm
 from app.core.pii import redact_user_data
 from app.core.routing_text import fold
 from app.core.settings import settings
@@ -93,7 +93,7 @@ def review(session: str) -> dict:
     known = {skill_id: name for skill_id, name, _ in skill_bridge.skill_index()}
     in_play = [skill for skill in skills_in_play(chat_store.get_state(session)) if skill in known]
     turns = "\n\n".join(f"[{'Sinh viên' if role == 'user' else 'Trợ lý'}] {context._clip(text, 1500)}"
-                        for _, role, text in rows[-6:])
+                        for _, role, text in google_rule.for_notes(session, rows[-6:]))
     current = {skill: skill_lessons.entries(skill) for skill in (in_play or known)}
     source = (f"SKILL ĐANG DÙNG: {json.dumps(in_play, ensure_ascii=False)}\n\n"
               f"CÁC SKILL: {json.dumps(known, ensure_ascii=False)}\n\n"

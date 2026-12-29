@@ -37,6 +37,26 @@ Lịch Google được thêm, đọc và xóa qua chat (“thêm lịch … vào
 
 Mỗi sự kiện có popup reminder theo `reminder_minutes` (0–1440); trong chat có thể yêu cầu email reminder. Không tạo người tham dự hoặc gửi lời mời. Không tự sửa lịch khác trong tài khoản. Chat BK-Copilot đã bổ sung thêm/đọc/xóa lịch Google, kiểm tra trùng và chốt bảng trước khi thêm; chat BK-Copilot là giao diện thao tác. Xem [hướng dẫn chat](chat_agent.md).
 
+## Model nào được nhận lịch Google
+
+Google cấm đưa dữ liệu lịch cho nơi dùng nó để huấn luyện AI. Gói miễn phí của Gemini và một số model của OpenRouter có dùng, mà app không nhìn
+được key thuộc gói nào. Vì thế app không đưa lịch Google cho hai nơi này (chủ dự án chốt 2026-12-30; `app/core/models/google_rule.py`).
+
+- **Nhận biết** theo địa chỉ API (`google_rule.HOSTS`), nên model tự thêm cũng tính. Model của agent hoặc model trả lời là một trong hai nơi đó thì cả
+  lượt bị chặn. Chạy với `MODEL_SOURCE=env` thì không chặn: người phát triển tự chọn nơi gửi.
+- **Mở chặn**: sinh viên tích «Cho model này đọc lịch Google của tôi» ở Cài đặt model → Nâng cao, tức là xác nhận gói của họ không dùng nội dung để
+  huấn luyện AI (tùy chọn `google_calendar`). Đổi key hoặc địa chỉ thì phải tích lại.
+- **Khi bị chặn**: `read_schedule` và `find_free_slots` chỉ đọc lịch trên máy và nói lý do trong `coverage`, để model không bảo lịch Google đang trống.
+  Lệnh đọc, xóa và đưa lịch lên Google do app tự chạy, không qua model, nên vẫn như cũ.
+- **Đổi model giữa cuộc trò chuyện**: câu trả lời có thể chứa lịch Google được đánh dấu khi lưu (`app/core/google_data.py`, khóa `google_calendar_data` trong
+  payload). `read` là lượt đó có đọc Google; `earlier` là model của lượt đó đã thấy một câu có dấu. Model bị chặn chỉ nhận một dòng thay chỗ; bản tóm
+  tắt gộp câu đó, lượt chạy dở, kết quả đọc cũ và kết quả tìm hội thoại cũ cũng được lọc.
+- **Ghi nhớ**: bộ nhớ đi theo mọi model về sau, nên các lượt xem lại chạy nền bỏ qua câu trả lời `read`, và ghi nhớ của agent trong lượt có đọc Google
+  phải chờ sinh viên duyệt ([memory.md](memory.md)).
+
+Giới hạn: câu trả lời lưu trước 2026-12-30 không có dấu, và lịch sử trò chuyện trên PostgreSQL cũng không có. Điều sinh viên tự gõ về lịch của mình
+không phải dữ liệu lấy từ Google nên không bị chặn. App không kiểm được nơi khác ngoài hai địa chỉ trên có huấn luyện hay không.
+
 ## Hai luồng HUST
 
 - Đăng ký học phần: https://ctt-sis.hust.edu.vn/Students/CoursesRegister.aspx

@@ -62,6 +62,8 @@ Chủ dự án chốt ngày 2026-12-03: làm bộ nhớ giống Hermes Agent, ch
   - Chọn mục bằng `old_text`: trùng nguyên mục trước, rồi chuỗi con, rồi bản đã gập dấu nháy/gạch. Khớp nhiều mục thì
     từ chối.
   - Không cho xóa hết tệp trong một lô (trừ lô chỉ có một remove).
+- **Lượt có tệp đính kèm hoặc có đọc lịch Google** là ngoại lệ: mọi thay đổi bộ nhớ chờ sinh viên duyệt, và lượt xem lại chạy nền không đọc câu trả lời
+  viết từ lịch Google ([google_calendar.md](google_calendar.md), mục «Model nào được nhận lịch Google»).
 - **Không duyệt từng lần:** bộ nhớ chỉ ghi trên máy, không tác động ra ngoài, nên không qua thẻ xác nhận (quy tắc duyệt
   của repo dành cho lịch, lớp, mail, Google). Ghi bộ nhớ cũng không hiện thành bước trong chat, và câu trả lời
   không nhắc tới việc đã ghi nhớ (chủ dự án, 2026-12-03: `agent/runtime.py`; kết quả tool `memory` không vào `results`

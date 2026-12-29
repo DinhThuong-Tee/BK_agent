@@ -18,7 +18,7 @@ from contextvars import ContextVar
 
 from app import chat_store
 from app.core import tracing
-from app.core.models import llm
+from app.core.models import google_rule, llm
 from app.core.pii import redact_user_data
 from app.core.settings import settings
 
@@ -74,12 +74,14 @@ def conversation(session: str | None) -> dict:
     try:
         saved = chat_store.summary(session)
         upto, summary = saved if saved else (0, None)
-        rows = chat_store.messages_since(session, upto)
+        # What an answer read from Google Calendar stays out of a model that may train on it.
+        rows, whole = google_rule.visible(session, chat_store.messages_since(session, upto)[-TAIL_MESSAGES:], upto)
+        summary = summary if whole else None
     except Exception:  # noqa: BLE001 - the memory never breaks a turn
         logger.exception("could not read the conversation")
         return {"summary": None, "recent": []}
     recent, used = [], 0
-    for _, role, text in reversed(rows[-TAIL_MESSAGES:]):
+    for _, role, text in reversed(rows):
         clipped = _clip(text, PLAN_CHARS if role == "assistant" and any(heading in (text or "") for heading in PLAN_HEADINGS) else MESSAGE_CHARS)
         if recent and used + len(clipped) > TAIL_CHARS:
             break
@@ -97,11 +99,11 @@ def latest_plan(just_shown: bool = False) -> str:
         return ""
     try:
         saved = chat_store.summary(session)
-        rows = chat_store.messages_since(session, saved[0] if saved else 0)
+        rows, _ = google_rule.visible(session, chat_store.messages_since(session, saved[0] if saved else 0)[-TAIL_MESSAGES:])
     except Exception:  # noqa: BLE001 - as conversation(): a draft goes on without it
         logger.exception("could not read the conversation")
         return ""
-    answers = [text or "" for _, role, text in reversed(rows[-TAIL_MESSAGES:]) if role == "assistant"]
+    answers = [text or "" for _, role, text in reversed(rows) if role == "assistant"]
     return next((text for text in answers[:1 if just_shown else None]
                  if any(heading in text for heading in PLAN_HEADINGS)), "")
 
@@ -180,6 +182,8 @@ def compact(session: str, before=None) -> bool:
     if cut <= 0:
         return False
     older = rows[:cut]
+    if google_rule.blocked() is not None and any(message <= older[-1][0] for message in chat_store.google_messages(session)):
+        return False  # not for this model to read; it is folded once another model runs the conversation
     turns = "\n\n".join(f"[{'Sinh viên' if role == 'user' else 'Trợ lý'}] {_clip(text, 3000)}" for _, role, text in older)
     if previous:
         source = f"BẢN TÓM TẮT TRƯỚC:\n{previous}\n\nCÁC LƯỢT MỚI CẦN GỘP VÀO:\n{turns}"

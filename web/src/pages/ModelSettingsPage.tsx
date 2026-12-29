@@ -18,10 +18,12 @@ export type Options = {
   temperature?: number; top_p?: number; max_tokens?: number;
   reasoning_effort?: "low" | "medium" | "high"; thinking?: "auto" | "enabled" | "disabled"; timeout_seconds?: number;
   wait_for_quota?: boolean;
+  google_calendar?: boolean; // its plan does not train on what it gets, so it may read the Google calendar
 };
 export type Model = {
   id: string; type: ModelType; name: string; model_id: string; base_url: string; enabled: boolean; local: boolean;
   has_key: boolean; key_hint: string | null; options: Options;
+  may_train?: boolean; // its service may train on what it gets: no Google calendar until the student says so («Nâng cao»)
 };
 type Task = "agent" | "answer" | "ocr";
 export type ModelState = {
@@ -169,6 +171,7 @@ const numberOrUndefined = (text: string) => (text.trim() === "" ? undefined : Nu
 export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (options: Options) => Promise<boolean> }) {
   const [form, setForm] = useState<Record<string, string>>({});
   const [waits, setWaits] = useState(false);
+  const [google, setGoogle] = useState(false);
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     const own = model.options;
@@ -178,6 +181,7 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
       reasoning_effort: own.reasoning_effort ?? "", thinking: own.thinking ?? "auto",
     });
     setWaits(own.wait_for_quota ?? false);
+    setGoogle(own.google_calendar ?? false);
   }, [model]);
   const set = (key: string) => (event: { target: { value: string } }) => { setSaved(false); setForm(current => ({ ...current, [key]: event.target.value })); };
   const submit = async (event: FormEvent) => {
@@ -188,6 +192,7 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
       reasoning_effort: (form.reasoning_effort || undefined) as Options["reasoning_effort"],
       thinking: (form.thinking === "auto" ? undefined : form.thinking) as Options["thinking"],
       wait_for_quota: waits || undefined,
+      google_calendar: google || undefined,
     };
     setSaved(await onSave(options));
   };
@@ -220,6 +225,12 @@ export function AdvancedOptions({ model, onSave }: { model: Model; onSave: (opti
         <input type="checkbox" checked={waits} onChange={event => { setSaved(false); setWaits(event.target.checked); }} />
         <span>Hết lượt miễn phí thì chờ rồi thử lại<small>Dành cho gói giới hạn số lượt mỗi phút; chờ tối đa khoảng 1 phút.</small></span>
       </label>
+      {model.may_train && (
+        <label className="model-check">
+          <input type="checkbox" checked={google} onChange={event => { setSaved(false); setGoogle(event.target.checked); }} />
+          <span>Cho model này đọc lịch Google của tôi<small>Google cấm đưa lịch cho nơi dùng nó để huấn luyện AI. Chỉ tích khi gói của bạn không dùng nội dung gửi lên để huấn luyện; gói miễn phí thường có dùng. Đổi key thì phải tích lại.</small></span>
+        </label>
+      )}
       <div className="model-inline">
         <button type="submit" className="mbtn primary">Lưu nâng cao</button>
         {saved && <span className="model-small" role="status">Đã lưu.</span>}

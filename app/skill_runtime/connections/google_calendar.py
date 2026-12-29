@@ -22,7 +22,7 @@ from fastapi import APIRouter, HTTPException, Request, Depends
 from fastapi.responses import RedirectResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict
 
-from app.core import address, local_secrets
+from app.core import address, google_data, local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
@@ -361,6 +361,7 @@ def _etag_of(response) -> str | None:
 
 def remote_summary(remote: dict) -> dict:
     """What the student sees of a Google event: its title and start/end times."""
+    google_data.mark()
     return {"title": remote.get("summary", ""), "start": (remote.get("start") or {}).get("dateTime", ""),
             "end": (remote.get("end") or {}).get("dateTime", "")}
 
@@ -424,6 +425,8 @@ def read_calendar(start: datetime, end: datetime, query: str = "") -> list[dict]
             if len(items) >= 2000:
                 raise HTTPException(422, "Khoảng lịch có quá nhiều sự kiện. Hãy chọn khoảng ngày ngắn hơn.")
             params["pageToken"] = page["nextPageToken"]
+    if items:
+        google_data.mark()
     return [{"id": event["id"], "title": event.get("summary", "Không có tiêu đề"),
              "start": event.get("start", {}), "end": event.get("end", {}),
              "etag": event.get("etag"), "local_id": event.get("extendedProperties", {}).get("private", {}).get("student_rag_id"),
@@ -458,6 +461,8 @@ def remove_calendar_events(events: list[dict]) -> list[dict]:
     snapshot can never succeed); ``failed`` (worth retrying). The first network failure, or the batch deadline,
     leaves the rest failed and untried.
     """
+    if any("start" in event for event in events):  # read from the calendar, maybe in an earlier turn; not a copy of the app's own
+        google_data.mark()
     results = []
     deadline = time.monotonic() + BATCH_DEADLINE
     stopped = False

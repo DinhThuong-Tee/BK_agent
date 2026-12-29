@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app import chat_store
 from app.core.models import client as routed_client
+from app.core.models import google_rule
 from app.core.models import router as model_router
 from app.core.models import machine, presets
 from app.core.models import ollama as ollama_setup
@@ -33,12 +34,14 @@ class Options(BaseModel):
     thinking: Literal["auto", "enabled", "disabled"] | None = None
     timeout_seconds: float | None = Field(default=None, ge=5, le=600)
     wait_for_quota: bool | None = None
+    google_calendar: bool | None = None  # may be given Google Calendar data (models/google_rule.py)
 
 
 def _item(item: model_router.Model) -> dict:
     return {"id": item.id, "type": item.type, "name": item.name, "model_id": item.model_id, "base_url": item.base_url,
             "enabled": item.enabled, "local": item.local, "has_key": bool(model_router.key_for(item)),
-            "key_hint": model_router.key_hint(item), "options": item.options}
+            "key_hint": model_router.key_hint(item), "options": item.options,
+            "may_train": google_rule.may_train(item)}
 
 
 def _state() -> dict:

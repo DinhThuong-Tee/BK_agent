@@ -17,7 +17,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import chat_store
+from app.core import google_data
 from app.core.memory import context, store
+from app.core.models import google_rule
 from app.core.skills.api import ToolArguments as Arguments
 
 MEMORY_DESCRIPTION = (
@@ -66,7 +68,7 @@ class SessionSearchArguments(Arguments):
 
 def run_memory(args: MemoryArguments) -> dict:
     return store.apply(args.target, [op.model_dump(exclude_none=True) for op in args.operations],
-                       hold=store.turn_has_file.get())
+                       hold=store.turn_has_file.get() or google_data.kind() == "read")
 
 
 def _hit(found: dict) -> dict:
@@ -78,13 +80,16 @@ def _hit(found: dict) -> dict:
 def run_search(args: SessionSearchArguments) -> dict:
     current = context.turn_session.get()
     if args.session_id and not args.query:
-        rows = chat_store.messages_since(args.session_id, 0)
+        rows, _ = google_rule.visible(args.session_id, chat_store.messages_since(args.session_id, 0))
         if not rows:
             return {"mode": "read", "session_id": args.session_id, "found": False, "messages": []}
         shown = rows if len(rows) <= READ_MESSAGES else rows[:4] + rows[-(READ_MESSAGES - 4):]
         return {"mode": "read", "session_id": args.session_id, "found": True, "total_messages": len(rows),
                 "messages": [{"role": role, "text": context._clip(text, HIT_CHARS)} for _, role, text in shown]}
-    hits = [_hit(found) for found in chat_store.search_messages(args.query or "", args.session_id, args.limit)]
+    hits = []
+    for found in chat_store.search_messages(args.query or "", args.session_id, args.limit):
+        (row,), _ = google_rule.visible(found["session"], [(found["id"], found["role"], found["text"])])
+        hits.append(_hit({**found, "text": row[2]}))
     return {"mode": "search", "query": args.query, "found": bool(hits), "results": hits,
             "note": "session_id trùng cuộc trò chuyện hiện tại là tin nhắn của chính cuộc này." if current else None}
 

@@ -13,7 +13,7 @@ from app.core.tasks.advisory_memory import fresh_advisory, keep_advisory
 from app.core.tasks.helpers import reply
 
 UNANSWERED = 'Mình chưa soạn được phần trả lời câu hỏi của bạn; hãy hỏi lại riêng câu đó.'
-HELD_MEMORY = ('\n\n_(Lượt này có tệp đính kèm nên điều cần ghi nhớ chưa được lưu; bạn duyệt ở Cá nhân hóa → Bộ nhớ.)_')
+HELD_MEMORY = ('\n\n_(Lượt này có tệp đính kèm hoặc đọc lịch Google nên điều cần ghi nhớ chưa được lưu; bạn duyệt ở Cá nhân hóa → Bộ nhớ.)_')
 
 
 def with_held_memory(work, result, persist):

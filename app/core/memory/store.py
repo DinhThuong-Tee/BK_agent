@@ -303,7 +303,7 @@ def _checks(operations: list[dict]) -> str | None:
     return None
 
 
-HELD_NOTE = ("CHƯA lưu: lượt này có tệp đính kèm nên mọi thay đổi bộ nhớ chờ sinh viên duyệt trong trang Bộ nhớ; app tự báo "
+HELD_NOTE = ("CHƯA lưu: lượt này có tệp đính kèm hoặc đọc lịch Google nên mọi thay đổi bộ nhớ chờ sinh viên duyệt trong trang Bộ nhớ; app tự báo "
              "cho sinh viên. Không lặp lại thao tác này.")
 
 

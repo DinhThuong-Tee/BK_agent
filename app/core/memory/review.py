@@ -19,7 +19,7 @@ from app import chat_store
 from app.core import pii, tracing
 from app.core.clock import now_local
 from app.core.memory import context, skill_review, store
-from app.core.models import llm
+from app.core.models import google_rule, llm
 from app.core.models import router as model_router
 from app.core.pii import redact_user_data
 from app.core.settings import settings
@@ -66,7 +66,7 @@ def review(session: str) -> dict:
     if not due(rows):
         return {}
     every = int(store.config()["review_every"])
-    return _review_rows(rows[-2 * max(every, 3):])  # the last turns, with some context
+    return _review_rows(google_rule.for_notes(session, rows[-2 * max(every, 3):]))  # the last turns, with some context
 
 
 def flush(rows: list) -> dict:
@@ -129,7 +129,8 @@ def run(session: str, model_choice: dict | None = None, project: str | None = No
         names = ()
     names_token = pii.own_names.set(names)  # the student's own full name stays in the summary and the review
     try:
-        jobs = (("compaction", lambda conversation: context.compact(conversation, before=flush)), ("review", review),
+        jobs = (("compaction", lambda conversation: context.compact(
+            conversation, before=lambda rows: flush(google_rule.for_notes(conversation, rows)))), ("review", review),
                 ("skill review", skill_review.review))
         for name, work in jobs:
             try:

@@ -119,6 +119,23 @@ describe("ModelSettingsPage", () => {
     await waitFor(() => expect(calls.at(-1)!.body).toEqual({ options: { max_tokens: 8000 } }));
   });
 
+  it("asks before a model that may train on what it gets reads the Google calendar", async () => {
+    const free = model("gemini", "llm", "gemini-helium", { may_train: true });
+    const state = { ...STATE, models: [free, model("m-xah", "llm", "deepseek-v4.1-flash")] };
+    const calls = server({ "GET /v1/models/settings": state, "POST /v1/models/items/gemini": state });
+    render(<ModelSettingsPage />);
+    const row = await screen.findByRole("article", { name: "gemini-helium" });
+    fireEvent.click(within(row).getByRole("button", { name: "Nâng cao" }));
+    const google = within(row).getByRole("checkbox", { name: /đọc lịch Google/ }) as HTMLInputElement;
+    expect(google.checked).toBe(false);
+    fireEvent.click(google);
+    fireEvent.click(within(row).getByRole("button", { name: "Lưu nâng cao" }));
+    await waitFor(() => expect(calls.at(-1)!.body).toEqual({ options: { google_calendar: true } }));
+    const other = screen.getByRole("article", { name: "deepseek-v4.1-flash" });
+    fireEvent.click(within(other).getByRole("button", { name: "Nâng cao" }));
+    expect(within(other).queryByRole("checkbox", { name: /đọc lịch Google/ })).toBeNull();
+  });
+
   it("removes a model after a confirm", async () => {
     const calls = server();
     render(<ModelSettingsPage />);

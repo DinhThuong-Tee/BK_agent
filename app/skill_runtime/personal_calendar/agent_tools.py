@@ -15,7 +15,9 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from app.core.clock import LOCAL_TZ
+from app.core.google_data import RESULT_KEY
 from app.core.memory import context as memory_context
+from app.core.models import google_rule
 from app.core.skills.api import STUDENT_WORDS, AgentTool, Draft, ToolArguments, ToolContext, ToolRetry, ToolStop
 from app.core.tasks.intent_schema import EventDraft, Intent
 from app.skill_runtime.connections import google_calendar
@@ -137,12 +139,25 @@ def busy(args):
         raise
 
 
+def _without_google(args):
+    """(args, note): the read kept to this computer, and why, when Google Calendar is connected but this turn's model must
+    not get its data (app/core/models/google_rule.py)."""
+    model = google_rule.blocked() if google_calendar.TOKEN_FILE.is_file() else None
+    if model is None:
+        return args, ''
+    return args.model_copy(update={'scope': 'local'}), ' ' + google_rule.why(model)
+
+
+def _found(args, note: str) -> dict:
+    return {'coverage': coverage(args.scope) + note, **({RESULT_KEY: True} if args.scope == 'all' else {})}
+
+
 def read_schedule(args: DateRange, context: ToolContext) -> dict:
     """Reading is harmless, so Google is read whenever it is connected, even when the model left scope=local: a
     local-only answer made the agent tell the student their Google events did not exist (2026-12-15). A Google
     read that fails then falls back to this computer and says so; with scope=all it stays a ToolRetry."""
-    note = ''
-    if args.scope == 'local' and google_calendar.TOKEN_FILE.is_file():
+    args, note = _without_google(args)
+    if not note and args.scope == 'local' and google_calendar.TOKEN_FILE.is_file():
         try:
             args = args.model_copy(update={'scope': 'all'})
             events = agent_data.schedule_snapshot(args)
@@ -152,11 +167,12 @@ def read_schedule(args: DateRange, context: ToolContext) -> dict:
             note = ' Không đọc được lịch Google lúc này (mất mạng hoặc phiên hết hạn); chưa thể nói lịch Google trống.'
     else:
         events = busy(args)
-    return {'events': events[:MAX_EVENTS], 'truncated': len(events) > MAX_EVENTS, 'coverage': coverage(args.scope) + note}
+    return {'events': events[:MAX_EVENTS], 'truncated': len(events) > MAX_EVENTS, **_found(args, note)}
 
 
 def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
     found = {}
+    args, note = _without_google(args)
     if args.strategy == 'spread':
         slots, found['usable_minutes'] = free_time.spread_slots(args, busy(args), context.now)
     else:
@@ -164,7 +180,7 @@ def find_free_slots(args: FreeSlots, context: ToolContext) -> dict:
     context.scratch['slots'] = {item['slot_id']: item for item in slots}
     context.scratch['slot_scope'] = args.scope
     context.scratch['slot_range'] = {'from_day': str(args.from_day), 'to_day': str(args.to_day)}
-    return {'slots': slots, **found, 'coverage': coverage(args.scope)}
+    return {'slots': slots, **found, **_found(args, note)}
 
 
 PLAN_CHANGED = ('Chưa lập nháp: các buổi {sessions} không có trong bảng kế hoạch vừa hiện, sinh viên chưa thấy và chưa đồng ý. '
@@ -328,9 +344,10 @@ def _range_title(title: str, arguments: dict, *, google_if_connected: bool = Fal
         title += f' {days}'
     if arguments.get('duration_minutes'):
         title += f", buổi {arguments['duration_minutes']} phút"
-    if google_if_connected and arguments.get('scope') != 'all':
-        return title + (' (máy và Google)' if google_calendar.TOKEN_FILE.is_file() else ' (trên máy)')
-    return title + (' (máy và Google)' if arguments.get('scope') == 'all' else ' (trên máy)')
+    google = arguments.get('scope') == 'all' or google_if_connected and google_calendar.TOKEN_FILE.is_file()
+    if google and google_calendar.TOKEN_FILE.is_file() and google_rule.blocked():
+        google = False  # the model in use does not get it
+    return title + (' (máy và Google)' if google else ' (trên máy)')
 
 
 def _draft_title(arguments: dict) -> str:

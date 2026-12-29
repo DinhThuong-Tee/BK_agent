@@ -164,6 +164,8 @@ def light(rows: list) -> dict:
         words.update(found)
         try:
             saved = chat_store.summary(session)
+            if saved and any(message <= saved[0] and how == "read" for message, how in chat_store.google_messages(session).items()):
+                saved = None  # it may tell what was on Google Calendar: no note is made of that (google_rule.for_notes)
         except Exception:  # noqa: BLE001
             saved = None
         if saved:
