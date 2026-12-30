@@ -258,9 +258,9 @@ def test_a_folder_that_became_a_link_is_not_moved_through(root, tmp_path):
 def test_a_masked_name_stands_for_one_file_only(root):
     """What the model is given instead of a person's name in a file name (app/core/pii.py)."""
     (root / "Nguyễn Văn An").mkdir()
-    (root / "Nguyễn Văn An" / "20225098.pdf").write_bytes(b"x")
+    (root / "Nguyễn Văn An" / "20229999.pdf").write_bytes(b"x")
     ready = plan(root, "Chuyển", [move("[tên đã che]/[mã định danh đã che].pdf", "Nộp/[mã định danh đã che].pdf")])
-    assert [(file["path"], file["to"]) for file in rel(root, ready.card()["files"])] == [("Nguyễn Văn An/20225098.pdf", "Nộp/20225098.pdf")]
+    assert [(file["path"], file["to"]) for file in rel(root, ready.card()["files"])] == [("Nguyễn Văn An/20229999.pdf", "Nộp/20229999.pdf")]
     assert plan(root, "Chuyển", [move("a.md", "[tên đã che]/a.md")]).files[0].to.endswith("/Nguyễn Văn An/a.md")
     (root / "Trần Thị Bình").mkdir()
     with pytest.raises(ChangeError, match="đúng một"):

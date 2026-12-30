@@ -140,7 +140,7 @@ class FakeSisTab:
         lines = ["ĐĂNG KÝ HỌC PHẦN", f"Học kỳ: {self.term} Học chương trình: Khoa học Máy tính 2022", "Mã HP đăng ký:"]
         if self.notice:
             lines.append(self.notice)
-        lines.append(f"Bảng đăng ký học phần kỳ {self.term} của sinh viên 20225098")
+        lines.append(f"Bảng đăng ký học phần kỳ {self.term} của sinh viên 20229999")
         lines.append("Mã HP\tTên lớp\tNgày đăng ký\tTT đăng ký\tSố TC")
         lines += ["\t".join((row["code"], row["name"], row["date"], row["status"], row["credits"])) for row in self.rows]
         if not self.rows:
