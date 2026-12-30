@@ -1,10 +1,10 @@
 {
   "app": {
-    "version": "0.1.1",
-    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.1/BK-Agent-Setup-0.1.1.exe",
-    "size": 110351285,
-    "sha256": "43f6e00f43fd30c9ea4edada1ad98c5e28399595a897f165ec1d111b158ee550",
-    "notes": "- Tệp trên máy: bật một công tắc trong Cài đặt là app tìm và đọc được tài liệu trên cả máy. Công tắc mặc định tắt và thay cho việc chọn một thư mục ở bản trước.\n- Nhờ app sửa tệp Word, PowerPoint, Excel, PDF hay tệp chữ: app làm một bản sửa riêng, bạn xem ngay trong app rồi bấm «Tải về». Tệp gốc giữ nguyên.\n- Đổi tên, chuyển và xóa tệp, đổi tên và chuyển cả thư mục: app hiện từng mục để bạn duyệt trước, và bạn hoàn tác được.\n- Nói điểm một môn, học phần tiên quyết hay số tín chỉ tối đa của bạn ngay trong lúc trò chuyện: app soạn sẵn để bạn duyệt rồi lưu vào hồ sơ học tập.\n- CPA có nhiều chữ số thập phân được làm tròn theo quy chế trước khi xếp loại.\n- Chưa nối Google Calendar thì thẻ lịch có sẵn nút để nối.\n- Xếp lớp: khi mọi lớp đã đóng đăng ký, app nói rõ thay vì hiện thẻ trống.\n- Trí nhớ: ghi chú đầy thì app bỏ ghi chú cũ nhất về việc đã làm để ghi tiếp, không ngừng ghi như trước. Ghi chú mới nhất nằm trên cùng, và các đề xuất cho cùng một bài học được gộp lại để bạn chọn một.\n- Trang Cá nhân hóa gọn hơn: các phần dài đóng sẵn, bấm vào thì mở.",
+    "version": "0.1.2",
+    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.2/BK-Agent-Setup-0.1.2.exe",
+    "size": 110389632,
+    "sha256": "0042d8244ba01f1234ac722a44cdafc8888fac65a60242ca4cc67b30725e2d48",
+    "notes": "- Cài đặt → «Văn bản mới»: tự thêm thông báo, văn bản Trường vừa đăng vào kho trên máy, không phải chờ bản app sau. Chọn từ danh sách hoặc dán địa chỉ trang của Trường; tệp PDF đính kèm cũng đọc được.\n- Văn bản bạn tự thêm được ghi là «chưa đối chiếu». Bản quy chế sau có văn bản đó thì app tự gỡ bản bạn thêm.\n- App kiểm mỗi ngày xem có văn bản mới không và chỉ thêm khi bạn bấm. Tắt được ở cùng trang.\n- Đọc bản quét và ảnh chụp tiếng Việt: nếu máy chưa có công cụ, bấm «Tải công cụ đọc ảnh» (khoảng 20 MB). Chữ đọc từ ảnh có thể sai dấu, hãy đối chiếu với bản gốc.",
     "needs_app": "0"
   },
   "corpus": null
