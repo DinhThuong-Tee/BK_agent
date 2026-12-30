@@ -42,7 +42,7 @@ const PROJECT_NOTE = "Chỉ dùng khi chat trong dự án này; cuộc trò chuy
 /** A long store shows only its newest entries until «Xem tất cả». */
 const SHOWN = 6;
 
-/** One store: its entries with «Xóa», and a box to add one. ``save`` sends the whole new list. */
+/** One store: its entries, the newest on top (the file keeps them oldest first), with «Xóa», and a box to add one. ``save`` sends the whole new list. */
 function StoreCard({ title, note, store, enabled, save }: {
   title: string; note: string; store: Store; enabled: boolean; save: (entries: string[], done: string) => Promise<void>;
 }) {
@@ -59,7 +59,7 @@ function StoreCard({ title, note, store, enabled, save }: {
       <p className="model-small">{note}</p>
       {store.entries.length === 0 ? <p className="model-small">Chưa có gì.</p> : (
         <ul aria-label={title}>
-          {store.entries.slice(hidden).map(entry => (
+          {store.entries.slice(hidden).reverse().map(entry => (
             <li key={entry}>
               <span>{entry}</span>
               <button type="button" className="mbtn ghost" aria-label={`Xóa: ${entry}`}

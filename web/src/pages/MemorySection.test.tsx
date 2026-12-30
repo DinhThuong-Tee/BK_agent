@@ -104,6 +104,24 @@ describe("MemorySection", () => {
     expect(await screen.findByText("Không có tin nhắn mới để mơ.")).toBeTruthy();
   });
 
+  it("puts the newest notes on top, and saves them in the order they were written", async () => {
+    const calls: { url: string; body?: unknown }[] = [];
+    const entries = ["n1", "n2", "n3", "n4", "n5", "n6", "n7"];
+    const state = { ...STATE, stores: { ...STATE.stores, memory: { ...STATE.stores.memory, entries } } };
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      calls.push({ url: String(input), body: init?.body ? JSON.parse(String(init.body)) : undefined });
+      return new Response(JSON.stringify(state));
+    });
+    render(<MemorySection />);
+    const list = await screen.findByRole("list", { name: "Ghi chú của BK-Agent" });
+    const shown = () => within(list).getAllByRole("listitem").map(item => item.querySelector("span")!.textContent);
+    expect(shown()).toEqual(["n7", "n6", "n5", "n4", "n3", "n2"]);
+    fireEvent.click(screen.getByRole("button", { name: "Xem tất cả 7 mục" }));
+    expect(shown()).toEqual(["n7", "n6", "n5", "n4", "n3", "n2", "n1"]);
+    fireEvent.click(screen.getByRole("button", { name: "Xóa: n7" }));
+    await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/memory", body: { entries: ["n1", "n2", "n3", "n4", "n5", "n6"] } }));
+  });
+
   it("turns the memory off", async () => {
     const calls = server();
     render(<MemorySection />);

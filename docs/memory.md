@@ -172,7 +172,7 @@ nhớ. Model lỗi thì nhật ký ghi lại và lần sau đọc lại cùng c�
 - `PUT /v1/memory/{user|memory}`: `{entries}`, danh sách do sinh viên sửa.
 - `POST /v1/memory/pending/{id}`: `{approve}`.
 - `POST /v1/memory/dream`: «Mơ ngay». `PUT /v1/memory/skills/{skill}`, `POST /v1/memory/skills/pending/{id}`: bài học skill.
-- Giao diện là mục «Bộ nhớ» trong trang Cá nhân hóa (`web/src/pages/MemorySection.tsx`).
+- Giao diện là mục «Bộ nhớ» trong trang Cá nhân hóa (`web/src/pages/MemorySection.tsx`). Mục mới nhất hiện trên cùng; trong tệp vẫn là cũ trước, mới sau.
 
 ## Test
 
