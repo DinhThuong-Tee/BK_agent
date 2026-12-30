@@ -76,6 +76,7 @@ export function PersonalizationPage() {
               việc trích nguồn quy chế vẫn giữ nguyên.</p>
           </div></div>
           {state === null ? <p className={busyClass("empty-state", message || "Đang tải…")}>{message || "Đang tải…"}</p> : (<>
+            <DisplaySection />
             <form onSubmit={event => { event.preventDefault(); void save(); }}>
               <Fold title="Về bạn" note={you || "Tên gọi, khóa, bậc học, giới thiệu ngắn"}>
                 <label className="model-field">BK-Agent nên gọi bạn là gì?
@@ -123,7 +124,6 @@ export function PersonalizationPage() {
                 <button type="submit" className="mbtn primary" disabled={!changed || saving}>{saving ? <span className="shimmer">Đang lưu…</span> : "Lưu"}</button>
               </div>}
             </form>
-            <DisplaySection />
             <MemorySection />
           </>)}
         </div>

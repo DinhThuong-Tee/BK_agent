@@ -44,14 +44,16 @@ describe("PersonalizationPage", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true));
   });
 
-  it("starts with every part closed, each saying what is set", async () => {
+  it("starts with «Hiển thị» open on top and the other parts closed, each saying what is set", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(JSON.stringify(
       { ...STATE, name: "Hoàng", cohort: "K68", level: "dai_hoc", style: "concise", instructions: "Tóm tắt ở cuối" })));
     const { container } = render(<PersonalizationPage />);
     expect(await screen.findByText("Hoàng · K68 · Đại học (cử nhân, kỹ sư)")).toBeTruthy();
     expect(screen.getByText("Ngắn gọn · có chỉ dẫn thêm")).toBeTruthy();
     const parts = [...container.querySelectorAll<HTMLDetailsElement>("details.fold")];
-    expect(parts.map(part => part.querySelector("h2")?.textContent)).toEqual(["Về bạn", "Phong cách trả lời", "Hiển thị"]);
+    expect(parts.map(part => part.querySelector("h2")?.textContent)).toEqual(["Về bạn", "Phong cách trả lời"]);
+    expect(container.querySelector(".model-card h2")?.textContent).toBe("Hiển thị");
+    expect(screen.getByRole("radiogroup", { name: "Cỡ chữ" }).closest("details")).toBeNull();
     expect(parts.some(part => part.open)).toBe(false);
   });
 
