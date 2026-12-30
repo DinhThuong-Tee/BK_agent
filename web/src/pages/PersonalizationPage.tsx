@@ -4,6 +4,7 @@
 // this browser's text size and density, saved at once, not with the form.
 import { useEffect, useState, type ChangeEvent } from "react";
 import { api } from "../api/client";
+import { Fold } from "../layout/Fold";
 import { Select } from "../layout/Select";
 import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
@@ -49,6 +50,8 @@ export function PersonalizationPage() {
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm(value => ({ ...value, [key]: event.target.value }));
   const changed = state !== null && (Object.keys(EMPTY) as (keyof Personalization)[]).some(key => form[key] !== state[key]);
 
+  const you = state && [form.name.trim(), form.cohort.trim(), form.level && state.levels[form.level]].filter(Boolean).join(" · ");
+
   const save = async () => {
     setSaving(true);
     setMessage("");
@@ -74,8 +77,7 @@ export function PersonalizationPage() {
           </div></div>
           {state === null ? <p className={busyClass("empty-state", message || "Đang tải…")}>{message || "Đang tải…"}</p> : (<>
             <form onSubmit={event => { event.preventDefault(); void save(); }}>
-              <section className="model-card" aria-labelledby="you-title">
-                <h2 id="you-title">Về bạn</h2>
+              <Fold title="Về bạn" note={you || "Tên gọi, khóa, bậc học, giới thiệu ngắn"}>
                 <label className="model-field">BK-Agent nên gọi bạn là gì?
                   <input value={form.name} onChange={field("name")} maxLength={state.limits.name} placeholder="Ví dụ: Hoàng" autoComplete="off" />
                 </label>
@@ -95,11 +97,10 @@ export function PersonalizationPage() {
                             placeholder="Ví dụ: ngành Khoa học máy tính, chương trình chuẩn. Đang muốn tốt nghiệp sớm." />
                   <small className="personal-count">{form.about.length}/{state.limits.about}</small>
                 </label>
-              </section>
+              </Fold>
 
-              <section className="model-card" aria-labelledby="style-title">
-                <h2 id="style-title">Phong cách trả lời</h2>
-                <div className="personal-styles" role="radiogroup" aria-labelledby="style-title">
+              <Fold title="Phong cách trả lời" note={`${state.styles[form.style]}${form.instructions.trim() ? " · có chỉ dẫn thêm" : ""}`}>
+                <div className="personal-styles" role="radiogroup" aria-label="Phong cách trả lời">
                   {(Object.keys(state.styles) as Style[]).map(style => (
                     <label key={style} className="model-check">
                       <input type="radio" name="style" value={style} checked={form.style === style}
@@ -113,13 +114,14 @@ export function PersonalizationPage() {
                   <textarea rows={5} value={form.instructions} onChange={field("instructions")} maxLength={state.limits.instructions} />
                   <small className="personal-count">{form.instructions.length}/{state.limits.instructions}</small>
                 </label>
-              </section>
+              </Fold>
 
-              <div className="model-dialog-actions">
+              {/* Only while there is something to save or say: with every part closed, two idle buttons would stand alone. */}
+              {(changed || saving || message) && <div className="model-dialog-actions">
                 {message ? <span role="status" className={busyClass("model-small", message)}>{message}</span> : <span />}
                 <button type="button" className="mbtn" disabled={!changed || saving} onClick={() => take(state)}>Hoàn tác</button>
                 <button type="submit" className="mbtn primary" disabled={!changed || saving}>{saving ? <span className="shimmer">Đang lưu…</span> : "Lưu"}</button>
-              </div>
+              </div>}
             </form>
             <DisplaySection />
             <MemorySection />

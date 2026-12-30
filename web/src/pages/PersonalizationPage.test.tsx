@@ -28,7 +28,7 @@ describe("PersonalizationPage", () => {
     const calls = server();
     render(<PersonalizationPage />);
     const name = await screen.findByLabelText("BK-Agent nên gọi bạn là gì?");
-    expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true);
+    expect(screen.queryByRole("button", { name: "Lưu" })).toBeNull();  // nothing to save yet
     fireEvent.change(name, { target: { value: "Hoàng" } });
     fireEvent.change(screen.getByLabelText("Khóa"), { target: { value: "K68" } });
     fireEvent.click(within(document.body).getByRole("combobox", { name: "Bậc học", hidden: true }));
@@ -42,6 +42,17 @@ describe("PersonalizationPage", () => {
     expect(document.querySelector(".app-menu-account strong")?.textContent).toBe("Hoàng");
     expect(document.querySelector(".app-avatar")?.textContent).toBe("H");
     await waitFor(() => expect(screen.getByRole("button", { name: "Lưu" })).toHaveProperty("disabled", true));
+  });
+
+  it("starts with every part closed, each saying what is set", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(JSON.stringify(
+      { ...STATE, name: "Hoàng", cohort: "K68", level: "dai_hoc", style: "concise", instructions: "Tóm tắt ở cuối" })));
+    const { container } = render(<PersonalizationPage />);
+    expect(await screen.findByText("Hoàng · K68 · Đại học (cử nhân, kỹ sư)")).toBeTruthy();
+    expect(screen.getByText("Ngắn gọn · có chỉ dẫn thêm")).toBeTruthy();
+    const parts = [...container.querySelectorAll<HTMLDetailsElement>("details.fold")];
+    expect(parts.map(part => part.querySelector("h2")?.textContent)).toEqual(["Về bạn", "Phong cách trả lời", "Hiển thị"]);
+    expect(parts.some(part => part.open)).toBe(false);
   });
 
   it("is the first settings tab, opened by «Cài đặt» in the sidebar", async () => {

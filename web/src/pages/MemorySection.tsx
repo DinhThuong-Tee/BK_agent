@@ -4,6 +4,7 @@
 // the latest guardrail blocks. Each change saves at once.
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
+import { Fold } from "../layout/Fold";
 import { busyClass } from "../layout/shimmer";
 
 type Target = "user" | "memory";
@@ -42,9 +43,10 @@ const PROJECT_NOTE = "Chỉ dùng khi chat trong dự án này; cuộc trò chuy
 /** A long store shows only its newest entries until «Xem tất cả». */
 const SHOWN = 6;
 
-/** One store: its entries, the newest on top (the file keeps them oldest first), with «Xóa», and a box to add one. ``save`` sends the whole new list. */
-function StoreCard({ title, note, store, enabled, save }: {
-  title: string; note: string; store: Store; enabled: boolean; save: (entries: string[], done: string) => Promise<void>;
+/** One store: its entries, the newest on top (the file keeps them oldest first), with «Xóa», and a box to add one. ``save`` sends the whole new list.
+ *  ``inside``: already in an opened part, so shown whole. */
+function StoreCard({ title, note, store, enabled, save, inside }: {
+  inside?: boolean; title: string; note: string; store: Store; enabled: boolean; save: (entries: string[], done: string) => Promise<void>;
 }) {
   const [draft, setDraft] = useState("");
   const [all, setAll] = useState(false);
@@ -53,9 +55,7 @@ function StoreCard({ title, note, store, enabled, save }: {
     const text = draft.trim();
     if (text) void save([...store.entries, text], "Đã thêm vào bộ nhớ.").then(() => setDraft(""));
   };
-  return (
-    <div className="memory-store">
-      <h3>{title} <small className="personal-count">{store.usage}</small></h3>
+  const content = (<>
       <p className="model-small">{note}</p>
       {store.entries.length === 0 ? <p className="model-small">Chưa có gì.</p> : (
         <ul aria-label={title}>
@@ -80,8 +80,9 @@ function StoreCard({ title, note, store, enabled, save }: {
                onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); add(); } }} />
         <button type="button" className="mbtn" disabled={!enabled || !draft.trim()} onClick={add}>Thêm</button>
       </div>
-    </div>
-  );
+    </>);
+  if (inside) return <div className="memory-store"><h3>{title} <small className="personal-count">{store.usage}</small></h3>{content}</div>;
+  return <Fold level={3} title={title} className="memory-store" note={`${store.entries.length} mục · ${store.usage}`}>{content}</Fold>;
 }
 
 /** The proposals waiting for one lesson, together: they are choices, and applying one closes the others. */
@@ -130,9 +131,12 @@ export function MemorySection() {
 
   const saveTo = (path: string) => (entries: string[], done: string) => send(path, "PUT", { entries }, done);
 
+  const waiting = state.pending.length + (state.skills?.pending.length ?? 0);
+  const lessons = (state.skills?.lessons ?? []).reduce((sum, item) => sum + item.entries.length, 0);
+
   return (
-    <section className="model-card" aria-labelledby="memory-title">
-      <h2 id="memory-title">Bộ nhớ</h2>
+    <Fold title="Bộ nhớ" note={<>{state.enabled ? "Đang bật" : "Đang tắt"} · {state.stores.user.entries.length + state.stores.memory.entries.length} mục đã ghi
+      {waiting > 0 && <> · <strong>{waiting} đề xuất chờ bạn duyệt</strong></>}</>}>
       <p className="model-small">BK-Agent tự ghi lại điều bền vững bạn kể (tên, khóa, mục tiêu…) và dùng từ cuộc trò chuyện
         sau. Mọi điều đã ghi đều hiện ở đây để bạn sửa hoặc xóa. Chỉ lưu trên máy này; không lưu mật khẩu hay mã OTP.</p>
       <label className="model-check">
@@ -215,39 +219,35 @@ export function MemorySection() {
         <StoreCard key={project.id} title={`Dự án «${project.name}»`} note={PROJECT_NOTE} store={project}
                    enabled={state.enabled} save={saveTo(`/v1/memory/project/${encodeURIComponent(project.id)}`)} />
       ))}
-      <div className="memory-skills">
-        <h3>Bài học khi dùng skill</h3>
+      <Fold level={3} title="Bài học khi dùng skill" note={lessons ? `${lessons} bài học` : "Chưa có bài học nào"}>
         <p className="model-small">Điều BK-Agent tự rút ra về cách bạn muốn từng skill làm việc. Dùng ở mọi cuộc trò chuyện sau; xóa mục nào không đúng.</p>
         {(state.skills?.lessons.length ?? 0) === 0 ? <p className="model-small">Chưa có bài học nào.</p> : state.skills!.lessons.map(item => (
-          <StoreCard key={item.skill} title={item.name} note={`Skill ${item.skill}`}
+          <StoreCard inside key={item.skill} title={item.name} note={`Skill ${item.skill}`}
                      store={{ entries: item.entries, usage: item.usage, limit: SKILL_LIMIT }} enabled={state.enabled}
                      save={saveTo(`/v1/memory/skills/${encodeURIComponent(item.skill)}`)} />
         ))}
-      </div>
+      </Fold>
 
-      <div className="memory-dreams">
-        <h3>Nhật ký giấc mơ
+      <Fold level={3} title="Nhật ký giấc mơ" note={state.dreams?.last_run_at ? `Lần gần nhất: ${when(state.dreams.last_run_at)}` : "Chưa mơ lần nào"}>
+        <div className="memory-dream-now">
+          <p className="model-small">Gộp hay xóa ghi chú luôn chờ bạn duyệt ở trên.</p>
           <button type="button" className="mbtn" disabled={!state.enabled || state.dreaming === false}
                   onClick={() => void dreamNow()}>Mơ ngay</button>
-        </h3>
-        <p className="model-small">
-          {state.dreams?.last_run_at ? `Lần gần nhất: ${when(state.dreams.last_run_at)}.` : "Chưa mơ lần nào."} Gộp hay xóa ghi chú luôn chờ bạn duyệt ở trên.
-        </p>
+        </div>
         {state.dreams?.diary ? <div className="memory-diary" aria-label="Nhật ký giấc mơ">{state.dreams.diary}</div> : null}
-      </div>
+      </Fold>
 
       {(state.guardrails?.length ?? 0) > 0 && (
-        <div className="memory-guard">
-          <h3>Guardrails gần đây</h3>
+        <Fold level={3} title="Guardrails gần đây" className="memory-guard" note={`${state.guardrails!.length} lần chặn hoặc lọc`}>
           <p className="model-small">Các lần BK-Agent chặn hoặc lọc nội dung (chỉ ghi loại, không ghi nội dung; mất khi tắt app).</p>
           <ul>
             {state.guardrails!.map(event => (
               <li key={`${event.at}-${event.kind}`}>{when(event.at)} · {guardKind(event.kind)}: {event.categories.map(item => GUARD_CATEGORIES[item] ?? item).join(", ")}</li>
             ))}
           </ul>
-        </div>
+        </Fold>
       )}
       {message && <p role="status" className={busyClass("model-small", message)}>{message}</p>}
-    </section>
+    </Fold>
   );
 }

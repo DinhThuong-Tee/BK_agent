@@ -122,6 +122,14 @@ describe("MemorySection", () => {
     await waitFor(() => expect(calls.at(-1)).toEqual({ url: "/v1/memory/memory", body: { entries: ["n1", "n2", "n3", "n4", "n5", "n6"] } }));
   });
 
+  it("starts closed, and says there that proposals wait", async () => {
+    server();
+    const { container } = render(<MemorySection />);
+    expect(await screen.findByText("1 đề xuất chờ bạn duyệt")).toBeTruthy();
+    expect(container.querySelectorAll("details.fold").length).toBeGreaterThan(3);
+    expect(container.querySelectorAll("details.fold[open]").length).toBe(0);
+  });
+
   it("turns the memory off", async () => {
     const calls = server();
     render(<MemorySection />);
