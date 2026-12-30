@@ -10,10 +10,11 @@ const UPDATES = {
 };
 const COPY = { name: "bk-agent-2026-12-28-090000.zip", made_at: "2026-12-28T09:00:00+07:00", app: "0.1.0", why: "trước khi lên bản 0.2.0", files: 12, mb: 3.4 };
 const DATA = { here: true, folder: "C:\\Users\\sv\\AppData\\Local\\BK-Agent", mb: { yours: 5.2, ollama: 3300, other: 0 }, copies: [COPY] };
+const SOURCE = { version: "0.1.1", corpus: "2026.12.29", commit: "abc1234", committed_at: "2026-12-30T13:20:00+07:00", news: "- Trí nhớ gọn hơn" };
 type Call = { method: string; path: string; body: unknown };
 
 /** The app's answers by path; a function gives the next one. ``refuse``: paths answered with 409 and that sentence. */
-function server(answers: { updates?: object | (() => object); data?: object; about?: object; refuse?: Record<string, string> } = {}) {
+function server(answers: { updates?: object | (() => object); data?: object; about?: object; published?: object; refuse?: Record<string, string> } = {}) {
   const calls: Call[] = [];
   const updates = answers.updates ?? {};
   vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
@@ -22,6 +23,8 @@ function server(answers: { updates?: object | (() => object); data?: object; abo
     const refused = answers.refuse?.[path];
     if (refused) return new Response(JSON.stringify({ detail: refused }), { status: 409 });
     if (path === "/v1/app") return new Response(JSON.stringify({ ...ABOUT, ...answers.about }));
+    if (path === "/v1/app/source") return new Response(JSON.stringify(SOURCE));
+    if (path === "/v1/app/source/check") return new Response(JSON.stringify(answers.published ?? { version: "0.1.1", newer: false, notes: "" }));
     if (path === "/v1/checkup") return new Response("[]");
     if (path.startsWith("/v1/updates")) return new Response(JSON.stringify({ ...UPDATES, ...(typeof updates === "function" ? updates() : updates) }));
     if (path === "/v1/data/upload") return new Response(JSON.stringify({ ...COPY, name: "tu-tep.zip" }));
@@ -80,13 +83,26 @@ describe("«Phiên bản»", () => {
     expect(await screen.findByText(/đã hơn 6 tháng/)).toBeTruthy();
   });
 
-  it("has no update buttons in a copy run from the repo", async () => {
+  it("shows the version of a copy run from the repo, which does not update itself", async () => {
     server({ updates: { here: false }, about: { packaged: false, version: null }, data: { here: false } });
     render(<AppPage />);
     expect(await screen.findByText(/chạy từ mã nguồn nên không tự cập nhật/)).toBeTruthy();
     expect(await screen.findByText(/Xuất, khôi phục và xóa hết chỉ có ở bản đã cài/)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Kiểm tra bản mới" })).toBeNull();
+    expect(await screen.findByText("abc1234")).toBeTruthy();
+    expect(screen.getByText("Trí nhớ gọn hơn")).toBeTruthy();
+    expect(screen.queryByRole("checkbox", { name: "Tự cập nhật" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Xóa hết dữ liệu" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra bản mới" }));
+    expect(await screen.findByText("Mới nhất")).toBeTruthy();
+  });
+
+  it("tells a copy run from the repo what to run when a newer version is published", async () => {
+    server({ updates: { here: false }, about: { packaged: false, version: null }, published: { version: "0.2.0", newer: true, notes: "- Sửa lịch" } });
+    render(<AppPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Kiểm tra bản mới" }));
+    expect(await screen.findByText("Có bản 0.2.0")).toBeTruthy();
+    expect(screen.getByText("Sửa lịch")).toBeTruthy();
+    expect(screen.getByText("git pull --ff-only github main")).toBeTruthy();
   });
 });
 

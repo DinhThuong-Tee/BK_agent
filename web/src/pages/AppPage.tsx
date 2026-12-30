@@ -11,6 +11,8 @@ import { DataCard } from "./DataCard";
 import { closing, reopened } from "./reopen";
 
 type Updates = components["schemas"]["Updates"];
+type SourceCopy = components["schemas"]["SourceCopy"];
+type Published = components["schemas"]["Published"];
 const BUSY = new Set<Updates["phase"]>(["checking", "downloading", "waiting", "installing"]);
 const OLD_AFTER_DAYS = 183;
 
@@ -70,17 +72,62 @@ function Progress({ state }: { state: Updates }) {
   );
 }
 
+/** The app run from the repo (app/core/source_copy.py): its version and commit, and whether a newer one is published. It never
+ *  replaces its own code, so a newer version comes with the command to run. */
+function SourceCard() {
+  const [copy, setCopy] = useState<SourceCopy | null>(null);
+  const [published, setPublished] = useState<Published | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { api<SourceCopy>("/v1/app/source").then(setCopy).catch((cause: Error) => setError(cause.message)); }, []);
+  const check = () => {
+    setBusy(true);
+    setError("");
+    setPublished(null);
+    api<Published>("/v1/app/source/check", json({})).then(setPublished).catch((cause: Error) => setError(cause.message)).finally(() => setBusy(false));
+  };
+  return (
+    <section className="model-card app-card" aria-labelledby="version-title">
+      <header>
+        <h2 id="version-title">Phiên bản</h2>
+        <span className={`model-pill${published ? (published.newer ? " todo" : " ok") : ""}`}>
+          {published ? (published.newer ? `Có bản ${published.version}` : "Mới nhất") : "Chạy từ mã nguồn"}</span>
+      </header>
+      {copy && (
+        <dl className="choice-facts">
+          <dt>BK-Agent</dt><dd>{copy.version ?? "không rõ"}</dd>
+          {copy.commit && <><dt>Mã nguồn</dt><dd>commit <code>{copy.commit}</code>
+            {copy.committed_at && <span className="app-aside">{time(copy.committed_at)}</span>}</dd></>}
+          {copy.corpus && <><dt>Quy chế</dt><dd>{shown(copy.corpus)}</dd></>}
+          {published && <><dt>Bản đã phát hành</dt><dd>{published.version}</dd></>}
+        </dl>
+      )}
+      {published?.newer && (
+        <div className="app-ready">
+          <p>Đã có bản {published.version}.</p>
+          {published.notes && <Notes text={published.notes} />}
+          <p className="model-small">Thoát hẳn app, chạy <code>git pull --ff-only github main</code> trong thư mục mã nguồn, build lại giao diện rồi mở app.</p>
+        </div>
+      )}
+      {error && <p className="model-small model-error" role="alert">{error}</p>}
+      <button type="button" className="mbtn" disabled={busy} onClick={check}>{busy ? <span className="shimmer">Đang kiểm tra…</span> : "Kiểm tra bản mới"}</button>
+      {copy?.news && <details className="app-news"><summary>Có gì mới ở bản {copy.version}</summary><Notes text={copy.news} /></details>}
+      <p className="model-small">BK-Agent đang chạy từ mã nguồn nên không tự cập nhật. Công tắc «Tự cập nhật» chỉ có ở bản cài bằng bộ cài đặt.</p>
+    </section>
+  );
+}
+
 function VersionCard({ pollMs, now = new Date() }: { pollMs: number; now?: Date }) {
   const about = useAbout();
   const { state, error, call } = useUpdates(pollMs);
   const [closed, setClosed] = useState("");
   if (!about || !state) return error ? <p className="model-small model-error" role="alert">{error}</p> : null;
+  if (!about.packaged) return <SourceCard />;
   if (!state.here) {
     return (
       <section className="model-card" aria-labelledby="version-title">
         <h2 id="version-title">Phiên bản</h2>
-        <p className="model-small">{about.packaged ? `BK-Agent ${about.version}. Bản này không có nơi tải bản mới.`
-          : "BK-Agent đang chạy từ mã nguồn nên không tự cập nhật."}</p>
+        <p className="model-small">BK-Agent {about.version}. Bản này không có nơi tải bản mới.</p>
       </section>
     );
   }

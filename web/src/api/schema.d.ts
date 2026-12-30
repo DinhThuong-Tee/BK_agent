@@ -488,6 +488,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/app/source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Source Copy */
+        get: operations["source_copy_v1_app_source_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/app/source/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check */
+        post: operations["check_v1_app_source_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/checkup": {
         parameters: {
             query?: never;
@@ -1888,7 +1922,7 @@ export interface paths {
         put?: never;
         /**
          * BK-Agent: school_week
-         * @description Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày nghỉ trong tuần đó, theo kế hoạch năm học chính thức.
+         * @description Tra một ngày là tuần thứ mấy của năm học HUST (tuần ghi trong thời khóa biểu, như «Tuần 2-9,11-18») và các ngày nghỉ lễ, nghỉ Tết từ ngày đó tới hết năm học, theo kế hoạch năm học chính thức.
          */
         post: operations["tool_core_school_week"];
         delete?: never;
@@ -3891,6 +3925,15 @@ export interface components {
             /** Student Notes */
             student_notes?: string | null;
         };
+        /** Published */
+        Published: {
+            /** Version */
+            version: string;
+            /** Newer */
+            newer: boolean;
+            /** Notes */
+            notes: string;
+        };
         /**
          * QuestionAnswer
          * @description The student's answer to one question: ``value`` (an option label, labels, text, a number or yes/no) and/or
@@ -4273,6 +4316,19 @@ export interface components {
         SkillEnabled: {
             /** Enabled */
             enabled: boolean;
+        };
+        /** SourceCopy */
+        SourceCopy: {
+            /** Version */
+            version: string | null;
+            /** Corpus */
+            corpus: string | null;
+            /** Commit */
+            commit: string | null;
+            /** Committed At */
+            committed_at: string | null;
+            /** News */
+            news: string;
         };
         /** SourceDocument */
         SourceDocument: {
@@ -5322,6 +5378,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    source_copy_v1_app_source_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceCopy"];
+                };
+            };
+        };
+    };
+    check_v1_app_source_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Published"];
                 };
             };
         };

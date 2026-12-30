@@ -29,6 +29,7 @@ GET /settings/models
 GET /settings/personal
 GET /skills
 GET /v1/app
+GET /v1/app/source
 GET /v1/calendar/classes.ics
 GET /v1/chat/sessions
 GET /v1/chat/sessions/{session_id}/messages
@@ -80,6 +81,7 @@ PATCH /v1/skills/{skill_id}
 POST /mcp/{name}
 POST /retrieval
 POST /v1/app/reopen
+POST /v1/app/source/check
 POST /v1/app/welcomed
 POST /v1/chat
 POST /v1/chat/attachments
