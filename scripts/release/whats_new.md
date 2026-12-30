@@ -11,7 +11,8 @@ Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: h�
 - CPA có nhiều chữ số thập phân được làm tròn theo quy chế trước khi xếp loại.
 - Chưa nối Google Calendar thì thẻ lịch có sẵn nút để nối.
 - Xếp lớp: khi mọi lớp đã đóng đăng ký, app nói rõ thay vì hiện thẻ trống.
-- Trí nhớ: các đề xuất cho cùng một bài học được gộp lại để bạn chọn một.
+- Trí nhớ: ghi chú đầy thì app bỏ ghi chú cũ nhất về việc đã làm để ghi tiếp, không ngừng ghi như trước. Ghi chú mới nhất nằm trên cùng, và các đề xuất cho cùng một bài học được gộp lại để bạn chọn một.
+- Trang Cá nhân hóa gọn hơn: các phần dài đóng sẵn, bấm vào thì mở.
 
 ## 0.1.0
 
