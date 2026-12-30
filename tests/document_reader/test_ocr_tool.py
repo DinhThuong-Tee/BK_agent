@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import io
+import json
+import re
 import zipfile
 
 import pytest
@@ -66,3 +68,17 @@ def test_the_pinned_package_is_the_one_the_script_builds(tmp_path):
 
     size, digest = packing.build(target=tmp_path / ocr_tool.NAME)
     assert (packing.NAME, size, digest) == (ocr_tool.NAME, ocr_tool.REMOTE.size, ocr_tool.REMOTE.sha256)
+
+
+def test_every_packed_library_has_its_licence_and_source():
+    """The package is passed on under the GPL: each licence text it names is there, and each source archive is pinned."""
+    from scripts.release import ocr_sources, ocr_tool as packing
+
+    notice = (packing.LICENCES / "THIRD-PARTY.txt").read_text(encoding="utf-8")
+    texts = {path.name for path in packing.LICENCES.iterdir()}
+    named = set(re.findall(r"[\w.-]+-(?:LICENSE|COPYING|README|notice)[\w.-]*?\.(?:txt|md)", notice))
+    assert named and named <= texts
+    pinned = json.loads(ocr_sources.MANIFEST.read_text(encoding="utf-8"))
+    assert len(pinned) == 28 and all(entry["url"].startswith("https://") and len(entry["sha256"]) == 64 for entry in pinned)
+    if (SOURCE / "tesseract.exe").is_file():
+        assert all(path.name in notice for path in packing.needed(SOURCE) if path.suffix in (".dll", ".exe"))

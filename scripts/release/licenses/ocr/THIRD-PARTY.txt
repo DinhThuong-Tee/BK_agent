@@ -1,0 +1,54 @@
+Công cụ đọc ảnh của BK-Agent
+============================
+
+Tesseract OCR cùng các thư viện đi kèm, không sửa đổi. Đây là một chương trình riêng, BK-Agent chỉ gọi nó như một
+lệnh trên máy.
+
+Vì gói có JBIG-KIT (libjbig-0.dll, GPL phiên bản 2 hoặc bản sau), cả gói này được phát hành lại theo GNU GPL
+phiên bản 3 (GPL-3.0.txt). Từng thành phần vẫn giữ giấy phép riêng ghi dưới đây; văn bản nằm cạnh tệp này.
+
+This package is distributed as a whole under the GNU GPL version 3; each component keeps its own licence.
+
+Mã nguồn
+--------
+Mã nguồn đúng phiên bản của mọi thành phần nằm trong tệp tesseract-5.5.3-vie-source.zip, đăng cùng chỗ và miễn phí:
+https://github.com/DinhThuong-Tee/BK_agent/releases/tag/cong-cu
+
+Thành phần (tệp · phiên bản · giấy phép)
+----------------------------------------
+tesseract.exe, libtesseract-5.dll · Tesseract 5.5.3.20260724, UB Mannheim · Apache-2.0 (LICENSE)
+tessdata/vie, eng · tessdata_fast · Apache-2.0 (LICENSE)
+libLerc.dll · Lerc 4.1.1 · Apache-2.0 (lerc-LICENSE.txt)
+libarchive-13.dll · libarchive 3.8.8 · BSD-2-Clause (libarchive-LICENSE.txt)
+libb2-1.dll · libb2 0.98.1 · CC0 (libb2-LICENSE.txt)
+libbrotlicommon.dll, libbrotlidec.dll · Brotli 1.2.0 · MIT (brotli-LICENSE.txt)
+libbz2-1.dll · bzip2 1.0.8 · giấy phép bzip2 (bzip2-LICENSE.txt)
+libcurl-4.dll · curl 8.21.0 · curl/MIT (curl-LICENSE.txt)
+libdeflate.dll · libdeflate 1.25 · MIT (libdeflate-COPYING.txt)
+libexpat-1.dll · Expat 2.8.2 · MIT (expat-COPYING.txt)
+libgif-7.dll · giflib 6.1.3 · MIT (giflib-COPYING.txt)
+libiconv-2.dll · GNU libiconv 1.19 · LGPL-2.1-or-later (libiconv-COPYING.LIB.txt)
+libidn2-0.dll · libidn2 2.3.8 · LGPL-3.0-or-later hoặc GPL-2.0-or-later (libidn2-*.txt)
+libintl-8.dll · GNU gettext 1.0 · LGPL-2.1-or-later (gettext-runtime-COPYING.LIB.txt)
+libjbig-0.dll · JBIG-KIT 2.1, © Markus Kuhn · GPL-2.0-or-later (jbigkit-notice.txt, jbigkit-COPYING.txt)
+libjpeg-8.dll · libjpeg-turbo 3.2.0 · IJG và BSD-3-Clause (libjpeg-turbo-*)
+libleptonica-6.dll · Leptonica 1.87.0 · BSD-2-Clause (leptonica-LICENSE.txt)
+liblz4.dll · LZ4 1.10.0 · BSD-2-Clause (lz4-LICENSE.txt)
+liblzma-5.dll · XZ Utils 5.8.3 · 0BSD (xz-COPYING.txt, xz-COPYING.0BSD.txt)
+libopenjp2-7.dll · OpenJPEG 2.5.4 · BSD-2-Clause (openjpeg-LICENSE.txt)
+libpng16-16.dll · libpng 1.6.58 · libpng (libpng-LICENSE.txt)
+libpsl-5.dll · libpsl 0.21.5 · MIT (libpsl-COPYING.txt)
+libsharpyuv-0.dll, libwebp-7.dll, libwebpmux-3.dll · libwebp 1.6.0 · BSD-3-Clause (libwebp-COPYING.txt)
+libssh2-1.dll · libssh2 1.11.1 · BSD-3-Clause (libssh2-LICENSE.txt)
+libtiff-6.dll · libtiff 4.7.2 · libtiff (libtiff-LICENSE.md)
+libunistring-5.dll · GNU libunistring 1.4.2 · LGPL-3.0-or-later hoặc GPL-3.0-or-later (libunistring-*.txt)
+libwinpthread-1.dll · winpthreads (mingw-w64) · MIT và BSD (libwinpthread-COPYING.txt)
+libzstd.dll · Zstandard 1.5.7 · BSD-3-Clause (zstd-LICENSE.txt)
+zlib1.dll · zlib 1.3.2 · Zlib (zlib-LICENSE.txt)
+libgcc_s_seh-1.dll, libstdc++-6.dll · GCC 14 (mingw-w64, Debian) · GPL-3.0 kèm GCC Runtime Library Exception
+    (GPL-3.0.txt, gcc-COPYING.RUNTIME.txt); mã nguồn: https://sources.debian.org/src/gcc-14/
+
+Trừ tesseract, dữ liệu ngôn ngữ và hai thư viện GCC, các .dll lấy nguyên từ gói MSYS2 (https://packages.msys2.org).
+Bản dựng Windows của Tesseract: https://github.com/UB-Mannheim/tesseract/wiki
+
+This software is based in part on the work of the Independent JPEG Group.

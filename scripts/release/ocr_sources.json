@@ -1,0 +1,170 @@
+[
+ {
+  "name": "mingw-w64-brotli-1.2.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-brotli-1.2.0-1.src.tar.zst",
+  "size": 644113,
+  "sha256": "2f0f93875aac21990d20f1eaf0ad8b970eb6f186c663c77ae47aaaf9e5711fcf"
+ },
+ {
+  "name": "mingw-w64-bzip2-1.0.8-3.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-bzip2-1.0.8-3.src.tar.zst",
+  "size": 818786,
+  "sha256": "b818b3d164cd409b1fd883e3ecc056c5bc4d6cad408e871f2781bc11faf5a413"
+ },
+ {
+  "name": "mingw-w64-curl-8.21.0-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-curl-8.21.0-2.src.tar.zst",
+  "size": 2892112,
+  "sha256": "1f393077535ab17389e1fec0a685f83bff3e8fcae0e11d8fc40df227881d704c"
+ },
+ {
+  "name": "mingw-w64-expat-2.8.2-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-expat-2.8.2-1.src.tar.zst",
+  "size": 518070,
+  "sha256": "e81ebe8069473b2ca011a01bdb95ab01a58b46395d37f9af3e74d9bd1b2648ea"
+ },
+ {
+  "name": "mingw-w64-gettext-1.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+  "size": 10267655,
+  "sha256": "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e"
+ },
+ {
+  "name": "mingw-w64-giflib-6.1.3-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-giflib-6.1.3-1.src.tar.zst",
+  "size": 470866,
+  "sha256": "7c41b8653d50671d511eb7ee455e219b1997de7b126ce4874eb3f47ae414aea6"
+ },
+ {
+  "name": "mingw-w64-jbigkit-2.1-5.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-jbigkit-2.1-5.src.tar.zst",
+  "size": 443510,
+  "sha256": "402e264e13ffd10424d3217e83076d9e1e3ab0db16303a33d42a4bd4cda4088b"
+ },
+ {
+  "name": "mingw-w64-leptonica-1.87.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-leptonica-1.87.0-1.src.tar.zst",
+  "size": 13713270,
+  "sha256": "956dd40b8213863ec55fe7a6a36bd501782f315306c5dae1cad8abc405979b7c"
+ },
+ {
+  "name": "mingw-w64-lerc-4.1.1-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-lerc-4.1.1-1.src.tar.zst",
+  "size": 4056783,
+  "sha256": "697824f8dba0b297949b294d7f850a21dfa817802cf91f3a73b6192a7c234f46"
+ },
+ {
+  "name": "mingw-w64-libarchive-3.8.8-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libarchive-3.8.8-2.src.tar.zst",
+  "size": 6572377,
+  "sha256": "e1874222820a00e0d008bc1f04decec7d098c67f8c15d891b8dd5461f5ea259a"
+ },
+ {
+  "name": "mingw-w64-libb2-0.98.1-3.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libb2-0.98.1-3.src.tar.zst",
+  "size": 538092,
+  "sha256": "2069710882bfe0b70872b32c558af9895a37f742a11e0cb15f80dd7eedaf5717"
+ },
+ {
+  "name": "mingw-w64-libdeflate-1.25-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libdeflate-1.25-1.src.tar.zst",
+  "size": 199257,
+  "sha256": "53b756599ad6e44975bfe3224475a395e6b1c1c22783ae1216c5553fbfb8d746"
+ },
+ {
+  "name": "mingw-w64-libiconv-1.19-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19-1.src.tar.zst",
+  "size": 5131029,
+  "sha256": "74428280c17094da5b702c29b2e1a0abae59556ea5dfdd65705cc8ccc1e000fb"
+ },
+ {
+  "name": "mingw-w64-libidn2-2.3.8-4.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-4.src.tar.zst",
+  "size": 2147337,
+  "sha256": "cd83e8514fbeb6a4499299b88691b9b9ecc3114cca1e2be4f6c54aab6ae9ddd0"
+ },
+ {
+  "name": "mingw-w64-libjpeg-turbo-3.2.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libjpeg-turbo-3.2.0-1.src.tar.zst",
+  "size": 2536411,
+  "sha256": "98bfbef730e79ca74c88842eb27730db11429dbae4d95e0f5d7859e316026a74"
+ },
+ {
+  "name": "mingw-w64-libpng-1.6.58-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libpng-1.6.58-1.src.tar.zst",
+  "size": 1081411,
+  "sha256": "9e985fc4cef509ec689f982dc6a948e9a8ee5184db25d65e9dd4c21872092348"
+ },
+ {
+  "name": "mingw-w64-libpsl-0.21.5-3.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libpsl-0.21.5-3.src.tar.zst",
+  "size": 6829368,
+  "sha256": "102b4ab4c60322162e808c5c81f545438c346c659e8fb63e0851066f07a0e76b"
+ },
+ {
+  "name": "mingw-w64-libssh2-1.11.1-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libssh2-1.11.1-2.src.tar.zst",
+  "size": 1094498,
+  "sha256": "bb78f8354441190221ece18a96c09f631fe02648f5dd7d1e247ae8d00a9fea5f"
+ },
+ {
+  "name": "mingw-w64-libtiff-4.7.2-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libtiff-4.7.2-1.src.tar.zst",
+  "size": 4077229,
+  "sha256": "11f3bdc23a154a5cea2f8fffeab3e2a118bd773d2769e1dcea926ff02f2cf3e2"
+ },
+ {
+  "name": "mingw-w64-libunistring-1.4.2-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.4.2-1.src.tar.zst",
+  "size": 4770800,
+  "sha256": "a5bafb360d5c13c5c52ef071d5a8288ce2345346b902f20ed6e9322766ec60eb"
+ },
+ {
+  "name": "mingw-w64-libwebp-1.6.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libwebp-1.6.0-1.src.tar.zst",
+  "size": 2589761,
+  "sha256": "c8c63f98e018a7595d22e8a3e65b7caf83345fed666866a6e67d153b16f48141"
+ },
+ {
+  "name": "mingw-w64-lz4-1.10.0-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-lz4-1.10.0-1.src.tar.zst",
+  "size": 387730,
+  "sha256": "d5cccad7b20a3e5d0cd59ebb6abb0819e8fe21c1cda4c2427161bbd416e9c08d"
+ },
+ {
+  "name": "mingw-w64-openjpeg2-2.5.4-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-openjpeg2-2.5.4-2.src.tar.zst",
+  "size": 2156125,
+  "sha256": "88be024421b79a557ea9cc94932806f5daddcae5d917895d81ac974df7f38b24"
+ },
+ {
+  "name": "mingw-w64-winpthreads-14.0.0.r220.gd999af622-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r220.gd999af622-1.src.tar.zst",
+  "size": 52471595,
+  "sha256": "9743facee4a25c6bb44e856ed8182f7e4c652812481656e68aa57b9070992451"
+ },
+ {
+  "name": "mingw-w64-xz-5.8.3-1.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-xz-5.8.3-1.src.tar.zst",
+  "size": 1550386,
+  "sha256": "a6096b17f7144d3ec4a35f70ebdc0819df0f6ed331f53b04d2a4452d5b66ed55"
+ },
+ {
+  "name": "mingw-w64-zlib-1.3.2-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.3.2-2.src.tar.zst",
+  "size": 1326375,
+  "sha256": "eef69dea52357e01b272d6fd6dc4d7c0773f71260cb7bcde6047c8c383518db3"
+ },
+ {
+  "name": "mingw-w64-zstd-1.5.7-2.src.tar.zst",
+  "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zstd-1.5.7-2.src.tar.zst",
+  "size": 2402010,
+  "sha256": "306797282df799e95d550e6d0bb4b0a7b848027b8e13893a24236e060837c217"
+ },
+ {
+  "name": "tesseract-5.5.3.20260724.tar.gz",
+  "url": "https://github.com/UB-Mannheim/tesseract/archive/refs/tags/v5.5.3.20260724.tar.gz",
+  "size": 1917160,
+  "sha256": "d8c2e55a5a5a43d19488c858aa506c5aee154d1a7fa631085155248354d791e5"
+ }
+]

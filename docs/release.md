@@ -276,9 +276,16 @@ Nút «Tải công cụ đọc ảnh» (`app/skill_runtime/document_reader/ocr_t
 
 1. `.\.venv\Scripts\python.exe -X utf8 -m scripts.release.ocr_tool` dựng `.release/publish/cong-cu/tesseract-5.5.3-vie.zip`
    từ `.tools/Tesseract` và in dung lượng, SHA-256 (cùng đầu vào thì cùng từng byte).
-2. Rà giấy phép: trong gói có `LICENSE` (Tesseract, Apache 2.0) và `THIRD-PARTY.txt` liệt kê các thư viện; chưa kèm văn bản
-   giấy phép của từng thư viện.
-3. Chủ dự án tạo release tag `cong-cu` trên repo `BK_agent` và tải tệp lên. Chưa đăng thì nút báo nơi tải không còn tệp.
+2. `.\.venv\Scripts\python.exe -X utf8 -m scripts.release.ocr_sources` tải mã nguồn đã ghim trong
+   `scripts/release/ocr_sources.json` và dựng `tesseract-5.5.3-vie-source.zip` cùng thư mục (khoảng 134 MB).
+3. Chủ dự án tạo release tag `cong-cu` trên repo `BK_agent` và tải **cả hai tệp** lên. Chưa đăng thì nút báo nơi tải không
+   còn tệp.
 
-Đổi bản Tesseract thì đổi tên tệp, `NAME`, dung lượng và SHA-256 trong `ocr_tool.py`; tệp cũ để nguyên trên release cho
+Giấy phép (rà ngày 2026-12-30): `libjbig-0.dll` (JBIG-KIT, GPL-2.0 hoặc bản sau; `libtiff` cần nó) nên cả gói công cụ được
+phát hành lại theo GPL-3.0. BK-Agent chỉ gọi nó như một chương trình riêng nên không bị ràng buộc theo. Văn bản giấy phép
+và `THIRD-PARTY.txt` ở `scripts/release/licenses/ocr/`, được đóng vào gói. Nghĩa vụ kèm theo: **chừng nào tệp công cụ còn
+tải được thì tệp mã nguồn cũng phải còn ở cùng release.** `libgcc`/`libstdc++` theo GCC Runtime Library Exception, mã nguồn
+dẫn sang Debian. Đây là việc đối chiếu kỹ thuật, không phải ý kiến của luật sư.
+
+Đổi bản Tesseract thì phải rà lại giấy phép và mã nguồn (`licenses/ocr/`, `ocr_sources.json`), đổi tên tệp, `NAME`, dung lượng và SHA-256 trong `ocr_tool.py`; tệp cũ để nguyên trên release cho
 các bản app cũ. `tests/document_reader/test_ocr_tool.py` kiểm gói dựng ra khớp với số ghim.

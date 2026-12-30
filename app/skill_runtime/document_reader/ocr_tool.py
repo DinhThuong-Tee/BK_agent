@@ -27,8 +27,8 @@ from mcp_servers.services.document_reader import ocr
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1/ocr-tool", tags=["documents"])
 NAME = "tesseract-5.5.3-vie.zip"
-REMOTE = Remote(f"https://github.com/DinhThuong-Tee/BK_agent/releases/download/cong-cu/{NAME}", 19_855_838,
-                "06a6ab53c587ac3a86eba7fd7ed51d02f8d546c2ee312879414ff6faee373221")
+REMOTE = Remote(f"https://github.com/DinhThuong-Tee/BK_agent/releases/download/cong-cu/{NAME}", 19_959_820,
+                "c50841454923a8988e2c1c76d277301b354e785babb6bbdea5f86c00a1b6a5ec")
 UNPACKED_BYTES = 80 * MB
 WANTED = "ocr.wanted"
 

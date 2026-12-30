@@ -19,15 +19,8 @@ NAME = "tesseract-5.5.3-vie.zip"
 TARGET = ROOT / ".release" / "publish" / "cong-cu" / NAME
 LANGUAGES = ("vie", "eng")
 STAMP = (2026, 12, 30, 0, 0, 0)
-NOTICE = """Công cụ đọc ảnh của BK-Agent: Tesseract OCR và các thư viện đi cùng, không sửa đổi.
-
-Tesseract OCR: Apache License 2.0 (xem LICENSE), https://github.com/tesseract-ocr/tesseract
-Dữ liệu ngôn ngữ vie, eng: Apache License 2.0, https://github.com/tesseract-ocr/tessdata_fast
-Bản dựng cho Windows: UB Mannheim, https://github.com/UB-Mannheim/tesseract/wiki
-
-Mỗi thư viện .dll giữ giấy phép của dự án làm ra nó; mã nguồn và giấy phép có ở https://packages.msys2.org :
-{libraries}
-"""
+# THIRD-PARTY.txt and the licence texts, as reviewed: a new Tesseract needs them looked at again (docs/release.md).
+LICENCES = Path(__file__).with_name("licenses") / "ocr"
 
 
 def imports(path: Path) -> list[str]:
@@ -73,9 +66,9 @@ def needed(folder: Path) -> list[Path]:
 
 def build(source: Path = SOURCE, target: Path = TARGET) -> tuple[int, str]:
     files = needed(source)
-    libraries = "\n".join(path.name for path in files if path.suffix == ".dll")
     entries = [(("LICENSE" if path.name == "LICENSE" else path.relative_to(source).as_posix()), path.read_bytes()) for path in files]
-    entries.append(("THIRD-PARTY.txt", NOTICE.format(libraries=libraries).encode("utf-8")))
+    # LF whatever the checkout made of them: the same input gives the same bytes
+    entries.extend((path.name, path.read_bytes().replace(b"\r\n", b"\n")) for path in sorted(LICENCES.iterdir()))
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w") as package:
         for name, data in entries:
