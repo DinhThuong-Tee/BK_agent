@@ -1,10 +1,10 @@
 {
   "app": {
-    "version": "0.1.0",
-    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.0/BK-Agent-Setup-0.1.0.exe",
-    "size": 110238494,
-    "sha256": "8dcf77cea53d9c9c30a1ed4ab66d98a98dd61a0dca2658c6f9f98e2382b4fd02",
-    "notes": "- Bản thử đầu tiên: hỏi quy chế kèm nguồn, đọc thời khóa biểu và điểm từ QLĐT, nhắc lịch qua Google Calendar, soạn đơn và mail.\n- Chạy với model AI bạn chọn. Key và dữ liệu lưu trên máy của bạn; khi trả lời, app gửi câu hỏi và phần dữ liệu liên quan tới dịch vụ AI đó.\n- Gemini, DeepSeek và OpenRouter không nhận lịch Google của bạn, trừ khi bạn cho phép ở Cài đặt model → Nâng cao.\n- Đọc và sửa tệp chữ trong một thư mục bạn chọn: mỗi thay đổi đều hiện ra để bạn duyệt và hoàn tác được.\n- Chỉ cửa sổ BK-Agent xem được dữ liệu của bạn; trình duyệt và chương trình khác không vào được.\n- Tự cập nhật, sao lưu dữ liệu và kiểm tra máy ở Cài đặt → «Ứng dụng».",
+    "version": "0.1.1",
+    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.1/BK-Agent-Setup-0.1.1.exe",
+    "size": 110351285,
+    "sha256": "43f6e00f43fd30c9ea4edada1ad98c5e28399595a897f165ec1d111b158ee550",
+    "notes": "- Tệp trên máy: bật một công tắc trong Cài đặt là app tìm và đọc được tài liệu trên cả máy. Công tắc mặc định tắt và thay cho việc chọn một thư mục ở bản trước.\n- Nhờ app sửa tệp Word, PowerPoint, Excel, PDF hay tệp chữ: app làm một bản sửa riêng, bạn xem ngay trong app rồi bấm «Tải về». Tệp gốc giữ nguyên.\n- Đổi tên, chuyển và xóa tệp, đổi tên và chuyển cả thư mục: app hiện từng mục để bạn duyệt trước, và bạn hoàn tác được.\n- Nói điểm một môn, học phần tiên quyết hay số tín chỉ tối đa của bạn ngay trong lúc trò chuyện: app soạn sẵn để bạn duyệt rồi lưu vào hồ sơ học tập.\n- CPA có nhiều chữ số thập phân được làm tròn theo quy chế trước khi xếp loại.\n- Chưa nối Google Calendar thì thẻ lịch có sẵn nút để nối.\n- Xếp lớp: khi mọi lớp đã đóng đăng ký, app nói rõ thay vì hiện thẻ trống.\n- Trí nhớ: ghi chú đầy thì app bỏ ghi chú cũ nhất về việc đã làm để ghi tiếp, không ngừng ghi như trước. Ghi chú mới nhất nằm trên cùng, và các đề xuất cho cùng một bài học được gộp lại để bạn chọn một.\n- Trang Cá nhân hóa gọn hơn: các phần dài đóng sẵn, bấm vào thì mở.",
     "needs_app": "0"
   },
   "corpus": null
