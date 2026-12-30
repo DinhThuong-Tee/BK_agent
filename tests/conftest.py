@@ -30,6 +30,7 @@ os.environ["MEMORY_BACKGROUND"] = "false"
 # The agent finding MCP servers changes the prompt (the golden is the measured one) and asks a public registry; its own
 # tests turn it on with a fake one (tests/agent/test_mcp_discovery.py).
 os.environ["MCP_DISCOVERY"] = "false"
+os.environ["SCHOOL_UPDATES_AUTO"] = "false"  # no daily fetch of the school's websites
 
 import pytest
 

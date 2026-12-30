@@ -25,6 +25,7 @@ from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
 from app.core.links import source_links
+from app.skill_runtime.student_qa.school_updates.store import USER_MARKER, USER_NAME
 from app.skill_runtime.student_qa.links import page_links, public_wording, repair_links, restore_links, streamable
 from app.skill_runtime.student_qa.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
                                                           EXTERNAL_NAME, FALLBACK_REASON, GRAPH_HEADER)
@@ -300,6 +301,8 @@ NGỮ CẢNH:
             title = f"**{match['section'].strip()}**"
             if match["source"] == ARCHIVE_NAME:
                 title += " (tài liệu tổng hợp tham khảo, chưa đối chiếu với văn bản gốc)"
+            elif match["source"] == USER_NAME:
+                title += " (văn bản bạn tự thêm, chưa đối chiếu)"
             elif match["source"] == EXTERNAL_NAME:
                 title += " (tham khảo ngoài website chính thức của Trường, chưa đối chiếu)"
             if match["page"]:
@@ -332,7 +335,7 @@ NGỮ CẢNH:
         if match is None:
             return None
         source, section, page = match["source"], match["section"], match["page"]
-        marker = {ARCHIVE_NAME: ARCHIVE_MARKER, EXTERNAL_NAME: EXTERNAL_MARKER}.get(source)
+        marker = {ARCHIVE_NAME: ARCHIVE_MARKER, EXTERNAL_NAME: EXTERNAL_MARKER, USER_NAME: USER_MARKER}.get(source)
         for citation in citations:
             if citation.section != section:
                 continue

@@ -12,6 +12,7 @@ const McpPage = lazy(() => import("./mcp/McpPage").then(m => ({ default: m.McpPa
 const ConnectionsPage = lazy(() => import("./pages/ConnectionsPage").then(m => ({ default: m.ConnectionsPage })));
 const GoogleSetupPage = lazy(() => import("./pages/GoogleSetupPage").then(m => ({ default: m.GoogleSetupPage })));
 const ModelSettingsPage = lazy(() => import("./pages/ModelSettingsPage").then(m => ({ default: m.ModelSettingsPage })));
+const SchoolUpdatesPage = lazy(() => import("./pages/SchoolUpdatesPage").then(m => ({ default: m.SchoolUpdatesPage })));
 const AppPage = lazy(() => import("./pages/AppPage").then(m => ({ default: m.AppPage })));
 const PersonalizationPage = lazy(() => import("./pages/PersonalizationPage").then(m => ({ default: m.PersonalizationPage })));
 const FilesPage = lazy(() => import("./pages/FilesPage").then(m => ({ default: m.FilesPage })));
@@ -57,6 +58,7 @@ function Pages() {
         <Route path="/settings/personal" element={<PersonalizationPage />} />
         <Route path="/settings/app" element={<AppPage />} />
         <Route path="/settings/files" element={<FilesPage />} />
+        <Route path="/settings/school" element={<SchoolUpdatesPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:projectId" element={<ProjectHomePage />} />
         <Route path="*" element={<NotFound />} />

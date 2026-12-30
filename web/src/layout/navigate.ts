@@ -5,7 +5,7 @@ type Navigator = (to: string) => void;
 let navigator: Navigator | null = null;
 
 /** The pages of App.tsx; any other path of this origin (/v1/…, /docs, a file) loads as before. */
-const PAGES = /^\/(?:|welcome|skills|mcp|connections(?:\/google)?|settings\/(?:models|personal|files)|projects(?:\/[^/]+)?)\/?$/;
+const PAGES = /^\/(?:|welcome|skills|mcp|connections(?:\/google)?|settings\/(?:models|personal|files|school)|projects(?:\/[^/]+)?)\/?$/;
 
 /** "/projects?edit=1" when ``href`` is a page of this app, else null. */
 export function appPage(href: string, origin = window.location.origin): string | null {

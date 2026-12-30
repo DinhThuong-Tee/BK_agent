@@ -21,6 +21,7 @@ from app.core.settings import settings
 from app.skill_runtime.student_qa.regulations.retrieval import LinearGraphRetriever
 from app.skill_runtime.student_qa.regulations.source_anchor import locate
 from app.skill_runtime.student_qa.regulations.source_labels import label
+from app.skill_runtime.student_qa.school_updates import store as own_documents
 
 router = APIRouter(tags=["retrieval"])
 MAX_PASSAGES = 120  # around the cited one: a programme bundle has hundreds
@@ -53,6 +54,9 @@ class SourceDocument(BaseModel):
 def _corpus_file(name: str, input_dir: Path) -> Path:
     if not _FILE.match(name):
         raise HTTPException(404, "Không tìm thấy văn bản nguồn này.")
+    own = own_documents.file_named(name)  # a document the student added, outside the regulations' folder
+    if own:
+        return own
     root = input_dir.resolve()
     path = (root / name).resolve()
     if path.parent != root or not path.is_file():

@@ -21,6 +21,8 @@ from app.core.routing_text import fold, rule_text
 from app.skill_runtime.student_qa.regulations.context_selection import RegulationSelection, select_regulation_passages
 from app.skill_runtime.student_qa.regulations.source_anchor import locate
 from app.skill_runtime.student_qa.regulations.source_labels import label
+from app.skill_runtime.student_qa.school_updates.search import own_passages
+from app.skill_runtime.student_qa.school_updates.store import USER_MARKER, USER_NAME
 
 
 # Students do not know the corpus codes ("THAM_KHAO", note "S011", file names); the model is told
@@ -186,7 +188,7 @@ def context_header(source: str, section: str, text: str) -> str:
     if ARCHIVE_MARKER in source:
         return f"[Nguồn: {ARCHIVE_NAME} | {section}]"
     page = label(source, text).url
-    name = EXTERNAL_NAME if EXTERNAL_MARKER in source else source
+    name = EXTERNAL_NAME if EXTERNAL_MARKER in source else USER_NAME if USER_MARKER in source else source
     return f"[Nguồn: {name} | {section}" + (f" | Trang: {page}]" if page else "]")
 
 
@@ -231,6 +233,10 @@ class RegulationsSearchTool:
         selection = with_official_passages(selection, self.bm25, query, self.top_k)
         if wants_form(query):
             selection = with_form_passages(selection, self.bm25, query, self.top_k)
+        # The documents the student added themselves: after the official passages, at most two.
+        own = own_passages(self.bm25, query)
+        if own:
+            selection = replace(selection, context=[*selection.context, *own], citations=[*selection.citations, *own])
         return query, plan, selection
 
     @staticmethod

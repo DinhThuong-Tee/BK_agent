@@ -14,6 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.core.paths import CORPUS
+from app.skill_runtime.student_qa.school_updates import store as own_documents
 
 REGISTRY = CORPUS / "data" / "source_registry.json"
 _FILE = re.compile(r"^kb_[^_].*?__(?P<sid>.+?)_\d{2,}\.md$")  # builder writes {n:02d}: 3 digits from 100
@@ -52,6 +53,9 @@ def label(source: str, text: str = "", registry_path: Path = REGISTRY) -> Source
         note_id = note[1] if note else None
         # Students do not know note ids (S011); the chat shows one "chưa đối chiếu văn bản gốc" line.
         return SourceLabel(note_id, "Tài liệu tổng hợp tham khảo", None, False)
+    if sid and sid.startswith("u-"):  # a document the student added (school_updates/store.py)
+        about = own_documents.meta(sid)
+        return SourceLabel(sid, f"{about.get('title') or sid} (bạn tự thêm, chưa đối chiếu)", about.get("url"), False)
     entry = _load(registry_path).get(sid or "", {})
     metadata = entry.get("metadata") or {}
     title = " ".join(str(metadata.get("title") or "").split())

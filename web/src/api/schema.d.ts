@@ -1000,6 +1000,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/school-updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** School Updates */
+        get: operations["school_updates_v1_school_updates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check Now */
+        post: operations["check_now_v1_school_updates_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview */
+        post: operations["preview_v1_school_updates_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add */
+        post: operations["add_v1_school_updates_add_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove */
+        post: operations["remove_v1_school_updates_remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss */
+        post: operations["dismiss_v1_school_updates_dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/school-updates/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Settings */
+        put: operations["settings_v1_school_updates_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search-model": {
         parameters: {
             query?: never;
@@ -2542,6 +2661,52 @@ export interface components {
             /** Mcp Address */
             mcp_address: string;
         };
+        /** AddedDocument */
+        AddedDocument: {
+            /** Id */
+            id: string;
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /**
+             * Date
+             * @default
+             */
+            date: string;
+            /**
+             * Added
+             * @default
+             */
+            added: string;
+            /**
+             * Scanned
+             * @default false
+             */
+            scanned: boolean;
+            /**
+             * Attachments
+             * @default []
+             */
+            attachments: string[];
+        };
+        /** Addition */
+        Addition: {
+            /** Url */
+            url: string;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /** Attachments */
+            attachments?: string[];
+        };
+        /** Address */
+        Address: {
+            /** Url */
+            url: string;
+        };
         /**
          * AllowFilesAction
          * @description The student asked for a file of the computer while the switch is off: a button that turns it on (POST /v1/files/on)
@@ -4008,6 +4173,11 @@ export interface components {
             /** Title */
             title?: string | null;
         };
+        /** Removal */
+        Removal: {
+            /** Id */
+            id: string;
+        };
         /** RequestFormAction */
         RequestFormAction: {
             /**
@@ -4147,6 +4317,86 @@ export interface components {
             session_id?: string | null;
             /** Index */
             index: number;
+        };
+        /** SchoolAttachment */
+        SchoolAttachment: {
+            /** Url */
+            url: string;
+            /** Name */
+            name: string;
+        };
+        /** SchoolItem */
+        SchoolItem: {
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /** Source */
+            source: string;
+            /** Date */
+            date: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "" | "added" | "official";
+            /** Id */
+            id?: string | null;
+            /**
+             * New
+             * @default false
+             */
+            new: boolean;
+        };
+        /** SchoolJob */
+        SchoolJob: {
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "waiting" | "reading" | "failed";
+            /** Message */
+            message: string;
+        };
+        /** SchoolPreview */
+        SchoolPreview: {
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /** Date */
+            date: string;
+            /** Is Pdf */
+            is_pdf: boolean;
+            /** Text */
+            text: string;
+            /** Attachments */
+            attachments: components["schemas"]["SchoolAttachment"][];
+            /** Added */
+            added: boolean;
+            /** Chosen */
+            chosen: string[];
+        };
+        /** SchoolUpdates */
+        SchoolUpdates: {
+            /** Auto */
+            auto: boolean;
+            /** Checked At */
+            checked_at: number | null;
+            /** Items */
+            items: components["schemas"]["SchoolItem"][];
+            /** Added */
+            added: components["schemas"]["AddedDocument"][];
+            /** Jobs */
+            jobs: components["schemas"]["SchoolJob"][];
+            /** Errors */
+            errors: string[];
+            /** Dropped */
+            dropped: string[];
         };
         /**
          * ScriptRunAction
@@ -4389,6 +4639,11 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+        };
+        /** Switch */
+        Switch: {
+            /** Auto */
+            auto: boolean;
         };
         /** SwitchIn */
         SwitchIn: {
@@ -6249,6 +6504,211 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SourceDocument"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    school_updates_v1_school_updates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
+                };
+            };
+        };
+    };
+    check_now_v1_school_updates_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
+                };
+            };
+        };
+    };
+    preview_v1_school_updates_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Address"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_v1_school_updates_add_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Addition"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_v1_school_updates_remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Removal"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_v1_school_updates_dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Address"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settings_v1_school_updates_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Switch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolUpdates"];
                 };
             };
             /** @description Validation Error */

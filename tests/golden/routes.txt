@@ -27,6 +27,7 @@ GET /settings/app
 GET /settings/files
 GET /settings/models
 GET /settings/personal
+GET /settings/school
 GET /skills
 GET /v1/app
 GET /v1/app/source
@@ -60,6 +61,7 @@ GET /v1/personalization
 GET /v1/projects
 GET /v1/projects/{project_id}
 GET /v1/projects/{project_id}/documents
+GET /v1/school-updates
 GET /v1/search-model
 GET /v1/skills
 GET /v1/skills/builtin/{skill_id}/files
@@ -128,6 +130,11 @@ POST /v1/models/test
 POST /v1/projects
 POST /v1/projects/{project_id}/delete
 POST /v1/projects/{project_id}/documents
+POST /v1/school-updates/add
+POST /v1/school-updates/check
+POST /v1/school-updates/dismiss
+POST /v1/school-updates/preview
+POST /v1/school-updates/remove
 POST /v1/search-model/download
 POST /v1/search-model/pause
 POST /v1/skills
@@ -175,4 +182,5 @@ PUT /v1/memory/settings
 PUT /v1/memory/skills/{skill}
 PUT /v1/memory/{target}
 PUT /v1/personalization
+PUT /v1/school-updates/settings
 PUT /v1/updates

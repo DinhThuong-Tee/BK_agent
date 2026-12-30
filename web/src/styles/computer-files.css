@@ -68,3 +68,11 @@
 .composer-files:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .composer-files svg { flex:none; width:16px; height:16px; }
 @media (max-width:560px) { .composer-files span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
+
+/* Cài đặt → Văn bản mới (pages/SchoolUpdatesPage.tsx): dùng cùng danh sách .files-list. */
+.school-address { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.school-address input { flex:1 1 280px; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--ink); font:inherit; font-size:13.5px; }
+.school-auto { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13.5px; }
+.school-text { max-height:280px; overflow:auto; padding:10px 12px; border:1px solid var(--line); border-radius:9px; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:13px; color:var(--ink-2); }
+.school-files { display:grid; gap:6px; margin:10px 0; padding:0; border:0; font-size:13.5px; }
+.school-files label { display:flex; gap:8px; align-items:flex-start; overflow-wrap:anywhere; }
