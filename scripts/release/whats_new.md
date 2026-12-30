@@ -2,6 +2,13 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: họ thấy đúng những dòng này trong app và trên trang tải.
 
+## 0.1.2
+
+- Cài đặt → «Văn bản mới»: tự thêm thông báo, văn bản Trường vừa đăng vào kho trên máy, không phải chờ bản app sau. Chọn từ danh sách hoặc dán địa chỉ trang của Trường; tệp PDF đính kèm cũng đọc được.
+- Văn bản bạn tự thêm được ghi là «chưa đối chiếu». Bản quy chế sau có văn bản đó thì app tự gỡ bản bạn thêm.
+- App kiểm mỗi ngày xem có văn bản mới không và chỉ thêm khi bạn bấm. Tắt được ở cùng trang.
+- Đọc bản quét và ảnh chụp tiếng Việt: nếu máy chưa có công cụ, bấm «Tải công cụ đọc ảnh» (khoảng 20 MB). Chữ đọc từ ảnh có thể sai dấu, hãy đối chiếu với bản gốc.
+
 ## 0.1.1
 
 - Tệp trên máy: bật một công tắc trong Cài đặt là app tìm và đọc được tài liệu trên cả máy. Công tắc mặc định tắt và thay cho việc chọn một thư mục ở bản trước.
