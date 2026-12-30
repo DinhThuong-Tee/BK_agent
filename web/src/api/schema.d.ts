@@ -1170,6 +1170,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ocr-tool": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ocr Tool */
+        get: operations["ocr_tool_v1_ocr_tool_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ocr-tool/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Download */
+        post: operations["download_v1_ocr_tool_download_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ocr-tool/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause Download */
+        post: operations["pause_download_v1_ocr_tool_pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/student-requests": {
         parameters: {
             query?: never;
@@ -3813,6 +3864,20 @@ export interface components {
         };
         /** NoArguments */
         NoArguments: Record<string, never>;
+        /** OcrTool */
+        OcrTool: {
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "missing" | "downloading" | "waiting" | "checking" | "ready" | "failed";
+            /** Message */
+            message: string;
+            /** Done Mb */
+            done_mb: number;
+            /** Total Mb */
+            total_mb: number;
+        };
         /**
          * Options
          * @description Advanced options of one model; an empty field leaves the call site's own value.
@@ -6778,6 +6843,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchModel"];
+                };
+            };
+        };
+    };
+    ocr_tool_v1_ocr_tool_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OcrTool"];
+                };
+            };
+        };
+    };
+    download_v1_ocr_tool_download_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OcrTool"];
+                };
+            };
+        };
+    };
+    pause_download_v1_ocr_tool_pause_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OcrTool"];
                 };
             };
         };

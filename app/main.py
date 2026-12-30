@@ -36,6 +36,7 @@ from app.skill_runtime.student_qa.school_updates import service as school_update
 from app.skill_runtime.student_qa.retrieval import api as retrieval_api
 from app.skill_runtime.student_qa.retrieval import sources as source_routes
 from app.skill_runtime.student_qa import search_model
+from app.skill_runtime.document_reader import ocr_tool
 from app.skill_runtime.timetable_lookup import guest_reads as timetable_guest_reads
 from app.skill_runtime.wayfinding import image_cleanup, routes as wayfinding_routes
 
@@ -57,6 +58,7 @@ async def lifespan(app):
     # server answers at once and the first question does not pay for loading them.
     threading.Thread(target=service.warm, name="student-qa-warm", daemon=True).start()
     search_model.on_startup()  # goes on with a download the student asked for before the app was closed
+    ocr_tool.on_startup()
     # New versions of the app and the regulations: a look a day (only the packaged app has a source to look at).
     threading.Thread(target=updates.on_startup, name="updates-start", daemon=True).start()
     background_jobs.add(updates.run_due)
@@ -90,6 +92,7 @@ app.include_router(retrieval_api.router)
 app.include_router(source_routes.router)
 app.include_router(school_update_routes.router)
 app.include_router(search_model.router)
+app.include_router(ocr_tool.router)
 app.include_router(student_requests_router)
 app.include_router(chat_routes)
 app.include_router(project_routes.router)

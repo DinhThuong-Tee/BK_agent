@@ -57,6 +57,7 @@ GET /v1/models/ollama/setup
 GET /v1/models/presets
 GET /v1/models/settings
 GET /v1/models/status
+GET /v1/ocr-tool
 GET /v1/personalization
 GET /v1/projects
 GET /v1/projects/{project_id}
@@ -127,6 +128,8 @@ POST /v1/models/ollama/setup
 POST /v1/models/presets/{preset_id}
 POST /v1/models/tasks
 POST /v1/models/test
+POST /v1/ocr-tool/download
+POST /v1/ocr-tool/pause
 POST /v1/projects
 POST /v1/projects/{project_id}/delete
 POST /v1/projects/{project_id}/documents

@@ -268,3 +268,17 @@ nhưng không tự khôi phục bản đó khi quay lại.
   án cần có một bản trước khi phát hành rộng.
 - **pystray** (LGPLv3): nằm trong thư mục cài ở dạng mã nguồn nên người dùng thay được, đúng yêu cầu của giấy phép.
 - **Quy chế**: 16 tệp `tk-*` lấy từ nguồn ngoài Trường vẫn đi kèm, theo quyết định của chủ dự án ngày 2026-12-29.
+
+## Công cụ đọc ảnh (release `cong-cu`)
+
+Nút «Tải công cụ đọc ảnh» (`app/skill_runtime/document_reader/ocr_tool.py`) tải
+`https://github.com/DinhThuong-Tee/BK_agent/releases/download/cong-cu/tesseract-5.5.3-vie.zip`. Bộ cài không kèm tệp này.
+
+1. `.\.venv\Scripts\python.exe -X utf8 -m scripts.release.ocr_tool` dựng `.release/publish/cong-cu/tesseract-5.5.3-vie.zip`
+   từ `.tools/Tesseract` và in dung lượng, SHA-256 (cùng đầu vào thì cùng từng byte).
+2. Rà giấy phép: trong gói có `LICENSE` (Tesseract, Apache 2.0) và `THIRD-PARTY.txt` liệt kê các thư viện; chưa kèm văn bản
+   giấy phép của từng thư viện.
+3. Chủ dự án tạo release tag `cong-cu` trên repo `BK_agent` và tải tệp lên. Chưa đăng thì nút báo nơi tải không còn tệp.
+
+Đổi bản Tesseract thì đổi tên tệp, `NAME`, dung lượng và SHA-256 trong `ocr_tool.py`; tệp cũ để nguyên trên release cho
+các bản app cũ. `tests/document_reader/test_ocr_tool.py` kiểm gói dựng ra khớp với số ghim.

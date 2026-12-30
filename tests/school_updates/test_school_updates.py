@@ -145,7 +145,7 @@ def test_without_vietnamese_ocr_the_scan_is_refused_with_what_to_do(monkeypatch)
     monkeypatch.setattr(extract.ocr, "_tesseract", lambda: "tesseract")
     monkeypatch.setattr(extract.ocr, "languages", lambda executable: "eng")
     monkeypatch.setattr(extract.ocr, "vision_configured", lambda: False)
-    with pytest.raises(extract.Unreadable, match="Tesseract"):
+    with pytest.raises(extract.Unreadable, match="công cụ đọc ảnh"):
         extract._read_picture(b"png")
 
 

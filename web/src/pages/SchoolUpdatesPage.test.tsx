@@ -15,7 +15,8 @@ function server() {
   const calls: { path: string; body: unknown }[] = [];
   vi.stubGlobal("fetch", vi.fn(async (path: string, init?: RequestInit) => {
     calls.push({ path, body: init?.body ? JSON.parse(init.body as string) : null });
-    const found = path === "/v1/school-updates/preview" ? preview : path.startsWith("/v1/school-updates") ? state : {};
+    const found = path.startsWith("/v1/ocr-tool") ? { phase: "missing", message: "", done_mb: 0, total_mb: 20 }
+      : path === "/v1/school-updates/preview" ? preview : path.startsWith("/v1/school-updates") ? state : {};
     return new Response(JSON.stringify(found), { status: 200, headers: { "Content-Type": "application/json" } });
   }));
   return calls;
@@ -24,6 +25,15 @@ function server() {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("SchoolUpdatesPage", () => {
+  it("downloads the reading tool only from its button", async () => {
+    const calls = server();
+    render(<SchoolUpdatesPage />);
+    const button = await screen.findByRole("button", { name: "Tải công cụ đọc ảnh (20 MB)" });
+    expect(calls.some(call => call.path === "/v1/ocr-tool/download")).toBe(false);
+    fireEvent.click(button);
+    await waitFor(() => expect(calls.some(call => call.path === "/v1/ocr-tool/download")).toBe(true));
+  });
+
   it("adds a document with the attachment the student picked, only after the click", async () => {
     const calls = server();
     render(<SchoolUpdatesPage />);

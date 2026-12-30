@@ -19,8 +19,8 @@ MAX_OCR_PAGES = 40
 PAGE_WIDTH = 1700
 FEW_LETTERS = 40  # a page with less text than this is a picture of a page
 SCANNED_NOTE = "Đọc từ ảnh chụp (OCR), số và bảng có thể sai: hãy xem bản gốc."
-NO_OCR = ("Đây là bản quét (ảnh chụp trang giấy) mà máy này chưa có công cụ đọc chữ tiếng Việt trong ảnh. Cài Tesseract "
-          "kèm dữ liệu tiếng Việt, hoặc thêm một model OCR ở Cài đặt model.")
+NO_OCR = ("Đây là bản quét (ảnh chụp trang giấy) mà máy này chưa có công cụ đọc chữ tiếng Việt trong ảnh. Bấm «Tải công cụ "
+          "đọc ảnh» ở trang này rồi thêm lại, hoặc thêm một model OCR ở Cài đặt model.")
 _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 _SKIP = {"script", "style", "noscript", "template", "nav", "header", "footer", "aside", "form", "svg", "select", "button"}
 _BLOCK = {"p", "div", "section", "article", "li", "ul", "ol", "table", "blockquote", "pre", "figure", "body", "main"}

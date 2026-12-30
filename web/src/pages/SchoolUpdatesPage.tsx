@@ -7,6 +7,7 @@ import { visible } from "../cards/ChangedLines";
 import { EmptyState, Skeleton } from "../layout/EmptyState";
 import { askConfirm } from "../layout/popup";
 import { SettingsTabs } from "../layout/SettingsTabs";
+import { OcrToolCard } from "../setup/OcrTool";
 import { Shell } from "../layout/Shell";
 import { busyClass } from "../layout/shimmer";
 
@@ -39,7 +40,7 @@ function PreviewCard({ preview, onAdd, onClose }: { preview: Preview; onAdd: (ch
         </fieldset>
       )}
       <p className="model-small">Văn bản bạn thêm chưa được đối chiếu. Bản quét được đọc bằng OCR nên số và bảng có thể sai; nếu máy
-        không có Tesseract tiếng Việt thì ảnh trang được gửi tới model OCR bạn đã cài.</p>
+        chưa có công cụ đọc ảnh thì ảnh trang được gửi tới model OCR bạn đã cài.</p>
       <div className="files-actions">
         <button type="button" className="mbtn primary" onClick={() => onAdd(chosen)}>{preview.added ? "Cập nhật trong kho" : "Thêm vào kho của tôi"}</button>
         <button type="button" className="mbtn ghost" onClick={onClose}>Đóng</button>
@@ -100,6 +101,8 @@ export function SchoolUpdatesPage() {
           </div></div>
           {error && <p className="model-small model-error" role="alert">{error}</p>}
           {busy && <p className={busyClass("model-small", busy)} role="status">{busy}</p>}
+
+          <OcrToolCard />
 
           <section className="model-card" aria-labelledby="school-address">
             <h2 id="school-address">Thêm bằng địa chỉ</h2>

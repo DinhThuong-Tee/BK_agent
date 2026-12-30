@@ -17,16 +17,31 @@ from functools import lru_cache
 
 from fastapi import HTTPException
 
-from app.core.paths import PROGRAM
+from app.core.paths import HOME, PROGRAM
 from app.core.settings import DOCUMENT_TEXT_LIMIT
 
 WANTED_LANGUAGES = ("vie", "eng")
 PAGE_MODE = ("--psm", "6")
 
 
+# Where «Tải công cụ đọc ảnh» puts it (app/skill_runtime/document_reader/ocr_tool.py). It has Vietnamese, so it comes
+# before a Tesseract of the PATH, which may not.
+TOOL_FOLDER = HOME / "data" / "tools" / "Tesseract"
+
+
 def _tesseract() -> str | None:
-    bundled = PROGRAM / ".tools" / "Tesseract" / "tesseract.exe"
-    return os.getenv("TESSERACT_CMD") or shutil.which("tesseract") or (str(bundled) if bundled.is_file() else None)
+    fetched, bundled = TOOL_FOLDER / "tesseract.exe", PROGRAM / ".tools" / "Tesseract" / "tesseract.exe"
+    return (os.getenv("TESSERACT_CMD") or (str(fetched) if fetched.is_file() else None) or shutil.which("tesseract")
+            or (str(bundled) if bundled.is_file() else None))
+
+
+def _near(executable: str) -> dict:
+    """How to start a copy that carries its own language data: from its folder, naming the data by a relative path.
+    Tesseract cannot open a path with Vietnamese letters, and a Windows user name may have them (measured 2026-12-30)."""
+    folder = os.path.dirname(executable)
+    if not folder or os.getenv("TESSDATA_PREFIX") or not os.path.isdir(os.path.join(folder, "tessdata")):
+        return {}
+    return {"cwd": folder, "env": {**os.environ, "TESSDATA_PREFIX": "tessdata"}}
 
 
 @lru_cache(maxsize=4)
@@ -34,7 +49,7 @@ def languages(executable: str) -> str:
     """The wanted languages this Tesseract has: asking for one without its data makes every image fail (the
     bundled copy has eng only)."""
     try:
-        listed = subprocess.run([executable, "--list-langs"], capture_output=True, timeout=10,
+        listed = subprocess.run([executable, "--list-langs"], capture_output=True, timeout=10, **_near(executable),
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         found = set(listed.stdout.decode("utf-8", errors="replace").split())
     except (OSError, subprocess.TimeoutExpired):
@@ -82,6 +97,7 @@ def read_image_bytes(image: bytes, allow_remote: bool = False) -> str:
     try:
         result = subprocess.run([executable, "stdin", "stdout", "-l", languages(executable), *PAGE_MODE],
             input=bytes(image), capture_output=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            **_near(executable),
         )
     except subprocess.TimeoutExpired:
         raise HTTPException(504, "OCR quá thời gian 30 giây; hãy cắt nhỏ ảnh.")
@@ -123,7 +139,8 @@ def local_quality(executable: str, image: bytes) -> tuple[float, float] | None:
     it cannot be measured (no words, TSV failed)."""
     try:
         result = subprocess.run([executable, "stdin", "stdout", "-l", languages(executable), *PAGE_MODE, "tsv"],
-            input=bytes(image), capture_output=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            input=bytes(image), capture_output=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            **_near(executable))
     except (OSError, subprocess.TimeoutExpired):
         return None
     scores = []

@@ -5,7 +5,7 @@ Trạng thái: **đã làm** (2026-12-30, chủ dự án: «làm tất cả đi�
 Khác với đề xuất bên dưới:
 - Kho riêng chỉ tìm bằng BM25 (dùng thống kê từ của kho chính), chưa có chỉ mục vector riêng.
 - OCR đã làm (đề xuất ban đầu là để sau). Bộ cài không kèm Tesseract, nên trên máy bản cài bản quét chỉ đọc được khi máy
-  có Tesseract tiếng Việt hoặc sinh viên đã thêm model OCR.
+  có Tesseract tiếng Việt, sinh viên đã bấm «Tải công cụ đọc ảnh» (khoảng 20 MB, `docs/release.md`) hoặc đã thêm model OCR.
 - Nguồn liệt kê: sổ tay CTSV (API `GetWebTitleLst`) và RSS `sinh-vien`, `dao-tao`, `tuyen-sinh` của `hust.edu.vn`. Trang các
   trường, khoa mở bằng cách dán địa chỉ.
 - Không giữ tệp gốc tải về, chỉ giữ chữ đã tách và link.

@@ -36,7 +36,7 @@ NAME = "bk-agent-%Y-%m-%d-%H%M%S.zip"
 KEEP = 3
 MANIFEST = "bk-agent.json"
 ROOTS = ("data", "user_skills", "user_mcp")
-DOWNLOADED = {"ollama", "python-wasi"}  # folders of data/ that hold nothing of the student's
+DOWNLOADED = {"ollama", "python-wasi", "tools"}  # folders of data/ that hold nothing of the student's
 LEFT_OUT = DOWNLOADED | {"webview", "hust-browser", "hust-browser-msedge", "guest-browser", "wayfinding", "mcp_results",
                          "file-changes", "file-copies"}  # deleted files, for «Hoàn tác» on this computer, and edited copies not yet saved
 OF_THIS_COMPUTER = {"opening.json", "updates.json", "ports.json", "desktop-state.json", "welcomed", "work-folder.json", "computer-files.json"}  # files of data/

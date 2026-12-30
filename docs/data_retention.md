@@ -81,6 +81,7 @@ Nằm trong `HOME`, ngang hàng với `data/`, trừ khi ghi rõ. Chạy từ re
 | Trạng thái cập nhật | `data/updates.json` (`updates/service.py`) | Ghi đè: công tắc «Tự cập nhật», lần kiểm tra gần nhất và bản mới nhất đã thấy. |
 | Văn bản sinh viên tự thêm | `data/user_corpus/u-<mã>/` (`school_updates/store.py`): chữ đã tách và `meta.json` | Giữ tới khi sinh viên xóa ở Cài đặt → «Văn bản mới», hoặc bản quy chế mới đã có văn bản đó (`service.drop_official`). Không giữ tệp gốc tải về. Nằm trong tệp sao lưu và tệp xuất. |
 | Danh sách văn bản Trường mới đăng | `data/user_corpus/state.json` (`school_updates/service.py`) | Ghi đè mỗi lần kiểm tra: tối đa 300 mục, công tắc «Tự kiểm tra», lỗi và các địa chỉ đã thấy. |
+| Công cụ đọc ảnh | `data/tools/Tesseract/` (`document_reader/ocr_tool.py`), chỉ khi sinh viên bấm tải | Giữ lại cả khi «xóa hết dữ liệu» (tải lại được, như Ollama). Không nằm trong tệp sao lưu. |
 | Đếm lần mở | `data/opening.json` (`updates/opening.py`) | Ghi đè: bản mở gần nhất, bản trước đó, số lần mở hỏng liên tiếp và bản sinh viên đã từ chối. |
 | Việc chờ lần mở sau | `asked.json` (`backup.ask_for`) | Có khi sinh viên bấm khôi phục hoặc xóa hết; xóa khi làm xong. Bị ngắt giữa chừng thì lần mở sau làm lại từ đầu. |
 | Đã qua trang chào mừng | `data/welcomed` | Tệp rỗng, giữ mãi. |
