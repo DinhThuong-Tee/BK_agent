@@ -2,6 +2,13 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: họ thấy đúng những dòng này trong app và trên trang tải.
 
+## 0.1.4
+
+- Từ các bản sau bản này, app tự cài bản mới khi bạn đã đóng cửa sổ xuống khay khoảng 10 phút và không có việc gì dở. App sao lưu dữ liệu trước, cài xong thì mở lại ở khay, không bật cửa sổ lên.
+- App chờ thêm nếu đang trả lời, đang tải tệp, đang mở trang của Trường, có thẻ chờ bạn duyệt, có câu trả lời bạn chưa xem hoặc có chữ bạn chưa gửi.
+- Bạn mở lại cửa sổ đúng lúc app đang cài thì app không tắt, giữ bản đang dùng và thử lại sau.
+- Không muốn app tự cài thì tắt «Tự cập nhật» ở Cài đặt → «Ứng dụng».
+
 ## 0.1.3
 
 - Dự án: hỏi đáp trong tài liệu chính xác hơn. App chọn đúng tệp hơn, «Nguồn» chỉ hiện tệp mà câu trả lời dùng tới, và khi tóm tắt tất cả tài liệu thì app xem mọi tệp.
