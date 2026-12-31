@@ -72,12 +72,12 @@ lại `AgentTool` (tên, mô tả, model tham số, `run`), nên vẫn là code 
 1. một API `POST /v1/tools/<id skill>/<tool>`, thân JSON là tham số (`app/core/mcp/skill_api.py`). OpenAPI ghi
    `x-read-only`, nên gọi qua MCP không cần duyệt. Tool cần ngữ cảnh lượt chat được ngữ cảnh mới: giờ hiện tại,
    scratch rỗng. `ToolRetry` / `ToolStop` trả 409;
-2. một tool của server `mcp_servers` (`mcp_servers/tools/<tool>/tool.yaml`, trước đợt 2 là
+2. một tool của server `mcp_servers` (`mcp_servers/tools/<server con>/<tool>/tool.yaml`, trước đợt 2 là
    `mcp_servers/<thư mục skill>/tools/<tool>.yaml` sinh bằng `scripts/sync_mcp_tools.py`, nay đã gỡ). Test giữ
    endpoint khớp code (`tests/core/test_mcp.py`);
 3. một dòng trong mục «Tool MCP» ở phần thân `SKILL.md` (test giữ khớp với server của skill).
 
-Bảng dưới là cách chia nhóm cũ, nay là tên nhóm công tắc (`switch:` trong `tool.yaml`):
+Bảng dưới là cách chia nhóm cũ theo skill (lịch sử; trường `switch:` đã bỏ, công tắc nay theo server con, D31):
 
 | Nhóm | Tool | Chạy code |
 |---|---|---|
@@ -136,29 +136,18 @@ Không ra MCP:
 
 ## Agent của BK-Agent gọi tool MCP (đợt M4, 2026-12-11)
 
-Trên đường chính (`AGENT_MAIN_PATH`), vòng agent dùng cùng tên tool với agent ngoài (`app/core/agent/mcp_tools.py`):
+Vòng agent dùng cùng tên tool với agent ngoài (`app/core/agent/mcp_tools.py`):
 
-- **Tool có bản MCP cùng tên** trong `mcp_servers/<thư mục skill>/tools/` mang tên `mcp__<thư mục>__<tool>` trong
-  danh mục, chỉ mục «Các skill», chữ của prompt và mục «Action và tool» của `SKILL.md`. Tool vẫn chạy trong tiến
-  trình bằng code của skill: tool đọc giữ `scratch` của lượt (`find_free_slots` → `draft_calendar`), tool lập nháp
-  (`draft_registration`, `draft_calendar_change`, `draft_google_copy`, `draft_portal_timetable_*`) vẫn kết thúc ở thẻ «Cho phép một lần» trong
-  chat, không chờ trên trang MCP.
-- **Tool đọc chỉ có ở MCP** (`get_gpa`, `plan_classes`, `school_week`, `next_class`, …) vào danh mục với tên MCP và
-  `inputSchema` của nó; vòng agent gọi qua client MCP nội bộ (`app/core/mcp/client.py`: `tools/call` của `protocol`
-  trong tiến trình, `external=False` nên công tắc «Cho agent ngoài gọi» không áp dụng). `app/main.py` gắn client với
-  `routes.forwarder(app)`. Client chỉ gọi tool đọc (không lập nháp, không cần duyệt); lỗi tham số trả về thành
-  `ToolRetry` để model sửa. `mcp_tools.EXCLUDED` ghi tool vòng agent không dùng và lý do (`list_skills`, `ocr_image`,
-  `export_ics`, `get_directions`).
+- **Tool của skill có bản cùng tên trên server** mang tên `mcp__<server con>__<tool>` trong danh mục, chỉ mục «Các
+  skill», chữ của prompt và mục «Action và tool» của `SKILL.md`. Tool đọc thuần chạy trên server ở cổng 8001
+  (`app/core/mcp/server_link.py`, khóa riêng của app); tool lập nháp, tool cần giờ của lượt hay `scratch` và
+  `search_regulations` chạy trong tiến trình app. Tool lập nháp vẫn kết thúc ở thẻ «Cho phép một lần» trong chat.
+- **Tool đọc chỉ có ở server** (`get_gpa`, `plan_classes`, `school_week`, `next_class`, …) vào danh mục với
+  `inputSchema` của nó; lỗi tham số trả về thành `ToolRetry` để model sửa. `mcp_tools.EXCLUDED` ghi tool vòng agent không
+  dùng và lý do.
 - Tool không có bản MCP giữ tên cũ: các thẻ chat (`draft_calendar`, `show_directions`, `open_request_form`,
   `compose_message`, `show_waiting_draft`, …). Mail không bao giờ là tool MCP.
-- Khi tắt `AGENT_MAIN_PATH`, prompt cũ (`agent_decide_prompt_legacy.txt`) và tên cũ giữ nguyên.
-- Eval trước/sau: `evals/agent/runs/main_path_20261211_before_m4.json` và `…_after_m4.json`.
-
-Từ bước 4h (2026-12-16, `docs/mcp_server_plan.md`, `mcp_servers/DECISIONS.md` D21–D24) đoạn trên là lịch sử: vòng
-agent dùng tên của server `mcp_servers` (`mcp__mcp_servers__<tool>`), không còn dùng tool của các server `builtin`
-ở đây (chúng giữ cho client ngoài tới đợt sau). Tool đọc thuần và tool chỉ có ở server chạy trên server 8001
-(`app/core/mcp/server_link.py`, khóa riêng của app); tool lập nháp, tool cần giờ của lượt hay `scratch` và
-`search_regulations` vẫn chạy trong tiến trình. Server sinh viên thêm và server ngoài app giữ như mục dưới.
+- Eval trước và sau đợt đổi tên (lịch sử): `evals/agent/runs/main_path_20261211_before_m4.json`, `…_after_m4.json`.
 
 ## Server sinh viên thêm và server ngoài app (2026-12-11)
 

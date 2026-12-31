@@ -103,7 +103,7 @@ Bạn nói thẳng, ít lời, và nhắc deadline khi thấy liên quan.
 
 ## Prompt này dùng ở đâu, không dùng ở đâu
 
-Những model **viết chữ cho sinh viên đọc**, và bước quyết định của vòng agent khi bật cờ, nhận prompt này:
+Những model **viết chữ cho sinh viên đọc**, và bước quyết định của vòng agent, nhận prompt này:
 
 | Chỗ gọi | Phần "Nhiệm vụ của lượt này" |
 |---|---|
@@ -194,7 +194,7 @@ Còn lại, chưa đổi: «Không dùng khi» của `personal-calendar` ghi "t�
 - `WRITE_TASK`, `REVIEW_TASK`, chat dự án, bộ chọn skill (`ROUTER_PROMPT`) và skill mở rộng thành danh sách có mô tả dữ liệu đầu vào; bỏ "chỉ tiếng Việt" ở các prompt viết chữ.
 - Đọc ảnh (`document_reader/ocr.py::READ_PROMPT`): trước chỉ nói "ảnh lịch" dù mọi ảnh gửi kèm đều qua đây; nay chép mọi loại ảnh, bảng thành bảng Markdown.
 - Prompt truy vấn GraphRAG `prompts/local_search_system_prompt.txt` (phương thức duy nhất app gọi): đã viết lại (bằng chứng bổ sung cho model trả lời, chép nguyên con số và đối tượng áp dụng) nhưng **giữ bản cũ** sau đo. `scripts/eval_graph_questions.py --with-model`, 16 câu `graph_questions.jsonl`, index `output/` (báo cáo `evals/regulations/graph16_prompt_ab_{old,new}_20261215.json`): cũ 16/16 câu, 51/53 ý; mới 15/16, 47/53. Câu mới hụt (g01) là hết giờ, chạy lại đạt 3/3; nhưng g02 hụt 2 ý (hoãn thi cuối kỳ, cấp bản sao văn bằng) cả hai lần, nên mới ≈ 50/53 vẫn kém cũ. Lần chạy đầu cả hai bản 0/16 vì model embedding `haiphu95pdp/text-embedding-3-large` bị gỡ khỏi xah.io; chủ dự án đổi về `mainnewnol/text-embedding-3-large` trong `settings.yaml`. `SUMMARY_TASK`: hướng dẫn cập nhật bản tóm tắt cũ chuyển ra sau quy tắc chính.
-- `intent_prompt.txt` và `LEGACY` chia mục (dữ liệu, hiểu tin nhắn, advisory hay clarify, skill, action, lịch, bản nháp, dữ kiện học vụ, JSON), giữ ý mọi câu. Thay sau khi chủ dự án duyệt đo trả phí: ý định 22/22 như bản cũ, 94/112 so với 93/112 trên các ca `skill_choice.jsonl` tới model ý định; probe `LEGACY` (cờ tắt) 2/2 như bản cũ. Quy trình cho lần sau: `evals/prompt_candidates/README.md`.
+- (Lịch sử: `intent_prompt.txt`, `LEGACY`, bộ chọn skill và cờ của vòng agent đã gỡ cùng chuỗi cũ.) `intent_prompt.txt` và `LEGACY` chia mục (dữ liệu, hiểu tin nhắn, advisory hay clarify, skill, action, lịch, bản nháp, dữ kiện học vụ, JSON), giữ ý mọi câu. Thay sau khi chủ dự án duyệt đo trả phí: ý định 22/22 như bản cũ, 94/112 so với 93/112 trên các ca `skill_choice.jsonl` tới model ý định; probe `LEGACY` (cờ tắt) 2/2 như bản cũ. Quy trình cho lần sau: `evals/prompt_candidates/README.md`.
 - Prompt GraphRAG khác (chủ dự án chọn sửa cả, 2026-12-15): `global`/`drift`/`basic` viết lại bằng tiếng Việt với quy tắc bám dữ liệu (bỏ "incorporating any relevant general knowledge" ở hai prompt drift), giữ định dạng JSON mà GraphRAG đọc; app chỉ gọi `--method local` nên ba prompt này chỉ chạy khi gọi `graphrag query` tay, chưa đo. Prompt trích xuất: `extract_graph.txt` (bản ghi) và `extract_graph_json.txt` (JSON, `repair_index.py`) dùng chung các mục và phần hợp của hai bên (tên chuẩn đơn vị, cách đọc dòng `> Áp dụng:`, ghi chú biên tập, bảng); `summarize_descriptions`, `hust_community_report` chia mục; `extract_claims` (đang tắt) viết lại cho dữ kiện quy định HUST; xóa `community_report_graph/text.txt` (bản mặc định của `graphrag init`, không dùng). Mã phiên bản ở dòng đầu (`EXTRACTION_RECORDS_V3`, `JSON_GRAPH_HUST_V1`, `COMMUNITY_REPORT_HUST_V1`) giữ nguyên vì code chọn wrapper theo nó. **Hệ quả:** chữ prompt đổi nên cache trích xuất không còn khớp; lần `repair_index.py --execute` sau sẽ trích lại mọi đoạn (tốn phí, `docs/index_repair.md`). Index đang chạy không đổi cho tới lần đó.
 - `persona.yaml`: gom ý trùng, nói rõ lệnh duy nhất là `/hoi`, phần giới thiệu dưới khoảng 150 chữ.
 - Probe `probe_agent_workflow.py` trên đường chính (cờ bật) không đạt với cả `PROTOCOL` cũ (0/3) lẫn mới (1/3): model gọi tìm giờ trống trước khi đọc lịch rồi hỏi lại. Lỗi có từ trước lần tối ưu này, chưa sửa.
@@ -202,4 +202,3 @@ Còn lại, chưa đổi: «Không dùng khi» của `personal-calendar` ghi "t�
 ## Chưa làm
 
 - Tên agent là "BK-Copilot" (chủ dự án chốt ngày 30/11/2026), trùng với tên trên giao diện. Giao diện ghi tên trong `web/src`, không đọc từ `config/persona.yaml`: đổi tên thì sửa cả hai chỗ.
-- `intent_prompt.txt`, `agent_runtime.decide` và `skill_router` có câu danh tính riêng, ngắn ("Bạn là bộ hiểu ý định … của BK-Copilot"), không dùng prompt chung (xem lý do ở trên).

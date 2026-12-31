@@ -1,24 +1,14 @@
 # Kiến trúc BK Student Agent đa tác vụ
 
 > **Tài liệu thiết kế đích.** Các bảng PostgreSQL toàn phần, Redis,
-> Elasticsearch, React, HUST SSO và MCP bên dưới là phương án tương lai,
-> không phải mô tả triển khai hiện tại. Xem
+> Elasticsearch và HUST SSO bên dưới là phương án tương lai,
+> không phải mô tả triển khai hiện tại (React và MCP nay đã có). Xem
 > [kiến trúc đang chạy](current_architecture.md) trước khi áp dụng tài liệu này.
 
 ## Đã triển khai và còn đề xuất
 
-| Chủ đề | Hiện trạng | Hướng thiết kế |
-|---|---|---|
-| Giao diện | React + Vite + TypeScript trong `web/`, build vào `app/web/dist` | Thay giao diện HTML/JS cũ từ Giai đoạn 6 (2026-11). |
-| Điều phối | Nhánh ưu tiên trong `chat_api.py`; router tất định mới chỉ đối chiếu shadow, cờ mặc định tắt | Dispatch theo registry sau khi có kiểm thử đối chiếu và phê duyệt riêng. |
-| Skill | Năm manifest tại `skills/<skill>/`, handler tin cậy gọi lại mã cũ; cả hai cờ cho từng skill mặc định tắt | Mở rộng capability và chuyển nghiệp vụ theo từng bước. |
-| Retrieval | BM25 mặc định; mã hybrid ONNX/RRF có nhưng cờ tắt | Chỉ bật khi đạt ngưỡng chất lượng và độ trễ đã duyệt. |
-| Lưu trữ | Chat hỗ trợ SQLite/PostgreSQL, các kho lịch/skill/hồ sơ riêng | Mô hình lưu trữ thống nhất ở phần dưới chưa triển khai. |
-| Tích hợp | Google Calendar và adapter HUST hiện có | SSO/MCP và approval gate thống nhất vẫn là đề xuất. |
-
-Hiện có **52 ngoại lệ import** trong test kiến trúc. Bước F3 giảm tiếp các
-ngoại lệ và commit E dispatch thật đều đang hoãn; xem
-[việc còn lại](remaining_work.md).
+Tài liệu này không theo dõi hiện trạng. Những gì đang chạy (giao diện, điều phối, skill, truy hồi, lưu trữ, tích hợp) xem
+[kiến trúc đang chạy](current_architecture.md); việc chưa làm xem [việc còn lại](remaining_work.md).
 
 > Cập nhật phạm vi: sản phẩm hiện là ứng dụng tải về cho **một người dùng trên
 > máy cá nhân**, không cần đăng nhập hay vai trò admin/student. Các phần SSO,

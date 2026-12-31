@@ -9,9 +9,9 @@ trang và tool đó không được phục vụ.
 
 ## Server `mcp_servers` (bàn giao, 2026-12-16)
 
-Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng, chia thành 7
+Thư mục này đồng thời là package Python của MCP server tập trung `mcp_servers`: một tiến trình riêng, chia thành 8
 server con theo chủ đề (`servers.yaml`: `academic`, `profile`, `timetable`, `calendar`, `campus`, `documents`,
-`system`; chủ dự án 2026-12-18, D31), mỗi tool một thư mục `tools/<server con>/<tool>/` (`tool.yaml`, `handler.py`,
+`files`, `system`; chủ dự án 2026-12-18, D31; `files` là tệp trên máy, D35), mỗi tool một thư mục `tools/<server con>/<tool>/` (`tool.yaml`, `handler.py`,
 `tests/`); agent thấy `mcp__<server con>__<tool>`. Thư mục skill (`skills/<skill>/`) chỉ còn `SKILL.md` và
 `references/`: việc đọc dùng lại được là tool ở đây, phần app còn chạy trong tiến trình (mixin TaskAgent, route, worker,
 thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch, chuẩn manifest và mã lỗi:
@@ -65,10 +65,9 @@ claude mcp add --transport http calendar http://127.0.0.1:8001/mcp/calendar     
 - **Vòng agent của app** (bước 4h, DECISIONS.md D21–D24, D31): gọi cùng tên `mcp__<server con>__<tool>`; tool đọc thuần
   chạy trên server này qua HTTP với khóa riêng của app (`MCP_APP_KEY`, header `X-BK-Agent-Key`: không bị công tắc
   chặn), tool lập nháp và tool cần giờ của lượt chạy trong app (`app/core/agent/mcp_tools.py`,
-  `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Với 26 tool chỉ có ở server, vòng agent đọc mô tả, schema và
-  thứ tự từ khối `agent_prompt` của `tool.yaml` (chữ cũ mà eval trả phí đã đo; không có trong `tools/list`, D28). Các thư mục `<server>/server.yaml`
-  bên dưới là catalog cũ của tab MCP, giữ cho client ngoài tới đợt sau; catalog bỏ qua thư mục không có
-  `server.yaml` (`core/`, `api/`, `tools/`, `services/`, `scripts/`, `tests/`).
+  `app/core/mcp/server_link.py`). Vỏ desktop mở server cùng app và tắt khi thoát. Với các tool chỉ có ở server, vòng agent đọc mô tả, schema và
+  thứ tự từ khối `agent_prompt` của `tool.yaml` (chữ cũ mà eval trả phí đã đo; không có trong `tools/list`, D28). Catalog
+  `server.yaml` cũ trong thư mục này đã gỡ; `server.yaml` chỉ còn ở server sinh viên tạo, dưới `user_mcp/`.
 
 ## Khái niệm
 

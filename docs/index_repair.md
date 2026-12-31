@@ -1,7 +1,7 @@
 # Sửa index có kiểm tra chất lượng
 
 Không chạy lại CLI indexing trực tiếp cho lần sửa này: CLI không cài bộ kiểm tra
-đầu ra riêng của BK-Copilot. Dùng `scripts/repair_index.py` trong `T:\Studen_Rag`.
+đầu ra riêng của app. Dùng `scripts/repair_index.py` của repo này.
 
 ## Lập kế hoạch offline
 

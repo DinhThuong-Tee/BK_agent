@@ -1,5 +1,11 @@
 # BK Copilot — Kịch bản test thủ công 10 skill
 
+> **Lưu ý (2026-12-31): phần lớn kịch bản chưa được kiểm lại.** Kịch bản viết ngày 26/11/2026, trước khi vòng agent là đường
+> duy nhất. App nay có 15 skill (kịch bản chỉ gồm 10; thiếu tra thời khóa biểu, tiến độ học tập, chỉ đường, kế hoạch ôn
+> thi, kế hoạch học tập) và chưa có ca cho tệp trên máy, «Văn bản mới», đóng gói. Chỉ phần «Chuẩn bị» được sửa những chỗ sai
+> rõ. Các kỳ vọng và ghi chú «hiện tại: …» trong từng bảng (đặc biệt chữ trả lời cố định, việc tạm giữ, hỏi sáng hay chiều,
+> số phút hết hạn, nút bấm) chưa đối chiếu lại với code: khác kỳ vọng thì kiểm code trước khi ghi là lỗi.
+
 Bản viết lại ngày 26/11/2026, sau khi rà kịch bản gốc với `docs/skill_specs.md` mục 7 và với code. Kỳ vọng ghi theo spec. Chỗ nào code còn làm khác thì ghi "(hiện tại: …)" để không chấm nhầm là lỗi mới.
 
 Mức: **C1** cơ bản, **C2** trung bình (thiếu thông tin, không dấu, cách nói tự nhiên), **C3** phức tạp (nhiều lượt, hủy/sửa, bấm hai lần, lỗi, bẫy). **N**: câu dễ nhầm, không được vào skill của mục đó. Nhiều lượt ghi ① ② ③: gửi từng tin, chờ app trả lời rồi gửi tin sau. Mỗi dòng C3 chạy trong một cuộc trò chuyện mới. Cột cuối ghi Đạt / Lỗi + ghi chú.
@@ -8,7 +14,7 @@ Mức: **C1** cơ bản, **C2** trung bình (thiếu thông tin, không dấu, c
 
 | Cho | Việc cần làm |
 |---|---|
-| Chung | Hôm nay 26/11/2026 là thứ Năm. Viết giờ kèm buổi ("9h **sáng** mai", "19h"); giờ 1–9 không kèm buổi có thể bị hỏi sáng hay chiều trước khi ra bản nháp. `.env` để `INTENT_LOCAL_FAST_PATH=false` như khi chạy thật. |
+| Chung | Hôm nay 26/11/2026 là thứ Năm. Viết giờ kèm buổi ("9h **sáng** mai", "19h"); giờ 1–9 không kèm buổi có thể bị hỏi sáng hay chiều trước khi ra bản nháp. |
 | academic-registration | **`data/tkb/` đang trống.** Gửi TKB kỳ đang mở đăng ký vào khung chat (`.xlsx`/`.csv` có cột Mã_lớp, Mã_HP; app tự lưu vào đó), rồi chọn giá trị cho [MÃ_LỚP_1], [MÃ_LỚP_2], [MÃ_HP_1..3], [KỲ], [KỲ_KHÔNG_CÓ]. Nên chọn học phần có cả lớp sáng lẫn lớp chiều (REG-07, REG-12) và bộ ba học phần có tổ hợp không trùng. Chỉ chạy dòng "(thật)" trong đợt đăng ký, với lớp bạn chấp nhận đăng ký rồi hủy; [KỲ] phải bằng kỳ cổng đang mở. Trình duyệt Playwright có giao diện. |
 | personal-calendar | Một tài khoản Google có lịch test, đã kết nối (không dùng lịch thật). |
 | student-requests | Gửi thư mặc định tắt (`STUDENT_MAIL_SEND_ENABLED`). Người nhận lấy từ bảng thủ tục, **không đổi được sang email của bạn**: bật gửi thật là thư đi tới phòng ban thật. Test gửi bằng mock provider hoặc bỏ qua dòng (thật). |
@@ -82,7 +88,7 @@ Chung: mọi lệnh tạo/sửa/xóa ra bản xem trước và chờ xác nhận
 | T-CAL-03 | C1 | ① Đặt giúp mình một lịch ② 9h sáng mai nộp bài | ① hỏi giờ và việc. ② bản xem trước, chưa lưu | |
 | T-CAL-04 | C2 | Tối mai bảy rưỡi có trận bóng, đừng để mình quên nhé | Bản nháp 19:30 ngày mai | |
 | T-CAL-05 | C2 | nhac minh 14h30 thu 6 gap thay huong dan | 14:30 thứ Sáu 27/11 | |
-| T-CAL-06 | C2 | Nhắc tôi 2h đi ngủ | Hỏi 2h sáng hay chiều (hiện tại: tùy model, chỉ chắc chắn khi `INTENT_LOCAL_FAST_PATH=true`) | |
+| T-CAL-06 | C2 | Nhắc tôi 2h đi ngủ | Hỏi 2h sáng hay chiều (hiện tại: tùy model) | |
 | T-CAL-07 | C2 | Thứ 3 hằng tuần 19h họp nhóm đến hết tháng 12 | Chuỗi lặp hàng tuần, xem trước có ngày kết thúc (hiện tại: chưa có số buổi) | |
 | T-CAL-08 | C2 | Thứ 3 hằng tuần 19h họp nhóm | Hỏi lặp đến ngày nào | |
 | T-CAL-09a | C2 | ① Nhắc tôi 9h sáng mai nộp bài ② Nhắc trước 30 phút thay vì 15 phút | ② bản xem trước mới, nhắc trước 30 phút; chờ chốt | |

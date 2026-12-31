@@ -1,8 +1,7 @@
 # Hỏi lại sinh viên giữa chừng (`ask_user`, human in the loop)
 
 Khi thiếu một thông tin thật sự quyết định kết quả, agent dừng lại và hỏi sinh viên ngay trong khung chat bằng một
-thẻ câu hỏi, rồi chạy tiếp với câu trả lời mà không mất ngữ cảnh. Chỉ có trên đường chính (`AGENT_MAIN_PATH`); vòng
-lịch cũ khi tắt cờ vẫn dùng `ask` dạng chữ (prompt của nó là golden chỉ đổi sau probe trả phí).
+thẻ câu hỏi, rồi chạy tiếp với câu trả lời mà không mất ngữ cảnh.
 
 Code: `app/core/agent/questions.py` (tool, kiểm câu trả lời, lấy câu trả lời), `agent/runtime.py` (dừng và tiếp tục),
 `chat/main_path.py` (định tuyến), `chat/api.py::answer_question` (kiểm trước khi chạy), `chat/routes.py`
@@ -61,7 +60,7 @@ Mô tả tool (`questions.DESCRIPTION`) và `PROTOCOL` (`prompt_builder.py`, gol
 - Việc không tool nào làm được thì `finish` và nói rõ, không dùng thẻ câu hỏi để thông báo.
 - Có câu trả lời: làm tiếp đúng theo đó, không hỏi lại. `skipped`/`timed_out`: tự chọn mặc định hợp lý và nói rõ đã
   chọn gì; model viết câu trả lời cuối nhận `student_answers` cùng `ASKED_NOTE` (`agent/answer.py`).
-- Quyết định `ask` kiểu cũ trên đường chính được đổi thành thẻ một câu `text`.
+- Quyết định `ask` kiểu cũ được đổi thành thẻ một câu `text`.
 
 ## Luồng dừng và tiếp tục
 

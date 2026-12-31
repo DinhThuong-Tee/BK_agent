@@ -325,8 +325,8 @@ Giữ trạng thái công việc: bản nháp đang chờ, việc đang làm d�
 - Nếu app tắt giữa lúc đang ghi, việc đó được đánh dấu **"chưa rõ kết quả"** và không tự chạy lại. Chạy lại có thể
   thành đăng ký hai lần.
 
-`intents.py` và route từ khóa (`chat/dispatcher.py`) thuộc **chuỗi cũ**: chỉ chạy khi tắt cờ `AGENT_MAIN_PATH` (cờ này
-mặc định bật; test chạy với cờ tắt). Đọc sau cùng.
+Chuỗi cũ (model ý định phân loại tin nhắn) đã gỡ. `intents.py` nay chỉ đọc chữ điều khiển («chốt», «hủy», «tiếp tục»),
+ngày và số thứ tự, không gọi model. Route từ khóa (`chat/dispatcher.py`) chỉ còn dùng để gợi ý skill cho vòng agent.
 
 ### 7.6. Server MCP (`mcp_servers/`)
 

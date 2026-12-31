@@ -73,11 +73,11 @@ thống, hiện từng bước, nhiều nguồn model, agent làm đường chí
 ### Giai đoạn 4: agent thành đường chính (12/2026)
 
 Đây là thay đổi lớn nhất: từ "code quyết định đi đâu" sang "model chọn công cụ". Phải đo ba lần mới đạt (xem chương
-09). Chuỗi cũ được giữ sau cờ `AGENT_MAIN_PATH` để có đường lui.
+09). Chuỗi cũ được giữ một thời gian sau một cờ bật tắt để có đường lui, nay đã gỡ hẳn.
 
 ### Giai đoạn 5: MCP, trí nhớ, hoàn thiện
 
-Công cụ được tách sang server MCP riêng, chia 7 nhóm; thêm trí nhớ dài hạn, nén hội thoại, bộ lọc an toàn, câu hỏi
+Công cụ được tách sang server MCP riêng, chia nhóm theo chủ đề (lúc đó 7, nay 8); thêm trí nhớ dài hạn, nén hội thoại, bộ lọc an toàn, câu hỏi
 làm rõ giữa chừng.
 
 ## 4. Các quyết định lớn và lý do

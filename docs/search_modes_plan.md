@@ -205,7 +205,7 @@ Test thêm (giả lập `subprocess`, không gọi model):
 Eval: đổi 16 dòng `"mode": "graph"` trong `evals/regulations/graph_questions.jsonl` thành `local`; thêm bộ câu hỏi
 quan hệ và tổng quan (khoảng 20 câu mỗi loại) để kiểm router.
 
-Tài liệu: `skills/student_qa/CLAUDE.md`, `SKILL.md`, `references/retrieval_api.md`, `docs/current_architecture.md`,
+Tài liệu: `app/skill_runtime/student_qa/CLAUDE.md`, `SKILL.md`, `references/retrieval_api.md`, `docs/current_architecture.md`,
 `docs/huong_dan_nguoi_moi.md`, `README.md`, `mcp_servers/tools/documents/search_regulations/tool.yaml`, rồi chạy
 `scripts/lint_skills.py`; cuối cùng cập nhật `docs/bk_agent_progress.md`.
 

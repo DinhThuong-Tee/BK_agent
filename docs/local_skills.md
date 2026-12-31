@@ -31,7 +31,7 @@ không có email cho một thủ tục cần gửi email, thẻ báo rõ và kh�
 bảng mất dòng hoặc nhãn, mẫu bị ẩn và API trả lý do. Thêm thủ tục mới thì thêm một
 khối YAML; thứ tự các mẫu trong file cũng là thứ tự ưu tiên của từ khóa định tuyến.
 
-Gửi email thật qua Gmail/Outlook của chính sinh viên là tuỳ chọn, mặc định tắt
+Gửi email thật qua Gmail của chính sinh viên (đã bỏ Outlook) là tuỳ chọn, mặc định tắt
 (`STUDENT_MAIL_SEND_ENABLED=false`). Khi bật, có file cấu hình OAuth và sinh viên đã
 kết nối tài khoản, thẻ có thêm bước «Chuẩn bị gửi» → «Xác nhận gửi». Cách cấu hình
 và các rủi ro đã xử lý: `docs/student_mail.md`.

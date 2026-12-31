@@ -60,7 +60,8 @@ Vấn đề gặp và cách xử lý:
 | Một phiên làm việc khác đang sửa file dở | chỉ commit phần của mình, giữ nguyên thay đổi của người kia |
 | Test chạy đụng cổng 8001 thật | test dùng server trong tiến trình |
 
-Sau đó 37 công cụ được chia thành 7 server con theo chủ đề, để agent ngoài nối đúng nhóm cần.
+Sau đó các công cụ được chia thành server con theo chủ đề, để agent ngoài nối đúng nhóm cần (nay 42 công cụ trong 8
+server con).
 
 ## 5. Kiến trúc theo tầng
 

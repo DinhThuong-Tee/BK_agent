@@ -48,7 +48,7 @@ mang cảnh báo này; sinh viên vẫn có nút «Mở ứng dụng email» đ�
 5. Thẻ hiện biên nhận (giờ gửi, từ, tới). Server không lưu nội dung thư (chỉ mã chống trùng, xem Giới hạn);
    bản lưu nằm trong mục Thư đã gửi của sinh viên.
 
-## Email soạn tự do (khi bật `AGENT_MAIN_PATH`)
+## Email soạn tự do
 
 Ngoài mẫu đơn, sinh viên có thể nhờ agent viết một email bất kỳ gửi bất kỳ ai, từ Gmail
 (`docs/agent_main_path_plan.md` 5h; chủ dự án mở người nhận ra mọi địa chỉ ngày 2026-12-04).

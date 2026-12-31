@@ -59,6 +59,7 @@ vừa thêm.
 | Bản chụp bộ nhớ | Trạng thái phiên (`sessions.state`, khóa `memory_snapshot`) trong `chat.sqlite3` | 49 phiên | Đã có | Mỗi cuộc trò chuyện một bản, có trần ký tự như kho bộ nhớ. Mất khi xóa cuộc trò chuyện. |
 | Kết quả đọc dùng lại | Trạng thái phiên (`state['read_cache']`, `agent/read_cache.py`) | Nằm trong `sessions` | Đã có | Chỉ giữ kết quả của 5 câu hỏi gần nhất (`READ_CACHE_TURNS`), mỗi kết quả tối đa 60 phút (`READ_CACHE_MINUTES`). Kết quả dài hơn 16.000 ký tự thì không giữ. |
 | Đếm lượt dùng model | `data/model-usage.json` | 75 B | Đã có | Chỉ giữ số đếm của ngày hiện tại. |
+| Công tắc «Cho agent ngoài gọi» | `data/mcp-switches.json` (`app/core/mcp/server_link.py`, trang MCP ghi) | Chưa đo | Chưa có loại này | Mỗi server con một giá trị bật/tắt, ghi đè. |
 | Đánh dấu so sánh thời khóa biểu | `data/timetable-compare-seen.json` | Chưa có | Đã có | Một mục duy nhất, bị ghi đè. |
 | Lịch sử chat | `chat_messages`, `chat_summaries`, `chat_search`, `chat_labels` (tên, ghim) trong `chat.sqlite3` (tổng 2,3 MB) | 342 tin, 48 cuộc trò chuyện | Không áp dụng | Không tự xóa, vì là nội dung của sinh viên. Sinh viên xóa từng cuộc trò chuyện trên giao diện. SQLite không tự thu nhỏ tệp sau khi xóa. |
 | Hồ sơ WebView | `data/webview/` (pywebview / WebView2) | 81 MB, trong đó `Cache` + `Code Cache` 43 MB | Do Chromium quản lý | Không dọn tay. Chromium tự giới hạn cache HTTP và cache mã. Thư mục còn giữ cookie, giao diện và localStorage. |

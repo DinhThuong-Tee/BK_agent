@@ -1,13 +1,13 @@
 # Việc còn lại
 
-Danh sách này ghi những việc chưa triển khai, đối chiếu với code lần cuối ngày 2026-12-30. Mỗi mục cần quyết định và cổng
+Danh sách này ghi những việc chưa triển khai, đối chiếu lần cuối ngày 2026-12-31. Mỗi mục cần quyết định và cổng
 kiểm thử riêng; không suy ra rằng các hệ thống đích đã có trong runtime. Tiến độ từng bước nằm ở
 [tracker](bk_agent_progress.md). Các việc tối ưu viết sẵn thành câu lệnh
 `/goal` cho Claude Code nằm ở [optimization_goals.md](optimization_goals.md).
 
 | Nhóm | Việc còn lại | Trạng thái hiện tại |
 |---|---|---|
-| Phát hành | Thử bản 0.1.0 trên máy khác, đăng nhập Google thật, key Gemini thật, tự cập nhật lên bản cao hơn; xin Google xác minh app; quyết việc ký số bộ cài | Bản thử 0.1.0 đã đăng (2026-12-30). Chưa xác minh thì sinh viên thấy cảnh báo của Google và tối đa 100 người nối được ([release.md](release.md)). |
+| Phát hành | Thử bản cài trên máy khác, đăng nhập Google thật, key Gemini thật, tự cập nhật từ bản tải trên GitHub; xin Google xác minh app; quyết việc ký số bộ cài | Lịch sử git ghi đã phát hành tới 0.1.3. Bản 0.1.4 đã dựng và ký, chưa thấy commit nào ghi là đã đăng. Chưa xác minh thì sinh viên thấy cảnh báo của Google và tối đa 100 người nối được ([release.md](release.md)). |
 | Trải nghiệm CLI | Bước 6 của [kế hoạch](desktop_agent_plan.md) | Chưa làm. |
 | Import | Gỡ nốt ngoại lệ `app.skill_runtime.custom_skills.skills → skills.registry` | Còn 2 ngoại lệ; `app.core.skills.bridge → skills.registry` là có chủ ý. |
 | Retrieval | Thử cross-encoder rerank trên nhánh riêng; tinh chỉnh bằng chỉ số miễn phí (goal 17); đo với model khi được phép | BM25 + vector E5 (RRF) luôn bật; sáu đoạn đưa cho model cũng là sáu đoạn được trích dẫn (biến thể `a3`). E5 chưa sẵn sàng thì dùng BM25. Chưa thử cross-encoder. |

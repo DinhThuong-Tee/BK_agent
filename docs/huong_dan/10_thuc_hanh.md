@@ -92,7 +92,7 @@ là vòng agent.
 **Mã `review F012`, `T-X-04`, `D28` là gì?** Mã phát hiện review, mã tình huống trong đặc tả, mã quyết định. Tìm trong
 `docs/` và `mcp_servers/DECISIONS.md`.
 
-**Tắt vòng agent được không?** Được: `AGENT_MAIN_PATH=false` chạy chuỗi cũ. Test mặc định chạy chế độ này, nên sửa đường
-chính phải chạy `tests/agent/`.
+**Tắt vòng agent được không?** Không: chuỗi cũ và cờ của nó đã gỡ, mọi tin nhắn của một cuộc trò chuyện đều qua vòng
+agent. Sửa đường này thì chạy `tests/agent/`.
 
 **Đọc đâu khi bí?** Docstring đầu module, rồi test của module, rồi `git log -p <file>`.

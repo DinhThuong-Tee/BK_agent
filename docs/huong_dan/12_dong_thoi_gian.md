@@ -129,7 +129,7 @@ app và trình duyệt, mang theo cài đặt hiển thị.
 | Thói quen | Ví dụ |
 |---|---|
 | Kế hoạch trước, chia bước nhỏ | agent 5a–5h, MCP 4a–4h |
-| Cờ tắt cho thay đổi lớn | `AGENT_MAIN_PATH` |
+| Cờ tắt cho thay đổi lớn | cờ của vòng agent lúc mới bật (đã gỡ cùng chuỗi cũ) |
 | Đặt tiêu chí trước khi đo | ba lần đo vòng agent |
 | Xin phép trước khi tốn tiền | mọi eval trả phí ghi "chủ dự án duyệt" |
 | Ghi số test sau mỗi bước | từ 1.739 lên 3.689 |

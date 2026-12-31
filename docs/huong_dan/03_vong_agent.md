@@ -18,7 +18,7 @@ thể viết ra điều sai một cách rất tự tin. Toàn bộ hệ thống 
 
 ## 2. Từ chatbot định tuyến đến agent
 
-**Chuỗi cũ** (vẫn còn sau cờ): code đoán ý bằng từ khóa → gọi "model ý định" phân loại thành một `action` → chạy đúng
+**Chuỗi cũ** (đã gỡ): code đoán ý bằng từ khóa → gọi "model ý định" phân loại thành một `action` → chạy đúng
 hàm. Nhanh và rẻ, nhưng chỉ làm được **một việc mỗi tin**, và luật từ khóa tiếng Việt rất dễ nhầm: bỏ dấu thì "đào
 tạo" lẫn "tạo", "đơn" lẫn "đón", "dọn".
 

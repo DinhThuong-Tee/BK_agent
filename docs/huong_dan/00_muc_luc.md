@@ -22,6 +22,7 @@ từng phần đóng vai trò gì, trong lúc làm đã gặp lỗi gì và sử
 | [13. Đọc `runtime.py`](13_doc_runtime.md) | Vòng agent, từng khối mã | Đang mở code vòng agent |
 | [14. Đọc `task_agent.py`](14_doc_task_agent.md) | Nháp, xác nhận, biên nhận | Trước khi sửa việc ghi dữ liệu |
 | [15. Đọc `retrieval.py`](15_doc_retrieval.md) | BM25 và luật xếp hạng | Muốn chỉnh tìm kiếm |
+| [16. Tệp trên máy, đóng gói và cập nhật](16_tep_dong_goi_cap_nhat.md) | Đọc và sửa tệp an toàn, bộ cài, tự cập nhật | Muốn hiểu bản phát hành |
 
 Bản tóm tắt một trang: [huong_dan_nguoi_moi.md](../huong_dan_nguoi_moi.md).
 
