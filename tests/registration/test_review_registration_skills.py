@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 on class registration and the study profile (docs/REVIEW-SKILLS.md #12–#15, #35–#38).
+"""Skills review 2026-11-25 on class registration and the study profile (docs/lich_su/REVIEW-SKILLS.md #12–#15, #35–#38).
 No browser and no QLĐT: the portal is a fake."""
 from datetime import timedelta
 from types import SimpleNamespace

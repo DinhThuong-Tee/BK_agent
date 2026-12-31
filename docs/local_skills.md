@@ -14,7 +14,7 @@ vấn và không thể gọi handler.
 
 Lớp "skill tin cậy" cũ (mỗi skill có `skill.yaml`, `SKILL.md` và một `handler.py` chỉ gọi lại hàm
 được truyền vào, bật bằng cặp cờ `*_ENABLED`/`*_PATH_ENABLED`, cùng bộ định tuyến shadow
-`SKILL_ROUTER_ENABLED`) đã bị gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`: mọi cờ đều tắt và handler
+`SKILL_ROUTER_ENABLED`) đã bị gỡ ở Giai đoạn 2 của `docs/lich_su/improvement_plan.md`: mọi cờ đều tắt và handler
 không thêm gì. Các nhánh trong `app/core/chat/api.py` gọi thẳng mã của từng skill. Năm ID cũ
 (`regulations-qa`, `student-forms`, `schedule-reminder`, `study-projects`, `study-profile`) vẫn được giữ
 chỗ trong `skills/registry.py` để skill ZIP không chiếm được.

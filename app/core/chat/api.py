@@ -317,7 +317,7 @@ NO_TURN_ATTACHMENT = ("\n\nLưu ý: tệp đính kèm chỉ được đọc tron
 def answer_without_turn(request: ChatRequest) -> ChatResponse:
     """A message without a session or a request id (the API, scripts/eval_regulations.py): there is no chat to keep a
     draft, a run or a receipt in, so it is a regulations question, answered with its sources or 404 (owner,
-    2026-12-16, docs/legacy_chain_removal_plan.md Q1). A task asked this way gets the same 404 as a question the
+    2026-12-16, docs/lich_su/legacy_chain_removal_plan.md Q1). A task asked this way gets the same 404 as a question the
     regulations do not answer."""
     from app.skill_runtime.student_qa.service import STEERING
     report(REGULATIONS_TITLE + ": " + quoted(request.question))

@@ -1,4 +1,4 @@
-"""The built-in skill registry built from each folder's skill.py (Phase 4b of docs/improvement_plan.md)."""
+"""The built-in skill registry built from each folder's skill.py (Phase 4b of docs/lich_su/improvement_plan.md)."""
 import json
 from pathlib import Path
 

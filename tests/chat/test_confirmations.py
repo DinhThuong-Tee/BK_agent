@@ -1,4 +1,4 @@
-"""One confirmation mechanism with buttons (Phase 5 of docs/improvement_plan.md, §2.4)."""
+"""One confirmation mechanism with buttons (Phase 5 of docs/lich_su/improvement_plan.md, §2.4)."""
 import json
 import tempfile
 import unittest

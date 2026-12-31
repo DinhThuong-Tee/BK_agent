@@ -1,7 +1,7 @@
 # Tiến độ chuyển skill sang MCP server `mcp_servers`
 
-Kế hoạch: [docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Quyết định tự chọn: [DECISIONS.md](DECISIONS.md).
-Rủi ro, bug: [RISKS.md](RISKS.md). Bị chặn: [BLOCKERS.md](BLOCKERS.md).
+Kế hoạch: [docs/mcp_server_plan.md](../mcp_server_plan.md). Quyết định tự chọn: [DECISIONS.md](../../mcp_servers/DECISIONS.md).
+Rủi ro, bug: [RISKS.md](../../mcp_servers/RISKS.md). Bị chặn: [BLOCKERS.md](mcp_servers_BLOCKERS.md).
 
 Cột: **Tool** = tool.yaml + handler + test trong `tools/<tool>/`; **E2E** = test qua app thật
 (`tests/core/test_mcp_server_forward.py`) hoặc tương đương với code cũ; **SKILL.md** = preflight `ping`, bảng bước có

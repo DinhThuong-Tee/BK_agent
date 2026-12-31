@@ -47,7 +47,7 @@ p.chat-confirm-closed, .chat-confirm-closed summary { display:flex; flex-wrap:wr
 
 /* W8 (WCAG AA): form fields get a border of at least 3:1 in both themes (the dark one was 1.02:1), the composer a
    visible focus border, and touch screens 44 px targets. Text colours are fixed in the tokens (--faint, --accent,
-   dark --on-accent): see docs/improvement_progress.md, W8. */
+   dark --on-accent): see docs/lich_su/improvement_progress.md, W8. */
 :root { --field-line:#8a867b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --field-line:#8c887e; } }
 :root[data-theme="dark"] { --field-line:#8c887e; }

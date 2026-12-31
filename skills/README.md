@@ -36,6 +36,6 @@ Mỗi skill là một thư mục: `SKILL.md` (bắt buộc: mô tả, khi nào d
 
 Không cần sửa `chat/api.py`, `tasks/task_agent.py` hay `agent/runtime.py`. Engine đọc khai báo qua `app/core/skills/bridge.py`.
 
-ID cũ của lớp bản kê tin cậy (`regulations-qa`, `student-forms`, `schedule-reminder`) vẫn được giữ chỗ trong `registry.LEGACY_TRUSTED_IDS`. Lớp đó (`skill.yaml`, `handler.py`, các cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`; `SKILL.md` hiện nay là định dạng mới (2026-12-03), registry chỉ đọc frontmatter của nó.
+ID cũ của lớp bản kê tin cậy (`regulations-qa`, `student-forms`, `schedule-reminder`) vẫn được giữ chỗ trong `registry.LEGACY_TRUSTED_IDS`. Lớp đó (`skill.yaml`, `handler.py`, các cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/lich_su/improvement_plan.md`; `SKILL.md` hiện nay là định dạng mới (2026-12-03), registry chỉ đọc frontmatter của nó.
 
 Đổi vị trí một module thì sửa thẳng mọi import (dự án không giữ module chuyển tiếp). `tests/structure/test_architecture_imports.py` kiểm tra luật phân lớp theo tên module đầy đủ.

@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 (docs/REVIEW-SKILLS.md #23, #39, #71): what leaves the app with a confirmed draft
+"""Skills review 2026-11-25 (docs/lich_su/REVIEW-SKILLS.md #23, #39, #71): what leaves the app with a confirmed draft
 is shown in its preview, and addresses in text a model wrote or another service supplied cannot be clicked."""
 from types import SimpleNamespace
 from unittest.mock import patch

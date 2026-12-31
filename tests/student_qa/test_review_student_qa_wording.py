@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 (docs/REVIEW-SKILLS.md #7, #8, #30, #33): public names survive the personal-data filter,
+"""Skills review 2026-11-25 (docs/lich_su/REVIEW-SKILLS.md #7, #8, #30, #33): public names survive the personal-data filter,
 standalone questions are not follow-ups, internal file names never reach the student, and the default path logs a
 trace without the student's words."""
 import logging

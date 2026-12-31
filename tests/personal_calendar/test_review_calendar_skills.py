@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 on the personal calendar and connections (docs/REVIEW-SKILLS.md #24–#26, #70, #74, #75).
+"""Skills review 2026-11-25 on the personal calendar and connections (docs/lich_su/REVIEW-SKILLS.md #24–#26, #70, #74, #75).
 No Google and no Telegram: sessions and stores are fakes or temporary files."""
 from datetime import date, datetime, time
 from types import SimpleNamespace

@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 on the engine and user skills (docs/REVIEW-SKILLS.md #16–#18, #61, #66)."""
+"""Skills review 2026-11-25 on the engine and user skills (docs/lich_su/REVIEW-SKILLS.md #16–#18, #61, #66)."""
 import io
 import json
 import zipfile

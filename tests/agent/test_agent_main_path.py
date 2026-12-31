@@ -438,7 +438,7 @@ def test_the_token_cap_is_a_bounded_setting():
 
 
 def test_a_sample_turn_calls_a_tool_of_mcp_servers_by_its_mcp_name(client, flag, monkeypatch):
-    # Đợt 2 D (mcp_servers/PROGRESS.md): the 13 old servers are gone; the agent's tool still runs on the server
+    # Đợt 2 D (docs/lich_su/mcp_servers_PROGRESS.md): the 13 old servers are gone; the agent's tool still runs on the server
     # mcp_servers (in this process, tests/conftest.py) through app/core/mcp/server_link.py.
     from app.core.agent import answer as agent_answer
     from app.core.mcp import server_link

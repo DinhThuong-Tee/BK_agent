@@ -1,6 +1,6 @@
 """academic-progress (tiến độ học tập) and timetable-lookup (tra thời khóa biểu): read-only skills.
 
-Acceptance cases PRG-* and TKB-* of docs/skill_expansion_plan.md 3.1 and 3.2 that the first version covers. The
+Acceptance cases PRG-* and TKB-* of docs/lich_su/skill_expansion_plan.md 3.1 and 3.2 that the first version covers. The
 slash commands /tiendo and /tkb are gone (owner, 2026-12-11); the tests call the skill code they ran.
 """
 import csv

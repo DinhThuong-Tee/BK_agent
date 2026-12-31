@@ -1,5 +1,7 @@
 # Kế hoạch: chuyển BK-Agent sang mô hình "model chọn skill và gọi tool"
 
+> **Ghi chú 2026-12-31:** dòng «chờ chủ dự án duyệt» bên dưới đã cũ: phần chính đã làm xong (vòng agent là đường chính; chuỗi cũ và cờ `AGENT_MAIN_PATH` đã gỡ ngày 2026-12-25, [kế hoạch gỡ](lich_su/legacy_chain_removal_plan.md)). Phần còn lại của kế hoạch giữ làm lịch sử.
+
 Trạng thái: **bản nháp, chờ chủ dự án duyệt**. Chưa sửa code. Viết ngày 2026-12-03.
 
 Đây là bản chi tiết của **bước 5 ("Agent làm đường chính")** và **bước 7 ("Bộ nhớ cá nhân")** trong
@@ -180,8 +182,8 @@ cho tới hết giai đoạn 6.
   - Bản nháp đang chờ không bị cất hay bỏ khi agent trả lời câu hỏi chen giữa: lượt giữ `pending_draft` và nhắc lại.
     Bản nháp mới của chính run thay bản cũ; bản nháp của việc khác được TaskAgent cất như trước.
   - Đi chuỗi cũ: không có phiên hoặc `request_id` (API, eval); từ 2026-12-16 các lượt này là câu hỏi quy chế
-    (`chat_api.answer_without_turn`, R2 của [legacy_chain_removal_plan.md](legacy_chain_removal_plan.md)). Chat đang chờ ID Telegram hoặc có việc chưa rõ kết quả
-    cũng đi chuỗi cũ cho tới 2026-12-16; từ đó `turn_intent` đọc chúng bằng code ([legacy_chain_removal_plan.md](legacy_chain_removal_plan.md) R1).
+    (`chat_api.answer_without_turn`, R2 của [legacy_chain_removal_plan.md](lich_su/legacy_chain_removal_plan.md)). Chat đang chờ ID Telegram hoặc có việc chưa rõ kết quả
+    cũng đi chuỗi cũ cho tới 2026-12-16; từ đó `turn_intent` đọc chúng bằng code ([legacy_chain_removal_plan.md](lich_su/legacy_chain_removal_plan.md) R1).
   - User skill: tool `use_user_skill` (custom-skills) chạy `execute_skills` với nguyên lời sinh viên; script vẫn chỉ qua
     `script_runs.py` và card «Cho phép một lần». Danh sách user skill không vào prompt (thay đổi theo máy): model gọi
     `list_user_skills` khi cần.
@@ -197,7 +199,7 @@ cho tới hết giai đoạn 6.
 
 ### 5g. Đo lại, bật mặc định, dọn
 
-Phần «dọn» (gỡ chuỗi cũ và cờ `AGENT_MAIN_PATH`) xong ngày 2026-12-25: [legacy_chain_removal_plan.md](legacy_chain_removal_plan.md).
+Phần «dọn» (gỡ chuỗi cũ và cờ `AGENT_MAIN_PATH`) xong ngày 2026-12-25: [legacy_chain_removal_plan.md](lich_su/legacy_chain_removal_plan.md).
 - Chạy lại các phép đo của 5a với cờ bật. Chạy trả phí theo D6.
 - Tiêu chí bật mặc định:
   - tập chọn skill đạt ít nhất bằng định tuyến hiện tại;

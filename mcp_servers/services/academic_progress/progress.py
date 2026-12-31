@@ -1,4 +1,4 @@
-"""CPA and accumulated credits computed from the courses the student saved (docs/skill_expansion_plan.md 3.1): the
+"""CPA and accumulated credits computed from the courses the student saved (docs/lich_su/skill_expansion_plan.md 3.1): the
 estimate behind the MCP tool ``estimate_progress`` and the fallback of /tiendo when the portal cannot be read (the
 portal part is app/skill_runtime/academic_progress/portal_summary.py). Moved from app/skill_runtime/academic_progress/ on
 2026-12-16 (docs/mcp_server_plan.md, bước 4c).

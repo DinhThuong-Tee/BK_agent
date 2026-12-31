@@ -162,7 +162,7 @@ thực.
   trước, kể cả tool server tự ghi `readOnlyHint` (trang chỉ hiện gợi ý «server ghi “chỉ đọc”»).
   - URL phải là `https`; `http` chỉ nhận cho server chạy trên chính máy này (`127.0.0.1`, `localhost`, `::1`), trừ các
     cổng dẫn về chính app và server MCP của nó (`address.own_ports()`: 80 và hai cổng app đang dùng). Từ chối URL có user/password, có `#…`, địa chỉ mạng nội bộ, và tên miền dẫn tới địa
-    chỉ nội bộ (kiểm trước request đầu tiên). Quy tắc ở `remote_check.py` (2026-12-25, M9 của `agent-review.md`).
+    chỉ nội bộ (kiểm trước request đầu tiên). Quy tắc ở `remote_check.py` (2026-12-25, M9 của `docs/lich_su/agent-review.md`).
   - Mô tả và chữ trong schema của tool đi vào prompt của agent nên được quét mẫu chèn lệnh (`memory/threats.py`); ký tự
     ẩn bị bỏ. Tool khớp mẫu, hoặc có schema không kiểm được, vẫn hiện trên trang MCP kèm lý do nhưng agent không thấy.
   - `remote.py`: mỗi request mở một phiên riêng (`initialize` → `notifications/initialized` → request), nhận JSON

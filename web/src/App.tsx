@@ -20,7 +20,7 @@ const WelcomePage = lazy(() => import("./pages/WelcomePage").then(m => ({ defaul
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage").then(m => ({ default: m.ProjectsPage })));
 const ProjectHomePage = lazy(() => import("./pages/ProjectHomePage").then(m => ({ default: m.ProjectHomePage })));
 
-// Pages move here one by one (Phase 6 of docs/improvement_plan.md): F1 Skills, F2 Connections, F3 Projects (done),
+// Pages move here one by one (Phase 6 of docs/lich_su/improvement_plan.md): F1 Skills, F2 Connections, F3 Projects (done),
 // F4 Chat; since F5 they are served at the site root, and the old pages were removed in F7.
 export function App() {
   return (

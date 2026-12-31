@@ -111,7 +111,7 @@ SKILLS: tuple[Skill, ...] = _described((
 BY_ID = {skill.id: skill for skill in SKILLS}
 BUILTIN_IDS = frozenset(BY_ID)
 
-# Manifest IDs of the trusted-skill layer removed in Phase 2 (docs/improvement_plan.md); still reserved so no
+# Manifest IDs of the trusted-skill layer removed in Phase 2 (docs/lich_su/improvement_plan.md); still reserved so no
 # upload can take them.
 LEGACY_TRUSTED_IDS = frozenset({
     "regulations-qa",      # was the manifest ID of student-qa

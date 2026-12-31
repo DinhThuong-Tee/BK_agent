@@ -1,7 +1,7 @@
 """Student-form dispatch through /v1/chat: the right card, receipts and replay, priority, no mail client.
 
 The switches and trusted handler these tests used to compare against were removed in Phase 2 of
-docs/improvement_plan.md; the parity they checked is now the only path.
+docs/lich_su/improvement_plan.md; the parity they checked is now the only path.
 """
 
 import builtins

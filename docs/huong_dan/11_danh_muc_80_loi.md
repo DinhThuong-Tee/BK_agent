@@ -2,9 +2,9 @@
 
 [Về mục lục](00_muc_luc.md)
 
-Nguồn: [REVIEW-SKILLS.md](../REVIEW-SKILLS.md) (có đường dẫn mã, cách kiểm chứng và đề xuất cho từng mục).
+Nguồn: [REVIEW-SKILLS.md](../lich_su/REVIEW-SKILLS.md) (có đường dẫn mã, cách kiểm chứng và đề xuất cho từng mục).
 
-**Cách đọc cột "Trạng thái":** lấy theo các dòng `RS` của [improvement_progress.md](../improvement_progress.md) ở thời
+**Cách đọc cột "Trạng thái":** lấy theo các dòng `RS` của [improvement_progress.md](../lich_su/improvement_progress.md) ở thời
 điểm ghi, có bổ sung khi nhật ký sau đó nói rõ. "Đã sửa" nghĩa là nhật ký ghi đã sửa, tôi không chạy lại để kiểm.
 "Không thấy ghi" nghĩa là không dòng nào nhắc, **không** có nghĩa là chắc chắn còn lỗi. Đường dẫn mã trong review là
 của cấu trúc cũ.

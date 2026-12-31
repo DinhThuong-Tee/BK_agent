@@ -1,4 +1,4 @@
-"""app.core.models.llm: one way to build model clients and walk fallback models (Phase 3 of docs/improvement_plan.md)."""
+"""app.core.models.llm: one way to build model clients and walk fallback models (Phase 3 of docs/lich_su/improvement_plan.md)."""
 from types import SimpleNamespace
 
 import pytest

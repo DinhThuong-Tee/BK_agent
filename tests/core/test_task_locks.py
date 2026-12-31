@@ -1,4 +1,4 @@
-"""Per-session task locks and the QLĐT portal's own lock (Phase 4e of docs/improvement_plan.md, item R2).
+"""Per-session task locks and the QLĐT portal's own lock (Phase 4e of docs/lich_su/improvement_plan.md, item R2).
 
 Before: one process-wide lock around every TaskAgent turn, held across model calls, Google requests, Playwright and
 the 90-second agent loop, so a slow task in one chat blocked every other chat.

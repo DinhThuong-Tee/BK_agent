@@ -1,4 +1,4 @@
-"""/tkb: look a class or a course up in the semester timetable file (docs/skill_expansion_plan.md 3.2); with a day or
+"""/tkb: look a class or a course up in the semester timetable file (docs/lich_su/skill_expansion_plan.md 3.2); with a day or
 a week and no code («/tkb tuần 12», /homnay) it shows the classes saved on this computer instead (saved_days.py).
 
 Read only: the file in data/tkb/ is read through academic_registration.timetable; nothing is registered, saved or

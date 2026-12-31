@@ -38,8 +38,8 @@ Bản tóm tắt một trang: [huong_dan_nguoi_moi.md](../huong_dan_nguoi_moi.md
 Phần sự cố lấy từ hồ sơ có thật trong repo, không phải kể lại theo trí nhớ:
 
 - [bk_agent_progress.md](../bk_agent_progress.md): nhật ký công việc của repo này.
-- [improvement_progress.md](../improvement_progress.md): nhật ký của repo cũ.
-- [REVIEW-SKILLS.md](../REVIEW-SKILLS.md): review 80 vấn đề (2026-11-25).
-- [agent-review.md](../agent-review.md): review vòng agent (2026-12-19).
+- [improvement_progress.md](../lich_su/improvement_progress.md): nhật ký của repo cũ.
+- [REVIEW-SKILLS.md](../lich_su/REVIEW-SKILLS.md): review 80 vấn đề (2026-11-25).
+- [agent-review.md](../lich_su/agent-review.md): review vòng agent (2026-12-19).
 - [mcp_servers/DECISIONS.md](../../mcp_servers/DECISIONS.md), [RISKS.md](../../mcp_servers/RISKS.md).
 - `git log --all`.

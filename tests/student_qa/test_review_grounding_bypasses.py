@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 (docs/REVIEW-SKILLS.md #9, #10, #67): user skills and project chats do not answer the
+"""Skills review 2026-11-25 (docs/lich_su/REVIEW-SKILLS.md #9, #10, #67): user skills and project chats do not answer the
 school's rules from general knowledge, and a regulations question always has a way to a cited answer."""
 from unittest.mock import patch
 from uuid import uuid4

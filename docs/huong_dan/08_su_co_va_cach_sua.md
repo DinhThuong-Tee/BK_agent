@@ -3,7 +3,7 @@
 [Về mục lục](00_muc_luc.md)
 
 Đây là chương nên đọc kỹ nhất nếu bạn muốn học nghề. Các sự cố lấy từ hồ sơ trong repo; mã `#n` là số trong
-[REVIEW-SKILLS.md](../REVIEW-SKILLS.md), `H/M` là số trong [agent-review.md](../agent-review.md).
+[REVIEW-SKILLS.md](../lich_su/REVIEW-SKILLS.md), `H/M` là số trong [agent-review.md](../lich_su/agent-review.md).
 
 ## 1. Cách dự án tìm ra lỗi
 

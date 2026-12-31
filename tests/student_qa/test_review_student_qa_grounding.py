@@ -1,4 +1,4 @@
-"""Skills review 2026-11-25 on regulation answers (docs/REVIEW-SKILLS.md #1, #6, #32).
+"""Skills review 2026-11-25 on regulation answers (docs/lich_su/REVIEW-SKILLS.md #1, #6, #32).
 
 An answer needs at least one cited BM25 passage: a GraphRAG summary alone is never a source, GraphRAG is not
 called when no passage matched, and the citations are exactly the passages the model read."""

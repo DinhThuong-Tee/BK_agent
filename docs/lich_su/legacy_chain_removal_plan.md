@@ -4,7 +4,7 @@ Trạng thái (2026-12-25): chủ dự án đã duyệt. Đã xong hết (R0–R
 dưới vì `chat/route_hint.py` (thêm ngày 2026-12-25) dùng route từ khóa và `gate.plain_question` trên đường chính,
 xem «Thay đổi phạm vi» trước R4.
 
-Nguồn: [agent_main_path_plan.md](agent_main_path_plan.md) 5e/5g, [optimization_goals.md](optimization_goals.md) goal 4,
+Nguồn: [agent_main_path_plan.md](../agent_main_path_plan.md) 5e/5g, [optimization_goals.md](../optimization_goals.md) goal 4,
 code tại `7499545` (cây làm việc còn thay đổi chưa commit ở `agent/runtime.py`, `agent/tools.py`, `skills/api.py`,
 `student_qa/…`, `tests/conftest.py`; các commit gỡ phải bắt đầu sau khi phần đó được commit).
 

@@ -2,7 +2,7 @@
 
 27/11/2026 · đọc mã nguồn, không chạy · trạng thái: **đề xuất, chưa duyệt**
 
-Tài liệu này trả lời câu hỏi: BK-Copilot lấy được gì từ các framework agent mã nguồn mở hay được nhắc tới. Nó bổ sung cho [skill_expansion_plan.md](skill_expansion_plan.md). Các mã việc C1–C8, Đ0–Đ5 ở đây là mã của kế hoạch đó.
+Tài liệu này trả lời câu hỏi: BK-Copilot lấy được gì từ các framework agent mã nguồn mở hay được nhắc tới. Nó bổ sung cho [skill_expansion_plan.md](lich_su/skill_expansion_plan.md). Các mã việc C1–C8, Đ0–Đ5 ở đây là mã của kế hoạch đó.
 
 **Cách đọc mã.**
 - LangGraph 1.2.19, deepagents 0.7.32 và langchain đọc trong `.venv`, vì đã là dependency của dự án.

@@ -1,7 +1,7 @@
 """Study-profile checks behind registration and calendar tasks, through /v1/chat with receipts and replay.
 
 The switches and trusted handler these tests used to compare against were removed in Phase 2 of
-docs/improvement_plan.md; the parity they checked is now the only path.
+docs/lich_su/improvement_plan.md; the parity they checked is now the only path.
 """
 
 from datetime import datetime

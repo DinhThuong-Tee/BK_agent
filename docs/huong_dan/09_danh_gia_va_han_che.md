@@ -81,7 +81,7 @@ giỏi hơn mà là **làm được việc nhiều bước**.
 | Tệp đính kèm chưa quét chèn lệnh | trung bình | chạy bộ lọc; `memory` chờ duyệt khi lượt có tệp |
 | Route xác nhận chấp nhận yêu cầu không có `Origin` | trung bình | `require_page_click` |
 | Vòng agent tốn token và chậm hơn | trung bình | danh mục tool hai tầng, đo tỷ lệ cache |
-| Chuỗi xử lý cũ chưa gỡ, hai đường song song | trung bình | gỡ theo [legacy_chain_removal_plan.md](../legacy_chain_removal_plan.md) |
+| Chuỗi xử lý cũ chưa gỡ, hai đường song song | trung bình | gỡ theo [legacy_chain_removal_plan.md](../lich_su/legacy_chain_removal_plan.md) |
 | Một số prompt còn mâu thuẫn | thấp đến trung bình | sửa kèm eval |
 | Đăng ký học phần trên trang thật chưa kiểm chứng đủ | cần lưu ý | thử trong đợt đăng ký |
 | Không có CI, không có eval an toàn riêng | trung bình | git hook, thêm ca chèn lệnh |

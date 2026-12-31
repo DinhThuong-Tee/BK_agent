@@ -1,4 +1,4 @@
-"""Golden copies of the list of task actions and of the HTTP route set (docs/improvement_plan.md, Phase 0).
+"""Golden copies of the list of task actions and of the HTTP route set (docs/lich_su/improvement_plan.md, Phase 0).
 
 To regenerate after a deliberate change, run this file with ``UPDATE_GOLDEN=1``, inspect ``git diff tests/golden`` and
 say why it changed in the commit message.

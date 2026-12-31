@@ -24,7 +24,7 @@ Ghi chú: phần này viết từ hiểu biết về các dự án tính đến 
 
 ## 2. Kiến trúc skill
 
-Mỗi skill là một thư mục `skills/<skill>/` ở gốc repo: `SKILL.md` (frontmatter là mô tả cho mô hình hiểu ý định; thân ghi các bước, action và tool), `references/cau_hoi_mau.md` (câu hỏi mẫu); code nằm ở `app/skill_runtime/<skill>/` (`skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`). Core không cần sửa khi thêm skill: engine đọc khai báo qua `app/core/skills/bridge.py`. Lớp bản kê tin cậy cũ (`skill.yaml` / `handler.py` / cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/improvement_plan.md`.
+Mỗi skill là một thư mục `skills/<skill>/` ở gốc repo: `SKILL.md` (frontmatter là mô tả cho mô hình hiểu ý định; thân ghi các bước, action và tool), `references/cau_hoi_mau.md` (câu hỏi mẫu); code nằm ở `app/skill_runtime/<skill>/` (`skill.py` khai báo `SKILL = Skill(...)`, hợp đồng ở `app/core/skills/api.py`). Core không cần sửa khi thêm skill: engine đọc khai báo qua `app/core/skills/bridge.py`. Lớp bản kê tin cậy cũ (`skill.yaml` / `handler.py` / cờ `*_ENABLED`) đã gỡ ở Giai đoạn 2 của `docs/lich_su/improvement_plan.md`.
 
 ### 2.1 Cấu trúc thư mục
 

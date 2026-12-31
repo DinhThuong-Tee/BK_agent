@@ -118,7 +118,7 @@ Những model **viết chữ cho sinh viên đọc**, và bước quyết địn
 Các chỗ sau **không** dùng prompt này, và đây là chủ ý:
 
 Hiện không còn model nào chạy ngoài prompt này trong một lượt chat: mô hình hiểu ý định, prompt `LEGACY` của vòng lịch
-cũ và bộ chọn user skill đã gỡ ngày 2026-12-25 ([legacy_chain_removal_plan.md](legacy_chain_removal_plan.md)). Các
+cũ và bộ chọn user skill đã gỡ ngày 2026-12-25 ([legacy_chain_removal_plan.md](lich_su/legacy_chain_removal_plan.md)). Các
 mục đo bên dưới nói về thời còn chúng.
 
 ## Trả lời nhanh lời chào

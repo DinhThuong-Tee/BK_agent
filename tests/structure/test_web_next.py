@@ -1,4 +1,4 @@
-"""The React client serves every page at the site root since Phase 6 step F5 (docs/improvement_plan.md)."""
+"""The React client serves every page at the site root since Phase 6 step F5 (docs/lich_su/improvement_plan.md)."""
 from uuid import uuid4
 
 import pytest

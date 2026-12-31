@@ -67,7 +67,7 @@ def test_existing_folder_with_reserved_id_keeps_the_user_skill_path(tmp_path):
     («/skill <id>» is gone, owner 2026-12-11).
 
     Kept from the removed trusted registry tests: it may answer as a user skill (text only), but it can never
-    replace a built-in skill (see the U2 note in docs/improvement_progress.md).
+    replace a built-in skill (see the U2 note in docs/lich_su/improvement_progress.md).
     """
     from types import SimpleNamespace
     from unittest.mock import PropertyMock

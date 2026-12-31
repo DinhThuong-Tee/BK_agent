@@ -6,7 +6,7 @@
 > rõ. Các kỳ vọng và ghi chú «hiện tại: …» trong từng bảng (đặc biệt chữ trả lời cố định, việc tạm giữ, hỏi sáng hay chiều,
 > số phút hết hạn, nút bấm) chưa đối chiếu lại với code: khác kỳ vọng thì kiểm code trước khi ghi là lỗi.
 
-Bản viết lại ngày 26/11/2026, sau khi rà kịch bản gốc với `docs/skill_specs.md` mục 7 và với code. Kỳ vọng ghi theo spec. Chỗ nào code còn làm khác thì ghi "(hiện tại: …)" để không chấm nhầm là lỗi mới.
+Bản viết lại ngày 26/11/2026, sau khi rà kịch bản gốc với `docs/lich_su/skill_specs.md` mục 7 và với code. Kỳ vọng ghi theo spec. Chỗ nào code còn làm khác thì ghi "(hiện tại: …)" để không chấm nhầm là lỗi mới.
 
 Mức: **C1** cơ bản, **C2** trung bình (thiếu thông tin, không dấu, cách nói tự nhiên), **C3** phức tạp (nhiều lượt, hủy/sửa, bấm hai lần, lỗi, bẫy). **N**: câu dễ nhầm, không được vào skill của mục đó. Nhiều lượt ghi ① ② ③: gửi từng tin, chờ app trả lời rồi gửi tin sau. Mỗi dòng C3 chạy trong một cuộc trò chuyện mới. Cột cuối ghi Đạt / Lỗi + ghi chú.
 

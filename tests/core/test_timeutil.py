@@ -1,4 +1,4 @@
-"""app.core.timeutil replaces four copies of the weekly RRULE code (Phase 3 of docs/improvement_plan.md)."""
+"""app.core.timeutil replaces four copies of the weekly RRULE code (Phase 3 of docs/lich_su/improvement_plan.md)."""
 from datetime import date, datetime, timezone
 
 import pytest

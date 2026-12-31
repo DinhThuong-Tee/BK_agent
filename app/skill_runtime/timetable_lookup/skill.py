@@ -1,6 +1,6 @@
 """Declaration of the built-in skill `timetable-lookup` (see app/core/skills/api.py).
 
-Its tools run in the agent loop (docs/skill_expansion_plan.md 2.4); a keyword route (routing.py) recognises «hôm nay
+Its tools run in the agent loop (docs/lich_su/skill_expansion_plan.md 2.4); a keyword route (routing.py) recognises «hôm nay
 học gì» / «xuất lịch học» for the hint the model gets (chat/route_hint.py). The
 /tkb and /homnay commands are gone (owner, 2026-12-11).
 """

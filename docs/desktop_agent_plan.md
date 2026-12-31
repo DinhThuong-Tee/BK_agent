@@ -1,5 +1,7 @@
 # Kế hoạch BK-Agent: app desktop, agent cá nhân kiểu CLI
 
+> **Ghi chú 2026-12-31:** dòng «chờ chủ dự án duyệt» bên dưới đã cũ: kế hoạch đã được làm. Chưa phải mọi bước đều xong; trạng thái từng bước xem [bk_agent_progress.md](bk_agent_progress.md).
+
 Trạng thái: **bản nháp, chờ chủ dự án duyệt**. Chưa sửa code. Viết ngày 2026-11-27, từ cuộc trao đổi cùng ngày.
 
 Tài liệu này nằm trong repo cũ (`T:\Studen_Rag`) vì repo mới chưa được tạo. Bước 0 sẽ mang tài liệu sang `T:\BK-Agent` cùng với code.

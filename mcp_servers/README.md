@@ -15,8 +15,8 @@ server con theo chủ đề (`servers.yaml`: `academic`, `profile`, `timetable`,
 `tests/`); agent thấy `mcp__<server con>__<tool>`. Thư mục skill (`skills/<skill>/`) chỉ còn `SKILL.md` và
 `references/`: việc đọc dùng lại được là tool ở đây, phần app còn chạy trong tiến trình (mixin TaskAgent, route, worker,
 thẻ chat, mail, sandbox) nằm ở `app/skill_runtime/<skill>/`. Kế hoạch, chuẩn manifest và mã lỗi:
-[docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Theo dõi đợt chuyển: [PROGRESS.md](PROGRESS.md),
-[DECISIONS.md](DECISIONS.md), [RISKS.md](RISKS.md), [BLOCKERS.md](BLOCKERS.md). Skill nào gọi tool nào:
+[docs/mcp_server_plan.md](../docs/mcp_server_plan.md). Theo dõi đợt chuyển: [PROGRESS.md](../docs/lich_su/mcp_servers_PROGRESS.md),
+[DECISIONS.md](DECISIONS.md), [RISKS.md](RISKS.md), [BLOCKERS.md](../docs/lich_su/mcp_servers_BLOCKERS.md). Skill nào gọi tool nào:
 [SKILL_TOOL_MAP.md](SKILL_TOOL_MAP.md) (sinh tự động).
 
 ```powershell

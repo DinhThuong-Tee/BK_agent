@@ -1,4 +1,4 @@
-# Lưu trữ 2026-12-25 (goal 4, docs/legacy_chain_removal_plan.md R8): thử prompt quyết định của vòng lịch cũ (prompt_builder.LEGACY), đã gỡ. Không còn chạy được.
+# Lưu trữ 2026-12-25 (goal 4, docs/lich_su/legacy_chain_removal_plan.md R8): thử prompt quyết định của vòng lịch cũ (prompt_builder.LEGACY), đã gỡ. Không còn chạy được.
 """Explicit live AI probe using invented data and isolated local databases."""
 import argparse
 from datetime import datetime

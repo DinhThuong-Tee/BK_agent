@@ -133,7 +133,7 @@ Registry: chế độ runtime loại tool lỗi, ghi log và `/readyz` + `ping` 
 | 5 | Lớp 1–5: preflight `ping` trong `SKILL.md`, `skills` của tool, instructions sinh tự động (`protocol.instructions`), `build_skill_map.py`, `lint_skills.py` | xong | Không thêm trường vào frontmatter (D8): bảng nằm ở thân, lint đọc thân. `mcp_servers/scripts/build_skill_map.py` → `mcp_servers/SKILL_TOOL_MAP.md` / `.json`; `scripts/lint_skills.py` (0 lỗi) |
 | 6 | Viết lại mọi SKILL.md (bảng bước, bảng lỗi, bảng «script cũ → tool mới») | xong | Mục «MCP server `mcp_servers`» là mục đầu của thân (D15); «Code» và «Tool MCP» cũ rút gọn để dưới `SKILL_VIEW_LIMIT` (D16) |
 | 7 | Test: snapshot `tools/list`, regression so với code cũ, E2E hai client, kịch bản server không chạy | xong | `mcp_servers/tests/test_contract.py`, `tests/core/test_mcp_server_e2e.py` (mỗi tool một lần thành công, một lần lỗi có chủ đích; app tắt → `UPSTREAM_ERROR`), `mcp_servers/tests/test_stdio.py` (stdio, tiến trình thật). Regression: `tests/core/test_mcp_server_forward.py` và characterization test từng tool. Không dùng MCP Inspector (D11) |
-| 8 | README bàn giao | xong | `mcp_servers/README.md`; theo dõi ở `mcp_servers/PROGRESS.md`, `DECISIONS.md`, `RISKS.md`, `BLOCKERS.md` |
+| 8 | README bàn giao | xong | `mcp_servers/README.md`; theo dõi ở `docs/lich_su/mcp_servers_PROGRESS.md`, `DECISIONS.md`, `RISKS.md`, `docs/lich_su/mcp_servers_BLOCKERS.md` |
 
 ## Rủi ro
 

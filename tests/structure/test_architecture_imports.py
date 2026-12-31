@@ -1,6 +1,6 @@
 """Import layering of the app, the route set, and the module attributes existing tests patch.
 
-Five kinds of module (docs/improvement_plan.md §2.6, Phase 4):
+Five kinds of module (docs/lich_su/improvement_plan.md §2.6, Phase 4):
 
 | Kind | May import |
 |---|---|
@@ -14,7 +14,7 @@ Imports that break these rules today are listed in KNOWN_VIOLATIONS. The list ma
 delete its line, lower MAX_KNOWN_VIOLATIONS. Never add a line; declare a skill dependency in SKILL_REQUIRES
 instead when one skill really builds on another. The one deliberate exception is app.core.skills.bridge -> the
 registry: the engine reads what skills declare (intent actions, prompt lines) through it, lazily, instead of
-importing skills (Phase 4d of docs/improvement_plan.md).
+importing skills (Phase 4d of docs/lich_su/improvement_plan.md).
 """
 
 from __future__ import annotations
