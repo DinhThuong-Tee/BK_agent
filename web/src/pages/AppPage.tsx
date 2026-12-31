@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAbout } from "../api/about";
 import { api, json } from "../api/client";
 import type { components } from "../api/schema";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { CheckupCard } from "./CheckupCard";
 import { DataCard } from "./DataCard";
@@ -191,7 +190,6 @@ export function AppPage({ pollMs = 1500, now }: { pollMs?: number; now?: Date })
     <Shell active="/settings/app" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content model-settings">
-          <SettingsTabs active="/settings/app" />
           <div className="connections-heading"><div>
             <h1>Ứng dụng</h1>
             <p>Phiên bản đang dùng, dữ liệu của bạn và những gì app cần trên máy này.</p>

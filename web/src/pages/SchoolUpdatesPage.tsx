@@ -6,7 +6,6 @@ import type { components } from "../api/schema";
 import { visible } from "../cards/ChangedLines";
 import { EmptyState, Skeleton } from "../layout/EmptyState";
 import { askConfirm } from "../layout/popup";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { OcrToolCard } from "../setup/OcrTool";
 import { Shell } from "../layout/Shell";
 import { busyClass } from "../layout/shimmer";
@@ -94,7 +93,6 @@ export function SchoolUpdatesPage() {
     <Shell active="/settings/school" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content model-settings">
-          <SettingsTabs active="/settings/school" />
           <div className="connections-heading"><div>
             <h1>Văn bản mới</h1>
             <p>Xem văn bản, thông báo Trường mới đăng và thêm vào kho tra cứu trên máy này trong lúc chờ bản BK-Agent mới.</p>

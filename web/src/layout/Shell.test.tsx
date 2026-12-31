@@ -10,8 +10,10 @@ describe("Shell", () => {
     const menu = container.querySelector<HTMLElement>("aside.app-menu")!;
     expect(menu.hasAttribute("inert")).toBe(false);
     expect(within(menu).getByRole("link", { current: true }).getAttribute("href")).toBe("/settings/personal");
-    expect(within(menu).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/", "/", "/projects", "/settings/personal", "/settings/personal"]);
-    // the settings pages are tabs of their own (SettingsTabs.tsx), not a second column
+    expect(within(menu).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/", "/", "/projects", "/settings/personal",
+      "/settings/personal", "/settings/models", "/skills", "/mcp", "/settings/school", "/settings/files", "/connections", "/settings/app", "/settings/personal"]);
+    expect(within(menu).getByRole("link", { current: "page" }).getAttribute("href")).toBe("/skills");
+    // the settings pages unfold under «Cài đặt» (settings.tsx), not in a second column
     expect(container.querySelector(".settings-nav")).toBeNull();
   });
 

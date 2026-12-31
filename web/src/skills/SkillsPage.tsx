@@ -6,7 +6,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, json } from "../api/client";
 import { Icons } from "../layout/icons";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { Skeleton } from "../layout/EmptyState";
 import { SkillFolder, downloadPath, type SkillSource } from "./SkillFolder";
@@ -129,7 +128,6 @@ export function SkillsPage() {
     <Shell active="/skills" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
-          <SettingsTabs active="/skills" />
           <div className="connections-heading"><div>
             <p className="section-label">KHẢ NĂNG &amp; MỞ RỘNG</p><h1>Skills</h1>
             <p>Các việc cụ thể bạn có thể nhờ ngay trong chat bằng lời nói tự nhiên; bạn cũng có thể thêm skill tư vấn riêng.</p>

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import { api, json } from "../api/client";
 import { startOAuth, type ConnectResult } from "../desktop";
 import { go } from "../layout/navigate";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { Skeleton } from "../layout/EmptyState";
 import { MailSetup } from "./ClientSetup";
@@ -123,7 +122,6 @@ export function ConnectionsPage() {
     <Shell active="/connections" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
-          <SettingsTabs active="/connections" />
           <div className="connections-heading"><div>
             <p className="section-label">TÙY CHỈNH</p><h1>Trình kết nối</h1>
             <p>Kết nối những công cụ bạn sử dụng với BK-Agent.</p>

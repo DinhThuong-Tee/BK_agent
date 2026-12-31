@@ -5,7 +5,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, json } from "../api/client";
 import { Markdown } from "../chat/Markdown";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 import { Skeleton } from "../layout/EmptyState";
 import { Icons } from "../layout/icons";
@@ -229,7 +228,6 @@ export function McpPage() {
     <Shell active="/mcp" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content">
-          <SettingsTabs active="/mcp" />
           <div className="connections-heading"><div>
             <h1>MCP</h1>
             <p>Quản lý MCP server và MCP tool.</p>

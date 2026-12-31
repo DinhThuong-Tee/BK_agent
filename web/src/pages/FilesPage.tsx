@@ -8,7 +8,6 @@ import { discardCopy, undoChanges, useFiles, type ChangeSet, type FileCopy } fro
 import { FilesSwitch } from "../files/FilesSwitch";
 import { SaveCopy } from "../files/SaveCopy";
 import { askConfirm } from "../layout/popup";
-import { SettingsTabs } from "../layout/SettingsTabs";
 import { Shell } from "../layout/Shell";
 
 const when = (at: number) => new Date(at * 1000).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
@@ -65,7 +64,6 @@ export function FilesPage() {
     <Shell active="/settings/files" className="connections-shell">
       <section className="connections-panel">
         <div className="connections-content model-settings">
-          <SettingsTabs active="/settings/files" />
           <div className="connections-heading"><div>
             <h1>Tệp trên máy</h1>
             <p>Hỏi «trong máy tôi có tài liệu về xác suất không?», BK-Agent tìm trên cả máy. Chỉ vào một tệp và nói cần sửa gì, bạn

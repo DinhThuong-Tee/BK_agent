@@ -1,6 +1,6 @@
 // The shared page frame (owner 2026-12-16: a sidebar pinned on the left, replacing the avatar popup and the header of
 // 2026-12-15). Top to bottom: the logo, new conversation, search (Ctrl+K), the pages (chat, projects and «Cài đặt»,
-// whose pages are tabs: SettingsTabs.tsx), the page's own extra content (the chat page's conversation list), the theme choice, and at the
+// whose pages unfold under it while one of them is open: settings.tsx), the page's own extra content (the chat page's conversation list), the theme choice, and at the
 // bottom the student's avatar, name and status (a link to Cá nhân hóa). Under 860px the sidebar is an icon rail, whose
 // list button opens that extra content as a drawer beside it.
 // Ctrl+K lists commands beside the conversations (layout/commands.tsx); the skills for its "Dùng skill …" commands are
@@ -13,13 +13,13 @@ import { Icons } from "./icons";
 import { Logo } from "./Logo";
 import { withViewTransition } from "./motion";
 import { SearchDialog } from "./SearchDialog";
-import { SETTINGS, type SettingsPath } from "./SettingsTabs";
+import { SETTINGS, SETTINGS_GROUPS, type SettingsPath } from "./settings";
 import { NAME_KEY, openChat, store } from "./storage";
 import { applyTheme, savedTheme, THEMES, type Theme } from "./theme";
 
 export type NavPath = "/" | "/projects" | SettingsPath;
 
-/** The sidebar: where the student works, then one «Cài đặt» entry whose pages are tabs (SettingsTabs.tsx). */
+/** The sidebar: where the student works, then «Cài đặt», whose pages (settings.tsx) are listed under it on any of them. */
 const NAV: { href: NavPath; label: string; icon: ReactNode }[] = [
   { href: "/", label: "Trò chuyện", icon: Icons.chat },
   { href: "/projects", label: "Dự án", icon: Icons.projects },
@@ -65,9 +65,18 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const userName = store.get(NAME_KEY, "").trim();
   const update = useAbout()?.update;
+  // Already on this page: no reload (it reloaded the chat, which flashed the home page before the history came back). A
+  // project's chat (?project_id=) still goes to the main chat.
+  const stay = (href: string) => (event: ReactMouseEvent) => {
+    if (window.location.pathname === href && !window.location.search) event.preventDefault();
+  };
   const [drawer, setDrawer] = useState(false);  // the rail's list (under 860px; wider, the list is always there)
   const drawerButton = useRef<HTMLButtonElement>(null);
   const extra = useRef<HTMLDivElement>(null);
+  const subnav = useRef<HTMLDivElement>(null);
+
+  // In a low window the list under «Cài đặt» scrolls: the page that is open is brought into view.
+  useEffect(() => { subnav.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest" }); }, [active]);
 
   useEffect(() => {
     if (!drawer) return;
@@ -139,19 +148,30 @@ export function Shell({ active, className = "", status, sidebarExtra, onNewChat,
                       aria-expanded={drawer} aria-controls="app-menu-extra" onClick={() => setDrawer(value => !value)}>{Icons.panel}</button>
             )}
           </div>
-          <nav className="app-nav" aria-label="Điều hướng chính">
+          <nav className={`app-nav${isSettings(active) ? " has-sub" : ""}`} aria-label="Điều hướng chính">
             {NAV.map(item => {
               const settings = item.href === "/settings/personal";
               const current = settings ? isSettings(active) : item.href === active;
               return <a key={item.href} href={item.href} title={item.label} className={current ? "active" : undefined}
-                 aria-current={current ? (settings ? "true" : "page") : undefined} onClick={event => {
-                   // Already on this page: no reload (it reloaded the chat, which flashed the home page before the
-                   // history came back). A project's chat (?project_id=) still goes to the main chat.
-                   if (window.location.pathname === item.href && !window.location.search) event.preventDefault();
-                 }}>
+                 aria-current={current ? (settings ? "true" : "page") : undefined} onClick={stay(item.href)}>
                 {item.icon}<span>{item.label}</span>
               </a>;
             })}
+            {isSettings(active) && (
+              <div ref={subnav} className="app-subnav" role="group" aria-label="Các trang cài đặt">
+                {SETTINGS_GROUPS.map(group => (
+                  <div key={group.title} role="group" aria-label={group.title}>
+                    <span className="app-subnav-title" aria-hidden="true">{group.title}</span>
+                    {group.pages.map(page => (
+                      <a key={page.href} href={page.href} title={page.short ?? page.label} className={page.href === active ? "active" : undefined}
+                         aria-current={page.href === active ? "page" : undefined} onClick={stay(page.href)}>
+                        {page.icon}<span>{page.short ?? page.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
           </nav>
           {sidebarExtra && <div id="app-menu-extra" ref={extra} className={`app-menu-extra${drawer ? " is-open" : ""}`} onClick={onExtraClick}>{sidebarExtra}</div>}
           {update && <a className="app-side-btn app-update" href="/settings/app" title={`Có bản ${update}`}>{Icons.download}<span>Có bản {update}</span></a>}

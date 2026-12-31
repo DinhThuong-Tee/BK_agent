@@ -192,13 +192,19 @@ body.source-docked .shell { padding-right:var(--source-w, 480px); }
 .memory-diary { margin:10px 0 4px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); white-space:pre-wrap; font-size:13px; line-height:1.55; max-height:280px; overflow:auto; }
 .memory-guard ul { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:12.5px; }
 
-/* Các trang cài đặt là tab ở đầu trang (layout/SettingsTabs.tsx); thanh bên chỉ có một mục «Cài đặt». */
-.settings-tabs { display:flex; gap:4px; margin:0 0 22px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
-.settings-tabs a { display:inline-flex; flex:none; align-items:center; gap:8px; padding:9px 12px; color:var(--muted); font-size:13.5px; text-decoration:none; white-space:nowrap; }
-.settings-tabs a:hover { color:var(--ink); }
-.settings-tabs a.active { box-shadow:inset 0 -2px 0 var(--accent); color:var(--accent); font-weight:600; }
-.settings-tabs a:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; border-radius:8px; }
-.settings-tabs svg { width:16px; height:16px; }
+/* Các trang cài đặt mở ra dưới «Cài đặt» ở thanh bên (layout/settings.tsx); dải biểu tượng chỉ còn biểu tượng. */
+.app-nav.has-sub { flex:0 1 auto; grid-auto-rows:max-content; min-height:0; overflow-y:auto; }
+.app-subnav { display:grid; gap:1px; margin-left:19px; padding-left:8px; border-left:1px solid var(--line); }
+.app-subnav > div { display:grid; gap:1px; }
+.app-subnav-title { padding:8px 10px 2px; color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; }
+.app-nav .app-subnav a { padding:5px 10px; font-size:13px; }
+.app-nav .app-subnav a svg { display:none; }
+@media (max-width:860px) {
+  .app-subnav { margin:0; padding:4px 0 0; border-left:0; border-top:1px solid var(--line); justify-items:center; }
+  .app-subnav-title { display:none; }
+  .app-nav .app-subnav a { padding:0; height:36px; }
+  .app-nav .app-subnav a svg { display:block; }
+}
 
 /* Danh sách cuộc trò chuyện (ConversationList.tsx): ghim, đổi tên, xóa hiện khi rê chuột hoặc focus bằng bàn phím. */
 .conversation-tools { position:absolute; right:3px; display:flex; opacity:0; pointer-events:none; }

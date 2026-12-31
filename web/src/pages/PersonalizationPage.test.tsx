@@ -57,14 +57,14 @@ describe("PersonalizationPage", () => {
     expect(parts.some(part => part.open)).toBe(false);
   });
 
-  it("is the first settings tab, opened by «Cài đặt» in the sidebar", async () => {
+  it("is the first settings page, opened by «Cài đặt» in the sidebar", async () => {
     server();
     const { container } = render(<PersonalizationPage />);
     expect(within(container.querySelector<HTMLElement>("aside.app-menu nav")!).getByRole("link", { name: "Cài đặt" })
       .getAttribute("href")).toBe("/settings/personal");
-    const tabs = within(screen.getByRole("navigation", { name: "Các trang cài đặt" }));
+    const tabs = within(screen.getByRole("group", { name: "Các trang cài đặt" }));
     expect(tabs.getByRole("link", { current: "page" }).textContent).toBe("Cá nhân hóa");
-    expect(tabs.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/settings/personal", "/settings/models", "/settings/files", "/settings/school", "/connections", "/skills", "/mcp", "/settings/app"]);
+    expect(tabs.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(["/settings/personal", "/settings/models", "/skills", "/mcp", "/settings/school", "/settings/files", "/connections", "/settings/app"]);
   });
 });
 
