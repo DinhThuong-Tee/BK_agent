@@ -23,7 +23,7 @@ os.environ["CHAT_DATABASE_URL"] = ""
 # The local Langfuse listens on loopback, which the socket guard below allows: tests never send it traces
 # (tests/core/test_tracing.py turns tracing on with its own in-memory exporter).
 os.environ["LANGFUSE_ENABLED"] = "false"
-# Tests run on the agent main path, like the app (docs/legacy_chain_removal_plan.md R3).
+# Tests run on the agent main path, like the app (docs/lich_su/legacy_chain_removal_plan.md R3).
 # The memory's background work (compaction, review: docs/memory.md) calls a model after a turn; tests run it
 # themselves, synchronously, with a fake model.
 os.environ["MEMORY_BACKGROUND"] = "false"
@@ -187,6 +187,9 @@ def _isolate_local_data(request, _session_dir, _mcp_server, tmp_path, monkeypatc
     monkeypatch.setattr(timetable, "FOLDER", data / "tkb")
     monkeypatch.setattr(task_compare, "SEEN_FILE", data / "timetable-compare-seen.json")
     monkeypatch.setattr(calendar_store, "DB_PATH", tmp_path / "telegram-calendar.sqlite3")
+    # The documents the owner added («Văn bản mới») would join every search of a test.
+    from app.skill_runtime.student_qa.school_updates import store as own_documents
+    monkeypatch.setattr(own_documents, "FOLDER", data / "user_corpus")
     # The files of the computer are off, whatever the owner chose; switched on, a search starts nowhere unless a test says
     # where, and no file goes into the real Recycle Bin. A temp folder sits in AppData, which is closed:
     # tests/files/test_places.py checks the real rules.
