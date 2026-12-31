@@ -49,7 +49,7 @@ def test_project_chat_receipt_citations_model_redaction_and_isolation(tmp_path):
         def fake_completion(**kwargs):
             model_messages.append(kwargs["messages"])
             return SimpleNamespace(choices=[SimpleNamespace(
-                message=SimpleNamespace(content="Đạo hàm là tốc độ biến thiên."))])
+                message=SimpleNamespace(content="Đạo hàm là tốc độ biến thiên (target.md, đoạn 1)."))])
 
         fake_client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=fake_completion)))
         def forbidden_langfuse():

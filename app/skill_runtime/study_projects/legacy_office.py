@@ -273,7 +273,7 @@ def _short_text(body: bytes, at: int) -> str:
 
 
 def _number(value: float) -> str:
-    return str(int(value)) if value == int(value) and abs(value) < 1e15 else repr(value)
+    return str(int(value)) if value == int(value) and abs(value) < 1e15 else f"{value:.15g}"  # as Excel shows it: 8.2, not 8.1999999999999993
 
 
 def _rk(packed: int) -> float:
@@ -281,17 +281,17 @@ def _rk(packed: int) -> float:
     return value / 100 if packed & 1 else value
 
 
-def xls_rows(data: bytes) -> list[list[str]]:
-    """The first worksheet as text rows, like ``timetable.read_xlsx``."""
+def xls_sheets(data: bytes) -> list[tuple[str, list[list[str]]]]:
+    """(name, text rows) of each worksheet Excel shows, like ``timetable.read_sheets``."""
     try:
-        return _xls_rows(streams(data))
+        return _xls_sheets(streams(data))
     except (struct.error, IndexError, KeyError, ValueError, OverflowError) as exc:
         if isinstance(exc, LegacyError):
             raise
         raise LegacyError("Không đọc được tệp Excel cũ này. Hãy mở bằng Excel, lưu lại thành .xlsx rồi gửi lại.") from exc
 
 
-def _xls_rows(files: dict[str, bytes]) -> list[list[str]]:
+def _xls_sheets(files: dict[str, bytes]) -> list[tuple[str, list[list[str]]]]:
     if "Workbook" not in files:
         raise LegacyError("Tệp Excel quá cũ (trước Excel 97). Hãy lưu lại thành .xlsx rồi gửi lại.")
     book = files["Workbook"]
@@ -304,30 +304,35 @@ def _xls_rows(files: dict[str, bytes]) -> list[list[str]]:
                 return
             at += 4 + length
 
-    sheet, blocks, previous = None, [], None
+    sheets, blocks, previous = [], [], None
     for kind, body in records(0):
         if kind == 0x2F:
             raise LegacyError(LOCKED)
-        if kind == 0x85 and sheet is None and body[5] == 0:  # the first worksheet (not a chart or a macro sheet)
-            sheet = _u32(body, 0)
+        if kind == 0x85 and body[5] == 0 and (not sheets or not body[4] & 3):  # a worksheet (not a chart or a macro
+            name = body[8:8 + body[6] * (2 if body[7] & 1 else 1)]             # sheet) that is not hidden
+            sheets.append((name.decode("utf-16-le" if body[7] & 1 else "latin-1", "replace"), _u32(body, 0)))
         if kind == 0xFC or (kind == 0x3C and previous == 0xFC):
             blocks.append(body)
             kind = 0xFC
         previous = kind
-    if sheet is None:
+    if not sheets:
         raise KeyError("sheet")
     shared = []
     if blocks:
         count = _u32(blocks[0], 4)
         source = _Strings([blocks[0][8:], *blocks[1:]])
         shared = [source.text() for _ in range(count)]
+    return [(name, _xls_rows(records(at), shared)) for name, at in sheets]
+
+
+def _xls_rows(records, shared: list[str]) -> list[list[str]]:
     cells: dict[int, dict[int, str]] = {}
     formula = None
 
     def put(row: int, column: int, text: str) -> None:
         cells.setdefault(row, {})[column] = " ".join(text.split())
 
-    for kind, body in records(sheet):
+    for kind, body in records:
         if kind == 0x207 and formula:  # the text a formula gave, after the formula
             put(*formula, _short_text(body, 0))
         if kind not in (0xFD, 0x204, 0xD6, 0x203, 0x27E, 0xBD, 0x06, 0x205):

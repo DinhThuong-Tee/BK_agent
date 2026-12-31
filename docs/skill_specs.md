@@ -1429,7 +1429,7 @@ Xem trước/xác nhận: màn hình đồng ý của Google chính là bước 
 
 **Kích hoạt:** tin nhắn có một tệp đính kèm (`attachment_id`). Loại tệp nhận được:
 
-- Chat thường: ảnh PNG/JPG (OCR) , Excel (.xlsx, sheet đầu tiên; file TKB của kỳ được giữ nguyên ở `data/tkb/`, từ 2026-12-24) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB; văn bản dài hơn 30.000 ký tự được cắt còn 30.000 ký tự đầu và trang báo cho sinh viên (trước 2026-12-18 bị từ chối 413). PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG, tệp Excel (.xlsx) và TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
+- Chat thường: ảnh PNG/JPG (OCR) , Excel (mọi trang tính đang hiện; file TKB của kỳ được giữ nguyên ở `data/tkb/`, từ 2026-12-24) và văn bản TXT/CSV/MD (UTF-8). Giới hạn 8 MB; văn bản dài hơn 30.000 ký tự được cắt còn 30.000 ký tự đầu và trang báo cho sinh viên (trước 2026-12-18 bị từ chối 413). PDF/Word mong muốn nhận (hiện tại: chưa nhận; trang web chặn ngay lúc chọn tệp bằng câu "Hỗ trợ ảnh PNG/JPG, tệp Excel (.xlsx) và TXT/CSV/MD (UTF-8)." (`attachmentProblem` trong `web/src/chat/Composer.tsx`), không có upload nào; lỗi 422 "lưu bằng UTF-8" chỉ còn khi gọi API trực tiếp với tệp không phải UTF-8).
 - Chat dự án: thêm PDF có lớp chữ, DOCX, PPTX (kiểm cấu trúc), tối đa 20 MB, 150 trang, 300.000 ký tự, 20 tài liệu mỗi dự án; tài liệu được lưu vào dự án (xem 7.9).
 
 Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API nội bộ).
@@ -1575,9 +1575,9 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 | Bước | Việc | Rủi ro |
 | --- | --- | --- |
 | 1 | Nhận câu hỏi kèm `project_id` | read\_only |
-| 2 | Truy xuất đoạn liên quan trong tài liệu của riêng dự án (`documents(project_id)` lọc theo `project_id`) | read\_only |
+| 2 | Truy xuất đoạn liên quan trong tài liệu của riêng dự án (`documents(project_id)` lọc theo `project_id`): 8 đoạn, không tính các từ câu hỏi nào cũng có («có», «theo», «mấy»); hỏi về tất cả tài liệu thì lấy đoạn mở đầu của mọi tệp. LLM còn nhận tên mọi tệp của dự án và tệp nào không có trích đoạn | read\_only |
 | 3 | Không có đoạn phù hợp → E2 | read\_only |
-| 4 | LLM trả lời từ đoạn đã lấy; danh sách nguồn dựng từ các đoạn đã lấy, kèm trang hoặc slide | read\_only |
+| 4 | LLM trả lời từ đoạn đã lấy; danh sách nguồn chỉ gồm các đoạn mà câu trả lời gọi tên tệp (`cited_passages`), kèm trang, slide hoặc trang tính; không gọi tên tệp nào thì không có nguồn | read\_only |
 | 5 | Validator: mọi trích dẫn trong văn bản trỏ tới đoạn của dự án này trong lượt này (hiện tại: chưa kiểm trích dẫn trong văn bản của LLM) | read\_only |
 | 6 | Trả lời | read\_only |
 
@@ -1585,7 +1585,7 @@ Skill khác yêu cầu trích nội dung từ tệp (hiện tại: chưa có API
 
 - **Tạo dự án:** chat trả thẻ quản lý có form tạo; lấy tên (+ mô tả, môn học/`subject`, mức/`level`) → tạo ngay, không xem trước → báo "Đã tạo dự án." Mong muốn thêm hướng dẫn tải tài liệu (hiện tại: chưa có). — side\_effect nội bộ
 - **Xem danh sách / mở dự án:** liệt kê → mở = đặt ngữ cảnh `project_id`. Mong muốn thêm số tài liệu và ngày tạo (hiện tại: có số tài liệu, `document_count` của `GET /v1/projects`, ở thẻ chat và trang Dự án; chưa có ngày tạo). — read\_only
-- **Tải tài liệu:** nhận PDF có lớp chữ/DOCX/PPTX/văn bản → trích văn bản đồng bộ ngay khi tải → lưu vào dự án. Ảnh gửi trong chat dự án được OCR nhưng chỉ thành tệp đính kèm 1 giờ, không lưu vào dự án. — side\_effect nội bộ
+- **Tải tài liệu:** nhận PDF có lớp chữ, Word, PowerPoint, Excel (mọi trang tính đang hiện), văn bản UTF-8, UTF-16 hay ANSI → trích văn bản đồng bộ ngay khi tải → lưu vào dự án. Ảnh gửi trong chat dự án được OCR nhưng chỉ thành tệp đính kèm 1 giờ, không lưu vào dự án. — side\_effect nội bộ
 - **Xóa dự án:** chỉ trên trang Dự án; sinh viên phải gõ lại đúng tên dự án để xác nhận → xóa dự án và tài liệu trong một giao dịch. Các cuộc trò chuyện của dự án **được giữ lại**, chỉ bỏ liên kết với dự án. — **side\_effect** (không hoàn tác)
 
 **Sinh viên được xem trước trước khi xóa:** câu "Xóa dự án cùng tài liệu đã tải lên; không hoàn tác được. Các cuộc trò chuyện của dự án vẫn được giữ và chuyển về mục Trò chuyện. Nhập lại tên dự án để xác nhận."; nút "Xóa vĩnh viễn" chỉ bật khi tên gõ lại khớp. Mong muốn thêm số tài liệu và tên từng tệp, số cuộc trò chuyện (hiện tại: câu ghi số tài liệu, "Xóa dự án cùng 3 tài liệu…"; tên từng tệp ở danh sách tài liệu ngay trên; chưa có số cuộc trò chuyện).

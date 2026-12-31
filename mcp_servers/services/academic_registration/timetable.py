@@ -75,16 +75,32 @@ def cell(value):
 
 def read_xlsx(data: bytes) -> list[list[str]]:
     """First worksheet as text rows, using only the standard library."""
+    return next(_sheets(data))[2]
+
+
+def read_sheets(data: bytes) -> list[tuple[str, list[list[str]]]]:
+    """(name, text rows) of each worksheet that Excel shows, in the order of its tabs; the first one whatever its state."""
+    return [(name, rows) for index, (name, shown, rows) in enumerate(_sheets(data)) if shown or index == 0]
+
+
+def _sheets(data: bytes):
+    """(name, shown, rows) of each worksheet, read one at a time: a timetable's reader stops after the first."""
     with zipfile.ZipFile(io.BytesIO(data)) as book:
         shared = []
         if "xl/sharedStrings.xml" in book.namelist():
             root = ElementTree.fromstring(book.read("xl/sharedStrings.xml"))
             shared = ["".join(node.text or "" for node in item.iter(f"{{{NS['m']}}}t")) for item in root.findall("m:si", NS)]
         workbook = ElementTree.fromstring(book.read("xl/workbook.xml"))
-        first = workbook.find("m:sheets/m:sheet", NS).get(REL)
-        rels = ElementTree.fromstring(book.read("xl/_rels/workbook.xml.rels"))
-        target = next(rel.get("Target") for rel in rels if rel.get("Id") == first)
-        sheet = ElementTree.fromstring(book.read("xl/" + target.lstrip("/").removeprefix("xl/")))
+        rels = {rel.get("Id"): rel for rel in ElementTree.fromstring(book.read("xl/_rels/workbook.xml.rels"))}
+        for index, sheet in enumerate(workbook.findall("m:sheets/m:sheet", NS)):
+            rel = rels[sheet.get(REL)]
+            if index and not (rel.get("Type") or "/worksheet").endswith("/worksheet"):  # a chart or macro sheet
+                continue
+            root = ElementTree.fromstring(book.read("xl/" + rel.get("Target").lstrip("/").removeprefix("xl/")))
+            yield sheet.get("name") or "", sheet.get("state", "visible") == "visible", _sheet_rows(root, shared)
+
+
+def _sheet_rows(sheet, shared: list[str]) -> list[list[str]]:
     rows = []
     for row in sheet.iter(f"{{{NS['m']}}}row"):
         values = {}
@@ -100,6 +116,8 @@ def read_xlsx(data: bytes) -> list[list[str]]:
                 text = "".join(node.text or "" for node in item.iter(f"{{{NS['m']}}}t"))
             else:
                 text = value.text if value is not None else ""
+                if kind in (None, "n") and re.fullmatch(r"-?\d+\.\d{12,}", text or ""):  # 8.1999999999999993: Excel shows 8.2
+                    text = f"{float(text):.15g}"
             values[column - 1] = cell(text)
         rows.append([values.get(index, "") for index in range(max(values, default=-1) + 1)])
     return rows

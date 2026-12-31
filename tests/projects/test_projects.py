@@ -76,7 +76,7 @@ class StudyProjectTests(unittest.TestCase):
         """J3: BM25 over the project's chunks. The old score was the share of question words in a chunk, so
         passages full of the question's common words beat the one passage about its topic."""
         project = self.create()
-        notes = {f"chuong-{index}.md": "Định nghĩa và ví dụ về biến đổi tuyến tính trong không gian vectơ." for index in range(5)}
+        notes = {f"chuong-{index}.md": f"Định nghĩa và ví dụ về biến đổi tuyến tính trong không gian vectơ, phần 10{index}." for index in range(5)}
         notes["laplace.md"] = "Bảng Laplace của hàm mũ và hàm lượng giác; Laplace ngược."
         for filename, text in notes.items():  # one short file is one chunk
             upload = self.client.post(f"/v1/projects/{project['id']}/documents", content=text.encode(),
@@ -84,6 +84,44 @@ class StudyProjectTests(unittest.TestCase):
             self.assertEqual(upload.status_code, 201, upload.text)
         hits = project_documents.relevant_chunks(project["id"], "Định nghĩa và ví dụ biến đổi Laplace")
         self.assertEqual(hits[0][1], "laplace.md")  # was: a chuong-*.md file, 7 of 8 question words
+
+    def upload(self, project, filename, text):
+        response = self.client.post(f"/v1/projects/{project['id']}/documents", content=text.encode(), headers={"X-Filename": filename})
+        self.assertEqual(response.status_code, 201, response.text)
+        return response.json()
+
+    def test_a_question_about_the_uploaded_document_gets_the_newest_one(self):
+        """"Các", "chính", "nêu" are in nearly every text: ranked by them, an older file came first (2026-12-31)."""
+        project = self.create()
+        self.upload(project, "cu.txt", "Các khái niệm về giới hạn. Tài nguyên và cách tính. Nêu các ý chính của chương. " * 40)
+        self.upload(project, "moi.txt", "Mạng máy tính gồm nhiều tầng. Giao thức TCP truyền dữ liệu tin cậy. " * 40)
+        files = lambda question: [hit[1] for hit in project_documents.relevant_chunks(project["id"], question)]
+        for question in ("Hãy tóm tắt tài liệu vừa tải và nêu các ý chính.", "tóm tắt tài liệu", "Tài liệu này nói về gì?",
+                         "hay tom tat slide moi nhat giup minh"):
+            self.assertEqual(set(files(question)), {"moi.txt"}, question)
+        for question in ("Tóm tắt các tài liệu", "tóm tắt tất cả các tài liệu trong dự án"):
+            self.assertEqual(files(question)[:2], ["moi.txt", "cu.txt"], question)
+        self.assertEqual(files("Tóm tắt phần giới hạn trong tài liệu")[0], "cu.txt")  # a topic: ranked as before
+
+    def test_a_topic_made_of_request_words_is_still_a_topic(self):
+        project = self.create()
+        self.upload(project, "tai-chinh.txt", "Tài chính doanh nghiệp: dòng tiền và chi phí vốn.")
+        self.upload(project, "mang.txt", "Giao thức TCP truyền dữ liệu tin cậy.")
+        self.assertEqual(project_documents.relevant_chunks(project["id"], "tài liệu về tài chính")[0][1], "tai-chinh.txt")
+
+    def test_the_same_text_is_kept_once(self):
+        project = self.create()
+        first = self.upload(project, "chuong-1.txt", "Giao thức TCP.")
+        again = self.upload(project, "chuong-1 (1).txt", "Giao thức TCP.")
+        self.assertEqual((again["id"], again["filename"], again["duplicate"]), (first["id"], "chuong-1.txt", True))
+        self.assertFalse(self.upload(project, "chuong-1.txt", "Giao thức UDP.")["duplicate"])  # a new text under the old name
+        self.assertFalse(self.upload(self.create("Vật lý"), "chuong-1.txt", "Giao thức TCP.")["duplicate"])
+        self.assertEqual(len(project_store.documents(project["id"])), 2)
+
+    def test_copies_stored_before_do_not_fill_the_passages(self):
+        copies = [{"id": str(index), "filename": "a.txt", "content": "Giao thức TCP."} for index in range(3)]
+        with patch.object(project_documents, "documents", return_value=copies):
+            self.assertEqual(len(project_documents.relevant_chunks("p", "Giao thức TCP")), 1)
 
     @staticmethod
     def office_file(parts):

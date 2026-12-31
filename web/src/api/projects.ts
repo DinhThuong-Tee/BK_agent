@@ -9,7 +9,6 @@ export type Project = {
   document_count?: number;
 };
 export type ProjectDocument = { id: string; filename: string };
-export type ProjectSession = { id: string; title: string };
 
 export const PROJECT_FIELDS = ["name", "subject", "level", "student_goal", "deadlines", "custom_instructions", "student_notes"] as const;
 export const MAX_DOCUMENT = 20 * 1024 * 1024;
@@ -32,16 +31,16 @@ export const listDocuments = (id: string) =>
   api<{ documents: ProjectDocument[] }>(`${base(id)}/documents`).then(data => data.documents);
 export const deleteDocument = (id: string, documentId: string) =>
   api(`${base(id)}/documents/${encodeURIComponent(documentId)}`, { method: "DELETE" });
-export const projectSessions = (id: string) =>
-  api<{ sessions: ProjectSession[] }>(`/v1/chat/sessions?project_id=${encodeURIComponent(id)}`).then(data => data.sessions);
 
-/** Upload one document; the size is checked here so the student is told before the upload starts. */
-export async function uploadDocument(id: string, file: File): Promise<void> {
+/** Upload one document; the size is checked here so the student is told before the upload starts. Returns what to tell
+ *  them: a text the project already holds is not stored twice. */
+export async function uploadDocument(id: string, file: File): Promise<string> {
   if (file.size > MAX_DOCUMENT) throw new Error("Tài liệu tối đa 20 MB.");
-  await api(`${base(id)}/documents`, {
+  const saved = await api<{ filename?: string; duplicate?: boolean }>(`${base(id)}/documents`, {
     method: "POST", body: file,
     headers: { "Content-Type": file.type || "application/octet-stream", "X-Filename": encodeURIComponent(file.name) },
   });
+  return saved.duplicate ? `Dự án đã có tài liệu này (${saved.filename}), nên không thêm bản nữa.` : `Đã thêm ${file.name} vào tài liệu dự án.`;
 }
 
 /** Open the project's chat (the chat page reads these keys); a question starts a new conversation with it. */

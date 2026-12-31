@@ -19,7 +19,8 @@ from app.db.repositories import project_store
 from mcp_servers.services.academic_registration import timetable
 from mcp_servers.services.document_reader.ocr import read_image_bytes
 from app.skill_runtime.study_projects.project_documents import (DOCUMENTS, MAX_UPLOAD_BYTES, SHEETS, extract_document,
-                                                                 numbered_pages, sheet_rows, table_text)
+                                                                 numbered_pages, plain_text, table_text, workbook,
+                                                                 workbook_text)
 
 # A class table longer than this (what the agent's step model sees of an attachment, agent/runtime.py) is the school's
 # timetable of the term; a shorter one is the student's own list, read whole from the text and never kept as the term's.
@@ -38,7 +39,7 @@ def _keep_timetable(filename: str, data: bytes, text: str, table: list[list[str]
         return None
     if not any(row["meetings"] for row in rows):
         return None
-    if filename.lower().endswith(".xls"):
+    if not filename.lower().endswith(".xlsx"):  # an .xls, or a .csv in whatever encoding it came
         filename, data = filename[:-4] + ".csv", text.encode("utf-8-sig")
     try:
         path = timetable.save_upload(filename, data, rows)
@@ -84,16 +85,16 @@ async def read_attachment(request: Request, session_id: UUID, project_id: UUID |
         truncated = len(text) > DOCUMENT_TEXT_LIMIT
         text = text[:DOCUMENT_TEXT_LIMIT]
     elif name.endswith(SHEETS) or media_type in {"text/plain", "text/csv", "text/markdown"}:
-        try:
-            table = await run_in_threadpool(sheet_rows, filename, bytes(data)) if name.endswith(SHEETS) else None
-            text = bytes(data).decode("utf-8-sig") if table is None else table_text(table)
-        except UnicodeDecodeError:
-            raise HTTPException(422, "Hãy lưu tệp văn bản bằng mã hóa UTF-8 rồi gửi lại.")
+        sheets = await run_in_threadpool(workbook, filename, bytes(data)) if name.endswith(SHEETS) else None
+        table = None if sheets is None else next((rows for _, rows in sheets), [])  # the term's timetable: the first sheet
+        text = plain_text(bytes(data)) if table is None else table_text(table)
         if "\x00" in text:
             raise HTTPException(422, "Tệp văn bản chứa dữ liệu không hợp lệ.")
         kept = await run_in_threadpool(_keep_timetable, filename, bytes(data), text, table)
         if kept:
             text = _timetable_text(kept)
+        elif sheets:
+            text = workbook_text(sheets, "\n")
         # A longer file is cut, not refused: every reader of an attachment already reads at most this much.
         truncated = len(text) > DOCUMENT_TEXT_LIMIT
         text = text[:DOCUMENT_TEXT_LIMIT]

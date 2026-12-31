@@ -187,7 +187,7 @@ def test_a_project_chat_reads_its_documents_and_a_file_without_their_orders(monk
     sent = []
     def create(**request):
         sent.append(request["messages"][1]["content"])
-        return SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="Xong"))])
+        return SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="Xong (bai1.pdf, trang 1)."))])
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
     monkeypatch.setattr(project_advisor.llm, "model_ready", lambda *_, **__: True)
     monkeypatch.setattr(project_advisor.llm, "make_client", lambda *_, **__: client)

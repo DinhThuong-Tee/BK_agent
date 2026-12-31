@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openProjectChat } from "../api/projects";
+import { resetPopups } from "../layout/popup";
 import { ProjectHomePage } from "./ProjectHomePage";
 import { ProjectsPage } from "./ProjectsPage";
 
@@ -21,7 +22,7 @@ function server(routes: Record<string, unknown>) {
 }
 
 const assign = vi.fn();
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); assign.mockReset(); sessionStorage.clear(); });
+afterEach(() => { resetPopups(); vi.restoreAllMocks(); vi.unstubAllGlobals(); assign.mockReset(); sessionStorage.clear(); });
 const stubLocation = (search = "") => vi.stubGlobal("location", { ...window.location, search, assign });
 
 describe("ProjectsPage", () => {
@@ -64,6 +65,49 @@ describe("ProjectsPage", () => {
   });
 });
 
+describe("ProjectsPage: what the student is told", () => {
+  it("says a list that did not load and loads it again on «Thử lại»", async () => {
+    stubLocation();
+    const routes: Record<string, unknown> = {};
+    server(routes);
+    render(<ProjectsPage />);
+    expect((await screen.findByRole("alert")).textContent).toContain("Chưa tải được dự án");
+    expect(screen.queryByText("Đang tải dự án…")).toBeNull();
+    routes["GET /v1/projects"] = { projects: [PROJECT] };
+    fireEvent.click(screen.getByRole("button", { name: "Thử lại" }));
+    expect(await screen.findByText("Giải tích 1")).toBeTruthy();
+  });
+
+  it("tells that the project was saved in a toast, which a long page cannot hide", async () => {
+    stubLocation("?edit=p1");
+    server({ "GET /v1/projects": { projects: [PROJECT] }, "GET /v1/projects/p1/documents": { documents: [] }, "PATCH /v1/projects/p1": PROJECT });
+    render(<ProjectsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Lưu dự án" }));
+    expect((await screen.findByText("Đã lưu thông tin dự án.")).closest(".bk-toasts")).toBeTruthy();
+  });
+
+  it("uploads one document at a time and says so while it runs", async () => {
+    stubLocation("?edit=p1");
+    let finish: (value: Response) => void = () => {};
+    let posts = 0;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (init?.method === "POST") { posts += 1; return new Promise<Response>(resolve => { finish = resolve; }); }
+      return new Response(JSON.stringify(String(input) === "/v1/projects" ? { projects: [PROJECT] } : { documents: [] }));
+    });
+    render(<ProjectsPage />);
+    const input = await screen.findByLabelText("Chọn tài liệu cho dự án") as HTMLInputElement;
+    const file = new File(["x"], "a.pdf", { type: "application/pdf" });
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(await screen.findByText("Đang tải lên…")).toBeTruthy();
+    expect(input.disabled).toBe(true);
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(posts).toBe(1);
+    finish(new Response(JSON.stringify({ id: "d1", filename: "goc.pdf", duplicate: true })));
+    expect(await screen.findByText(/Dự án đã có tài liệu này \(goc\.pdf\)/)).toBeTruthy();
+    expect(input.disabled).toBe(false);
+  });
+});
+
 describe("deleting a project", () => {
   it("is possible only with the project's name typed again", async () => {
     stubLocation("?edit=p1");
@@ -96,6 +140,41 @@ describe("ProjectHomePage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Bắt đầu trò chuyện" }));
     expect(sessionStorage.getItem("project-p1-launch-question")).toBe("Đạo hàm là gì?");
     expect(assign).toHaveBeenCalledWith("/?project_id=p1");
+  });
+
+  it("says that a deleted project is gone instead of loading for ever", async () => {
+    stubLocation();
+    server({});
+    renderHome();
+    expect(await screen.findByRole("heading", { level: 1, name: "Không tìm thấy dự án" })).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toContain("có thể đã bị xóa");
+    expect(screen.queryByText("Đang tải dự án…")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Thử lại" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Về danh sách dự án" }).getAttribute("href")).toBe("/projects");
+  });
+
+  it("offers «Thử lại» when the project did not load", async () => {
+    stubLocation();
+    let down = true;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async input => down ? new Response("{}", { status: 500 })
+      : new Response(JSON.stringify(String(input) === "/v1/projects/p1" ? PROJECT : { sessions: [], documents: [] })));
+    renderHome();
+    const again = await screen.findByRole("button", { name: "Thử lại" });
+    down = false;
+    fireEvent.click(again);
+    expect(await screen.findByRole("heading", { name: "Giải tích 1" })).toBeTruthy();
+  });
+
+  it("brings the conversations after the first page with «Xem thêm»", async () => {
+    stubLocation();
+    server({ "GET /v1/projects/p1": PROJECT, "GET /v1/projects/p1/documents": { documents: [] },
+             "GET /v1/chat/sessions?project_id=p1": { sessions: [{ id: "s1", title: "Câu mới" }], has_more: true, next_offset: 50 },
+             "GET /v1/chat/sessions?project_id=p1&offset=50": { sessions: [{ id: "s2", title: "Câu cũ" }], has_more: false } });
+    renderHome();
+    fireEvent.click(await screen.findByRole("button", { name: "Xem thêm" }));
+    expect(await screen.findByText("Câu cũ")).toBeTruthy();
+    expect(screen.getByText("Câu mới")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Xem thêm" })).toBeNull();
   });
 
   it("refuses a document over 20 MB before uploading", async () => {

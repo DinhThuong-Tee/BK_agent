@@ -235,6 +235,21 @@ def person_names(text: str) -> list[str]:
     return [match.group(0) for match in _PERSON_NAME.finditer(text or "")]
 
 
+# "TS. Hoàng Minh Khuê", "PGS.TS Lê Văn B", "Giảng viên hướng dẫn: Trần Thị C", "GV: …". Not "thầy"/"cô" (a student writes
+# them about anyone) and not a name in a table or after "họ tên": those stay hidden. On one line only: a column headed
+# «GV» stands right above the first student's name.
+_TITLED_NAME = re.compile(
+    r"(?<!\w)(?:(?:GS|PGS|TSKH|TS|ThS|Th\.S|GVC|GVCC|GV|GVHD|Giáo sư|Phó giáo sư|Tiến sĩ|Thạc sĩ"
+    r"|(?i:giảng viên)(?:[ \t]+(?:phụ trách|hướng dẫn|giảng dạy|chính|bộ môn))?(?:[ \t]+là)?)[ \t]*[.:]?[ \t]*)+"
+    rf"(?P<name>{_NAME_WORD}(?:[ \t]+{_NAME_WORD}){{1,4}}|[{_UPPER_LETTERS}A-Z]{{2,}}(?:[ \t]+[{_UPPER_LETTERS}A-Z]{{2,}}){{1,4}})(?!\w)")
+
+
+def titled_names(text: str) -> list[str]:
+    """The names a document gives with an academic title, so a question about a course's lecturer can be answered (owner,
+    2026-12-31; ``project_advisor.answer`` passes them as ``keep``)."""
+    return list(dict.fromkeys(match.group("name") for match in _TITLED_NAME.finditer(text or "")))
+
+
 def self_names(text: str) -> list[str]:
     """The names the student gives about themselves in ``text`` ("tôi là Đỗ Văn Thượng" → "Đỗ Văn Thượng")."""
     return [match.group("name") for match in _SELF_NAME.finditer(text or "")]

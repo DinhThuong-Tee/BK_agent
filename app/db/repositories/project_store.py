@@ -97,17 +97,22 @@ def documents(project_id: str, include_content: bool = False):
 
 
 def add_document(project_id: str, filename: str, content: str):
-    """Persist extracted text so every later chat turn can retrieve it."""
+    """Persist extracted text so every later chat turn can retrieve it. A text the project already holds is not stored
+    twice (its passages would fill the few a question gets): the document it has is returned, with ``duplicate``."""
     require_project(project_id)
     # A NUL from PDF extraction is refused by PostgreSQL TEXT (SQLite keeps it); it carries no meaning (F133).
     filename, content = filename.replace("\x00", ""), content.replace("\x00", "")
     with _legacy_connection() as (conn, p):
+        same = conn.execute(f"SELECT id, filename FROM study_documents WHERE project_id={p} AND content={p}",
+                            (project_id, content)).fetchone()
+        if same:
+            return {"id": same[0], "filename": same[1], "duplicate": True}
         count = conn.execute(f"SELECT COUNT(*) FROM study_documents WHERE project_id={p}", (project_id,)).fetchone()[0]
         if count >= 20:
             raise HTTPException(413, "Mỗi dự án hỗ trợ tối đa 20 tài liệu.")
         doc_id = str(uuid4())
         conn.execute(f"INSERT INTO study_documents(id, project_id, filename, content) VALUES ({', '.join([p] * 4)})", (doc_id, project_id, filename, content))
-    return {"id": doc_id, "filename": filename}
+    return {"id": doc_id, "filename": filename, "duplicate": False}
 
 
 def delete_project(project_id: str) -> dict[str, int]:

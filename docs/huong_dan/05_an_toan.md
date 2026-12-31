@@ -104,7 +104,9 @@ này khó:
 - "anh Hùng" là tên, "Anh Văn" là môn;
 - "thay do an" là "thay đồ án", không phải người;
 - "phố Bà Triệu", "học bổng Trần Đại Nghĩa" là tên riêng công cộng;
-- chính tên sinh viên tự giới thiệu thì **giữ** để trợ lý gọi đúng.
+- chính tên sinh viên tự giới thiệu thì **giữ** để trợ lý gọi đúng;
+- trong tài liệu của dự án, tên sau học hàm, học vị («TS. …», «GVHD: …») thì **giữ**, để hỏi được ai dạy môn nào
+  (`pii.titled_names`); tên trong bảng điểm và sau «thầy», «cô» vẫn che.
 
 Cách làm đúng: viết ca test trước, **gồm cả ca không được che**. Luật dựa vào ngữ cảnh nên luôn còn sót và che thừa; các
 giới hạn đó được ghi công khai trong [remaining_work.md](../remaining_work.md).
