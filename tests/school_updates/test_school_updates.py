@@ -192,3 +192,49 @@ def test_the_page_routes(monkeypatch):
     assert again["added"] and again["chosen"] == []
     assert client.post("/v1/school-updates/remove", json={"id": "../x"}, headers=own).status_code == 404
     assert client.post("/v1/school-updates/remove", json={"id": added[0]["id"]}, headers=own).json()["added"] == []
+
+
+def test_a_page_that_only_carries_files_is_read_from_them_when_none_is_ticked(monkeypatch):
+    link = "https://hust.edu.vn/b.pdf"
+    bare = f'<html><body><article><a href="{PDF}">Quyết định học bổng</a><a href="{link}">Danh sách kèm theo</a></article></body></html>'
+    pages(monkeypatch, {PAGE: html(PAGE, bare), PDF: web.Fetched(PDF, "application/pdf", b"%PDF-1.4")})  # the second fails
+    monkeypatch.setattr(extract, "markdown", lambda node: "")
+    monkeypatch.setattr(extract, "pdf_text", lambda data, tell: ("Nộp hồ sơ học bổng trước ngày 15/01/2027 tại phòng Công tác sinh viên.", False))
+    service.jobs[PAGE] = {"state": "waiting", "message": "", "title": "x"}
+    service._work(PAGE, [])
+    assert service.jobs == {} and store.meta(store.ids()[0])["files"] == [PDF]
+
+
+def test_stopping_forgets_only_what_has_not_started(monkeypatch):
+    pages(monkeypatch, {PAGE: html(PAGE, HTML)})
+    service.jobs.update({PAGE: {"state": "waiting", "message": "", "title": "x"}, PDF: {"state": "reading", "message": "", "title": "y"}})
+    service.stop_waiting()
+    service._work(PAGE, [])
+    assert list(service.jobs) == [PDF] and store.ids() == []
+
+
+def test_a_busy_site_is_waited_for_then_read(monkeypatch):
+    calls = []
+
+    def fetch(url, **_):
+        calls.append(url)
+        if len(calls) == 1:
+            raise web.Busy()
+        return html(PAGE, HTML)
+    monkeypatch.setattr(web, "fetch", fetch)
+    monkeypatch.setattr(service, "WAITS", (0,))
+    service._stop.clear()
+    service.jobs[PAGE] = {"state": "waiting", "message": "", "title": "x"}
+    service._work(PAGE, [])
+    assert service.jobs == {} and len(store.ids()) == 1
+
+
+def test_a_site_that_stays_busy_ends_the_queue_instead_of_failing_every_document(monkeypatch):
+    def fetch(url, **_):
+        raise web.Busy()
+    monkeypatch.setattr(web, "fetch", fetch)
+    monkeypatch.setattr(service, "WAITS", (0,))
+    service._stop.clear()
+    service.jobs.update({PAGE: {"state": "waiting", "message": "", "title": "x"}, PDF: {"state": "waiting", "message": "", "title": "y"}})
+    service._work(PAGE, [])
+    assert list(service.jobs) == [PAGE] and "429" in service.jobs[PAGE]["message"]

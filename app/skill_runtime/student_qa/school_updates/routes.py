@@ -129,6 +129,13 @@ def dismiss(body: Address, request: Request):
     return service.state()
 
 
+@router.post("/stop", response_model=SchoolUpdates)
+def stop(request: Request):
+    require_local_json(request)
+    service.stop_waiting()
+    return service.state()
+
+
 @router.put("/settings", response_model=SchoolUpdates)
 def settings(body: Switch, request: Request):
     require_local_json(request)

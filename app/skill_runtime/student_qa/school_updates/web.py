@@ -24,6 +24,14 @@ class Refused(ValueError):
     """An address that is not fetched, or an answer that is not used; the message is for the student."""
 
 
+class Busy(Refused):
+    """The site takes no more requests for now (429). ``after``: the seconds it asked for, 0 when it did not say."""
+
+    def __init__(self, after: int = 0):
+        super().__init__("Trang của Trường đang giới hạn số lần tải (lỗi 429). Đợi ít phút rồi thử lại.")
+        self.after = after
+
+
 @dataclass(frozen=True)
 class Fetched:
     url: str
@@ -79,6 +87,9 @@ def fetch(url: str, *, linked: bool = False, json_body: dict | None = None, max_
                     if response.is_redirect:
                         url = check(urljoin(url, response.headers["location"]), linked=linked)
                         continue
+                    if response.status_code == 429:
+                        after = response.headers.get("retry-after", "")
+                        raise Busy(int(after) if after.isdigit() else 0)
                     if response.status_code != 200:
                         raise Refused(f"Trang của Trường trả lỗi {response.status_code}.")
                     data = bytearray()

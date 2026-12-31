@@ -138,6 +138,7 @@ POST /v1/school-updates/check
 POST /v1/school-updates/dismiss
 POST /v1/school-updates/preview
 POST /v1/school-updates/remove
+POST /v1/school-updates/stop
 POST /v1/search-model/download
 POST /v1/search-model/pause
 POST /v1/skills

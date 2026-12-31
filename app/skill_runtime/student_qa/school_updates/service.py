@@ -27,8 +27,13 @@ EVERY = 24 * 3600
 SWITCH = "SCHOOL_UPDATES_AUTO"  # "false": never on its own (tests)
 MAX_ITEMS = 300
 MAX_SEEN = 3000
+MIN_LETTERS = 40  # less than this is no document
+GAP = 3  # seconds between two documents of a queue: the school's site answers 429 to requests in a row
+WAITS = (30, 90, 180)  # after a 429, before each new try
+MAX_WAIT = 300
 _lock = threading.RLock()
 _checking = threading.Lock()
+_stop = threading.Event()  # «Dừng»: ends a wait
 _worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="school-updates")
 jobs: dict[str, dict] = {}  # url -> {state: waiting|reading|failed, message, title}
 
@@ -139,6 +144,10 @@ def preview(url: str) -> dict:
             "attachments": [asdict(item) for item in found.attachments]}
 
 
+def _letters(text: str) -> int:
+    return len("".join(text.split()))
+
+
 def _read_document(url: str, chosen: list[str], tell) -> None:
     tell("Đang tải trang…")
     found = catalog.document(url)
@@ -148,19 +157,32 @@ def _read_document(url: str, chosen: list[str], tell) -> None:
         pieces.append(text)
     else:
         pieces.append(found.text)
+    # Added from the list, with no file ticked: a page that only carries files is read from them.
+    unasked = not chosen and not found.data and _letters(found.text) < MIN_LETTERS
+    if unasked:
+        chosen = [item.url for item in found.attachments]
+    read = []
     offered = {item.url: item.name for item in found.attachments}
     for link in chosen:
         if link not in offered:
             raise web.Refused("Tệp đính kèm này không còn trên trang. Mở lại bản xem trước.")
         tell(f"Đang tải {offered[link]}…")
-        fetched = web.fetch(link, linked=True)
-        if not fetched.is_pdf:
-            raise web.Refused(f"«{offered[link]}» không tải được dưới dạng PDF (tệp có thể cần đăng nhập).")
-        text, from_picture = extract.pdf_text(fetched.data, tell)
+        try:
+            fetched = web.fetch(link, linked=True)
+            if not fetched.is_pdf:
+                raise web.Refused(f"«{offered[link]}» không tải được dưới dạng PDF (tệp có thể cần đăng nhập).")
+            text, from_picture = extract.pdf_text(fetched.data, tell)
+        except web.Busy:
+            raise  # the whole document is tried again later
+        except (web.Refused, Unreadable):
+            if unasked:  # the student did not ask for this file: the others still count
+                continue
+            raise
         scanned = scanned or from_picture
+        read.append(link)
         pieces.append(f"## Tệp đính kèm: {offered[link]}\n\n{text}")
     text = "\n\n".join(piece for piece in pieces if piece.strip())
-    if len("".join(text.split())) < 40:
+    if _letters(text) < MIN_LETTERS:
         raise web.Refused("Không đọc được chữ nào để thêm. Nếu nội dung nằm trong tệp đính kèm, hãy chọn tệp đó.")
     added = datetime.now(LOCAL_TZ).date().isoformat()
     note = (f"Bạn tự thêm, chưa đối chiếu; {'đăng ' + found.date if found.date else 'chưa rõ ngày đăng'}, lấy ngày {added}. "
@@ -168,26 +190,48 @@ def _read_document(url: str, chosen: list[str], tell) -> None:
     screened = guardrails.untrusted(text, source="school-update")
     store.add(found.url, extract.passages(found.title, screened, note),
               {"title": found.title, "date": found.date, "added": added, "scanned": scanned,
-               "attachments": [offered[link] for link in chosen], "files": chosen})
+               "attachments": [offered[link] for link in read], "files": read})
 
 
 def _work(url: str, chosen: list[str]) -> None:
     def tell(message: str) -> None:
         jobs[url] = {**jobs[url], "state": "reading", "message": message}
 
+    with _lock:
+        if jobs.get(url, {}).get("state") != "waiting":  # stopped before its turn
+            return
+        tell("Đang tải trang…")
     try:
-        _read_document(url, chosen, tell)
+        for wait in (*WAITS, None):
+            try:
+                _read_document(url, chosen, tell)
+                break
+            except web.Busy as busy:
+                if wait is None:
+                    raise
+                seconds = min(max(wait, busy.after), MAX_WAIT)
+                tell(f"Trang của Trường đang giới hạn số lần tải, app chờ {seconds} giây rồi thử lại…")
+                if _stop.wait(seconds):
+                    jobs.pop(url, None)
+                    return
+                tell("Đang tải trang…")
         jobs.pop(url, None)
+    except web.Busy as busy:
+        _forget_waiting()  # the next ones would fail the same way; they stay in the list to add later
+        jobs[url] = {**jobs[url], "state": "failed", "message": str(busy)}
     except (web.Refused, Unreadable) as refused:
         jobs[url] = {**jobs[url], "state": "failed", "message": str(refused)}
     except Exception:  # noqa: BLE001 - the page shows it; the thread goes on
         logger.exception("school updates: adding a document failed")
         jobs[url] = {**jobs[url], "state": "failed", "message": "Không thêm được văn bản này."}
+    if any(job["state"] == "waiting" for job in list(jobs.values())):
+        _stop.wait(GAP)
 
 
 def add(url: str, chosen: list[str], title: str = "") -> str:
     url = web.check(url)
     with _lock:
+        _stop.clear()
         if jobs.get(url, {}).get("state") not in ("waiting", "reading"):
             jobs[url] = {"state": "waiting", "message": "Đang chờ…", "title": title or url}
             _worker.submit(_work, url, list(dict.fromkeys(chosen)))
@@ -208,6 +252,19 @@ def state() -> dict:
     return {"auto": saved.get("auto", True), "checked_at": saved.get("checked_at"), "items": items,
             "errors": saved.get("errors") or [], "dropped": saved.get("dropped") or [], "added": added,
             "jobs": [{"url": url, **job} for url, job in list(jobs.items())]}
+
+
+def stop_waiting() -> None:
+    """Forget what has not started and end a wait; the document being read is finished."""
+    _stop.set()
+    _forget_waiting()
+
+
+def _forget_waiting() -> None:
+    with _lock:
+        for url, job in list(jobs.items()):
+            if job["state"] == "waiting":
+                jobs.pop(url)
 
 
 def dismiss(url: str) -> None:
