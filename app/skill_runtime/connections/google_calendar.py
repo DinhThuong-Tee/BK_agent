@@ -26,7 +26,7 @@ from app.core import address, google_data, local_secrets
 from app.core.oauth import clients as oauth_clients
 from app.core.oauth import handoff as oauth_handoff
 from app.core.oauth.state import PendingStates
-from app.core.http_guard import require_local_json, require_loopback_origin, require_oauth_start, web_origin
+from app.core.http_guard import require_local_json, require_oauth_start, web_origin
 from app.core.clock import LOCAL_TZ, LOCAL_TZ_NAME, LOCAL_UTC_OFFSET
 from app.core.paths import HOME, PROGRAM, missing_part
 

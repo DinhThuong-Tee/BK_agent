@@ -1,11 +1,4 @@
-"""Keep the regulation tool's package import compatible with its direct module."""
-
-from app.skill_runtime.student_qa.regulations import RegulationsSearchTool as PackageRegulationsSearchTool
-from app.skill_runtime.student_qa.regulations.search import RegulationsSearchTool as SearchRegulationsSearchTool
-
-
-def test_regulations_search_tool_package_and_module_identity():
-    assert PackageRegulationsSearchTool is SearchRegulationsSearchTool
+"""Names and default paths of the regulation modules that callers and patches rely on."""
 
 
 def test_legacy_routing_exports_preserve_identity():

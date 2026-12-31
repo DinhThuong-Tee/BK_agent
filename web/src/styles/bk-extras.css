@@ -76,8 +76,7 @@
 :root[data-text="larger"] { --vz:1.22; }
 :root[data-text] body { zoom:var(--vz); }
 :root[data-text] .app-menu,
-:root[data-text] .shell:not(.connections-shell),
-:root[data-text] .project-home-shell { height:calc(100dvh / var(--vz)); }
+:root[data-text] .shell:not(.connections-shell) { height:calc(100dvh / var(--vz)); }
 :root[data-text] .shell,
 :root[data-text] .chat-panel,
 :root[data-text] .connections-panel { min-height:calc(100vh / var(--vz)); }
@@ -123,7 +122,6 @@
 .empty-box-command code { flex:1; min-width:0; overflow-x:auto; color:var(--ink); font:12.5px/1.5 var(--mono); white-space:nowrap; }
 .empty-box-copy { flex:none; padding:4px 10px; border:1px solid var(--line); border-radius:6px; color:var(--ink-2); background:var(--card); font:500 12px/1.3 var(--sans); cursor:pointer; }
 .empty-box-copy:hover { border-color:var(--line-strong); }
-.empty-box-loading { margin:0; color:var(--muted); font-size:13px; }
 
 /* ---- «Hôm nay» ở trang chủ (chat/TodayCard.tsx) ---- */
 .today-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }

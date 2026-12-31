@@ -6,18 +6,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.skill_runtime.student_qa.runtime_service import service
-from app.core.settings import settings
 from app.skill_runtime.connections.google_calendar import router as google_calendar_router
 from app.skill_runtime.student_requests.student_requests import router as student_requests_router
 from app.core.chat.routes import router as chat_routes
-from app.skill_runtime.custom_skills.skills import router as skills_router
+from app.skill_runtime.custom_skills.skill_routes import router as skills_router
 from app.skill_runtime.custom_skills.script_runs import router as script_runs_router
 from app.skill_runtime.personal_calendar import ics_export
 from app.skill_runtime.academic_progress import guest_reads as progress_guest_reads
 from app.skill_runtime.academic_registration.task_registration import close_portal
 from app.skill_runtime.study_projects import project_routes
 from app.core.tasks.task_agent import agent
-from app.core.chat.api import chat, router as chat_api_router
+from app.core.chat.api import router as chat_api_router
 from app.web_routes import router as web_router
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware

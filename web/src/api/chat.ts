@@ -52,8 +52,6 @@ export type Session = { id: string; title: string; pinned?: boolean };
 const projectQuery = (projectId: string | null, first = true) =>
   projectId ? `${first ? "?" : "&"}project_id=${encodeURIComponent(projectId)}` : "";
 
-export const sendChat = (body: ChatBody) => api<ChatAnswer>("/v1/chat", json(body));
-
 export const STOPPED = "stopped";
 const CUT = "Kết nối bị ngắt trước khi có câu trả lời.";
 
@@ -154,8 +152,6 @@ export function listSessionPage(projectId: string | null, offset = 0): Promise<S
   return api<{ sessions?: Session[]; has_more?: boolean; next_offset?: number | null }>(`/v1/chat/sessions${query ? `?${query}` : ""}`)
     .then(data => ({ sessions: data.sessions ?? [], nextOffset: data.has_more ? data.next_offset ?? null : null }));
 }
-
-export const listSessions = (projectId: string | null) => listSessionPage(projectId).then(page => page.sessions);
 
 /** Add a further page to the list loaded so far (a conversation that moved up meanwhile is not shown twice). */
 export const mergeSessions = (loaded: Session[], more: Session[]) => {

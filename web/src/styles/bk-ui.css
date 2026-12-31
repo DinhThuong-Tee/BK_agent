@@ -235,7 +235,7 @@ body { background:var(--bg); font-family:var(--sans); -webkit-font-smoothing:ant
 .connection-help { border:1px solid var(--line); background:var(--card); color:var(--accent); }
 .connection-help strong { color:var(--ink); }
 .connection-help p { color:var(--muted); }
-.model-card,.model-status,.connection-setup { border-radius:16px; }
+.model-card,.connection-setup { border-radius:16px; }
 .mbtn { border-radius:9px; }
 .mbtn.primary { font-weight:600; }
 .bk-dialog { border-radius:18px; }

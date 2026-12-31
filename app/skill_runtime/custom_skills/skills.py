@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 import shutil
 import sqlite3
 from contextlib import contextmanager
@@ -19,8 +18,7 @@ from app.core.paths import HOME
 from app.core.agent import system_prompt
 from app.core.pii import redact_user_text
 from app.skill_runtime.custom_skills.skill_package import (
-    ALWAYS, MAIN_FILES, MAX_ARCHIVE, MAX_FILES, MAX_UNCOMPRESSED,
-    REFERENCE_DIRS, SKILL_ID, TEXT_SUFFIXES, SkillManifest, SkillReference,
+    ALWAYS, MAX_ARCHIVE, SKILL_ID, TEXT_SUFFIXES,
     _folder_hash, _version_tuple, parse_skill, read_manifest, safe_path,
 )
 
@@ -460,19 +458,3 @@ def set_skill_enabled(skill_id: str, enabled: bool) -> bool:
     with connection() as conn:
         sync_folders(conn)
         return bool(conn.execute("UPDATE skills SET enabled=? WHERE id=?", (int(enabled), skill_id)).rowcount)
-
-
-_ROUTE_EXPORTS = frozenset({
-    "SkillEnabled", "delete_skill", "discard_skill_version", "list_skills",
-    "publish_skill_version", "review_skill_version", "router", "set_enabled",
-    "upload_skill",
-})
-
-
-def __getattr__(name: str):
-    """Resolve legacy endpoint exports only after app.skill_runtime.custom_skills.skills has initialized."""
-    if name not in _ROUTE_EXPORTS:
-        raise AttributeError(name)
-    from importlib import import_module
-
-    return getattr(import_module("app.skill_runtime.custom_skills.skill_routes"), name)

@@ -8,7 +8,6 @@ or oddities without changing the text. Thin per-source importers call main(sourc
 """
 
 from pathlib import Path
-import json
 import re
 import sys
 import unicodedata

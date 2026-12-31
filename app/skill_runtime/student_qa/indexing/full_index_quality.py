@@ -1,5 +1,4 @@
 """Offline quality gates and dependency planning for staged GraphRAG repairs."""
-import json
 import re
 from pathlib import Path
 

@@ -55,7 +55,7 @@ p.chat-confirm-closed, .chat-confirm-closed summary { display:flex; flex-wrap:wr
 .project-form input, .project-form textarea, .project-create-form input { border-color:var(--field-line); }
 .composer-box:focus-within { border-color:var(--accent); }
 @media (pointer: coarse) {
-  .message-tool, .composer-plus, #send, .bubble .chat-action, .chat-to-end, .sidebar-toggle { min-width:44px; min-height:44px; }
+  .message-tool, .composer-plus, #send, .bubble .chat-action, .chat-to-end { min-width:44px; min-height:44px; }
 }
 .chat-request-field input:focus-visible, .chat-request-field textarea:focus-visible, .chat-request-provider:focus-visible,
 .project-form input:focus-visible, .project-form textarea:focus-visible, .project-create-form input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }

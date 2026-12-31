@@ -32,13 +32,6 @@ export type PendingCall = { id: string; full_name: string; method: Method; path:
 
 export const SCALAR_TYPES: ScalarType[] = ["string", "integer", "number", "boolean"];
 export const PARAM_TYPES: ParamType[] = [...SCALAR_TYPES, "array"];
-
-/** "weekdays: array<integer>", "scope: string (local|all)*": one param as the tool list shows it. */
-export function paramLabel(param: Param): string {
-  const kind = param.type === "array" ? `array<${param.items ?? "string"}>` : param.type;
-  const values = param.enum?.length ? ` (${param.enum.join("|")})` : "";
-  return `${param.name}: ${kind}${values}${param.required ? "*" : ""}`;
-}
 /** Lower-case words joined by single "_": the "__" of mcp__<server>__<tool> stays unambiguous (catalog.NAME). */
 export const NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 // The MCP server mcp_servers (GET /v1/mcp/server, app/core/mcp/server_page.py): its tools from their tool.yaml and

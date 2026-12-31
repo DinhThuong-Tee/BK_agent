@@ -44,7 +44,6 @@ export async function discardCopy(id: string): Promise<void> {
 export const copyDetails = (id: string) => api<CopyDetails>(`/v1/files/copies/${id}`);
 export const copyView = (id: string, side: Side) => api<CopyView>(`/v1/files/copies/${id}/view?side=${side}`);
 export const pagePicture = (id: string, side: Side, page: number) => `/v1/files/copies/${id}/pages/${page}?side=${side}&width=1400`;
-export const copyDownload = (id: string) => `/v1/files/copies/${id}/download`;
 
 /** "Giải tích" of "D:\Học tập\Giải tích". */
 export const lastName = (path: string) => path.split(/[\\/]/).filter(Boolean).pop() ?? path;

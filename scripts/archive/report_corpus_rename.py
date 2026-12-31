@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from scripts.migrate_regulation_evals import ROOT, SNAPSHOT, old_registry, source_id
+from scripts.archive.migrate_regulation_evals import ROOT, SNAPSHOT, old_registry, source_id
 
 
 def section_refs(text: str, registry=None):

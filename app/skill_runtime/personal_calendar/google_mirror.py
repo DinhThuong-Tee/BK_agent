@@ -11,7 +11,6 @@ from datetime import datetime, timedelta
 from fastapi import HTTPException
 
 from app.core.clock import LOCAL_TZ
-from app.core.oauth import clients as oauth_clients
 from app.core.routing_text import fold
 from app.core.tasks.helpers import event_description, now_local, reply
 from app.skill_runtime.connections import google_calendar

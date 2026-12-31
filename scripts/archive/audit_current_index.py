@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from app.skill_runtime.student_qa.indexing.indexing_quality import ExtractionQualityError, validate_records, validate_relation_labels
 

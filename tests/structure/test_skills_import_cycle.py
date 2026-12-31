@@ -1,4 +1,4 @@
-"""Legacy route exports and mutable patch points survive either import order."""
+"""The skills module and its routes import in either order, and patches of the module reach the routes."""
 import subprocess
 import sys
 from pathlib import Path
@@ -21,11 +21,6 @@ importlib.import_module({first!r})
 importlib.import_module({second!r})
 from app.skill_runtime.custom_skills import skills, skill_routes
 assert skill_routes.skill_state is skills
-assert skills.router is skill_routes.router
-for name in ('SkillEnabled', 'delete_skill', 'discard_skill_version',
-             'list_skills', 'publish_skill_version', 'review_skill_version',
-             'set_enabled', 'upload_skill'):
-    assert getattr(skills, name) is getattr(skill_routes, name)
 for name in ('DB_PATH', 'SKILL_ROOT', 'connection'):
     marker = object()
     with patch.object(skills, name, marker):

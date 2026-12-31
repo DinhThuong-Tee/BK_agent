@@ -1,7 +1,6 @@
 """Compatibility runner for the audited PDF extractors from Prompt A."""
 
 import importlib
-from pathlib import Path
 
 import pdfplumber
 

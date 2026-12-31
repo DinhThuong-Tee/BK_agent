@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[2]
 
 TONES = "̣̀́̃̉"          # huyền, sắc, ngã, hỏi, nặng
 SHAPES = "̛̂̆"                       # mũ (â ê ô), trăng (ă), móc (ơ ư)
-VOWELS = set("aeiouyAEIOUY")
 VOWELS_LOWER = set("aeiouy")
 
 

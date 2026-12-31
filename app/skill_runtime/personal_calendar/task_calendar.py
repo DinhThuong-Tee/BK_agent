@@ -6,7 +6,7 @@ into TaskAgent.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, time
+from datetime import datetime, timedelta, time
 from uuid import UUID, uuid4
 
 from fastapi import HTTPException
@@ -18,10 +18,8 @@ from mcp_servers.services.study_profile import private_graph
 from mcp_servers.services.study_profile import schedule_times
 from app.core import google_data
 from app.core.tasks import calendar_rules
-from app.core.tasks.intent_schema import Intent
 from app.core.clock import LOCAL_TZ
-from app.core.timeutil import rrule_parts, rrule_until
-from app.core.tasks.helpers import (WEEKDAY_LABELS, event_description, hours_text, now_local, prepare_events,
+from app.core.tasks.helpers import (event_description, hours_text, now_local, prepare_events,
                                    recurrence_text, reply, schedule_table)
 from app.skill_runtime.personal_calendar import calendar_preview, plan_rows
 from app.skill_runtime.personal_calendar.calendar_turns import (ALLOW_CONFLICT_TURN, ONE_OCCURRENCE_TURN,

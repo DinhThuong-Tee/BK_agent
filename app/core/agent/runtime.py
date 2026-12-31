@@ -35,7 +35,6 @@ from app.core.tasks.advisory_memory import fresh_advisory
 from app.core.settings import TURN_TEXT_LIMIT, settings
 from app.core.pii import redact_user_data
 from app.core.skills.api import ATTACHMENT, ORIGINAL, ToolRetry, ToolStop
-from app.core.tasks.intent_schema import Intent
 
 # Main path: below this no decision is asked; it would fail the turn and lose the reads (2 s each, p95 4 s; 2026-12-25).
 MIN_DECISION_SECONDS = 5

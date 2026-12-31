@@ -5,12 +5,10 @@ files after the draft, token limits and archive hashes have been checked.
 """
 
 import argparse
-from collections import Counter, defaultdict
 from dataclasses import dataclass
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import re
 import shutil

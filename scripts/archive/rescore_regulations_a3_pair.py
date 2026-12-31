@@ -14,7 +14,7 @@ from app.core.settings import AppSettings
 from scripts.eval_regulations import (
     _normalize, _refuses, _rule_check, _rule_numbers, _rule_words, load_cases,
 )
-from scripts.eval_regulations_a3_pair import _save, _summarize
+from scripts.archive.eval_regulations_a3_pair import _save, _summarize
 
 
 FOCUS_IDS = ("hv001", "cb001", "hv006", "tn001", "cb003", "hv010", "ng001", "hv005")

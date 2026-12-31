@@ -9,11 +9,11 @@ judge named (read from git at adef7e3). A Ban Đào tạo procedures part counts
 coverage_retrieval_dev2.json holds the 54 misses of the second audit that day (reports/corpus_gap_audit_2026-11-25b.md),
 labelled by the one file the judge named. Settings come from the environment too, e.g. REGULATIONS_EMBEDDING_RRF_K=20.
 
-    .venv\\Scripts\\python.exe -X utf8 scripts/eval_retrieval_dev.py [module.NAME=value ...] [tag=name]
+    .venv\\Scripts\\python.exe -X utf8 -m scripts.archive.eval_retrieval_dev [module.NAME=value ...] [tag=name]
 """
 import json, re, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from app.skill_runtime.student_qa.regulations import search as search_mod, retrieval as retrieval_mod
 for arg in [a for a in sys.argv[1:] if not a.startswith("tag=")]:
     name, value = arg.split('=', 1)
@@ -26,9 +26,9 @@ from app.contracts.regulations import RegulationSearchInput
 from app.skill_runtime.student_qa import ambiguity
 from scripts.source_refs import recall, reference
 
-S = Path(__file__).resolve().parents[1] / 'reports' / 'eval_runs'
+S = Path(__file__).resolve().parents[2] / 'reports' / 'eval_runs'
 S.mkdir(parents=True, exist_ok=True)
-DEV = Path(__file__).resolve().parents[1] / 'evals' / 'regulations' / 'coverage_retrieval_dev.json'
+DEV = Path(__file__).resolve().parents[2] / 'evals' / 'regulations' / 'coverage_retrieval_dev.json'
 service.warm()
 FILE = re.compile(r"^kb_[^_].*?__(.+?)_\d{2,}\.md$")
 
@@ -66,7 +66,7 @@ dev2 = json.loads((DEV.parent / 'coverage_retrieval_dev2.json').read_text(encodi
 dev2_missed = [c['id'] for c in dev2 if c['file'] not in {x.source for x in run(c['question']).citations}]
 out['dev2'] = f"{len(dev2) - len(dev2_missed)}/{len(dev2)}"
 out['dev2_missed'] = dev2_missed
-R = Path(__file__).resolve().parents[1] / 'evals' / 'regulations'
+R = Path(__file__).resolve().parents[2] / 'evals' / 'regulations'
 for name in ('real', 'holdout', 'vague', 'vague_holdout'):
     cases = [c for c in (json.loads(l) for l in (R / f'{name}.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()) if c.get('acceptable_sources')]
     hits, missed = 0, []

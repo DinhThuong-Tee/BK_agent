@@ -29,7 +29,6 @@ from mcp_servers.services.wayfinding import places, render  # noqa: E402
 PLACES = ROOT / "config" / "wayfinding" / "places.yaml"
 OUT = ROOT / "data" / "wayfinding" / "review" / "index.html"
 IMAGE_W, IMAGE_H = 900, 675
-HEADER_KEYS = "# Sửa tay được"
 
 
 def reviewable() -> list[places.Place]:

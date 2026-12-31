@@ -11,13 +11,11 @@ APTIS notice are indexed.
 """
 
 from pathlib import Path
-import re
 import sys
 
 import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.importers._ctt_page import page_lines
 from scripts.importers._vn_pdf import decision_sections, load_meta, md_table, page_texts, repair_vietnamese, write_update
 
 SID = "qd5743-2022"

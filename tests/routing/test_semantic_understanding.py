@@ -18,7 +18,7 @@ class SemanticUnderstandingTests(unittest.TestCase):
     now = datetime.fromisoformat('2026-10-23T12:00:00+07:00')
 
     def setUp(self):
-        config = patch.dict(os.environ, {'INTENT_LOCAL_FAST_PATH': 'false', 'DEEPSEEK_API_KEY': 'fake-unit-test-key', 'INTENT_MODEL': 'fake-primary', 'INTENT_FALLBACK_MODELS': ''})
+        config = patch.dict(os.environ, {'DEEPSEEK_API_KEY': 'fake-unit-test-key', 'INTENT_MODEL': 'fake-primary', 'INTENT_FALLBACK_MODELS': ''})
         config.start(); self.addCleanup(config.stop)
 
     def test_null_non_slot_fields_use_defaults_but_dates_stay_unknown(self):

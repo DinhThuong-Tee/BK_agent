@@ -7,7 +7,7 @@ import re
 import yaml
 from scripts.rebuild_input import fold
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 P0 = [
     ("fee-table-2026", "Bảng mức tiền học phí QĐ 12006 năm học 2026–2027", ["11_hoc_phi"]),

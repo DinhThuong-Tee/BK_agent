@@ -1,6 +1,6 @@
 """Versionable contracts shared by the future agent, skills, and adapters.
 
-In use: PendingAction (app/agent/approvals.py) and RegulationSearchInput/Result (student_qa). The schedule,
+In use: RegulationSearchInput/Result (student_qa). The action, schedule,
 conversation, memory and skills contracts are planned only; their modules say what the real data is (F141).
 """
 

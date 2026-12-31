@@ -4,10 +4,9 @@ from __future__ import annotations
 import logging
 import re
 from contextvars import ContextVar
-from datetime import date, datetime, timedelta, time
+from datetime import datetime, timedelta
 from types import SimpleNamespace
-from uuid import UUID, uuid4, uuid5
-from pydantic import model_validator
+from uuid import uuid4
 
 from fastapi import HTTPException
 
@@ -86,10 +85,9 @@ def task_step(intent) -> tuple[str, str | None]:
     size = f"{events} lịch" if events else f"{registrations} lớp/học phần" if registrations else None
     return title, size
 from app.core.routing_text import fold
-from app.core.clock import LOCAL_TZ
-from app.schemas import ChatRequest, ChatResponse, ClosedDraft, RetrievalMode, RetrievalStatus
+from app.schemas import ChatRequest, ChatResponse, ClosedDraft
 from app.core.tasks.intent_schema import Intent
-from app.core.tasks.helpers import ChatLesson, event_description, prepare_events, reply
+from app.core.tasks.helpers import prepare_events, reply
 from app.core import clock
 from app.core.settings import TURN_TEXT_LIMIT
 

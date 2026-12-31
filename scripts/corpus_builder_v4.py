@@ -9,10 +9,9 @@ from pathlib import Path
 import re
 import shutil
 
-import yaml
 
 from scripts.rebuild_input import (ROOT, ARCHIVE, RELEASE, archive_note, clean_body, digest, exclusion,
-                                   fold, frontmatter, prepare_archive, route, sections,
+                                   frontmatter, prepare_archive, route, sections,
                                    token_chunk_count, unused_reviews)
 
 VALID_TYPES = {"quy_che", "quy_dinh", "huong_dan", "thong_bao", "quyet_dinh"}

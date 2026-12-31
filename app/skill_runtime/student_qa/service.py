@@ -14,7 +14,7 @@ from app.schemas import GRAPH_LED_MODES, ChatResponse, RetrievalMode
 from app.core.paths import CORPUS, PACKAGED
 from app.core.settings import AppSettings
 from app.contracts.regulations import RegulationSearchInput
-from app.skill_runtime.student_qa.regulations import RegulationsSearchTool
+from app.skill_runtime.student_qa.regulations.search import RegulationsSearchTool
 from app.core.pii import redact_user_text
 from app.core import progress, tracing
 from app.core.agent import system_prompt

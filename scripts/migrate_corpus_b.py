@@ -6,7 +6,6 @@ the immutable archive. The old-to-new file map is written to reports/.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 import re

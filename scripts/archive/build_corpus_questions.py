@@ -1,7 +1,6 @@
 """Create an offline coverage questionnaire spanning every corpus topic."""
 
 import json
-from pathlib import Path
 import re
 
 from scripts.rebuild_input import ROOT

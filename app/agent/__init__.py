@@ -1,1 +1,1 @@
-"""Agent runtime prototype; loaded only when its feature flag is enabled."""
+"""The draft confirmation of the chat: what a student's «Đồng ý» is checked against."""

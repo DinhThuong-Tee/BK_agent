@@ -40,7 +40,7 @@ class AppSettings:
     graph_global_enabled: bool = os.getenv("GRAPHRAG_GLOBAL_ENABLED", "true").lower() == "true"
     # Leiden level global search reads: 0 has the fewest, broadest community reports (cheapest).
     graph_global_level: int = int(os.getenv("GRAPHRAG_GLOBAL_LEVEL") or "0")
-    # The main path's limits per turn (plan 5d); the calendar loop without the flag keeps 6 steps / 90 s.
+    # The main path's limits per turn (plan 5d).
     agent_max_steps: int = max(1, min(20, int(os.getenv("AGENT_MAX_STEPS", "8"))))
     agent_max_seconds: int = max(30, min(600, int(os.getenv("AGENT_MAX_SECONDS", "120"))))
     # Tokens one main-path turn's decisions may use (plan D5): a decision sends 18,000-20,000 (2026-12-24;
@@ -76,8 +76,6 @@ class AppSettings:
     # Sending student emails through the student's own Gmail account (two steps, student confirms).
     # Off by default; also needs a provider client file and a connected account (see docs/student_mail.md).
     student_mail_send_enabled: bool = os.getenv("STUDENT_MAIL_SEND_ENABLED", "false").lower() == "true"
-    # Extra recipient domains besides the addresses in the procedures table, e.g. "hust.edu.vn". Exact domain
-    # match only (no subdomains). Empty by default: only addresses listed in the table can receive mail.
 
     @property
     def deepseek_api_key(self) -> str | None:
@@ -110,10 +108,6 @@ class AppSettings:
             return max(3, min(45, float(os.getenv('INTENT_TIMEOUT_SECONDS', '20'))))
         except ValueError:
             return 20
-
-    @property
-    def intent_local_fast_path(self) -> bool:
-        return os.getenv('INTENT_LOCAL_FAST_PATH', 'false').lower() == 'true'
 
     @property
     def advisory_model(self) -> str:
