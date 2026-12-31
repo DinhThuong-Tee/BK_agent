@@ -200,6 +200,8 @@ body { background:var(--c-bg-ffffff); }
   --bubble:#eef2fb; --code-bg:#f1f4f9; --scrim:#0f172a40; --scrim-strong:#0f172ab8;
   --menu-shadow:0 10px 32px #0f172a24,0 1px 3px #0f172a14; --composer-shadow:0 1px 2px #0f172a0a,0 4px 18px #0f172a0f;
   /* Giao diện BK (styles/bk-ui.css): nền nhấn nhạt, khung câu trả lời, thẻ tối, thẻ lưu ý. */
+  /* A button's own fill: never the colour of the card or page behind it. */
+  --btn-bg:#dfe6f2; --btn-hover:#cfd9ea;
   --accent-soft:#e8efff; --frame-line:#1e293b; --hero:#0f172a; --on-hero:#f8fafc; --hero-muted:#a5b1c6; --hero-track:#2a3650;
   --warn-bg:#fff7e8; --warn-line:#f3d7a1; --warn-ink:#8a4b0b; --ok-bg:#e3f6e8; --chip-bg:#f1f4f9; --card-shadow:0 1px 2px #0f172a0b;
   /* Shimmer of running lines: base text, then the light band blue → violet → cyan that sweeps across it. */
@@ -435,13 +437,13 @@ a.source-title::after { content:' ↗'; font-weight:400; color:var(--muted); }
 .skill-review-warning { color:var(--muted); font-size:12px; }
 .chat-confirm-reject textarea { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; resize:vertical; }
 /* Cài đặt model and the chat's model hint (bước 4): pages/ModelSettingsPage.tsx, chat/ModelHint.tsx. Tokens only. */
-.mbtn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:0 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--card); font:500 13px/1 var(--sans); text-decoration:none; cursor:pointer; white-space:nowrap; }
-.mbtn:hover:not(:disabled) { background:var(--hover); }
-.mbtn:disabled { opacity:.45; cursor:default; }
+.mbtn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:0 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--btn-bg); font:500 13px/1 var(--sans); text-decoration:none; cursor:pointer; white-space:nowrap; }
+.mbtn:hover:not(:disabled) { background:var(--btn-hover); }
+.mbtn:disabled { opacity:.6; cursor:default; }
 .mbtn.primary { border-color:var(--accent); color:var(--on-accent); background:var(--accent); }
 .mbtn.primary:hover:not(:disabled) { border-color:var(--accent-hover); background:var(--accent-hover); }
-.mbtn.ghost { border-color:transparent; color:var(--muted); background:transparent; }
-.mbtn.ghost:hover:not(:disabled) { color:var(--ink); background:var(--hover); }
+.mbtn.ghost { border-color:transparent; color:var(--ink-2); }
+.mbtn.ghost:hover:not(:disabled) { color:var(--ink); }
 .mbtn.icon { width:32px; padding:0; }
 .mbtn:focus-visible, .model-mode button:focus-visible, .model-hint-close:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .model-small { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }

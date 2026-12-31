@@ -38,8 +38,8 @@ p.chat-confirm-closed, .chat-confirm-closed summary { display:flex; flex-wrap:wr
 .message-stopped .bubble { padding:0; border:0; border-radius:0; background:transparent; }
 .message-stopped .message-body p { color:var(--muted); font-size:15px; }
 .message-error-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-.message-error .bubble .chat-action { display:inline-flex; align-items:center; margin:0; padding:5px 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--card); font-size:14px; }
-.message-error .bubble .chat-action:hover:not(:disabled) { background:var(--hover); }
+.message-error .bubble .chat-action { display:inline-flex; align-items:center; margin:0; padding:5px 12px; border:1px solid var(--line-strong); border-radius:8px; color:var(--ink); background:var(--btn-bg); font-size:14px; }
+.message-error .bubble .chat-action:hover:not(:disabled) { background:var(--btn-hover); }
 .message.typing .chat-writing { margin:8px 0 0; }
 /* "Tổng quan dự án" in a project chat, on every screen size (the old .mobile-connections link never showed: W9). */
 .topbar-link { display:flex; align-items:center; margin-left:auto; padding:7px 11px; border-radius:9px; color:var(--ink); font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; }

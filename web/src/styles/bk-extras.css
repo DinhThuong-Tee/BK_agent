@@ -131,7 +131,7 @@
 .today-head h2 svg { color:var(--accent); }
 .today-head h2 span::first-letter { text-transform:uppercase; }
 .today-week { margin:0; color:var(--muted); font-size:13px; font-weight:500; }
-.today-retry { padding:0; border:0; color:var(--warn-ink); background:none; font:500 13px/1.4 var(--sans); cursor:pointer; }
+.today-retry { padding:5px 10px; border:1px solid var(--warn-line); border-radius:9px; color:var(--warn-ink); background:var(--btn-bg); font:500 13px/1.4 var(--sans); cursor:pointer; }
 .today-off { margin:0; padding:6px 10px; border-radius:8px; color:var(--warn-ink); background:var(--warn-bg); font-size:13px; }
 .today-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .today-col { display:grid; align-content:start; gap:8px; min-width:0; }
