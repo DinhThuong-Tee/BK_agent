@@ -2,6 +2,14 @@
 
 Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: họ thấy đúng những dòng này trong app và trên trang tải.
 
+## 0.1.3
+
+- Dự án: hỏi đáp trong tài liệu chính xác hơn. App chọn đúng tệp hơn, «Nguồn» chỉ hiện tệp mà câu trả lời dùng tới, và khi tóm tắt tất cả tài liệu thì app xem mọi tệp.
+- Dự án: tệp Excel được đọc mọi trang tính đang hiện; tệp TXT lưu bằng Notepad kiểu ANSI hay Unicode cũng đọc được; tải lại một tài liệu đã có thì không bị lưu thành hai bản.
+- Dự án: trong tài liệu bạn tải lên, tên đi sau học hàm, học vị hay chữ «giảng viên» không còn bị che khi gửi tới model AI, để bạn hỏi được ai dạy môn nào. Tên khác vẫn được che, nhưng có thể che sót.
+- Văn bản mới: thêm từng bài hoặc tất cả ngay từ danh sách, lọc theo nguồn, đọc văn bản đã thêm ngay trong app. Trang của Trường quá tải thì app tự chờ rồi thử lại; bấm «Dừng» khi không muốn thêm nữa.
+- Cài đặt: các trang cài đặt nằm theo nhóm ở thanh bên. Nút bấm có màu nền riêng nên dễ thấy hơn.
+
 ## 0.1.2
 
 - Cài đặt → «Văn bản mới»: tự thêm thông báo, văn bản Trường vừa đăng vào kho trên máy, không phải chờ bản app sau. Chọn từ danh sách hoặc dán địa chỉ trang của Trường; tệp PDF đính kèm cũng đọc được.
