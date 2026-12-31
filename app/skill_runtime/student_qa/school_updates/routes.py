@@ -22,6 +22,12 @@ class SchoolItem(BaseModel):
     new: bool = False
 
 
+class UnreadFile(BaseModel):
+    name: str
+    url: str
+    why: str
+
+
 class AddedDocument(BaseModel):
     id: str
     url: str
@@ -29,7 +35,8 @@ class AddedDocument(BaseModel):
     date: str = ""
     added: str = ""
     scanned: bool = False
-    attachments: list[str] = []
+    attachments: list[str] = []  # the files read with it
+    unread: list[UnreadFile] = []  # the files that could not be read
 
 
 class SchoolJob(BaseModel):
@@ -62,7 +69,7 @@ class SchoolPreview(BaseModel):
     text: str
     attachments: list[SchoolAttachment]
     added: bool  # in the student's corpus already
-    chosen: list[str]  # the attachments it was added with
+    chosen: list[str]  # the attachments to tick: all, but what the student left out before
 
 
 class Address(BaseModel):
@@ -71,7 +78,7 @@ class Address(BaseModel):
 
 class Addition(Address):
     title: str = Field("", max_length=300)
-    attachments: list[str] = Field(default_factory=list, max_length=20)
+    attachments: list[str] | None = Field(None, max_length=20)  # None: every file of the page
 
 
 class Removal(BaseModel):

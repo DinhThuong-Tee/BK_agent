@@ -42,7 +42,7 @@ function PreviewCard({ preview, onAdd, onClose }: { preview: Preview; onAdd: (ch
         : <pre className="school-text">{visible(preview.text) || "Trang này chỉ có tệp đính kèm."}</pre>}
       {preview.attachments.length > 0 && (
         <fieldset className="school-files">
-          <legend>Tệp đính kèm cần đọc thêm</legend>
+          <legend>Tệp đính kèm sẽ đọc cùng bài (bỏ tích tệp bạn không cần)</legend>
           {preview.attachments.map(file => (
             <label key={file.url}>
               <input type="checkbox" checked={chosen.includes(file.url)} onChange={() => toggle(file.url)} />
@@ -159,10 +159,11 @@ export function SchoolUpdatesPage() {
   // Between two documents every job waits for a few seconds: the next one is shown then, so the card is never empty.
   const next = state?.jobs.some(job => job.state === "reading") ? undefined : state?.jobs.find(job => job.state === "waiting");
   const current = state?.jobs.find(job => job.state === "reading") ?? next;
-  const addOne = (item: { url: string; title: string }) => send("/add", { url: item.url, title: item.title, attachments: [] });
+  // No list of attachments: the app reads every file of the page.
+  const addOne = (item: { url: string; title: string }) => send("/add", { url: item.url, title: item.title });
   const unseen = addable.filter(item => item.new); // appeared at the last check
   const addMany = async (list: typeof addable, what: string, title: string) => {
-    if (!await askConfirm(`Thêm ${list.length} ${what} vào kho của bạn? App đọc lần lượt từng bài, có thể lâu. ${UNCHECKED}`,
+    if (!await askConfirm(`Thêm ${list.length} ${what} vào kho của bạn, kèm mọi tệp đính kèm? App đọc lần lượt từng bài, có thể lâu. ${UNCHECKED}`,
       { title, confirmLabel: "Thêm" })) return;
     void run("Đang thêm…", async () => { for (const item of list) await addOne(item); });
   };
@@ -238,7 +239,7 @@ export function SchoolUpdatesPage() {
                 <li key={document.id}>
                   <button type="button" className="school-open" onClick={() => setReading(document)}>
                     <strong>{visible(document.title)}</strong>
-                    <small>Đăng {day(document.date ?? "")} · thêm {day(document.added ?? "")} · chưa đối chiếu{document.scanned && " · đọc từ ảnh"}</small>
+                    <small>Đăng {day(document.date ?? "")} · thêm {day(document.added ?? "")} · chưa đối chiếu{document.attachments.length > 0 && ` · ${document.attachments.length} tệp đính kèm`}{document.unread.length > 0 && ` · ${document.unread.length} tệp chưa đọc được`}{document.scanned && " · đọc từ ảnh"}</small>
                   </button>
                   <div className="files-actions">
                     <a className="mbtn" href={document.url} target="_blank" rel="noreferrer">Bản gốc</a>

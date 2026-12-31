@@ -201,19 +201,27 @@ def pdf_text(data: bytes, tell: Callable[[str], None] = lambda _: None) -> tuple
     return "\n\n".join(piece for piece in read if piece), scanned > 0
 
 
+ATTACHMENT = "## Tệp đính kèm: "  # starts the text of one attached file
 _ARTICLE = re.compile(r"^(?:#{1,6}\s*)?((?:Điều|CHƯƠNG|Chương|PHỤ LỤC|Phụ lục)\s+[\dIVXLC]+\b.{0,120})$")
 
 
 def passages(title: str, text: str, note: str) -> str:
     """``text`` as the Markdown file of the user corpus: parts of at most PASSAGE_CHARS, each under its own heading
-    (title and article) and ``note``, cut between lines so that a table row stays whole."""
+    (title and article) and ``note``, cut between lines so that a table row stays whole. Under an attachment every heading
+    names the file: «Điều 3» of a decree is not «Điều 3» of the page or of the next file."""
     title = " ".join(title.split())[:150]
     parts: list[tuple[str, list[str]]] = [("", [])]
+    file = ""
     for line in text.splitlines():
         line = line.rstrip()
+        if line.startswith(ATTACHMENT):
+            file = " ".join(line.removeprefix(ATTACHMENT).split())[:80]
+            parts.append((f"Tệp đính kèm: {file}", []))
+            continue
         heading = _ARTICLE.match(line) or re.match(r"^#{1,6}\s+(.*)$", line)
         if heading:
-            parts.append((" ".join(heading[1].split())[:120], []))
+            named = " ".join(heading[1].split())[:120]
+            parts.append((f"{file}: {named}" if file else named, []))
         else:
             while len(line) > PASSAGE_CHARS:
                 cut = line.rfind(" ", 0, PASSAGE_CHARS)

@@ -5,7 +5,7 @@ import { sourceDocument, type SourceDocument } from "../api/sources";
 import { visible } from "../cards/ChangedLines";
 import { Markdown } from "../chat/Markdown";
 
-export type Added = { id: string; title: string; url: string };
+export type Added = { id: string; title: string; url: string; unread: { name: string; url: string; why: string }[] };
 
 /** What a passage's heading adds to the title: "Title — Điều 3" → "Điều 3"; "Title (phần 2)" → nothing. */
 export function heading(section: string, title: string): string {
@@ -39,6 +39,15 @@ export function AddedReader({ added, onClose }: { added: Added; onClose: () => v
       </div>
       <div className="school-reader-body">
         {error && <p className="model-small model-error" role="alert">{error}</p>}
+        {added.unread.length > 0 && (
+          <section>
+            <h3>Tệp đính kèm chưa đọc được</h3>
+            <ul>{added.unread.map(file => (
+              <li key={file.url}><a href={file.url} target="_blank" rel="noreferrer">{visible(file.name)}</a>: {visible(file.why)}</li>
+            ))}</ul>
+            <p className="model-small">Muốn thử lại: bấm «Xem» ở bài này trong «Trường mới đăng» (hoặc dán địa chỉ bài), rồi «Cập nhật trong kho».</p>
+          </section>
+        )}
         {!doc && !error && <p className="model-small shimmer">Đang mở văn bản…</p>}
         {doc?.passages.map(passage => (
           <section key={passage.id}>

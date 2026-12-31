@@ -2757,6 +2757,11 @@ export interface components {
              * @default []
              */
             attachments: string[];
+            /**
+             * Unread
+             * @default []
+             */
+            unread: components["schemas"]["UnreadFile"][];
         };
         /** Addition */
         Addition: {
@@ -2768,7 +2773,7 @@ export interface components {
              */
             title: string;
             /** Attachments */
-            attachments?: string[];
+            attachments?: string[] | null;
         };
         /** Address */
         Address: {
@@ -4930,6 +4935,15 @@ export interface components {
             detail?: string | null;
             /** Ms */
             ms?: number | null;
+        };
+        /** UnreadFile */
+        UnreadFile: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+            /** Why */
+            why: string;
         };
         /** Updates */
         Updates: {

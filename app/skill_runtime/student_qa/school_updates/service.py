@@ -28,7 +28,7 @@ SWITCH = "SCHOOL_UPDATES_AUTO"  # "false": never on its own (tests)
 MAX_ITEMS = 300
 MAX_SEEN = 3000
 MIN_LETTERS = 40  # less than this is no document
-GAP = 3  # seconds between two documents of a queue: the school's site answers 429 to requests in a row
+GAP = 3  # seconds between two documents of a queue and before each attachment: the school's site answers 429 to requests in a row
 WAITS = (30, 90, 180)  # after a 429, before each new try
 MAX_WAIT = 300
 _lock = threading.RLock()
@@ -138,8 +138,9 @@ def drop_official() -> list[str]:
 
 def preview(url: str) -> dict:
     found = catalog.document(url)
-    kept = store.meta(store.doc_id(found.url))  # added before: adding again replaces it, so its files stay ticked
-    return {"added": bool(kept), "chosen": list(kept.get("files") or []), "url": found.url, "title": found.title, "date": found.date, "is_pdf": bool(found.data),
+    kept = store.meta(store.doc_id(found.url))  # added before: what the student left out then stays out
+    left_out = set(kept.get("left_out") or [])
+    return {"added": bool(kept), "chosen": [item.url for item in found.attachments if item.url not in left_out], "url": found.url, "title": found.title, "date": found.date, "is_pdf": bool(found.data),
             "text": guardrails.untrusted(found.text[:4000], source="school-update"),
             "attachments": [asdict(item) for item in found.attachments]}
 
@@ -148,52 +149,73 @@ def _letters(text: str) -> int:
     return len("".join(text.split()))
 
 
-def _read_document(url: str, chosen: list[str], tell) -> None:
+def _read_files(chosen: list[catalog.Attachment], had: set[str], texts: dict[str, tuple[str, bool]], tell) -> list[dict]:
+    """Read ``chosen`` into ``texts`` (address -> text, from a picture); the ones that could not be read, and why.
+    One bad file does not stop the others, unless the copy in the corpus holds it (``had``): replacing would lose it."""
+    unread = []
+    for number, item in enumerate(chosen, 1):
+        if item.url in texts:  # read before the site asked to wait
+            continue
+        where = f"Tệp đính kèm {number}/{len(chosen)}: "
+        tell(f"{where}đang tải {item.name}…")
+        _stop.wait(GAP)
+        try:
+            fetched = web.fetch(item.url, linked=True)
+            if not fetched.is_pdf:
+                raise web.Refused("Không tải được dưới dạng PDF (tệp có thể cần đăng nhập).")
+            text, from_picture = extract.pdf_text(fetched.data, lambda message: tell(where + message))
+            if not text.strip():
+                raise web.Refused("Không đọc được chữ nào trong tệp.")
+            texts[item.url] = text, from_picture
+            continue
+        except web.Busy:
+            raise  # tried again later, from this file on
+        except (web.Refused, Unreadable) as failure:
+            why = str(failure)
+        except Exception:  # noqa: BLE001 - a broken PDF must not lose the page and the other files
+            logger.exception("school updates: reading an attachment failed")
+            why = "Không đọc được tệp này."
+        if item.url in had:
+            raise web.Refused(f"Lần này không đọc được «{item.name}» nên bản cũ trong kho được giữ nguyên. {why} "
+                              "Thử lại sau, hoặc bỏ tích tệp đó rồi cập nhật.")
+        unread.append({"name": item.name, "url": item.url, "why": why})
+    return unread
+
+
+def _read_document(url: str, chosen: list[str] | None, tell, texts: dict[str, tuple[str, bool]]) -> None:
+    """``chosen``: the attachments to read with the page; None is all of them."""
     tell("Đang tải trang…")
     found = catalog.document(url)
-    pieces, scanned = [], False
+    pieces, scanned = [found.text], False
     if found.data:
         text, scanned = extract.pdf_text(found.data, tell)
-        pieces.append(text)
-    else:
-        pieces.append(found.text)
-    # Added from the list, with no file ticked: a page that only carries files is read from them.
-    unasked = not chosen and not found.data and _letters(found.text) < MIN_LETTERS
-    if unasked:
-        chosen = [item.url for item in found.attachments]
-    read = []
-    offered = {item.url: item.name for item in found.attachments}
-    for link in chosen:
-        if link not in offered:
-            raise web.Refused("Tệp đính kèm này không còn trên trang. Mở lại bản xem trước.")
-        tell(f"Đang tải {offered[link]}…")
-        try:
-            fetched = web.fetch(link, linked=True)
-            if not fetched.is_pdf:
-                raise web.Refused(f"«{offered[link]}» không tải được dưới dạng PDF (tệp có thể cần đăng nhập).")
-            text, from_picture = extract.pdf_text(fetched.data, tell)
-        except web.Busy:
-            raise  # the whole document is tried again later
-        except (web.Refused, Unreadable):
-            if unasked:  # the student did not ask for this file: the others still count
-                continue
-            raise
-        scanned = scanned or from_picture
-        read.append(link)
-        pieces.append(f"## Tệp đính kèm: {offered[link]}\n\n{text}")
+        pieces = [text]
+    offered = {item.url: item for item in found.attachments}
+    # A page that only carries files is read from them, also when none is ticked.
+    if chosen is None or not chosen and not found.data and _letters(found.text) < MIN_LETTERS:
+        chosen = list(offered)
+    if any(link not in offered for link in chosen):
+        raise web.Refused("Tệp đính kèm này không còn trên trang. Mở lại bản xem trước.")
+    unread = _read_files([offered[link] for link in chosen], set(store.meta(store.doc_id(found.url)).get("files") or []), texts, tell)
+    read = [link for link in chosen if link in texts]
+    for link in read:
+        scanned = scanned or texts[link][1]
+        pieces.append(f"{extract.ATTACHMENT}{offered[link].name}\n\n{texts[link][0]}")
     text = "\n\n".join(piece for piece in pieces if piece.strip())
     if _letters(text) < MIN_LETTERS:
-        raise web.Refused("Không đọc được chữ nào để thêm. Nếu nội dung nằm trong tệp đính kèm, hãy chọn tệp đó.")
+        raise web.Refused(f"Không đọc được tệp đính kèm nào của bài này. {unread[0]['why']}" if unread
+                          else "Không đọc được chữ nào để thêm.")
     added = datetime.now(LOCAL_TZ).date().isoformat()
     note = (f"Bạn tự thêm, chưa đối chiếu; {'đăng ' + found.date if found.date else 'chưa rõ ngày đăng'}, lấy ngày {added}. "
             "Nếu khác văn bản khác thì nêu cả hai kèm ngày." + (" " + extract.SCANNED_NOTE if scanned else ""))
     screened = guardrails.untrusted(text, source="school-update")
     store.add(found.url, extract.passages(found.title, screened, note),
               {"title": found.title, "date": found.date, "added": added, "scanned": scanned,
-               "attachments": [offered[link] for link in read], "files": read})
+               "attachments": [offered[link].name for link in read], "files": read, "unread": unread,
+               "left_out": [link for link in offered if link not in chosen]})
 
 
-def _work(url: str, chosen: list[str]) -> None:
+def _work(url: str, chosen: list[str] | None) -> None:
     def tell(message: str) -> None:
         jobs[url] = {**jobs[url], "state": "reading", "message": message}
 
@@ -202,14 +224,19 @@ def _work(url: str, chosen: list[str]) -> None:
             return
         tell("Đang tải trang…")
     try:
-        for wait in (*WAITS, None):
+        texts: dict[str, tuple[str, bool]] = {}  # the attachments read so far: a wait does not read them again
+        tried = had = 0
+        while True:
             try:
-                _read_document(url, chosen, tell)
+                _read_document(url, chosen, tell, texts)
                 break
             except web.Busy as busy:
-                if wait is None:
+                if len(texts) > had:  # it went on since the last wait
+                    tried, had = 0, len(texts)
+                if tried == len(WAITS):
                     raise
-                seconds = min(max(wait, busy.after), MAX_WAIT)
+                seconds = min(max(WAITS[tried], busy.after), MAX_WAIT)
+                tried += 1
                 tell(f"Trang của Trường đang giới hạn số lần tải, app chờ {seconds} giây rồi thử lại…")
                 if _stop.wait(seconds):
                     jobs.pop(url, None)
@@ -228,13 +255,14 @@ def _work(url: str, chosen: list[str]) -> None:
         _stop.wait(GAP)
 
 
-def add(url: str, chosen: list[str], title: str = "") -> str:
+def add(url: str, chosen: list[str] | None = None, title: str = "") -> str:
+    """Queue one document. ``chosen``: the attachments to read with it; None is all of them."""
     url = web.check(url)
     with _lock:
         _stop.clear()
         if jobs.get(url, {}).get("state") not in ("waiting", "reading"):
             jobs[url] = {"state": "waiting", "message": "Đang chờ…", "title": title or url}
-            _worker.submit(_work, url, list(dict.fromkeys(chosen)))
+            _worker.submit(_work, url, None if chosen is None else list(dict.fromkeys(chosen)))
     return url
 
 

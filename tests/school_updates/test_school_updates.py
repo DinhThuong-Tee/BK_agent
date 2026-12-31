@@ -28,6 +28,7 @@ HTML = f"""<html><head><meta property="og:title" content="Thông báo học bổ
 def corpus(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "FOLDER", tmp_path / "user_corpus")
     monkeypatch.setattr(search, "_cache", None)
+    monkeypatch.setattr(service, "GAP", 0)
     service.jobs.clear()
     official = tmp_path / "input"
     official.mkdir()
@@ -189,7 +190,8 @@ def test_the_page_routes(monkeypatch):
     added = client.get("/v1/school-updates").json()["added"]
     assert [item["url"] for item in added] == [PAGE]
     again = client.post("/v1/school-updates/preview", json={"url": PAGE}).json()
-    assert again["added"] and again["chosen"] == []
+    assert again["added"] and again["chosen"] == [PDF]  # ticked, though it could not be read
+    assert added[0]["attachments"] == [] and [file["url"] for file in added[0]["unread"]] == [PDF]
     assert client.post("/v1/school-updates/remove", json={"id": "../x"}, headers=own).status_code == 404
     assert client.post("/v1/school-updates/remove", json={"id": added[0]["id"]}, headers=own).json()["added"] == []
 
@@ -203,6 +205,80 @@ def test_a_page_that_only_carries_files_is_read_from_them_when_none_is_ticked(mo
     service.jobs[PAGE] = {"state": "waiting", "message": "", "title": "x"}
     service._work(PAGE, [])
     assert service.jobs == {} and store.meta(store.ids()[0])["files"] == [PDF]
+
+
+SECOND = "https://hust.edu.vn/uploads/danh-sach.pdf"
+TWO = HTML.replace("<p><a", f'<p><a href="{SECOND}">Danh sách kèm theo</a> <a', 1)
+READ = {b"%PDF-1": "Điều 3. Mức học bổng\nMức học bổng trao đổi là 7.500.000 đồng.", b"%PDF-2": "Điều 3. Danh sách\nNguyễn Văn A được nhận."}
+
+
+def two_files(monkeypatch, **missing):
+    found = {PAGE: html(PAGE, TWO), PDF: web.Fetched(PDF, "", b"%PDF-1"), SECOND: web.Fetched(SECOND, "", b"%PDF-2")}
+    pages(monkeypatch, {url: page for url, page in found.items() if url not in missing.get("without", ())})
+    monkeypatch.setattr(extract, "pdf_text", lambda data, tell: (READ[data], False))
+
+
+def work(chosen):
+    service.jobs[PAGE] = {"state": "waiting", "message": "", "title": "x"}
+    service._work(PAGE, chosen)
+    return store.meta(store.doc_id(PAGE)), store.passage_file(store.doc_id(PAGE))
+
+
+def test_adding_reads_every_attachment_and_names_the_file_of_each_article(monkeypatch):
+    two_files(monkeypatch)
+    about, written = work(None)
+    assert service.jobs == {} and sorted(about["files"]) == sorted([PDF, SECOND]) and about["unread"] == about["left_out"] == []
+    text = written.read_text(encoding="utf-8")
+    assert "15/01/2027" in text  # the page itself
+    assert "— quy-dinh-hb.pdf: Điều 3. Mức học bổng" in text and "— Danh sách kèm theo: Điều 3. Danh sách" in text
+
+
+def test_a_file_left_out_stays_out_and_the_others_are_ticked(monkeypatch):
+    two_files(monkeypatch)
+    about, _ = work([PDF])
+    assert about["files"] == [PDF] and about["left_out"] == [SECOND]
+    assert service.preview(PAGE)["chosen"] == [PDF]
+    work([])
+    assert service.preview(PAGE)["chosen"] == []
+
+
+def test_a_document_added_before_all_files_were_read_offers_them_ticked(monkeypatch):
+    two_files(monkeypatch)
+    store.add(PAGE, "## a\n\nnội dung\n", {"title": "Cũ", "files": []})
+    assert sorted(service.preview(PAGE)["chosen"]) == sorted([PDF, SECOND])
+
+
+def test_a_bad_file_is_named_and_does_not_stop_the_others(monkeypatch):
+    two_files(monkeypatch, without=[SECOND])
+    about, _ = work(None)
+    assert service.jobs == {} and about["files"] == [PDF]
+    assert [(file["name"], file["url"]) for file in about["unread"]] == [("Danh sách kèm theo", SECOND)] and "404" in about["unread"][0]["why"]
+
+
+def test_an_update_does_not_lose_a_file_the_corpus_holds(monkeypatch):
+    two_files(monkeypatch)
+    _, written = work(None)
+    before = written.read_bytes()
+    two_files(monkeypatch, without=[SECOND])
+    work(None)
+    assert "bản cũ" in service.jobs[PAGE]["message"] and written.read_bytes() == before
+
+
+def test_a_wait_in_the_middle_goes_on_with_the_files_not_read_yet(monkeypatch):
+    two_files(monkeypatch)
+    answer, calls = web.fetch, []
+
+    def fetch(url, **more):
+        calls.append(url)
+        if url != PAGE and calls.count(url) == 1:  # every file is refused once: more waits than one round allows
+            raise web.Busy()
+        return answer(url, **more)
+    monkeypatch.setattr(web, "fetch", fetch)
+    monkeypatch.setattr(service, "WAITS", (0,))
+    service._stop.clear()
+    about, _ = work(None)
+    assert service.jobs == {} and len(about["files"]) == 2
+    assert calls.count(PDF) == calls.count(SECOND) == 2  # none is read again after a wait
 
 
 def test_stopping_forgets_only_what_has_not_started(monkeypatch):

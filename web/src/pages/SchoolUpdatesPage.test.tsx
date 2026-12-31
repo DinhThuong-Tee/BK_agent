@@ -8,7 +8,7 @@ const state = {
   items: [{ url: URL_, title: "Thông báo học bổng", source: "Sinh viên", date: "2026-12-28", status: "", id: null, new: true },
     { url: "https://ctsv.hust.edu.vn/so-tay-sv/1/a", title: "Quy chế", source: "Công tác Sinh viên", date: "2026-12-01", status: "official", id: null, new: false }],
 };
-const preview = { url: URL_, title: "Thông báo học bổng", date: "2026-12-28", is_pdf: false, text: "Hạn nộp 15/01", added: false, chosen: [],
+const preview = { url: URL_, title: "Thông báo học bổng", date: "2026-12-28", is_pdf: false, text: "Hạn nộp 15/01", added: false, chosen: ["https://hust.edu.vn/a.pdf"],
   attachments: [{ url: "https://hust.edu.vn/a.pdf", name: "Quyết định" }] };
 
 function server(shown: object = state) {
@@ -34,23 +34,25 @@ describe("SchoolUpdatesPage", () => {
     await waitFor(() => expect(calls.some(call => call.path === "/v1/ocr-tool/download")).toBe(true));
   });
 
-  it("adds a document with the attachment the student picked, only after the click", async () => {
+  it("ticks every attachment, and adds the document without the one the student left out, only after the click", async () => {
     const calls = server();
     render(<SchoolUpdatesPage />);
     expect(await screen.findByText("Đã có trong quy chế")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Xem: Thông báo học bổng" }));
-    fireEvent.click(await screen.findByRole("checkbox", { name: /Quyết định/ }));
+    const file = await screen.findByRole<HTMLInputElement>("checkbox", { name: /Quyết định/ });
+    expect(file.checked).toBe(true);
+    fireEvent.click(file);
     expect(calls.some(call => call.path === "/v1/school-updates/add")).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Thêm vào kho của tôi" }));
     await waitFor(() => expect(calls.find(call => call.path === "/v1/school-updates/add")?.body)
-      .toEqual({ url: URL_, title: "Thông báo học bổng", attachments: ["https://hust.edu.vn/a.pdf"] }));
+      .toEqual({ url: URL_, title: "Thông báo học bổng", attachments: [] }));
   });
 
-  it("adds one item from its row, and all of them only after the confirmation", async () => {
+  it("adds one item from its row, and all of them only after the confirmation, with every attachment", async () => {
     const calls = server();
     render(<SchoolUpdatesPage />);
     const added = () => calls.filter(call => call.path === "/v1/school-updates/add").map(call => call.body);
-    const one = { url: URL_, title: "Thông báo học bổng", attachments: [] };
+    const one = { url: URL_, title: "Thông báo học bổng" };  // no list: every file
     fireEvent.click(await screen.findByRole("button", { name: "Thêm: Thông báo học bổng" }));
     await waitFor(() => expect(added()).toEqual([one]));
     fireEvent.click(screen.getByRole("button", { name: "Thêm tất cả (1)" }));
@@ -71,10 +73,12 @@ describe("SchoolUpdatesPage", () => {
   });
 
   it("reads a document of the corpus in a popup, with the original as a link", async () => {
-    const added = { id: "u-0123456789abcdef", url: URL_, title: "Học bổng đã thêm", date: "2026-12-28", added: "2026-12-31", scanned: false, attachments: [] };
+    const added = { id: "u-0123456789abcdef", url: URL_, title: "Học bổng đã thêm", date: "2026-12-28", added: "2026-12-31", scanned: false, attachments: ["Quyết định"],
+      unread: [{ name: "Danh sách", url: "https://hust.edu.vn/b.pdf", why: "Tệp có thể cần đăng nhập." }] };
     const calls = server({ ...state, added: [added] });
     render(<SchoolUpdatesPage />);
-    fireEvent.click(await screen.findByRole("button", { name: /^Học bổng đã thêm/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Học bổng đã thêm.*1 tệp đính kèm · 1 tệp chưa đọc được/ }));
+    expect(screen.getByText(/Tệp có thể cần đăng nhập/)).toBeTruthy();
     await waitFor(() => expect(calls.some(call => call.path.startsWith("/v1/sources/document?source=kb_user__u-0123456789abcdef_01.md"))).toBe(true));
     expect(screen.getByRole("link", { name: "Bản gốc ↗", hidden: true }).getAttribute("href")).toBe(URL_);
   });
@@ -95,7 +99,7 @@ describe("SchoolUpdatesPage", () => {
   });
 
   it("filters the student's own documents by title and source", async () => {
-    const mine = (id: string, title: string) => ({ id, url: URL_, title, date: "2026-12-28", added: "2026-12-31", scanned: false, attachments: [] });
+    const mine = (id: string, title: string) => ({ id, url: URL_, title, date: "2026-12-28", added: "2026-12-31", scanned: false, attachments: [], unread: [] });
     server({ ...state, added: [mine("u-1", "Học bổng của tôi"), mine("u-2", "Bài ngoài danh sách")],
       items: [{ ...state.items[0], status: "added", id: "u-1" }, state.items[1]] });
     render(<SchoolUpdatesPage />);
