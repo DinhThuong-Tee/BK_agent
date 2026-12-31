@@ -3,7 +3,9 @@
 Trạng thái: **đã làm** (2026-12-30, chủ dự án: «làm tất cả đi»). Chưa thử tay trong cửa sổ app và chưa có trong bản cài nào.
 
 Khác với đề xuất bên dưới:
-- Kho riêng chỉ tìm bằng BM25 (dùng thống kê từ của kho chính), chưa có chỉ mục vector riêng.
+- Kho riêng tìm bằng BM25 (dùng thống kê từ của kho chính) và E5 cục bộ (2026-12-31). Chỉ mục vector ở
+  `HOME/data/user_corpus/vectors.npz`. Một đoạn được ghép khi qua ngưỡng BM25, hoặc cosine không kém đoạn chính thức
+  tốt nhất quá 0,005 và từ 0,87 trở lên. Ngưỡng BM25 còn đòi đoạn phủ 0,6 trọng số IDF của các từ trong câu hỏi.
 - OCR đã làm (đề xuất ban đầu là để sau). Bộ cài không kèm Tesseract, nên trên máy bản cài bản quét chỉ đọc được khi máy
   có Tesseract tiếng Việt, sinh viên đã bấm «Tải công cụ đọc ảnh» (khoảng 20 MB, `docs/release.md`) hoặc đã thêm model OCR.
 - Nguồn liệt kê: sổ tay CTSV (API `GetWebTitleLst`) và RSS `sinh-vien`, `dao-tao`, `tuyen-sinh` của `hust.edu.vn`. Trang các

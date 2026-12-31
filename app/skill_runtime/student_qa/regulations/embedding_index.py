@@ -46,7 +46,7 @@ def passage_hash(passage: Passage) -> str:
     return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
-def _read_index(path: Path) -> EmbeddingIndex:
+def read_index(path: Path) -> EmbeddingIndex:
     try:
         with np.load(path, allow_pickle=False) as data:
             if set(data.files) != {"version", "revision", "model_sha256", "ids", "hashes", "vectors"}:
@@ -70,7 +70,7 @@ def _read_index(path: Path) -> EmbeddingIndex:
 
 
 def load_index(path: Path, passages: list[Passage]) -> EmbeddingIndex:
-    index = _read_index(path)
+    index = read_index(path)
     if index.ids != tuple(passage.id for passage in passages) or index.hashes != tuple(
             passage_hash(passage) for passage in passages):
         raise EmbeddingIndexError("Vector index is stale for the current corpus")
@@ -82,7 +82,7 @@ def build_index(path: Path, passages: list[Passage], embedder: LocalE5Embedding)
     ids = tuple(passage.id for passage in passages)
     hashes = tuple(passage_hash(passage) for passage in passages)
     try:
-        previous = _read_index(path)
+        previous = read_index(path)
         previous_valid = True
     except EmbeddingIndexError:
         previous = EmbeddingIndex((), (), np.empty((0, embedder.dimension), dtype=np.float32))

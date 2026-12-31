@@ -234,7 +234,7 @@ class RegulationsSearchTool:
         if wants_form(query):
             selection = with_form_passages(selection, self.bm25, query, self.top_k)
         # The documents the student added themselves: after the official passages, at most two.
-        own = own_passages(self.bm25, query)
+        own = own_passages(self.bm25, query, vectors=self.linear)
         if own:
             selection = replace(selection, context=[*selection.context, *own], citations=[*selection.citations, *own])
         return query, plan, selection

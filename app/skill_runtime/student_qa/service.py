@@ -25,6 +25,7 @@ from app.core.persona.student_wording import STUDENT_WORDING
 from app.core.progress import report
 from app.skill_runtime.student_qa.regulations.hybrid_retrieval import HybridRegulationRetriever
 from app.core.links import source_links
+from app.skill_runtime.student_qa.school_updates import search as own_documents_search
 from app.skill_runtime.student_qa.school_updates.store import USER_MARKER, USER_NAME
 from app.skill_runtime.student_qa.links import page_links, public_wording, repair_links, restore_links, streamable
 from app.skill_runtime.student_qa.regulations.search import (ARCHIVE_MARKER, ARCHIVE_NAME, EXTERNAL_MARKER,
@@ -161,6 +162,8 @@ class StudentAdvisoryService:
         if ensure_built is not None:
             ensure_built()
         self.retriever.warm()
+        if self.retriever.auto_build:  # the real corpus: encode the documents the student added with its model
+            own_documents_search.prepare(self.retriever)
 
     def _generate(self, question: str, context: str, previous: str | None = None,
                   attachment: str | None = None, steering: bool = False) -> tuple[str, str]:

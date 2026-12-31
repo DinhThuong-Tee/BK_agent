@@ -20,7 +20,7 @@ from app.core import guardrails, paths
 from app.core.clock import LOCAL_TZ
 from app.core.documents.ooxml import Unreadable
 from app.core.files import put_in_place
-from app.skill_runtime.student_qa.school_updates import catalog, extract, files, store, web
+from app.skill_runtime.student_qa.school_updates import catalog, extract, files, search, store, web
 
 logger = logging.getLogger(__name__)
 EVERY = 24 * 3600
@@ -214,6 +214,7 @@ def _read_document(url: str, chosen: list[str] | None, tell, texts: dict[str, tu
               {"title": found.title, "date": found.date, "added": added, "scanned": scanned,
                "attachments": [offered[link].name for link in read], "files": read, "unread": unread, "reader": store.READER,
                "left_out": [link for link in offered if link not in chosen]})
+    search.refresh()  # its E5 vectors, in the background
 
 
 def _work(url: str, chosen: list[str] | None) -> None:

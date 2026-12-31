@@ -101,6 +101,16 @@ class HybridRegulationRetriever:
             self._lock.release()
         return self._index, self._embedder
 
+    def ready_now(self):
+        """(index, embedder) without waiting, or None: the student's own documents use the same model
+        (school_updates/search.py)."""
+        if not self.enabled:
+            return None
+        try:
+            return self._ready(wait=False)
+        except Exception:  # noqa: BLE001 - BM25 answers
+            return None
+
     def _rebuild_in_background(self) -> None:
         """Start one rebuild thread (called with the lock held)."""
         if self._rebuild_thread is not None and self._rebuild_thread.is_alive():

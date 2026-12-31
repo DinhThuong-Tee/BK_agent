@@ -27,7 +27,8 @@ HTML = f"""<html><head><meta property="og:title" content="Thông báo học bổ
 @pytest.fixture(autouse=True)
 def corpus(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "FOLDER", tmp_path / "user_corpus")
-    monkeypatch.setattr(search, "_cache", None)
+    for name in ("_cache", "_known", "_source", "_builder"):
+        monkeypatch.setattr(search, name, None)
     monkeypatch.setattr(service, "GAP", 0)
     service.jobs.clear()
     official = tmp_path / "input"
@@ -120,6 +121,42 @@ def test_adding_a_page_makes_it_searchable_and_marked_unchecked(monkeypatch, cor
 def test_an_unrelated_question_brings_none_of_them(corpus):
     store.add(PAGE, extract.passages("Thông báo học bổng Nhật Bản", "Nộp hồ sơ học bổng trước ngày 15/01/2027 tại phòng.", "n"), {})
     assert search.own_passages(corpus, "xin nghỉ học tạm thời bảo lưu kết quả") == []
+
+
+class Meaning:
+    """Stands for E5: texts about money for study are one direction, everything else the other."""
+    dimension = 384
+
+    def _vector(self, text):
+        import numpy as np
+        vector = np.zeros(self.dimension, dtype=np.float32)
+        vector[0 if "học bổng" in text.lower() or "tiền" in text.lower() else 1] = 1
+        return vector
+
+    def encode_query(self, text):
+        return self._vector(text)
+
+    def encode_passages(self, texts):
+        import numpy as np
+        return np.asarray([self._vector(text) for text in texts], dtype=np.float32).reshape(len(texts), self.dimension)
+
+
+def test_e5_finds_an_added_document_that_shares_no_word_with_the_question(corpus):
+    import numpy as np
+    model = Meaning()
+    official = type("Index", (), {"vectors": model.encode_passages(["học bổng", "nghỉ học"])})()
+    source = type("Source", (), {"ready_now": lambda self: (official, model)})()
+    store.add(PAGE, extract.passages("Thông báo Nhật Bản", "Học bổng trao đổi: nộp hồ sơ trước ngày 15/01/2027.", "n"), {})
+    question = "sinh viên muốn được cấp tiền thì làm sao"
+    assert search.own_passages(corpus, question) == []  # BM25 alone does not find it
+    search.own_passages(corpus, question, vectors=source)  # starts the encoding
+    search._builder.join(10)
+    hits = search.own_passages(corpus, question, vectors=source)
+    assert [hit.score_kind for hit in hits] == ["rrf"] and "15/01/2027" in hits[0].passage.text
+    assert search.own_passages(corpus, "xin nghỉ học tạm thời bảo lưu", vectors=source) == []
+    assert np.load(store.FOLDER / search.INDEX_NAME)["vectors"].shape == (1, 384)
+    store.remove(store.doc_id(PAGE))
+    assert not (store.FOLDER / search.INDEX_NAME).exists()
 
 
 def test_an_attachment_the_page_does_not_offer_is_refused(monkeypatch):

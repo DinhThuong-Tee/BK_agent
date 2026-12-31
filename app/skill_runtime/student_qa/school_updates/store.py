@@ -81,4 +81,6 @@ def remove(found_id: str) -> bool:
     if not _ID.match(found_id) or not (FOLDER / found_id).is_dir():
         return False
     shutil.rmtree(FOLDER / found_id, ignore_errors=True)
+    if not ids():
+        (FOLDER / "vectors.npz").unlink(missing_ok=True)  # school_updates/search.py
     return True
