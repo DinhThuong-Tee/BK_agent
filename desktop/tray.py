@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import threading
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -17,6 +18,7 @@ from app.core.desktop_events import TurnDone
 
 log = logging.getLogger("bk_agent.desktop")
 LONG_TURN_SECONDS = 15.0
+DRAFT_WAITS = 15 * 60.0  # the longest a draft waits for the student (app/agent/confirmations.py DRAFT_TTL)
 APPROVAL = "BK-Agent đang chờ bạn duyệt một việc. Mở cửa sổ để xem rồi bấm Xác nhận hoặc Hủy."
 ANSWERED = "BK-Agent đã trả lời xong."
 TRAY_HINT = ("BK-Agent vẫn chạy ở khay hệ thống. Bấm đúp biểu tượng để mở lại; "
@@ -39,7 +41,7 @@ class Controller:
 
     def __init__(self, window, *, notify: Callable[[str], None], foreground: Callable[[], bool],
                  bring_forward: Callable[[], object], state_file: Path,
-                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None]):
+                 autostart_enabled: Callable[[], bool], set_autostart: Callable[[bool], None], hidden: bool = False):
         self.window = window
         self.notify = notify
         self.foreground = foreground
@@ -48,6 +50,9 @@ class Controller:
         self.autostart_enabled = autostart_enabled
         self.set_autostart = set_autostart
         self.quitting = False
+        self.hidden_since = time.monotonic() if hidden else None  # in the tray since then; None: the window is open
+        self.unread = False  # a turn has ended since the window was hidden
+        self.draft_until = 0.0  # a draft may wait for the student until then
         self.failed = False  # the app server did not start (shell.boot)
         self.then = ""  # what shell.main does once everything is closed: "update", "open", or nothing
 
@@ -56,6 +61,7 @@ class Controller:
         """pywebview's closing event: False keeps the app (the window hides); True only after Thoát hẳn."""
         if self.quitting:
             return True
+        self.hidden_since = time.monotonic()
         threading.Thread(target=self.window.hide, name="bk-agent-hide", daemon=True).start()
         if not self._state().get("tray_hint_shown"):
             self.notify(TRAY_HINT)
@@ -63,6 +69,7 @@ class Controller:
         return False
 
     def open(self) -> None:
+        self.hidden_since, self.unread = None, False
         self.window.show()
         self.window.maximize()  # un-minimize straight to full screen, as the window starts
         self.bring_forward()
@@ -93,6 +100,9 @@ class Controller:
 
     # --- turns ------------------------------------------------------------------------------------------------
     def on_turn(self, event: TurnDone) -> None:
+        self.unread = self.unread or self.hidden_since is not None
+        if event.needs_approval:
+            self.draft_until = time.monotonic() + DRAFT_WAITS
         message = notification_for(event, self.foreground())
         if message:
             self.notify(message)

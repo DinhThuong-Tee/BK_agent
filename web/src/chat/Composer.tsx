@@ -181,7 +181,7 @@ export const Composer = forwardRef<ComposerHandle, {
       <div className={`composer-box${dragging && !busy ? " drag-over" : ""}`} onPaste={onPaste}>
         {/* Always present, hidden when empty: the stylesheet dims the send button while the box is empty with
             .composer-box:has(textarea:placeholder-shown):has(.attachment-preview[hidden]) #send */}
-        <div className="attachment-preview" hidden={!file}>
+        <div className="attachment-preview" hidden={!file} data-unsaved={file ? "" : undefined}>
           {file && <>
             {isImage ? <img src={preview!} alt="Ảnh đính kèm" /> : <span id="attachment-icon" aria-hidden="true">{Icons.file}</span>}
             <div><strong>{file.name}</strong>

@@ -21,7 +21,12 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-function sayWhenChanged(version: string | null): void {
+/** A hidden window (the app was updated in the tray) says it when it is shown: a notice there would be over by then. */
+export function sayWhenChanged(version: string | null): void {
+  if (document.visibilityState === "hidden") {
+    document.addEventListener("visibilitychange", () => sayWhenChanged(version), { once: true });
+    return;
+  }
   const before = store.get(VERSION_KEY, "");
   if (!version || version === before) return;
   store.set(VERSION_KEY, version);

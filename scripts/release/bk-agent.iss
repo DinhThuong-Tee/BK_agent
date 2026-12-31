@@ -11,6 +11,7 @@
 ;
 ; Besides Inno Setup's own switches (/VERYSILENT, /DIR=...):
 ;   /OPEN=1       open the app at the end of a silent installation
+;   /OPEN=tray    the same, without its window
 ;   /IFCLOSED=1   never ask an open app to quit: it stays, and so does its version
 
 #ifdef Trial
@@ -90,6 +91,7 @@ Name: "{userdesktop}\{#Name}"; Filename: "{app}\python\pythonw.exe"; Parameters:
 Filename: "{app}\webview2\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Đang cài Microsoft Edge WebView2, phần Windows dùng để hiện cửa sổ của app…"; Check: NeedsWebView2
 Filename: "{app}\python\pythonw.exe"; Parameters: "-X utf8 ""{app}\bk_agent.py"""; WorkingDir: "{app}"; Description: "Mở {#Name}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\python\pythonw.exe"; Parameters: "-X utf8 ""{app}\bk_agent.py"""; WorkingDir: "{app}"; Flags: nowait; Check: Asked('OPEN')
+Filename: "{app}\python\pythonw.exe"; Parameters: "-X utf8 ""{app}\bk_agent.py"" --tray"; WorkingDir: "{app}"; Flags: nowait; Check: InTray
 
 [Code]
 const
@@ -108,6 +110,11 @@ var
 function Asked(Switch: String): Boolean;
 begin
   Result := ExpandConstant('{param:' + Switch + '|0}') = '1';
+end;
+
+function InTray: Boolean;
+begin
+  Result := ExpandConstant('{param:OPEN|0}') = 'tray';
 end;
 
 // --- the data of the app -----------------------------------------------------------------------------------------------

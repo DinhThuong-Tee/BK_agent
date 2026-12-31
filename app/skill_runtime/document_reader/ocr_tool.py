@@ -90,6 +90,11 @@ def pause() -> OcrTool:
     return state()
 
 
+def running() -> bool:
+    """A download goes on."""
+    return bool(_job["thread"] and _job["thread"].is_alive())
+
+
 def on_startup() -> None:
     if (_folder() / WANTED).is_file():
         start()

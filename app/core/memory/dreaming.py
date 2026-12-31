@@ -334,6 +334,10 @@ def due(now: float | None = None) -> bool:
     return last is None or now - float(last) >= EVERY_HOURS * 3600
 
 
+def running() -> bool:
+    return _lock.locked()
+
+
 def run_due(now: float | None = None) -> threading.Thread | None:
     """The background job: one sweep when ``due``, in its own thread (the caller is the reminder worker's loop, and a
     model call must not hold up a reminder); None otherwise."""

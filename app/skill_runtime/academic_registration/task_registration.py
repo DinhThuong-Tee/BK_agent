@@ -68,6 +68,11 @@ def skipped_lines(skipped):
             + (": " + "; ".join(entry["messages"]) if entry.get("messages") else "") for entry in skipped or []]
 
 
+def portal_open():
+    """A page of the school is being read, or its window waits for the student (signing in, a registration step)."""
+    return portal.busy.locked() or portal.context is not None and not portal.context_closed
+
+
 def close_portal():
     """App shutdown: close the QLĐT browser window if one was opened."""
     portal.close()

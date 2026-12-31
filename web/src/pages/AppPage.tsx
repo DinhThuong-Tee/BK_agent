@@ -154,7 +154,7 @@ function VersionCard({ pollMs, now = new Date() }: { pollMs: number; now?: Date 
           <p>Bản {state.version} đã tải xong.</p>
           {state.notes && <Notes text={state.notes} />}
           <button type="button" className="mbtn primary" onClick={() => void install()}>Cài và mở lại</button>
-          <p className="model-small">App đóng khoảng một phút rồi tự mở lại; dữ liệu của bạn giữ nguyên.{state.auto && " Bạn chọn «Thoát hẳn» thì bản mới cũng được cài lúc đó."}</p>
+          <p className="model-small">App đóng khoảng một phút rồi tự mở lại; dữ liệu của bạn giữ nguyên.{state.auto && " Hoặc cứ để đó: app tự cài khi bạn chọn «Thoát hẳn», hay khi cửa sổ đã đóng xuống khay khoảng 10 phút và không có việc gì dở."}</p>
         </div>
       )}
       {!busy && (state.trouble || error) && <p className="model-small model-error" role="alert">{error || state.trouble}</p>}
@@ -177,7 +177,7 @@ function VersionCard({ pollMs, now = new Date() }: { pollMs: number; now?: Date 
         </label>
         <div>
           <p id="auto-label">Tự cập nhật</p>
-          <p id="auto-note" className="model-small">Mỗi ngày app kiểm tra một lần, tải bản mới ở nền và cài khi bạn chọn «Thoát hẳn». App chỉ tải tệp về, không gửi đi thông tin gì
+          <p id="auto-note" className="model-small">Mỗi ngày app kiểm tra một lần, tải bản mới ở nền, rồi cài khi bạn chọn «Thoát hẳn» hoặc khi app nằm ở khay mà không có việc gì dở. App chỉ tải tệp về, không gửi đi thông tin gì
             về bạn.</p>
         </div>
       </div>

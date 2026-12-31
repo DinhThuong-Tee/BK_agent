@@ -296,10 +296,11 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     except ImportError:
         message_box(missing_part("phần cửa sổ", r"Chạy: .\.venv\Scripts\python.exe -m pip install -r requirements.txt"))
         return 1, ""
-    from app.core import desktop_events
+    from app.core import background_jobs, desktop_events
     from app.core.updates import opening
     from desktop import autostart, webview2
     from desktop.bridge import DesktopApi, save_dialog
+    from desktop.quiet_update import QuietUpdate
     from desktop.single_instance import bring_forward
     from desktop.tray import Controller, build_icon
     from desktop.trouble import AfterFailure
@@ -329,14 +330,16 @@ def _run(args, show_signal, quit_signal) -> tuple[int, str]:
     controller = Controller(
         window, notify=notify, foreground=foreground_is, bring_forward=lambda: bring_forward(TITLE, os.getpid()),
         state_file=HOME / "data" / "desktop-state.json",
-        autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled)
+        autostart_enabled=autostart.enabled, set_autostart=autostart.set_enabled, hidden=args.tray)
+    quiet = QuietUpdate(controller, window)
+    background_jobs.add(quiet.run_due)
     window.events.closing += controller.on_closing
     window.events.before_show += lambda: let_windows_end(window)
     tray = build_icon(controller, ICON, TITLE)
     icon_holder.append(tray)
     threading.Thread(target=tray.run, name="bk-agent-tray", daemon=True).start()
     show_signal.listen(controller.open)
-    quit_signal.listen(controller.quit)
+    quit_signal.listen(quiet.asked_to_quit)
     desktop_events.subscribe(controller.on_turn)
     desktop_events.set_opener(controller.reopen)
 

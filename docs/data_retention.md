@@ -78,7 +78,7 @@ Nằm trong `HOME`, ngang hàng với `data/`, trừ khi ghi rõ. Chạy từ re
 | Bộ cài | `updates/BK-Agent-Setup-<phiên bản>.exe` (app tải về, hoặc bộ cài tự chép vào khi cài xong) | Giữ bản đang dùng, bản trước đó (để quay lại) và bản mới đang chờ cài; bộ cài khác bị xóa mỗi lần mở app (`setup_program.keep_only`). |
 | Đang tải dở | `updates/*.part`, `updates/quy-che-<ngày>.zip` | Tải tiếp ở lần sau, kể cả khi đã đóng app. Gói quy chế xóa ngay khi giải nén xong. |
 | Quy chế tải về | `corpus/<ngày>/` | Bản mới có hiệu lực ở lần mở app sau; khi đó bản cũ hơn bị xóa (`regulations.clean`). Gói đi kèm bộ cài nằm trong thư mục chương trình, không bị đụng. |
-| Trạng thái cập nhật | `data/updates.json` (`updates/service.py`) | Ghi đè: công tắc «Tự cập nhật», lần kiểm tra gần nhất và bản mới nhất đã thấy. |
+| Trạng thái cập nhật | `data/updates.json` (`updates/service.py`) | Ghi đè: công tắc «Tự cập nhật», lần kiểm tra gần nhất, bản mới nhất đã thấy và lần tự cài từ khay gần nhất. |
 | Văn bản sinh viên tự thêm | `data/user_corpus/u-<mã>/` (`school_updates/store.py`): chữ đã tách và `meta.json` | Giữ tới khi sinh viên xóa ở Cài đặt → «Văn bản mới», hoặc bản quy chế mới đã có văn bản đó (`service.drop_official`). Không giữ tệp gốc tải về. Nằm trong tệp sao lưu và tệp xuất. |
 | Danh sách văn bản Trường mới đăng | `data/user_corpus/state.json` (`school_updates/service.py`) | Ghi đè mỗi lần kiểm tra: tối đa 300 mục, công tắc «Tự kiểm tra», lỗi và các địa chỉ đã thấy. |
 | Công cụ đọc ảnh | `data/tools/Tesseract/` (`document_reader/ocr_tool.py`), chỉ khi sinh viên bấm tải | Giữ lại cả khi «xóa hết dữ liệu» (tải lại được, như Ollama). Không nằm trong tệp sao lưu. |

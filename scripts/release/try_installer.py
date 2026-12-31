@@ -130,6 +130,22 @@ def keeps_itself(old: Path, new: Path) -> None:
     setup_program.FOLDER.unlink()
 
 
+def opened_with(setup: Path, *switches: str) -> list[str]:
+    """How the installer opened the app at its end: from its own log, since the program here ends at once."""
+    log = PLACE / "mo-app.log"
+    run(setup, *switches, f"/LOG={log}")
+    lines = log.read_text(encoding="utf-8-sig").splitlines()
+    log.unlink()
+    return [line.rsplit("bk_agent.py", 1)[1].strip('" ') for line in lines if "Parameters:" in line and "bk_agent.py" in line and "--quit" not in line]
+
+
+def opens_again(new: Path) -> None:
+    for switches, expected in (((), []), (("/OPEN=1",), [""]), (("/OPEN=tray",), ["--tray"])):
+        found = opened_with(new, *switches)
+        step(f"{' '.join(switches) or 'không có /OPEN'}: {'không mở app' if not expected else 'mở app ở khay' if expected[0] else 'mở cửa sổ app'}",
+             found == expected and holds() == NEW, found)
+
+
 def installs_and_updates(old: Path, new: Path) -> None:
     code = run(old)
     step("cài mới", code == 0 and holds() == OLD and SHORTCUT.exists() and in_windows("DisplayVersion") == OLD, f"mã {code}, {holds()}")
@@ -219,6 +235,7 @@ def main() -> None:
     broken = installer.pack(versions[NEW], "try-hong", Trial="1", Broken="1")
 
     installs_and_updates(old, new)
+    opens_again(new)
     keeps_itself(old, new)
     failures(old, new, broken)
     busy(new)

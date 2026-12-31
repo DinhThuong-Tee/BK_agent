@@ -330,3 +330,49 @@ def test_only_the_installers_that_are_of_use_stay(ready):
     service.on_startup()
     assert sorted(path.name for path in setup_program.FOLDER.iterdir()) == [
         "BK-Agent-Setup-0.9.0.exe", "BK-Agent-Setup-1.0.0.exe", "BK-Agent-Setup-1.1.0.exe", "ghi-chu.txt"]
+
+
+def test_from_the_tray_it_installs_without_a_window_and_opens_there_again(ready, ran):
+    ran.code = setup_program.NOT_SWAPPED
+    assert service.may_install_unseen()
+    service.install(unseen=True)
+    found = wait_for(lambda now: now.phase == "idle")
+    assert ran == [("1.1.0", "/VERYSILENT", "/OPEN=tray")]
+    assert found.trouble == "" and found.ready  # nobody asked for it: the button is still there
+    assert not service._read()["installing"] and not service.installing_unseen()
+    now = time.time()  # the app was not closed: again within the hour
+    assert not service.may_install_unseen(now) and service.may_install_unseen(now + service.AGAIN + 5)
+
+
+def test_a_version_that_closed_the_app_in_vain_waits_a_day(ready, ran, monkeypatch):
+    monkeypatch.setattr(Process, "wait", lambda self: time.sleep(0.3) or 0)
+    service.install(unseen=True)
+    assert service.installing_unseen() and not service.may_install_unseen()
+    kept = wait_for_kept("unseen")  # what the version that opens next finds
+    wait_for(lambda now: now.phase == "idle")
+    service._save(unseen=kept)
+    assert not service.may_install_unseen(kept["at"] + service.UNSEEN_EVERY - 5)
+    assert service.may_install_unseen(kept["at"] + service.UNSEEN_EVERY + 5)
+    service._save(unseen={**kept, "to": "1.0.9"})  # another version
+    assert service.may_install_unseen()
+
+
+def wait_for_kept(name):
+    for _ in range(100):
+        found = service._read().get(name)
+        if found:
+            return found
+        time.sleep(0.01)
+    raise AssertionError(f"{name} was not kept")
+
+
+def test_from_the_tray_only_what_has_arrived_and_only_when_it_may(host, ran, monkeypatch):
+    assert not service.may_install_unseen()
+    offer(host)
+    look()
+    assert service.may_install_unseen()
+    service.set_auto(False)
+    assert not service.may_install_unseen()
+    service.set_auto(True)
+    monkeypatch.setattr(service, "SOURCE", {})
+    assert not service.may_install_unseen()

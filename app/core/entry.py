@@ -47,6 +47,7 @@ HOW = "Trình duyệt không vào được trang này. Hãy mở BK-Agent từ b
 CLOSED = "Chỉ cửa sổ BK-Agent dùng được địa chỉ này. Nếu bạn đang ở trong cửa sổ đó, hãy đóng hẳn rồi mở lại BK-Agent."
 
 router = APIRouter()
+_working = 0  # requests being answered now (in_flight)
 _state: dict[str, str] = {}  # "cookie", "window", "server"; empty while the check is off
 
 
@@ -57,6 +58,12 @@ def guard(server_key: str) -> None:
 
 def unguard() -> None:
     _state.clear()
+
+
+def in_flight() -> int:
+    """Requests being answered now, a streamed answer until its end: a file on its way, a script of a skill, a school page
+    read for another agent. The app does not close itself meanwhile (app/core/idle.py)."""
+    return _working
 
 
 def window_path(to: str) -> str:
@@ -113,4 +120,11 @@ class Door:
                     {"detail": CLOSED}, status_code=401, headers=plain_page.PRIVATE)
                 await refusal(scope, receive, send)
                 return
+            global _working  # only ever changed on the server's one event loop
+            _working += 1
+            try:
+                await self.app(scope, receive, send)
+            finally:
+                _working -= 1
+            return
         await self.app(scope, receive, send)

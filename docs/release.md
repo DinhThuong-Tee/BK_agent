@@ -113,7 +113,14 @@ Tham số dòng lệnh, ngoài các tham số có sẵn của Inno Setup (`/VERY
 | Tham số | Tác dụng |
 |---|---|
 | `/OPEN=1` | Cài im lặng xong thì mở app |
+| `/OPEN=tray` | Như trên, nhưng mở ở khay, không hiện cửa sổ |
 | `/IFCLOSED=1` | App đang mở thì để yên, giữ bản cũ |
+
+**Tự cài khi app ở khay** (`desktop/quiet_update.py`, chủ dự án 2026-12-31): cửa sổ đã đóng xuống khay 10 phút, bản mới đã tải xong và «Tự cập
+nhật» đang bật thì app tự chạy bộ cài với `/VERYSILENT /OPEN=tray`. App hoãn lại khi còn việc dở (`app/core/idle.py`: câu đang trả lời, thẻ chờ
+duyệt, tệp đang tải, trang của Trường đang mở…), có câu trả lời chưa xem, bản nháp còn hạn, hoặc chữ chưa gửi. Lúc bộ cài yêu cầu thoát, app xét lại lần
+nữa: sinh viên vừa mở cửa sổ thì app không thoát, bộ cài kết thúc với mã 10 và một giờ sau mới thử lại. Đã đóng app mà vẫn không lên được bản
+mới thì một ngày sau mới thử lại. Có từ bản phát hành sau 0.1.3; bản cũ hơn vẫn phải bấm nút hoặc chọn «Thoát hẳn» một lần.
 
 Mã thoát 10: đã chép xong nhưng chưa đổi được sang bản mới, vì app đang mở hoặc chương trình khác đang giữ tệp; bản cũ vẫn dùng được.
 
@@ -154,7 +161,8 @@ Bước nào hỏng thì gửi lại ảnh màn hình, tệp `%TEMP%\Setup Log *
 | 12 | Cài đặt → «Tệp trên máy», bật công tắc; hỏi «trong máy tôi có tài liệu về … không?»; chỉ một tệp Word và nhờ sửa một câu; bấm «Xem bản sửa» rồi «Tải về»; nhờ app gom vài tệp vào một thư mục con | App liệt kê đúng tệp; bản sửa mở trong app, tải về mở được bằng Word, tệp gốc không đổi; gom tệp thì hiện thẻ chỗ cũ → chỗ mới, bấm «Cho phép một lần» mới làm, «Hoàn tác» trả về như cũ | |
 | 13 | Cài đặt → «Ứng dụng» → «Kiểm tra máy» | Không mục nào ghi «Cần sửa»; mở «Gói chẩn đoán» không thấy tên, mail hay key của mình | |
 | 14 | Mở Task Manager → Details, kết thúc tiến trình `python.exe` hoặc `pythonw.exe` con có dòng lệnh chứa `mcp_servers.server`, chờ nửa phút | «Kiểm tra máy» lại ghi «Công cụ của agent» là «Tốt» | |
-| 15 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |
+| 15 | Khi trang «Ứng dụng» ghi đã tải xong một bản mới: bấm «×», để máy yên 15 phút rồi mở lại app từ khay | Không có cửa sổ nào hiện lên trong lúc chờ; mở ra thấy «BK-Agent đã lên bản …», còn đủ cuộc trò chuyện | |
+| 16 | Gỡ lần nữa, chọn «Xóa hết» | Không còn `%LOCALAPPDATA%\BK-Agent` và `%LOCALAPPDATA%\Programs\BK-Agent` | |
 
 ### Từng loại máy
 

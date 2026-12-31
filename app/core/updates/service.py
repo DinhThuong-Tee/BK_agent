@@ -1,5 +1,6 @@
 """New versions of the app and of the regulations: looked for once a day, fetched in the background, installed when the
-student presses the button or quits the app. Only the packaged app does any of this, and «Tự cập nhật» turns it off.
+student presses the button, quits the app, or has left it in the tray with nothing to do (desktop/quiet_update.py). Only the
+packaged app does any of this, and «Tự cập nhật» turns it off.
 
 ``data/updates.json`` keeps what was offered last, so a download cut by closing the app goes on when it opens again. The
 installer copies the new version beside the one that runs and then asks the app to quit (scripts/release/bk-agent.iss), so
@@ -30,12 +31,13 @@ SOURCE: dict = paths.read_release(paths.PROGRAM).get("updates") or {}  # {"url",
 FIRST_LOOK = 60  # seconds after the app opened
 EVERY = 24 * 3600
 AGAIN = 3600  # after a look that failed
+UNSEEN_EVERY = 24 * 3600  # between two tries of one version in the tray: one that fails must not close the app again and again
 ROOM = 700 * MB  # the new version beside the old one, and what it unpacks from
 
 _lock = threading.Lock()
 _stop = threading.Event()
 _started = time.monotonic()
-_now: dict = {"phase": "idle", "message": "", "trouble": "", "failed_at": None, "thread": None}
+_now: dict = {"phase": "idle", "message": "", "trouble": "", "failed_at": None, "thread": None, "unseen": False}
 
 
 class Updates(BaseModel):
@@ -206,22 +208,40 @@ def _fetch_app() -> None:
 
 # --- installing -----------------------------------------------------------------------------------------------------
 
-def install() -> None:
+def install(unseen: bool = False) -> None:
     """The button: the installer shows its progress, asks the app to quit when the new version has arrived beside this one,
-    and opens it again. Returns at once; what goes wrong is told in ``trouble``."""
+    and opens it again. Returns at once; what goes wrong is told in ``trouble``. ``unseen``: for an app in the tray, without a
+    window of the installer; it opens in the tray again, and what goes wrong is only logged."""
     with _lock:
         if _now["phase"] == "installing":
             return
         if not _fetched(_offer("app")):
             raise Failed("Chưa có bản mới nào tải xong để cài.")
         _stop.set()
-        _now.update(phase="installing", message="", trouble="")
-    threading.Thread(target=_install_now, name="updates-setup", daemon=True).start()
+        _now.update(phase="installing", message="", trouble="", unseen=unseen)
+    threading.Thread(target=_install_now, args=(unseen,), name="updates-setup", daemon=True).start()
 
 
-def _install_now() -> None:
+def may_install_unseen(now: float | None = None) -> bool:
+    """A version has arrived that may be installed without the student, and was not tried so within the day."""
+    if not SOURCE or _now["phase"] != "idle":
+        return False
+    now, kept, offer = time.time() if now is None else now, _read(), _offer("app")
+    tried = kept.get("unseen") or {}
+    return kept.get("auto", True) and _fetched(offer) and (
+        tried.get("to") != offer.version or not 0 <= now - tried.get("at", 0) < UNSEEN_EVERY)
+
+
+def installing_unseen() -> bool:
+    return _now["phase"] == "installing" and bool(_now.get("unseen"))
+
+
+def _install_now(unseen: bool = False) -> None:
+    offer = _offer("app")
+    if unseen and offer:  # before the app is closed: the version that opens next, this one or the new one, reads it
+        _save(unseen={"to": offer.version, "at": time.time()})
     try:
-        code = _start_setup(by_hand=True, switches=("/SILENT", "/OPEN=1")).wait()
+        code = _start_setup(by_hand=not unseen, switches=("/VERYSILENT", "/OPEN=tray") if unseen else ("/SILENT", "/OPEN=1")).wait()
         # Asked to quit, the app is gone before the installer is. So whoever comes here has not been updated.
         logger.error("updates: the installer ended with %s, see %s", code, setup_program.LOG)
         _save(installing=None)
@@ -232,7 +252,10 @@ def _install_now() -> None:
     except Exception:  # noqa: BLE001 - logged; the page gets a plain message
         logger.exception("updates: the installer did not start")
         trouble = "Chưa chạy được bộ cài. Bản đang dùng vẫn nguyên; thử lại, hoặc tải bộ cài từ trang tải của BK-Agent rồi chạy tay."
-    _now.update(phase="idle", trouble=trouble)
+    if unseen and offer:  # the app was not closed, so trying again costs the student nothing: within the hour, not the day
+        _save(unseen={"to": offer.version, "at": time.time() - UNSEEN_EVERY + AGAIN})
+        logger.warning("updates: not installed from the tray: %s", trouble)
+    _now.update(phase="idle", trouble="" if unseen else trouble, unseen=False)
 
 
 def _start_setup(by_hand: bool, switches: tuple[str, ...]) -> subprocess.Popen:

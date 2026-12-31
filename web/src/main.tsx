@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { installDesktopLinks } from "./desktop";
+import { installUnsaved } from "./layout/unsaved";
 // The styles of the lazily loaded Skills and MCP pages, here rather than in the pages so they keep their place before
 // the layout styles below (bk-ui.css overrides some of their rules; a lazy chunk's CSS would land after it).
 import "./skills/skills.css";
@@ -25,6 +26,7 @@ import "./styles/setup.css";
 import "./styles/computer-files.css";
 
 installDesktopLinks();  // no-op outside the BK-Agent desktop window
+installUnsaved();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

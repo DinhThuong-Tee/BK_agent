@@ -77,6 +77,11 @@ def state() -> dict:
         return dict(_job)
 
 
+def running() -> bool:
+    """Ollama or a model is on its way."""
+    return state()["phase"] in {"installing", "starting", "pulling"}
+
+
 def _set(**changes) -> None:
     with _lock:
         _job.update(changes)
