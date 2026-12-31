@@ -202,6 +202,13 @@ def pdf_text(data: bytes, tell: Callable[[str], None] = lambda _: None) -> tuple
 
 
 ATTACHMENT = "## Tệp đính kèm: "  # starts the text of one attached file
+
+
+def file_label(name: str) -> str:
+    """A file's name as the headings of its passages hold it."""
+    return " ".join(name.split())[:80]
+
+
 _ARTICLE = re.compile(r"^(?:#{1,6}\s*)?((?:Điều|CHƯƠNG|Chương|PHỤ LỤC|Phụ lục)\s+[\dIVXLC]+\b.{0,120})$")
 
 
@@ -215,7 +222,7 @@ def passages(title: str, text: str, note: str) -> str:
     for line in text.splitlines():
         line = line.rstrip()
         if line.startswith(ATTACHMENT):
-            file = " ".join(line.removeprefix(ATTACHMENT).split())[:80]
+            file = file_label(line.removeprefix(ATTACHMENT))
             parts.append((f"Tệp đính kèm: {file}", []))
             continue
         heading = _ARTICLE.match(line) or re.match(r"^#{1,6}\s+(.*)$", line)

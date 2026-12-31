@@ -10,6 +10,7 @@ from app.core.progress import quoted
 from app.core.skills.api import AgentTool, ToolArguments
 from app.schemas import ChatResponse, RetrievalMode
 from app.skill_runtime.student_qa.retrieval.api import merged_searches, prefetch, recent_search, search_for_agent
+from app.skill_runtime.student_qa.school_updates import lookup
 
 REGULATIONS_TITLE = 'Tra cứu quy chế sinh viên'  # also the step of the regulations answer (app/core/chat/api.py)
 NOT_FOUND = 'Mình chưa tìm thấy căn cứ trong quy chế và văn bản của Trường cho câu này.'
@@ -66,6 +67,20 @@ def question_parts(goal: str) -> list[str]:
 
 
 def answer_many(goal: str, calls: list[dict], attachment: str = '', previous: str = '') -> ChatResponse:
+    """``_answer_many`` with, above it, what the app found of a student number in the documents the student added
+    (school_updates/lookup.py). The number itself stays masked for the model; with no passage, the row is the answer."""
+    looked = lookup.report(goal.split(SYSTEM_NOTE)[0])
+    if looked is None:
+        return _answer_many(goal, calls, attachment, previous)
+    result = _answer_many(goal + lookup.NOTE, calls, attachment, previous)
+    alone = result.generated_by in ('no-retrieval', 'grounded-fallback')  # no model wrote about it
+    return result.model_copy(update={
+        'answer': looked.text if alone else looked.text + '\n\n' + result.answer,
+        'links': None if result.links is None else [*looked.links, *result.links],
+        'task_status': 'done' if alone and looked.found else result.task_status})
+
+
+def _answer_many(goal: str, calls: list[dict], attachment: str, previous: str) -> ChatResponse:
     """``answer`` over the passages of every search the run made. The decision model is told to search each part of a
     question of several, but does not always: when it made fewer searches than there are parts, each part is searched
     here (passages only, never GraphRAG). A question of several parts also keeps the passages of the ``previous`` one it
@@ -114,7 +129,7 @@ SEARCH_REGULATIONS = AgentTool(
     description=('Tra cứu quy chế, quy định, thủ tục, mốc thời gian, mức phí, đầu mối của Trường (skill '
                  'tra-cuu-quy-che). Gọi khi người dùng muốn BIẾT một điều trong quy chế/thủ tục, hoặc khi '
                  'việc cần làm phụ thuộc quy định (hạn chót, điều kiện). query = câu hỏi nguyên văn; '
-                 'câu nối tiếp thì viết đủ chủ đề. Chỉ nêu điều có trong passages kèm nguồn; found=false thì nói chưa tìm thấy căn cứ.'),
+                 'câu nối tiếp thì viết đủ chủ đề. Cả khi hỏi một mã số sinh viên có trong danh sách Trường công bố không: app tự tra mã số đã che. Chỉ nêu điều có trong passages kèm nguồn; found=false thì nói chưa tìm thấy căn cứ.'),
     arguments=RegulationQuery,
     run=lambda args: search_for_agent(args.query),
     title=title,

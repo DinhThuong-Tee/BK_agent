@@ -38,7 +38,7 @@ function PreviewCard({ preview, onAdd, onClose }: { preview: Preview; onAdd: (ch
     <section ref={card} className="model-card school-preview" aria-labelledby="school-preview">
       <h2 id="school-preview">{visible(preview.title)}</h2>
       <p className="model-small">{day(preview.date)} · <a className="mbtn school-original" href={preview.url} target="_blank" rel="noreferrer">{icon(OPEN)}Mở bản gốc</a></p>
-      {preview.is_pdf ? <p className="model-small">Tệp PDF: app đọc chữ khi bạn thêm vào kho.</p>
+      {preview.is_pdf ? <p className="model-small">Đây là một tệp: app đọc chữ khi bạn thêm vào kho.</p>
         : <pre className="school-text">{visible(preview.text) || "Trang này chỉ có tệp đính kèm."}</pre>}
       {preview.attachments.length > 0 && (
         <fieldset className="school-files">
@@ -162,6 +162,13 @@ export function SchoolUpdatesPage() {
   // No list of attachments: the app reads every file of the page.
   const addOne = (item: { url: string; title: string }) => send("/add", { url: item.url, title: item.title });
   const unseen = addable.filter(item => item.new); // appeared at the last check
+  // Added before the app read every attached file; a document in the queue is being read again already.
+  const old = (state?.added ?? []).filter(document => document.old && !queued.has(document.url));
+  const readFiles = async () => {
+    if (!await askConfirm(`Đọc lại ${old.length} bài đã có trong kho để thêm tệp đính kèm (PDF, Word, Excel, PowerPoint)? App đọc lần lượt từng bài, có thể rất lâu; đóng app giữa chừng thì lần sau bấm lại để đọc tiếp. ${UNCHECKED}`,
+      { title: "Đọc tệp đính kèm", confirmLabel: "Đọc" })) return;
+    void run("Đang thêm…", async () => { for (const document of old) await addOne(document); });
+  };
   const addMany = async (list: typeof addable, what: string, title: string) => {
     if (!await askConfirm(`Thêm ${list.length} ${what} vào kho của bạn, kèm mọi tệp đính kèm? App đọc lần lượt từng bài, có thể lâu. ${UNCHECKED}`,
       { title, confirmLabel: "Thêm" })) return;
@@ -233,7 +240,9 @@ export function SchoolUpdatesPage() {
                   <input type="search" value={mineFilter} onChange={event => setMineFilter(event.target.value)} aria-label="Lọc trong kho theo tiêu đề" placeholder="Lọc theo tiêu đề" />
                 </div>
                 <Sources label="Lọc trong kho theo nguồn" of={state.added.map(document => sourceOf(document.id))} chosen={mineChosen} onChoose={setMineSource} />
-              </>} />
+              </>}>
+                {old.length > 0 && <button type="button" className="mbtn" disabled={busy !== ""} onClick={() => void readFiles()}>Đọc tệp đính kèm ({old.length})</button>}
+              </ListHead>
               {mine.length === 0 && <EmptyState>Không có văn bản nào khớp.</EmptyState>}
               <ul className="files-list">{(allMine ? mine : mine.slice(0, MINE_SHOWN)).map(document => (
                 <li key={document.id}>

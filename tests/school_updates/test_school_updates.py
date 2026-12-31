@@ -245,7 +245,15 @@ def test_a_file_left_out_stays_out_and_the_others_are_ticked(monkeypatch):
 def test_a_document_added_before_all_files_were_read_offers_them_ticked(monkeypatch):
     two_files(monkeypatch)
     store.add(PAGE, "## a\n\nnội dung\n", {"title": "Cũ", "files": []})
+    assert [item["old"] for item in service.state()["added"]] == [True]
     assert sorted(service.preview(PAGE)["chosen"]) == sorted([PDF, SECOND])
+
+
+def test_a_document_read_again_is_no_longer_old_and_keeps_out_what_was_left_out(monkeypatch):
+    two_files(monkeypatch)
+    work([PDF])
+    assert [item["old"] for item in service.state()["added"]] == [False]
+    assert work(None)[0]["files"] == [PDF]
 
 
 def test_a_bad_file_is_named_and_does_not_stop_the_others(monkeypatch):

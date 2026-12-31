@@ -20,7 +20,7 @@ from app.core import guardrails, paths
 from app.core.clock import LOCAL_TZ
 from app.core.documents.ooxml import Unreadable
 from app.core.files import put_in_place
-from app.skill_runtime.student_qa.school_updates import catalog, extract, store, web
+from app.skill_runtime.student_qa.school_updates import catalog, extract, files, store, web
 
 logger = logging.getLogger(__name__)
 EVERY = 24 * 3600
@@ -161,9 +161,7 @@ def _read_files(chosen: list[catalog.Attachment], had: set[str], texts: dict[str
         _stop.wait(GAP)
         try:
             fetched = web.fetch(item.url, linked=True)
-            if not fetched.is_pdf:
-                raise web.Refused("Không tải được dưới dạng PDF (tệp có thể cần đăng nhập).")
-            text, from_picture = extract.pdf_text(fetched.data, lambda message: tell(where + message))
+            text, from_picture = files.text(fetched.data, lambda message: tell(where + message))
             if not text.strip():
                 raise web.Refused("Không đọc được chữ nào trong tệp.")
             texts[item.url] = text, from_picture
@@ -183,20 +181,23 @@ def _read_files(chosen: list[catalog.Attachment], had: set[str], texts: dict[str
 
 
 def _read_document(url: str, chosen: list[str] | None, tell, texts: dict[str, tuple[str, bool]]) -> None:
-    """``chosen``: the attachments to read with the page; None is all of them."""
+    """``chosen``: the attachments to read with the page; None is all of them, but what the student left out before."""
     tell("Đang tải trang…")
     found = catalog.document(url)
+    kept = store.meta(store.doc_id(found.url))
     pieces, scanned = [found.text], False
     if found.data:
-        text, scanned = extract.pdf_text(found.data, tell)
+        text, scanned = files.text(found.data, tell)
         pieces = [text]
     offered = {item.url: item for item in found.attachments}
     # A page that only carries files is read from them, also when none is ticked.
-    if chosen is None or not chosen and not found.data and _letters(found.text) < MIN_LETTERS:
+    if chosen is None:
+        chosen = [link for link in offered if link not in (kept.get("left_out") or [])]
+    if not chosen and not found.data and _letters(found.text) < MIN_LETTERS:
         chosen = list(offered)
     if any(link not in offered for link in chosen):
         raise web.Refused("Tệp đính kèm này không còn trên trang. Mở lại bản xem trước.")
-    unread = _read_files([offered[link] for link in chosen], set(store.meta(store.doc_id(found.url)).get("files") or []), texts, tell)
+    unread = _read_files([offered[link] for link in chosen], set(kept.get("files") or []), texts, tell)
     read = [link for link in chosen if link in texts]
     for link in read:
         scanned = scanned or texts[link][1]
@@ -211,7 +212,7 @@ def _read_document(url: str, chosen: list[str] | None, tell, texts: dict[str, tu
     screened = guardrails.untrusted(text, source="school-update")
     store.add(found.url, extract.passages(found.title, screened, note),
               {"title": found.title, "date": found.date, "added": added, "scanned": scanned,
-               "attachments": [offered[link].name for link in read], "files": read, "unread": unread,
+               "attachments": [offered[link].name for link in read], "files": read, "unread": unread, "reader": store.READER,
                "left_out": [link for link in offered if link not in chosen]})
 
 
@@ -269,7 +270,7 @@ def add(url: str, chosen: list[str] | None = None, title: str = "") -> str:
 def state() -> dict:
     drop_official()
     saved = _read()
-    added = [{"id": found_id, **store.meta(found_id)} for found_id in store.ids()]
+    added = [{"id": found_id, **(about := store.meta(found_id)), "old": store.is_old(about)} for found_id in store.ids()]
     mine = {catalog.normal(str(item.get("url") or "")): item["id"] for item in added}
     fresh = set(saved.get("fresh") or [])
     items = []

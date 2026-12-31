@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from email.utils import parsedate_to_datetime
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 
-from app.skill_runtime.student_qa.school_updates import extract, web
+from app.skill_runtime.student_qa.school_updates import extract, files, web
 
 CTSV = "https://ctsv.hust.edu.vn"
 CTSV_API = CTSV + "/api-t/HWAdmin/"
@@ -21,6 +21,7 @@ FEEDS = {f"https://hust.edu.vn/vi/{section}/rss/": name for section, name in
          (("sinh-vien", "Sinh viên"), ("dao-tao", "Đào tạo"), ("tuyen-sinh", "Tuyển sinh"))}
 _CTSV_PAGE = re.compile(r"^/so-tay-sv/(\d+)(?:/|$)")
 MAX_ATTACHMENTS = 20
+_NO_NAME = re.compile(r"\W*(?:(?:xem|tải|tải về|chi tiết|download)\W+)*(?:(?:tại|ở)\s+đây|link|here)?\W*", re.IGNORECASE)  # «TẠI ĐÂY.»
 
 
 @dataclass(frozen=True)
@@ -42,9 +43,9 @@ class Document:
     url: str
     title: str
     date: str
-    text: str  # Markdown; "" for a PDF, which is read when it is added
+    text: str  # Markdown; "" for a file, which is read when it is added
     attachments: list[Attachment] = field(default_factory=list)
-    data: bytes = b""  # the PDF, when the address is one
+    data: bytes = b""  # the PDF, Word… file, when the address is one
 
 
 def normal(url: str) -> str:
@@ -123,15 +124,16 @@ def _attachments(node, base: str) -> list[Attachment]:
         url = urljoin(base, href)
         parts = urlsplit(url)
         host = (parts.hostname or "").lower()
-        if not (parts.path.lower().endswith(".pdf") or host == "drive.google.com" and "/file/d/" in parts.path):
+        if not (parts.path.lower().endswith(files.SUFFIXES) or host == "drive.google.com" and "/file/d/" in parts.path):
             continue
         try:
             web.check(url, linked=True)
         except web.Refused:
             continue
         name = extract._inline(link)
-        if len(name) < 8:  # «tại đây»: the file's own name says more
-            name = unquote(parts.path.rsplit("/", 1)[-1]) if parts.path.lower().endswith(".pdf") else name or "Tệp đính kèm"
+        if len(name) < 8 or _NO_NAME.fullmatch(name):  # the file's own name says more; a Drive link has none
+            name = (unquote(parts.path.rsplit("/", 1)[-1]) if parts.path.lower().endswith(files.SUFFIXES)
+                    else f"Tệp đính kèm {len(found) + 1}" if _NO_NAME.fullmatch(name) else name)
         found.setdefault(url, Attachment(url, name[:200]))
     return list(found.values())[:MAX_ATTACHMENTS]
 
@@ -149,8 +151,8 @@ def document(url: str) -> Document:
         return Document(url, " ".join(str(info.get("Title") or "").split()) or url, str(info.get("TimeCreate") or "")[:10],
                         extract.markdown(tree), _attachments(tree, url))
     fetched = web.fetch(url)
-    if fetched.is_pdf:
-        name = unquote(urlsplit(fetched.url).path.rsplit("/", 1)[-1]) or "Văn bản PDF"
+    if files.kind(fetched.data):
+        name = unquote(urlsplit(fetched.url).path.rsplit("/", 1)[-1]) or "Văn bản"
         return Document(url, name, "", "", data=fetched.data)
     tree = extract.parse(fetched.data.decode("utf-8", "replace"))
     nodes = list(extract.walk(tree))

@@ -37,6 +37,7 @@ class AddedDocument(BaseModel):
     scanned: bool = False
     attachments: list[str] = []  # the files read with it
     unread: list[UnreadFile] = []  # the files that could not be read
+    old: bool = False  # added before the app read every attached file
 
 
 class SchoolJob(BaseModel):

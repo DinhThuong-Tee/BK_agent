@@ -2762,6 +2762,11 @@ export interface components {
              * @default []
              */
             unread: components["schemas"]["UnreadFile"][];
+            /**
+             * Old
+             * @default false
+             */
+            old: boolean;
         };
         /** Addition */
         Addition: {

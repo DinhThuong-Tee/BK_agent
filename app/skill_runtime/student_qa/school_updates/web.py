@@ -38,10 +38,6 @@ class Fetched:
     content_type: str
     data: bytes
 
-    @property
-    def is_pdf(self) -> bool:
-        return self.data[:1024].lstrip().startswith(b"%PDF-")
-
 
 def school_host(host: str | None) -> bool:
     host = (host or "").lower().rstrip(".")

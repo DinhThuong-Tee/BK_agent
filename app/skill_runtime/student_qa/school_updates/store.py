@@ -18,6 +18,7 @@ from app.core.files import put_in_place
 FOLDER = paths.HOME / "data" / "user_corpus"
 USER_MARKER = "__u-"
 USER_NAME = "Văn bản bạn tự thêm (chưa đối chiếu)"
+READER = 2  # of what is read with a page: 1 (or none) had no Word, Excel or PowerPoint file, before that no file at all
 _ID = re.compile(r"^u-[0-9a-f]{16}$")
 _FILE = re.compile(r"^kb_user__(u-[0-9a-f]{16})_01\.md$")
 
@@ -45,6 +46,11 @@ def meta(found_id: str) -> dict:
     except (OSError, ValueError):
         return {}
     return found if isinstance(found, dict) else {}
+
+
+def is_old(about: dict) -> bool:
+    """Added before the app read every attached file: read again, it may hold more. A file added by itself has none."""
+    return about.get("reader") != READER and not str(about.get("url") or "").lower().endswith(".pdf")
 
 
 def ids() -> list[str]:

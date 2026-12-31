@@ -9,9 +9,12 @@ Khác với đề xuất bên dưới:
 - Nguồn liệt kê: sổ tay CTSV (API `GetWebTitleLst`) và RSS `sinh-vien`, `dao-tao`, `tuyen-sinh` của `hust.edu.vn`. Trang các
   trường, khoa mở bằng cách dán địa chỉ.
 - Không giữ tệp gốc tải về, chỉ giữ chữ đã tách và link.
-- Thêm một bài là đọc luôn mọi tệp đính kèm PDF của bài (2026-12-31): «Thêm», «Thêm bài mới», «Thêm tất cả» gửi `/add` không kèm danh sách
+- Hỏi một mã số sinh viên có trong danh sách không (2026-12-31, `lookup.py`): app tự tìm đúng từng chữ số trong kho riêng và ghi dòng tìm được
+  lên đầu câu trả lời. Model không thấy mã số (`pii.py` che trước) và chỉ được báo là app đã tra. Không thấy thì app không kết luận là không có tên.
+- Thêm một bài là đọc luôn mọi tệp đính kèm PDF, Word, Excel, PowerPoint của bài (2026-12-31; `files.py` nhận dạng theo nội dung tệp, bảng giữ thành hàng): «Thêm», «Thêm bài mới», «Thêm tất cả» gửi `/add` không kèm danh sách
   tệp; ở bản xem trước các tệp được tích sẵn, bỏ tích tệp nào thì lần sau tệp đó vẫn để trống (`left_out` trong `meta.json`). Tệp không đọc được thì
   bỏ qua và ghi tên, lý do vào `unread`, xem khi mở bài trong «Trong kho của tôi»; riêng tệp mà bản cũ trong kho đang có thì giữ nguyên bản cũ.
+  Bài thêm từ trước (`reader` trong `meta.json` cũ hơn `store.READER`) đọc lại bằng nút «Đọc tệp đính kèm»; đổi loại tệp đọc được thì tăng số đó.
   Gặp lỗi 429 thì chờ rồi đọc tiếp từ tệp đang dở. Tiêu đề mỗi đoạn của tệp có tên tệp, để «Điều 3» của nghị định không lẫn với «Điều 3» của bài.
 
 ## Mục tiêu

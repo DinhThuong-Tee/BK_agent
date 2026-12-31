@@ -112,6 +112,18 @@ describe("SchoolUpdatesPage", () => {
     expect(row()).toEqual([true, false]);
   });
 
+  it("reads the files of the documents added before, only after the confirmation", async () => {
+    const mine = (id: string, title: string, old: boolean) => ({ id, url: `https://hust.edu.vn/${id}`, title, date: "2026-12-28", added: "2026-12-31", scanned: false, attachments: [], unread: [], old });
+    const calls = server({ ...state, added: [mine("u-1", "Bài cũ", true), mine("u-2", "Bài đã đọc tệp", false), mine("u-3", "Bài đang đọc", true)],
+      jobs: [{ url: "https://hust.edu.vn/u-3", title: "Bài đang đọc", state: "reading", message: "" }] });
+    render(<SchoolUpdatesPage />);
+    const added = () => calls.filter(call => call.path === "/v1/school-updates/add").map(call => call.body);
+    fireEvent.click(await screen.findByRole("button", { name: "Đọc tệp đính kèm (1)" }));
+    expect(added()).toEqual([]);
+    fireEvent.click(await screen.findByRole("button", { name: "Đọc", hidden: true }));
+    await waitFor(() => expect(added()).toEqual([{ url: "https://hust.edu.vn/u-1", title: "Bài cũ" }]));
+  });
+
   it("names the next document while the queue rests between two", async () => {
     server({ ...state, jobs: [{ url: URL_, title: "Bài đang đợi", state: "waiting", message: "Đang chờ…" },
       { url: "https://hust.edu.vn/b", title: "Bài sau nữa", state: "waiting", message: "Đang chờ…" }] });
