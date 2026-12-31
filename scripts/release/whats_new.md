@@ -4,6 +4,10 @@ Mỗi bản một mục, bản mới nhất ở trên. Viết cho sinh viên: h�
 
 ## 0.1.4
 
+- Văn bản mới: thêm một bài là app đọc luôn mọi tệp đính kèm của bài, gồm PDF, Word, Excel và PowerPoint. Tệp nào không đọc được thì app ghi tên và lý do.
+- Văn bản mới: bài bạn đã thêm từ bản trước chưa có nội dung tệp đính kèm. Bấm «Đọc tệp đính kèm» trong Cài đặt → «Văn bản mới» để app đọc bổ sung. Nhiều bài thì khá lâu; dừng giữa chừng thì lần sau đọc tiếp.
+- Hỏi «Mã số … có trong danh sách học bổng không?»: app tự tra trong các văn bản bạn đã thêm và ghi dòng tìm được lên đầu câu trả lời. Mã số được che trước khi câu hỏi gửi tới model AI. Không thấy thì chưa chắc là không có tên, hãy mở danh sách gốc để kiểm tra.
+- Hỏi đáp tìm được văn bản bạn tự thêm cả khi câu hỏi dùng từ khác với văn bản, nếu bạn đã tải mô hình tìm kiếm quy chế.
 - Từ các bản sau bản này, app tự cài bản mới khi bạn đã đóng cửa sổ xuống khay khoảng 10 phút và không có việc gì dở. App sao lưu dữ liệu trước, cài xong thì mở lại ở khay, không bật cửa sổ lên.
 - App chờ thêm nếu đang trả lời, đang tải tệp, đang mở trang của Trường, có thẻ chờ bạn duyệt, có câu trả lời bạn chưa xem hoặc có chữ bạn chưa gửi.
 - Bạn mở lại cửa sổ đúng lúc app đang cài thì app không tắt, giữ bản đang dùng và thử lại sau.
