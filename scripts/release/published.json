@@ -1,10 +1,10 @@
 {
   "app": {
-    "version": "0.1.3",
-    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.3/BK-Agent-Setup-0.1.3.exe",
-    "size": 110407811,
-    "sha256": "33da984261dc319ca937ba186f84e04ccfecb9e6b2318e474260c541e2b0f8d3",
-    "notes": "- Dự án: hỏi đáp trong tài liệu chính xác hơn. App chọn đúng tệp hơn, «Nguồn» chỉ hiện tệp mà câu trả lời dùng tới, và khi tóm tắt tất cả tài liệu thì app xem mọi tệp.\n- Dự án: tệp Excel được đọc mọi trang tính đang hiện; tệp TXT lưu bằng Notepad kiểu ANSI hay Unicode cũng đọc được; tải lại một tài liệu đã có thì không bị lưu thành hai bản.\n- Dự án: trong tài liệu bạn tải lên, tên đi sau học hàm, học vị hay chữ «giảng viên» không còn bị che khi gửi tới model AI, để bạn hỏi được ai dạy môn nào. Tên khác vẫn được che, nhưng có thể che sót.\n- Văn bản mới: thêm từng bài hoặc tất cả ngay từ danh sách, lọc theo nguồn, đọc văn bản đã thêm ngay trong app. Trang của Trường quá tải thì app tự chờ rồi thử lại; bấm «Dừng» khi không muốn thêm nữa.\n- Cài đặt: các trang cài đặt nằm theo nhóm ở thanh bên. Nút bấm có màu nền riêng nên dễ thấy hơn.",
+    "version": "0.1.4",
+    "url": "https://github.com/DinhThuong-Tee/BK_agent/releases/download/v0.1.4/BK-Agent-Setup-0.1.4.exe",
+    "size": 110423581,
+    "sha256": "a6e51c3f00e33379e1d9f0c44e5c7316a306c1d548fbf521a26595270858553d",
+    "notes": "- Văn bản mới: thêm một bài là app đọc luôn mọi tệp đính kèm của bài, gồm PDF, Word, Excel và PowerPoint. Tệp nào không đọc được thì app ghi tên và lý do.\n- Văn bản mới: bài bạn đã thêm từ bản trước chưa có nội dung tệp đính kèm. Bấm «Đọc tệp đính kèm» trong Cài đặt → «Văn bản mới» để app đọc bổ sung. Nhiều bài thì khá lâu; dừng giữa chừng thì lần sau đọc tiếp.\n- Hỏi «Mã số … có trong danh sách học bổng không?»: app tự tra trong các văn bản bạn đã thêm và ghi dòng tìm được lên đầu câu trả lời. Mã số được che trước khi câu hỏi gửi tới model AI. Không thấy thì chưa chắc là không có tên, hãy mở danh sách gốc để kiểm tra.\n- Hỏi đáp tìm được văn bản bạn tự thêm cả khi câu hỏi dùng từ khác với văn bản, nếu bạn đã tải mô hình tìm kiếm quy chế.\n- Từ các bản sau bản này, app tự cài bản mới khi bạn đã đóng cửa sổ xuống khay khoảng 10 phút và không có việc gì dở. App sao lưu dữ liệu trước, cài xong thì mở lại ở khay, không bật cửa sổ lên.\n- App chờ thêm nếu đang trả lời, đang tải tệp, đang mở trang của Trường, có thẻ chờ bạn duyệt, có câu trả lời bạn chưa xem hoặc có chữ bạn chưa gửi.\n- Bạn mở lại cửa sổ đúng lúc app đang cài thì app không tắt, giữ bản đang dùng và thử lại sau.\n- Không muốn app tự cài thì tắt «Tự cập nhật» ở Cài đặt → «Ứng dụng».",
     "needs_app": "0"
   },
   "corpus": null

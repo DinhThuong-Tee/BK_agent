@@ -7,7 +7,7 @@ kiểm thử riêng; không suy ra rằng các hệ thống đích đã có tron
 
 | Nhóm | Việc còn lại | Trạng thái hiện tại |
 |---|---|---|
-| Phát hành | Thử bản cài trên máy khác, đăng nhập Google thật, key Gemini thật, tự cập nhật từ bản tải trên GitHub; xin Google xác minh app; quyết việc ký số bộ cài | Lịch sử git ghi đã phát hành tới 0.1.3. Bản 0.1.4 đã dựng và ký, chưa thấy commit nào ghi là đã đăng. Chưa xác minh thì sinh viên thấy cảnh báo của Google và tối đa 100 người nối được ([release.md](release.md)). |
+| Phát hành | Thử bản cài trên máy khác, đăng nhập Google thật, key Gemini thật, tự cập nhật từ bản tải trên GitHub; xin Google xác minh app; quyết việc ký số bộ cài | Đã phát hành tới 0.1.4 (2026-12-31). Chưa xác minh thì sinh viên thấy cảnh báo của Google và tối đa 100 người nối được ([release.md](release.md)). |
 | Trải nghiệm CLI | Bước 6 của [kế hoạch](desktop_agent_plan.md) | Chưa làm. |
 | Import | Gỡ nốt ngoại lệ `app.skill_runtime.custom_skills.skills → skills.registry` | Còn 2 ngoại lệ; `app.core.skills.bridge → skills.registry` là có chủ ý. |
 | Retrieval | Thử cross-encoder rerank trên nhánh riêng; tinh chỉnh bằng chỉ số miễn phí (goal 17); đo với model khi được phép | BM25 + vector E5 (RRF) luôn bật; sáu đoạn đưa cho model cũng là sáu đoạn được trích dẫn (biến thể `a3`). E5 chưa sẵn sàng thì dùng BM25. Chưa thử cross-encoder. |
